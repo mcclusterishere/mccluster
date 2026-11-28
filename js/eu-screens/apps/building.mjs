@@ -84,7 +84,16 @@ let electronics = null;
 let electronicsPromise = null;
 let electronicsError = false;
 const proxyRoot = new THREE.Group(); scene.add(proxyRoot);
-const hooks = createScreenHooks({ THREE, camera, controls, registry, getMode: () => mode, getFloor: () => floor, src: "demo" });
+/* HQ stations: screens bound to a wired station open its one app route (the same one the scroll view uses). The
+   directory is public and carries no private data; if it is unreachable, every screen keeps its own app. */
+const stationRoutes = new Map();
+const API = "https://api.mccluster.org";
+try {
+  const res = await fetch(API + "/v1/hq/stations", { cache: "no-store", signal: AbortSignal.timeout(5000) });
+  const dir = res.ok ? await res.json() : null;
+  for (const fl of dir?.floors || []) for (const st of fl.stations || []) if (st.screen && st.route) stationRoutes.set(st.screen, st);
+} catch (e) { /* stations unavailable: screens open their own apps */ }
+const hooks = createScreenHooks({ THREE, camera, controls, registry, getMode: () => mode, getFloor: () => floor, src: "demo", stationRoutes });
 const glowMat = new THREE.MeshBasicMaterial({ color: 0x5fe3c0, transparent: true, opacity: 0.9, side: THREE.DoubleSide, depthWrite: false });
 
 function loadGlb(url) { return new Promise((res, rej) => loader.load(url, res, undefined, rej)); }
@@ -262,7 +271,8 @@ function select(screen) {
     <b style="font-size:18px">${esc(screen.title || screen.label)}</b>
     <span class="muted" style="font-size:13px">${esc(screen.host ? screen.host + " · " : "")}${esc(screen.kind.replace(/_/g, " "))} · ${isModeled(screen) ? "modeled device" : "directory only; physical model unavailable"}${screen.asset_type === "monitor" ? " · <span data-monitor-state>Sandbox: " + esc(monitorStates.get(screen.screen_id)?.label || "State unavailable") + "</span>" : ""}${ok ? "" : ` · opens in Workplace (not part of ${esc(MODE_LABELS[mode])})`}</span>
     ${modelNote}
-    <button class="btn primary block" type="button" data-open="${esc(screen.screen_id)}" style="min-height:54px">Open device interface</button></div>`);
+    ${stationRoutes.get(screen.screen_id) ? `<span class="muted" style="font-size:12px" data-station-note>HQ station ${esc(stationRoutes.get(screen.screen_id).id)} · ${esc(stationRoutes.get(screen.screen_id).status === "live" ? "live" : "gated: " + (stationRoutes.get(screen.screen_id).reason || "").replace(/_/g, " "))}. Opens the same station page as the scroll view.</span>` : ""}
+    <button class="btn primary block" type="button" data-open="${esc(screen.screen_id)}" style="min-height:54px">${stationRoutes.get(screen.screen_id) ? "Open station" : "Open device interface"}</button></div>`);
 }
 function listSheet() {
   const rooms = new Map();

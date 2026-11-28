@@ -1,0 +1,324 @@
+/* Equity Uprise HQ station page: /hq/station.html?id=<station>. The one app route both the 3D building and the
+   scroll view open. It asks the server (GET /v1/hq/stations/<id>) on every load and shows exactly what comes back:
+   the private view for an authorized account, or a plain reason (signed out, not assigned, revoked, gated, not
+   wired). It never decides access itself and never puts a token in a URL.
+
+   f4-recording-room: the private Creator Studio project. Consent first, then record a test take in the browser
+   (MediaRecorder), upload it to the private bucket through a one-time signed URL, and play any ready take back
+   through a short-lived link, on this device or any other signed-in device of an authorized member.
+   f1-orientation / f5-source-review / f6-tabletop-briefing: the synthetic cohort exercise (check-in, evidence
+   packet and facilitator review, debrief). Fictional data only, marked so on every screen. */
+import { api, esc, STATION_ID, REASONS, signedIn } from "./hq-api.mjs";
+import { parseEnterUrl, buildReturnUrl } from "../eu-screens/contract.mjs";
+import { readEntry, clearEntry, setPendingReturn } from "../eu-screens/state.mjs";
+
+const main = document.querySelector("[data-station]");
+const $ = (sel, root = main) => root.querySelector(sel);
+const params = new URLSearchParams(location.search);
+const stationId = params.get("id") || "";
+const enter = parseEnterUrl(location.search);
+
+/* ---------- way back: to the building pose we came from, or to this floor in the scroll view ---------- */
+function setupBack(floor) {
+  const back = document.querySelector("[data-back]");
+  if (enter.returnPoint) {
+    back.textContent = "‹ Back to the building";
+    back.href = buildReturnUrl(enter.returnPoint) || "../screens/building.html";
+    back.addEventListener("click", (e) => {
+      const entry = readEntry();
+      if (entry && entry.token === enter.returnToken && history.length > 1) {
+        e.preventDefault();
+        setPendingReturn(enter.returnPoint);
+        clearEntry();
+        history.back();
+      }
+    });
+  } else {
+    back.textContent = "‹ All stations";
+    back.href = floor ? `./index.html#floor-${encodeURIComponent(floor)}` : "./index.html";
+  }
+}
+
+function header(station, extra = "") {
+  document.querySelector("[data-floor]").textContent = station ? `${station.floor} · ${station.floor_title || "Equity Uprise HQ"}` : "Equity Uprise HQ";
+  document.querySelector("[data-title]").textContent = station ? station.activity : "Station";
+  document.querySelector("[data-meta]").innerHTML = station ? `<code class="mono">${esc(station.id)}</code> ${extra}` : "";
+  document.title = station ? `${station.activity} · Equity Uprise HQ` : "Equity Uprise HQ · Station";
+}
+
+function say(sel, msg, tone = "") { const n = $(sel); if (n) { n.textContent = msg || ""; n.className = "status-line " + tone; } }
+
+/* ---------- refused states: plain, no fake launch ---------- */
+function refused(res, dirStation) {
+  const d = res.data || {};
+  const detail = d.detail || {};
+  const st = detail.state;
+  header(dirStation, st === "gated" || st === "not_provisioned" ? '<span class="chip gated">Gated</span>' : st === "not_wired" ? '<span class="chip not_wired">Not wired</span>' : "");
+  const next = encodeURIComponent(location.pathname + location.search);
+  if (res.status === 401) {
+    main.innerHTML = `<section class="panel" data-state="signed_out"><h2>Sign in to open this station</h2>
+      <p>This station opens a private record. Sign in with your McCluster account; the server then checks whether your account is assigned.</p>
+      <a class="btn primary" href="../account.html?next=${next}">Sign in</a></section>`;
+    return;
+  }
+  if (res.status === 403) {
+    const why = detail.reason === "revoked" ? "Your access to this private project was revoked." : detail.reason === "not_assigned" ? (d.error || "Your account is not assigned to this station.") : (d.error || "Not allowed.");
+    main.innerHTML = `<section class="panel" data-state="denied" data-reason="${esc(detail.reason || "denied")}"><h2>No access</h2>
+      <div class="notice deny"><p>${esc(why)}</p></div>
+      ${detail.account_id ? `<p>If you should have access, give the owner your account ID: <code class="mono" data-account-id>${esc(detail.account_id)}</code></p>` : ""}
+      <p>Nothing from this private record is shown here.</p></section>`;
+    return;
+  }
+  if (st === "gated" || st === "not_provisioned") {
+    main.innerHTML = `<section class="panel" data-state="gated"><h2>This station is gated</h2>
+      <div class="notice warn"><p>It is wired to the app, but ${esc(REASONS[detail.reason] || REASONS[st] || "it is not open yet")}.</p></div></section>`;
+    return;
+  }
+  if (st === "not_wired") {
+    main.innerHTML = `<section class="panel" data-state="not_wired"><h2>Not wired yet</h2>
+      <p>${esc(detail.note || "This station has no app behind it yet.")}</p><p>This is a directory entry, not a working lab.</p></section>`;
+    return;
+  }
+  if (res.status === 404) {
+    main.innerHTML = `<section class="panel" data-state="unknown"><h2>No such station</h2><p>Check the link, or pick a station from the floor list.</p></section>`;
+    return;
+  }
+  main.innerHTML = `<section class="panel" data-state="error"><h2>The station could not be opened</h2><p>${esc(d.error || "The server could not be reached.")}</p>
+    <button class="btn" type="button" data-retry>Try again</button></section>`;
+  $("[data-retry]").addEventListener("click", load);
+}
+
+/* ---------- F4 recording booth ---------- */
+const TYPES = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus", "audio/ogg"];
+function pickType() {
+  if (!globalThis.MediaRecorder || !MediaRecorder.isTypeSupported) return "";
+  return TYPES.find((t) => MediaRecorder.isTypeSupported(t)) || "";
+}
+function fmt(ms) { const s = Math.round((ms || 0) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+
+function renderStudio(view) {
+  const p = view.project;
+  main.innerHTML = `
+    <section class="panel" data-view="studio">
+      <div class="row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="chip live">Live</span><span class="chip">Private project</span>${p.synthetic ? '<span class="chip synthetic">Test project</span>' : ""}</div>
+      <h2 data-project-title>${esc(p.title)}</h2>
+      <p>Creator Studio · you are a project ${esc(view.role)}. Only active members of this project can open it.</p>
+    </section>
+    <section class="panel rec" data-recorder>
+      <h2>Record a test take</h2>
+      <div class="consent" data-consent-text>${esc(view.consent.statement)}</div>
+      <label class="check"><input type="checkbox" data-consent> I have read this and I consent to recording this take.</label>
+      <label class="field">Take name<input data-label maxlength="80" value="Test take"></label>
+      <div class="rec-row">
+        <button class="btn record" type="button" data-rec disabled>Record</button>
+        <button class="btn" type="button" data-stop disabled>Stop</button>
+        <span class="timer" data-timer aria-live="off">0:00</span>
+      </div>
+      <audio data-preview controls hidden></audio>
+      <button class="btn primary" type="button" data-save disabled>Save take to the project</button>
+      <p class="status-line" data-rec-status>Tick the consent box to enable recording.</p>
+    </section>
+    <section class="panel">
+      <h2>Takes in this project</h2>
+      <ul class="list" data-takes></ul>
+      <audio data-player controls hidden></audio>
+      <p class="status-line" data-play-status></p>
+    </section>`;
+  drawTakes(view.takes);
+  wireRecorder(view);
+}
+function drawTakes(takes) {
+  const list = $("[data-takes]");
+  list.innerHTML = takes.length ? takes.map((t) => `<li data-take="${esc(t.id)}"><div class="row"><b>${esc(t.label)}</b><span class="mono">${fmt(t.duration_ms)} · ${Math.max(1, Math.round(t.byte_size / 1024))} KB</span></div>
+      <span class="mono">${esc(new Date(t.created_at).toLocaleString())}${t.mine ? " · yours" : ""} · consent ${esc(t.consent_version)}</span>
+      <button class="btn" type="button" data-play="${esc(t.id)}">Play</button></li>`).join("") : "<li>No takes yet.</li>";
+}
+function wireRecorder(view) {
+  const consent = $("[data-consent]");
+  const recBtn = $("[data-rec]"), stopBtn = $("[data-stop]"), saveBtn = $("[data-save]");
+  const preview = $("[data-preview]"), timer = $("[data-timer]");
+  let recorder = null, chunks = [], blob = null, started = 0, tick = null, stream = null, duration = 0;
+  const type = pickType();
+  consent.addEventListener("change", () => {
+    recBtn.disabled = !consent.checked || !type || Boolean(recorder);
+    saveBtn.disabled = !consent.checked || !blob;
+    say("[data-rec-status]", !type ? "This browser cannot record audio here. Open the station on a phone or desktop browser that supports recording." : consent.checked ? "Ready. Press Record." : "Tick the consent box to enable recording.");
+  });
+  recBtn.addEventListener("click", async () => {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch (e) { say("[data-rec-status]", "Microphone access was not allowed, so nothing was recorded.", "err"); return; }
+    chunks = []; blob = null; preview.hidden = true;
+    recorder = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+    recorder.addEventListener("dataavailable", (e) => { if (e.data && e.data.size) chunks.push(e.data); });
+    recorder.addEventListener("stop", () => {
+      duration = Date.now() - started;
+      clearInterval(tick);
+      stream.getTracks().forEach((t) => t.stop());
+      blob = new Blob(chunks, { type: (recorder.mimeType || type).split(";")[0] });
+      recorder = null;
+      preview.src = URL.createObjectURL(blob); preview.hidden = false;
+      recBtn.disabled = !consent.checked; stopBtn.disabled = true; saveBtn.disabled = !consent.checked;
+      say("[data-rec-status]", `Recorded ${fmt(duration)}. Listen back, then save it to the project.`);
+    });
+    started = Date.now();
+    recorder.start(250);
+    tick = setInterval(() => { timer.textContent = fmt(Date.now() - started); if (Date.now() - started > 120000) recorder && recorder.stop(); }, 250);
+    recBtn.disabled = true; stopBtn.disabled = false; saveBtn.disabled = true;
+    say("[data-rec-status]", "Recording… (a test take stops itself after two minutes)");
+  });
+  stopBtn.addEventListener("click", () => { if (recorder && recorder.state !== "inactive") recorder.stop(); });
+  saveBtn.addEventListener("click", async () => {
+    if (!blob || !consent.checked) return;
+    saveBtn.disabled = true;
+    say("[data-rec-status]", "Saving…");
+    const label = $("[data-label]").value.trim() || "Test take";
+    const created = await api(`/v1/hq/stations/${stationId}/takes`, { method: "POST", body: {
+      label, content_type: blob.type, byte_size: blob.size, duration_ms: duration,
+      consent: { accepted: true, version: view.consent.version, sha256: view.consent.sha256 },
+    } });
+    if (!created.ok) { saveBtn.disabled = false; return say("[data-rec-status]", created.data.error || "The server refused the take.", "err"); }
+    let put;
+    try {
+      put = await fetch(created.data.upload.url, { method: "PUT", headers: { "content-type": created.data.upload.content_type, "x-upsert": "false" }, body: blob });
+    } catch (e) { put = null; }
+    if (!put || !put.ok) { saveBtn.disabled = false; return say("[data-rec-status]", "The upload did not finish. Try saving again.", "err"); }
+    const fin = await api(`/v1/hq/stations/${stationId}/takes/${created.data.take.id}/finalize`, { method: "POST", body: {} });
+    if (!fin.ok) { saveBtn.disabled = false; return say("[data-rec-status]", fin.data.error || "The take could not be finished.", "err"); }
+    say("[data-rec-status]", "Saved to the project. Any signed-in member device can play it.", "ok");
+    blob = null;
+    const again = await api(`/v1/hq/stations/${stationId}`);
+    if (again.ok) drawTakes(again.data.view.takes);
+  });
+  main.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-play]");
+    if (!b) return;
+    say("[data-play-status]", "Opening the take…");
+    const r = await api(`/v1/hq/stations/${stationId}/takes/${b.dataset.play}/play`, { method: "POST", body: {} });
+    if (!r.ok) return say("[data-play-status]", r.data.error || "Playback was refused.", "err");
+    const player = $("[data-player]");
+    player.src = r.data.url; player.hidden = false;
+    player.play().catch(() => {});
+    say("[data-play-status]", "Playing. The link expires in two minutes.", "ok");
+  });
+  consent.dispatchEvent(new Event("change"));
+}
+
+/* ---------- synthetic cohort exercise ---------- */
+function syntheticBanner(view) {
+  return `<div class="notice synthetic" data-synthetic><b>Synthetic exercise.</b> Fictional people, places and sources only. Nothing here is a real case, credential or official record. <span class="mono">${esc(view.exercise.title)} · ${esc(view.exercise.status)}</span></div>`;
+}
+const NEXT = { checkin: ["f5-source-review", "Floor 5 evidence review"], evidence: ["f6-tabletop-briefing", "Floor 6 debrief"] };
+function nextLink(step) { const n = NEXT[step]; return n ? `<a class="btn" href="./station.html?id=${n[0]}">Next: ${n[1]} ›</a>` : ""; }
+
+function renderExercise(view) {
+  const facilitator = view.role === "facilitator";
+  let html = `<section class="panel" data-view="exercise" data-step="${esc(view.step)}" data-role="${esc(view.role)}">
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip live">Live</span><span class="chip synthetic">Synthetic</span><span class="chip">${facilitator ? "Facilitator" : "Participant"}</span></div>
+    ${syntheticBanner(view)}</section>`;
+  if (view.step === "checkin") html += facilitator ? rosterPanel(view) : checkinPanel(view);
+  if (view.step === "evidence") html += facilitator ? reviewPanel(view) : evidencePanel(view);
+  if (view.step === "debrief") html += facilitator ? debriefForm(view) : debriefRead(view);
+  html += `<p class="status-line" data-ex-status></p><div class="hq-actions">${nextLink(view.step)}</div>`;
+  main.innerHTML = html;
+}
+function checkinPanel(view) {
+  if (view.me.checked_in) return `<section class="panel"><h2>You are checked in</h2><p>Checked in ${esc(new Date(view.me.checked_in_at).toLocaleString())}. Your sandbox session is open for this exercise.</p></section>`;
+  return `<section class="panel"><h2>Check in</h2><p>Checking in adds you to this exercise's roster and opens a sandbox lab session that records what you submit.</p>
+    <label class="check"><input type="checkbox" data-ack> I understand this is a synthetic exercise and I will use fictional information only.</label>
+    <button class="btn primary" type="button" data-checkin>Check in</button></section>`;
+}
+function rosterPanel(view) {
+  return `<section class="panel"><h2>Roster</h2><ul class="list">${view.roster.length ? view.roster.map((r) => `<li><div class="row"><span class="mono">participant ${esc(r.participant)}</span><span>${r.packets} packet${r.packets === 1 ? "" : "s"}</span></div><span class="mono">checked in ${esc(new Date(r.checked_in_at).toLocaleString())}</span></li>`).join("") : "<li>Nobody has checked in yet.</li>"}</ul></section>`;
+}
+function evidencePanel(view) {
+  if (!view.me.checked_in) return `<section class="panel"><h2>Check in first</h2><p>Check in at Floor 1 before you submit evidence.</p><a class="btn" href="./station.html?id=f1-orientation">Go to Floor 1 check-in</a></section>`;
+  return `<section class="panel"><h2>Submit an evidence packet</h2><p>Compare two fictional sources about the severe-weather warning, say what is uncertain, and record your conclusion.</p>
+    <div class="grid2">
+      <label class="field">Source 1<input data-s1 maxlength="160" placeholder="Fictional county alert feed"></label>
+      <label class="field">What source 1 says<input data-s1s maxlength="200" placeholder="Warning issued; shelter now"></label>
+      <label class="field">Source 2<input data-s2 maxlength="160" placeholder="Fictional neighbour's group chat"></label>
+      <label class="field">What source 2 says<input data-s2s maxlength="200" placeholder="Storm already passed"></label>
+    </div>
+    <label class="field">What is uncertain<textarea data-unc maxlength="1200"></textarea></label>
+    <label class="field">Your conclusion<textarea data-con maxlength="1200"></textarea></label>
+    <label class="check"><input type="checkbox" data-ack> These sources and facts are fictional.</label>
+    <button class="btn primary" type="button" data-submit-evidence>Submit packet</button></section>
+    <section class="panel"><h2>Your packets</h2><ul class="list">${view.me.packets.length ? view.me.packets.map((p) => `<li><div class="row"><b>Packet ${p.seq}</b><span>${p.reviewed ? "reviewed" : "awaiting review"}</span></div><span>${esc(p.payload.conclusion)}</span><span class="mono">hash ${esc(p.event_hash.slice(0, 16))}…</span></li>`).join("") : "<li>None yet.</li>"}</ul>
+    ${view.me.reviews.length ? `<h3>Facilitator reviews</h3><ul class="list">${view.me.reviews.map((r) => `<li><div class="row"><b>${esc(r.rating)} · ${esc(r.criterion_id)}</b><span>${esc(r.observation_type.replace(/_/g, " "))}</span></div><span>${esc(r.observation)}</span></li>`).join("")}</ul>` : ""}</section>`;
+}
+function reviewPanel(view) {
+  const crit = view.criteria.map((c) => `<option>${esc(c)}</option>`).join("");
+  return `<section class="panel"><h2>Evidence packets</h2><ul class="list">${view.packets.length ? view.packets.map((p) => `<li data-packet="${esc(p.session_id)}:${p.seq}"><div class="row"><b>participant ${esc(p.participant)} · packet ${p.seq}</b><span>${p.reviewed ? "reviewed" : "awaiting review"}</span></div>
+      <span>${(p.payload.sources || []).map((s) => esc(s.label + ": " + s.stance)).join(" · ")}</span><span><b>Uncertain:</b> ${esc(p.payload.uncertainty)}</span><span><b>Conclusion:</b> ${esc(p.payload.conclusion)}</span>
+      <div class="grid2"><label class="field">Criterion<select data-crit>${crit}</select></label><label class="field">Rating<select data-rating><option value="P">P · performed without challenges</option><option value="S">S · some challenges</option><option value="M">M · major challenges</option><option value="U">U · unable to perform</option></select></label>
+      <label class="field">Observation type<select data-otype><option value="strength">Strength</option><option value="area_for_improvement">Area for improvement</option></select></label>
+      <label class="field">Observation<input data-obs maxlength="400"></label></div>
+      <button class="btn" type="button" data-review="${esc(p.session_id)}|${p.seq}">Record review</button></li>`).join("") : "<li>No packets yet.</li>"}</ul></section>`;
+}
+function debriefForm(view) {
+  const d = view.debrief || {};
+  const aar = d.aar || {};
+  if (view.exercise.status === "aar_final") return debriefRead(view);
+  const reviewed = view.evaluations.length;
+  return `<section class="panel"><h2>Facilitator debrief</h2><p>${reviewed} review${reviewed === 1 ? "" : "s"} recorded at Floor 5. Finalizing needs at least one.</p>
+    <label class="field">Hotwash notes<textarea data-hot maxlength="20000">${esc(d.hotwash_notes || "")}</textarea></label>
+    <label class="field">AAR summary<textarea data-sum maxlength="20000">${esc(aar.summary || "")}</textarea></label>
+    <label class="field">Strengths (one per line)<textarea data-str>${esc((aar.strengths || []).join("\n"))}</textarea></label>
+    <label class="field">Areas for improvement (one per line)<textarea data-afi>${esc((aar.areas_for_improvement || []).join("\n"))}</textarea></label>
+    <label class="check"><input type="checkbox" data-ack> This debrief covers a synthetic exercise only.</label>
+    <div class="hq-actions"><button class="btn" type="button" data-debrief="draft">Save draft</button><button class="btn primary" type="button" data-debrief="final">Finalize AAR</button></div></section>`;
+}
+function debriefRead(view) {
+  const d = view.debrief;
+  if (!d || !d.aar) return `<section class="panel"><h2>Debrief</h2><p>The facilitator has not finalized the debrief yet.</p></section>`;
+  return `<section class="panel" data-aar="${esc(d.aar.status)}"><h2>After-action review · ${esc(d.aar.status)}</h2><p>${esc(d.aar.summary || "")}</p>
+    <h3>Strengths</h3><ul>${(d.aar.strengths || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+    <h3>Areas for improvement</h3><ul>${(d.aar.areas_for_improvement || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul></section>`;
+}
+function wireExercise() {
+  main.addEventListener("click", async (e) => {
+    const t = e.target.closest("button");
+    if (!t) return;
+    const ack = $("[data-ack]")?.checked === true;
+    let r = null;
+    if (t.matches("[data-checkin]")) r = await api(`/v1/hq/stations/${stationId}/checkin`, { method: "POST", body: { synthetic_ack: ack } });
+    if (t.matches("[data-submit-evidence]")) r = await api(`/v1/hq/stations/${stationId}/evidence`, { method: "POST", body: {
+      synthetic_ack: ack,
+      sources: [{ label: $("[data-s1]").value, stance: $("[data-s1s]").value || "unstated" }, { label: $("[data-s2]").value, stance: $("[data-s2s]").value || "unstated" }],
+      uncertainty: $("[data-unc]").value, conclusion: $("[data-con]").value,
+    } });
+    if (t.dataset.review) {
+      const [session_id, seq] = t.dataset.review.split("|");
+      const li = t.closest("li");
+      r = await api(`/v1/hq/stations/${stationId}/review`, { method: "POST", body: { session_id, seq: Number(seq), criterion_id: li.querySelector("[data-crit]").value, rating: li.querySelector("[data-rating]").value, observation_type: li.querySelector("[data-otype]").value, observation: li.querySelector("[data-obs]").value } });
+    }
+    if (t.dataset.debrief) {
+      const lines = (sel) => $(sel).value.split("\n").map((s) => s.trim()).filter(Boolean);
+      r = await api(`/v1/hq/stations/${stationId}/debrief`, { method: "POST", body: { synthetic_ack: ack, hotwash_notes: $("[data-hot]").value, summary: $("[data-sum]").value, strengths: lines("[data-str]"), areas_for_improvement: lines("[data-afi]"), finalize: t.dataset.debrief === "final" } });
+    }
+    if (!r) return;
+    if (!r.ok) return say("[data-ex-status]", r.data.error || "Refused.", "err");
+    await load("Saved.");
+  });
+}
+
+/* ---------- load ---------- */
+let wired = false;
+async function load(message) {
+  if (!STATION_ID.test(stationId)) { setupBack(null); refused({ status: 404, data: {} }, null); return; }
+  const dir = await api("/v1/hq/stations");
+  const dirStation = dir.ok ? dir.data.floors.flatMap((f) => f.stations.map((s) => ({ ...s, floor: f.id, floor_title: f.title }))).find((s) => s.id === stationId) : null;
+  setupBack(dirStation?.floor || null);
+  if (dirStation && dirStation.status === "not_wired") { refused({ status: 409, data: { detail: { state: "not_wired", note: dirStation.note } } }, dirStation); return; }
+  if (!signedIn()) { refused({ status: 401, data: {} }, dirStation); return; }
+  const res = await api(`/v1/hq/stations/${stationId}`);
+  if (!res.ok) { refused(res, dirStation); return; }
+  const { station, view } = res.data;
+  header(station);
+  if (view.kind === "creator_studio_project") renderStudio(view);
+  else { renderExercise(view); if (!wired) { wireExercise(); wired = true; } }
+  if (message) say("[data-ex-status]", message, "ok");
+}
+if (globalThis.MCC && globalThis.MCC.onAccountChange) globalThis.MCC.onAccountChange(() => location.reload());
+load();

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "planning-contract-not-active",
+  "status": "first-slice-wired",
   "permission_authority": "existing-site-and-module-server-checks",
   "cohort_tracks": [
     "globe-engineering",
@@ -96,7 +96,14 @@
       },
       "track": "globe-engineering",
       "activity": "Sandbox outage observation and shift handoff",
-      "live_control": false
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "The B1 sandbox dashboard exists as an owner-only screen app (/screens/noc.html); no station route, crew or cohort access yet."
+      }
     },
     {
       "id": "f1-orientation",
@@ -107,14 +114,21 @@
       "sandbox_route": "/screens/kiosk.html",
       "product_candidate": null,
       "state": "existing-screen-proposed-binding",
-      "access": "owner-preview",
+      "access": "cohort",
       "scenario": {
         "file": "production/lab-runtime/public-service-scenario-pack-v1.json",
         "id": "EU-PSC-VITA-INTAKE-V1"
       },
       "track": "civic-research",
       "activity": "Walk through a fictional intake using no personal information",
-      "live_control": false
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f1-orientation",
+        "kind": "hseep_exercise",
+        "step": "checkin",
+        "note": "Synthetic cohort exercise, step 1: a cohort seat checks in and starts a sandbox lab session. Fictional data only."
+      }
     },
     {
       "id": "f2-issue-desk",
@@ -132,7 +146,14 @@
       },
       "track": "civic-research",
       "activity": "Compare two sourced perspectives before recording a decision",
-      "live_control": false
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "The forum wall exists as an owner-only screen app; the sourced-perspectives activity has no app route yet."
+      }
     },
     {
       "id": "f3-assignment-desk",
@@ -150,7 +171,14 @@
       },
       "track": "mission-design",
       "activity": "Accept a mentor-assigned mission and save a briefing",
-      "live_control": false
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "Cohort pages exist (/action-network-cohorts.html) but the mentor-assignment activity has no station route yet."
+      }
     },
     {
       "id": "f4-recording-room",
@@ -165,7 +193,14 @@
       "scenario": null,
       "track": "creative-studio",
       "activity": "Capture and review a consented test take",
-      "live_control": false
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f4-recording-room",
+        "kind": "creator_studio_project",
+        "step": null,
+        "note": "Private Creator Studio project: active project members record a consented take and reopen it on any signed-in device. The 3D entrance opens the same route from the owner-only building viewer."
+      }
     },
     {
       "id": "f4-listening-wall",
@@ -183,7 +218,14 @@
       },
       "track": "creative-studio",
       "activity": "Listen to released work or an approved cohort sample",
-      "live_control": false
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "Owner-only screen app; no approved cohort sample or station route yet."
+      }
     },
     {
       "id": "f4-screening-wall",
@@ -198,7 +240,14 @@
       "scenario": null,
       "track": "creative-studio",
       "activity": "Review a rights-cleared cut",
-      "live_control": false
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "Films page exists (/films.html); no rights-cleared review flow or station route yet."
+      }
     },
     {
       "id": "f5-source-review",
@@ -216,7 +265,14 @@
       },
       "track": "civic-research",
       "activity": "Compare sources, record uncertainty and submit evidence",
-      "live_control": false
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f5-source-review",
+        "kind": "hseep_exercise",
+        "step": "evidence",
+        "note": "Synthetic cohort exercise, step 2: a participant submits a synthetic evidence packet onto their hash-chained session; a facilitator rates it."
+      }
     },
     {
       "id": "f6-tabletop-briefing",
@@ -234,7 +290,14 @@
       },
       "track": "mission-design",
       "activity": "Debrief a fictional severe-weather exercise",
-      "live_control": false
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f6-tabletop-briefing",
+        "kind": "hseep_exercise",
+        "step": "debrief",
+        "note": "Synthetic cohort exercise, step 3: the facilitator records the hotwash and the AAR, draft then final, in the existing learning record."
+      }
     },
     {
       "id": "f6-halo-desk",
@@ -249,7 +312,14 @@
       "scenario": null,
       "track": null,
       "activity": "Proposed Halo workbench; actual screen and route unverified",
-      "live_control": false
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "Proposed and unbound: no screen, room or route."
+      }
     },
     {
       "id": "f6-prim2-desk",
@@ -264,7 +334,14 @@
       "scenario": null,
       "track": null,
       "activity": "Separate proposed PRIM2 display; actual screen and route unverified",
-      "live_control": false
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "Proposed and unbound: no screen, room or route."
+      }
     },
     {
       "id": "l7-departure-board",
@@ -282,7 +359,14 @@
       },
       "track": "globe-engineering",
       "activity": "Select an allowed destination or return path",
-      "live_control": false
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "Owner-only screen app; the roof routing registry is not exposed as a station route yet."
+      }
     },
     {
       "id": "l7-world-portal",
@@ -297,7 +381,24 @@
       "scenario": null,
       "track": "globe-engineering",
       "activity": "Open the existing World through the roof routing registry",
-      "live_control": false
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "The World stays on its own site surfaces; no station route yet."
+      }
     }
-  ]
+  ],
+  "wiring_contract": {
+    "route_pattern": "/hq/station.html?id=<station-id>",
+    "api": "/v1/hq/stations/<station-id> (Worker mccluster, workers/mccluster/src/hq/stations.js)",
+    "status_values": {
+      "live": "wired, bound by the owner and switched on: the route opens real app records through server checks",
+      "gated": "wired, but not bound, switched off, or the database migration is not provisioned; the route shows the plain reason and no app",
+      "not_wired": "no app route; the station shows a directory card only"
+    },
+    "register": "docs/design/equity-uprise-building/HQ-STATION-WIRING.md"
+  }
 }

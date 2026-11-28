@@ -1,0 +1,43 @@
+/* Equity Uprise HQ: the one way these pages talk to Worker mccluster. The session is the shared M Account
+   (js/mcc-auth.js); a token goes only in the Authorization header, never in a URL. The server decides every
+   access; nothing here is a permission check. */
+export const API = "https://api.mccluster.org";
+export const STATION_ID = /^(b1|f[1-6]|l7)-[a-z0-9-]{2,60}$/;
+export const FLOOR_ORDER = ["L7", "F6", "F5", "F4", "F3", "F2", "F1", "B1"];
+
+export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+export function signedIn() {
+  try { return Boolean(globalThis.MCC && globalThis.MCC.session && globalThis.MCC.session()?.access_token); } catch (e) { return false; }
+}
+export function accountId() {
+  try { return globalThis.MCC && globalThis.MCC.account ? globalThis.MCC.account() : null; } catch (e) { return null; }
+}
+
+/* Calls the API; answers { ok, status, data }. A refused call is data, not an exception. */
+export async function api(path, { method = "GET", body } = {}) {
+  const init = { method, headers: { "content-type": "application/json" }, cache: "no-store" };
+  if (body !== undefined) init.body = JSON.stringify(body);
+  let res;
+  try {
+    res = globalThis.MCC && globalThis.MCC.authFetch ? await globalThis.MCC.authFetch(API + path, init) : await fetch(API + path, init);
+  } catch (error) {
+    return { ok: false, status: error && error.status ? error.status : 0, data: { error: error && error.message ? error.message : "The server could not be reached." } };
+  }
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  return { ok: res.ok, status: res.status, data: data || {} };
+}
+
+export function chip(status) {
+  const label = { live: "Live", gated: "Gated", not_wired: "Not wired" }[status] || "Not wired";
+  return `<span class="chip ${esc(status in { live: 1, gated: 1 } ? status : "not_wired")}">${label}</span>`;
+}
+
+export const REASONS = {
+  not_bound: "the owner has not bound it to a project or exercise yet",
+  disabled: "the owner has switched it off",
+  misbound: "it is bound to the wrong kind of record",
+  not_provisioned: "its database tables are not provisioned yet",
+  unavailable: "the station register could not be read just now",
+};

@@ -1,4 +1,4 @@
-"""Verify HQ planning references without activating a station or runtime."""
+"""Verify the HQ module map: canonical references, and that only the stations with a real app route are wired."""
 import json
 from pathlib import Path
 import unittest
@@ -74,13 +74,37 @@ class HQMappingTests(unittest.TestCase):
 
     def test_distinct_command_surfaces_and_roof_role(self):
         by_id = {item["id"]: item for item in DATA["stations"]}
-        self.assertEqual(DATA["status"], "planning-contract-not-active")
+        self.assertEqual(DATA["status"], "first-slice-wired")
         self.assertEqual(DATA["module_home"]["globe"], "L7")
         self.assertEqual(DATA["module_home"]["travel"], "L7")
         for key in ("f6-halo-desk", "f6-prim2-desk"):
             self.assertIsNone(by_id[key]["screen"])
         self.assertNotEqual(by_id["f6-halo-desk"]["module"], by_id["f6-prim2-desk"]["module"])
         self.assertEqual(by_id["b1-systems-lab"]["access"], "staff")
+
+    def test_wiring_is_explicit_and_honest(self):
+        wired = {"f4-recording-room": ("creator_studio_project", None),
+                 "f1-orientation": ("hseep_exercise", "checkin"),
+                 "f5-source-review": ("hseep_exercise", "evidence"),
+                 "f6-tabletop-briefing": ("hseep_exercise", "debrief")}
+        for station in DATA["stations"]:
+            with self.subTest(station=station["id"]):
+                wiring = station["wiring"]
+                self.assertIn(wiring["state"], {"wired", "not-wired"})
+                self.assertGreater(len(wiring["note"]), 10)
+                if station["id"] in wired:
+                    self.assertEqual(wiring["state"], "wired")
+                    self.assertEqual((wiring["kind"], wiring["step"]), wired[station["id"]])
+                    self.assertEqual(wiring["route"], "/hq/station.html?id=" + station["id"])
+                    self.assertIsNotNone(station["screen"])
+                else:
+                    self.assertEqual(wiring["state"], "not-wired")
+                    self.assertIsNone(wiring["route"])
+                    self.assertIsNone(wiring["kind"])
+        self.assertTrue((ROOT / "hq/station.html").is_file())
+        self.assertTrue((ROOT / "hq/index.html").is_file())
+        self.assertEqual(DATA["wiring_contract"]["register"], "docs/design/equity-uprise-building/HQ-STATION-WIRING.md")
+
 
 if __name__ == "__main__":
     unittest.main()
