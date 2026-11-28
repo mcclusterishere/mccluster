@@ -597,7 +597,7 @@ check("electronics: every kept F1-F6 monitor is its floor line's vendor display;
 # 3. every registered non-computer device is placed with its connection record, or reported with a reason
 COMPS = json.loads((REPO / "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-device-components-v1.json").read_text())["devices"]
 want = {d["asset_id"] for d in COMPS if not d["asset_id"].startswith("B1") and d["asset_type"] not in EL.SKIP_TYPES}
-els = {o["eu_device_id"]: o for f in range(1, 8) for o in members(FLOORS[f]) if "_EL_" in o.name}
+els = {o["eu_device_id"]: o for f in range(1, 8) for o in members(FLOORS[f]) if "_EL_" in o.name and "eu_device_id" in o.keys()}
 unplaced = BUILD.get("electronics_upfit", {}).get("unplaced", {})
 silent = sorted(want - set(els) - set(unplaced))
 CONNS = json.loads((REPO / "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-electronics-connections-v1.json").read_text())["connections"]
@@ -617,7 +617,7 @@ for f in range(1, 8):
     shell = [o for o in members(bpy.data.collections[f"F{f:02d}_Shell"]) if o.type == "MESH" and not any(
         k in o.name for k in DOOR_PASS) and "slab" not in o.name and "ROOF-DECK" not in o.name and "roof" not in o.name.split("::")[-1]]
     sb = [(o.name, EL._wbox(o)) for o in shell]
-    eb = [(o.name, EL.master_box(o.instance_collection, o.matrix_world), o) for o in members(FLOORS[f]) if "_EL_" in o.name]
+    eb = [(o.name, EL.master_box(o.instance_collection, o.matrix_world), o) for o in members(FLOORS[f]) if "_EL_" in o.name and o.instance_collection]
     for n, b_, o in eb:
         if o.get("eu_asset_type") in ("door_position_switch", "door_position_magnet"):
             continue
