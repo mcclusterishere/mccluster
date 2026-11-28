@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "status": "vendor_selection_register_in_progress",
+  "owner_direction": [
+    "2026-11-28: upfit all the electronics to exact replicas, inside and out, of the lines of machines they are supposed to be: the flagships.",
+    "2026-11-28: if a computer's company makes no monitors, use a specific monitor company. Make other electronics vendor-specific too (the cameras, the sensors on the doors and more), to spec and 1:1 to real life in wiring, functional use and physical form inside and out."
+  ],
+  "boundaries": [
+    "Trademarks: no logo, wordmark or product lettering is modelled (root AGENTS.md; third-party marks). Everything else on the exterior follows the datasheet.",
+    "Internals: modelled only as far as published (datasheet, service guide, teardown); anything else is marked representative, never invented.",
+    "Wired and functional: each device binds to its existing entry in production/electronics/generated/equity-uprise-electronics-connections-v1.json (port, medium, PoE, VLAN, wireless link). It is a sandbox simulation; nothing connects to a live building or network system, and B1 stays simulation-only and unchanged.",
+    "No vendor CAD, mesh or product image is imported, even where the vendor publishes STEP/DWG drawings; dimensions are read from datasheets.",
+    "Devices the canonical registry does not contain (for example door position switches) are added in the Blender set only, marked proposed_not_registered."
+  ],
+  "physical_fit_rule": "22 of the 32 F1-F6 monitor stations hold two monitors 2.0 ft (610 mm) apart. A monitor wider than about 610 mm would collide with its neighbour, so dual stations take the line's flagship 27-inch-class display; single stations may take the line's largest flagship.",
+  "selections": {
+    "monitor": {
+      "F1_dell": {"single": "Dell UltraSharp 52 U5226KW (with stand: 1223 W x 255 D x 577-667 H mm)", "sources": ["https://www.shi.com/product/51091864/Dell-UltraSharp-U5226KW", "https://www.zoro.com/dell-ultrasharp-52-dell-u5226kw/i/G022806977/"], "dual": "pending: Dell UltraSharp 27-inch flagship, dimensions to source", "note": "F1 stations are single-monitor; confirm desk depth (PCWorld advises 30 in)."},
+      "F2_F3_monitor_company": {"single": "EIZO ColorEdge CG3100X (landscape 721 W x 290 D x 428-583 H mm; with hood 731 x 389.3 x 433.1-588.1 mm; 12.3 kg)", "sources": ["https://digitalproduction.com/2025/08/21/eizo-cg3100x-the-new-gold-standard-for-colour-critical-work/"], "reason": "Framework and System76 make no monitors; EIZO is a dedicated monitor maker and the ColorEdge CG line is its flagship."},
+      "F4_apple": {"dual": "Apple Studio Display XDR (2026), 27-inch 5K: stand 622 W x 213 D x 478-584 H mm (24.5 x 8.4 x 18.8-23.0 in)", "sources": ["https://support.apple.com/en-ca/126323"], "fit": "622 mm on 610 mm centres: each monitor of a pair nudged 6 mm outward (recorded per device)."},
+      "F5_hp": {"single": "HP Z32k G3 (with stand 713.5 W x 217 D x 604.9 H mm, 9 kg)", "sources": ["https://media.distrelec.com/Web/Downloads/_t/ds/50U19AA_eng_tds.pdf", "https://hp.com/hk-en/products/monitors/product-details/product-specifications/2101244035"], "dual": "pending: HP Z27k G3 dimensions to source (F5 stations are dual)"},
+      "F6_asus": {"single": "ASUS ProArt PA32KCX 8K (with stand 727 W x 245 D x 601 H mm, est.)", "sources": ["https://www.asus.com/nz/displays-desktops/monitors/proart/proart-display-8k-pa32kcx/techspec/"], "dual": "pending: ASUS ProArt 27-inch flagship dimensions to source (F6 stations are dual)"}
+    },
+    "camera": {"pick": "Axis P3268-LV indoor dome (H 107 x dia 149 mm, 800 g; IEEE 802.3af/at Type 1 Class 3)", "sources": ["https://axis.com/dam/public/80/92/33/datasheet-axis-p3268-lv-dome-camera-en-US-463539.pdf"]},
+    "wireless_ap": {"pick": "Cisco Wireless CW9178I Wi-Fi 7 (251 x 251 x 51 mm, 1.87 kg; two PoE-in 10G mGig; 802.3bt Class 6 for full radios)", "sources": ["https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/cw9178i-dg.html"]},
+    "access_reader": {"pick": "HID Signo 40 wall-switch reader (121.4 x 80.0 x 19.6 mm; 12 VDC; OSDP RS-485 pigtail or terminal; single-gang mount)", "sources": ["https://www.bhphotovideo.com/c/product/1891018-REG/hid_40nks_03_018efq_signo_40_contactless_smartcard.html", "https://lsc.com.au/Documents/HID Signo Reader Datasheet.pdf"], "note": "Not PoE: wired back to its access controller."},
+    "door_position_switch": {"pick": "Interlogix/Sentrol 1078 recessed steel-door contact (contact dia 25 x 29 mm, magnet dia 25 x 40 mm, 13 mm gap)", "sources": ["https://lsc.com.au/Documents/1078-N_datasheet.pdf"], "registry": "proposed_not_registered: one per access-reader door"},
+    "pending_types": ["av_camera", "av_controller", "av_dsp", "av_microphone", "speaker", "ip_phone", "intercom", "access_controller", "access_switch", "patch_panel", "fiber_panel", "pdu", "rack_ups", "mfp", "network_display_decoder", "environment_sensor", "bas_controller", "fire_alarm_control_panel", "fire_detector", "fire_notification", "electrical_panel", "receptacle", "data_jack", "keyboard_and_mouse_per_line"]
+  }
+}
