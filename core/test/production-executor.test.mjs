@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { createProductionExecutor, loadExecutorConfig, resolveInProject, detectUnreal } from '../src/production/executor.mjs';
 import { normalizeShotRender, manifestHash, PRODUCTION_PROTOCOL, validateRenderOutput } from '../src/production/contract.mjs';
@@ -36,7 +37,7 @@ function job(manifestRaw, capability = 'production.render.unreal') {
 
 const FAKE_UE = { ok: true, name: 'unreal', version: '5.8.4', changelist: 58902052, supported: true, editor: '/ue/UnrealEditor', editor_cmd: '/ue/UnrealEditor-Cmd', plugins: { python: true, movie_render_pipeline: true } };
 
-function simulatedRunner(calls, { frames = 120, duration = 5 } = {}) {
+function simulatedRunner(calls, { frames = 120, duration = 5, writeReceipt = true } = {}) {
   return async (file, args, opts = {}) => {
     calls.push({ file: path.basename(file), args, env: opts.env || null });
     if (opts.logFile) fs.appendFileSync(opts.logFile, `${path.basename(file)} ${args.length} args\n`);
@@ -45,12 +46,14 @@ function simulatedRunner(calls, { frames = 120, duration = 5 } = {}) {
       fs.writeFileSync(path.join(jobFile.out, 'export.json'), JSON.stringify({ schema: 'mccluster-shot-export/1', ok: true, parts: [] }));
     } else if (file === FAKE_UE.editor_cmd) {
       const ue = JSON.parse(fs.readFileSync(opts.env.MCC_UNREAL_JOB, 'utf8'));
-      fs.writeFileSync(ue.result, JSON.stringify({ ok: true, map: '/Game/Shots/s31/T1/Map_s31', sequence: '/Game/Shots/s31/T1/LS_s31_T1', queue_manifest: path.join(path.dirname(ue.result), 'queue.utxt'), frame_pattern: 's31.%04d.png', frame_start_number: 0,
+      fs.writeFileSync(ue.result, JSON.stringify({ ok: true, map: '/Game/Shots/s31/T1/Map_s31', sequence: '/Game/Shots/s31/T1/LS_s31_T1', frame_pattern: 's31.%04d.png', frame_start_number: 0,
         checks: { scale: { pass: true }, framing: { pass: true }, phone_grip: { pass: true }, sequence_timing: { pass: true } } }));
       const shotDir = path.dirname(ue.frames_dir);
       globalThis.__framesDir = ue.frames_dir;
       void shotDir;
     } else if (file === FAKE_UE.editor) {
+      const mrq = JSON.parse(fs.readFileSync(opts.env.MCC_UNREAL_RENDER, 'utf8'));
+      if (writeReceipt) fs.writeFileSync(mrq.result, JSON.stringify({ ok: true }));
       for (let i = 0; i < frames; i += 1) fs.writeFileSync(path.join(globalThis.__framesDir, `s31.${String(i).padStart(4, '0')}.png`), 'png');
       opts.onLine?.('LogMovieRenderPipeline: [ 1 / 120 ]');
     } else if (path.basename(file) === 'ffmpeg') {
@@ -72,9 +75,11 @@ test('executor config: absolute project roots, production capabilities only', ()
 test('executor: paths stay inside the project, symlinks included', () => {
   const { dir, root } = sandbox();
   for (const bad of ['../outside.blend', '/etc/passwd', 'C:/Windows/x', 'blend\\x.blend', 'blend/../../x']) assert.throws(() => resolveInProject(root, bad), { code: 'PATH_REFUSED' }, bad);
-  fs.writeFileSync(path.join(dir, 'secret.txt'), 'x');
-  fs.symlinkSync(path.join(dir, 'secret.txt'), path.join(root, 'link.txt'));
-  assert.throws(() => resolveInProject(root, 'link.txt'), { code: 'PATH_REFUSED' });
+  const outside = path.join(dir, 'outside');
+  fs.mkdirSync(outside);
+  fs.writeFileSync(path.join(outside, 'secret.txt'), 'x');
+  fs.symlinkSync(outside, path.join(root, 'link'), process.platform === 'win32' ? 'junction' : 'dir');
+  assert.throws(() => resolveInProject(root, 'link/secret.txt'), { code: 'PATH_REFUSED' });
   assert.ok(resolveInProject(root, 'blend/proof_phone_call-s31-phone-v3.blend').endsWith('.blend'));
 });
 
@@ -123,7 +128,8 @@ test('executor (SIMULATED runner): Unreal flow exports, builds, renders through 
   // Every process is started with an argument list: no shell, no script text from the job.
   for (const c of calls) assert.ok(Array.isArray(c.args) && c.args.every((a) => typeof a === 'string'));
   assert.ok(calls[1].args.some((a) => a.startsWith('-ExecutePythonScript=') && a.endsWith(path.join('unreal', 'mcc_build_shot.py'))));
-  assert.ok(calls[2].args.includes('-game') && calls[2].args.some((a) => a.startsWith('-MoviePipelineConfig=')));
+  assert.ok(calls[2].args.some((a) => a.startsWith('-ExecCmds=py ') && a.includes('MCC_UNREAL_SCRIPT')));
+  assert.ok(calls[2].env.MCC_UNREAL_SCRIPT.endsWith(path.join('unreal', 'mcc_render_queue.py')));
   // Negative audio offset: the line starts 0.621 s after the first frame.
   const enc = calls[3].args;
   assert.ok(enc.join(' ').includes('adelay=621:all=1,apad'));
@@ -142,6 +148,8 @@ test('executor (SIMULATED runner): a short render is retryable, a wrong-length p
   const { root, tools, sha } = sandbox();
   const short = createProductionExecutor(loadExecutorConfig({ projects: { 'get-it-back': root }, capabilities: ['production.render.unreal'], tools }), { runner: simulatedRunner([], { frames: 80 }), detect: () => FAKE_UE });
   await assert.rejects(short.execute(job(s31Manifest({ source: { ...s31Manifest().source, master_sha256: sha } }))), (e) => e.code === 'RENDER_INCOMPLETE' && e.retryable === true);
+  const missing = createProductionExecutor(loadExecutorConfig({ projects: { 'get-it-back': root }, capabilities: ['production.render.unreal'], tools }), { runner: simulatedRunner([], { writeReceipt: false }), detect: () => FAKE_UE });
+  await assert.rejects(missing.execute(job(s31Manifest({ source: { ...s31Manifest().source, master_sha256: sha } }))), (e) => e.code === 'RENDER_INCOMPLETE' && /no completion receipt/.test(e.message));
   const long = createProductionExecutor(loadExecutorConfig({ projects: { 'get-it-back': root }, capabilities: ['production.render.unreal'], tools }), { runner: simulatedRunner([], { duration: 6.2 }), detect: () => FAKE_UE });
   const out = await long.execute(job(s31Manifest({ source: { ...s31Manifest().source, master_sha256: sha } })));
   assert.equal(out.ok, false);
@@ -150,7 +158,7 @@ test('executor (SIMULATED runner): a short render is retryable, a wrong-length p
 
 test('node manifests: Prime and Shiloh declare only production worker capabilities on loopback executors', async () => {
   const { validateCapabilityManifest, OWNED_ONLY_CAPABILITIES } = await import('../src/compute/protocol.mjs');
-  const here = path.dirname(new URL(import.meta.url).pathname);
+  const here = path.dirname(fileURLToPath(import.meta.url));
   for (const [file, expected] of [['prime-production.json', ['production.render.unreal', 'production.render.blender']], ['shiloh-production.json', ['production.facetrack.mediapipe', 'production.transcript.whisper']]]) {
     const raw = JSON.parse(fs.readFileSync(path.join(here, '..', 'node-manifests', file), 'utf8'));
     assert.equal(raw.labels.trust, 'owned');

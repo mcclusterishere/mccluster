@@ -319,9 +319,25 @@ export function createProductionExecutor(config, { runner = defaultRunner({ plat
     const build = readJson(buildResult);
     if (!build?.ok) throw new ExecutorError(`Unreal build step failed: ${build?.error || 'no result written'}`, { code: 'UNREAL_BUILD_FAILED', detail: build });
     setProgress(input.job_id, { step: 'render', detail: 'Movie Render Queue', frames_total: manifest.frames.count });
+    const renderInput = path.join(jobDir, 'unreal_render_input.json');
+    const renderResult = path.join(jobDir, 'unreal_render_result.json');
+    fsImpl.writeFileSync(renderInput, JSON.stringify({ map: build.map, sequence: build.sequence,
+      shot_id: manifest.shot_id, frames_dir: framesDir, result: renderResult,
+      width: manifest.resolution.width, height: manifest.resolution.height, fps: manifest.frames.fps }, null, 1));
+    // Keep the editor running until the asynchronous queue executor finishes.
+    // ExecutePythonScript exits too early; a transient .utxt may not survive the build process.
+    const renderScript = adapter('unreal/mcc_render_queue.py');
+    // Keep interpreter text constant. The trusted adapter path travels via the process environment,
+    // not via nested command-line quotes (which Unreal truncates on Windows when the path has spaces).
+    const launchQueue = "-ExecCmds=py exec(__import__('pathlib').Path(__import__('os').environ['MCC_UNREAL_SCRIPT']).read_bytes())";
+    fsImpl.rmSync(renderResult, { force: true });
     let rendered = 0;
-    await runner(engine.editor, [project.uproject, build.map, '-game', `-MoviePipelineConfig=${build.queue_manifest}`, '-windowed', `-ResX=${manifest.resolution.width}`, `-ResY=${manifest.resolution.height}`, '-log', '-unattended', '-nosplash', '-NoLoadingScreen', '-NoTextureStreaming', '-NoSound', `-abslog=${path.join(jobDir, 'unreal_render.log')}`],
-      { logFile: log, timeoutMs: config.timeouts.render, signal, onLine: (line) => { if (/MovieRenderPipeline.*Frame|LogMovieRenderPipeline.*\[\s*\d+\s*\//.test(line)) setProgress(input.job_id, { frames_done: ++rendered }); } });
+    await runner(engine.editor, [project.uproject, '-unattended', '-nosplash', '-NoLoadingScreen', '-NoSound',
+      launchQueue, '-stdout', '-FullStdOutLogOutput', '-abslog=' + path.join(jobDir, 'unreal_render.log')],
+      { env: { MCC_UNREAL_RENDER: renderInput, MCC_UNREAL_SCRIPT: renderScript }, logFile: log, timeoutMs: config.timeouts.render, signal,
+        onLine: (line) => { if (/MovieRenderPipeline.*Frame|LogMovieRenderPipeline.*\[\s*\d+\s*\//.test(line)) setProgress(input.job_id, { frames_done: Math.min(manifest.frames.count, ++rendered) }); } });
+    const render = readJson(renderResult);
+    if (render?.ok !== true) throw new ExecutorError('Movie Render Queue did not complete: ' + (render?.error || 'no completion receipt'), { code: 'RENDER_INCOMPLETE', retryable: true });
     const frames = fsImpl.readdirSync(framesDir).filter((f) => /\.(png|exr|jpg)$/i.test(f)).sort();
     if (frames.length !== manifest.frames.count) throw new ExecutorError(`Movie Render Queue wrote ${frames.length} of ${manifest.frames.count} frames`, { code: 'RENDER_INCOMPLETE', retryable: true });
     setProgress(input.job_id, { step: 'encode', detail: 'preview MP4' });

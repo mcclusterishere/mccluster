@@ -402,54 +402,11 @@ def main():
     checks["sequence_timing"] = {"pass": seq_ok, "detail": "Level Sequence runs frames %d-%d at %d/%d fps (manifest: %d frames at %d fps)" % (start, end, rate.numerator, rate.denominator, COUNT, FPS),
                                  "measured": {"frames": end - start, "fps": rate.numerator / max(1, rate.denominator)}}
 
-    # ---- save, then the Movie Render Queue manifest ----
     unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
     sub(unreal.LevelEditorSubsystem).save_current_level()
 
-    queue_sub = sub(unreal.MoviePipelineQueueSubsystem)
-    queue = queue_sub.get_queue()
-    queue.delete_all_jobs()
-    job = queue.allocate_new_job(unreal.MoviePipelineExecutorJob)
-    job.set_editor_property("job_name", "%s_T%03d" % (SHOT, TAKE))
-    job.set_editor_property("sequence", unreal.SoftObjectPath(seq.get_path_name()))
-    world = unreal.EditorLevelLibrary.get_editor_world() if hasattr(unreal, "EditorLevelLibrary") else sub(unreal.UnrealEditorSubsystem).get_editor_world()
-    job.set_editor_property("map", unreal.SoftObjectPath(world.get_path_name()))
-    config = job.get_configuration()
-    out = config.find_or_add_setting_by_class(unreal.MoviePipelineOutputSetting)
-    out.set_editor_property("output_directory", unreal.DirectoryPath(JOB["frames_dir"].replace("\\", "/")))
-    out.set_editor_property("file_name_format", SHOT + ".{frame_number}")
-    out.set_editor_property("output_resolution", unreal.IntPoint(int(M["resolution"]["width"]), int(M["resolution"]["height"])))
-    out.set_editor_property("zero_pad_frame_numbers", 4)
-    out.set_editor_property("override_existing_output", True)
-    try:
-        out.set_editor_property("use_custom_frame_rate", True)
-        out.set_editor_property("output_frame_rate", unreal.FrameRate(FPS, 1))
-    except Exception:
-        pass
-    config.find_or_add_setting_by_class(first("MoviePipelineDeferredPassBase"))
-    config.find_or_add_setting_by_class(first("MoviePipelineImageSequenceOutput_PNG"))
-    try:
-        config.find_or_add_setting_by_class(unreal.MoviePipelineGameOverrideSetting)
-    except Exception:
-        pass
-    aa = config.find_or_add_setting_by_class(unreal.MoviePipelineAntiAliasingSetting)
-    aa.set_editor_property("spatial_sample_count", 1)
-    aa.set_editor_property("temporal_sample_count", 1)
-    saved = unreal.MoviePipelineEditorLibrary.save_queue_to_manifest_file(queue)
-    manifest_path = None
-    for item in (saved if isinstance(saved, (tuple, list)) else [saved]):
-        if isinstance(item, str) and item.endswith(".utxt"):
-            manifest_path = item
-    if not manifest_path:
-        manifest_path = os.path.join(unreal.Paths.project_saved_dir(), "MovieRenderPipeline", "QueueManifest.utxt")
-    if not os.path.isabs(manifest_path):
-        abs_candidate = os.path.join(unreal.Paths.project_saved_dir(), manifest_path) if not manifest_path.startswith("MovieRenderPipeline") else os.path.join(unreal.Paths.project_saved_dir(), manifest_path)
-        if os.path.exists(abs_candidate):
-            manifest_path = abs_candidate
-    say("queue manifest", manifest_path)
-
     ok = all(c["pass"] for k, c in checks.items() if k in ("scale", "sequence_timing"))
-    write({"ok": ok, "map": map_path, "sequence": seq.get_path_name(), "queue_manifest": manifest_path,
+    write({"ok": ok, "map": map_path, "sequence": seq.get_path_name(),
            "frame_pattern": SHOT + ".%04d.png", "frame_start_number": 0, "checks": checks,
            "error": None if ok else "scale or sequence timing failed: build is not trustworthy",
            "elapsed_s": round(time.time() - started, 1)})
