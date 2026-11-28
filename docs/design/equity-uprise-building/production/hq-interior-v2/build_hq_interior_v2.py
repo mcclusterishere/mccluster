@@ -447,6 +447,17 @@ DEVICE_MASTERS = {}
 DEVICE_UPFIT_LOG = []
 DEVICE_MASTERS.update(DV.build_device_masters(KITC, PROD / "electronics" / "manufacturer-model-references-v1.json",
                                               HERE / "device-flagship-configs-v1.json"))
+# Owner 2026-11-28: vendor-specific monitors and building electronics (eu_hq_electronics.py, device-vendor-register-v1.json)
+import eu_hq_electronics as EL  # noqa: E402
+_REG = json.loads((HERE / "device-vendor-register-v1.json").read_text())
+EL_MASTERS, EL_INFO = EL.build_masters(KITC, _REG)
+_rk, _ri = EL.build_rack_master(KITC, _REG)
+EL_MASTERS["apc-netshelter-sx-ar3100"], EL_INFO["apc-netshelter-sx-ar3100"] = _rk, _ri
+EL_COMPS = json.loads((PROD / "electronics" / "generated" / "equity-uprise-device-components-v1.json").read_text())["devices"]
+EL_CONN = EL.Conn(PROD / "electronics" / "generated" / "equity-uprise-electronics-connections-v1.json",
+                  PROD / "electronics" / "generated" / "equity-uprise-electronics-manifest-v1.json")
+MONITOR_UPFIT_LOG = []
+EL_LOG = {}
 layer_coll(KITC).exclude = True
 
 
@@ -889,6 +900,51 @@ def place_devices(f, C, merge):
                 e["eu_moved"] = "moved with its relocated station " + st
             C["equipment"].objects.link(e)
             continue
+        if b and b["asset_type"] == "monitor":
+            # Owner 2026-11-28: the floor line's flagship display (or a monitor maker's, where the computer maker
+            # makes none), at the authored binding; a pair wider than its 610 mm centres is nudged apart.
+            key = EL.MONITOR_STATION_OVERRIDE.get(st) or EL.MONITOR_BY_LEVEL[f]
+            spec = EL.MONITORS[key]
+            ox, oy = b["origin_xy_ft"]
+            pair = [v for k_, v in binds.items() if v["asset_type"] == "monitor" and v["station_id"] == st and k_ != aid]
+            nudge_mm = 0.0
+            if pair and spec["W"] > 610.0:
+                px, py = pair[0]["origin_xy_ft"]
+                dv = Vector((ox - px, oy - py))
+                if dv.length > 1e-6:
+                    nudge_mm = (spec["W"] - 610.0) / 2 + 0.5
+                    dv = dv.normalized() * nudge_mm / 304.8
+                    ox, oy = ox + dv.x, oy + dv.y
+            M_ = (Matrix.Translation((ox * FT, oy * FT, (FFE[f] + b["support_top_aff_ft"]) * FT))
+                  @ Matrix.Rotation(math.radians(b["yaw_degrees"]), 4, "Z"))
+            if R_:
+                M_ = R_ @ M_
+            ch = next((o for o in obs if o.type == "MESH" and "::" not in o.name.split(".")[0]), None)
+            off = None
+            if ch is not None:
+                ws = [((R_ @ ch.matrix_world) if R_ else ch.matrix_world) @ Vector(v) for v in ch.bound_box]
+                cxy = Vector(((min(w.x for w in ws) + max(w.x for w in ws)) / 2, (min(w.y for w in ws) + max(w.y for w in ws)) / 2))
+                off = round((cxy - M_.translation.xy).length / FT, 3)
+            MONITOR_UPFIT_LOG.append({"device": aid, "station": st, "model": key, "pair_nudge_mm": round(nudge_mm, 2),
+                                      "proxy_centre_offset_ft": off, "support_top_aff_ft": b["support_top_aff_ft"]})
+            e = bpy.data.objects.new(f"F{f:02d}_DEV_{aid}", None)
+            e.instance_type = "COLLECTION"
+            e.instance_collection = EL_MASTERS[key]
+            e.empty_display_size = 0.15
+            e.matrix_world = M_
+            e["eu_source"] = "vendor monitor upfit (eu_hq_electronics.py) at the authored device binding"
+            e["eu_device_id"] = aid
+            e["eu_station_id"] = st
+            e["eu_vendor_key"] = key
+            e["eu_vendor_model"] = spec["name"]
+            e["eu_stand_position"] = spec["note"]
+            e["eu_pair_nudge_mm"] = round(nudge_mm, 2)
+            rec, _n = EL_CONN.record(aid)
+            e["eu_connections"] = json.dumps(rec)
+            if R_:
+                e["eu_moved"] = "moved with its relocated station " + st
+            C["equipment"].objects.link(e)
+            continue
         for o in obs:
             if o.type != "MESH":
                 continue
@@ -1322,7 +1378,7 @@ def brand_slots(f, C):
 def ceiling_lights(f, C):
     if f == 7:
         return
-    pts = [(x, y) for x in (9, 21, 33, 45, 66) for y in (8, 20, 32, 44)] + [(30, 57), (45, 57), (66, 30), (57, 26)]
+    pts = [(x, y) for x in (9, 21, 33, 45, 66) for y in (8, 20, 32, 44)] + [(30, 57), (45, 57), (66, 30), (57, 26), (45, 61.0)]  # last: IT room panel in front of the IDF rack
     for i, (x, y) in enumerate(pts):
         if 53.5 <= x <= 62.5 and 33.5 <= y <= 44.5:
             continue
@@ -1333,6 +1389,15 @@ def ceiling_lights(f, C):
         o = bpy.data.objects.new(f"F{f:02d}_CeilingPanel_{i:02d}", ld)
         o.location = (x * FT, y * FT, (FFE[f] + 10.2) * FT)
         C["lighting"].objects.link(o)
+
+
+EL_CLOSEUPS = {
+    1: [("RECEPTION", (38.6, 50.5, 5.3), (36.1, 45.6, 4.2), 28), ("JOURNEY_AV", (34.5, 46.5, 5.6), (31.35, 53.0, 6.6), 24)],
+    4: [("RACK", (45.9, 60.5, 5.5), (45.0, 63.4, 4.5), 14), ("DESK", (57.6, 6.4, 5.0), (56.0, 1.6, 3.3), 26)],
+    5: [("CARREL", (37.4, 7.6, 5.1), (35.7, 3.4, 3.3), 26)],
+    6: [("HELEN", (66.4, 6.6, 5.0), (65.1, 11.0, 3.4), 24), ("PREP_DESKS", (64.0, 29.5, 5.6), (69.0, 41.0, 3.4), 24)],
+    7: [("HEADHOUSE_DOOR", (63.6, 49.2, 5.4), (62.4, 54.0, 6.7), 24)],
+}
 
 
 def cameras(f, C):
@@ -1360,6 +1425,11 @@ def cameras(f, C):
     cam(f"CAM_F{f:02d}_EYE", (36 * FT, 28 * FT, cz * FT + 1.65), (math.radians(90), 0, 0), lens=18)
     # board-matching axonometric (south, elevated) for side-by-side review with the approved image
     cam(f"CAM_F{f:02d}_BOARD", (36 * FT, -34 * FT, (cz + 62) * FT), (math.radians(47), 0, 0), lens=30)
+    # in-room close-ups of the vendor electronics upfit (owner, 2026-11-28)
+    for nm, frm, to, lens in EL_CLOSEUPS.get(f, ()):
+        _l, _t = Vector((frm[0], frm[1], cz + frm[2])) * FT, Vector((to[0], to[1], cz + to[2])) * FT
+        _c = cam(f"CAM_F{f:02d}_EL_{nm}", tuple(_l), (0, 0, 0), lens=lens)
+        _c.rotation_euler = (_t - _l).to_track_quat("-Z", "Y").to_euler()
     if f == 6:
         _gc = Vector((55.0, 12.0, cz + HALO_CENTER_AFF)) * FT
         _cl = Vector((42.4, 20.6, cz + 5.8)) * FT
@@ -1416,6 +1486,9 @@ for f in range(1, 8):
     brand_slots(f, C)
     ceiling_lights(f, C)
     cameras(f, C)
+    _hid = coll(f"F{f:02d}_Superseded_by_vendor_electronics", SRC)
+    EL_LOG[f] = EL.place_floor(f, FFE[f], C, EL_MASTERS, EL_INFO, EL_COMPS, EL_CONN, _hid, EL_MASTERS["apc-netshelter-sx-ar3100"])
+    print("ELECTRONICS", f, EL_LOG[f]["placed"], "unplaced", len(EL_LOG[f]["unplaced"]))
     REPORT["floors"][f] = {"collection": fname, "ffe_ft": FFE[f], "builder_objects_by_bucket": counts,
                            "placed_rows": len(placed)}
     if merge:
@@ -1489,6 +1562,13 @@ if out.exists() and out.read_bytes()[:7] == b"BLENDER" and "--overwrite-own" not
 REPORT["device_upfit"] = {"owner": "2026-11-28 flagship upfit", "replaced_workstations": len(DEVICE_UPFIT_LOG),
                           "max_proxy_centre_offset_ft": max([d["proxy_centre_offset_ft"] for d in DEVICE_UPFIT_LOG] or [0]),
                           "devices": DEVICE_UPFIT_LOG}
+REPORT["monitor_upfit"] = {"owner": "2026-11-28 vendor monitors", "replaced_monitors": len(MONITOR_UPFIT_LOG),
+                           "devices": MONITOR_UPFIT_LOG}
+REPORT["electronics_upfit"] = {"owner": "2026-11-28 vendor-specific building electronics",
+                               "placed": sum(v["placed"] for v in EL_LOG.values()),
+                               "unplaced": {k: v for f_ in EL_LOG.values() for k, v in f_["unplaced"].items()},
+                               "door_contacts": sum(1 for f_ in EL_LOG.values() for x in f_["door_contacts"] if x.get("contact")),
+                               "floors": EL_LOG}
 scene["eu_build"] = json.dumps({k: v for k, v in REPORT.items() if k != "floors"})
 bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
 (out.parent / (out.stem + "-build-report.json")).write_text(json.dumps(REPORT, indent=2, sort_keys=True))

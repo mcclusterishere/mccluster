@@ -21,12 +21,12 @@
     {
       "check": "every kit instance resolves to its master",
       "passed": true,
-      "detail": "419 instances, broken=[]"
+      "detail": "1098 instances, broken=[]"
     },
     {
       "check": "repeated assets are instanced (no duplicated kit meshes)",
       "passed": true,
-      "detail": "79 masters, 419 instances, mean reuse 6.0x"
+      "detail": "114 masters, 1098 instances, mean reuse 10.6x"
     },
     {
       "check": "F01 has separate collections ('Shell', 'ArchFinishes', 'Furniture', 'Equipment', 'Lighting', 'Cameras', 'Interaction_and_Anchors')",
@@ -45,10 +45,12 @@
       "check": "F01 top + eye cameras",
       "passed": true,
       "detail": [
-        "CAM_F01_EYE",
-        "CAM_F01_ENTRY",
+        "CAM_F01_BOARD",
+        "CAM_F01_EL_JOURNEY_AV",
         "CAM_F01_TOP",
-        "CAM_F01_BOARD"
+        "CAM_F01_EYE",
+        "CAM_F01_EL_RECEPTION",
+        "CAM_F01_ENTRY"
       ]
     },
     {
@@ -68,9 +70,9 @@
       "check": "F02 top + eye cameras",
       "passed": true,
       "detail": [
-        "CAM_F02_EYE",
+        "CAM_F02_BOARD",
         "CAM_F02_TOP",
-        "CAM_F02_BOARD"
+        "CAM_F02_EYE"
       ]
     },
     {
@@ -90,9 +92,9 @@
       "check": "F03 top + eye cameras",
       "passed": true,
       "detail": [
+        "CAM_F03_EYE",
         "CAM_F03_TOP",
-        "CAM_F03_BOARD",
-        "CAM_F03_EYE"
+        "CAM_F03_BOARD"
       ]
     },
     {
@@ -112,8 +114,10 @@
       "check": "F04 top + eye cameras",
       "passed": true,
       "detail": [
+        "CAM_F04_EL_DESK",
         "CAM_F04_BOARD",
         "CAM_F04_TOP",
+        "CAM_F04_EL_RACK",
         "CAM_F04_EYE"
       ]
     },
@@ -134,9 +138,10 @@
       "check": "F05 top + eye cameras",
       "passed": true,
       "detail": [
-        "CAM_F05_EYE",
         "CAM_F05_BOARD",
-        "CAM_F05_TOP"
+        "CAM_F05_EL_CARREL",
+        "CAM_F05_TOP",
+        "CAM_F05_EYE"
       ]
     },
     {
@@ -156,11 +161,13 @@
       "check": "F06 top + eye cameras",
       "passed": true,
       "detail": [
-        "CAM_F06_TOP",
-        "CAM_F06_HALO_SUITE",
-        "CAM_F06_HALO_CLOSE",
         "CAM_F06_BOARD",
-        "CAM_F06_EYE"
+        "CAM_F06_TOP",
+        "CAM_F06_EYE",
+        "CAM_F06_EL_HELEN",
+        "CAM_F06_EL_PREP_DESKS",
+        "CAM_F06_HALO_CLOSE",
+        "CAM_F06_HALO_SUITE"
       ]
     },
     {
@@ -180,9 +187,10 @@
       "check": "F07 top + eye cameras",
       "passed": true,
       "detail": [
-        "CAM_F07_TOP",
         "CAM_F07_EYE",
-        "CAM_F07_BOARD"
+        "CAM_F07_BOARD",
+        "CAM_F07_TOP",
+        "CAM_F07_EL_HEADHOUSE_DOOR"
       ]
     },
     {
@@ -201,7 +209,14 @@
         "SRC_F04_builder_v2_before",
         "SRC_F05_builder_v2_before",
         "SRC_F06_builder_v2_before",
-        "SRC_F07_builder_v2_before"
+        "SRC_F07_builder_v2_before",
+        "F01_Superseded_by_vendor_electronics",
+        "F02_Superseded_by_vendor_electronics",
+        "F03_Superseded_by_vendor_electronics",
+        "F04_Superseded_by_vendor_electronics",
+        "F05_Superseded_by_vendor_electronics",
+        "F06_Superseded_by_vendor_electronics",
+        "F07_Superseded_by_vendor_electronics"
       ]
     },
     {
@@ -517,21 +532,21 @@
       ]
     },
     {
-      "check": "Halo centre on plan (55,12); owner size 1.66x (r 3.735 ft), floating midway between floor and the 11 ft ceiling",
+      "check": "Halo centre on plan (55,12); size per owner 1.66x (r 3.735 ft), centre 9.0 ft AFF, top below the 13.0 ft deck underside",
       "passed": true,
       "detail": {
         "centre_ft": [
           55.0,
           12.0,
-          5.5
+          9.0
         ],
         "radius_ft": 3.735,
-        "underside_aff_ft": 1.77,
-        "top_aff_ft": 9.23
+        "underside_aff_ft": 5.27,
+        "top_aff_ft": 12.73
       }
     },
     {
-      "check": "Halo floats: no plinth, pedestal, rod or canopy touches it",
+      "check": "Halo is suspended: no plinth/pedestal under the sphere",
       "passed": true,
       "detail": []
     },
@@ -911,10 +926,66 @@
         "kept": 219,
         "superseded": 67
       }
+    },
+    {
+      "check": "electronics: every vendor master matches its datasheet envelope (<= 1 mm) and cites a source",
+      "passed": true,
+      "detail": {
+        "masters": 35,
+        "mismatch": [],
+        "no_source": []
+      }
+    },
+    {
+      "check": "electronics: every kept F1-F6 monitor is its floor line's vendor display; no pair overlaps on its 610 mm centres",
+      "passed": true,
+      "detail": {
+        "monitors": 50,
+        "bindings": 54,
+        "dropped_with_support": 4,
+        "missing": [],
+        "wrong_model": [],
+        "pair_overlaps": []
+      }
+    },
+    {
+      "check": "electronics: every registered F1-L7 device is placed with its connection record or reported unplaced with a reason",
+      "passed": true,
+      "detail": {
+        "registered": 625,
+        "placed": 619,
+        "unplaced_with_reason": 6,
+        "silent_omissions": [],
+        "placed_but_unbound": []
+      }
+    },
+    {
+      "check": "electronics: no device cuts into a wall, core or stair (coplanar contact <= 12 mm), and no two devices overlap",
+      "passed": true,
+      "detail": {
+        "wall_cuts": [],
+        "device_overlaps": []
+      }
+    },
+    {
+      "check": "electronics: every access reader at a door has a Sentrol 1078 contact and magnet (proposed_not_registered)",
+      "passed": true,
+      "detail": {
+        "contacts": 2,
+        "magnets": 2,
+        "readers_without_door": [
+          "F1-SEC-READER-01",
+          "F2-SEC-READER-01",
+          "F3-SEC-READER-01",
+          "F4-SEC-READER-01",
+          "F5-SEC-READER-01",
+          "F6-SEC-READER-01"
+        ]
+      }
     }
   ],
   "notes": [
-    "Halo Globe 1.66x and free-floating by the owner (2026-11-28): centre 5.5 ft AFF, sphere 1.77-9.24 ft; it is an obstacle at body height and the floor inlay (r + 1 ft) marks the keep-out zone."
+    "Halo Globe enlarged 1.66x by the owner (2026-11-28): underside about 5.3 ft AFF, below door headroom; the floor inlay (r + 1 ft) marks the keep-out zone."
   ],
   "anchor_deviations": [
     {
@@ -955,6 +1026,20 @@
       "kept": 37,
       "clashes": []
     }
+  },
+  "electronics": {
+    "masters": 35,
+    "monitors": 50,
+    "devices_placed": 629,
+    "unplaced": {
+      "F2-AV-CAM-01": "every wall candidate collides with existing geometry or another device",
+      "F2-AV-CAM-02": "every wall candidate collides with existing geometry or another device",
+      "L7-NET-WAP-01": "no wall within 6 ft of the registry point",
+      "L7-NET-WAP-SPARE-JACK-01": "no wall within 6 ft of the registry point",
+      "F7-ECOSYSTEM-DISPLAY-01::AV-DECODER": "no wall within 6 ft of the registry point",
+      "L7-NET-WAP-01::DATA-JACK": "no wall within 6 ft of the registry point"
+    },
+    "door_contacts": 2
   },
   "stack": {
     "1": {
@@ -1230,7 +1315,7 @@
     "7": []
   },
   "summary": {
-    "passed": 81,
-    "total": 81
+    "passed": 86,
+    "total": 86
   }
 }

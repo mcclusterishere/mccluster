@@ -212,6 +212,4050 @@
     "owner": "2026-11-28 flagship upfit",
     "replaced_workstations": 29
   },
+  "electronics_upfit": {
+    "door_contacts": 2,
+    "floors": {
+      "1": {
+        "by_type": {
+          "access_controller": 1,
+          "access_reader": 1,
+          "access_switch": 1,
+          "av_camera": 1,
+          "av_controller": 1,
+          "av_dsp": 1,
+          "av_microphone": 2,
+          "bas_controller": 1,
+          "camera": 2,
+          "data_jack": 27,
+          "electrical_panel": 2,
+          "environment_sensor": 4,
+          "fiber_panel": 1,
+          "fire_detector": 4,
+          "fire_notification": 2,
+          "intercom": 1,
+          "ip_phone": 3,
+          "mfp": 1,
+          "network_display_decoder": 7,
+          "patch_panel": 1,
+          "pdu": 2,
+          "rack_ups": 1,
+          "receptacle": 25,
+          "speaker": 2,
+          "wap_spare_jack": 2,
+          "wireless_ap": 2
+        },
+        "connections_bound": 97,
+        "devices": {
+          "F1-AV-CAM-01": {
+            "connections": 2,
+            "model": "qsys-ptz-12x72",
+            "mount": "F01_FeatureWall_backer",
+            "slide_mm": -1080
+          },
+          "F1-AV-CAM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F01_FeatureWall_backer (beside its device)",
+            "slide_mm": 0
+          },
+          "F1-AV-CTRL-01": {
+            "connections": 4,
+            "model": "crestron-cp4n",
+            "mount": "rack U30"
+          },
+          "F1-AV-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-AV-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-AV-DSP-01": {
+            "connections": 6,
+            "model": "qsys-core-110f",
+            "mount": "rack U29"
+          },
+          "F1-AV-DSP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F01_it_divider_1",
+            "slide_mm": 360
+          },
+          "F1-AV-DSP-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F01_it_divider_1",
+            "slide_mm": 480
+          },
+          "F1-AV-MIC-01": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F1-AV-MIC-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F1-AV-MIC-02": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F1-AV-MIC-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F1-AV-SPKR-01": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F1-AV-SPKR-02": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F1-BAS-CTRL-01": {
+            "connections": 12,
+            "model": "siemens-pxc5-e003-in-enclosure",
+            "mount": "F01_it_divider_1",
+            "slide_mm": 0
+          },
+          "F1-BAS-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F01_it_divider_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F1-BAS-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F01_it_divider_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F1-BAS-ENV-01": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F01_entry_frame_36_inner",
+            "slide_mm": 0
+          },
+          "F1-BAS-ENV-02": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F01_west_exterior_wall_0",
+            "slide_mm": 0
+          },
+          "F1-BAS-ENV-03": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F01_intake_west_1",
+            "slide_mm": 0
+          },
+          "F1-BAS-ENV-04": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F01_support_south_2",
+            "slide_mm": 0
+          },
+          "F1-DIRECTORY-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-ELEC-PANEL-E-01": {
+            "connections": 4,
+            "model": "square-d-nq-mh62",
+            "mount": "F01_service_divider_1",
+            "slide_mm": 0
+          },
+          "F1-ELEC-PANEL-N-01": {
+            "connections": 23,
+            "model": "square-d-nq-mh62",
+            "mount": "F01_service_divider_1",
+            "slide_mm": -540
+          },
+          "F1-FIRE-DET-01": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F1-FIRE-DET-02": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F1-FIRE-DET-03": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F1-FIRE-DET-04": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F1-FIRE-STROBE-01": {
+            "connections": 1,
+            "model": "system-sensor-l-series-sps-wall",
+            "mount": "F01_FeatureWall_backer",
+            "slide_mm": -1140
+          },
+          "F1-FIRE-STROBE-02": {
+            "connections": 1,
+            "model": "system-sensor-l-series-sps-wall",
+            "mount": "F01_FeatureWall_slat_026",
+            "slide_mm": 0
+          },
+          "F1-ICT-RACK-PDU-A": {
+            "connections": 2,
+            "model": "apc-ap8841",
+            "mount": "rack rear vertical channel"
+          },
+          "F1-ICT-RACK-PDU-B": {
+            "connections": 1,
+            "model": "apc-ap8841",
+            "mount": "rack rear vertical channel"
+          },
+          "F1-ICT-RACK-UPS-01": {
+            "connections": 4,
+            "model": "apc-srt3000rmxla",
+            "mount": "rack U1"
+          },
+          "F1-ICT-RACK-UPS-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F01_it_divider_1",
+            "slide_mm": -480
+          },
+          "F1-INTAKE-DISPLAY-01::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F01_FeatureWall_backer",
+            "slide_mm": 0
+          },
+          "F1-INTAKE-DISPLAY-01::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F01_FeatureWall_slat_045",
+            "slide_mm": 0
+          },
+          "F1-INTAKE-DISPLAY-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F01_FeatureWall_slat_046",
+            "slide_mm": 0
+          },
+          "F1-JOURNEY-DISPLAY-01::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F01_FeatureWall_backer",
+            "slide_mm": -540
+          },
+          "F1-JOURNEY-DISPLAY-01::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F01_FeatureWall_slat_009",
+            "slide_mm": 0
+          },
+          "F1-JOURNEY-DISPLAY-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F01_FeatureWall_slat_010",
+            "slide_mm": 0
+          },
+          "F1-JOURNEY-DISPLAY-02::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F01_FeatureWall_slat_022",
+            "slide_mm": 720
+          },
+          "F1-JOURNEY-DISPLAY-02::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F01_FeatureWall_backer",
+            "slide_mm": 0
+          },
+          "F1-JOURNEY-DISPLAY-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F01_FeatureWall_slat_023",
+            "slide_mm": 0
+          },
+          "F1-JOURNEY-DISPLAY-03::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F01_FeatureWall_slat_035",
+            "slide_mm": 0
+          },
+          "F1-JOURNEY-DISPLAY-03::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F01_FeatureWall_slat_034",
+            "slide_mm": 0
+          },
+          "F1-JOURNEY-DISPLAY-03::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F01_FeatureWall_slat_035",
+            "slide_mm": 0
+          },
+          "F1-JOURNEY-DISPLAY-04::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F01_FeatureWall_backer",
+            "slide_mm": 300
+          },
+          "F1-JOURNEY-DISPLAY-04::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F01_FeatureWall_slat_045",
+            "slide_mm": -120
+          },
+          "F1-JOURNEY-DISPLAY-04::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F01_FeatureWall_slat_046",
+            "slide_mm": 120
+          },
+          "F1-LOUNGE-DISPLAY-01::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F01_FeatureWall_backer",
+            "slide_mm": 0
+          },
+          "F1-LOUNGE-DISPLAY-01::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F01_FeatureWall_slat_009",
+            "slide_mm": -120
+          },
+          "F1-LOUNGE-DISPLAY-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F01_FeatureWall_slat_010",
+            "slide_mm": 120
+          },
+          "F1-NET-ACCESS-SW-01": {
+            "connections": 34,
+            "model": "cisco-c9300x-48hx",
+            "mount": "rack U38"
+          },
+          "F1-NET-FIBER-PANEL-01": {
+            "connections": 0,
+            "model": "corning-edge8-01u",
+            "mount": "rack U41"
+          },
+          "F1-NET-PATCH-PANEL-01": {
+            "connections": 64,
+            "model": "panduit-cp48bly",
+            "mount": "rack U39"
+          },
+          "F1-NET-WAP-01": {
+            "connections": 2,
+            "model": "cisco-cw9178i",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F1-NET-WAP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F1-NET-WAP-02": {
+            "connections": 2,
+            "model": "cisco-cw9178i",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F1-NET-WAP-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F1-NET-WAP-SPARE-JACK-01": {
+            "connections": 1,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F1-NET-WAP-SPARE-JACK-02": {
+            "connections": 1,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F1-PASSPORT-KIOSK-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-PASSPORT-KIOSK-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-PASSPORT-KIOSK-03::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-PRINT-MFP-01": {
+            "connections": 4,
+            "model": "hp-clj-enterprise-flow-mfp-5800zf",
+            "mount": "floor slab",
+            "slide_mm": 0
+          },
+          "F1-PRINT-MFP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-PRINT-MFP-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-RECEPTION-MONITOR-01::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F01_FeatureWall_slat_024",
+            "slide_mm": 0
+          },
+          "F1-RECEPTION-MONITOR-01::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-RECEPTION-MONITOR-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-SEC-ACCESS-CTRL-01": {
+            "connections": 5,
+            "model": "hid-mercury-mp4502-in-enclosure",
+            "mount": "F01_it_divider_1",
+            "slide_mm": 420
+          },
+          "F1-SEC-ACCESS-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F01_it_divider_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F1-SEC-ACCESS-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F01_it_divider_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F1-SEC-CAM-01": {
+            "connections": 2,
+            "model": "axis-p3268-lv",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F1-SEC-CAM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F1-SEC-CAM-02": {
+            "connections": 2,
+            "model": "axis-p3268-lv",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F1-SEC-CAM-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F1-SEC-INTERCOM-01": {
+            "connections": 2,
+            "model": "axis-a8207-ve-mk2",
+            "mount": "F01_east_exterior_wall_0",
+            "slide_mm": 0
+          },
+          "F1-SEC-INTERCOM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F01_east_exterior_wall_0 (beside its device)",
+            "slide_mm": 0
+          },
+          "F1-SEC-READER-01": {
+            "connections": 1,
+            "model": "hid-signo-40",
+            "mount": "F01_east_exterior_wall_0",
+            "slide_mm": 60
+          },
+          "F1-USER-MON-01-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-USER-MON-02-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-USER-MON-03-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-USER-MON-04-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F01_intake_north_1",
+            "slide_mm": 0
+          },
+          "F1-USER-WS-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-USER-WS-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-USER-WS-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-USER-WS-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-USER-WS-03::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-USER-WS-03::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-USER-WS-04::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F01_intake_west_1",
+            "slide_mm": 0
+          },
+          "F1-USER-WS-04::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F01_intake_north_1",
+            "slide_mm": 0
+          },
+          "F1-VOICE-PHONE-01": {
+            "connections": 2,
+            "model": "cisco-desk-phone-9871",
+            "mount": "floor slab",
+            "slide_mm": 0
+          },
+          "F1-VOICE-PHONE-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-VOICE-PHONE-02": {
+            "connections": 2,
+            "model": "cisco-desk-phone-9871",
+            "mount": "floor slab",
+            "slide_mm": 0
+          },
+          "F1-VOICE-PHONE-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F1-VOICE-PHONE-03": {
+            "connections": 2,
+            "model": "cisco-desk-phone-9871",
+            "mount": "F01_F1-PASSPORT-TABLE-02::MEETING_TABLE_7x3.5",
+            "slide_mm": 0
+          },
+          "F1-VOICE-PHONE-03::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          }
+        },
+        "door_contacts": [
+          {
+            "reader": "F1-SEC-READER-01",
+            "status": "no door leaf within 6 ft"
+          }
+        ],
+        "placed": 98,
+        "rack": {
+          "centre_x_ft": 45.0,
+          "front_y_ft": 64.0,
+          "model": "APC NetShelter SX AR3100",
+          "registry_data_rack_ft": [
+            45.0,
+            62.8
+          ]
+        },
+        "superseded_proxies": [],
+        "unplaced": {}
+      },
+      "2": {
+        "by_type": {
+          "access_controller": 1,
+          "access_reader": 1,
+          "access_switch": 1,
+          "av_controller": 1,
+          "av_dsp": 1,
+          "av_microphone": 4,
+          "bas_controller": 1,
+          "camera": 2,
+          "data_jack": 20,
+          "electrical_panel": 2,
+          "environment_sensor": 4,
+          "fiber_panel": 1,
+          "fire_detector": 4,
+          "fire_notification": 2,
+          "intercom": 1,
+          "ip_phone": 2,
+          "mfp": 1,
+          "patch_panel": 1,
+          "pdu": 2,
+          "rack_ups": 1,
+          "receptacle": 12,
+          "speaker": 4,
+          "wap_spare_jack": 2,
+          "wireless_ap": 2
+        },
+        "connections_bound": 72,
+        "devices": {
+          "F2-AV-CAM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F02_FeatureWall_slat_012",
+            "slide_mm": 0
+          },
+          "F2-AV-CAM-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F02_FeatureWall_backer",
+            "slide_mm": 0
+          },
+          "F2-AV-CTRL-01": {
+            "connections": 4,
+            "model": "crestron-cp4n",
+            "mount": "rack U30"
+          },
+          "F2-AV-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F2-AV-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F2-AV-DSP-01": {
+            "connections": 8,
+            "model": "qsys-core-110f",
+            "mount": "rack U29"
+          },
+          "F2-AV-DSP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F02_storage_div_1",
+            "slide_mm": 360
+          },
+          "F2-AV-DSP-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F02_storage_div_1",
+            "slide_mm": 480
+          },
+          "F2-AV-MIC-01": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F2-AV-MIC-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F2-AV-MIC-02": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F2-AV-MIC-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F2-AV-MIC-03": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F2-AV-MIC-03::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F2-AV-MIC-04": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F2-AV-MIC-04::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F2-AV-SPKR-01": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F2-AV-SPKR-02": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F2-AV-SPKR-03": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F2-AV-SPKR-04": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F2-BAS-CTRL-01": {
+            "connections": 12,
+            "model": "siemens-pxc5-e003-in-enclosure",
+            "mount": "F02_storage_div_1",
+            "slide_mm": 0
+          },
+          "F2-BAS-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F02_storage_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F2-BAS-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F02_storage_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F2-BAS-ENV-01": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F02_FeatureWall_backer",
+            "slide_mm": 0
+          },
+          "F2-BAS-ENV-02": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F02_west_wall",
+            "slide_mm": 0
+          },
+          "F2-BAS-ENV-03": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F02_east_wall",
+            "slide_mm": 0
+          },
+          "F2-BAS-ENV-04": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F02_FeatureWall_backer",
+            "slide_mm": 120
+          },
+          "F2-ELEC-PANEL-E-01": {
+            "connections": 4,
+            "model": "square-d-nq-mh62",
+            "mount": "F02_avit_div_1",
+            "slide_mm": 0
+          },
+          "F2-ELEC-PANEL-N-01": {
+            "connections": 10,
+            "model": "square-d-nq-mh62",
+            "mount": "F02_avit_div_1",
+            "slide_mm": -540
+          },
+          "F2-FIRE-DET-01": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F2-FIRE-DET-02": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F2-FIRE-DET-03": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F2-FIRE-DET-04": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F2-FIRE-STROBE-01": {
+            "connections": 1,
+            "model": "system-sensor-l-series-sps-wall",
+            "mount": "F02_FeatureWall_slat_012",
+            "slide_mm": 0
+          },
+          "F2-FIRE-STROBE-02": {
+            "connections": 1,
+            "model": "system-sensor-l-series-sps-wall",
+            "mount": "F02_FeatureWall_slat_039",
+            "slide_mm": 0
+          },
+          "F2-ICT-RACK-PDU-A": {
+            "connections": 2,
+            "model": "apc-ap8841",
+            "mount": "rack rear vertical channel"
+          },
+          "F2-ICT-RACK-PDU-B": {
+            "connections": 1,
+            "model": "apc-ap8841",
+            "mount": "rack rear vertical channel"
+          },
+          "F2-ICT-RACK-UPS-01": {
+            "connections": 4,
+            "model": "apc-srt3000rmxla",
+            "mount": "rack U1"
+          },
+          "F2-ICT-RACK-UPS-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F02_storage_div_1",
+            "slide_mm": -480
+          },
+          "F2-MEMBER-CHECKIN-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F2-NET-ACCESS-SW-01": {
+            "connections": 25,
+            "model": "cisco-c9300x-48hx",
+            "mount": "rack U38"
+          },
+          "F2-NET-FIBER-PANEL-01": {
+            "connections": 0,
+            "model": "corning-edge8-01u",
+            "mount": "rack U41"
+          },
+          "F2-NET-PATCH-PANEL-01": {
+            "connections": 46,
+            "model": "panduit-cp48bly",
+            "mount": "rack U39"
+          },
+          "F2-NET-WAP-01": {
+            "connections": 2,
+            "model": "cisco-cw9178i",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F2-NET-WAP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F2-NET-WAP-02": {
+            "connections": 2,
+            "model": "cisco-cw9178i",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F2-NET-WAP-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F2-NET-WAP-SPARE-JACK-01": {
+            "connections": 1,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F2-NET-WAP-SPARE-JACK-02": {
+            "connections": 1,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F2-PRINT-MFP-01": {
+            "connections": 4,
+            "model": "hp-clj-enterprise-flow-mfp-5800zf",
+            "mount": "floor slab",
+            "slide_mm": 0
+          },
+          "F2-PRINT-MFP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F2-PRINT-MFP-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F2-SEC-ACCESS-CTRL-01": {
+            "connections": 5,
+            "model": "hid-mercury-mp4502-in-enclosure",
+            "mount": "F02_storage_div_1",
+            "slide_mm": 420
+          },
+          "F2-SEC-ACCESS-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F02_storage_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F2-SEC-ACCESS-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F02_storage_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F2-SEC-CAM-01": {
+            "connections": 2,
+            "model": "axis-p3268-lv",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F2-SEC-CAM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F2-SEC-CAM-02": {
+            "connections": 2,
+            "model": "axis-p3268-lv",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F2-SEC-CAM-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F2-SEC-INTERCOM-01": {
+            "connections": 2,
+            "model": "axis-a8207-ve-mk2",
+            "mount": "F02_east_wall",
+            "slide_mm": 0
+          },
+          "F2-SEC-INTERCOM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F02_east_wall (beside its device)",
+            "slide_mm": 0
+          },
+          "F2-SEC-READER-01": {
+            "connections": 1,
+            "model": "hid-signo-40",
+            "mount": "F02_east_wall",
+            "slide_mm": 60
+          },
+          "F2-TALK-INTERFACE-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F02_west_wall",
+            "slide_mm": 0
+          },
+          "F2-USER-MON-01-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F02_east_wall",
+            "slide_mm": 0
+          },
+          "F2-USER-MON-02-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F02_east_wall",
+            "slide_mm": 0
+          },
+          "F2-USER-WS-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F02_east_wall",
+            "slide_mm": 0
+          },
+          "F2-USER-WS-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F02_east_wall",
+            "slide_mm": 0
+          },
+          "F2-USER-WS-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F02_east_wall",
+            "slide_mm": 0
+          },
+          "F2-USER-WS-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F02_east_wall",
+            "slide_mm": 0
+          },
+          "F2-VOICE-PHONE-01": {
+            "connections": 2,
+            "model": "cisco-desk-phone-9871",
+            "mount": "F02_2.1/plant_PLANT_DESK",
+            "slide_mm": 0
+          },
+          "F2-VOICE-PHONE-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F2-VOICE-PHONE-02": {
+            "connections": 2,
+            "model": "cisco-desk-phone-9871",
+            "mount": "floor slab",
+            "slide_mm": 0
+          },
+          "F2-VOICE-PHONE-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          }
+        },
+        "door_contacts": [
+          {
+            "reader": "F2-SEC-READER-01",
+            "status": "no door leaf within 6 ft"
+          }
+        ],
+        "placed": 73,
+        "rack": {
+          "centre_x_ft": 45.0,
+          "front_y_ft": 63.0,
+          "model": "APC NetShelter SX AR3100",
+          "registry_data_rack_ft": [
+            45.0,
+            62.8
+          ]
+        },
+        "superseded_proxies": [],
+        "unplaced": {
+          "F2-AV-CAM-01": "every wall candidate collides with existing geometry or another device",
+          "F2-AV-CAM-02": "every wall candidate collides with existing geometry or another device"
+        }
+      },
+      "3": {
+        "by_type": {
+          "access_controller": 1,
+          "access_reader": 1,
+          "access_switch": 1,
+          "av_camera": 2,
+          "av_controller": 1,
+          "av_dsp": 1,
+          "av_microphone": 4,
+          "bas_controller": 1,
+          "camera": 2,
+          "data_jack": 24,
+          "electrical_panel": 2,
+          "environment_sensor": 4,
+          "fiber_panel": 1,
+          "fire_detector": 4,
+          "fire_notification": 2,
+          "intercom": 1,
+          "ip_phone": 2,
+          "mfp": 1,
+          "network_display_decoder": 2,
+          "patch_panel": 1,
+          "pdu": 2,
+          "rack_ups": 1,
+          "receptacle": 17,
+          "speaker": 4,
+          "wap_spare_jack": 2,
+          "wireless_ap": 2
+        },
+        "connections_bound": 85,
+        "devices": {
+          "F3-AV-CAM-01": {
+            "connections": 2,
+            "model": "qsys-ptz-12x72",
+            "mount": "F03_support_south_2",
+            "slide_mm": 0
+          },
+          "F3-AV-CAM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F03_support_south_2 (beside its device)",
+            "slide_mm": 0
+          },
+          "F3-AV-CAM-02": {
+            "connections": 2,
+            "model": "qsys-ptz-12x72",
+            "mount": "F03_north_wall",
+            "slide_mm": 0
+          },
+          "F3-AV-CAM-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F03_north_wall (beside its device)",
+            "slide_mm": 0
+          },
+          "F3-AV-CTRL-01": {
+            "connections": 4,
+            "model": "crestron-cp4n",
+            "mount": "rack U30"
+          },
+          "F3-AV-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F3-AV-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F3-AV-DSP-01": {
+            "connections": 8,
+            "model": "qsys-core-110f",
+            "mount": "rack U29"
+          },
+          "F3-AV-DSP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F03_records_div_1",
+            "slide_mm": 360
+          },
+          "F3-AV-DSP-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F03_records_div_1",
+            "slide_mm": 480
+          },
+          "F3-AV-MIC-01": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F3-AV-MIC-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F3-AV-MIC-02": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F3-AV-MIC-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F3-AV-MIC-03": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F3-AV-MIC-03::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F3-AV-MIC-04": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F3-AV-MIC-04::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F3-AV-SPKR-01": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F3-AV-SPKR-02": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F3-AV-SPKR-03": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F3-AV-SPKR-04": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F3-BAS-CTRL-01": {
+            "connections": 12,
+            "model": "siemens-pxc5-e003-in-enclosure",
+            "mount": "F03_records_div_1",
+            "slide_mm": 0
+          },
+          "F3-BAS-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F03_records_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F3-BAS-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F03_records_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F3-BAS-ENV-01": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F03_pass_w_2",
+            "slide_mm": 0
+          },
+          "F3-BAS-ENV-02": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F03_west_wall",
+            "slide_mm": -660
+          },
+          "F3-BAS-ENV-03": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F03_interview_A_west",
+            "slide_mm": 0
+          },
+          "F3-BAS-ENV-04": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F03_F3-INTERVIEW-B-GLAZING-01::north_1",
+            "slide_mm": 0
+          },
+          "F3-ELEC-PANEL-E-01": {
+            "connections": 4,
+            "model": "square-d-nq-mh62",
+            "mount": "F03_it_div_1",
+            "slide_mm": 0
+          },
+          "F3-ELEC-PANEL-N-01": {
+            "connections": 15,
+            "model": "square-d-nq-mh62",
+            "mount": "F03_it_div_1",
+            "slide_mm": -540
+          },
+          "F3-FIRE-DET-01": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F3-FIRE-DET-02": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F3-FIRE-DET-03": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F3-FIRE-DET-04": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F3-FIRE-STROBE-01": {
+            "connections": 1,
+            "model": "system-sensor-l-series-sps-wall",
+            "mount": "F03_support_south_2",
+            "slide_mm": 0
+          },
+          "F3-FIRE-STROBE-02": {
+            "connections": 1,
+            "model": "system-sensor-l-series-sps-wall",
+            "mount": "F03_north_wall",
+            "slide_mm": 0
+          },
+          "F3-ICT-RACK-PDU-A": {
+            "connections": 2,
+            "model": "apc-ap8841",
+            "mount": "rack rear vertical channel"
+          },
+          "F3-ICT-RACK-PDU-B": {
+            "connections": 1,
+            "model": "apc-ap8841",
+            "mount": "rack rear vertical channel"
+          },
+          "F3-ICT-RACK-UPS-01": {
+            "connections": 4,
+            "model": "apc-srt3000rmxla",
+            "mount": "rack U1"
+          },
+          "F3-ICT-RACK-UPS-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F03_records_div_1",
+            "slide_mm": -480
+          },
+          "F3-INTERVIEW-A-DISPLAY-01::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F03_F3-INTERVIEW-A-GLAZING-01::north_1",
+            "slide_mm": 1200
+          },
+          "F3-INTERVIEW-A-DISPLAY-01::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F03_F3-INTERVIEW-A-GLAZING-01::north_1",
+            "slide_mm": 0
+          },
+          "F3-INTERVIEW-A-DISPLAY-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F03_F3-INTERVIEW-A-GLAZING-01::north_1",
+            "slide_mm": 0
+          },
+          "F3-INTERVIEW-B-DISPLAY-01::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F03_F3-INTERVIEW-B-GLAZING-01::north_1",
+            "slide_mm": 1200
+          },
+          "F3-INTERVIEW-B-DISPLAY-01::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F03_F3-INTERVIEW-B-GLAZING-01::north_1",
+            "slide_mm": 0
+          },
+          "F3-INTERVIEW-B-DISPLAY-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F03_F3-INTERVIEW-B-GLAZING-01::north_1",
+            "slide_mm": 0
+          },
+          "F3-MEMBER-CHECKIN-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F3-NET-ACCESS-SW-01": {
+            "connections": 28,
+            "model": "cisco-c9300x-48hx",
+            "mount": "rack U38"
+          },
+          "F3-NET-FIBER-PANEL-01": {
+            "connections": 0,
+            "model": "corning-edge8-01u",
+            "mount": "rack U41"
+          },
+          "F3-NET-PATCH-PANEL-01": {
+            "connections": 52,
+            "model": "panduit-cp48bly",
+            "mount": "rack U39"
+          },
+          "F3-NET-WAP-01": {
+            "connections": 2,
+            "model": "cisco-cw9178i",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F3-NET-WAP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F3-NET-WAP-02": {
+            "connections": 2,
+            "model": "cisco-cw9178i",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F3-NET-WAP-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F3-NET-WAP-SPARE-JACK-01": {
+            "connections": 1,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F3-NET-WAP-SPARE-JACK-02": {
+            "connections": 1,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F3-PRINT-MFP-01": {
+            "connections": 4,
+            "model": "hp-clj-enterprise-flow-mfp-5800zf",
+            "mount": "floor slab",
+            "slide_mm": 0
+          },
+          "F3-PRINT-MFP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F3-PRINT-MFP-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F3-SEC-ACCESS-CTRL-01": {
+            "connections": 5,
+            "model": "hid-mercury-mp4502-in-enclosure",
+            "mount": "F03_records_div_1",
+            "slide_mm": 420
+          },
+          "F3-SEC-ACCESS-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F03_records_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F3-SEC-ACCESS-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F03_records_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F3-SEC-CAM-01": {
+            "connections": 2,
+            "model": "axis-p3268-lv",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F3-SEC-CAM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F3-SEC-CAM-02": {
+            "connections": 2,
+            "model": "axis-p3268-lv",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F3-SEC-CAM-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F3-SEC-INTERCOM-01": {
+            "connections": 2,
+            "model": "axis-a8207-ve-mk2",
+            "mount": "F03_east_wall",
+            "slide_mm": 0
+          },
+          "F3-SEC-INTERCOM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F03_east_wall (beside its device)",
+            "slide_mm": 0
+          },
+          "F3-SEC-READER-01": {
+            "connections": 1,
+            "model": "hid-signo-40",
+            "mount": "F03_east_wall",
+            "slide_mm": 60
+          },
+          "F3-USER-MON-01-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F03_F3-SOUTH-GLAZING-01::pane-4",
+            "slide_mm": 0
+          },
+          "F3-USER-MON-02-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F03_F3-SOUTH-GLAZING-01::pane-5",
+            "slide_mm": 0
+          },
+          "F3-USER-MON-03-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F03_F3-SOUTH-GLAZING-01::pane-6",
+            "slide_mm": 0
+          },
+          "F3-USER-MON-04-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F03_F3-SOUTH-GLAZING-01::pane-7",
+            "slide_mm": 0
+          },
+          "F3-USER-WS-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F03_F3-SOUTH-GLAZING-01::pane-4",
+            "slide_mm": 0
+          },
+          "F3-USER-WS-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F03_south_mullion_36",
+            "slide_mm": 0
+          },
+          "F3-USER-WS-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F03_F3-SOUTH-GLAZING-01::pane-5",
+            "slide_mm": 0
+          },
+          "F3-USER-WS-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F03_F3-SOUTH-GLAZING-01::pane-5",
+            "slide_mm": 0
+          },
+          "F3-USER-WS-03::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F03_F3-SOUTH-GLAZING-01::pane-6",
+            "slide_mm": 0
+          },
+          "F3-USER-WS-03::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F03_F3-SOUTH-GLAZING-01::pane-6",
+            "slide_mm": 0
+          },
+          "F3-USER-WS-04::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F03_F3-SOUTH-GLAZING-01::pane-7",
+            "slide_mm": 0
+          },
+          "F3-USER-WS-04::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F03_F3-SOUTH-GLAZING-01::pane-7",
+            "slide_mm": 0
+          },
+          "F3-VOICE-PHONE-01": {
+            "connections": 2,
+            "model": "cisco-desk-phone-9871",
+            "mount": "F03_3.1/plant_PLANT_DESK",
+            "slide_mm": 0
+          },
+          "F3-VOICE-PHONE-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F3-VOICE-PHONE-02": {
+            "connections": 2,
+            "model": "cisco-desk-phone-9871",
+            "mount": "F03_3.7_CONSULT_TABLE",
+            "slide_mm": 0
+          },
+          "F3-VOICE-PHONE-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          }
+        },
+        "door_contacts": [
+          {
+            "reader": "F3-SEC-READER-01",
+            "status": "no door leaf within 6 ft"
+          }
+        ],
+        "placed": 86,
+        "rack": {
+          "centre_x_ft": 45.0,
+          "front_y_ft": 63.0,
+          "model": "APC NetShelter SX AR3100",
+          "registry_data_rack_ft": [
+            45.0,
+            62.8
+          ]
+        },
+        "superseded_proxies": [],
+        "unplaced": {}
+      },
+      "4": {
+        "by_type": {
+          "access_controller": 1,
+          "access_reader": 1,
+          "access_switch": 1,
+          "av_camera": 4,
+          "av_controller": 1,
+          "av_dsp": 1,
+          "av_microphone": 8,
+          "bas_controller": 1,
+          "camera": 2,
+          "data_jack": 34,
+          "electrical_panel": 2,
+          "environment_sensor": 4,
+          "fiber_panel": 1,
+          "fire_detector": 4,
+          "fire_notification": 2,
+          "intercom": 1,
+          "ip_phone": 2,
+          "mfp": 1,
+          "network_display_decoder": 2,
+          "patch_panel": 1,
+          "pdu": 2,
+          "rack_ups": 1,
+          "receptacle": 33,
+          "speaker": 6,
+          "wap_spare_jack": 2,
+          "wireless_ap": 2
+        },
+        "connections_bound": 119,
+        "devices": {
+          "F4-AV-CAM-01": {
+            "connections": 2,
+            "model": "qsys-ptz-12x72",
+            "mount": "F04_support_south_2",
+            "slide_mm": 0
+          },
+          "F4-AV-CAM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F04_support_south_2 (beside its device)",
+            "slide_mm": 0
+          },
+          "F4-AV-CAM-02": {
+            "connections": 2,
+            "model": "qsys-ptz-12x72",
+            "mount": "F04_north_wall",
+            "slide_mm": 0
+          },
+          "F4-AV-CAM-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F04_north_wall (beside its device)",
+            "slide_mm": 0
+          },
+          "F4-AV-CAM-03": {
+            "connections": 2,
+            "model": "qsys-ptz-12x72",
+            "mount": "F04_north_wall",
+            "slide_mm": 0
+          },
+          "F4-AV-CAM-03::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F04_north_wall (beside its device)",
+            "slide_mm": 0
+          },
+          "F4-AV-CAM-04": {
+            "connections": 2,
+            "model": "qsys-ptz-12x72",
+            "mount": "F04_recording_west",
+            "slide_mm": 0
+          },
+          "F4-AV-CAM-04::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F04_recording_west (beside its device)",
+            "slide_mm": 0
+          },
+          "F4-AV-CTRL-01": {
+            "connections": 4,
+            "model": "crestron-cp4n",
+            "mount": "rack U30"
+          },
+          "F4-AV-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-AV-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-AV-DSP-01": {
+            "connections": 10,
+            "model": "qsys-core-110f",
+            "mount": "rack U29"
+          },
+          "F4-AV-DSP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F04_storage_div_1",
+            "slide_mm": 360
+          },
+          "F4-AV-DSP-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F04_storage_div_1",
+            "slide_mm": 480
+          },
+          "F4-AV-MIC-01": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F4-AV-MIC-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F4-AV-MIC-02": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F4-AV-MIC-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F4-AV-MIC-03": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F4-AV-MIC-03::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F4-AV-MIC-04": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F4-AV-MIC-04::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F4-AV-MIC-05": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F4-AV-MIC-05::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F4-AV-MIC-06": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F4-AV-MIC-06::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F4-AV-MIC-07": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F4-AV-MIC-07::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F4-AV-MIC-08": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F4-AV-MIC-08::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F4-AV-SPKR-01": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F4-AV-SPKR-02": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F4-AV-SPKR-03": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F4-AV-SPKR-04": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F4-AV-SPKR-05": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F4-AV-SPKR-06": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F4-BAS-CTRL-01": {
+            "connections": 12,
+            "model": "siemens-pxc5-e003-in-enclosure",
+            "mount": "F04_storage_div_1",
+            "slide_mm": 0
+          },
+          "F4-BAS-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F04_storage_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F4-BAS-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F04_storage_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F4-BAS-ENV-01": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F04_pass_w_2",
+            "slide_mm": 0
+          },
+          "F4-BAS-ENV-02": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F04_recording_south",
+            "slide_mm": 0
+          },
+          "F4-BAS-ENV-03": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F04_edit_south",
+            "slide_mm": 0
+          },
+          "F4-BAS-ENV-04": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F04_west_wall",
+            "slide_mm": 0
+          },
+          "F4-EDIT-DISPLAY-01::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F04_edit_south",
+            "slide_mm": 180
+          },
+          "F4-EDIT-DISPLAY-01::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-EDIT-DISPLAY-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-ELEC-PANEL-E-01": {
+            "connections": 4,
+            "model": "square-d-nq-mh62",
+            "mount": "F04_it_div_1",
+            "slide_mm": 0
+          },
+          "F4-ELEC-PANEL-N-01": {
+            "connections": 31,
+            "model": "square-d-nq-mh62",
+            "mount": "F04_it_div_1",
+            "slide_mm": -540
+          },
+          "F4-FIRE-DET-01": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F4-FIRE-DET-02": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F4-FIRE-DET-03": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F4-FIRE-DET-04": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F4-FIRE-STROBE-01": {
+            "connections": 1,
+            "model": "system-sensor-l-series-sps-wall",
+            "mount": "F04_support_south_2",
+            "slide_mm": 0
+          },
+          "F4-FIRE-STROBE-02": {
+            "connections": 1,
+            "model": "system-sensor-l-series-sps-wall",
+            "mount": "F04_north_wall",
+            "slide_mm": 0
+          },
+          "F4-FLOOR-CONTROL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-ICT-RACK-PDU-A": {
+            "connections": 2,
+            "model": "apc-ap8841",
+            "mount": "rack rear vertical channel"
+          },
+          "F4-ICT-RACK-PDU-B": {
+            "connections": 1,
+            "model": "apc-ap8841",
+            "mount": "rack rear vertical channel"
+          },
+          "F4-ICT-RACK-UPS-01": {
+            "connections": 4,
+            "model": "apc-srt3000rmxla",
+            "mount": "rack U1"
+          },
+          "F4-ICT-RACK-UPS-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F04_storage_div_1",
+            "slide_mm": -480
+          },
+          "F4-NET-ACCESS-SW-01": {
+            "connections": 38,
+            "model": "cisco-c9300x-48hx",
+            "mount": "rack U38"
+          },
+          "F4-NET-FIBER-PANEL-01": {
+            "connections": 0,
+            "model": "corning-edge8-01u",
+            "mount": "rack U41"
+          },
+          "F4-NET-PATCH-PANEL-01": {
+            "connections": 72,
+            "model": "panduit-cp48bly",
+            "mount": "rack U39"
+          },
+          "F4-NET-WAP-01": {
+            "connections": 2,
+            "model": "cisco-cw9178i",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F4-NET-WAP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F4-NET-WAP-02": {
+            "connections": 2,
+            "model": "cisco-cw9178i",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F4-NET-WAP-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F4-NET-WAP-SPARE-JACK-01": {
+            "connections": 1,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F4-NET-WAP-SPARE-JACK-02": {
+            "connections": 1,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F4-PRINT-MFP-01": {
+            "connections": 4,
+            "model": "hp-clj-enterprise-flow-mfp-5800zf",
+            "mount": "floor slab",
+            "slide_mm": 0
+          },
+          "F4-PRINT-MFP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-PRINT-MFP-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-RECORDING-MONITOR-01::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F04_recording_south",
+            "slide_mm": 0
+          },
+          "F4-RECORDING-MONITOR-01::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-RECORDING-MONITOR-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-SEC-ACCESS-CTRL-01": {
+            "connections": 5,
+            "model": "hid-mercury-mp4502-in-enclosure",
+            "mount": "F04_storage_div_1",
+            "slide_mm": 420
+          },
+          "F4-SEC-ACCESS-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F04_storage_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F4-SEC-ACCESS-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F04_storage_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F4-SEC-CAM-01": {
+            "connections": 2,
+            "model": "axis-p3268-lv",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F4-SEC-CAM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F4-SEC-CAM-02": {
+            "connections": 2,
+            "model": "axis-p3268-lv",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F4-SEC-CAM-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F4-SEC-INTERCOM-01": {
+            "connections": 2,
+            "model": "axis-a8207-ve-mk2",
+            "mount": "F04_east_wall",
+            "slide_mm": 0
+          },
+          "F4-SEC-INTERCOM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F04_east_wall (beside its device)",
+            "slide_mm": 0
+          },
+          "F4-SEC-READER-01": {
+            "connections": 1,
+            "model": "hid-signo-40",
+            "mount": "F04_east_wall",
+            "slide_mm": 60
+          },
+          "F4-USER-MON-01-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F04_F4-SOUTH-GLAZING-01::pane-7",
+            "slide_mm": 0
+          },
+          "F4-USER-MON-01-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F04_F4-SOUTH-GLAZING-01::pane-7",
+            "slide_mm": 0
+          },
+          "F4-USER-MON-02-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F04_F4-SOUTH-GLAZING-01::pane-7",
+            "slide_mm": 0
+          },
+          "F4-USER-MON-02-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F04_F4-SOUTH-GLAZING-01::pane-8",
+            "slide_mm": 0
+          },
+          "F4-USER-MON-03-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F04_recording_south",
+            "slide_mm": 0
+          },
+          "F4-USER-MON-03-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F04_recording_south",
+            "slide_mm": 0
+          },
+          "F4-USER-MON-04-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-MON-04-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-MON-05-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-MON-05-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-MON-06-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-MON-06-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-MON-07-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-MON-07-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-MON-08-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-MON-08-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-WS-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F04_F4-SOUTH-GLAZING-01::pane-7",
+            "slide_mm": 0
+          },
+          "F4-USER-WS-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F04_F4-SOUTH-GLAZING-01::pane-7",
+            "slide_mm": 0
+          },
+          "F4-USER-WS-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F04_F4-SOUTH-GLAZING-01::pane-8",
+            "slide_mm": 0
+          },
+          "F4-USER-WS-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F04_F4-SOUTH-GLAZING-01::pane-8",
+            "slide_mm": 0
+          },
+          "F4-USER-WS-03::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-WS-03::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-WS-04::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-WS-04::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-WS-05::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-WS-05::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-WS-06::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-WS-06::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-WS-07::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-WS-07::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-WS-08::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-USER-WS-08::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-VOICE-PHONE-01": {
+            "connections": 2,
+            "model": "cisco-desk-phone-9871",
+            "mount": "floor slab",
+            "slide_mm": 0
+          },
+          "F4-VOICE-PHONE-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F4-VOICE-PHONE-02": {
+            "connections": 2,
+            "model": "cisco-desk-phone-9871",
+            "mount": "F04_F4-RECORDING-WORKSURFACE-01::WORKPOINT",
+            "slide_mm": 0
+          },
+          "F4-VOICE-PHONE-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F04_recording_south",
+            "slide_mm": 0
+          }
+        },
+        "door_contacts": [
+          {
+            "reader": "F4-SEC-READER-01",
+            "status": "no door leaf within 6 ft"
+          }
+        ],
+        "placed": 120,
+        "rack": {
+          "centre_x_ft": 45.0,
+          "front_y_ft": 63.0,
+          "model": "APC NetShelter SX AR3100",
+          "registry_data_rack_ft": [
+            45.0,
+            62.8
+          ]
+        },
+        "superseded_proxies": [
+          "F04_media_it_device_1",
+          "F04_media_it_device_2",
+          "F04_media_it_device_3",
+          "F04_media_it_device_4",
+          "F04_media_it_device_5",
+          "F04_media_it_device_6"
+        ],
+        "unplaced": {}
+      },
+      "5": {
+        "by_type": {
+          "access_controller": 1,
+          "access_reader": 1,
+          "access_switch": 1,
+          "av_camera": 2,
+          "av_controller": 1,
+          "av_dsp": 1,
+          "av_microphone": 4,
+          "bas_controller": 1,
+          "camera": 2,
+          "data_jack": 29,
+          "electrical_panel": 2,
+          "environment_sensor": 4,
+          "fiber_panel": 1,
+          "fire_detector": 4,
+          "fire_notification": 2,
+          "intercom": 1,
+          "ip_phone": 2,
+          "mfp": 1,
+          "network_display_decoder": 3,
+          "patch_panel": 1,
+          "pdu": 2,
+          "rack_ups": 1,
+          "receptacle": 35,
+          "speaker": 4,
+          "wap_spare_jack": 2,
+          "wireless_ap": 2
+        },
+        "connections_bound": 109,
+        "devices": {
+          "F5-ARCHIVE-SEARCH-01::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F05_west_wall",
+            "slide_mm": 0
+          },
+          "F5-ARCHIVE-SEARCH-01::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-ARCHIVE-SEARCH-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-AV-CAM-01": {
+            "connections": 2,
+            "model": "qsys-ptz-12x72",
+            "mount": "F05_support_south_2",
+            "slide_mm": 0
+          },
+          "F5-AV-CAM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F05_support_south_2 (beside its device)",
+            "slide_mm": 0
+          },
+          "F5-AV-CAM-02": {
+            "connections": 2,
+            "model": "qsys-ptz-12x72",
+            "mount": "F05_north_wall",
+            "slide_mm": 0
+          },
+          "F5-AV-CAM-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F05_north_wall (beside its device)",
+            "slide_mm": 0
+          },
+          "F5-AV-CTRL-01": {
+            "connections": 4,
+            "model": "crestron-cp4n",
+            "mount": "rack U30"
+          },
+          "F5-AV-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-AV-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-AV-DSP-01": {
+            "connections": 8,
+            "model": "qsys-core-110f",
+            "mount": "rack U29"
+          },
+          "F5-AV-DSP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F05_evidence_div_1",
+            "slide_mm": 360
+          },
+          "F5-AV-DSP-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_evidence_div_1",
+            "slide_mm": 480
+          },
+          "F5-AV-MIC-01": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F5-AV-MIC-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F5-AV-MIC-02": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F5-AV-MIC-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F5-AV-MIC-03": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F5-AV-MIC-03::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F5-AV-MIC-04": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F5-AV-MIC-04::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F5-AV-SPKR-01": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F5-AV-SPKR-02": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F5-AV-SPKR-03": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F5-AV-SPKR-04": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F5-BAS-CTRL-01": {
+            "connections": 12,
+            "model": "siemens-pxc5-e003-in-enclosure",
+            "mount": "F05_evidence_div_1",
+            "slide_mm": 0
+          },
+          "F5-BAS-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F05_evidence_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F5-BAS-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_evidence_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F5-BAS-ENV-01": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F05_pass_w_2",
+            "slide_mm": 0
+          },
+          "F5-BAS-ENV-02": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F05_source_south",
+            "slide_mm": 0
+          },
+          "F5-BAS-ENV-03": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F05_pub_west",
+            "slide_mm": 0
+          },
+          "F5-BAS-ENV-04": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F05_west_wall",
+            "slide_mm": 0
+          },
+          "F5-ELEC-PANEL-E-01": {
+            "connections": 4,
+            "model": "square-d-nq-mh62",
+            "mount": "F05_research_div_1",
+            "slide_mm": 0
+          },
+          "F5-ELEC-PANEL-N-01": {
+            "connections": 33,
+            "model": "square-d-nq-mh62",
+            "mount": "F05_research_div_1",
+            "slide_mm": -540
+          },
+          "F5-FIRE-DET-01": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F5-FIRE-DET-02": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F5-FIRE-DET-03": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F5-FIRE-DET-04": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F5-FIRE-STROBE-01": {
+            "connections": 1,
+            "model": "system-sensor-l-series-sps-wall",
+            "mount": "F05_support_south_2",
+            "slide_mm": 0
+          },
+          "F5-FIRE-STROBE-02": {
+            "connections": 1,
+            "model": "system-sensor-l-series-sps-wall",
+            "mount": "F05_north_wall",
+            "slide_mm": 0
+          },
+          "F5-ICT-RACK-PDU-A": {
+            "connections": 2,
+            "model": "apc-ap8841",
+            "mount": "rack rear vertical channel"
+          },
+          "F5-ICT-RACK-PDU-B": {
+            "connections": 1,
+            "model": "apc-ap8841",
+            "mount": "rack rear vertical channel"
+          },
+          "F5-ICT-RACK-UPS-01": {
+            "connections": 4,
+            "model": "apc-srt3000rmxla",
+            "mount": "rack U1"
+          },
+          "F5-ICT-RACK-UPS-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_evidence_div_1",
+            "slide_mm": -480
+          },
+          "F5-NAVIGATOR-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-NET-ACCESS-SW-01": {
+            "connections": 34,
+            "model": "cisco-c9300x-48hx",
+            "mount": "rack U38"
+          },
+          "F5-NET-FIBER-PANEL-01": {
+            "connections": 0,
+            "model": "corning-edge8-01u",
+            "mount": "rack U41"
+          },
+          "F5-NET-PATCH-PANEL-01": {
+            "connections": 64,
+            "model": "panduit-cp48bly",
+            "mount": "rack U39"
+          },
+          "F5-NET-WAP-01": {
+            "connections": 2,
+            "model": "cisco-cw9178i",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F5-NET-WAP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F5-NET-WAP-02": {
+            "connections": 2,
+            "model": "cisco-cw9178i",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F5-NET-WAP-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F5-NET-WAP-SPARE-JACK-01": {
+            "connections": 1,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F5-NET-WAP-SPARE-JACK-02": {
+            "connections": 1,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F5-PRINT-MFP-01": {
+            "connections": 4,
+            "model": "hp-clj-enterprise-flow-mfp-5800zf",
+            "mount": "floor slab",
+            "slide_mm": 0
+          },
+          "F5-PRINT-MFP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-PRINT-MFP-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-PUB-DISPLAY-01::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F05_F5-PUB-GLAZING-01::north_1",
+            "slide_mm": 0
+          },
+          "F5-PUB-DISPLAY-01::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F05_F5-PUB-GLAZING-01::north_1",
+            "slide_mm": 0
+          },
+          "F5-PUB-DISPLAY-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_F5-PUB-GLAZING-01::north_1",
+            "slide_mm": 0
+          },
+          "F5-PUB-WORKSTATION-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_pub_west",
+            "slide_mm": 0
+          },
+          "F5-SEC-ACCESS-CTRL-01": {
+            "connections": 5,
+            "model": "hid-mercury-mp4502-in-enclosure",
+            "mount": "F05_evidence_div_1",
+            "slide_mm": 420
+          },
+          "F5-SEC-ACCESS-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F05_evidence_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F5-SEC-ACCESS-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_evidence_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F5-SEC-CAM-01": {
+            "connections": 2,
+            "model": "axis-p3268-lv",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F5-SEC-CAM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F5-SEC-CAM-02": {
+            "connections": 2,
+            "model": "axis-p3268-lv",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F5-SEC-CAM-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F5-SEC-INTERCOM-01": {
+            "connections": 2,
+            "model": "axis-a8207-ve-mk2",
+            "mount": "F05_east_wall",
+            "slide_mm": 0
+          },
+          "F5-SEC-INTERCOM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F05_east_wall (beside its device)",
+            "slide_mm": 0
+          },
+          "F5-SEC-READER-01": {
+            "connections": 1,
+            "model": "hid-signo-40",
+            "mount": "F05_east_wall",
+            "slide_mm": 60
+          },
+          "F5-SOURCE-DISPLAY-01::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F05_F5-SOURCE-GLAZING-01::north_1",
+            "slide_mm": 1080
+          },
+          "F5-SOURCE-DISPLAY-01::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F05_F5-SOURCE-GLAZING-01::north_1",
+            "slide_mm": 0
+          },
+          "F5-SOURCE-DISPLAY-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_F5-SOURCE-GLAZING-01::north_1",
+            "slide_mm": 0
+          },
+          "F5-USER-MON-01-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_east_wall",
+            "slide_mm": 0
+          },
+          "F5-USER-MON-01-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_east_wall",
+            "slide_mm": 0
+          },
+          "F5-USER-MON-02-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_east_wall",
+            "slide_mm": 0
+          },
+          "F5-USER-MON-02-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_east_wall",
+            "slide_mm": 0
+          },
+          "F5-USER-MON-03-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_east_wall",
+            "slide_mm": 0
+          },
+          "F5-USER-MON-03-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_east_wall",
+            "slide_mm": 0
+          },
+          "F5-USER-MON-04-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-MON-04-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-MON-05-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-MON-05-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-MON-06-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_south_mullion_45",
+            "slide_mm": 0
+          },
+          "F5-USER-MON-06-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-MON-07-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-MON-07-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-MON-08-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-MON-08-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-WS-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-WS-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_east_wall",
+            "slide_mm": 0
+          },
+          "F5-USER-WS-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-WS-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_east_wall",
+            "slide_mm": 0
+          },
+          "F5-USER-WS-03::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-WS-03::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F05_east_wall",
+            "slide_mm": 0
+          },
+          "F5-USER-WS-04::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-WS-04::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-WS-05::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-WS-05::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-WS-06::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-WS-06::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-WS-07::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-WS-07::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-WS-08::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-USER-WS-08::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-VOICE-PHONE-01": {
+            "connections": 2,
+            "model": "cisco-desk-phone-9871",
+            "mount": "F05_5.1/plant_PLANT_DESK",
+            "slide_mm": 0
+          },
+          "F5-VOICE-PHONE-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F5-VOICE-PHONE-02": {
+            "connections": 2,
+            "model": "cisco-desk-phone-9871",
+            "mount": "F05_5.4_WORKPOINT",
+            "slide_mm": 0
+          },
+          "F5-VOICE-PHONE-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          }
+        },
+        "door_contacts": [
+          {
+            "reader": "F5-SEC-READER-01",
+            "status": "no door leaf within 6 ft"
+          }
+        ],
+        "placed": 110,
+        "rack": {
+          "centre_x_ft": 45.0,
+          "front_y_ft": 63.0,
+          "model": "APC NetShelter SX AR3100",
+          "registry_data_rack_ft": [
+            45.0,
+            62.8
+          ]
+        },
+        "superseded_proxies": [
+          "F05_research_system_device_1",
+          "F05_research_system_device_2",
+          "F05_research_system_device_3",
+          "F05_research_system_device_4",
+          "F05_research_system_device_5",
+          "F05_research_system_device_6"
+        ],
+        "unplaced": {}
+      },
+      "6": {
+        "by_type": {
+          "access_controller": 1,
+          "access_reader": 1,
+          "access_switch": 2,
+          "av_camera": 2,
+          "av_controller": 1,
+          "av_dsp": 1,
+          "av_microphone": 4,
+          "bas_controller": 1,
+          "camera": 2,
+          "data_jack": 28,
+          "electrical_panel": 2,
+          "environment_sensor": 4,
+          "fiber_panel": 1,
+          "fire_detector": 4,
+          "fire_notification": 2,
+          "intercom": 1,
+          "ip_phone": 3,
+          "mfp": 1,
+          "network_display_decoder": 3,
+          "patch_panel": 2,
+          "pdu": 2,
+          "rack_ups": 1,
+          "receptacle": 28,
+          "speaker": 4,
+          "wap_spare_jack": 2,
+          "wireless_ap": 2
+        },
+        "connections_bound": 103,
+        "devices": {
+          "F6-AV-CAM-01": {
+            "connections": 2,
+            "model": "qsys-ptz-12x72",
+            "mount": "F06_support_south_2",
+            "slide_mm": 0
+          },
+          "F6-AV-CAM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F06_support_south_2 (beside its device)",
+            "slide_mm": 0
+          },
+          "F6-AV-CAM-02": {
+            "connections": 2,
+            "model": "qsys-ptz-12x72",
+            "mount": "F06_north_wall",
+            "slide_mm": 0
+          },
+          "F6-AV-CAM-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F06_north_wall (beside its device)",
+            "slide_mm": 0
+          },
+          "F6-AV-CTRL-01": {
+            "connections": 4,
+            "model": "crestron-cp4n",
+            "mount": "rack U30"
+          },
+          "F6-AV-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-AV-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-AV-DSP-01": {
+            "connections": 8,
+            "model": "qsys-core-110f",
+            "mount": "rack U29"
+          },
+          "F6-AV-DSP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F06_audit_div_1",
+            "slide_mm": 360
+          },
+          "F6-AV-DSP-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F06_audit_div_1",
+            "slide_mm": 480
+          },
+          "F6-AV-MIC-01": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F6-AV-MIC-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F6-AV-MIC-02": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F6-AV-MIC-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F6-AV-MIC-03": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F6-AV-MIC-03::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F6-AV-MIC-04": {
+            "connections": 2,
+            "model": "shure-mxa920-s",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F6-AV-MIC-04::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F6-AV-SPKR-01": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F6-AV-SPKR-02": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F6-AV-SPKR-03": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F6-AV-SPKR-04": {
+            "connections": 1,
+            "model": "qsys-ad-c6t",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F6-BAS-CTRL-01": {
+            "connections": 12,
+            "model": "siemens-pxc5-e003-in-enclosure",
+            "mount": "F06_audit_div_1",
+            "slide_mm": 0
+          },
+          "F6-BAS-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F06_audit_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F6-BAS-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F06_audit_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F6-BAS-ENV-01": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F06_pass_w_2",
+            "slide_mm": 0
+          },
+          "F6-BAS-ENV-02": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F06_strategy_south",
+            "slide_mm": 0
+          },
+          "F6-BAS-ENV-03": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F06_briefing_west",
+            "slide_mm": 0
+          },
+          "F6-BAS-ENV-04": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F06_west_wall",
+            "slide_mm": 0
+          },
+          "F6-BRIEFING-DISPLAY-01::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F06_F6-BRIEFING-GLAZING-01::north_1",
+            "slide_mm": 0
+          },
+          "F6-BRIEFING-DISPLAY-01::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F06_F6-BRIEFING-GLAZING-01::north_1",
+            "slide_mm": 0
+          },
+          "F6-BRIEFING-DISPLAY-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F06_F6-BRIEFING-GLAZING-01::north_1",
+            "slide_mm": 0
+          },
+          "F6-ELEC-PANEL-E-01": {
+            "connections": 4,
+            "model": "square-d-nq-mh62",
+            "mount": "F06_systems_div_1",
+            "slide_mm": 0
+          },
+          "F6-ELEC-PANEL-N-01": {
+            "connections": 37,
+            "model": "square-d-nq-mh62",
+            "mount": "F06_systems_div_1",
+            "slide_mm": -540
+          },
+          "F6-FIRE-DET-01": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F6-FIRE-DET-02": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F6-FIRE-DET-03": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F6-FIRE-DET-04": {
+            "connections": 1,
+            "model": "notifier-fsp-951-b300-6",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F6-FIRE-STROBE-01": {
+            "connections": 1,
+            "model": "system-sensor-l-series-sps-wall",
+            "mount": "F06_support_south_2",
+            "slide_mm": 0
+          },
+          "F6-FIRE-STROBE-02": {
+            "connections": 1,
+            "model": "system-sensor-l-series-sps-wall",
+            "mount": "F06_north_wall",
+            "slide_mm": 0
+          },
+          "F6-HALO-GLOBE-01::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F06_F6-SOUTH-GLAZING-01::pane-7",
+            "slide_mm": 0
+          },
+          "F6-HALO-GLOBE-01::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-HALO-GLOBE-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-ICT-RACK-PDU-A": {
+            "connections": 2,
+            "model": "apc-ap8841",
+            "mount": "rack rear vertical channel"
+          },
+          "F6-ICT-RACK-PDU-B": {
+            "connections": 2,
+            "model": "apc-ap8841",
+            "mount": "rack rear vertical channel"
+          },
+          "F6-ICT-RACK-UPS-01": {
+            "connections": 4,
+            "model": "apc-srt3000rmxla",
+            "mount": "rack U1"
+          },
+          "F6-ICT-RACK-UPS-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F06_audit_div_1",
+            "slide_mm": -480
+          },
+          "F6-NET-ACCESS-SW-01": {
+            "connections": 48,
+            "model": "cisco-c9300x-48hx",
+            "mount": "rack U38"
+          },
+          "F6-NET-ACCESS-SW-02": {
+            "connections": 3,
+            "model": "cisco-c9300x-48hx",
+            "mount": "rack U35"
+          },
+          "F6-NET-FIBER-PANEL-01": {
+            "connections": 0,
+            "model": "corning-edge8-01u",
+            "mount": "rack U41"
+          },
+          "F6-NET-PATCH-PANEL-01": {
+            "connections": 93,
+            "model": "panduit-cp48bly",
+            "mount": "rack U39"
+          },
+          "F6-NET-PATCH-PANEL-02": {
+            "connections": 0,
+            "model": "panduit-cp48bly",
+            "mount": "rack U36"
+          },
+          "F6-NET-WAP-01": {
+            "connections": 2,
+            "model": "cisco-cw9178i",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F6-NET-WAP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F6-NET-WAP-02": {
+            "connections": 2,
+            "model": "cisco-cw9178i",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F6-NET-WAP-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F6-NET-WAP-SPARE-JACK-01": {
+            "connections": 1,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F6-NET-WAP-SPARE-JACK-02": {
+            "connections": 1,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "deck underside at 13.0 ft AFF (no ceiling modelled here)",
+            "slide_mm": 0
+          },
+          "F6-PRINT-MFP-01": {
+            "connections": 4,
+            "model": "hp-clj-enterprise-flow-mfp-5800zf",
+            "mount": "floor slab",
+            "slide_mm": 0
+          },
+          "F6-PRINT-MFP-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-PRINT-MFP-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-ROOF-TRANSITION-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-SEC-ACCESS-CTRL-01": {
+            "connections": 5,
+            "model": "hid-mercury-mp4502-in-enclosure",
+            "mount": "F06_audit_div_1",
+            "slide_mm": 420
+          },
+          "F6-SEC-ACCESS-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F06_audit_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F6-SEC-ACCESS-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F06_audit_div_1 (beside its device)",
+            "slide_mm": 0
+          },
+          "F6-SEC-CAM-01": {
+            "connections": 2,
+            "model": "axis-p3268-lv",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F6-SEC-CAM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F6-SEC-CAM-02": {
+            "connections": 2,
+            "model": "axis-p3268-lv",
+            "mount": "ceiling",
+            "slide_mm": 0
+          },
+          "F6-SEC-CAM-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "F6-SEC-INTERCOM-01": {
+            "connections": 2,
+            "model": "axis-a8207-ve-mk2",
+            "mount": "F06_east_wall",
+            "slide_mm": 0
+          },
+          "F6-SEC-INTERCOM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F06_east_wall (beside its device)",
+            "slide_mm": 0
+          },
+          "F6-SEC-READER-01": {
+            "connections": 1,
+            "model": "hid-signo-40",
+            "mount": "F06_east_wall",
+            "slide_mm": 60
+          },
+          "F6-STRATEGY-DISPLAY-01::AV-DECODER": {
+            "connections": 3,
+            "model": "qsys-nv-32-h",
+            "mount": "F06_F6-STRATEGY-GLAZING-01::north_1",
+            "slide_mm": 1080
+          },
+          "F6-STRATEGY-DISPLAY-01::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F06_F6-STRATEGY-GLAZING-01::north_1",
+            "slide_mm": 0
+          },
+          "F6-STRATEGY-DISPLAY-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F06_F6-STRATEGY-GLAZING-01::north_1",
+            "slide_mm": 0
+          },
+          "F6-USER-MON-01-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-MON-01-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-MON-02-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F06_east_wall",
+            "slide_mm": 0
+          },
+          "F6-USER-MON-02-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F06_east_wall",
+            "slide_mm": 0
+          },
+          "F6-USER-MON-03-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F06_east_wall",
+            "slide_mm": 0
+          },
+          "F6-USER-MON-03-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F06_east_wall",
+            "slide_mm": 0
+          },
+          "F6-USER-MON-04-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-MON-04-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-MON-05-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-MON-05-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-MON-06-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-MON-06-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-WS-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-WS-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-WS-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-WS-02::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F06_east_wall",
+            "slide_mm": 0
+          },
+          "F6-USER-WS-03::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-WS-03::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F06_east_wall",
+            "slide_mm": 0
+          },
+          "F6-USER-WS-04::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-WS-04::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-WS-05::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-WS-05::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-WS-06::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-USER-WS-06::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-VOICE-PHONE-01": {
+            "connections": 2,
+            "model": "cisco-desk-phone-9871",
+            "mount": "F06_6.1/plant_PLANT_DESK",
+            "slide_mm": 0
+          },
+          "F6-VOICE-PHONE-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-VOICE-PHONE-02": {
+            "connections": 2,
+            "model": "cisco-desk-phone-9871",
+            "mount": "F06_6.4_WORKPOINT",
+            "slide_mm": 0
+          },
+          "F6-VOICE-PHONE-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F6-VOICE-PHONE-03": {
+            "connections": 2,
+            "model": "cisco-desk-phone-9871",
+            "mount": "F06_6.5_WORKPOINT",
+            "slide_mm": 0
+          },
+          "F6-VOICE-PHONE-03::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          }
+        },
+        "door_contacts": [
+          {
+            "reader": "F6-SEC-READER-01",
+            "status": "no door leaf within 6 ft"
+          }
+        ],
+        "placed": 105,
+        "rack": {
+          "centre_x_ft": 45.0,
+          "front_y_ft": 63.0,
+          "model": "APC NetShelter SX AR3100",
+          "registry_data_rack_ft": [
+            45.0,
+            62.8
+          ]
+        },
+        "superseded_proxies": [
+          "F06_desk_system_device_1",
+          "F06_desk_system_device_2",
+          "F06_desk_system_device_3",
+          "F06_desk_system_device_4",
+          "F06_desk_system_device_5",
+          "F06_desk_system_device_6"
+        ],
+        "unplaced": {}
+      },
+      "7": {
+        "by_type": {
+          "access_controller": 1,
+          "access_reader": 2,
+          "bas_controller": 1,
+          "camera": 2,
+          "data_jack": 7,
+          "environment_sensor": 1,
+          "intercom": 2,
+          "receptacle": 11
+        },
+        "connections_bound": 27,
+        "devices": {
+          "F7-ECOSYSTEM-BEACON-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F7-ECOSYSTEM-DISPLAY-01::AV-DECODER::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F7-ECOSYSTEM-DISPLAY-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F7-LIGHTNING-RODS-01-I001::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F7-LIGHTNING-RODS-01-I002::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F7-LIGHTNING-RODS-01-I003::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F7-LIGHTNING-RODS-01-I004::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F7-RETURN-HOME-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F7-ROUTE-ACCESS-STATE-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "F7-UPRISE-WORLD-PORTAL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "flush floor box in the slab (no wall within 3 ft)",
+            "slide_mm": 0
+          },
+          "L7-BAS-CTRL-01": {
+            "connections": 6,
+            "model": "siemens-pxc5-e003-in-enclosure",
+            "mount": "F07_F7-PARAPET-N-01",
+            "slide_mm": 0
+          },
+          "L7-BAS-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F07_F7-PARAPET-N-01 (beside its device)",
+            "slide_mm": 0
+          },
+          "L7-BAS-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F07_F7-PARAPET-N-01 (beside its device)",
+            "slide_mm": 0
+          },
+          "L7-BAS-ENV-01": {
+            "connections": 2,
+            "model": "siemens-qmx3-p74",
+            "mount": "F07_F7-STAIR-A-HEADHOUSE-01::west",
+            "slide_mm": 0
+          },
+          "L7-SEC-ACCESS-CTRL-01": {
+            "connections": 6,
+            "model": "hid-mercury-mp4502-in-enclosure",
+            "mount": "F07_F7-PARAPET-N-01",
+            "slide_mm": 420
+          },
+          "L7-SEC-ACCESS-CTRL-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F07_F7-PARAPET-N-01 (beside its device)",
+            "slide_mm": 0
+          },
+          "L7-SEC-ACCESS-CTRL-01::PWR-OUTLET": {
+            "connections": 2,
+            "model": "hubbell-hbl5362-plate",
+            "mount": "F07_F7-PARAPET-N-01 (beside its device)",
+            "slide_mm": 0
+          },
+          "L7-SEC-CAM-01": {
+            "connections": 2,
+            "model": "axis-p3268-lv",
+            "mount": "F07_F7-STAIR-A-HEADHOUSE-01::west",
+            "slide_mm": -120
+          },
+          "L7-SEC-CAM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "L7-SEC-CAM-02": {
+            "connections": 2,
+            "model": "axis-p3268-lv",
+            "mount": "F07_F7-STAIR-B-HEADHOUSE-01::south-left",
+            "slide_mm": -120
+          },
+          "L7-SEC-CAM-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "ceiling beside its device",
+            "slide_mm": 0
+          },
+          "L7-SEC-INTERCOM-01": {
+            "connections": 2,
+            "model": "axis-a8207-ve-mk2",
+            "mount": "F07_F7-STAIR-A-HEADHOUSE-01::west",
+            "slide_mm": -60
+          },
+          "L7-SEC-INTERCOM-01::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F07_F7-STAIR-A-HEADHOUSE-01::west (beside its device)",
+            "slide_mm": 0
+          },
+          "L7-SEC-INTERCOM-02": {
+            "connections": 2,
+            "model": "axis-a8207-ve-mk2",
+            "mount": "F07_F7-STAIR-B-HEADHOUSE-01::south-left",
+            "slide_mm": 0
+          },
+          "L7-SEC-INTERCOM-02::DATA-JACK": {
+            "connections": 2,
+            "model": "panduit-minicom-cat6a-2port",
+            "mount": "F07_F7-STAIR-B-HEADHOUSE-01::south-left (beside its device)",
+            "slide_mm": 0
+          },
+          "L7-SEC-READER-01": {
+            "connections": 1,
+            "model": "hid-signo-40",
+            "mount": "F07_F7-STAIR-A-HEADHOUSE-01::west",
+            "slide_mm": -180
+          },
+          "L7-SEC-READER-02": {
+            "connections": 1,
+            "model": "hid-signo-40",
+            "mount": "F07_F7-STAIR-B-HEADHOUSE-01::south-left",
+            "slide_mm": 120
+          }
+        },
+        "door_contacts": [
+          {
+            "contact": "L7-SEC-DPS-01",
+            "door": "F07_F7-STAIR-A-HEADHOUSE-01::door-open",
+            "head_jamb_aff_ft": 7.5,
+            "reader": "L7-SEC-READER-01"
+          },
+          {
+            "contact": "L7-SEC-DPS-02",
+            "door": "F07_F7-STAIR-B-HEADHOUSE-01::door-open",
+            "head_jamb_aff_ft": 7.5,
+            "reader": "L7-SEC-READER-02"
+          }
+        ],
+        "placed": 27,
+        "superseded_proxies": [],
+        "unplaced": {
+          "F7-ECOSYSTEM-DISPLAY-01::AV-DECODER": "no wall within 6 ft of the registry point",
+          "L7-NET-WAP-01": "no wall within 6 ft of the registry point",
+          "L7-NET-WAP-01::DATA-JACK": "no wall within 6 ft of the registry point",
+          "L7-NET-WAP-SPARE-JACK-01": "no wall within 6 ft of the registry point"
+        }
+      }
+    },
+    "owner": "2026-11-28 vendor-specific building electronics",
+    "placed": 619,
+    "unplaced": {
+      "F2-AV-CAM-01": "every wall candidate collides with existing geometry or another device",
+      "F2-AV-CAM-02": "every wall candidate collides with existing geometry or another device",
+      "F7-ECOSYSTEM-DISPLAY-01::AV-DECODER": "no wall within 6 ft of the registry point",
+      "L7-NET-WAP-01": "no wall within 6 ft of the registry point",
+      "L7-NET-WAP-01::DATA-JACK": "no wall within 6 ft of the registry point",
+      "L7-NET-WAP-SPARE-JACK-01": "no wall within 6 ft of the registry point"
+    }
+  },
   "floors": {
     "1": {
       "builder_objects_by_bucket": {
@@ -2476,6 +6520,412 @@
       "ffe_ft": 81.0,
       "placed_rows": 10
     }
+  },
+  "monitor_upfit": {
+    "devices": [
+      {
+        "device": "F1-USER-MON-03-01",
+        "model": "dell-ultrasharp-52-u5226kw",
+        "pair_nudge_mm": 0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "station": "F1-PASSPORT-TABLE-02",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F1-USER-MON-04-01",
+        "model": "dell-ultrasharp-27-u2725qe",
+        "pair_nudge_mm": 0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "station": "F1-INTAKE-CREDENZA-01",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F2-USER-MON-01-01",
+        "model": "eizo-coloredge-cg3100x",
+        "pair_nudge_mm": 0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "station": "F2-DESK-CHIOMA-OKEKE",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F2-USER-MON-02-01",
+        "model": "eizo-coloredge-cg3100x",
+        "pair_nudge_mm": 0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "station": "F2-DESK-SARI-WULANDARI",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F3-USER-MON-01-01",
+        "model": "eizo-coloredge-cg3100x",
+        "pair_nudge_mm": 0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "station": "F3-DESK-NUSRAT-RAHMAN",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F3-USER-MON-02-01",
+        "model": "eizo-coloredge-cg3100x",
+        "pair_nudge_mm": 0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "station": "F3-DESK-ARJUN-MEHTA",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F3-USER-MON-03-01",
+        "model": "eizo-coloredge-cg3100x",
+        "pair_nudge_mm": 0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "station": "F3-DESK-RAFAEL-COSTA",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F3-USER-MON-04-01",
+        "model": "eizo-coloredge-cg3100x",
+        "pair_nudge_mm": 0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "station": "F3-DESK-MCCLUSTER-FELLOWSHIP",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-MON-01-01",
+        "model": "apple-studio-display-xdr-2026",
+        "pair_nudge_mm": 7.0,
+        "proxy_centre_offset_ft": 0.023,
+        "station": "F4-DESK-PRIYA-SRISAWAT",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-MON-01-02",
+        "model": "apple-studio-display-xdr-2026",
+        "pair_nudge_mm": 7.0,
+        "proxy_centre_offset_ft": 0.023,
+        "station": "F4-DESK-PRIYA-SRISAWAT",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-MON-02-01",
+        "model": "apple-studio-display-xdr-2026",
+        "pair_nudge_mm": 7.0,
+        "proxy_centre_offset_ft": 0.023,
+        "station": "F4-DESK-MAREN-QUILL",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-MON-02-02",
+        "model": "apple-studio-display-xdr-2026",
+        "pair_nudge_mm": 7.0,
+        "proxy_centre_offset_ft": 0.023,
+        "station": "F4-DESK-MAREN-QUILL",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-MON-03-01",
+        "model": "apple-studio-display-xdr-2026",
+        "pair_nudge_mm": 7.0,
+        "proxy_centre_offset_ft": 0.023,
+        "station": "F4-RECORDING-WORKSURFACE-01",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-MON-03-02",
+        "model": "apple-studio-display-xdr-2026",
+        "pair_nudge_mm": 7.0,
+        "proxy_centre_offset_ft": 0.023,
+        "station": "F4-RECORDING-WORKSURFACE-01",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-MON-05-01",
+        "model": "apple-studio-display-xdr-2026",
+        "pair_nudge_mm": 7.0,
+        "proxy_centre_offset_ft": 0.023,
+        "station": "F4-PRODUCTION-DESK-01",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-MON-05-02",
+        "model": "apple-studio-display-xdr-2026",
+        "pair_nudge_mm": 7.0,
+        "proxy_centre_offset_ft": 0.023,
+        "station": "F4-PRODUCTION-DESK-01",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-MON-06-01",
+        "model": "apple-studio-display-xdr-2026",
+        "pair_nudge_mm": 7.0,
+        "proxy_centre_offset_ft": 0.023,
+        "station": "F4-PRODUCTION-DESK-02",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-MON-06-02",
+        "model": "apple-studio-display-xdr-2026",
+        "pair_nudge_mm": 7.0,
+        "proxy_centre_offset_ft": 0.023,
+        "station": "F4-PRODUCTION-DESK-02",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-MON-07-01",
+        "model": "apple-studio-display-xdr-2026",
+        "pair_nudge_mm": 7.0,
+        "proxy_centre_offset_ft": 0.023,
+        "station": "F4-PRODUCTION-DESK-03",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-MON-07-02",
+        "model": "apple-studio-display-xdr-2026",
+        "pair_nudge_mm": 7.0,
+        "proxy_centre_offset_ft": 0.023,
+        "station": "F4-PRODUCTION-DESK-03",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-MON-08-01",
+        "model": "apple-studio-display-xdr-2026",
+        "pair_nudge_mm": 7.0,
+        "proxy_centre_offset_ft": 0.023,
+        "station": "F4-PRODUCTION-DESK-04",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-MON-08-02",
+        "model": "apple-studio-display-xdr-2026",
+        "pair_nudge_mm": 7.0,
+        "proxy_centre_offset_ft": 0.023,
+        "station": "F4-PRODUCTION-DESK-04",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-MON-01-01",
+        "model": "hp-z27k-g3",
+        "pair_nudge_mm": 1.65,
+        "proxy_centre_offset_ft": 0.005,
+        "station": "F5-DESK-OKSANA-BONDARENKO",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-MON-01-02",
+        "model": "hp-z27k-g3",
+        "pair_nudge_mm": 1.65,
+        "proxy_centre_offset_ft": 0.005,
+        "station": "F5-DESK-OKSANA-BONDARENKO",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-MON-02-01",
+        "model": "hp-z27k-g3",
+        "pair_nudge_mm": 1.65,
+        "proxy_centre_offset_ft": 0.005,
+        "station": "F5-DESK-LEILA-HOSSEINI",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-MON-02-02",
+        "model": "hp-z27k-g3",
+        "pair_nudge_mm": 1.65,
+        "proxy_centre_offset_ft": 0.005,
+        "station": "F5-DESK-LEILA-HOSSEINI",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-MON-03-01",
+        "model": "hp-z27k-g3",
+        "pair_nudge_mm": 1.65,
+        "proxy_centre_offset_ft": 0.005,
+        "station": "F5-DESK-AMIRA-HASSAN",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-MON-03-02",
+        "model": "hp-z27k-g3",
+        "pair_nudge_mm": 1.65,
+        "proxy_centre_offset_ft": 0.005,
+        "station": "F5-DESK-AMIRA-HASSAN",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-MON-04-01",
+        "model": "hp-z27k-g3",
+        "pair_nudge_mm": 1.65,
+        "proxy_centre_offset_ft": 0.005,
+        "station": "F5-CARREL-01",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-MON-04-02",
+        "model": "hp-z27k-g3",
+        "pair_nudge_mm": 1.65,
+        "proxy_centre_offset_ft": 0.005,
+        "station": "F5-CARREL-01",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-MON-05-01",
+        "model": "hp-z27k-g3",
+        "pair_nudge_mm": 1.65,
+        "proxy_centre_offset_ft": 0.005,
+        "station": "F5-CARREL-02",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-MON-05-02",
+        "model": "hp-z27k-g3",
+        "pair_nudge_mm": 1.65,
+        "proxy_centre_offset_ft": 0.005,
+        "station": "F5-CARREL-02",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-MON-06-01",
+        "model": "hp-z27k-g3",
+        "pair_nudge_mm": 1.65,
+        "proxy_centre_offset_ft": 0.005,
+        "station": "F5-CARREL-03",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-MON-06-02",
+        "model": "hp-z27k-g3",
+        "pair_nudge_mm": 1.65,
+        "proxy_centre_offset_ft": 0.005,
+        "station": "F5-CARREL-03",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-MON-07-01",
+        "model": "hp-z27k-g3",
+        "pair_nudge_mm": 1.65,
+        "proxy_centre_offset_ft": 0.005,
+        "station": "F5-CARREL-04",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-MON-07-02",
+        "model": "hp-z27k-g3",
+        "pair_nudge_mm": 1.65,
+        "proxy_centre_offset_ft": 0.005,
+        "station": "F5-CARREL-04",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-MON-08-01",
+        "model": "hp-z27k-g3",
+        "pair_nudge_mm": 1.65,
+        "proxy_centre_offset_ft": 0.005,
+        "station": "F5-CARREL-05",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-MON-08-02",
+        "model": "hp-z27k-g3",
+        "pair_nudge_mm": 1.65,
+        "proxy_centre_offset_ft": 0.005,
+        "station": "F5-CARREL-05",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F6-USER-MON-01-01",
+        "model": "asus-proart-pa27ucx-k",
+        "pair_nudge_mm": 8.1,
+        "proxy_centre_offset_ft": 0.027,
+        "station": "F6-OFFICE-HELEN-CLARKE-DESK",
+        "support_top_aff_ft": 2.5
+      },
+      {
+        "device": "F6-USER-MON-01-02",
+        "model": "asus-proart-pa27ucx-k",
+        "pair_nudge_mm": 8.1,
+        "proxy_centre_offset_ft": 0.027,
+        "station": "F6-OFFICE-HELEN-CLARKE-DESK",
+        "support_top_aff_ft": 2.5
+      },
+      {
+        "device": "F6-USER-MON-02-01",
+        "model": "asus-proart-pa27ucx-k",
+        "pair_nudge_mm": 8.1,
+        "proxy_centre_offset_ft": 0.027,
+        "station": "F6-DESK-LI-WEI",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F6-USER-MON-02-02",
+        "model": "asus-proart-pa27ucx-k",
+        "pair_nudge_mm": 8.1,
+        "proxy_centre_offset_ft": 0.027,
+        "station": "F6-DESK-LI-WEI",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F6-USER-MON-03-01",
+        "model": "asus-proart-pa27ucx-k",
+        "pair_nudge_mm": 8.1,
+        "proxy_centre_offset_ft": 0.027,
+        "station": "F6-DESK-MARC-DUBOIS",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F6-USER-MON-03-02",
+        "model": "asus-proart-pa27ucx-k",
+        "pair_nudge_mm": 8.1,
+        "proxy_centre_offset_ft": 0.027,
+        "station": "F6-DESK-MARC-DUBOIS",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F6-USER-MON-04-01",
+        "model": "asus-proart-pa27ucx-k",
+        "pair_nudge_mm": 8.1,
+        "proxy_centre_offset_ft": 0.027,
+        "station": "F6-BRIEFING-PREP-DESK-01",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F6-USER-MON-04-02",
+        "model": "asus-proart-pa27ucx-k",
+        "pair_nudge_mm": 8.1,
+        "proxy_centre_offset_ft": 0.027,
+        "station": "F6-BRIEFING-PREP-DESK-01",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F6-USER-MON-05-01",
+        "model": "asus-proart-pa27ucx-k",
+        "pair_nudge_mm": 8.1,
+        "proxy_centre_offset_ft": 0.027,
+        "station": "F6-BRIEFING-PREP-DESK-02",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F6-USER-MON-05-02",
+        "model": "asus-proart-pa27ucx-k",
+        "pair_nudge_mm": 8.1,
+        "proxy_centre_offset_ft": 0.027,
+        "station": "F6-BRIEFING-PREP-DESK-02",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F6-USER-MON-06-01",
+        "model": "asus-proart-pa27ucx-k",
+        "pair_nudge_mm": 8.1,
+        "proxy_centre_offset_ft": 0.027,
+        "station": "F6-BRIEFING-PREP-DESK-03",
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F6-USER-MON-06-02",
+        "model": "asus-proart-pa27ucx-k",
+        "pair_nudge_mm": 8.1,
+        "proxy_centre_offset_ft": 0.027,
+        "station": "F6-BRIEFING-PREP-DESK-03",
+        "support_top_aff_ft": 2.4166666666666665
+      }
+    ],
+    "owner": "2026-11-28 vendor monitors",
+    "replaced_monitors": 50
   },
   "proxy_script_sha256": "2415327e9d9c167e9c88406ff1e6d5b228d7825fcf364bd46f2d2b332854583b",
   "source_glbs": {

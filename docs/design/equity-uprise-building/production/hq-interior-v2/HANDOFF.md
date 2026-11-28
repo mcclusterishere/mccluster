@@ -1,11 +1,47 @@
 # Handoff — Equity Uprise HQ Interior Rebuild v2 (Blender set, Floors 1–7)
 
+> **BRANCH OF RECORD: `claude/equity-uprise-hq-rebuild-zoz1v7`** (owner, 2026-11-28: "Merge into zoz1v7").
+> It merges `claude/project-thread-xk3442` (vendor monitors and building electronics, 86/86) with this branch's
+> owner-directed floating Halo Globe (`b4c2ede8a`). The `.blend`, build report, verification JSON and inventory CSV
+> were rebuilt from the merged code. Build on `zoz1v7`; `xk3442` is superseded and kept for history.
+
+
 Paste the prompt below into the next agent session.
+
+## RESUME HERE (merged 2026-11-28 on `claude/equity-uprise-hq-rebuild-zoz1v7`; the steps below were written on `xk3442`)
+
+Committed: the electronics code, the vendor register 1.1.0, the docs, and (checkpoint 2) the rebuilt
+`EU_HQ_Interiors_v2.blend`, `EU_HQ_Interiors_v2-build-report.json`, `hq-interior-v2-verification.json` (86/86) and the
+inventory CSV. Still to do: steps 5–8 below (studio sheets, floor re-renders, index audit and gates, report). Steps 1–4
+are only needed if the build changes again.
+
+1. Build (about 25 min, CPU), from the repo root:
+   `python build_hq_interior_v2.py -- --repo . --pack <pack> --out /tmp/b/new.blend` (bpy 4.2 module; the pack is
+   `docs/design/equity-uprise-building/references/hq-interior-concept-v2` from branch `docs/equity-uprise-hq-interior-concepts`).
+   Expect log lines `ELECTRONICS f placed unplaced`: 1 98 0, 2 73 2, 3 86 0, 4 120 0, 5 110 0, 6 105 0, 7 27 4.
+2. Verify: `verify_hq_interior_v2.py -- --blend /tmp/b/new.blend --repo . --pack <pack> --out <dir>/hq-interior-v2-verification.json`
+   (writes the inventory CSV beside it). Expect 86/86.
+3. Copy the .blend, `<out>-build-report.json` (rename to `EU_HQ_Interiors_v2-build-report.json`), the verification JSON
+   and the CSV into this folder.
+4. Close-up check (16 samples, 50 %): `render_hq_interior_v2.py -- --outdir /tmp/b/r --views F04_EL_RACK,F06_EL_PREP_DESKS,F07_EL_HEADHOUSE_DOOR --samples 16 --scale 50`.
+   These three cameras were just moved (rack camera now inside the IT room at (48.3, 60.6); the prep-desk camera had
+   been inside the elevator shaft). The other five close-ups were checked and read well.
+5. Studio sheets: `render_device_studio.py -- --outdir renders/devices --samples 48` (none are on the branch yet).
+6. Re-render every floor at review quality (40 samples, one render at a time; 4 CPUs): all `F0X_TOP/EYE/BOARD`,
+   `F01_ENTRY`, `F06_HALO_SUITE` and the eight `F0X_EL_*` close-ups, save JPEGs into `renders/`, then
+   `compose_review_sheets.py <png dir> <pack dir> <this dir>`. `BEFORE_*` (unchanged builder models) and the Halo hero
+   shots may stay; say so.
+7. Run `python docs/design/equity-uprise-building/production/audit_building_context.py --write`, then without
+   `--write`; run the repo-source and program-coverage gates. Commit with the session trailers and push to the same branch.
+8. Report to the owner: the Prime rebuild was skipped (Prime offline); the `get-it-back` episode work is Prime-only
+   and was not done; the F6 preparation desks are kept as built (placement undecided, do not settle it); the six
+   unplaced devices; the F1–F6 readers with no door; the unsourced values; and the open owner decisions (README →
+   Open items). Branch `claude/equity-uprise-hq-rebuild-zoz1v7` can be fast-forwarded to this branch on the owner's OK.
 
 ---
 
 You are picking up the Equity Uprise HQ Interior Rebuild v2: an editable Blender set for Floors 1–7. Repo:
-`mcclusterishere/mccluster`, branch **`claude/equity-uprise-hq-rebuild-zoz1v7`** (pushed). Work folder:
+`mcclusterishere/mccluster`, branch **`claude/equity-uprise-hq-rebuild-zoz1v7`** (pushed; merged with `claude/project-thread-xk3442`). Work folder:
 `docs/design/equity-uprise-building/production/hq-interior-v2/`. Before any edit, read the root `AGENTS.md`,
 `docs/design/equity-uprise-building/AGENTS.md` (and run its context audit), `REFERENCE-AUTHORITY.md`, then this folder's
 `README.md`. This is a Blender set build only: no website, Worker or database changes. Never draw a logo. Never open the
@@ -36,7 +72,7 @@ The CSV, the proxy script and the 7 SVGs are also copied, with hashes, into `hq-
   masters). It includes the 1.66× Halo Globe and the 29 flagship workstations described below.
 - Scripts: `build_hq_interior_v2.py`, `eu_hq_kit.py`, `hq_interior_v2_layout.py`, `verify_hq_interior_v2.py`,
   `render_hq_interior_v2.py`, `compose_review_sheets.py`.
-- `hq-interior-v2-verification.json`: 81/81 checks pass in a fresh Blender process (v2.1).
+- `hq-interior-v2-verification.json`: 86/86 checks pass in a fresh Blender process (v2.1 + electronics).
 - **v2.1 merge** (`hq_interior_v2_merge.py`): the existing v3 interior layer, the restored builder objects and the
   device layer are back (219/286 v3 pieces kept, 67 superseded with reasons, 79/86 F1–F6 devices). See the README's
   v2.1 section before changing any placement: do NOT redraw what already exists; enhance it.
@@ -79,7 +115,7 @@ Windows Claude app needs updating). `System32` should be removed from that list.
    The commands are in `README.md` → "Where it was built":
    - generate the gitignored F1–F6 GLBs with the official floor builders
    - run `build_hq_interior_v2.py --repo . --pack <pack> --out <new .blend>`
-   - run `verify_hq_interior_v2.py` (expect 81/81)
+   - run `verify_hq_interior_v2.py` (expect 86/86)
    - run `render_hq_interior_v2.py --samples 64` or more; set `cycles.device = GPU` if available
 3. **Compare and report** (first pass done, see step 1). After a GPU re-render, compare the renders against the boards (`renders/compare/*_board_vs_rebuild.jpg`) and report
    honestly where they match and where they don't.
@@ -91,7 +127,8 @@ Windows Claude app needs updating). `System32` should be removed from that list.
      Do not swap in Cesium ion imagery for a stored render (terms; see `textures/README.md`).
    - The two L7 deviations: 7.4 moved out of `F7-MECH-UNIT-01`; 7.5 is realised by the existing `F7-MECH-UNIT-02`.
    - Visual approval of the inferred board dressing (all `S…` tags in the inventory).
-   - Resolved: the three F6 preparation desks now sit next to Helen's office (east wall), with their chairs and devices.
+   - F6 preparation desks: kept next to Helen's office (east wall) as built; placement still awaits owner confirmation.
+   - Where the F1–F6 reader/intercom doors are; L7 access point and decoder mounting; F2 AV camera wall; monitor picks.
    - v2.1: staff named at both an anchored station and their existing desk — replace, or second work point?
    - The `get-it-back` music-video scene on Prime uses the canonical Floor 6 Core v2 model, not this set; keep them separate.
 
@@ -112,38 +149,27 @@ Boundaries you must keep, and tell the owner about honestly:
 - B1, the live website's electronics GLB and the canonical registry stay unchanged. Devices the registry lacks, such as
   door position switches, are added in the set only, marked `proposed_not_registered`.
 
-State:
+State (2026-11-28, cloud pass on branch `claude/project-thread-xk3442`, fast-forward of `zoz1v7`):
 1. **Workstations, DONE:** 29 on F1–F6 (Dell Pro Precision 9 T6, Framework Desktop 495, System76 Thelio Major, Mac
-   Studio M5 Ultra, HP Z8 Fury G6i, ASUS ET900N G3).
-   - Built by `eu_hq_devices.py`: one closed master and one `_CUTAWAY` master per model; each build asserts the
-     catalog's exact envelope.
-   - Sources are in `device-flagship-configs-v1.json`.
-   - Wired into `build_hq_interior_v2.py` → `place_devices()` at each authored binding (0.0 ft offset from the proxies;
-     `EU_HQ_Interiors_v2-build-report.json` → `device_upfit`). Verifier 81/81.
-   - Studio previews show the Mac Studio, the towers and their cutaways reading correctly. The internals are dark and
-     need the studio interior light that `render_device_studio.py` now adds.
-2. **Vendor register, STARTED:** `device-vendor-register-v1.json` holds every pick so far with its sources, plus the
-   desk-fit rule.
-   - Fit rule: 22 of 32 monitor stations (all of F4, F5, F6) hold two monitors on 610 mm centres, so they need
-     27-inch-class flagships. F1–F3 stations are single.
-   - Monitor picks: F1 Dell UltraSharp 52 U5226KW; F2/F3 EIZO ColorEdge CG3100X (monitor maker, owner rule);
-     F4 Apple Studio Display XDR (nudge each of a pair 6 mm outward); F5 and F6 need their line's 27-inch flagship
-     (HP Z27k G3? ASUS ProArt 27-inch?): source the dimensions first.
-   - Other picks: cameras Axis P3268-LV, access points Cisco CW9178I, readers HID Signo 40, door contacts
-     Sentrol 1078.
-   - Still to source: everything under `pending_types`.
-3. **Next steps, in order:**
-   1. Finish the monitor dimensions.
-   2. Add monitor masters to `eu_hq_devices.py` (closed only, with a stand at the published height range).
-   3. Swap the 62 monitor proxies in `place_devices()` the same way as the workstations.
-   4. Re-verify.
-   5. Bring the non-computer devices into the set. They are NOT in the `.blend` yet; positions and ports are in
-      `production/electronics/generated/equity-uprise-device-components-v1.json` (819 componentized devices, absolute
-      `position_ft`). Build vendor masters per type from the register and place them on F1–L7. Write each device's
-      connection record (switch and port, PoE class, VLAN, wireless link) as custom properties on its instance.
-   6. Add Sentrol 1078 contacts at each access-reader door.
-   7. Extend the verifier: envelope versus datasheet, every device bound to a connection, no wall collisions.
-   8. Render studio sheets and in-room close-ups.
+   Studio M5 Ultra, HP Z8 Fury G6i, ASUS ET900N G3), built by `eu_hq_devices.py` (closed + `_CUTAWAY` masters, envelopes
+   asserted, sources in `device-flagship-configs-v1.json`).
+2. **Monitors, DONE:** 50 of 54 F1–F6 proxies swapped (`eu_hq_electronics.py` → `MONITORS`, `MONITOR_BY_LEVEL`):
+   F1 Dell UltraSharp 52 (intake credenza U2725QE), F2/F3 EIZO CG3100X, F4 Apple Studio Display XDR, F5 HP Z27k G3,
+   F6 ASUS ProArt PA27UCX-K. Pairs nudged by (W − 610)/2 + 0.5 mm. The other 4 lost their supports in v2.1. B1 unchanged.
+3. **Building electronics, DONE:** 619 of 625 registered F1–L7 non-computer devices placed as vendor masters
+   (`F0X_EL_*`) on real surfaces (ray casts), each with `eu_connections` from the connections JSON (sandbox only).
+   IDF rack (APC AR3100 with Cisco/Panduit/Corning/Crestron/Q-SYS/APC gear) on F1–F6; F4–F6 rack-face proxies moved to
+   `F0X_Superseded_by_vendor_electronics`. Six unplaced, with reasons (README).
+4. **Sentrol 1078 contacts, DONE where a door exists:** the two L7 headhouse doors. The F1–F6 readers stand in open
+   floor without a door (owner question).
+5. **Verifier, DONE:** 86/86 (five electronics checks added).
+6. **Renders:** studio sheets in `renders/devices/`, all floors re-rendered, eight `F0X_EL_*` close-ups,
+   `compose_review_sheets.py` re-run. The Halo hero shots (`F06_HALO_CLOSE`, `F06_HALO_SUITE`) and `BEFORE_*` were
+   not re-rendered in this pass.
+7. **Not done, Prime only:** the Prime rebuild (Prime offline) and the `get-it-back` episode work (renders on Prime,
+   uncommitted worktree there).
+8. **Still to source:** `pending_types` (fire-alarm read-only gateway, B1 only; keyboard and mouse per line, not in
+   the registry) and the `unsourced` values listed in the register.
 
 **Gotchas already solved; keep them:**
 

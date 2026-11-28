@@ -277,6 +277,12 @@ for di in dg.object_instances:
         lo = [min(lo[i], a_[i]) for i in range(3)]
         hi = [max(hi[i], b_[i]) for i in range(3)]
     foot[par.name] = (lo, hi)
+# building electronics (vendor upfit): wall/ceiling/desk/rack-mounted devices are not walking obstacles (wall devices
+# protrude < 4 in, floor boxes are flush); the floor-standing rack enclosure and MFPs are. They get their own checks.
+EL_FOOT = {n: v for n, v in foot.items() if "_EL_" in n}
+for n in list(EL_FOOT):
+    if bpy.data.objects[n].get("eu_asset_type") not in ("rack_enclosure", "mfp"):
+        foot.pop(n)
 
 CELL = 0.5
 N = int(72 / CELL)
@@ -463,7 +469,7 @@ for f in range(1, 7):
     # devices: each kept device stands on a support that is still in the scene
     devs = {}
     for o in members(FLOORS[f]):
-        if o.get("eu_device_id"):
+        if o.get("eu_device_id") and "_EL_" not in o.name:
             devs.setdefault(o["eu_device_id"], o.get("eu_station_id"))
     orphan = [d for d, st in devs.items() if st not in present and not any(
         x.get("eu_from_builder_object", "").split("::")[0] == st for x in members(FLOORS[f]))]
@@ -537,6 +543,110 @@ for f in range(1, 7):
 check("existing interior layer restored: v3 pieces kept + superseded account for all of them",
       tot_kept + tot_sup == tot_layout, {"layout": tot_layout, "kept": tot_kept, "superseded": tot_sup})
 R["merge"] = MERGE
+
+# ------------------------------------------------------------- vendor electronics upfit (owner, 2026-11-28)
+import eu_hq_electronics as EL  # noqa: E402
+BUILD = json.loads(bpy.context.scene.get("eu_build", "{}"))
+REG = json.loads((Path(__file__).resolve().parent / "device-vendor-register-v1.json").read_text())
+# 1. every vendor master matches its published envelope (asserted at build; re-measured here from the saved mesh)
+bad_env, n_env = [], 0
+for c in bpy.data.collections["KIT_Assets"].children:
+    for o in c.objects:
+        if o.type == "MESH" and o.get("eu_envelope_mm_wdh") and o.get("eu_vendor_model"):
+            n_env += 1
+            want = list(o["eu_envelope_mm_wdh"])
+            vs = o.data.vertices
+            ext = [(max(v.co[i] for v in vs) - min(v.co[i] for v in vs)) * 1000 for i in range(3)]
+            key = o.name[4:]
+            if key == "cisco-desk-phone-9871":      # posed on its footstand; the body is asserted before posing
+                continue
+            if any(abs(ext[i] - want[i]) > 1.0 for i in range(3)):
+                bad_env.append((o.name, [round(e, 1) for e in ext], want))
+for k, spec in EL.MONITORS.items():
+    o = bpy.data.objects.get("DEV_" + k)
+    if o is None or abs(spec["W"] - o["eu_envelope_mm_wdh"][0]) > 0.5 or abs(spec["D"] - o["eu_envelope_mm_wdh"][1]) > 0.5:
+        bad_env.append(("monitor " + k, None, spec["W"]))
+regd = REG["selections"]["devices"]
+missing_src = sorted(k for k in {v[0] for v in EL.TYPE_MODEL.values()} | {"sentrol-1078", "apc-netshelter-sx-ar3100"}
+                     if not regd.get(k, {}).get("sources"))
+missing_src += sorted(k for k in EL.MONITORS if not REG["selections"]["monitor_models"].get(k, {}).get("sources"))
+check("electronics: every vendor master matches its datasheet envelope (<= 1 mm) and cites a source",
+      not bad_env and not missing_src, {"masters": n_env, "mismatch": bad_env, "no_source": missing_src})
+# 2. monitors: all F1-F6 monitor bindings carry the floor line's vendor display; pairs do not overlap
+mons = [o for f in range(1, 7) for o in members(FLOORS[f]) if o.get("eu_vendor_key") in EL.MONITORS and "_DEV_" in o.name]
+sys.path.insert(0, str(REPO / "docs/design/equity-uprise-building/production/electronics"))
+from device_placement_bindings import load_bindings  # noqa: E402
+MB = {k: v for k, v in dict(load_bindings()).items() if v["asset_type"] == "monitor" and not k.startswith("B1")}
+dropped_m = {d for f in range(1, 7) for d in (json.loads(FLOORS[f].get("eu_merge", "{}")).get("devices", {}).get("dropped", {}))}
+missing_m = sorted(set(MB) - {o["eu_device_id"] for o in mons} - dropped_m)
+wrong_m = sorted(o["eu_device_id"] for o in mons if o["eu_vendor_key"] != (EL.MONITOR_STATION_OVERRIDE.get(o["eu_station_id"])
+                                                                           or EL.MONITOR_BY_LEVEL[int(o["eu_device_id"][1])]))
+pair_clash = []
+by_st = {}
+for o in mons:
+    by_st.setdefault(o["eu_station_id"], []).append(o)
+for st, obs in by_st.items():
+    if len(obs) == 2:
+        a_, b_ = (EL.master_box(x.instance_collection, x.matrix_world) for x in obs)
+        if EL._overlap(a_, b_, 0.0):
+            pair_clash.append(st)
+check("electronics: every kept F1-F6 monitor is its floor line's vendor display; no pair overlaps on its 610 mm centres",
+      not missing_m and not wrong_m and not pair_clash,
+      {"monitors": len(mons), "bindings": len(MB), "dropped_with_support": len(dropped_m & set(MB)), "missing": missing_m,
+       "wrong_model": wrong_m, "pair_overlaps": pair_clash})
+# 3. every registered non-computer device is placed with its connection record, or reported with a reason
+COMPS = json.loads((REPO / "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-device-components-v1.json").read_text())["devices"]
+want = {d["asset_id"] for d in COMPS if not d["asset_id"].startswith("B1") and d["asset_type"] not in EL.SKIP_TYPES}
+els = {o["eu_device_id"]: o for f in range(1, 8) for o in members(FLOORS[f]) if "_EL_" in o.name and "eu_device_id" in o.keys()}
+unplaced = BUILD.get("electronics_upfit", {}).get("unplaced", {})
+silent = sorted(want - set(els) - set(unplaced))
+CONNS = json.loads((REPO / "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-electronics-connections-v1.json").read_text())["connections"]
+has_conn = set()
+for c in CONNS:
+    for k in (c["from_asset_id"], c["to_asset_id"]):
+        has_conn.add(k)
+        has_conn.add(k.rsplit("::", 1)[0])
+unbound = sorted(i for i, o in els.items() if i in want and i in has_conn and not json.loads(o.get("eu_connections", "{}")).get("connection_ids"))
+check("electronics: every registered F1-L7 device is placed with its connection record or reported unplaced with a reason",
+      not silent and not unbound,
+      {"registered": len(want), "placed": len(want & set(els)), "unplaced_with_reason": len(unplaced),
+       "silent_omissions": silent, "placed_but_unbound": unbound})
+# 4. no device cuts into a wall, core or stair (coplanar contact <= 12 mm allowed); no two devices overlap
+wall_hits, dev_hits = [], []
+for f in range(1, 8):
+    shell = [o for o in members(bpy.data.collections[f"F{f:02d}_Shell"]) if o.type == "MESH" and not any(
+        k in o.name for k in DOOR_PASS) and "slab" not in o.name and "ROOF-DECK" not in o.name and "roof" not in o.name.split("::")[-1]]
+    sb = [(o.name, EL._wbox(o)) for o in shell]
+    eb = [(o.name, EL.master_box(o.instance_collection, o.matrix_world), o) for o in members(FLOORS[f]) if "_EL_" in o.name and o.instance_collection]
+    for n, b_, o in eb:
+        if o.get("eu_asset_type") in ("door_position_switch", "door_position_magnet"):
+            continue
+        for wn, wb in sb:
+            if EL._overlap(b_, wb, 0.0):
+                pen = min(min(b_[1][i], wb[1][i]) - max(b_[0][i], wb[0][i]) for i in range(3))
+                if pen > 0.012:
+                    wall_hits.append((n, wn, round(pen * 1000)))
+    for i in range(len(eb)):
+        for j in range(i + 1, len(eb)):
+            n1, b1, o1 = eb[i]
+            n2, b2, o2 = eb[j]
+            if "SEC-DPS" in n1 and "SEC-DPS" in n2:
+                continue
+            if o1.get("eu_asset_type") == "rack_enclosure" or o2.get("eu_asset_type") == "rack_enclosure":
+                continue      # rack gear sits inside its enclosure by design
+            if EL._overlap(b1, b2, 0.002):
+                dev_hits.append((n1, n2))
+check("electronics: no device cuts into a wall, core or stair (coplanar contact <= 12 mm), and no two devices overlap",
+      not wall_hits and not dev_hits, {"wall_cuts": wall_hits[:12], "device_overlaps": dev_hits[:12]})
+# 5. door position switches: a Sentrol 1078 contact + magnet at every access-reader door
+dps = [o for o in els.values() if o.get("eu_asset_type") == "door_position_switch"]
+mags = [o for o in els.values() if o.get("eu_asset_type") == "door_position_magnet"]
+dc = [x for f_ in BUILD.get("electronics_upfit", {}).get("floors", {}).values() for x in f_.get("door_contacts", [])]
+check("electronics: every access reader at a door has a Sentrol 1078 contact and magnet (proposed_not_registered)",
+      len(dps) == len(mags) == sum(1 for x in dc if x.get("contact")) and all(o.get("eu_registry") == "proposed_not_registered" for o in dps),
+      {"contacts": len(dps), "magnets": len(mags), "readers_without_door": [x["reader"] for x in dc if not x.get("contact")]})
+R["electronics"] = {"masters": n_env, "monitors": len(mons), "devices_placed": len(els), "unplaced": unplaced,
+                    "door_contacts": len(dps)}
 
 R["stack"] = {f: {k: v[1] for k, v in s.items()} for f, s in stack.items()}
 R["routes"] = ROUTES
