@@ -53,13 +53,14 @@ Windows Claude app needs updating). `System32` should be removed from that list.
 
 0. **Upgrade, don't replace.** Done for 131 pieces (README → "Meshes upgraded in place"). Remaining v3 meshes (task
    chairs, files, carrels, F4 set gear, rugs) can be upgraded the same way once a better kit master exists.
-1. **Renders.** IMPORTANT: the 29 renders in `renders/` predate two owner changes, the 1.66× Halo Globe and the
-   flagship workstation upfit. Their F6 views therefore show the old 4.5 ft globe and the old proxy computers.
-   - When this handoff was written, a cloud render of `F06_HALO_CLOSE` (1920×1080, 256 samples), `F06_HALO_SUITE` and
-     the F6 plan, eye and board views was still running.
-   - Studio sheets of the six flagship machines (`render_device_studio.py` → `renders/devices/`) were queued after it.
-   - If `renders/F06_HALO_CLOSE.jpg` or `renders/devices/` is not on the branch, those renders were lost with the
-     container. Re-render them, plus all F1–F6 views, from the current `.blend`.
+1. **Renders.** The Halo hero shots are DONE and committed: `renders/F06_HALO_CLOSE.jpg` (1920×1080, 256 samples) and
+   `renders/F06_HALO_SUITE.jpg` (1920×1080, 160 samples). The F6 plan, eye and board views and `renders/compare/F06_*`
+   were re-rendered with the 1.66× globe.
+   - All of these predate the workstation upfit, so their desks still show the old proxy computers.
+   - The F1–F5 renders predate both changes.
+   - Studio sheets of the six flagship machines (`render_device_studio.py` → `renders/devices/`) were queued in the
+     cloud session. If `renders/devices/` is not on the branch, they were lost: re-run it.
+   - Then re-render every floor from the current `.blend`.
    **Earlier pass (cloud CPU, 2026-11-28):** `renders/` holds 29 JPEGs rendered from the committed v2.1
    `EU_HQ_Interiors_v2.blend`, which was re-verified at 81/81 before rendering: `F0X_TOP` (plan, cut at 9.5 ft AFF),
    `F0X_EYE` (datum 36,28 at 1.65 m), `F0X_BOARD` (framed like the board), `F06_HALO_SUITE`, `F01_ENTRY`, and
