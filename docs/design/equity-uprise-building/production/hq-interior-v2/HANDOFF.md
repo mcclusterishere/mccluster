@@ -8,35 +8,51 @@
 
 Paste the prompt below into the next agent session.
 
-## RESUME HERE (merged 2026-11-28 on `claude/equity-uprise-hq-rebuild-zoz1v7`; the steps below were written on `xk3442`)
+## RESUME HERE (updated 2026-11-28 23:45 UTC, cloud session; branch `claude/equity-uprise-hq-rebuild-zoz1v7`)
 
-Committed: the electronics code, the vendor register 1.1.0, the docs, and (checkpoint 2) the rebuilt
-`EU_HQ_Interiors_v2.blend`, `EU_HQ_Interiors_v2-build-report.json`, `hq-interior-v2-verification.json` (86/86) and the
-inventory CSV. Still to do: steps 5–8 below (studio sheets, floor re-renders, index audit and gates, report). Steps 1–4
-are only needed if the build changes again.
+**State now**
+- Code: the merged branch, including `8d0ca4fd2` (vendor register 1.1.1, sourced dimensions for the QMX3 box, Altronix
+  TM400, Cisco switch and Panduit patch panel).
+- `EU_HQ_Interiors_v2.blend`, `EU_HQ_Interiors_v2-build-report.json`, `hq-interior-v2-verification.json` and the
+  inventory CSV were rebuilt from that code and committed. **86/86** in a fresh process. Build counts
+  (`ELECTRONICS floor placed unplaced`): 1 98 0, 2 73 2, 3 86 0, 4 120 0, 5 110 0, 6 105 0, 7 27 4.
+- **Renders are NOT yet refreshed for this build.** `renders/` still holds the previous pass. A cloud CPU chain was
+  running (studio sheets, then all views, then the Halo hero shots). If its renders are not on the branch, they were
+  lost with the container: do steps 1–4 below.
 
-1. Build (about 25 min, CPU), from the repo root:
-   `python build_hq_interior_v2.py -- --repo . --pack <pack> --out /tmp/b/new.blend` (bpy 4.2 module; the pack is
-   `docs/design/equity-uprise-building/references/hq-interior-concept-v2` from branch `docs/equity-uprise-hq-interior-concepts`).
-   Expect log lines `ELECTRONICS f placed unplaced`: 1 98 0, 2 73 2, 3 86 0, 4 120 0, 5 110 0, 6 105 0, 7 27 4.
-2. Verify: `verify_hq_interior_v2.py -- --blend /tmp/b/new.blend --repo . --pack <pack> --out <dir>/hq-interior-v2-verification.json`
-   (writes the inventory CSV beside it). Expect 86/86.
-3. Copy the .blend, `<out>-build-report.json` (rename to `EU_HQ_Interiors_v2-build-report.json`), the verification JSON
-   and the CSV into this folder.
-4. Close-up check (16 samples, 50 %): `render_hq_interior_v2.py -- --outdir /tmp/b/r --views F04_EL_RACK,F06_EL_PREP_DESKS,F07_EL_HEADHOUSE_DOOR --samples 16 --scale 50`.
-   These three cameras were just moved (rack camera now inside the IT room at (48.3, 60.6); the prep-desk camera had
-   been inside the elevator shaft). The other five close-ups were checked and read well.
-5. Studio sheets: `render_device_studio.py -- --outdir renders/devices --samples 48` (none are on the branch yet).
-6. Re-render every floor at review quality (40 samples, one render at a time; 4 CPUs): all `F0X_TOP/EYE/BOARD`,
-   `F01_ENTRY`, `F06_HALO_SUITE` and the eight `F0X_EL_*` close-ups, save JPEGs into `renders/`, then
-   `compose_review_sheets.py <png dir> <pack dir> <this dir>`. `BEFORE_*` (unchanged builder models) and the Halo hero
-   shots may stay; say so.
-7. Run `python docs/design/equity-uprise-building/production/audit_building_context.py --write`, then without
-   `--write`; run the repo-source and program-coverage gates. Commit with the session trailers and push to the same branch.
-8. Report to the owner: the Prime rebuild was skipped (Prime offline); the `get-it-back` episode work is Prime-only
-   and was not done; the F6 preparation desks are kept as built (placement undecided, do not settle it); the six
-   unplaced devices; the F1–F6 readers with no door; the unsourced values; and the open owner decisions (README →
-   Open items). Branch `claude/equity-uprise-hq-rebuild-zoz1v7` can be fast-forwarded to this branch on the owner's OK.
+**Do next, in order (best on Prime: Cycles on the GPU)**
+1. Studio sheets: `render_device_studio.py -- --outdir <png>/devices --samples 64`. Then make JPEGs in
+   `renders/devices/` and a contact sheet `renders/devices/flagship_studio_sheet.jpg`.
+2. All views: `render_hq_interior_v2.py -- --outdir <png> --samples 64`. The default list is every `F0X_TOP/EYE/BOARD`,
+   `F06_HALO_CLOSE`, `F06_HALO_SUITE`, `F01_ENTRY`, every `F0X_EL_*` close-up and `BEFORE_F01/F06_*`. Render one at a
+   time. On Prime, set `cycles.device = "GPU"` (the script forces CPU at line 37; change it locally or add a flag).
+3. Halo hero shots, final quality: `--views F06_HALO_CLOSE --samples 200 --res 1920x1080 --bounces 16`, then
+   `--views F06_HALO_SUITE --samples 128 --res 1920x1080 --bounces 12`.
+4. Make JPEGs in `renders/`, then run `compose_review_sheets.py <png> <pack> <this folder>` (writes `renders/compare/`).
+5. Update README, the renders paragraph below and `PROJECT-STATE.md`. Run
+   `production/audit_building_context.py --write`, then the same without `--write`. Run the hygiene, repo-source and
+   program-coverage gates. Revert the machine-path-only noise in `equity-uprise-program-coverage-report.json`. Commit
+   with the session trailers and push to this branch only.
+6. Report to the owner (see "Owner decisions still open" below, plus the six unplaced devices and the drawing-only
+   values: CAB-B4 outer size, Sentrol flange, AR3100 rail setback).
+
+Do not apply `git stash@{0}` if it exists on the old container; it is superseded monitor work.
+
+**Core rendering (separate work, not this set).** The owner said "ship core rendering". The Core production job
+pipeline is PR [#882](https://github.com/mcclusterishere/mccluster/pull/882) (`claude/relaxed-bardeen-p395y8` → `main`):
+CI 18/18 green, mergeable, 66/66 production tests pass. **Not merged.** Gates, in order:
+- finish the s31 proof on Prime (the Prime session is running it);
+- apply `supabase/pending/production_pipeline_v1.sql` per `supabase/pending/PROMOTION-ORDER.md` (the cloud session's
+  Supabase connector failed to connect);
+- merge only on the owner's explicit "merge 882"; deploy `mccluster-mcp`; promote `deploy/ovh-production` with
+  `promote-ovh-production.yml` (`PROMOTE_OVH`).
+
+That job type renders only the pipeline's own shots, through named actions with no script field, so it cannot run this
+HQ build. Rendering HQ through Core needs a new named job type (for example "render committed `.blend` at commit X with
+cameras Y"), which is its own reviewed change.
+
+**Prime access.** Remote Control lists `mccluster`, `mccluster-s31-proof`, `Equity Uprise App` and `System32` on Prime.
+None of them is served to cloud sessions. A Claude Code session running on Prime itself is the working path.
 
 ---
 

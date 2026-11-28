@@ -45,12 +45,12 @@
       "check": "F01 top + eye cameras",
       "passed": true,
       "detail": [
-        "CAM_F01_TOP",
         "CAM_F01_EL_RECEPTION",
+        "CAM_F01_TOP",
         "CAM_F01_EL_JOURNEY_AV",
         "CAM_F01_ENTRY",
-        "CAM_F01_BOARD",
-        "CAM_F01_EYE"
+        "CAM_F01_EYE",
+        "CAM_F01_BOARD"
       ]
     },
     {
@@ -71,8 +71,8 @@
       "passed": true,
       "detail": [
         "CAM_F02_EYE",
-        "CAM_F02_BOARD",
-        "CAM_F02_TOP"
+        "CAM_F02_TOP",
+        "CAM_F02_BOARD"
       ]
     },
     {
@@ -92,8 +92,8 @@
       "check": "F03 top + eye cameras",
       "passed": true,
       "detail": [
-        "CAM_F03_BOARD",
         "CAM_F03_EYE",
+        "CAM_F03_BOARD",
         "CAM_F03_TOP"
       ]
     },
@@ -114,11 +114,11 @@
       "check": "F04 top + eye cameras",
       "passed": true,
       "detail": [
-        "CAM_F04_TOP",
-        "CAM_F04_EL_DESK",
         "CAM_F04_EYE",
-        "CAM_F04_EL_RACK",
-        "CAM_F04_BOARD"
+        "CAM_F04_EL_DESK",
+        "CAM_F04_BOARD",
+        "CAM_F04_TOP",
+        "CAM_F04_EL_RACK"
       ]
     },
     {
@@ -139,9 +139,9 @@
       "passed": true,
       "detail": [
         "CAM_F05_EYE",
-        "CAM_F05_BOARD",
+        "CAM_F05_EL_CARREL",
         "CAM_F05_TOP",
-        "CAM_F05_EL_CARREL"
+        "CAM_F05_BOARD"
       ]
     },
     {
@@ -161,13 +161,13 @@
       "check": "F06 top + eye cameras",
       "passed": true,
       "detail": [
-        "CAM_F06_HALO_CLOSE",
-        "CAM_F06_HALO_SUITE",
-        "CAM_F06_BOARD",
         "CAM_F06_EL_HELEN",
-        "CAM_F06_EL_PREP_DESKS",
+        "CAM_F06_HALO_CLOSE",
+        "CAM_F06_TOP",
         "CAM_F06_EYE",
-        "CAM_F06_TOP"
+        "CAM_F06_EL_PREP_DESKS",
+        "CAM_F06_HALO_SUITE",
+        "CAM_F06_BOARD"
       ]
     },
     {
@@ -187,10 +187,10 @@
       "check": "F07 top + eye cameras",
       "passed": true,
       "detail": [
-        "CAM_F07_EYE",
-        "CAM_F07_BOARD",
+        "CAM_F07_TOP",
         "CAM_F07_EL_HEADHOUSE_DOOR",
-        "CAM_F07_TOP"
+        "CAM_F07_EYE",
+        "CAM_F07_BOARD"
       ]
     },
     {

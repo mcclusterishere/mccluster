@@ -284,13 +284,13 @@
             "connections": 2,
             "model": "panduit-minicom-cat6a-2port",
             "mount": "F01_it_divider_1",
-            "slide_mm": 360
+            "slide_mm": 240
           },
           "F1-AV-DSP-01::PWR-OUTLET": {
             "connections": 2,
             "model": "hubbell-hbl5362-plate",
             "mount": "F01_it_divider_1",
-            "slide_mm": 480
+            "slide_mm": 360
           },
           "F1-AV-MIC-01": {
             "connections": 2,
@@ -662,7 +662,7 @@
             "connections": 5,
             "model": "hid-mercury-mp4502-in-enclosure",
             "mount": "F01_it_divider_1",
-            "slide_mm": 420
+            "slide_mm": 360
           },
           "F1-SEC-ACCESS-CTRL-01::DATA-JACK": {
             "connections": 2,
@@ -913,13 +913,13 @@
             "connections": 2,
             "model": "panduit-minicom-cat6a-2port",
             "mount": "F02_storage_div_1",
-            "slide_mm": 360
+            "slide_mm": 240
           },
           "F2-AV-DSP-01::PWR-OUTLET": {
             "connections": 2,
             "model": "hubbell-hbl5362-plate",
             "mount": "F02_storage_div_1",
-            "slide_mm": 480
+            "slide_mm": 360
           },
           "F2-AV-MIC-01": {
             "connections": 2,
@@ -1183,7 +1183,7 @@
             "connections": 5,
             "model": "hid-mercury-mp4502-in-enclosure",
             "mount": "F02_storage_div_1",
-            "slide_mm": 420
+            "slide_mm": 360
           },
           "F2-SEC-ACCESS-CTRL-01::DATA-JACK": {
             "connections": 2,
@@ -1409,13 +1409,13 @@
             "connections": 2,
             "model": "panduit-minicom-cat6a-2port",
             "mount": "F03_records_div_1",
-            "slide_mm": 360
+            "slide_mm": 240
           },
           "F3-AV-DSP-01::PWR-OUTLET": {
             "connections": 2,
             "model": "hubbell-hbl5362-plate",
             "mount": "F03_records_div_1",
-            "slide_mm": 480
+            "slide_mm": 360
           },
           "F3-AV-MIC-01": {
             "connections": 2,
@@ -1517,7 +1517,7 @@
             "connections": 2,
             "model": "siemens-qmx3-p74",
             "mount": "F03_west_wall",
-            "slide_mm": -660
+            "slide_mm": 0
           },
           "F3-BAS-ENV-03": {
             "connections": 2,
@@ -1715,7 +1715,7 @@
             "connections": 5,
             "model": "hid-mercury-mp4502-in-enclosure",
             "mount": "F03_records_div_1",
-            "slide_mm": 420
+            "slide_mm": 360
           },
           "F3-SEC-ACCESS-CTRL-01::DATA-JACK": {
             "connections": 2,
@@ -1992,13 +1992,13 @@
             "connections": 2,
             "model": "panduit-minicom-cat6a-2port",
             "mount": "F04_storage_div_1",
-            "slide_mm": 360
+            "slide_mm": 240
           },
           "F4-AV-DSP-01::PWR-OUTLET": {
             "connections": 2,
             "model": "hubbell-hbl5362-plate",
             "mount": "F04_storage_div_1",
-            "slide_mm": 480
+            "slide_mm": 360
           },
           "F4-AV-MIC-01": {
             "connections": 2,
@@ -2358,7 +2358,7 @@
             "connections": 5,
             "model": "hid-mercury-mp4502-in-enclosure",
             "mount": "F04_storage_div_1",
-            "slide_mm": 420
+            "slide_mm": 360
           },
           "F4-SEC-ACCESS-CTRL-01::DATA-JACK": {
             "connections": 2,
@@ -2756,13 +2756,13 @@
             "connections": 2,
             "model": "panduit-minicom-cat6a-2port",
             "mount": "F05_evidence_div_1",
-            "slide_mm": 360
+            "slide_mm": 240
           },
           "F5-AV-DSP-01::PWR-OUTLET": {
             "connections": 2,
             "model": "hubbell-hbl5362-plate",
             "mount": "F05_evidence_div_1",
-            "slide_mm": 480
+            "slide_mm": 360
           },
           "F5-AV-MIC-01": {
             "connections": 2,
@@ -3050,7 +3050,7 @@
             "connections": 5,
             "model": "hid-mercury-mp4502-in-enclosure",
             "mount": "F05_evidence_div_1",
-            "slide_mm": 420
+            "slide_mm": 360
           },
           "F5-SEC-ACCESS-CTRL-01::DATA-JACK": {
             "connections": 2,
@@ -3448,13 +3448,13 @@
             "connections": 2,
             "model": "panduit-minicom-cat6a-2port",
             "mount": "F06_audit_div_1",
-            "slide_mm": 360
+            "slide_mm": 240
           },
           "F6-AV-DSP-01::PWR-OUTLET": {
             "connections": 2,
             "model": "hubbell-hbl5362-plate",
             "mount": "F06_audit_div_1",
-            "slide_mm": 480
+            "slide_mm": 360
           },
           "F6-AV-MIC-01": {
             "connections": 2,
@@ -3764,7 +3764,7 @@
             "connections": 5,
             "model": "hid-mercury-mp4502-in-enclosure",
             "mount": "F06_audit_div_1",
-            "slide_mm": 420
+            "slide_mm": 360
           },
           "F6-SEC-ACCESS-CTRL-01::DATA-JACK": {
             "connections": 2,
@@ -4146,7 +4146,7 @@
             "connections": 6,
             "model": "hid-mercury-mp4502-in-enclosure",
             "mount": "F07_F7-PARAPET-N-01",
-            "slide_mm": 420
+            "slide_mm": 360
           },
           "L7-SEC-ACCESS-CTRL-01::DATA-JACK": {
             "connections": 2,
