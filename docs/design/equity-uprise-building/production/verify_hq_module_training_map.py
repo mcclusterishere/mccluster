@@ -59,6 +59,12 @@ class HQMappingTests(unittest.TestCase):
                 self.assertEqual(screen["access"]["control_target"], "SANDBOX")
                 self.assertIs(screen["access"]["live_control_allowed"], False)
 
+    def test_f4_media_launch_stays_unbound_until_verified(self):
+        station = next(s for s in DATA["stations"] if s["id"] == "f4-recording-room")
+        self.assertEqual(station["screen"], "SCR-F4-RECORDING-MONITOR-01")
+        self.assertEqual(station["sandbox_route"], "/screens/studio.html")
+        self.assertIsNone(station["product_candidate"])
+
     def test_scenario_references_are_sandbox_only(self):
         for station in DATA["stations"]:
             reference = station["scenario"]
