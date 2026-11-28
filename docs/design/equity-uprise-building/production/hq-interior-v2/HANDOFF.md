@@ -10,12 +10,10 @@ Paste the prompt below into the next agent session.
 
 ## RESUME HERE (checkpoint 2026-11-28, 3 PM ET, branch `claude/project-thread-xk3442`)
 
-Committed in this checkpoint: the electronics code (`eu_hq_electronics.py`, changes to `build_hq_interior_v2.py`,
-`verify_hq_interior_v2.py`, `render_hq_interior_v2.py`, `render_device_studio.py`), the vendor register 1.1.0 and the
-docs (README, this file, PROJECT-STATE, MASTER-INDEX). **NOT yet committed:** a rebuilt `EU_HQ_Interiors_v2.blend`,
-`EU_HQ_Interiors_v2-build-report.json`, `hq-interior-v2-verification.json` and the inventory CSV. The committed copies
-of those four are still the v2.1 state (81/81, no vendor monitors or building electronics), even though the docs
-already describe the 86/86 state. Re-create them as below before anything else.
+Committed: the electronics code, the vendor register 1.1.0, the docs, and (checkpoint 2) the rebuilt
+`EU_HQ_Interiors_v2.blend`, `EU_HQ_Interiors_v2-build-report.json`, `hq-interior-v2-verification.json` (86/86) and the
+inventory CSV. Still to do: steps 5–8 below (studio sheets, floor re-renders, index audit and gates, report). Steps 1–4
+are only needed if the build changes again.
 
 1. Build (about 25 min, CPU), from the repo root:
    `python build_hq_interior_v2.py -- --repo . --pack <pack> --out /tmp/b/new.blend` (bpy 4.2 module; the pack is
