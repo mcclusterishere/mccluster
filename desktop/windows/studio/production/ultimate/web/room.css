@@ -1,0 +1,88 @@
+/* Ultimate Studio room. Phone first; breakpoints only add room. */
+:root {
+  --bg: #0d0f13; --panel: #171a21; --line: #2a2f3a; --ink: #eef1f6; --dim: #9aa3b2;
+  --accent: #7fd6ff; --rec: #ff4d4d; --ok: #5fd38d; --warn: #ffc65c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { min-height: 100vh; }
+h1 { font-size: 1.15rem; margin: 0; }
+h2 { font-size: 1rem; margin: 0 0 .5rem; color: var(--dim); font-weight: 600; letter-spacing: .02em; }
+a { color: var(--accent); }
+button, input, select, textarea { font: inherit; font-size: max(16px, 1rem); color: inherit; }
+button { background: #232834; border: 1px solid var(--line); border-radius: 10px; padding: .6rem .9rem; min-height: 44px; cursor: pointer; }
+button.primary { background: #1f6f9a; border-color: #2a87b8; }
+button.danger { background: #6b1f24; border-color: #8f2a31; }
+button:disabled { opacity: .45; cursor: default; }
+input[type=text], select, textarea { background: #10131a; border: 1px solid var(--line); border-radius: 10px; padding: .55rem .7rem; width: 100%; min-width: 0; }
+label.check { display: flex; gap: .6rem; align-items: flex-start; padding: .35rem 0; }
+label.check input { width: 22px; height: 22px; flex: 0 0 auto; margin-top: .1rem; }
+.wrap { padding: 12px 16px 96px; max-width: 1280px; margin: 0 auto; }
+.bar { position: sticky; top: 0; z-index: 5; display: flex; gap: .6rem; align-items: center; padding: 10px 16px; background: rgba(13,15,19,.94); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.bar .grow { flex: 1 1 auto; min-width: 0; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 12px 0; min-width: 0; }
+.row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.muted { color: var(--dim); }
+.small { font-size: .85rem; }
+.pill { display: inline-block; padding: .1rem .55rem; border-radius: 999px; border: 1px solid var(--line); font-size: .8rem; }
+.pill.ok { color: var(--ok); border-color: #2f6b47; }
+.pill.bad { color: var(--rec); border-color: #7a2b2b; }
+.pill.warn { color: var(--warn); border-color: #7a5d22; }
+.code { font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.hidden { display: none !important; }
+
+/* recording banner: everyone sees who is recording */
+.recbar { background: #3a0f12; color: #ffd6d6; border-bottom: 1px solid #7a2b2b; padding: 8px 16px; font-weight: 600; }
+.recbar::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--rec); margin-right: .5rem; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .2; } }
+
+/* stage */
+.stage { position: relative; background: #000; border-radius: 14px; overflow: hidden; aspect-ratio: 3 / 4; }
+.stage video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.stage .who { position: absolute; left: 8px; bottom: 8px; background: rgba(0,0,0,.55); padding: .15rem .5rem; border-radius: 8px; font-size: .85rem; }
+.selfview { position: fixed; right: 16px; bottom: 112px; width: 96px; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; border: 2px solid var(--accent);
+  z-index: 20; touch-action: none; background: #000; box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+.selfview video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+.selfview .grip { position: absolute; inset: 0; cursor: grab; }
+
+/* script */
+.script { max-height: 42vh; overflow-y: auto; border-radius: 12px; }
+.cue { padding: .55rem .7rem; border-left: 4px solid transparent; border-radius: 8px; margin: 2px 0; color: var(--dim); }
+.cue.line { color: var(--ink); }
+.cue .spk { font-weight: 700; font-size: .8rem; letter-spacing: .05em; display: block; color: var(--dim); }
+.cue.mine .spk { color: var(--accent); }
+.cue.now { background: #1b2a35; border-left-color: var(--accent); color: var(--ink); }
+.overlay { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(0,0,0,.6); font-size: 5rem; font-weight: 800; pointer-events: none; }
+.paused { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,.6); padding: .2rem .6rem; border-radius: 8px; font-size: .85rem; }
+
+/* bottom controls on the phone */
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; gap: .5rem; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(13,15,19,.96); border-top: 1px solid var(--line); }
+.dock button { flex: 1 1 0; min-width: 0; }
+
+/* review */
+.lanes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.lane { background: #000; border-radius: 12px; overflow: hidden; position: relative; }
+.lane video { width: 100%; display: block; max-height: 46vh; object-fit: contain; background: #000; }
+.lane .who { position: absolute; left: 8px; top: 8px; background: rgba(0,0,0,.6); padding: .1rem .5rem; border-radius: 8px; font-size: .85rem; }
+.scrub { position: relative; height: 54px; margin: 10px 0 4px; }
+.scrub input[type=range] { width: 100%; position: absolute; left: 0; right: 0; top: 18px; margin: 0; }
+.scrub .mark { position: absolute; top: 0; width: 2px; height: 16px; background: var(--warn); }
+.scrub .mark span { position: absolute; top: -2px; left: 4px; font-size: .7rem; color: var(--warn); white-space: nowrap; }
+.scrub .sel { position: absolute; top: 40px; height: 8px; background: rgba(127,214,255,.5); border-radius: 4px; }
+.tc { font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+td, th { border-bottom: 1px solid var(--line); padding: .4rem .3rem; text-align: left; vertical-align: top; }
+.tablewrap { overflow-x: auto; }
+
+@media (min-width: 720px) {
+  .grid.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lanes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .selfview { width: 140px; }
+}
+@media (min-width: 1100px) {
+  .grid.three { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); }
+}
+.bar > .recbar { order: -1; flex: 1 0 100%; margin: -10px -16px 2px; }

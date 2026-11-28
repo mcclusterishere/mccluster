@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Director room</title>
+<link rel="stylesheet" href="/s/room.css">
+</head>
+<body>
+<div class="bar"><div id="recbar" class="recbar hidden" role="status" aria-live="polite"></div><h1 class="grow">Ultimate Studio · Director</h1><a href="/review">Review takes</a><span id="net" class="pill">connecting</span></div>
+<main class="wrap">
+  <div class="grid three">
+    <section>
+      <div class="panel">
+        <h2>Actors on stage</h2>
+        <div class="grid two" id="tiles"></div>
+        <p class="small muted" id="nobody">No one has joined yet. Send each actor their invite link.</p>
+      </div>
+      <div class="panel">
+        <h2>Cues</h2>
+        <div class="row">
+          <button id="prev">Previous</button><button class="primary" id="next">Next cue</button>
+          <button id="countdown">Countdown 3-2-1</button><button id="pause">Pause</button><button id="resume">Resume</button><button id="restart">Restart</button>
+        </div>
+        <div class="script" id="script" style="margin-top:.6rem"></div>
+      </div>
+    </section>
+    <section>
+      <div class="panel">
+        <h2>Test capture</h2>
+        <p class="small muted">Arming lets each consenting actor start their own capture. Nothing records until they tap Start on their phone.</p>
+        <div class="row"><button class="primary" id="arm">Arm test capture</button><button class="danger" id="cut">Cut</button></div>
+        <p id="takeState" class="small"></p>
+      </div>
+      <div class="panel">
+        <h2>Takes</h2>
+        <div id="takes" class="small"></div>
+      </div>
+    </section>
+    <section>
+      <div class="panel">
+        <h2>Invite actors</h2>
+        <div id="invite" class="row"></div>
+        <div id="links" class="small" style="margin-top:.5rem"></div>
+        <p class="small muted" id="netinfo"></p>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="/s/common.js"></script>
+<script src="/s/director.js"></script>
+</body>
+</html>
