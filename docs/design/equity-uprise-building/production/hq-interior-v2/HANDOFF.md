@@ -10,10 +10,14 @@ Paste the prompt below into the next agent session.
 
 ## RESUME HERE (checkpoint 2026-11-28, 3 PM ET, branch `claude/project-thread-xk3442`)
 
-Committed: the electronics code, the vendor register 1.1.0, the docs, and (checkpoint 2) the rebuilt
-`EU_HQ_Interiors_v2.blend`, `EU_HQ_Interiors_v2-build-report.json`, `hq-interior-v2-verification.json` (86/86) and the
-inventory CSV. Still to do: steps 5–8 below (studio sheets, floor re-renders, index audit and gates, report). Steps 1–4
-are only needed if the build changes again.
+Committed (PR #880, CI green): the electronics code, the vendor register 1.1.0, the docs, the rebuilt
+`EU_HQ_Interiors_v2.blend` with its build report, verification (86/86) and inventory, the index and hygiene reports,
+**all floor re-renders** (`F0X_TOP/EYE/BOARD`, `F01_ENTRY`, `F06_HALO_SUITE`, eight `F0X_EL_*` close-ups; 40 samples,
+1280×720), **studio sheets** (`renders/devices/`, 88 views at 32 samples, 980×700, plus `_contact-sheet.jpg`) and
+recomposed `renders/compare/` sheets (plus `electronics_closeups.jpg`). Not re-rendered: `F06_HALO_CLOSE` (hero shot,
+256 samples) and `BEFORE_*` (unchanged builder models). Known render nits: some studio sheets of very tall or very
+small masters (PDU, rack, reader/contact, speaker) are framed loosely or dark and could be re-framed in
+`render_device_studio.py`. Only step 8 (owner report) and owner decisions remain; the steps below are for rebuilding.
 
 1. Build (about 25 min, CPU), from the repo root:
    `python build_hq_interior_v2.py -- --repo . --pack <pack> --out /tmp/b/new.blend` (bpy 4.2 module; the pack is
