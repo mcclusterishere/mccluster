@@ -497,6 +497,8 @@ for f in range(1, 7):
             continue
         if par.get("eu_kit") in MG.NO_COLLIDE_KITS:
             continue
+        if par.get("eu_device_id"):          # upfitted device instances belong to the kept device layer (support-checked)
+            continue
         PK.setdefault(par.name, []).append((di.object.original, di.matrix_world.copy()))
     EX = {}
     for k, obs in present.items():

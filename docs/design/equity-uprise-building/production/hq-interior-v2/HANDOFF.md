@@ -86,6 +86,19 @@ Windows Claude app needs updating). `System32` should be removed from that list.
    - v2.1: staff named at both an anchored station and their existing desk — replace, or second work point?
    - The `get-it-back` music-video scene on Prime uses the canonical Floor 6 Core v2 model, not this set; keep them separate.
 
+**Flagship electronics upfit (owner, 2026-11-28; standing direction):** "upfit all the electronics in the place to be
+exact replicas inside and out of the lines of machines they are supposed to be after. the flagships."
+
+- **Done:** 29 F1–F6 workstations are high-fidelity masters (`eu_hq_devices.py`, closed + `_CUTAWAY`), sourced in
+  `device-flagship-configs-v1.json`, studio renders in `renders/devices/`. Verifier 81/81.
+- **Next:**
+  - Pin flagship monitors per floor line (owner choice; F2 Framework and F3 System76 have no monitor line), then
+    model them the same way.
+  - Then keyboards and mice, phones, cameras, access points and AV (43 device types in
+    `electronics/device-archetypes-v1.json`).
+  - Never import vendor CAD, logos or wordmarks.
+  - Keep B1 and the live website GLB unchanged unless the owner says otherwise.
+
 **Gotchas already solved; keep them:**
 
 - In background mode the glTF importer links objects to the scene root. The build relinks them into their source

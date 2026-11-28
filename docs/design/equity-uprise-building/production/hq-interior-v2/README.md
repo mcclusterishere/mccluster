@@ -235,6 +235,38 @@ quality item in the room", then "the globe should also be like 66% larger. it's 
 - **Renders:** `renders/F06_HALO_CLOSE.jpg` (1920 × 1080, 256 samples) and `renders/F06_HALO_SUITE.jpg` (1920 × 1080,
   160 samples) are the hero shots. The F6 plan, eye and board views were re-rendered with the new globe.
 
+## Flagship electronics upfit (owner, 2026-11-28)
+
+Owner: "upfit all the electronics in the place to be exact replicas inside and out of the lines of machines they are
+supposed to be after. the flagships."
+
+- **Workstations, done (29 on F1–F6):** each proxy chassis is replaced by a high-fidelity master of its floor's
+  flagship (`electronics/device-placement-bindings-v1.json` → `model_ids_by_level`):
+  - F1: Dell Pro Precision 9 T6
+  - F2: Framework Desktop (Ryzen AI Max+ PRO 495, 192 GB)
+  - F3: System76 Thelio Major r5-n4
+  - F4: Mac Studio M5 Ultra
+  - F5: HP Z8 Fury G6i
+  - F6: ASUS ExpertCenter Pro ET900N G3 (DGX Station architecture)
+
+  Each master is built by `eu_hq_devices.py` to the catalog's exact W × D × H envelope (asserted at build time), with
+  its visible-port inventory and design cues. Each has a `_CUTAWAY` twin with the access panel off, showing the top
+  published configuration in `device-flagship-configs-v1.json` (CPU/SoC, GPUs, memory, PSUs, cooling, storage, slots,
+  each with sources). Instances keep their device ID, station, authored binding and any station relocation (all 29
+  sit within 0.0 ft of the proxy they replaced). `render_device_studio.py` renders front, rear and open views of every
+  machine (`renders/devices/`).
+- **What "exact" can and cannot mean here:** exterior dimensions, port counts and component counts follow manufacturer
+  sources. Corner radii, vent pitch, port positions and every internal position are representative. The repository
+  forbids importing vendor CAD, meshes, logos, wordmarks or product-image textures (root `AGENTS.md`;
+  `MANUFACTURER-MODEL-REFERENCES.md`), so these are spec-faithful replicas, not manufacturer CAD or validated digital twins.
+- **Out of scope by design:** B1 (Lenovo ThinkStation PX) stays unchanged; the ASUS ProArt P16 stays an L7 portable
+  prospect; the live website's electronics GLB is untouched.
+- **Still to do (owner decisions needed):**
+  - **Monitors (62):** no flagship display is pinned yet. Apple (Studio Display XDR, 2026), Dell (UltraSharp 52
+    U5226KW), ASUS (ProArt PA32KCX) and HP have candidates. Framework and System76 make no monitors, so F2 and F3
+    need a choice.
+  - **Phones, cameras, access points, AV and the rest of the device layer** follow once the monitors are settled.
+
 ## Inferred dimensions and placements (please review)
 
 - **All "board dressing" rows** (tag `S…` and companions such as chairs, screens and lamps of an anchored desk) are

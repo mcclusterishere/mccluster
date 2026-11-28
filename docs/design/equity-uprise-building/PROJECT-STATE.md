@@ -39,6 +39,16 @@ Prime was read or written. Open: owner visual approval on Prime, McCluster offic
 underside at 6.0 ft AFF (canonical envelope) below normal headroom. No geometry authority, floor program, capability,
 website, Worker or database changed. Read `production/hq-interior-v2/README.md`.
 
+### Update 2026-11-28 (owner directions): Halo showcase and flagship electronics upfit
+
+In `production/hq-interior-v2/` only (no live website, Worker or database change):
+
+- **Halo Globe.** Enlarged 1.66× as the room's showcase piece. It is now r 3.735 ft, centred 9.0 ft AFF and hung from
+  the 13.0 ft deck. It has a NASA Blue Marble Earth; Cesium ion imagery is not baked, per its terms.
+- **Workstations.** The 29 F1–F6 workstations are upfitted to their floor's flagship. Each is a high-fidelity
+  exterior plus a cutaway of the top published configuration, sourced in `device-flagship-configs-v1.json`.
+- **Status.** Verifier 81/81. Monitors and the rest of the device layer are next, and monitors need an owner choice.
+
 ## Production release evidence source coverage — 2026-11-20
 
 Classified the November 20 production schema snapshot as documentation support,

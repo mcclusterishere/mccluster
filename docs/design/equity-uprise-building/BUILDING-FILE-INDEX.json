@@ -26,7 +26,7 @@
       "GEMINI.md"
     ]
   },
-  "tracked_count": 535,
+  "tracked_count": 538,
   "categories": {
     "active_references": [
       "docs/design/equity-uprise-building/references/basement-b1/README.md",
@@ -448,11 +448,14 @@
       "docs/design/equity-uprise-building/production/hq-interior-v2/README.md",
       "docs/design/equity-uprise-building/production/hq-interior-v2/build_hq_interior_v2.py",
       "docs/design/equity-uprise-building/production/hq-interior-v2/compose_review_sheets.py",
+      "docs/design/equity-uprise-building/production/hq-interior-v2/device-flagship-configs-v1.json",
+      "docs/design/equity-uprise-building/production/hq-interior-v2/eu_hq_devices.py",
       "docs/design/equity-uprise-building/production/hq-interior-v2/eu_hq_kit.py",
       "docs/design/equity-uprise-building/production/hq-interior-v2/hq-interior-v2-asset-inventory.csv",
       "docs/design/equity-uprise-building/production/hq-interior-v2/hq-interior-v2-verification.json",
       "docs/design/equity-uprise-building/production/hq-interior-v2/hq_interior_v2_layout.py",
       "docs/design/equity-uprise-building/production/hq-interior-v2/hq_interior_v2_merge.py",
+      "docs/design/equity-uprise-building/production/hq-interior-v2/render_device_studio.py",
       "docs/design/equity-uprise-building/production/hq-interior-v2/render_hq_interior_v2.py",
       "docs/design/equity-uprise-building/production/hq-interior-v2/renders/BEFORE_F01_BOARD.jpg",
       "docs/design/equity-uprise-building/production/hq-interior-v2/renders/BEFORE_F01_EYE.jpg",

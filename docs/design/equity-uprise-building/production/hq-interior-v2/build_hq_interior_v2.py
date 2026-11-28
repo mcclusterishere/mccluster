@@ -442,6 +442,11 @@ for c in KITC.children:
         if o.get("eu_kit_key") == "RUG":
             for md in list(o.modifiers):
                 o.modifiers.remove(md)
+import eu_hq_devices as DV  # noqa: E402
+DEVICE_MASTERS = {}
+DEVICE_UPFIT_LOG = []
+DEVICE_MASTERS.update(DV.build_device_masters(KITC, PROD / "electronics" / "manufacturer-model-references-v1.json",
+                                              HERE / "device-flagship-configs-v1.json"))
 layer_coll(KITC).exclude = True
 
 
@@ -852,6 +857,38 @@ def place_devices(f, C, merge):
             continue
         out["kept"].append(aid)
         R_ = RIGID.get(f, {}).get(st) or RIGID.get(f, {}).get(sup_node)
+        mid = b.get("model_id") if b else None
+        if b and b["asset_type"] == "workstation" and mid and DEVICE_MASTERS.get((mid, False)):
+            # Owner 2026-11-28: upfit to the flagship. The high-fidelity master replaces the proxy parts at the
+            # authored binding (origin, support top, yaw) and follows any relocated station.
+            M_ = (Matrix.Translation((b["origin_xy_ft"][0] * FT, b["origin_xy_ft"][1] * FT,
+                                      (FFE[f] + b["support_top_aff_ft"]) * FT))
+                  @ Matrix.Rotation(math.radians(b["yaw_degrees"]), 4, "Z"))
+            if R_:
+                M_ = R_ @ M_
+            # cross-check against the proxy chassis it replaces (same binding, same frame)
+            ch = next((o for o in obs if o.type == "MESH" and "::" not in o.name.split(".")[0]), None)
+            if ch is not None:
+                ws = [((R_ @ ch.matrix_world) if R_ else ch.matrix_world) @ Vector(v) for v in ch.bound_box]
+                cxy = Vector(((min(w.x for w in ws) + max(w.x for w in ws)) / 2, (min(w.y for w in ws) + max(w.y for w in ws)) / 2))
+                DEVICE_UPFIT_LOG.append({"device": aid, "model_id": mid,
+                                         "proxy_centre_offset_ft": round((cxy - M_.translation.xy).length / FT, 3),
+                                         "proxy_bottom_aff_ft": round(min(w.z for w in ws) / FT - FFE[f], 3),
+                                         "support_top_aff_ft": b["support_top_aff_ft"]})
+            e = bpy.data.objects.new(f"F{f:02d}_DEV_{aid}", None)
+            e.instance_type = "COLLECTION"
+            e.instance_collection = DEVICE_MASTERS[(mid, False)]
+            e.empty_display_size = 0.15
+            e.matrix_world = M_
+            e["eu_source"] = "flagship upfit (eu_hq_devices.py) at the authored device binding"
+            e["eu_device_id"] = aid
+            e["eu_station_id"] = st
+            e["eu_model_id"] = mid
+            e["eu_cutaway_master"] = DEVICE_MASTERS[(mid, True)].name
+            if R_:
+                e["eu_moved"] = "moved with its relocated station " + st
+            C["equipment"].objects.link(e)
+            continue
         for o in obs:
             if o.type != "MESH":
                 continue
@@ -1447,6 +1484,9 @@ for p in SRC_FILES.values():
 if out.exists() and out.read_bytes()[:7] == b"BLENDER" and "--overwrite-own" not in sys.argv:
     # only ever overwrite a previous output of THIS build
     pass
+REPORT["device_upfit"] = {"owner": "2026-11-28 flagship upfit", "replaced_workstations": len(DEVICE_UPFIT_LOG),
+                          "max_proxy_centre_offset_ft": max([d["proxy_centre_offset_ft"] for d in DEVICE_UPFIT_LOG] or [0]),
+                          "devices": DEVICE_UPFIT_LOG}
 scene["eu_build"] = json.dumps({k: v for k, v in REPORT.items() if k != "floors"})
 bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True)
 (out.parent / (out.stem + "-build-report.json")).write_text(json.dumps(REPORT, indent=2, sort_keys=True))

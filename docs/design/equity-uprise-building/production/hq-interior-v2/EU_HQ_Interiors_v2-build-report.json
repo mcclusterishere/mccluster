@@ -2,6 +2,216 @@
   "asset_map_sha256": "2ce899cfe9018868dfc3b65d8449b69dd57e50b4ab4189db7aa8fd8d8cb3ec84",
   "blender": "4.2.0",
   "build_id": "eu-hq-interior-v2",
+  "device_upfit": {
+    "devices": [
+      {
+        "device": "F1-USER-WS-03",
+        "model_id": "dell-pro-precision-9-t6-pw9t6260",
+        "proxy_bottom_aff_ft": 2.417,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F1-USER-WS-04",
+        "model_id": "dell-pro-precision-9-t6-pw9t6260",
+        "proxy_bottom_aff_ft": 2.417,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F2-USER-WS-01",
+        "model_id": "framework-desktop-ryzen-ai-max-plus-pro-495-192gb",
+        "proxy_bottom_aff_ft": 2.417,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F2-USER-WS-02",
+        "model_id": "framework-desktop-ryzen-ai-max-plus-pro-495-192gb",
+        "proxy_bottom_aff_ft": 2.417,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F3-USER-WS-01",
+        "model_id": "system76-thelio-major-r5-n4",
+        "proxy_bottom_aff_ft": 2.417,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F3-USER-WS-02",
+        "model_id": "system76-thelio-major-r5-n4",
+        "proxy_bottom_aff_ft": 2.417,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F3-USER-WS-03",
+        "model_id": "system76-thelio-major-r5-n4",
+        "proxy_bottom_aff_ft": 2.417,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F3-USER-WS-04",
+        "model_id": "system76-thelio-major-r5-n4",
+        "proxy_bottom_aff_ft": 2.417,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-WS-01",
+        "model_id": "apple-mac-studio-m5-ultra",
+        "proxy_bottom_aff_ft": 2.417,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-WS-02",
+        "model_id": "apple-mac-studio-m5-ultra",
+        "proxy_bottom_aff_ft": 2.417,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-WS-03",
+        "model_id": "apple-mac-studio-m5-ultra",
+        "proxy_bottom_aff_ft": 2.417,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-WS-05",
+        "model_id": "apple-mac-studio-m5-ultra",
+        "proxy_bottom_aff_ft": 2.417,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-WS-06",
+        "model_id": "apple-mac-studio-m5-ultra",
+        "proxy_bottom_aff_ft": 2.417,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-WS-07",
+        "model_id": "apple-mac-studio-m5-ultra",
+        "proxy_bottom_aff_ft": 2.417,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F4-USER-WS-08",
+        "model_id": "apple-mac-studio-m5-ultra",
+        "proxy_bottom_aff_ft": 2.417,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 2.4166666666666665
+      },
+      {
+        "device": "F5-USER-WS-01",
+        "model_id": "hp-z8-fury-g6i-standard-panel",
+        "proxy_bottom_aff_ft": -0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 0
+      },
+      {
+        "device": "F5-USER-WS-02",
+        "model_id": "hp-z8-fury-g6i-standard-panel",
+        "proxy_bottom_aff_ft": -0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 0
+      },
+      {
+        "device": "F5-USER-WS-03",
+        "model_id": "hp-z8-fury-g6i-standard-panel",
+        "proxy_bottom_aff_ft": -0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 0
+      },
+      {
+        "device": "F5-USER-WS-04",
+        "model_id": "hp-z8-fury-g6i-standard-panel",
+        "proxy_bottom_aff_ft": -0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 0
+      },
+      {
+        "device": "F5-USER-WS-05",
+        "model_id": "hp-z8-fury-g6i-standard-panel",
+        "proxy_bottom_aff_ft": -0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 0
+      },
+      {
+        "device": "F5-USER-WS-06",
+        "model_id": "hp-z8-fury-g6i-standard-panel",
+        "proxy_bottom_aff_ft": -0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 0
+      },
+      {
+        "device": "F5-USER-WS-07",
+        "model_id": "hp-z8-fury-g6i-standard-panel",
+        "proxy_bottom_aff_ft": -0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 0
+      },
+      {
+        "device": "F5-USER-WS-08",
+        "model_id": "hp-z8-fury-g6i-standard-panel",
+        "proxy_bottom_aff_ft": -0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 0
+      },
+      {
+        "device": "F6-USER-WS-01",
+        "model_id": "asus-expertcenter-pro-et900n-g3",
+        "proxy_bottom_aff_ft": -0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 0
+      },
+      {
+        "device": "F6-USER-WS-02",
+        "model_id": "asus-expertcenter-pro-et900n-g3",
+        "proxy_bottom_aff_ft": -0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 0
+      },
+      {
+        "device": "F6-USER-WS-03",
+        "model_id": "asus-expertcenter-pro-et900n-g3",
+        "proxy_bottom_aff_ft": -0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 0
+      },
+      {
+        "device": "F6-USER-WS-04",
+        "model_id": "asus-expertcenter-pro-et900n-g3",
+        "proxy_bottom_aff_ft": -0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 0
+      },
+      {
+        "device": "F6-USER-WS-05",
+        "model_id": "asus-expertcenter-pro-et900n-g3",
+        "proxy_bottom_aff_ft": -0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 0
+      },
+      {
+        "device": "F6-USER-WS-06",
+        "model_id": "asus-expertcenter-pro-et900n-g3",
+        "proxy_bottom_aff_ft": -0.0,
+        "proxy_centre_offset_ft": 0.0,
+        "support_top_aff_ft": 0
+      }
+    ],
+    "max_proxy_centre_offset_ft": 0.0,
+    "owner": "2026-11-28 flagship upfit",
+    "replaced_workstations": 29
+  },
   "floors": {
     "1": {
       "builder_objects_by_bucket": {
