@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://api.mccluster.org/v1/status https://api.mccluster.org/v1/workspaces/me https://zmnhbrjyhxzhkxmhkexs.supabase.co/auth/v1/token; base-uri 'none'; form-action 'none'">
+  <title>McCluster owner verification</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root { color-scheme: dark; font: 100%/1.5 "Segoe UI", system-ui, sans-serif; background: #111417; color: #f2f3f5; }
+    body { margin: 0; }
+    main { max-width: 32rem; margin: 12vh auto; padding: 1.5rem; }
+    h1 { font-size: 1.5rem; font-weight: 600; }
+    a { color: #abd1ff; text-underline-offset: .2em; }
+  </style>
+  <script defer src="/js/control-room/owner-local.js?v=__STAMP__"></script>
+</head>
+<body>
+  <main>
+    <h1>McCluster account</h1>
+    <p id="account-status" role="status">Checking this device’s sign-in…</p>
+    <a id="account-link" href="/account.html?next=%2Fauth%2Fowner-local.html">Sign in to McCluster</a>
+  </main>
+</body>
+</html>
