@@ -265,9 +265,9 @@ def strobe_ss_spsw():
 
 
 def sensor_siemens_qmx3():
-    b = _wall_box(88.4, 133.4, 25.0, "white_plastic", 6)  # QMX3.P74: 88.4 x 133.4 published; depth not retrieved (25 representative)
-    box(b, -32, -25.6, 5, 32, -25, 50, "matte_display", 2)
-    return b, (88.4, 25.6, 133.4)
+    b = _wall_box(88.4, 133.4, 18.0, "white_plastic", 6)  # QMX3 family datasheet: about 133 x 88 x 18 mm (L x W x D)
+    box(b, -32, -18.6, 5, 32, -18, 50, "matte_display", 2)
+    return b, (88.4, 18.6, 133.4)
 
 
 def enclosure(W, H, D, key, label_key="white_plastic"):
@@ -286,7 +286,7 @@ def facp_notifier_cab4b():
 
 
 def access_ctrl_enclosure():
-    return enclosure(406.4, 457.2, 101.6, "steel_beige")   # representative 18 x 16 x 4 in enclosure for the MP4502 board
+    return enclosure(304.8, 393.7, 114.3, "steel_beige")   # Altronix TM400 (Mercury-compatible): 15.5 H x 12.0 W x 4.5 D in
 
 
 def bas_enclosure():
@@ -351,8 +351,8 @@ TYPE_MODEL = {
     "wap_spare_jack": ("panduit-minicom-cat6a-2port", lambda: wallplate("jack"), "plate"),
     "ip_phone": ("cisco-desk-phone-9871", phone_cisco_9871, "desk"),
     "mfp": ("hp-clj-enterprise-flow-mfp-5800zf", mfp_hp_5800zf, "floor"),
-    "access_switch": ("cisco-c9300x-48hx", lambda: rack_unit(445.0, 1, 445.0, "graphite", ports=48), "rack"),
-    "patch_panel": ("panduit-cp48bly", lambda: rack_unit(482.6, 2, 70.0, "black_satin", ports=48), "rack"),
+    "access_switch": ("cisco-c9300x-48hx", lambda: rack_unit(445.0, 1, 483.0, "graphite", ports=48), "rack"),   # 1.73 x 17.5 x 19 in chassis
+    "patch_panel": ("panduit-cp48bly", lambda: rack_unit(482.6, 2, 17.8, "black_satin", ports=48), "rack"),   # Panduit drawing: 0.70 in deep
     "fiber_panel": ("corning-edge8-01u", lambda: rack_unit(431.8, 1, 561.0, "black_satin"), "rack"),
     "rack_ups": ("apc-srt3000rmxla", lambda: rack_unit(432.0, 2, 635.0, "black_satin", display=True), "rack"),
     "av_controller": ("crestron-cp4n", lambda: rack_unit(439.0, 1, 167.0, "black_satin"), "rack"),

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.1.1",
   "status": "vendor_selection_register_complete_for_set (owner visual approval open)",
   "owner_direction": [
     "2026-11-28: upfit all the electronics to exact replicas, inside and out, of the lines of machines they are supposed to be: the flagships.",
@@ -107,9 +107,10 @@
         "io": "DP 1.4 in, DP 1.4 out, HDMI, TB4 up, TB4 down, USB-C up, 4 USB-A 10Gbps, RJ-45 2.5GbE, audio out; quick access USB-A + 2 USB-C",
         "use": "F1 intake credenza only (fit rule: the 52-inch cannot sit beside the T6 tower on a 48 in credenza)",
         "sources": [
-          "https://www.pbtech.com/product/MONDEL42735/Dell-UltraSharp-U2725QE-27-4K-UHD-Thunderbolt-Busi"
+          "https://www.pbtech.com/product/MONDEL42735/Dell-UltraSharp-U2725QE-27-4K-UHD-Thunderbolt-Busi",
+          "https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/89ae9826990b4ac7a32f725cbbfffa2a/dell-ultrasharp-27-4k-u2725qe-monitor-datablad-1"
         ],
-        "unsourced": "values from a reseller page summary; check against Dell's spec sheet"
+        "unsourced": "values agree across Dell-derived data sheets (Bechtle datasheet); Dell's own page not reachable from this session"
       },
       "eizo-coloredge-cg3100x": {
         "model": "EIZO ColorEdge CG3100X",
@@ -197,9 +198,10 @@
         "power": "SLC 15-32 VDC",
         "mount": "ceiling (backbox >= 1.5 in)",
         "sources": [
-          "https://www.foxvalleyfire.com/wp-content/uploads/2021/08/Data-Sheet-NOTIFIER-FSP-951-Series-Intelligent-Plug-In-Photoelectric-Smoke-Detectors.pdf"
+          "https://www.foxvalleyfire.com/wp-content/uploads/2021/08/Data-Sheet-NOTIFIER-FSP-951-Series-Intelligent-Plug-In-Photoelectric-Smoke-Detectors.pdf",
+          "https://www.securityandfire.honeywell.com:443/-/media/Files/Notifier/Data-Sheets/DN-62046.pdf"
         ],
-        "unsourced": "combined head+base height not published; the head height is used as the whole assembly height, head diameter representative"
+        "unsourced": "resolved: 2.0 in (51 mm) high installed, 6.1-6.2 in (156 mm) diameter in B300-6"
       },
       "qsys-ptz-12x72": {
         "model": "Q-SYS PTZ-12x72 conference camera",
@@ -266,37 +268,40 @@
       },
       "siemens-qmx3-p74": {
         "model": "Siemens QMX3.P74 room operator unit",
-        "envelope_mm": "88.4 x 133.4 mm face",
+        "envelope_mm": "88 W x 133 H x 18 D mm (QMX3 family datasheet)",
         "io": "KNX PL-Link / BACnet MS/TP per register",
         "power": "24 V class 2",
         "mount": "2 x 4 in electrical box",
         "sources": [
           "https://uk.rs-online.com/web/p/multi-function-sensors/2878875",
-          "https://docs.rs-online.com/f299/A700000015311047.pdf"
+          "https://docs.rs-online.com/f299/A700000015311047.pdf",
+          "https://assets.new.siemens.com/siemens/assets/api/uuid:5eef96e3-80e8-469a-b49f-f75a04ca9230/siemens_knx_zadajnikpomieszczeniowyqmx3.pdf"
         ],
-        "unsourced": "depth not retrieved (25 mm representative); the reseller listing gives width = height = 133.4, read as 88.4 W x 133.4 H"
+        "unsourced": "family figure; no P74-specific drawing retrieved"
       },
       "hid-mercury-mp4502-in-enclosure": {
-        "model": "HID Mercury MP4502 intelligent controller in a wall enclosure",
-        "envelope_mm": "board 203 x 152 x 25 mm (302 g); enclosure 406.4 W x 457.2 H x 101.6 D representative",
+        "model": "HID Mercury MP4502 intelligent controller in an Altronix TM400 enclosure",
+        "envelope_mm": "board 203 x 152 x 25 mm (302 g); Altronix TM400 enclosure 15.5 H x 12.0 W x 4.5 D in (393.7 x 304.8 x 114.3 mm)",
         "io": "Ethernet, OSDP RS-485 reader ports, inputs, relays",
         "power": "12-24 VDC",
         "mount": "wall enclosure",
         "sources": [
-          "https://www.securityinformed.com/hid-mercury-lp4502-access-control-controller-technical-details.html"
+          "https://www.securityinformed.com/hid-mercury-lp4502-access-control-controller-technical-details.html",
+          "https://www.altronix.com/library/pdf/data_sheets/DS_TM400.pdf"
         ],
-        "unsourced": "the register names LP4502; HID's current part is MP4502 (same footprint per the source). Enclosure size representative"
+        "unsourced": "HID's current part is MP4502 (the earlier register name LP4502 is the previous generation, same footprint)"
       },
       "siemens-pxc5-e003-in-enclosure": {
         "model": "Siemens Desigo PXC5.E003 system controller in a control enclosure",
-        "envelope_mm": "PXC5.E003 DIN 43880 housing (dimensions are a drawing, not retrieved); enclosure 406.4 x 406.4 x 152.4 representative",
+        "envelope_mm": "PXC5.E003 144 W x 124 H x 71 D mm (third-party listing; Siemens figure not extracted); enclosure 406.4 x 406.4 x 152.4 representative",
         "io": "2 x RJ45 with switch, KNX PL-Link, COM1 EIA-485, COM2/MBUS, DI",
         "power": "AC/DC 24 V class 2",
         "mount": "DIN rail in a control enclosure",
         "sources": [
-          "https://sid.siemens.com/r/A6V12027150/13176582411___en-US_13176426635"
+          "https://sid.siemens.com/r/A6V12027150/13176582411___en-US_13176426635",
+          "https://www.archiexpo.com/prod/siemens-building-technology/product-728-2245386.html"
         ],
-        "unsourced": "controller and enclosure dimensions representative"
+        "unsourced": "controller size from a third-party listing; control-enclosure size representative"
       },
       "square-d-nq-mh62": {
         "model": "Square D NQ panelboard in MH62 enclosure",
@@ -305,9 +310,10 @@
         "power": "208Y/120 V",
         "mount": "surface wall",
         "sources": [
-          "https://zoro.com/square-d-nqnf-enclosure-box-type-1-blank-end-walls-20-x-62-x-575-in-mh62be/i/G0854896"
+          "https://zoro.com/square-d-nqnf-enclosure-box-type-1-blank-end-walls-20-x-62-x-575-in-mh62be/i/G0854896",
+          "https://www.crescentelectric.com/product/87836/panelboard-enclosure-box-nqnf-type-1-20in-w-x-32in-h-x-575in-d"
         ],
-        "unsourced": "box height chosen for a 42-space interior; trim and door representative"
+        "unsourced": "box 20 x 62 x 5.75 in confirmed for the NQ/NF MH family; interior, trim and door representative"
       },
       "notifier-nfs2-3030-cab4-b": {
         "model": "Notifier NFS2-3030 in CAB-4 series B cabinet",
@@ -318,7 +324,7 @@
         "sources": [
           "https://parcelsfolder.portlandmaine.gov/Files/020/020%20%20E009/Fire/BP.2013-00735.Fire%20Alarm%20System/2%20%20Documents/Notifier%20CAB-4%20Series%20Cabinets.pdf"
         ],
-        "unsourced": "external cabinet size and depth representative (the datasheet gives them only as drawings)"
+        "unsourced": "external cabinet size and depth exist only as drawings in DN-6857 (not extractable); trim opening sourced"
       },
       "hubbell-hbl5362-plate": {
         "model": "Hubbell HBL5362 duplex receptacle on a standard plate",
@@ -337,9 +343,10 @@
         "power": "-",
         "mount": "single-gang wall/ceiling box",
         "sources": [
-          "https://www.gexpro.com/p/320453/panduit/mini-com-patch-panel-48-port-2-ru-black/074983036424/cp48bly"
+          "https://www.gexpro.com/p/320453/panduit/mini-com-patch-panel-48-port-2-ru-black/074983036424/cp48bly",
+          "https://cdn11.bigcommerce.com/s-hltjsp5jm3/content/pdfs/CJ6X88.pdf"
         ],
-        "unsourced": "jack module size representative"
+        "unsourced": "jack module 15.9 W x 18.1 H x 38.2 D mm (Panduit TX6A sheet), sits in the box behind the plate"
       },
       "cisco-desk-phone-9871": {
         "model": "Cisco Desk Phone 9871",
@@ -363,25 +370,27 @@
       },
       "cisco-c9300x-48hx": {
         "model": "Cisco Catalyst 9300X-48HX",
-        "envelope_mm": "1 RU; 48 x 10G mGig UPOE+ (90 W)",
+        "envelope_mm": "1 RU; chassis 445 W x 483 D x 44 H mm (1.73 x 17.5 x 19 in); 560 D with default PSU",
         "io": "48 RJ45 mGig, modular uplinks",
         "power": "AC, PWR-C1-1100WAC-P (590 W PoE)",
         "mount": "19-in rack",
         "sources": [
-          "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-cat9300-ser-data-sheet-cte-en.html"
+          "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-cat9300-ser-data-sheet-cte-en.html",
+          "https://www.layer23-switch.com/wp-content/uploads/product-pdfs/c9300x-48hx-a-datasheet.pdf"
         ],
-        "unsourced": "width and depth not retrieved (445 x 445 mm representative)"
+        "unsourced": "dimensions from a Cisco datasheet copy hosted by a reseller"
       },
       "panduit-cp48bly": {
         "model": "Panduit Mini-Com CP48BLY 48-port flat patch panel",
-        "envelope_mm": "2 RU, 19 in (EIA-310: 482.6 x 88.1 mm)",
+        "envelope_mm": "2 RU: 482.6 W x 88.1 H x 17.8 D mm (19.00 x 3.47 x 0.70 in)",
         "io": "48 Mini-Com Cat6A jacks",
         "power": "-",
         "mount": "19-in rack",
         "sources": [
-          "https://www.gexpro.com/p/320453/panduit/mini-com-patch-panel-48-port-2-ru-black/074983036424/cp48bly"
+          "https://www.gexpro.com/p/320453/panduit/mini-com-patch-panel-48-port-2-ru-black/074983036424/cp48bly",
+          "https://www.heilind.com/pancp48bly.html"
         ],
-        "unsourced": "depth representative (70 mm)"
+        "unsourced": "resolved (Panduit drawing)"
       },
       "corning-edge8-01u": {
         "model": "Corning EDGE8-01U housing",
