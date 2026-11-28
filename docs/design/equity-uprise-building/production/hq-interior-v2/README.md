@@ -172,8 +172,8 @@ steel throughout. To restyle one object, edit its custom properties; to restyle 
 - **F6 Executive Command:** stone command table, **six seats** (spec maximum) (6.1); dark stone and walnut command wall;
   **`F06_PRIM2_SCREEN`** — a separate interactive object with anchor `IA_F06_PRIM2_SCREEN`; salon (6.3); Li and Marc in
   the strategy/briefing rooms (6.4, 6.5); Helen at the command floor (6.6); roof transition kiosk (6.7); the one
-  **`F06_HALO_GLOBE`**, suspended (no plinth; glass sphere, luminous graticule, three rods to a ceiling canopy) with anchor
-  `IA_F06_HALO_GLOBE`; and **Matthew McCluster's executive suite** beside it (furniture-height smoked-glass screens, executive
+  **`F06_HALO_GLOBE`**, the room's showcase piece (see "Halo Globe — showcase upgrade" below), suspended with no plinth,
+  with anchor `IA_F06_HALO_GLOBE`; and **Matthew McCluster's executive suite** beside it (furniture-height smoked-glass screens, executive
   desk, credenza, globe-view chairs; story staging, no new walls). The **McCluster office brand slot** exists only here, as
   an empty named slot `F06_BRAND_SLOT_mccluster-office`: no artwork is drawn; assign the supplied artwork at runtime.
 - **L7 Roof + Mobility:** canonical L7 deck, parapets, headhouses, overruns, mobility reservation and routing objects kept;
@@ -202,7 +202,8 @@ From `hq-interior-v2-verification.json`:
   or superseded with a recorded reason (213 + 73 = 286). Every kept device stands on a kept support. No kept existing
   piece overlaps a pack piece (convex hulls of the real vertices, same height band, > 0.25 sq ft).
   Nothing sits loose in the scene root (the device import had left 724 originals visible there; fixed).
-- One Halo Globe, centre (55, 12) at 8.25 ft AFF, radius 2.25 ft, nothing beneath it; one PRIM2 screen; both interaction
+- One Halo Globe on plan centre (55, 12), at the owner's 1.66× size (r 3.735 ft, centre 9.0 ft AFF, top 12.73 ft below
+  the 13.0 ft deck underside), with nothing beneath it; one PRIM2 screen; both interaction
   anchors exist and point at their objects; the McCluster office slot is on F6 only; no logo or wordmark geometry.
 
 These are geometric checks of the model, not code, egress or accessibility certification.
@@ -215,6 +216,25 @@ board), plus `F06_HALO_SUITE` and `F01_ENTRY`. Before/after for F1 and F6 use th
 official builder models (`BEFORE_F0X_*`), with the same ceiling lights; `compare/` holds side-by-side sheets with the
 approved board.
 
+## Halo Globe — showcase upgrade (owner, 2026-11-28)
+
+Owner: "make the halo globe render at a higher quality. try and use the real cesium ion globe it should be the highest
+quality item in the room", then "the globe should also be like 66% larger. it's a showcase piece for the room."
+
+- **Size:** 1.66× the canonical envelope, so r 3.735 ft (7.47 ft diameter) instead of 2.25 ft. Plan centre (55, 12) is
+  unchanged. The centre rises from 8.25 to 9.0 ft AFF so the sphere clears the 13.0 ft roof-deck underside (top 12.73 ft).
+  It hangs from a brass deck canopy on three rods through a brass equatorial ring (no plinth). This departs from the
+  canonical Halo spec's envelope by the owner's direction; the spec file itself is unchanged.
+- **Earth:** a 192 × 96 sphere with NASA Blue Marble (4096 × 2048, bathymetry) as colour and display glow, glossy
+  oceans from the water mask, relief bump from the topology map, a NASA cloud shell, a Fresnel atmosphere rim, a faint
+  gold instrument graticule and a thin-shell glass case. The Americas face the command floor and suite, as on the board.
+  It has a dedicated soft display key light and a low internal fill. All images are packed into the `.blend`.
+- **Not Cesium ion:** baking ion imagery into a stored render isn't allowed (Bing/Google tiles may not be stored or
+  copied; the Community plan is non-commercial), and this session has no ion token. At this scale the live World globe
+  draws NASA Blue Marble anyway. Details are in `textures/README.md`.
+- **Renders:** `renders/F06_HALO_CLOSE.jpg` (1920 × 1080, 256 samples) and `renders/F06_HALO_SUITE.jpg` (1920 × 1080,
+  160 samples) are the hero shots. The F6 plan, eye and board views were re-rendered with the new globe.
+
 ## Inferred dimensions and placements (please review)
 
 - **All "board dressing" rows** (tag `S…` and companions such as chairs, screens and lamps of an anchored desk) are
@@ -224,13 +244,14 @@ approved board.
 - **Display anchors at Y51.5** (1.7, 2.4, 4.2, 6.2), 0.8 ft deep, are built as freestanding media-wall units in front of the
   feature walls; the feature walls themselves (Y53.2–53.75, 9 ft high, 10 ft on F6) are inferred and leave both ends of
   the north band open to the corridor.
-- **Ceiling height:** taken as the builders' 11 ft wall height (ceiling panels at 10.2 ft; Halo canopy at 11 ft).
+- **Ceiling height:** taken as the builders' 11 ft wall height (ceiling panels at 10.2 ft). No ceiling is modelled over
+  the Halo zone; the globe hangs from the roof-deck underside at 13.0 ft AFF.
 - **Eye height 1.65 m** (pack README) rather than the specs' 5'-4" (1.626 m) 360 datum.
 - **Kit sizes** (chairs, sofas, lamps, plants, credenzas, rugs) are generic proxies, not vendor measurements; the CSV
   envelopes are honoured for every anchored asset.
-- **Halo headroom:** the canonical envelope puts the sphere's underside at 6.0 ft AFF, below normal door headroom (6'-8").
-  A dark stone floor inlay with a brass ring marks the envelope and the nearest furniture stays 4.5 ft clear of the sphere's footprint. This needs an owner
-  or design decision before the space is treated as walkable underneath.
+- **Halo headroom:** at the owner's 1.66× size the underside is 5.27 ft AFF, below normal door headroom (6'-8"). The
+  dark stone floor inlay with a brass ring (radius r + 1 ft) marks a keep-out zone. The verifier treats the sphere as
+  an obstacle, and all routes and anchors still pass. Real mounting, structure and the deck-level hanger need professional design.
 
 ## Deviations from the overlay (source geometry wins)
 
@@ -260,5 +281,6 @@ the F6 screen (no wordmark is modelled; the screen is the interface).
 
 - Owner visual approval on Prime, and a pass at the higher sample counts Prime's GPU allows.
 - McCluster office artwork for `F06_BRAND_SLOT_mccluster-office` (no supplied variant exists in `brand-manifest.json`).
-- Halo underside headroom (above).
+- Halo underside headroom (above), and whether to update the canonical Halo envelope in
+  `HALO-GLOBE-SPATIAL-INTELLIGENCE-SPEC.md` (still r 2.25 ft at 8.25 ft AFF) to the owner's 1.66× showcase size.
 - The kit is proxy-grade: real products, fabrics and plant models can replace kit masters in place (instances update).

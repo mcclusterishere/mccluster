@@ -976,6 +976,180 @@ def interaction_anchor(name, into, loc_ft, target, props):
     return e
 
 
+HALO_TEX = Path(__file__).resolve().parent / "textures"
+
+
+def _img(path, colorspace="sRGB"):
+    im = bpy.data.images.get(Path(path).name) or bpy.data.images.load(str(path))
+    im.colorspace_settings.name = colorspace
+    im.pack()
+    return im
+
+
+def halo_earth(globe, r, C):
+    """Hero Earth inside the Halo Globe: NASA Blue Marble surface with ocean gloss and relief, NASA cloud shell,
+    atmosphere rim and a faint gold instrument graticule. Imagery is public-domain NASA data (see textures/README.md);
+    live Cesium ion layers belong to the runtime Halo console, never baked into this file."""
+    import bmesh
+
+    def sphere(name, radius, segs=(192, 96)):
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=segs[0], v_segments=segs[1], radius=radius * FT)
+        m = bpy.data.meshes.new(name)
+        bm.to_mesh(m)
+        bm.free()
+        for p_ in m.polygons:
+            p_.use_smooth = True
+        o = bpy.data.objects.new(name, m)
+        o.parent = globe
+        C["equipment"].objects.link(o)
+        return o
+
+    def tex(nt, img, coord, interp="Cubic"):
+        # The image node's SPHERE projection expects coordinates centred on (0.5, 0.5, 0.5): re-centre object space.
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Location"].default_value = (0.5, 0.5, 0.5)
+        nt.links.new(coord, mp.inputs["Vector"])
+        coord = mp.outputs["Vector"]
+        t = nt.nodes.new("ShaderNodeTexImage")
+        t.image = img
+        t.projection = "SPHERE"
+        t.interpolation = interp
+        t.extension = "EXTEND"
+        nt.links.new(coord, t.inputs["Vector"])
+        return t
+
+    day = _img(HALO_TEX / "earth-blue-marble.jpg")
+    water = _img(HALO_TEX / "earth-water.png", "Non-Color")
+    topo = _img(HALO_TEX / "earth-topology.png", "Non-Color")
+    clouds_path = REPO / "assets/img/globe/nasa-clouds-2048.webp"
+    # Earth surface
+    earth = sphere("F06_HALO_GLOBE_earth", r - 0.17)
+    m = bpy.data.materials.new("F06_HaloEarth_BlueMarble")
+    m.use_nodes = True
+    nt = m.node_tree
+    p = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    d = tex(nt, day, tc.outputs["Object"])
+    w = tex(nt, water, tc.outputs["Object"], "Linear")
+    t = tex(nt, topo, tc.outputs["Object"], "Linear")
+    nt.links.new(d.outputs["Color"], p.inputs["Base Color"])
+    rough = nt.nodes.new("ShaderNodeMapRange")
+    rough.inputs["To Min"].default_value = 0.72
+    rough.inputs["To Max"].default_value = 0.32
+    nt.links.new(w.outputs["Color"], rough.inputs["Value"])
+    nt.links.new(rough.outputs["Result"], p.inputs["Roughness"])
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = 0.35
+    bump.inputs["Distance"].default_value = 0.004
+    nt.links.new(t.outputs["Color"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], p.inputs["Normal"])
+    nt.links.new(d.outputs["Color"], p.inputs["Emission Color"])     # a self-lit display instrument
+    p.inputs["Emission Strength"].default_value = 1.1
+    earth.data.materials.append(m)
+    earth.rotation_euler = (0, 0, math.radians(EARTH_YAW_DEG))
+    earth["eu_imagery"] = "NASA Blue Marble with bathymetry (public domain); water mask + relief for gloss/bump"
+    # cloud shell
+    if clouds_path.is_file():
+        cl = sphere("F06_HALO_GLOBE_clouds", r - 0.15)
+        cm = bpy.data.materials.new("F06_HaloClouds_NASA")
+        cm.use_nodes = True
+        cm.blend_method = "HASHED"
+        nt = cm.node_tree
+        out = nt.nodes["Material Output"]
+        p = nt.nodes["Principled BSDF"]
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        ct = tex(nt, _img(clouds_path), tc.outputs["Object"], "Linear")
+        p.inputs["Base Color"].default_value = (0.95, 0.96, 0.98, 1)
+        p.inputs["Roughness"].default_value = 0.9
+        p.inputs["Emission Color"].default_value = (1, 1, 1, 1)
+        p.inputs["Emission Strength"].default_value = 0.7
+        tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+        mx = nt.nodes.new("ShaderNodeMixShader")
+        sc = nt.nodes.new("ShaderNodeMath")
+        sc.operation = "MULTIPLY"
+        sc.inputs[1].default_value = 0.4
+        nt.links.new(ct.outputs["Alpha"], sc.inputs[0])
+        nt.links.new(sc.outputs["Value"], mx.inputs["Fac"])
+        nt.links.new(tr.outputs["BSDF"], mx.inputs[1])
+        nt.links.new(p.outputs["BSDF"], mx.inputs[2])
+        nt.links.new(mx.outputs["Shader"], out.inputs["Surface"])
+        cl.data.materials.append(cm)
+        cl.rotation_euler = earth.rotation_euler
+    # atmosphere rim
+    at = sphere("F06_HALO_GLOBE_atmosphere", r - 0.11, (128, 64))
+    am = bpy.data.materials.new("F06_HaloAtmosphere")
+    am.use_nodes = True
+    am.blend_method = "HASHED"
+    nt = am.node_tree
+    out = nt.nodes["Material Output"]
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.22
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position = 0.45
+    ramp.color_ramp.elements[0].color = (0, 0, 0, 1)
+    ramp.color_ramp.elements[1].color = (1, 1, 1, 1)
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (0.32, 0.6, 1.0, 1)
+    em.inputs["Strength"].default_value = 2.2
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mx = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lw.outputs["Facing"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], mx.inputs["Fac"])
+    nt.links.new(tr.outputs["BSDF"], mx.inputs[1])
+    nt.links.new(em.outputs["Emission"], mx.inputs[2])
+    nt.links.new(mx.outputs["Shader"], out.inputs["Surface"])
+    at.data.materials.append(am)
+    # faint gold graticule between the atmosphere and the glass: an instrument overlay, not a map or mark
+    cu = bpy.data.curves.new("F06_HALO_GLOBE_graticule", "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = 0.0004
+    ri = (r - 0.07) * FT
+
+    def ring_pts(fn):
+        sp = cu.splines.new("POLY")
+        pts = [fn(2 * math.pi * i / 144) for i in range(144)]
+        sp.points.add(len(pts) - 1)
+        for pt, (x, y, z) in zip(sp.points, pts):
+            pt.co = (x, y, z, 1)
+        sp.use_cyclic_u = True
+    for k in range(-5, 6):
+        lat = math.radians(k * 15)
+        ring_pts(lambda t_, lat=lat: (ri * math.cos(lat) * math.cos(t_), ri * math.cos(lat) * math.sin(t_), ri * math.sin(lat)))
+    for k in range(12):
+        lon = k * math.pi / 12
+        ring_pts(lambda t_, lon=lon: (ri * math.cos(t_) * math.cos(lon), ri * math.cos(t_) * math.sin(lon), ri * math.sin(t_)))
+    grat = bpy.data.objects.new("F06_HALO_GLOBE_graticule", cu)
+    grat.parent = globe
+    cu.materials.append(K.mat("F06_HaloGlow", "#E8D2A6", 0.4, emit="#E8C27A", emit_strength=0.35))
+    C["equipment"].objects.link(grat)
+    # equatorial halo ring hung from the suspension (no plinth)
+    rc = bpy.data.curves.new("F06_HALO_GLOBE_equator_ring", "CURVE")
+    rc.dimensions = "3D"
+    rc.bevel_depth = 0.035 * FT
+    sp = rc.splines.new("POLY")
+    sp.points.add(191)
+    for i, pt in enumerate(sp.points):
+        a = 2 * math.pi * i / 192
+        pt.co = ((r + 0.35) * FT * math.cos(a), (r + 0.35) * FT * math.sin(a), 0.0, 1)
+    sp.use_cyclic_u = True
+    ring = bpy.data.objects.new("F06_HALO_GLOBE_equator_ring", rc)
+    ring.parent = globe
+    rc.materials.append(K.mat("KIT_Brass", "#B08A4E", 0.28, 1.0))
+    C["equipment"].objects.link(ring)
+
+
+EARTH_YAW_DEG = 140.0   # Americas toward the command floor and suite, as on the approved board
+# Owner direction 2026-11-28: "the globe should also be like 66% larger. it's a showcase piece for the room."
+# The canonical envelope (HALO-GLOBE-SPATIAL-INTELLIGENCE-SPEC.md) is r 2.25 ft at 8.25 ft AFF; at 1.66x (r 3.735 ft)
+# that would pass the 11 ft line, so the centre rises to 9.0 ft AFF and the globe hangs from the roof-deck underside
+# (13.0 ft AFF; no ceiling is modelled over this zone). Plan centre (55, 12) is unchanged.
+HALO_SCALE = 1.66
+HALO_CENTER_AFF = 9.0
+HALO_HANG_AFF = 13.0
+
+
 def f6_special(C, M):
     """PRIM2 screen (6.2) and the one suspended Halo Globe (6.8): separate interactive objects."""
     import bmesh
@@ -999,10 +1173,10 @@ def f6_special(C, M):
     # Halo Globe
     cr = CSV_ROWS["6.8"]
     gx, gy = ANCHOR["6.8"].location.x / FT, ANCHOR["6.8"].location.y / FT
-    r = float(cr["width_ft"]) / 2
-    cz = 8.25
+    r = float(cr["width_ft"]) / 2 * HALO_SCALE
+    cz = HALO_CENTER_AFF
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=64, v_segments=32, radius=r * FT)
+    bmesh.ops.create_uvsphere(bm, u_segments=192, v_segments=96, radius=r * FT)
     me = bpy.data.meshes.new("F06_HALO_GLOBE")
     bm.to_mesh(me)
     bm.free()
@@ -1010,47 +1184,41 @@ def f6_special(C, M):
         p.use_smooth = True
     globe = bpy.data.objects.new("F06_HALO_GLOBE", me)
     globe.location = (gx * FT, gy * FT, (FFE[6] + cz) * FT)
-    shell_glass = K.mat("F06_HaloGlass", "#DCE6EA", 0.02, transmission=1.0)
+    # the outer glass is a thin shell (two surfaces), so it does not act as a solid lens over the Earth
+    shell_glass = bpy.data.materials.get("F06_HaloGlassShell") or K.mat("F06_HaloGlassShell", "#F2F6F8", 0.0, transmission=1.0)
+    _p = shell_glass.node_tree.nodes["Principled BSDF"]
+    _p.inputs["IOR"].default_value = 1.5
+    _p.inputs["Coat Weight"].default_value = 0.0
     me.materials.append(shell_glass)
+    sol = globe.modifiers.new("thin_glass_shell", "SOLIDIFY")
+    sol.thickness = 0.03 * FT
+    sol.offset = -1.0
     C["equipment"].objects.link(globe)
-    # inner luminous graticule (lat/long lines) — an instrument display, not a map or mark
-    cu = bpy.data.curves.new("F06_HALO_GLOBE_graticule", "CURVE")
-    cu.dimensions = "3D"
-    cu.bevel_depth = 0.006
-    ri = (r - 0.12) * FT
-    def ring_pts(fn):
-        sp = cu.splines.new("POLY")
-        pts = [fn(2 * math.pi * i / 72) for i in range(72)]
-        sp.points.add(len(pts) - 1)
-        for pt, (x, y, z) in zip(sp.points, pts):
-            pt.co = (x, y, z, 1)
-        sp.use_cyclic_u = True
-    for k in range(-5, 6):
-        lat = math.radians(k * 15)
-        ring_pts(lambda t, lat=lat: (ri * math.cos(lat) * math.cos(t), ri * math.cos(lat) * math.sin(t), ri * math.sin(lat)))
-    for k in range(12):
-        lon = k * math.pi / 12
-        ring_pts(lambda t, lon=lon: (ri * math.cos(t) * math.cos(lon), ri * math.cos(t) * math.sin(lon), ri * math.sin(t)))
-    grat = bpy.data.objects.new("F06_HALO_GLOBE_graticule", cu)
-    grat.parent = globe
-    cu.materials.append(K.mat("F06_HaloGlow", "#E8D2A6", 0.4, emit="#E8C27A", emit_strength=3.5))
-    C["equipment"].objects.link(grat)
+    halo_earth(globe, r, C)
     core = bpy.data.objects.new("F06_HALO_GLOBE_core_light", bpy.data.lights.new("F06_HALO_core", "POINT"))
-    core.data.energy = 40
-    core.data.color = (1.0, 0.85, 0.6)
+    core.data.energy = 6
+    core.data.color = (0.75, 0.86, 1.0)
     core.data.shadow_soft_size = 0.4
+    core.location = (0, 0, 0)
     core.parent = globe
     C["lighting"].objects.link(core)
+    # display key light: a soft overhead area light aimed at the globe, so it reads as the room's hero object
+    kl = bpy.data.objects.new("F06_HALO_GLOBE_display_key", bpy.data.lights.new("F06_HALO_display_key", "AREA"))
+    kl.data.shape, kl.data.size, kl.data.size_y = "DISK", 1.6 * FT, 1.6 * FT
+    kl.data.energy = 60
+    kl.data.color = (1.0, 0.93, 0.84)
+    kl.location = (gx * FT + 2.6 * FT, gy * FT - 2.4 * FT, (FFE[6] + 10.6) * FT)   # behind the globe from the room: a rim, not a reflection
+    kl.rotation_euler = (Vector((gx, gy, FFE[6] + cz)) * FT - kl.location).to_track_quat("-Z", "Y").to_euler()
+    C["lighting"].objects.link(kl)
     # suspension only (no plinth): three rods to a ceiling canopy at 11 ft
     for i in range(3):
-        a = i * 2 * math.pi / 3
-        x, y = gx + 0.9 * math.cos(a), gy + 0.9 * math.sin(a)
-        zt = cz + math.sqrt(max(r * r - 0.81, 0.0)) - 0.02
-        box_obj(f"F06_HALO_GLOBE_suspension_{i}", C["equipment"], x - 0.02, y - 0.02, zt, x + 0.02, y + 0.02, 11.0, KM["brass"], f)
-    box_obj("F06_HALO_GLOBE_ceiling_canopy", C["equipment"], gx - 1.3, gy - 1.3, 10.85, gx + 1.3, gy + 1.3, 11.0, KM["brass"], f)
+        a = i * 2 * math.pi / 3 + math.pi / 6
+        x, y = gx + (r + 0.35) * math.cos(a), gy + (r + 0.35) * math.sin(a)
+        box_obj(f"F06_HALO_GLOBE_suspension_{i}", C["equipment"], x - 0.02, y - 0.02, cz, x + 0.02, y + 0.02, HALO_HANG_AFF, KM["brass"], f)
+    box_obj("F06_HALO_GLOBE_ceiling_canopy", C["equipment"], gx - 1.2, gy - 1.2, HALO_HANG_AFF - 0.15, gx + 1.2, gy + 1.2, HALO_HANG_AFF, KM["brass"], f)
     # floor inlay below the envelope (finish only; the globe's underside is 6.0 ft AFF)
     bm = bmesh.new()
-    bmesh.ops.create_circle(bm, cap_ends=True, segments=64, radius=3.4 * FT)
+    bmesh.ops.create_circle(bm, cap_ends=True, segments=96, radius=(r + 1.0) * FT)
     ime = bpy.data.meshes.new("F06_HALO_floor_inlay")
     bm.to_mesh(ime)
     bm.free()
@@ -1065,7 +1233,7 @@ def f6_special(C, M):
     sp.points.add(95)
     for i, pt in enumerate(sp.points):
         t = 2 * math.pi * i / 96
-        pt.co = (3.4 * FT * math.cos(t), 3.4 * FT * math.sin(t), 0.0, 1)
+        pt.co = ((r + 1.0) * FT * math.cos(t), (r + 1.0) * FT * math.sin(t), 0.0, 1)
     sp.use_cyclic_u = True
     ring = bpy.data.objects.new("F06_HALO_floor_ring", rc)
     ring.location = inlay.location
@@ -1075,11 +1243,12 @@ def f6_special(C, M):
     globe["eu_interactive"] = True
     globe["eu_center_ft"] = [gx, gy, FFE[6] + cz]
     globe["eu_radius_ft"] = r
+    globe["eu_owner_scale"] = "1.66x canonical envelope (owner, 2026-11-28); centre raised to 9.0 ft AFF, hung from 13.0 ft"
     globe["eu_role"] = ("The one canonical Halo Globe / Spatial Intelligence instrument: suspended, no plinth. "
                         "Public/non-owner modes read-only; owner/admin interaction hands off to the protected console.")
-    interaction_anchor("IA_F06_HALO_GLOBE", C["interaction"], (gx - 5.0, gy + 1.0, FFE[6] + 5.4), globe,
+    interaction_anchor("IA_F06_HALO_GLOBE", C["interaction"], (gx - r - 3.0, gy + 2.0, FFE[6] + 5.4), globe,
                        {"eu_route_key": "halo_spatial_intelligence", "eu_mode": "public_read_only__owner_handoff",
-                        "eu_approach_ft": [gx - 5.0, gy + 1.0], "eu_note": "View point beside Matthew's suite; keep the envelope clear."})
+                        "eu_approach_ft": [gx - r - 3.0, gy + 2.0], "eu_note": "View point beside Matthew's suite; keep the envelope clear."})
     # McCluster office brand slot (F6 only): empty, no artwork drawn
     slot = bpy.data.objects.new("F06_BRAND_SLOT_mccluster-office", None)
     slot.empty_display_type = "IMAGE"
@@ -1153,6 +1322,13 @@ def cameras(f, C):
     # board-matching axonometric (south, elevated) for side-by-side review with the approved image
     cam(f"CAM_F{f:02d}_BOARD", (36 * FT, -34 * FT, (cz + 62) * FT), (math.radians(47), 0, 0), lens=30)
     if f == 6:
+        _gc = Vector((55.0, 12.0, cz + HALO_CENTER_AFF)) * FT
+        _cl = Vector((42.4, 20.6, cz + 5.8)) * FT
+        _cc = cam("CAM_F06_HALO_CLOSE", tuple(_cl), (0, 0, 0), lens=32)
+        _cc.rotation_euler = (_gc - _cl).to_track_quat("-Z", "Y").to_euler()
+        _cc.data.dof.use_dof = True
+        _cc.data.dof.focus_distance = (_gc - _cl).length - 2.0 * FT
+        _cc.data.dof.aperture_fstop = 4.0
         cam("CAM_F06_HALO_SUITE", (31.0 * FT, 25.5 * FT, cz * FT + 1.65),
             (math.radians(86), 0, math.radians(-128)), lens=20)
     if f == 1:

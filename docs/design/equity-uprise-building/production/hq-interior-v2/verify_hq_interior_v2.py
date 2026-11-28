@@ -233,15 +233,19 @@ halos = [o for o in bpy.data.objects if o.get("eu_asset_id") == "HALO_GLOBE"]
 check("exactly one Halo Globe", len(halos) == 1, [o.name for o in halos])
 g = halos[0]
 c = g.matrix_world.translation / FT
-check("Halo centre (55,12) at 8.25 ft AFF on F6, r 2.25 ft", abs(c.x - 55) < 0.05 and abs(c.y - 12) < 0.05 and abs(c.z - (67.5 + 8.25)) < 0.05,
-      [round(c.x, 2), round(c.y, 2), round(c.z, 2)])
+hr = float(g.get("eu_radius_ft", 2.25))
+hz = c.z - 67.5
+check("Halo centre on plan (55,12); size per owner 1.66x (r 3.735 ft), centre 9.0 ft AFF, top below the 13.0 ft deck underside",
+      abs(c.x - 55) < 0.05 and abs(c.y - 12) < 0.05 and abs(hr - 2.25 * 1.66) < 0.01 and abs(hz - 9.0) < 0.05 and hz + hr < 13.0,
+      {"centre_ft": [round(c.x, 2), round(c.y, 2), round(hz, 2)], "radius_ft": round(hr, 3), "underside_aff_ft": round(hz - hr, 2),
+       "top_aff_ft": round(hz + hr, 2)})
 f6 = members(FLOORS[6])
 under = []
 for o in f6:
-    if o.type != "MESH" or o == g or o.name.startswith("F06_HALO_floor") or o.parent == g:
+    if o.type != "MESH" or o == g or o.name.startswith("F06_HALO") or o.parent == g:
         continue
     lo, hi = wbbox(o)
-    if lo[0] < 57.25 and hi[0] > 52.75 and lo[1] < 14.25 and hi[1] > 9.75 and lo[2] < 67.5 + 6.0 and hi[2] > 67.5 + 0.1:
+    if lo[0] < 55 + hr and hi[0] > 55 - hr and lo[1] < 12 + hr and hi[1] > 12 - hr and lo[2] < 67.5 + hz - hr and hi[2] > 67.5 + 0.1:
         under.append(o.name)
 check("Halo is suspended: no plinth/pedestal under the sphere", not under, under)
 for ia, tgt in (("IA_F06_HALO_GLOBE", "F06_HALO_GLOBE"), ("IA_F06_PRIM2_SCREEN", "F06_PRIM2_SCREEN")):
@@ -389,6 +393,8 @@ for f in range(1, 8):
             continue
         x, y = float(r["x_ft"]), float(r["y_ft"])
         rad = max(float(r["width_ft"]), float(r["depth_ft"])) / 2 + 3.0
+        if r["asset_id"] == "HALO_GLOBE":
+            rad = hr + 3.0                       # owner-enlarged sphere: reach its actual footprint edge
         if reach(dist, (x, y), rad):
             continue
         if reach(dist30, (x, y), rad):
@@ -533,7 +539,7 @@ R["merge"] = MERGE
 R["stack"] = {f: {k: v[1] for k, v in s.items()} for f, s in stack.items()}
 R["routes"] = ROUTES
 R["collisions"] = COLL
-R["notes"].append("Halo Globe underside is 6.0 ft AFF (canonical spec): below normal 6'-8\" door headroom; a floor inlay marks the envelope.")
+R["notes"].append("Halo Globe enlarged 1.66x by the owner (2026-11-28): underside about 5.3 ft AFF, below door headroom; the floor inlay (r + 1 ft) marks the keep-out zone.")
 R["summary"] = {"passed": sum(c["passed"] for c in R["checks"]), "total": len(R["checks"])}
 OUT.write_text(json.dumps(R, indent=2, default=str))
 fields = ["floor", "overlay_tag", "asset_id", "blender_object", "kit_master", "x_ft", "y_ft", "envelope_ft", "material_hint", "source", "note"]

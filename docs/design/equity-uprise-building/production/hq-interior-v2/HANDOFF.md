@@ -76,7 +76,10 @@ Windows Claude app needs updating). `System32` should be removed from that list.
    honestly where they match and where they don't.
 4. **Owner decisions still open:**
    - McCluster office artwork for the empty slot `F06_BRAND_SLOT_mccluster-office`.
-   - The Halo underside sits at 6.0 ft AFF, below door headroom.
+   - Halo Globe: enlarged 1.66× by the owner (2026-11-28) as the room's showcase piece (r 3.735 ft, centre 9.0 ft AFF,
+     hung from the 13.0 ft deck underside, NASA Blue Marble Earth; README → "Halo Globe — showcase upgrade"). Open:
+     the underside is at 5.27 ft AFF (keep-out inlay), and the canonical Halo spec still says r 2.25 ft at 8.25 ft.
+     Do not swap in Cesium ion imagery for a stored render (terms; see `textures/README.md`).
    - The two L7 deviations: 7.4 moved out of `F7-MECH-UNIT-01`; 7.5 is realised by the existing `F7-MECH-UNIT-02`.
    - Visual approval of the inferred board dressing (all `S…` tags in the inventory).
    - Resolved: the three F6 preparation desks now sit next to Helen's office (east wall), with their chairs and devices.

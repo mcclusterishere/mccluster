@@ -19,7 +19,7 @@ from mathutils import Vector
 
 FT = 0.3048
 a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-opt = {"outdir": "renders", "views": "", "samples": "64", "scale": "100"}
+opt = {"outdir": "renders", "views": "", "samples": "64", "scale": "100", "res": "", "bounces": ""}
 i = 0
 while i < len(a):
     opt[a[i][2:]] = a[i + 1]
@@ -146,12 +146,16 @@ def setup(view):
         sc.view_settings.exposure = -0.35
     else:
         sc.view_settings.exposure = 0.0
+    if opt["res"]:
+        sc.render.resolution_x, sc.render.resolution_y = (int(n) for n in opt["res"].lower().split("x"))
+    if opt["bounces"]:
+        sc.cycles.max_bounces = sc.cycles.transmission_bounces = sc.cycles.transparent_max_bounces = int(opt["bounces"])
     return view
 
 
 views = [v for v in opt["views"].split(",") if v] or (
     [f"F{f:02d}_{k}" for f in range(1, 8) for k in ("TOP", "EYE", "BOARD")]
-    + ["F06_HALO_SUITE", "F01_ENTRY"]
+    + ["F06_HALO_CLOSE", "F06_HALO_SUITE", "F01_ENTRY"]
     + [f"BEFORE_F{f:02d}_{k}" for f in (1, 6) for k in ("TOP", "EYE", "BOARD")])
 for v in views:
     setup(v)

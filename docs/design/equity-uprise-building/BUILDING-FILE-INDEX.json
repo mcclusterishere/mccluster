@@ -26,7 +26,7 @@
       "GEMINI.md"
     ]
   },
-  "tracked_count": 529,
+  "tracked_count": 535,
   "categories": {
     "active_references": [
       "docs/design/equity-uprise-building/references/basement-b1/README.md",
@@ -506,6 +506,12 @@
       "docs/design/equity-uprise-building/production/hq-interior-v2/source/SHA256SUMS.txt",
       "docs/design/equity-uprise-building/production/hq-interior-v2/source/asset-map.csv",
       "docs/design/equity-uprise-building/production/hq-interior-v2/source/place-asset-proxies.py",
+      "docs/design/equity-uprise-building/production/hq-interior-v2/textures/README.md",
+      "docs/design/equity-uprise-building/production/hq-interior-v2/textures/SHA256SUMS.txt",
+      "docs/design/equity-uprise-building/production/hq-interior-v2/textures/earth-blue-marble.jpg",
+      "docs/design/equity-uprise-building/production/hq-interior-v2/textures/earth-night.jpg",
+      "docs/design/equity-uprise-building/production/hq-interior-v2/textures/earth-topology.png",
+      "docs/design/equity-uprise-building/production/hq-interior-v2/textures/earth-water.png",
       "docs/design/equity-uprise-building/production/hq-interior-v2/verify_hq_interior_v2.py",
       "docs/design/equity-uprise-building/production/interior-envelope-audit.json",
       "docs/design/equity-uprise-building/production/interiors/audit_device_placement.py",
