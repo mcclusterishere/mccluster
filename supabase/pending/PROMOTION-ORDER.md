@@ -774,3 +774,15 @@ The forward statement returns one JSON rollback receipt. Save the receipt from t
 approved application with its release evidence. Subsequent runs can return an empty
 receipt. The paired rollback takes the original receipt in the session setting
 `mccluster.pax_stage_name_receipt` and checks each current value before restoring it.
+
+## November 28 recording only: dispatch and Equity Fighter chat
+
+Production already contains `20261128094143_ai_context_dispatch_v1` and
+`20261128094204_equity_fighter_chat_v1`. Use the canonical files under
+`supabase/migrations/` for replay and verification; do not apply either
+again. See [the production apply receipt](../../docs/control-plane/evidence/migration-applied-2026-11-28-equity-fighter.md).
+
+The two concurrently built `ops_agent_jobs` recency indexes are recorded
+separately in `ops_agent_jobs_recency_indexes_v1.sql`; they are not in the
+391-entry ledger or the clean-reset manifest. This records-only change does
+not enable the Equity Fighter service or promote OVH Core.
