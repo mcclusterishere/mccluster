@@ -1,5 +1,11 @@
 # Handoff — Equity Uprise HQ Interior Rebuild v2 (Blender set, Floors 1–7)
 
+> **BRANCH OF RECORD: `claude/project-thread-xk3442` holds the current HQ interior v2 work.**
+> `claude/equity-uprise-hq-rebuild-zoz1v7` stops at `cca011bd` and is behind it (this branch is a clean fast-forward).
+> This session may push only to `claude/project-thread-xk3442`; fast-forwarding `zoz1v7` waits for the owner's OK.
+> Any other HQ session: fetch and build on `claude/project-thread-xk3442`, not `zoz1v7`, until the owner fast-forwards it.
+
+
 Paste the prompt below into the next agent session.
 
 ## RESUME HERE (checkpoint 2026-11-28, 3 PM ET, branch `claude/project-thread-xk3442`)
