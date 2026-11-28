@@ -1,0 +1,86 @@
+"""Verify HQ planning references without activating a station or runtime."""
+import json
+from pathlib import Path
+import unittest
+
+HQ = Path(__file__).resolve().parents[1]
+ROOT = HQ.parents[2]
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+DATA = read(HQ / "production/hq-module-training-map-v1.json")
+SCREENS = {
+    item["screen_id"]: item for item in read(
+        HQ / "production/screens/equity-uprise-screen-registry-v1.json"
+    )["screens"]
+}
+ACCESS = {"owner-preview", "project-member", "cohort", "staff", "facilitator"}
+
+class HQMappingTests(unittest.TestCase):
+    def test_complete_directory_and_module_homes(self):
+        ids = [floor["id"] for floor in DATA["floors"]]
+        self.assertEqual(ids, ["B1", "F1", "F2", "F3", "F4", "F5", "F6", "L7"])
+        self.assertEqual(set(ids), {item["floor"] for item in DATA["stations"]})
+        for floor in DATA["floors"]:
+            self.assertEqual(floor["id"], DATA["module_home"][floor["lead"]])
+
+    def test_station_ids_and_scope(self):
+        stations = DATA["stations"]
+        self.assertEqual(len(stations), len({station["id"] for station in stations}))
+        bound = [item["screen"] for item in stations if item["screen"]]
+        self.assertEqual(len(bound), len(set(bound)))
+        for station in stations:
+            with self.subTest(station=station["id"]):
+                self.assertTrue(station["id"].startswith(station["floor"].lower() + "-"))
+                self.assertEqual(station["floor"], DATA["module_home"][station["module"]])
+                self.assertIn(station["access"], ACCESS)
+                self.assertIs(station["live_control"], False)
+                self.assertTrue(station["track"] is None or station["track"] in DATA["cohort_tracks"])
+                if station["product_candidate"]:
+                    path = station["product_candidate"]
+                    self.assertRegex(path, r"^/[a-z0-9-]+\.html$")
+                    self.assertTrue((ROOT / path[1:]).is_file())
+
+    def test_bound_screens_reuse_canonical_room_and_app(self):
+        for station in DATA["stations"]:
+            with self.subTest(station=station["id"]):
+                if station["screen"] is None:
+                    self.assertEqual(station["state"], "proposed-unbound")
+                    for field in ("room", "sandbox_route", "product_candidate", "scenario"):
+                        self.assertIsNone(station[field])
+                    continue
+                screen = SCREENS[station["screen"]]
+                self.assertEqual(station["state"], "existing-screen-proposed-binding")
+                self.assertEqual(screen["floor"], station["floor"])
+                self.assertEqual(screen["room"]["zone_id"], station["room"])
+                self.assertEqual(station["sandbox_route"], "/screens/" + screen["app"]["id"] + ".html")
+                self.assertTrue((ROOT / station["sandbox_route"][1:]).is_file())
+                self.assertEqual(screen["access"]["control_target"], "SANDBOX")
+                self.assertIs(screen["access"]["live_control_allowed"], False)
+
+    def test_scenario_references_are_sandbox_only(self):
+        for station in DATA["stations"]:
+            reference = station["scenario"]
+            if reference is None:
+                continue
+            with self.subTest(station=station["id"]):
+                self.assertRegex(reference["file"], r"^production/lab-runtime/[a-z0-9-]+\.json$")
+                pack = read(HQ / reference["file"])
+                self.assertEqual(pack["mode"], "SIMULATION")
+                self.assertEqual(pack["execution_target"], "SANDBOX")
+                self.assertIs(pack["live_control_allowed"], False)
+                self.assertEqual(sum(x["scenario_id"] == reference["id"] for x in pack["scenarios"]), 1)
+
+    def test_distinct_command_surfaces_and_roof_role(self):
+        by_id = {item["id"]: item for item in DATA["stations"]}
+        self.assertEqual(DATA["status"], "planning-contract-not-active")
+        self.assertEqual(DATA["module_home"]["globe"], "L7")
+        self.assertEqual(DATA["module_home"]["travel"], "L7")
+        for key in ("f6-halo-desk", "f6-prim2-desk"):
+            self.assertIsNone(by_id[key]["screen"])
+        self.assertNotEqual(by_id["f6-halo-desk"]["module"], by_id["f6-prim2-desk"]["module"])
+        self.assertEqual(by_id["b1-systems-lab"]["access"], "staff")
+
+if __name__ == "__main__":
+    unittest.main()

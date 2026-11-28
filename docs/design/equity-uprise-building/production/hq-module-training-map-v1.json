@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "status": "planning-contract-not-active",
+  "permission_authority": "existing-site-and-module-server-checks",
+  "cohort_tracks": [
+    "globe-engineering",
+    "mission-design",
+    "creative-studio",
+    "civic-research"
+  ],
+  "module_home": {
+    "ops": "B1",
+    "ai": "B1",
+    "home": "F1",
+    "health": "F1",
+    "news": "F2",
+    "shop": "F2",
+    "missions": "F3",
+    "cohorts": "F3",
+    "music": "F4",
+    "movies": "F4",
+    "studio": "F4",
+    "portfolio": "F4",
+    "research": "F5",
+    "analytics": "F5",
+    "halo": "F6",
+    "prim2": "F6",
+    "games": "F6",
+    "globe": "L7",
+    "travel": "L7"
+  },
+  "floors": [
+    {
+      "id": "B1",
+      "title": "Technical Operations",
+      "lead": "ops",
+      "training": "Crew diagnosis and handoff"
+    },
+    {
+      "id": "F1",
+      "title": "Arrival / Orientation / Intake",
+      "lead": "home",
+      "training": "Orientation and synthetic intake"
+    },
+    {
+      "id": "F2",
+      "title": "Public Forum",
+      "lead": "news",
+      "training": "Public briefing and source comparison"
+    },
+    {
+      "id": "F3",
+      "title": "Fellowship / Network",
+      "lead": "cohorts",
+      "training": "Mentored team assignments"
+    },
+    {
+      "id": "F4",
+      "title": "Media / Culture",
+      "lead": "music",
+      "training": "Recording, revision and production credits"
+    },
+    {
+      "id": "F5",
+      "title": "Policy / Proof",
+      "lead": "research",
+      "training": "Evidence, review and debrief"
+    },
+    {
+      "id": "F6",
+      "title": "Institutional Command",
+      "lead": "halo",
+      "training": "Facilitated decision tabletop"
+    },
+    {
+      "id": "L7",
+      "title": "Roof / Mobility Portal",
+      "lead": "travel",
+      "training": "Accessible travel planning and return"
+    }
+  ],
+  "stations": [
+    {
+      "id": "b1-systems-lab",
+      "floor": "B1",
+      "module": "ops",
+      "screen": "SCR-B1-LAB-DASHBOARD-01",
+      "room": "b1-systems-lab",
+      "sandbox_route": "/screens/noc.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "staff",
+      "scenario": {
+        "file": "production/lab-runtime/distributed-building-scenario-pack-v1.json",
+        "id": "EU-DIST-B1-IDF-POWER-V1"
+      },
+      "track": "globe-engineering",
+      "activity": "Sandbox outage observation and shift handoff",
+      "live_control": false
+    },
+    {
+      "id": "f1-orientation",
+      "floor": "F1",
+      "module": "home",
+      "screen": "SCR-F1-DIRECTORY-01",
+      "room": "zone_08",
+      "sandbox_route": "/screens/kiosk.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "owner-preview",
+      "scenario": {
+        "file": "production/lab-runtime/public-service-scenario-pack-v1.json",
+        "id": "EU-PSC-VITA-INTAKE-V1"
+      },
+      "track": "civic-research",
+      "activity": "Walk through a fictional intake using no personal information",
+      "live_control": false
+    },
+    {
+      "id": "f2-issue-desk",
+      "floor": "F2",
+      "module": "news",
+      "screen": "SCR-F2-DISPLAY-CURRENT-ISSUES",
+      "room": "zone_02",
+      "sandbox_route": "/screens/wall.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "owner-preview",
+      "scenario": {
+        "file": "production/lab-runtime/distributed-building-scenario-pack-v1.json",
+        "id": "EU-DIST-F2-WIFI-OFFLINE-V1"
+      },
+      "track": "civic-research",
+      "activity": "Compare two sourced perspectives before recording a decision",
+      "live_control": false
+    },
+    {
+      "id": "f3-assignment-desk",
+      "floor": "F3",
+      "module": "cohorts",
+      "screen": "SCR-F3-DISPLAY-APPLICATIONS",
+      "room": "zone_02",
+      "sandbox_route": "/screens/wall.html",
+      "product_candidate": "/action-network-cohorts.html",
+      "state": "existing-screen-proposed-binding",
+      "access": "cohort",
+      "scenario": {
+        "file": "production/lab-runtime/distributed-building-scenario-pack-v1.json",
+        "id": "EU-DIST-F3-VOICE-VLAN-V1"
+      },
+      "track": "mission-design",
+      "activity": "Accept a mentor-assigned mission and save a briefing",
+      "live_control": false
+    },
+    {
+      "id": "f4-recording-room",
+      "floor": "F4",
+      "module": "studio",
+      "screen": "SCR-F4-RECORDING-MONITOR-01",
+      "room": "zone_04",
+      "sandbox_route": "/screens/studio.html",
+      "product_candidate": "/mccluster-creator-studio.html",
+      "state": "existing-screen-proposed-binding",
+      "access": "project-member",
+      "scenario": null,
+      "track": "creative-studio",
+      "activity": "Capture and review a consented test take",
+      "live_control": false
+    },
+    {
+      "id": "f4-listening-wall",
+      "floor": "F4",
+      "module": "music",
+      "screen": "SCR-F4-DISPLAY-LISTEN",
+      "room": "zone_02",
+      "sandbox_route": "/screens/studio.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "owner-preview",
+      "scenario": {
+        "file": "production/lab-runtime/distributed-building-scenario-pack-v1.json",
+        "id": "EU-DIST-F4-AV-QOS-V1"
+      },
+      "track": "creative-studio",
+      "activity": "Listen to released work or an approved cohort sample",
+      "live_control": false
+    },
+    {
+      "id": "f4-screening-wall",
+      "floor": "F4",
+      "module": "movies",
+      "screen": "SCR-F4-DISPLAY-WATCH",
+      "room": "zone_02",
+      "sandbox_route": "/screens/studio.html",
+      "product_candidate": "/films.html",
+      "state": "existing-screen-proposed-binding",
+      "access": "owner-preview",
+      "scenario": null,
+      "track": "creative-studio",
+      "activity": "Review a rights-cleared cut",
+      "live_control": false
+    },
+    {
+      "id": "f5-source-review",
+      "floor": "F5",
+      "module": "research",
+      "screen": "SCR-F5-SOURCE-DISPLAY-01",
+      "room": "zone_04",
+      "sandbox_route": "/screens/evidence.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "cohort",
+      "scenario": {
+        "file": "production/lab-runtime/distributed-building-scenario-pack-v1.json",
+        "id": "EU-DIST-F5-WORKSTATION-VLAN-V1"
+      },
+      "track": "civic-research",
+      "activity": "Compare sources, record uncertainty and submit evidence",
+      "live_control": false
+    },
+    {
+      "id": "f6-tabletop-briefing",
+      "floor": "F6",
+      "module": "games",
+      "screen": "SCR-F6-BRIEFING-DISPLAY-01",
+      "room": "zone_05",
+      "sandbox_route": "/screens/wall.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "facilitator",
+      "scenario": {
+        "file": "production/lab-runtime/hseep-building-safety-scenario-pack-v1.json",
+        "id": "EU-HSEEP-SHELTER-WEATHER-V1"
+      },
+      "track": "mission-design",
+      "activity": "Debrief a fictional severe-weather exercise",
+      "live_control": false
+    },
+    {
+      "id": "f6-halo-desk",
+      "floor": "F6",
+      "module": "halo",
+      "screen": null,
+      "room": null,
+      "sandbox_route": null,
+      "product_candidate": null,
+      "state": "proposed-unbound",
+      "access": "owner-preview",
+      "scenario": null,
+      "track": null,
+      "activity": "Proposed Halo workbench; actual screen and route unverified",
+      "live_control": false
+    },
+    {
+      "id": "f6-prim2-desk",
+      "floor": "F6",
+      "module": "prim2",
+      "screen": null,
+      "room": null,
+      "sandbox_route": null,
+      "product_candidate": null,
+      "state": "proposed-unbound",
+      "access": "owner-preview",
+      "scenario": null,
+      "track": null,
+      "activity": "Separate proposed PRIM2 display; actual screen and route unverified",
+      "live_control": false
+    },
+    {
+      "id": "l7-departure-board",
+      "floor": "L7",
+      "module": "travel",
+      "screen": "SCR-F7-ECOSYSTEM-DISPLAY-01",
+      "room": "zone_02",
+      "sandbox_route": "/screens/departures.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "owner-preview",
+      "scenario": {
+        "file": "production/lab-runtime/distributed-building-scenario-pack-v1.json",
+        "id": "EU-DIST-F7-BAS-V1"
+      },
+      "track": "globe-engineering",
+      "activity": "Select an allowed destination or return path",
+      "live_control": false
+    },
+    {
+      "id": "l7-world-portal",
+      "floor": "L7",
+      "module": "globe",
+      "screen": "SCR-F7-UPRISE-WORLD-PORTAL-01",
+      "room": "zone_02",
+      "sandbox_route": "/screens/departures.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "owner-preview",
+      "scenario": null,
+      "track": "globe-engineering",
+      "activity": "Open the existing World through the roof routing registry",
+      "live_control": false
+    }
+  ]
+}
