@@ -39,7 +39,7 @@ Prime was read or written. Open: owner visual approval on Prime, McCluster offic
 underside at 6.0 ft AFF (canonical envelope) below normal headroom. No geometry authority, floor program, capability,
 website, Worker or database changed. Read `production/hq-interior-v2/README.md`.
 
-### Update 2026-11-28 (owner directions): Halo showcase and flagship electronics upfit
+### Update 2026-11-28 (owner directions): Halo showcase and flagship electronics upfit (monitors and building electronics done)
 
 In `production/hq-interior-v2/` only (no live website, Worker or database change):
 
@@ -47,7 +47,17 @@ In `production/hq-interior-v2/` only (no live website, Worker or database change
   the 13.0 ft deck. It has a NASA Blue Marble Earth; Cesium ion imagery is not baked, per its terms.
 - **Workstations.** The 29 F1–F6 workstations are upfitted to their floor's flagship. Each is a high-fidelity
   exterior plus a cutaway of the top published configuration, sourced in `device-flagship-configs-v1.json`.
-- **Status.** Verifier 81/81. Monitors and the rest of the device layer are next, and monitors need an owner choice.
+- **Status (earlier the same day).** Verifier 81/81. Monitors and the rest of the device layer are next, and monitors need an owner choice.
+- **Monitors.** 50 of 54 F1–F6 monitors are now their floor's flagship display (Dell UltraSharp 52, EIZO CG3100X on
+  F2/F3, Apple Studio Display XDR, HP Z27k G3, ASUS ProArt PA27UCX-K) at datasheet envelopes; 4 lost their supports in
+  v2.1; B1 unchanged. Picks are this build's proposal for owner review.
+- **Building electronics.** 619 of 625 registered F1–L7 non-computer devices are placed as vendor masters on real
+  surfaces, each carrying its sandbox connection record (port, switch, PoE, VLAN, circuit, bus or wireless link), plus
+  an APC AR3100 IDF rack with vendor gear on F1–F6 and Sentrol 1078 contacts at the L7 headhouse doors (set only,
+  `proposed_not_registered`). Six are unplaced with reasons (L7 open-roof access point and decoder, F2 AV cameras).
+- **Status.** Verifier 86/86. Studio sheets, every floor and eight electronics close-ups re-rendered. Prime rebuild
+  skipped (Prime offline). Open: monitor picks, F1–F6 reader doors (the readers stand in open floor), L7 and F2
+  mounting, F6 preparation-desk placement (kept as built), plus the earlier items.
 
 ## Production release evidence source coverage — 2026-11-20
 

@@ -1,7 +1,7 @@
 # Equity Uprise HQ — Interior Rebuild v2 (Floors 1–7), Blender set
 
-> Status: **editable Blender set built and machine-verified (81/81 checks), now merged with the existing furnished
-> floors (v2.1, below); visual approval by the owner is open.**
+> Status: **editable Blender set built and machine-verified (86/86 checks), merged with the existing furnished
+> floors (v2.1) and upfitted with vendor electronics (below); visual approval by the owner is open.**
 > Schematic visualization only. **NOT FOR CONSTRUCTION.** Generated images are never geometry authority.
 
 `EU_HQ_Interiors_v2.blend` is a new, separate Blender file (Blender 4.2 LTS format; opens in 4.2 and later). It rebuilds
@@ -102,10 +102,14 @@ blender -b <file> --python ...\hq-interior-v2\render_hq_interior_v2.py -- --outd
 | `build_hq_interior_v2.py` | deterministic builder (authority order below) |
 | `eu_hq_kit.py` | the instanced furniture/equipment kit (original procedural geometry; no marks) |
 | `hq_interior_v2_layout.py` | per-floor placement: the 52 CSV anchors plus board dressing |
+| `eu_hq_devices.py` | flagship workstation masters and cutaways (original geometry, no marks) |
+| `eu_hq_electronics.py` | vendor monitor and building-electronics masters, the IDF rack, placement and sandbox connection records |
+| `device-flagship-configs-v1.json`, `device-vendor-register-v1.json` | sourced configurations and the vendor register (envelopes, I/O, mounts, sources, unsourced values) |
+| `render_device_studio.py` | studio sheets of every device master (`renders/devices/`) |
 | `hq_interior_v2_merge.py` | v2.1 merge rules with the existing v3 interior layer, devices and restored objects (pure Python) |
 | `verify_hq_interior_v2.py` | fresh-process reopen and verification; writes the report and the inventory |
 | `render_hq_interior_v2.py` | review renders (top-down, eye level, board-matching, before/after) |
-| `hq-interior-v2-verification.json` | 81/81 checks with details (stacking, routes, collisions, merge, deviations) |
+| `hq-interior-v2-verification.json` | 86/86 checks with details (stacking, routes, collisions, merge, deviations) |
 | `hq-interior-v2-asset-inventory.csv` | every placed asset keyed to the overlay tags, with source and inferred/anchored status |
 | `EU_HQ_Interiors_v2-build-report.json` | source GLB hashes, pack hashes, per-floor counts |
 | `source/` | hash-checked copies of `asset-map.csv`, `place-asset-proxies.py` and the seven `F0X-Asset-Placement.svg` |
@@ -180,7 +184,7 @@ steel throughout. To restyle one object, edit its custom properties; to restyle 
   routing beacon (7.1), overlook bench, bollards and planters (7.2, 7.3), weather console (7.4, moved, see below),
   plant (7.5 = the existing L7 mechanical unit). Signage stays destination-agnostic.
 
-## Verification (fresh-process reopen) — 81/81
+## Verification (fresh-process reopen) — 86/86
 
 From `hq-interior-v2-verification.json`:
 
@@ -206,13 +210,19 @@ From `hq-interior-v2-verification.json`:
   the 13.0 ft deck underside), with nothing beneath it; one PRIM2 screen; both interaction
   anchors exist and point at their objects; the McCluster office slot is on F6 only; no logo or wordmark geometry.
 
+- Electronics (5 checks): every device master matches its datasheet envelope within 1 mm and cites sources; every
+  F1–F6 monitor carries its floor's vendor display and no pair overlaps; every registered F1–L7 device is placed with
+  its connection record or listed unplaced with a reason; no device cuts a wall by more than 12 mm or overlaps
+  another device; Sentrol contacts and magnets sit at every reader door.
+
 These are geometric checks of the model, not code, egress or accessibility certification.
 
 ## Renders
 
 `renders/` (Cycles, CPU, 40 samples + denoise, AgX): for each floor `F0X_TOP` (plan check, cut at 9.5 ft AFF, north up),
 `F0X_EYE` (canonical datum (36, 28), 1.65 m, facing north) and `F0X_BOARD` (south, elevated, framed like the approved
-board), plus `F06_HALO_SUITE` and `F01_ENTRY`. Before/after for F1 and F6 use the same cameras on the unchanged
+board), plus `F06_HALO_SUITE`, `F01_ENTRY` and the eight `F0X_EL_*` electronics close-ups. `renders/devices/` holds a
+studio sheet (front and rear, plus the cutaway for workstations) of every device master. Before/after for F1 and F6 use the same cameras on the unchanged
 official builder models (`BEFORE_F0X_*`), with the same ceiling lights; `compare/` holds side-by-side sheets with the
 approved board.
 
@@ -261,11 +271,54 @@ supposed to be after. the flagships."
   `MANUFACTURER-MODEL-REFERENCES.md`), so these are spec-faithful replicas, not manufacturer CAD or validated digital twins.
 - **Out of scope by design:** B1 (Lenovo ThinkStation PX) stays unchanged; the ASUS ProArt P16 stays an L7 portable
   prospect; the live website's electronics GLB is untouched.
-- **Still to do (owner decisions needed):**
-  - **Monitors (62):** no flagship display is pinned yet. Apple (Studio Display XDR, 2026), Dell (UltraSharp 52
-    U5226KW), ASUS (ProArt PA32KCX) and HP have candidates. Framework and System76 make no monitors, so F2 and F3
-    need a choice.
-  - **Phones, cameras, access points, AV and the rest of the device layer** follow once the monitors are settled.
+- **Monitors, done (50 of 54 on F1–F6):** each monitor proxy is replaced by its floor's flagship display, built by
+  `eu_hq_electronics.py` to the datasheet envelope (asserted at build time) and stood on the same support with the
+  same binding. Pairs that would touch at 610 mm centres are nudged apart by (W − 610)/2 + 0.5 mm (Apple 7.0, HP 1.7,
+  ASUS 8.1 mm). The other 4 monitors lost their supports in the v2.1 merge and are recorded as such. B1's 8 monitors
+  are unchanged. Sources and unsourced values are in `device-vendor-register-v1.json` → `selections.monitor_models`.
+
+  | Floor | Display | W × D × H mm (with stand) |
+  | --- | --- | --- |
+  | F1 | Dell UltraSharp 52 U5226KW (intake credenza: UltraSharp 27 U2725QE) | 1223.3 × 255 × 576.8 |
+  | F2, F3 | EIZO ColorEdge CG3100X | 721 × 290 × 428.1 |
+  | F4 | Apple Studio Display XDR (2026) | 623 × 214 × 478 |
+  | F5 | HP Z27k G3 | 612.3 × 205 × 530.4 |
+  | F6 | ASUS ProArt PA27UCX-K | 625.2 × 228.8 × 544.5 |
+
+  F2 and F3 take EIZO because Framework and System76 make no monitors. These choices are this build's proposal for
+  owner review.
+- **Building electronics, done (619 of 625 registered F1–L7 non-computer devices):** every device in
+  `electronics/device-components` that is not a workstation or monitor is placed as a vendor master
+  (`F0X_EL_<asset id>`): cameras (Axis P3268-LV), access points (Cisco CW9178I), ceiling microphones (Shure MXA920),
+  speakers (Q-SYS AD-C6T), PTZ cameras (Q-SYS PTZ-12x72), decoders (Q-SYS NV-32-H), phones (Cisco 9871), intercoms
+  (Axis A8207-VE Mk II), readers (HID Signo 40), smoke detectors (Notifier FSP-951), speaker strobes (System Sensor
+  L-Series), room sensors (Siemens QMX3), Hubbell duplex outlets and Panduit Mini-Com jacks, panelboards (Square D
+  NQ), the FACP (Notifier NFS2-3030 in CAB-4), access (HID Mercury MP4502) and BAS (Siemens PXC5) enclosures and the
+  MFP (HP Color LaserJet Flow 5800zf). Each mounts on a real surface found by ray casts against
+  the shell, feature walls, ceilings and furniture (ceiling, wall, desk, floor, plate or shelf), with no wall cut over
+  12 mm and no device–device overlap. Jacks and outlets that belong to a device are mounted beside it.
+- **IDF racks (F1–F6):** an APC NetShelter SX AR3100 (600 × 1070 × 1991 mm, front door shown removed) at the IT
+  room's rack position, with the same elevation on every floor: Corning EDGE8 fiber housing U41, Panduit CP48BLY patch
+  panels U39/U36, Cisco Catalyst 9300X-48HX switches U38/U35, Crestron CP4N U30, Q-SYS Core 110f U29, APC Smart-UPS
+  SRT3000 U1, and a vertical APC AP8841 PDU. On F4–F6 the earlier rack-face
+  proxies (`*_device_N`) are moved to `F0X_Superseded_by_vendor_electronics`, not deleted.
+- **Wired and functional, sandbox only:** each placed device carries `eu_connections` built from
+  `equity-uprise-electronics-connections-v1.json`: its jack, patch panel and port, switch and port, PoE and VLAN,
+  power circuit, field bus or wireless link. Nothing connects to a live system.
+- **Door contacts:** a Sentrol 1078 recessed contact (lintel, latch jamb) and its magnet (leaf top) at each door that
+  has a reader. Only the two L7 headhouse doors qualify; the F1–F6 readers stand in open floor with no door (below).
+  The contacts are set-only and carry `proposed_not_registered`.
+- **Not placed (6), with reasons in the build report (`electronics_upfit.unplaced`):**
+  - `F2-AV-CAM-01`, `F2-AV-CAM-02`: every wall candidate collides; the F2 media unit stands in front of the slat wall.
+  - `F7-ECOSYSTEM-DISPLAY-01::AV-DECODER`: open roof, no wall within 6 ft.
+  - `L7-NET-WAP-01`, its data jack, and `L7-NET-WAP-SPARE-JACK-01`: open roof deck with no mounting structure.
+- **Close-ups:** `F01_EL_RECEPTION`, `F01_EL_JOURNEY_AV`, `F04_EL_RACK`, `F04_EL_DESK`, `F05_EL_CARREL`, `F06_EL_HELEN`,
+  `F06_EL_PREP_DESKS`, `F07_EL_HEADHOUSE_DOOR` (in `renders/`). An IT-room ceiling panel at (45, 61) lights the rack
+  on every floor.
+- **Unsourced values (marked `unsourced` in the register):** Cisco 9300X width and depth, Panduit panel depth, QMX3
+  depth, PXC5 and enclosure sizes, CAB-4 depth, FSP-951 combined height with base, U2725QE values from a reseller
+  summary, Notifier MP4502/LP4502 naming, AR3100 rail setback. All shapes beyond the envelope, port count and
+  published internals are representative.
 
 ## Inferred dimensions and placements (please review)
 
@@ -302,7 +355,7 @@ the F6 screen (no wordmark is modelled; the screen is the interface).
 
 ## Open items
 
-- **F6 preparation desks (resolved, owner 2026-11-28):** Matthew's suite occupies the old `command-preparation` zone, so
+- **F6 preparation desks (placement as built 2026-11-28; confirmation open, see below):** Matthew's suite occupies the old `command-preparation` zone, so
   `F6-BRIEFING-PREP-DESK-01..03` moved next to Helen's office, continuing Li's and Marc's governance desk line along
   the east wall (centres X69 / Y34.5, 41, 47.5, facing west). Each desk moved as a rigid group with its chair and its
   bound devices (`F6-USER-WS-04..06` and their monitors), so every device still sits on its own desk (`MG.RELOCATE`).
@@ -315,4 +368,11 @@ the F6 screen (no wordmark is modelled; the screen is the interface).
 - McCluster office artwork for `F06_BRAND_SLOT_mccluster-office` (no supplied variant exists in `brand-manifest.json`).
 - Halo underside headroom (above), and whether to update the canonical Halo envelope in
   `HALO-GLOBE-SPATIAL-INTELLIGENCE-SPEC.md` (still r 2.25 ft at 8.25 ft AFF) to the owner's 1.66× showcase size.
+- **F6 preparation desks:** kept where they are placed (next to Helen's office); the placement still awaits the owner's
+  confirmation and this pass did not change it.
+- **F1–F6 readers and intercoms** stand at (49.8–50.35, 27) in open floor with no door; they are mounted on the
+  directory and check-in kiosks, so these floors have no door contacts. The owner should say where those doors are.
+- **Unplaced electronics (6):** L7 access point and decoder need a mounting structure on the open roof; the F2 AV
+  cameras need a wall position clear of the media unit.
+- **Monitor choices** per floor (table above) are this build's proposal.
 - The kit is proxy-grade: real products, fabrics and plant models can replace kit masters in place (instances update).

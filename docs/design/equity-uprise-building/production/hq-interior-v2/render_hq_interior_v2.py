@@ -156,6 +156,7 @@ def setup(view):
 views = [v for v in opt["views"].split(",") if v] or (
     [f"F{f:02d}_{k}" for f in range(1, 8) for k in ("TOP", "EYE", "BOARD")]
     + ["F06_HALO_CLOSE", "F06_HALO_SUITE", "F01_ENTRY"]
+    + sorted(o.name[4:] for o in bpy.data.objects if o.type == "CAMERA" and "_EL_" in o.name)
     + [f"BEFORE_F{f:02d}_{k}" for f in (1, 6) for k in ("TOP", "EYE", "BOARD")])
 for v in views:
     setup(v)

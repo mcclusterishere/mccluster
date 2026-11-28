@@ -1,4 +1,5 @@
-"""Studio sheets for the flagship device masters: front 3/4, rear 3/4 and cutaway, per machine.
+"""Studio sheets for the device masters: front 3/4, rear 3/4 and (workstations) cutaway, per model. Covers the
+flagship workstations, the vendor monitors and the building electronics (eu_hq_electronics.py).
 
   blender -b EU_HQ_Interiors_v2.blend --python render_device_studio.py -- --outdir renders/devices [--samples 96] [--scale 100]
 
@@ -48,6 +49,9 @@ sm.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.6
 sweep.data.materials.append(sm)
 
 
+RIG = []
+
+
 def light(name, loc, energy, size):
     ld = bpy.data.lights.new(name, "AREA")
     ld.energy, ld.size = energy, size
@@ -55,6 +59,7 @@ def light(name, loc, energy, size):
     o.location = loc
     o.rotation_euler = (-Vector(loc)).to_track_quat("-Z", "Y").to_euler()
     scn.collection.objects.link(o)
+    RIG.append((o, loc, energy))
 
 
 light("key", (-1.6, -2.0, 2.2), 260, 1.4)
@@ -73,18 +78,33 @@ scn.collection.objects.link(inst)
 for mid in masters:
     for variant, views in (("", (("front", (-0.9, -1.25, 0.55)), ("rear", (1.0, 1.25, 0.6)))),
                            ("_CUTAWAY", (("open", (-1.45, -0.35, 0.55)),))):
-        c = bpy.data.collections["DEV_" + mid + variant]
+        c = bpy.data.collections.get("DEV_" + mid + variant)
+        if c is None:         # building electronics and monitors are closed housings: no cutaway variant
+            continue
         inst.instance_collection = c
         ob = c.objects[0]
         lo = Vector([min(v.co[i] for v in ob.data.vertices) for i in range(3)])
         hi = Vector([max(v.co[i] for v in ob.data.vertices) for i in range(3)])
+        mount = ob.get("eu_mount", "desk")
+        lift = -lo.z if (lo.z < 0 and mount != "ceiling") else 0.0     # wall devices: sit the housing on the sweep
+        inst.location = (0, 0, lift)
+        lo.z += lift
+        hi.z += lift
+        sweep.hide_render = mount == "ceiling"                             # ceiling devices: seen from below
         centre = (lo + hi) / 2
         size = max(hi - lo)
         # cutaway: a soft light just outside the open -X side, aimed in, so the internals read
         inner.data.energy = 45 * (size / 0.5) ** 2 if variant else 0
         inner.location = centre + Vector((-(hi.x - lo.x) * 0.9, -(hi.y - lo.y) * 0.1, (hi.z - lo.z) * 0.25))
         inner.rotation_euler = (centre - inner.location).to_track_quat("-Z", "Y").to_euler()
+        k = max(1.0, size / 0.6)                  # scale the rig for large masters (rack, panelboard, 52-in display)
+        for o, base, e0 in RIG:
+            o.location = Vector(base) * k
+            o.rotation_euler = (centre - o.location).to_track_quat("-Z", "Y").to_euler()
+            o.data.energy = e0 * k * k
         for vname, d in views:
+            if mount in ("ceiling",):            # ceiling devices: seen from below
+                d = (d[0], d[1], -abs(d[2]) * 0.8)
             cam.location = centre + Vector(d).normalized() * size * 2.6
             cam.rotation_euler = (centre - cam.location).to_track_quat("-Z", "Y").to_euler()
             cam.data.lens = 60
