@@ -1,14 +1,23 @@
 <!doctype html><meta charset="utf-8"><title>Owner chat transport fixture</title><button id="fixtureSignIn">Synthetic sign-in</button>
 <script>
 const session='cc333333-3333-4333-8333-333333333333', node='node_'+'a'.repeat(40), task='aa111111-1111-4111-8111-111111111111';
+const principal='cc444444-4444-4444-8444-444444444444', org='cc555555-5555-4555-8555-555555555555';
 const result=new Map(), runs=new Map(); let owner=false, substitute=false, submissions=0;
+let accountAvailable=true, coreAvailable=false, freshChecks=0, coreChecks=0;
 document.getElementById('fixtureSignIn').onclick=()=>{owner=true};
 window.McClusterOwnerChatV1={
   begin(id,op,args){
     if(!owner) return {status:'error',code:'OWNER_REQUIRED'};
-    if(op!=='discover' && args.session_id!==session) return {status:'error',code:'CHANGED'};
+    if(op!=='verify_owner_local') { coreChecks++; if(!coreAvailable) return {status:'error',code:'UNAVAILABLE'}; }
+    if(op!=='discover' && op!=='verify_owner_local' && args.session_id!==session) return {status:'error',code:'CHANGED'};
     let response;
-    if(op==='discover') response={can_stop:true,session_id:session,targets:[{target:'ovh',name:'Fixture CPU',node_id:node,implementation:'qwen3.8b.local',model:'qwen3:8b'}]};
+    if(op==='verify_owner_local'){
+      freshChecks++;
+      if(!accountAvailable) return {status:'error',code:'UNAVAILABLE'};
+      response={owner_id:principal,org_id:org,session_id:session};
+    } else if(op==='discover'){
+      response={can_stop:true,session_id:session,targets:[{target:'ovh',name:'Fixture CPU',node_id:node,implementation:'qwen3.8b.local',model:'qwen3:8b'}]};
+    }
     else if(op==='submit'){
       submissions++; runs.set(args.message_id,args);
       response={thread_id:args.thread_id,turn_id:args.message_id,status:'pending'};

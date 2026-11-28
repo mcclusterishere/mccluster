@@ -85,6 +85,8 @@ namespace McClusterDesktop
         {
             if (string.IsNullOrWhiteSpace(model) || string.IsNullOrWhiteSpace(prompt) || prompt.Length > MaxPrompt)
                 throw new ArgumentException("Choose an installed model and enter a message of up to 4,096 characters.");
+            if (Turns.Any(past => !store.ContainsScope(past)))
+                throw new InvalidDataException("Open this conversation in its original workspace.");
             string title = Turns.Count == 0 ? PromptTitle(prompt) : Title;
             var history = new List<string>();
             int chars = 0;
@@ -106,6 +108,7 @@ namespace McClusterDesktop
 
         internal static List<object> Messages(JobStore store, LocalJob job, string prompt)
         {
+            if (!store.ContainsScope(job)) throw new InvalidDataException("This turn belongs to a different local store.");
             var messages = new List<object>();
             string threadId = Json.Str(job.Input, "local_chat_id");
             var history = Json.List(job.Input, "history_jobs");

@@ -45,8 +45,8 @@ namespace McClusterDesktop
             public override string ToString() { return Value.Name + " · " + Value.Model; }
         }
         private readonly JobStore store;
-        private readonly JobRunner runner;
         private readonly IOwnerChatTransport core;
+        private readonly Func<Task<OllamaStatus>> probeLocal;
         private readonly List<string> localModels = new List<string>();
         private List<OwnerChatTarget> endpoints = new List<OwnerChatTarget>();
         private readonly List<ThreadView> threads = new List<ThreadView>();
@@ -69,10 +69,14 @@ namespace McClusterDesktop
         private readonly Color accent = Color.FromArgb(139, 226, 194);
         private CancellationTokenSource active;
         private bool checking, rebinding, closeAfterStop;
-        private bool firstShown;
+        private bool firstShown, ownerPresentationHidden;
+        private int ownerViewVersion;
         private string coreFailure = "Open the owner workspace to sign in, then refresh.";
         private string localState = "Checking local Ollama…";
         private string latestReceipt;
+        private Form receiptWindow;
+        private bool dismissingReceipt;
+        private TextBox receiptDetails;
         private string account;
 
         internal PrimeChatForm(JobStore store, Action openOwnerWorkspace)
@@ -83,9 +87,20 @@ namespace McClusterDesktop
 
         internal PrimeChatForm(JobStore store, Action openOwnerWorkspace, Action openProjects, IOwnerChatTransport transport,
             ICallSpeech speech, ICallAudio audio)
+            : this(store, openOwnerWorkspace, openProjects, transport, speech, audio, LocalRuntime.ProbeOllama) { }
+
+        internal PrimeChatForm(JobStore store, Action openOwnerWorkspace, Action openProjects, IOwnerChatTransport transport,
+            ICallSpeech speech, ICallAudio audio, Func<Task<OllamaStatus>> probeLocal)
+            : this(store, openOwnerWorkspace, openProjects, transport, speech, audio, probeLocal, openOwnerWorkspace) { }
+
+        internal PrimeChatForm(JobStore store, Action openOwnerWorkspace, Action openProjects, IOwnerChatTransport transport, Action openLocalAccount)
+            : this(store, openOwnerWorkspace, openProjects, transport, new OfflineCallSpeech(), new WinMmCallAudio(), LocalRuntime.ProbeOllama, openLocalAccount) { }
+
+        private PrimeChatForm(JobStore store, Action openOwnerWorkspace, Action openProjects, IOwnerChatTransport transport,
+            ICallSpeech speech, ICallAudio audio, Func<Task<OllamaStatus>> probeLocal, Action openLocalAccount)
         {
+            this.probeLocal = probeLocal;
             this.store = store;
-            runner = new JobRunner(store);
             core = transport;
             Text = "Equity Fighter · EquityNet";
             Name = "primeChat";
@@ -98,7 +113,7 @@ namespace McClusterDesktop
             Font = new Font("Segoe UI", 10f);
             speakerFont = new Font(Font, FontStyle.Bold);
             var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(14), ColumnCount = 1, RowCount = 9 };
-            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 1));
             for (int i = 0; i < layout.RowCount; i++)
                 layout.RowStyles.Add(i == 4 ? new RowStyle(SizeType.Percent, 100) : new RowStyle(SizeType.AutoSize));
             Controls.Add(layout);
@@ -106,7 +121,7 @@ namespace McClusterDesktop
             var header = Row();
             header.Controls.Add(new Label { Text = "Equity Fighter", AutoSize = true, Font = new Font(Font.FontFamily, 20, FontStyle.Bold), Margin = new Padding(0, 0, 16, 4) });
             ButtonStyle(ownerWorkspace, "ownerWorkspace", "Owner workspace");
-            ownerWorkspace.Click += delegate { Visit(openOwnerWorkspace); };
+            ownerWorkspace.Click += delegate { Visit(IsLocal ? openLocalAccount : openOwnerWorkspace); };
             header.Controls.Add(ownerWorkspace);
             layout.Controls.Add(header, 0, 0);
 
@@ -114,11 +129,11 @@ namespace McClusterDesktop
             chatRow.Controls.Add(Caption("Chats"));
             threadPicker.SelectedIndexChanged += async delegate {
                 var selected = threadPicker.SelectedItem as ThreadView;
-                if (!rebinding && selected != null && selected != current) { SelectThread(selected); await LoadSelectedHistory(); }
+                if (!rebinding && selected != null && selected != current) { current = selected; await Probe(); }
             };
             chatRow.Controls.Add(threadPicker);
             ButtonStyle(newChat, "newChat", "New chat");
-            newChat.Click += delegate { var added = new ThreadView(); threads.Insert(0, added); SelectThread(added); prompt.Focus(); };
+            newChat.Click += async delegate { current = new ThreadView(); threads.Insert(0, current); await Probe(); if (!IsDisposed) prompt.Focus(); };
             chatRow.Controls.Add(newChat);
             ButtonStyle(projects, "projects", "Projects");
             projects.Click += delegate { Visit(openProjects); };
@@ -129,13 +144,11 @@ namespace McClusterDesktop
             var targetRow = Row();
             targetRow.Controls.Add(Caption("Run on"));
             targets.Items.AddRange(RouteNames);
-            targets.SelectedIndexChanged += delegate {
+            targets.SelectedIndexChanged += async delegate {
                 if (rebinding || current == null || targets.SelectedIndex < 0) return;
                 current.Route = Routes[targets.SelectedIndex];
                 current.Binding = null;
-                BindModels();
-                RenderHistory();
-                ShowAvailability();
+                await Probe();
             };
             targetRow.Controls.Add(targets);
             targetRow.Controls.Add(models);
@@ -151,7 +164,7 @@ namespace McClusterDesktop
             layout.Controls.Add(targetRow, 0, 2);
 
             var note = new Label { AutoSize = true, Dock = DockStyle.Fill, ForeColor = muted, Margin = new Padding(0, 3, 0, 5),
-                Text = "Local chats stay on this device. Sign in to use Core projects and dispatch. Check Prime pairing in the owner workspace." };
+                Text = "Prime runs on this device. Sign in to verify the owner account. Check Prime pairing in the owner workspace for OVH dispatch." };
             layout.Controls.Add(note, 0, 3);
             transcript.Name = "conversation";
             transcript.AccessibleName = "Conversation";
@@ -194,23 +207,23 @@ namespace McClusterDesktop
             stop.Click += async delegate { if (active != null) StopTurn(); else if (Pending != null) await StopPending(); };
             actions.Controls.Add(stop);
             ButtonStyle(receipt, "receipt", "View receipt");
-            receipt.Click += delegate { ShowReceipt(); };
+            receipt.Click += async delegate { if (latestReceipt != null && (!IsLocal || await AdmitLocalAction())) ShowReceipt(); };
             actions.Controls.Add(receipt);
             layout.Controls.Add(actions, 0, 7);
             ConfigureCall(layout, speech, audio);
+            layout.ClientSizeChanged += delegate { FitChatWidth(layout); };
+            FitChatWidth(layout);
+            ObserveOwnerAvailability();
 
             Shown += async delegate {
-                try { foreach (var saved in await Task.Run(() => LocalConversation.Restore(store))) threads.Add(new ThreadView { Local = saved,
-                    LocalModel = saved.Turns.Count == 0 ? null : Json.Str(saved.Turns.Last().Input, "model") }); }
-                catch (Exception) { localState = "Local chat history could not be verified."; }
-                if (IsDisposed) return;
-                if (threads.Count == 0) threads.Add(new ThreadView());
+                threads.Add(new ThreadView());
                 SelectThread(threads[0]);
                 firstShown = true;
                 await Probe();
                 if (!IsDisposed) prompt.Focus();
             };
             VisibleChanged += async delegate { if (Visible && firstShown && active == null && !checking) await Probe(); };
+            Activated += async delegate { if (!dismissingReceipt && ownerPresentationHidden && firstShown && active == null && !checking) await Probe(); };
             FormClosing += delegate(object sender, FormClosingEventArgs e) {
                 EndVoiceCall();
                 if (active != null && e.CloseReason == CloseReason.UserClosing)
@@ -224,6 +237,26 @@ namespace McClusterDesktop
         private bool IsLocal { get { return current == null || current.Route == "local"; } }
         private RemoteTurn Pending { get { return current == null || current.Remote.Count == 0 ? null :
             current.Remote.LastOrDefault(t => t.Run == null || t.Run.Status == "pending"); } }
+
+        private static void FitChatWidth(TableLayoutPanel layout)
+        {
+            int width = Math.Max(1, layout.ClientSize.Width - layout.Padding.Horizontal);
+            layout.SuspendLayout();
+            try
+            {
+                layout.ColumnStyles[0].Width = width;
+                foreach (Control row in layout.Controls)
+                {
+                    if (row is FlowLayoutPanel || row is Label || row is TableLayoutPanel)
+                        row.MaximumSize = new Size(Math.Max(1, width - row.Margin.Horizontal), 0);
+                    var panel = row as TableLayoutPanel;
+                    if (panel == null) continue;
+                    foreach (Control child in panel.Controls)
+                        child.MaximumSize = new Size(Math.Max(1, width - row.Margin.Horizontal - child.Margin.Horizontal), 0);
+                }
+            }
+            finally { layout.ResumeLayout(true); }
+        }
 
         private static FlowLayoutPanel Row() { return new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, WrapContents = true, Margin = Padding.Empty }; }
         private static Label Caption(string text) { return new Label { Text = text, AutoSize = true, Margin = new Padding(0, 7, 7, 0) }; }
@@ -242,9 +275,40 @@ namespace McClusterDesktop
         {
             if (open == null || active != null) return;
             EndVoiceCall();
-            if (!IsLocal) transcript.Clear();
+            ConcealOwnerWorkspace();
             Hide();
             open();
+        }
+
+        // The shell can change its owner while this separate window is hidden or behind it.
+        // Keep the prior view in memory only until the next signed discovery establishes the principal.
+        internal void ConcealOwnerWorkspace()
+        {
+            ownerViewVersion++;
+            EndVoiceCall();
+            if (IsLocal && active != null) active.Cancel();
+            MaskOwnerContent();
+        }
+
+        private void MaskOwnerContent()
+        {
+            ownerPresentationHidden = true;
+            if (receiptWindow != null && !receiptWindow.IsDisposed && !dismissingReceipt)
+            {
+                dismissingReceipt = true;
+                try { receiptDetails.Clear(); receiptWindow.Close(); }
+                finally { dismissingReceipt = false; }
+            }
+            BindThreads();
+            bool wasBinding = rebinding;
+            rebinding = true;
+            prompt.Clear();
+            models.Items.Clear();
+            rebinding = wasBinding;
+            transcript.Clear();
+            latestReceipt = null;
+            status.Text = "Checking the signed-in owner workspace.";
+            UpdateControls();
         }
 
         private void SelectThread(ThreadView next)
@@ -253,7 +317,7 @@ namespace McClusterDesktop
             current = next;
             BindThreads();
             targets.SelectedIndex = Array.IndexOf(Routes, current.Route);
-            prompt.Text = current.Draft;
+            prompt.Text = ownerPresentationHidden || (IsLocal && localOwner == null) ? "" : current.Draft;
             rebinding = false;
             BindModels();
             RenderHistory();
@@ -265,7 +329,8 @@ namespace McClusterDesktop
             bool wasBinding = rebinding;
             rebinding = true;
             threadPicker.Items.Clear();
-            threadPicker.Items.AddRange(threads.Cast<object>().ToArray());
+            if (!ownerPresentationHidden)
+                threadPicker.Items.AddRange(threads.Where(t => t == current || (t.Route == "local" ? localOwner != null : account != null)).Cast<object>().ToArray());
             threadPicker.SelectedItem = current;
             rebinding = wasBinding;
         }
@@ -281,13 +346,13 @@ namespace McClusterDesktop
             if (current == null) return;
             rebinding = true;
             models.Items.Clear();
-            if (IsLocal)
+            if (IsLocal && !ownerPresentationHidden && localOwner != null)
             {
                 models.Items.AddRange(localModels.Cast<object>().ToArray());
                 if (current.LocalModel == null && models.Items.Count > 0) current.LocalModel = models.Items[0] as string;
                 models.SelectedItem = current.LocalModel;
             }
-            else
+            else if (!IsLocal && !ownerPresentationHidden)
             {
                 foreach (OwnerChatTarget value in endpoints.Where(x => x.Target == current.Route))
                 {
@@ -318,18 +383,21 @@ namespace McClusterDesktop
         private async Task Probe()
         {
             if (checking || active != null || current == null) return;
-            checking = true; UpdateControls();
-            if (!IsLocal) transcript.Clear();
+            checking = true;
+            ConcealOwnerWorkspace();
+            int version = ownerViewVersion;
             try
             {
-                var local = LocalRuntime.ProbeOllama();
-                if (core != null)
+                var local = IsLocal ? probeLocal() : null;
+                if (IsLocal) await RefreshLocalOwner(version);
+                else if (core != null)
                 {
                     try
                     {
                         var found = await core.DiscoverAsync();
                         if (IsDisposed) return;
                         var sessionId = core.SessionId;
+                        if (localOwner != null && localOwner.SessionId != sessionId) ForgetLocalOwner();
                         if (account != null && sessionId != account) ClearRemoteViews();
                         account = sessionId;
                         endpoints = found;
@@ -352,24 +420,31 @@ namespace McClusterDesktop
                     {
                         if (IsDisposed) return;
                         endpoints.Clear();
+                        ForgetLocalOwner();
                         if (account != null) ClearRemoteViews();
                         account = null; coreFailure = ex.Message;
                     }
                 }
-                var observed = await local;
-                if (IsDisposed) return;
-                localModels.Clear();
-                localModels.AddRange(observed.Models.Select(x => x.Name).Where(x => !string.IsNullOrEmpty(x)));
-                localState = !observed.Reachable ? "Local Ollama is offline. Start it and refresh." :
-                    localModels.Count == 0 ? "Ollama has no installed models." : "Local Ollama is ready. Receipts are saved in Compute.";
+                if (local != null)
+                {
+                    var observed = await local;
+                    if (IsDisposed) return;
+                    localModels.Clear();
+                    localModels.AddRange(observed.Models.Select(x => x.Name).Where(x => !string.IsNullOrEmpty(x)));
+                    localState = !observed.Reachable ? "Local Ollama is offline. Start it and refresh." :
+                        localModels.Count == 0 ? "Ollama has no installed models." : "Prime is ready. Receipts stay in this owner's local chat.";
+                }
             }
             catch (Exception ex) { localModels.Clear(); localState = "Local model check failed. " + ex.Message; }
             finally
             {
                 checking = false;
+                if (version == ownerViewVersion) ownerPresentationHidden = false;
                 if (!IsDisposed) SelectThread(current);
             }
-            if (!IsDisposed) await LoadSelectedHistory();
+            if (IsDisposed) return;
+            if (ownerPresentationHidden && Visible && ContainsFocus) await Probe();
+            else if (!ownerPresentationHidden) await LoadSelectedHistory();
         }
 
         private async Task LoadSelectedHistory()
@@ -406,7 +481,9 @@ namespace McClusterDesktop
         private void ShowAvailability()
         {
             if (current == null) return;
-            if (IsLocal) status.Text = models.SelectedIndex < 0 && localModels.Count > 0 ? "Select an installed local model." : localState;
+            if (ownerPresentationHidden) status.Text = "Checking the signed-in owner workspace.";
+            else if (IsLocal && localOwner == null) status.Text = localOwnerError;
+            else if (IsLocal) status.Text = models.SelectedIndex < 0 && localModels.Count > 0 ? "Select an installed local model." : localState;
             else if (!string.IsNullOrEmpty(coreFailure)) status.Text = coreFailure;
             else if (current.Route == "saved") status.Text = "Open the owner workspace to view this conversation. Start a new chat here to select a target.";
             else if (models.Items.Count == 0) status.Text = current.Route == "prime" ? "Prime is unavailable through OVH. Check pairing, worker availability and the advertised model." :
@@ -416,28 +493,38 @@ namespace McClusterDesktop
             UpdateControls();
         }
 
+        private bool TargetReady
+        {
+            get
+            {
+                if (IsLocal) return localOwner != null && ownerStore != null && models.SelectedIndex >= 0;
+                var endpoint = models.SelectedItem as Endpoint;
+                return core != null && endpoint != null && SameBinding(current.Binding, endpoint.Value);
+            }
+        }
+
         private void UpdateControls()
         {
-            bool idle = current != null && active == null && !checking;
+            bool idle = current != null && active == null && !checking && !ownerPresentationHidden;
             bool inCall = call != null && call.Active;
-            bool ready = IsLocal ? models.SelectedIndex >= 0 : core != null && models.SelectedItem is Endpoint && SameBinding(current.Binding, ((Endpoint)models.SelectedItem).Value);
             bool pending = !IsLocal && Pending != null;
-            prompt.Enabled = idle && !pending && !inCall;
+            prompt.Enabled = idle && (!IsLocal || localOwner != null) && !pending && !inCall;
             models.Enabled = idle && !inCall && models.Items.Count > 0 && (IsLocal || !current.Started);
-            targets.Enabled = idle && !inCall && !current.Started;
+            targets.Enabled = idle && !inCall && !current.Started && string.IsNullOrWhiteSpace(prompt.Text);
             threadPicker.Enabled = idle && !inCall;
             newChat.Enabled = idle && !inCall;
             bool canCheckSaved = pending && Pending.Run != null && core != null && current.Binding != null &&
                 current.Binding.SessionId == account && string.IsNullOrEmpty(coreFailure);
-            send.Enabled = idle && !inCall && (canCheckSaved || (ready && (pending || !string.IsNullOrWhiteSpace(prompt.Text))));
+            send.Enabled = idle && !inCall && (canCheckSaved || (TargetReady && (pending || !string.IsNullOrWhiteSpace(prompt.Text))));
             send.Text = pending ? (Pending.Run == null ? "Retry same turn" : "Check Core turn") : (IsLocal ? "Send locally" : "Send via OVH");
             stop.Enabled = (active != null && !active.IsCancellationRequested) || (idle && pending && current.Binding != null && account == current.Binding.SessionId);
             stop.Text = IsLocal ? "Stop" : "Stop Core turn";
             receipt.Enabled = active == null && latestReceipt != null;
-            refresh.Enabled = idle && !inCall;
+            refresh.Enabled = current != null && active == null && !checking && !inCall;
+            ownerWorkspace.Text = IsLocal ? "Owner account" : "Owner workspace";
             ownerWorkspace.Enabled = active == null && !inCall;
             projects.Enabled = projects.Tag != null && active == null && !inCall;
-            UpdateCallControls(idle && ready && !pending && string.IsNullOrWhiteSpace(prompt.Text));
+            UpdateCallControls();
         }
 
         private void StopTurn()
@@ -462,7 +549,7 @@ namespace McClusterDesktop
         {
             latestReceipt = null;
             transcript.Clear();
-            if (current == null) return;
+            if (current == null || ownerPresentationHidden || (IsLocal && localOwner == null)) return;
             if (IsLocal)
             {
                 var turns = current.Local.Turns;
@@ -471,9 +558,9 @@ namespace McClusterDesktop
                 {
                     foreach (LocalJob j in turns)
                     {
-                        Append("You", Json.Str(j.Input, "prompt"), muted);
-                        if (j.State == JobState.Running || j.State == JobState.Queued) continue;
                         bool valid = LocalConversation.Verifies(j, key.KeyId);
+                        if (!valid) continue;
+                        Append("You", Json.Str(j.Input, "prompt"), muted);
                         if (j.State == JobState.Done && valid)
                         {
                             Append("McCluster", Json.Str(j.Result, "content"), accent);
@@ -524,11 +611,14 @@ namespace McClusterDesktop
                 if (IsLocal)
                 {
                     string selected = models.SelectedItem as string;
-                    LocalJob job = current.Local.Create(store, selected, question);
+                    if (!await AdmitLocalAction()) return null;
+                    active.Token.ThrowIfCancellationRequested();
+                    var scopedStore = ownerStore;
+                    LocalJob job = current.Local.Create(scopedStore, selected, question);
                     prompt.Clear(); Append("You", question, muted);
                     status.Text = "Running " + selected + " on this device…";
-                    await runner.Run(job, null, active.Token);
-                    if (!IsDisposed)
+                    await new JobRunner(scopedStore).Run(job, null, active.Token);
+                    if (!IsDisposed && !active.IsCancellationRequested && await AdmitLocalAction())
                     {
                         RenderHistory();
                         status.Text = job.State == JobState.Done ? "Local turn complete." : "Local turn " + job.State + ".";
@@ -635,7 +725,12 @@ namespace McClusterDesktop
             if (latestReceipt == null) return;
             using (var dialog = new Form { Text = IsLocal ? "Local job receipt" : "Core execution receipt", Size = new Size(650, 480), StartPosition = FormStartPosition.CenterParent })
             using (var details = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Both, WordWrap = false, Dock = DockStyle.Fill, Text = latestReceipt.Replace("\r\n", "\n").Replace("\n", Environment.NewLine) })
-            { dialog.Controls.Add(details); dialog.ShowDialog(this); }
+            {
+                dialog.Controls.Add(details);
+                receiptWindow = dialog; receiptDetails = details;
+                try { dialog.ShowDialog(this); }
+                finally { details.Clear(); receiptWindow = null; receiptDetails = null; }
+            }
         }
     }
 }

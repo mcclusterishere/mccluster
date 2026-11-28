@@ -114,17 +114,45 @@ namespace McClusterDesktop
         public readonly string JobsDir;
         public readonly string DraftPath;
         public readonly string LogPath;
+        private const string AccountField = "local_owner_id", OrgField = "local_owner_org_id";
+        private readonly string owner, organization;
         private readonly object gate = new object();
 
-        public JobStore(string root)
+        public JobStore(string root) : this(root, root, null, null) { }
+
+        private JobStore(string deviceRoot, string dataRoot, string ownerId, string orgId)
         {
-            Root = root;
-            JobsDir = Path.Combine(root, "jobs");
-            DraftPath = Path.Combine(root, "drafts", "current.json");
-            LogPath = Path.Combine(root, "logs", "desktop.log");
+            Root = deviceRoot; // All scopes use this Windows device's original receipt key.
+            owner = ownerId;
+            organization = orgId;
+            JobsDir = Path.Combine(dataRoot, "jobs");
+            DraftPath = Path.Combine(dataRoot, "drafts", "current.json");
+            LogPath = Path.Combine(dataRoot, "logs", "desktop.log");
             Directory.CreateDirectory(JobsDir);
             Directory.CreateDirectory(Path.GetDirectoryName(DraftPath));
             Directory.CreateDirectory(Path.GetDirectoryName(LogPath));
+        }
+
+        // The caller must verify owner access. This selects storage; IDs on disk never grant access.
+        internal JobStore OpenOwnerChat(string ownerId, string organizationId)
+        {
+            Guid account, org;
+            if (!Guid.TryParseExact(ownerId, "D", out account) || account == Guid.Empty ||
+                !Guid.TryParseExact(organizationId, "D", out org) || org == Guid.Empty)
+                throw new ArgumentException("A verified owner and organization are required.");
+            return new JobStore(Root, Path.Combine(Root, "owner-chats", org.ToString("N"), account.ToString("N")),
+                account.ToString("D"), org.ToString("D"));
+        }
+
+        internal bool ContainsScope(LocalJob job)
+        {
+            if (job == null || job.Input == null) return false;
+            // The pre-account Chat preview also wrote into the device ledger. Its rows have no
+            // provable owner. Leave them on disk and omit them from unscoped Compute and exports.
+            if (owner == null) return !job.Input.ContainsKey("local_chat_id") &&
+                !job.Input.ContainsKey(AccountField) && !job.Input.ContainsKey(OrgField);
+            return job.Kind == JobKind.Chat && job.Target == JobTarget.LocalDevice &&
+                Json.Str(job.Input, AccountField) == owner && Json.Str(job.Input, OrgField) == organization;
         }
 
         public static JobStore Default()
@@ -159,11 +187,16 @@ namespace McClusterDesktop
 
         private string PathFor(string id)
         {
+            Guid guid;
+            if (id == null || !id.StartsWith("job_", StringComparison.Ordinal) ||
+                !Guid.TryParseExact(id.Substring(4), "N", out guid))
+                throw new ArgumentException("Invalid local job ID.");
             return Path.Combine(JobsDir, id + ".json");
         }
 
         public void Save(LocalJob job)
         {
+            if (!ContainsScope(job)) throw new InvalidDataException("This job belongs to a different local store.");
             job.UpdatedAt = Now();
             string text = Json.Pretty(job.ToDictionary());
             lock (gate)
@@ -184,7 +217,15 @@ namespace McClusterDesktop
             job.Target = target;
             job.State = JobState.Queued;
             job.CreatedAt = Now();
+            if (input != null && (input.ContainsKey(AccountField) || input.ContainsKey(OrgField)))
+                throw new ArgumentException("Local account scope comes from the verified workspace.");
             job.Input = input ?? new Dictionary<string, object>();
+            if (owner != null)
+            {
+                job.Input = new Dictionary<string, object>(job.Input);
+                job.Input.Add(AccountField, owner);
+                job.Input.Add(OrgField, organization);
+            }
             Save(job);
             Log("job_created", new Dictionary<string, object> { { "job_id", job.Id }, { "kind", kind }, { "target", target } });
             return job;
@@ -195,7 +236,11 @@ namespace McClusterDesktop
             var jobs = new List<LocalJob>();
             foreach (string file in Directory.GetFiles(JobsDir, "job_*.json"))
             {
-                try { jobs.Add(LocalJob.FromDictionary(Json.Parse(File.ReadAllText(file)))); }
+                try
+                {
+                    LocalJob job = LocalJob.FromDictionary(Json.Parse(File.ReadAllText(file)));
+                    if (ContainsScope(job) && Path.GetFileNameWithoutExtension(file) == job.Id) jobs.Add(job);
+                }
                 catch (Exception) { }
             }
             return jobs.OrderByDescending(j => j.CreatedAt ?? "").ToList();
@@ -205,7 +250,8 @@ namespace McClusterDesktop
         {
             string path = PathFor(id);
             if (!File.Exists(path)) return null;
-            return LocalJob.FromDictionary(Json.Parse(File.ReadAllText(path)));
+            LocalJob job = LocalJob.FromDictionary(Json.Parse(File.ReadAllText(path)));
+            return job.Id == id && ContainsScope(job) ? job : null;
         }
 
         // Reconnect safety: a job left "running" by a process that no longer exists
@@ -387,6 +433,7 @@ namespace McClusterDesktop
 
         public async Task<LocalJob> Run(LocalJob job, Action<LocalJob> progress, CancellationToken cancel)
         {
+            if (!store.ContainsScope(job)) throw new InvalidDataException("This job belongs to a different local store.");
             if (job.Target != JobTarget.LocalDevice)
                 throw new InvalidOperationException("Only local-device jobs run inside the desktop app. Remote and group jobs are submitted through the owner's signed-in site session and executed by the OVH Core.");
             job.State = JobState.Running;

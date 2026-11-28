@@ -24,6 +24,9 @@ internal static class DesktopTests
         {
             NavigationPolicyChecks();
             OwnerChatTests.Run(Assert);
+            PrimeChatPrivacyTests.Run(Assert);
+            OwnerLocalStoreTests.Run(Assert);
+            OfflineCallSpeechTests.Run(Assert);
             CallSessionTests.Run();
             JobStoreChecks();
             AdapterChecks();
@@ -114,7 +117,8 @@ internal static class DesktopTests
             // Listing is newest first.
             List<LocalJob> list = store.List();
             Assert(list.Count == 3 && string.CompareOrdinal(list[0].CreatedAt, list[2].CreatedAt) >= 0, "jobs list newest first");
-            LocalConversationChecks(store);
+            LocalConversationChecks(store.OpenOwnerChat("10000000-0000-4000-8000-000000000001",
+                "20000000-0000-4000-8000-000000000001"));
         }
         finally
         {
@@ -171,7 +175,7 @@ internal static class DesktopTests
         RestoredConversationChecks(store);
     }
 
-    private static void SaveChatFixture(JobStore store, LocalJob job, string state, string detail, string finished)
+    internal static void SaveChatFixture(JobStore store, LocalJob job, string state, string detail, string finished)
     {
         job.State = state;
         job.Receipt = new Dictionary<string, object> {
@@ -211,7 +215,9 @@ internal static class DesktopTests
         SaveChatFixture(store, forged, JobState.Done, "An answer", "2026-11-26T23:00:00Z");
         forged.Input["local_chat_id"] = older.Id;
         store.Save(forged);
-        var restored = LocalConversation.Restore(new JobStore(store.Root));
+        var reopened = new JobStore(store.Root).OpenOwnerChat(Json.Str(legacy.Input, "local_owner_id"),
+            Json.Str(legacy.Input, "local_owner_org_id"));
+        var restored = LocalConversation.Restore(reopened);
         Assert(restored.Count == 2 && restored[0].Id == recent.Id && restored[1].Id == older.Id,
             "restart groups only signed native turns and orders threads by signed completion time");
         Assert(restored[0].Turns.Count == 1 && restored[1].Turns.Count == 2 && restored[1].Turns[0].Id == legacy.Id &&

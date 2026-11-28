@@ -278,9 +278,8 @@ namespace McClusterDesktop
             bar.Dock = DockStyle.Top;
             bar.GripStyle = ToolStripGripStyle.Hidden;
             compute.CheckOnClick = true;
-            compute.Checked = true;
             bar.Items.AddRange(new ToolStripItem[] { back, forward, reload, home, new ToolStripSeparator(), browser, chat, compute, new ToolStripSeparator(), origin });
-            panel = new StatusPanel(store, Navigate);
+            panel = new StatusPanel(store, Navigate) { Visible = false };
             Controls.Add(view);
             Controls.Add(panel);
             Controls.Add(bar);
@@ -289,19 +288,29 @@ namespace McClusterDesktop
             reload.Click += delegate { if (view.CoreWebView2 != null) view.Reload(); else Close(); };
             home.Click += delegate { Navigate(NavigationPolicy.Home); };
             browser.Click += delegate { OpenBrowser(NavigationPolicy.BrowserPage(view.Source == null ? null : view.Source.AbsoluteUri)); };
-            compute.CheckedChanged += delegate { panel.Visible = compute.Checked; };
+            compute.CheckedChanged += async delegate {
+                panel.Visible = compute.Checked;
+                if (compute.Checked) await panel.Probe();
+            };
             chat.Click += delegate
             {
                 if (chatWindow != null && !chatWindow.IsDisposed) { chatWindow.Show(); chatWindow.Activate(); return; }
                 chatWindow = new PrimeChatForm(store,
                     delegate { compute.Checked = false; Navigate(NavigationPolicy.OwnerChat); },
                     delegate { compute.Checked = false; Navigate(NavigationPolicy.OwnerProjects); },
-                    new OwnerChatTransport(view));
+                    new OwnerChatTransport(view),
+                    delegate { compute.Checked = false; Navigate(NavigationPolicy.OwnerLocal); });
                 chatWindow.Show(this);
             };
+            Activated += delegate { ConcealOpenChat(); };
             SetNavigationButtons();
             Shown += Initialize;
             FormClosed += delegate { store.Log("window_closed", null); };
+        }
+
+        private void ConcealOpenChat()
+        {
+            if (chatWindow != null && !chatWindow.IsDisposed && chatWindow.Visible) chatWindow.ConcealOwnerWorkspace();
         }
 
         private void Navigate(string url)
@@ -309,7 +318,7 @@ namespace McClusterDesktop
             if (!NavigationPolicy.IsPanelDestination(url)) return;
             if (webViewUnavailable)
             {
-                ShowNotice("The signed-in workspace needs WebView2. Reopen EquityNet after restoring the runtime. Your local chat is available in this app.");
+                ShowNotice("The owner workspace needs WebView2. Restore the runtime and reopen EquityNet to verify your account.");
                 return;
             }
             // A panel click during startup must survive until navigation
@@ -323,7 +332,6 @@ namespace McClusterDesktop
             store.Log("window_opened", "version", typeof(DesktopWindow).Assembly.GetName().Version.ToString(3));
             List<LocalJob> recovered = store.RecoverInterrupted();
             if (recovered.Count > 0) store.Log("interrupted_jobs_recovered", "count", recovered.Count);
-            Task status = panel.Probe();
             try
             {
                 string userData = Path.Combine(store.Root, "Profile");
@@ -339,10 +347,11 @@ namespace McClusterDesktop
                 engine.Settings.AreDevToolsEnabled = false;
                 engine.Settings.IsSwipeNavigationEnabled = true;
                 view.AllowExternalDrop = false;
+                engine.ProcessFailed += delegate { ConcealOpenChat(); };
                 engine.NavigationStarting += delegate(object s, CoreWebView2NavigationStartingEventArgs evt)
                 {
                     Uri dest = NavigationPolicy.HttpsTarget(evt.Uri);
-                    if (NavigationPolicy.IsFirstParty(dest)) return;
+                    if (NavigationPolicy.IsFirstParty(dest)) { ConcealOpenChat(); return; }
                     evt.Cancel = true;
                     store.Log("navigation_blocked", "host", dest == null ? "(invalid)" : dest.IdnHost);
                     if (dest != null && (evt.IsUserInitiated || NavigationPolicy.IsProviderLogin(dest)))
@@ -398,7 +407,6 @@ namespace McClusterDesktop
                     MessageBox.Show(this, "EquityNet could not open its WebView2 session (" + ex.GetType().Name + "). You can still use Open in browser and the Compute panel.",
                         "EquityNet", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
-            await status;
         }
 
         private void SetNavigationButtons()

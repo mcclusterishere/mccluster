@@ -20,9 +20,11 @@ namespace McClusterDesktop
         private readonly WebView2 view;
         internal OwnerChatWebView(WebView2 view) { this.view = view; }
 
-        private static InvalidOperationException Unavailable()
+        private static InvalidOperationException Unavailable(string page)
         {
-            return new OwnerChatAuthorityException("Open the owner workspace in EquityNet, sign in there, then refresh the chat targets.");
+            return new OwnerChatAuthorityException(page == NavigationPolicy.OwnerLocal
+                ? "Local chat is locked. Open the account check in EquityNet and sign in as the house owner."
+                : "Open the owner workspace in EquityNet, sign in there, then refresh the chat targets.");
         }
 
         private static string ErrorText(string code)
@@ -34,31 +36,33 @@ namespace McClusterDesktop
             return "The owner chat operation is unavailable. Reconnect to check the saved turn.";
         }
 
-        private static string FixedCall(string requestId, string operation, string payload, bool begin)
+        private static string FixedCall(string page, string requestId, string operation, string payload, bool begin)
         {
             // Only a fresh GUID, a fixed operation name, and base64-encoded UTF-8
             // JSON enter the source. No conversation text is parsed as JavaScript.
             string call = begin
                 ? "api.begin('" + requestId + "','" + operation + "',JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('" + payload + "'),function(c){return c.charCodeAt(0)}))))"
                 : "api.take('" + requestId + "')";
-            return "(function(){try{if(window!==window.top||location.href!=='https://mccluster.org/control.html#home:ask')return {status:'error',code:'CHANGED'};" +
+            return "(function(){try{if(window!==window.top||location.href!=='" + page + "')return {status:'error',code:'CHANGED'};" +
                 "var api=window.McClusterOwnerChatV1;if(!api||typeof api.begin!=='function'||typeof api.take!=='function')return {status:'error',code:'UNSUPPORTED'};" +
                 "return " + call + ";}catch(e){return {status:'error',code:'UNAVAILABLE'};}})()";
         }
 
         public async Task<Dictionary<string, object>> RequestAsync(OwnerChatOperation operation, Dictionary<string, object> arguments)
         {
+            string page = operation == OwnerChatOperation.VerifyOwnerLocal ? NavigationPolicy.OwnerLocal : NavigationPolicy.OwnerChat;
             CoreWebView2 engine = view.IsDisposed ? null : view.CoreWebView2;
-            if (engine == null || engine.Source != NavigationPolicy.OwnerChat || engine.Settings.AreHostObjectsAllowed || engine.Settings.IsWebMessageEnabled) throw Unavailable();
+            if (engine == null || engine.Source != page || engine.Settings.AreHostObjectsAllowed || engine.Settings.IsWebMessageEnabled) throw Unavailable(page);
             string name;
             switch (operation)
             {
+                case OwnerChatOperation.VerifyOwnerLocal: name = "verify_owner_local"; break;
                 case OwnerChatOperation.Discover: name = "discover"; break;
                 case OwnerChatOperation.Submit: name = "submit"; break;
                 case OwnerChatOperation.Get: name = "get"; break;
                 case OwnerChatOperation.History: name = "history"; break;
                 case OwnerChatOperation.Stop: name = "stop"; break;
-                default: throw Unavailable();
+                default: throw Unavailable(page);
             }
             string payload = Convert.ToBase64String(Encoding.UTF8.GetBytes(Json.Compact(arguments)));
             string id = Guid.NewGuid().ToString("D");
@@ -72,19 +76,19 @@ namespace McClusterDesktop
                 var timer = Stopwatch.StartNew();
                 while (timer.ElapsedMilliseconds < 35000)
                 {
-                    if (changed || view.IsDisposed || engine != view.CoreWebView2 || engine.Source != NavigationPolicy.OwnerChat) throw Unavailable();
+                    if (changed || view.IsDisposed || engine != view.CoreWebView2 || engine.Source != page) throw Unavailable(page);
                     string text;
                     try
                     {
-                        Task<string> read = engine.ExecuteScriptAsync(FixedCall(id, name, payload, begin));
+                        Task<string> read = engine.ExecuteScriptAsync(FixedCall(page, id, name, payload, begin));
                         if (await Task.WhenAny(read, Task.Delay(5000)) != read) throw new TimeoutException();
                         text = await read;
                     }
                     catch (TimeoutException) { throw new InvalidOperationException("The owner workspace has not confirmed the operation. Reconnect to check the same turn."); }
-                    catch (Exception) { throw Unavailable(); }
-                    if (changed || view.IsDisposed || engine.Source != NavigationPolicy.OwnerChat || text == null || text.Length > 1000000) throw Unavailable();
+                    catch (Exception) { throw Unavailable(page); }
+                    if (changed || view.IsDisposed || engine.Source != page || text == null || text.Length > 1000000) throw Unavailable(page);
                     Dictionary<string, object> envelope;
-                    try { envelope = Json.Obj(Json.Parse(text)); } catch (Exception) { throw Unavailable(); }
+                    try { envelope = Json.Obj(Json.Parse(text)); } catch (Exception) { throw Unavailable(page); }
                     string status = Json.Get(envelope, "status") as string;
                     if (status == "error")
                     {
@@ -95,10 +99,10 @@ namespace McClusterDesktop
                     if (status == "ok")
                     {
                         var result = Json.Obj(Json.Get(envelope, "result"));
-                        if (result == null) throw Unavailable();
+                        if (result == null) throw Unavailable(page);
                         return result;
                     }
-                    if (status != "pending") throw Unavailable();
+                    if (status != "pending") throw Unavailable(page);
                     begin = false;
                     await Task.Delay(120);
                 }
