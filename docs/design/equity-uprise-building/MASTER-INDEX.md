@@ -414,3 +414,8 @@ ownership, commissioned device or live connection is asserted. The ASUS ET900N
 reference covers its published main body only; installed height including
 unsized projecting handles/feet is unverified. L7 stays an open roof and its
 closed ProArt laptop remains a portable prospect with no permanent station.
+
+## HQ module / training / cohort integration
+
+- [Pre-work, station map and first vertical slice](HQ-MODULE-TRAINING-COHORT-MAP.md)
+- Machine-readable proposal: production/hq-module-training-map-v1.json.
