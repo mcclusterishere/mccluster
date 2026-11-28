@@ -468,7 +468,7 @@ async function applyElectronicsSpatialBindings(root){
 }
 async function ensureElectronicsLayer(){
  if(electronics)return electronics;
- if(!labElectronicsPromise)labElectronicsPromise=new Promise((resolve,reject)=>loader.load('/equity-uprise-preview/equity-uprise-electronics-fabric-v1.glb?v=__STAMP__',async g=>{try{await ensureDeviceCatalog();electronics=g.scene;electronics.scale.setScalar(FT);electronics.rotation.x=-Math.PI/2;scene.add(electronics);electronics.updateMatrixWorld(true);makeElectronicsReliable(electronics);await applyElectronicsSpatialBindings(electronics);electronics.visible=false;electronics.traverse(o=>{if(o.isMesh)o.visible=false});resolve(electronics)}catch(err){reject(err)}},undefined,reject));
+ if(!labElectronicsPromise)labElectronicsPromise=new Promise((resolve,reject)=>loader.load('/equity-uprise-preview/equity-uprise-electronics-fabric-v1.glb?v=__STAMP__',async g=>{try{await ensureDeviceCatalog();electronics=g.scene;try{const census=await new Promise((res,rej)=>loader.load('/equity-uprise-preview/equity-uprise-electronics-census-v2.glb?v=__STAMP__',res,undefined,rej));for(const child of [...census.scene.children])electronics.add(child)}catch(censusErr){console.warn('Step 4D census layer unavailable; showing the Step 4A/4B fabric only',censusErr)}electronics.scale.setScalar(FT);electronics.rotation.x=-Math.PI/2;scene.add(electronics);electronics.updateMatrixWorld(true);makeElectronicsReliable(electronics);await applyElectronicsSpatialBindings(electronics);electronics.visible=false;electronics.traverse(o=>{if(o.isMesh)o.visible=false});resolve(electronics)}catch(err){reject(err)}},undefined,reject));
  return labElectronicsPromise;
 }
 function engineeringMeshIsCable(o){return /^CABLE::/.test(o?.name||'')}

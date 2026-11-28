@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "status": "step4d-device-census-design-intent",
+  "not_for_construction": true,
+  "purpose": "Completes the building's device census on top of the Step 4A/4B fabric: door hardware from the door schedule, an intrusion alarm, landline and voice devices, every staff member's phones, building-owned mobile devices and laptops for the A+ mobile labs, and camera coverage of every door and lobby. Existing Step 4A/4B identities, ports and connection numbers are never changed; Step 4D devices take free ports and the CABLE::STEP4D:: number range.",
+  "authority": {
+    "doors": "door-hardware-schedule-v1.json",
+    "people": "../workplace-occupancy-v1.json (named recurring cast; interfaces Pylon and PRIM2 are not people and carry no phone)",
+    "desks": "../floor-0X/floor-0X-interior-layout-v3.json (staff desks matched by the person's name in the desk id)"
+  },
+  "cable_types": {
+    "DOOR-CONTACT-22-2": {"medium": "22 AWG 2-conductor shielded", "role": "door position switch / request-to-exit input loop", "supports": ["supervised dry contact"]},
+    "LOCK-POWER-18-2": {"medium": "18 AWG 2-conductor", "role": "electrified lock power from the access controller's lock output", "supports": ["12/24 VDC lock power"]},
+    "ALARM-ZONE-22-4": {"medium": "22 AWG 4-conductor", "role": "intrusion sensor zone loop plus sensor power", "supports": ["end-of-line supervised zone", "12 VDC aux power"]},
+    "ALARM-BUS-22-4": {"medium": "22 AWG 4-conductor", "role": "intrusion panel keypad / zone-expander data bus", "supports": ["RS-485 class keypad bus", "12 VDC bus power"]},
+    "ALARM-SIREN-18-2": {"medium": "18 AWG 2-conductor", "role": "siren / strobe output", "supports": ["12 VDC bell output"]},
+    "VOICE-CAT3-2PR": {"medium": "Category 3 copper, 2 pair", "role": "analog telephone station line from an FXS port", "supports": ["POTS loop start"]},
+    "RESCUE-ASSIST-LISTED": {"medium": "listed two-way communication system wiring", "role": "area-of-rescue-assistance call box to master station", "supports": ["listed two-way emergency communication"]},
+    "USB-C-CHARGE": {"medium": "USB-C cable", "role": "device charging from a charger, dock or charging cart", "supports": ["USB Power Delivery"]}
+  },
+  "poe": {
+    "standard": "IEEE 802.3bt power classes; budgets are design allocations, not measured draw",
+    "class_watts_at_pse": {"wireless_ap": 30.0, "camera": 15.4, "ip_phone": 7.0, "intercom": 15.4, "av_camera": 30.0, "av_microphone": 15.4, "network_display_decoder": 30.0, "access_reader_ip": 7.0, "voice_gateway": 0.0, "alarm_communicator": 0.0},
+    "access_switch_poe_budget_w": 740.0,
+    "note": "A 48-port PoE switch is sized here at 740 W (a common full-PoE+ class); every switch's allocated load must stay within it."
+  },
+  "horizontal_copper_limit_m": 90,
+  "intrusion": {
+    "panel": {"asset_id": "B1-SEC-ALARM-PANEL-01", "level": 0, "xy_ft": [43.6, 62.8], "z_aff_ft": 4.5, "note": "commercial intrusion panel in the B1 MDF security wall; monitored over Ethernet with cellular backup"},
+    "communicator": {"asset_id": "B1-SEC-ALARM-COMM-01", "level": 0, "xy_ft": [42.9, 62.8], "z_aff_ft": 5.4},
+    "per_floor": {
+      "levels": [0, 1, 2, 3, 4, 5, 6],
+      "zone_expander_xy_ft": [44.2, 62.8], "zone_expander_z_aff_ft": 6.2, "zone_expander_zones": 8,
+      "keypad_xy_ft": [53.62, 42.6], "keypad_z_aff_ft": 4.5,
+      "motion_xy_ft": [[6.0, 6.0], [66.0, 6.0], [6.0, 48.0], [66.0, 48.0]], "motion_z_aff_ft": 9.6,
+      "glass_break_levels": [1, 2, 3, 4, 5, 6], "glass_break_xy_ft": [[18.0, 1.6], [54.0, 1.6]], "glass_break_z_aff_ft": 9.4,
+      "siren_xy_ft": [40.0, 50.0], "siren_z_aff_ft": 9.4
+    },
+    "exterior_siren": {"asset_id": "F1-SEC-ALARM-SIREN-EXT-01", "level": 1, "xy_ft": [44.0, 0.5], "z_aff_ft": 10.0}
+  },
+  "voice": {
+    "fxs_gateway": {"asset_id": "B1-VOICE-FXS-GW-01", "level": 0, "xy_ft": [45.0, 63.4], "z_aff_ft": 3.6, "fxs_ports": 24, "note": "analog station gateway in the MDF rack; lines are VOICE-CAT3 home runs"},
+    "analog_stations": [
+      {"asset_id": "F1-VOICE-ANALOG-LOBBY-01", "level": 1, "xy_ft": [44.6, 44.2], "z_aff_ft": 3.3, "role": "lobby courtesy phone (analog)"},
+      {"asset_id": "B1-VOICE-ANALOG-MDF-01", "level": 0, "xy_ft": [41.6, 62.8], "z_aff_ft": 4.8, "role": "MDF lineman / test station (analog)"},
+      {"asset_id": "F1-VOICE-ELEV-CAR-PASS-01", "level": 1, "xy_ft": [61.2, 39.0], "z_aff_ft": 4.0, "role": "passenger elevator car emergency phone (analog line over the elevator travelling cable; car shown at its F1 home landing)"},
+      {"asset_id": "F1-VOICE-ELEV-CAR-FRT-01", "level": 1, "xy_ft": [4.0, 66.0], "z_aff_ft": 4.0, "role": "freight elevator car emergency phone (analog line over the elevator travelling cable; car shown at its F1 home landing)"}
+    ],
+    "rescue_assistance": {
+      "master": {"asset_id": "F1-LS-RESCUE-MASTER-01", "level": 1, "xy_ft": [40.6, 47.2], "z_aff_ft": 3.6, "role": "two-way communication master station at reception"},
+      "call_box_levels": [0, 2, 3, 4, 5, 6], "call_box_xy_ft": [53.62, 38.6], "call_box_z_aff_ft": 4.0,
+      "note": "two-way emergency communication at each elevator landing above and below the level of exit discharge; a listed system, never on the LAN"
+    },
+    "desk_phones": "one PoE IP phone on every named staff desk that the v3 layout realises (desk top, right of centre)"
+  },
+  "mobile": {
+    "staff_phones": "one smartphone per unique named person in the workplace occupancy, kept at their desk or station, on SSID-EU-STAFF plus cellular, charged from a USB-C charger at a desk receptacle",
+    "building_tablets": "the Step 4A transient profile's building-owned tablets become real assets in a charging cart on each floor",
+    "tablet_cart_xy_ft": [47.0, 22.0],
+    "a_plus_mobile_lab": {
+      "level": 1, "bench_xy_ft": [58.0, 24.0],
+      "devices": [
+        {"suffix": "PHONE-IOS-01", "asset_type": "smartphone", "role": "flagship iOS phone (A+ mobile device lab)"},
+        {"suffix": "PHONE-ANDROID-01", "asset_type": "smartphone", "role": "flagship Android phone (A+ mobile device lab)"},
+        {"suffix": "PHONE-OPEN-01", "asset_type": "smartphone", "role": "open-hardware Linux phone (open counterpart)"},
+        {"suffix": "PHONE-REPAIR-01", "asset_type": "smartphone", "role": "repair specimen (battery / screen / port replacement)"},
+        {"suffix": "LAPTOP-01", "asset_type": "laptop", "role": "flagship business laptop (A+ laptop hardware lab)"},
+        {"suffix": "LAPTOP-02", "asset_type": "laptop", "role": "repairable modular laptop (A+ laptop hardware lab)"},
+        {"suffix": "LAPTOP-OPEN-01", "asset_type": "laptop", "role": "open-hardware laptop (open counterpart)"},
+        {"suffix": "LAPTOP-REPAIR-01", "asset_type": "laptop", "role": "repair specimen (RAM / SSD / battery / display)"}
+      ],
+      "dock_suffix": "DOCK-01"
+    }
+  },
+  "camera_coverage": {
+    "rule": "every card-access and monitored door, every elevator lobby and the F1 entry are seen by a camera; existing Step 4A cameras keep their identities and new ones continue the numbering",
+    "mount_z_aff_ft": 9.6,
+    "lobby_xy_ft": [50.0, 46.0],
+    "door_offset_ft": 6.0
+  }
+}

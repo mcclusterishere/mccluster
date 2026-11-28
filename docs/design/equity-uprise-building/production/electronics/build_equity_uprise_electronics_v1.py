@@ -22,6 +22,8 @@ ROOT=Path(__file__).resolve().parents[5]
 HERE=Path(__file__).resolve().parent
 POLICY=HERE/"electronics-population-policy-v1.json"
 DEVICE_ARCHETYPES=HERE/"device-archetypes-v1.json"
+CENSUS_PATH=HERE/"device-census-v2.json"
+DOOR_SCHEDULE_PATH=HERE/"door-hardware-schedule-v1.json"
 OUT=HERE/"generated"
 REG=ROOT/"docs/design/equity-uprise-building/production/asset-registry/generated/equity-uprise-asset-registry-v1.json"
 STEP3B=ROOT/"docs/design/equity-uprise-building/production/asset-registry/generated/equity-uprise-asset-registry-step3b-report.json"
@@ -31,6 +33,7 @@ CONNECTIONS=OUT/"equity-uprise-electronics-connections-v1.json"
 LABS=OUT/"equity-uprise-it-lab-catalog-v1.json"
 REPORT=OUT/"equity-uprise-electronics-step4a-report.json"
 GLB=OUT/"equity-uprise-electronics-fabric-v1.glb"
+CENSUS_GLB=OUT/"equity-uprise-electronics-census-v2.glb"
 DEVICE_COMPONENTS=OUT/"equity-uprise-device-components-v1.json"
 WORKSTATIONS_GLB=OUT/"equity-uprise-workstations-v1.glb"
 
@@ -78,6 +81,7 @@ positions={}
 device_component_records=[]
 placement_bindings=load_bindings()
 connection_counter=0
+connection_counter_4d=0
 rel_counter=0
 
 trace_xy={}
@@ -410,10 +414,14 @@ def add_rel(kind,src,dst,criticality="operational",note=None):
     by_id[src]["systems"]["downstream_asset_ids"]=uniq(by_id[src]["systems"].get("downstream_asset_ids",[])+[dst])
     by_id[dst]["systems"]["upstream_asset_ids"]=uniq(by_id[dst]["systems"].get("upstream_asset_ids",[])+[src])
 
-def add_conn(src,dst,cable_type,layer,protocols=None,from_port=None,to_port=None,power_transport=None,route=None,status="design_intent",metadata=None):
-    global connection_counter
-    connection_counter+=1
-    cid=f"CABLE::STEP4A::{connection_counter:05d}"
+def add_conn(src,dst,cable_type,layer,protocols=None,from_port=None,to_port=None,power_transport=None,route=None,status="design_intent",metadata=None,ns="STEP4A"):
+    global connection_counter,connection_counter_4d
+    if ns=="STEP4D":
+        connection_counter_4d+=1
+        cid=f"CABLE::STEP4D::{connection_counter_4d:05d}"
+    else:
+        connection_counter+=1
+        cid=f"CABLE::STEP4A::{connection_counter:05d}"
     rec={"connection_id":cid,"from_asset_id":src,"to_asset_id":dst,"cable_type":cable_type,"layer":layer,
          "protocols":protocols or [],"from_port":from_port,"to_port":to_port,"power_transport":power_transport,
          "route":route or [],"status":status,"metadata":metadata or {}}
@@ -900,6 +908,358 @@ for rel in relationships:
     if src in by_id and dst in by_id:
         by_id[src]["systems"]["downstream_asset_ids"]=uniq(by_id[src]["systems"].get("downstream_asset_ids",[])+[dst])
         by_id[dst]["systems"]["upstream_asset_ids"]=uniq(by_id[dst]["systems"].get("upstream_asset_ids",[])+[src])
+
+
+# ---------------------------------------------------------------------------
+# Step 4D: device census completion (device-census-v2.json + door-hardware-schedule-v1.json).
+# Runs after the Step 4A/4B graph is final so no existing asset, port, cable number or
+# relationship id moves. Step 4D cables are CABLE::STEP4D::*; devices take free switch and
+# patch-panel ports; a new switch or panel is added only when a floor runs out.
+# ---------------------------------------------------------------------------
+CENSUS=load(CENSUS_PATH)
+STEP4D_ENVELOPES_FT={   # placeholder envelopes until Step 4D devices are componentized (width, depth, height in ft)
+ "electrified_lock":[.12,.9,.5],"door_position_switch":[.35,.12,.1],"request_to_exit":[.55,.22,.2],
+ "intrusion_panel":[1.25,.33,1.5],"alarm_communicator":[.6,.2,.8],"alarm_zone_expander":[.8,.25,.9],"alarm_keypad":[.6,.12,.45],
+ "motion_detector":[.22,.18,.38],"glass_break_detector":[.3,.12,.3],"alarm_siren":[.55,.3,.55],
+ "voice_gateway":[1.45,.8,.15],"analog_phone":[.6,.75,.3],"rescue_assistance_master":[1.0,.25,.8],"rescue_assistance_callbox":[.6,.15,.85],
+ "smartphone":[.25,.5,.03],"tablet":[.6,.83,.03],"laptop":[1.03,.73,.06],"usb_charger":[.15,.15,.12],"charging_cart":[2.6,1.7,3.2],
+ "docking_station":[.4,.25,.1]}
+DOOR_SCHEDULE=load(DOOR_SCHEDULE_PATH)
+OCCUPANCY=load(ROOT/"docs/design/equity-uprise-building/production/workplace-occupancy-v1.json")
+STEP4D_REL="docs/design/equity-uprise-building/production/electronics/device-census-v2.json"
+step4d_assets=[]
+
+def add4d(aid,label,asset_type,n,p,systems,zone,security="internal",note=None,extra=None):
+    a=make_asset(aid,label,asset_type,n,p,systems,False,zone,note or "Step 4D device census completion; design intent, verification required before physical use.",security)
+    a["source_snapshot"]["source"]="electronics_step4d_census"
+    a["authority"]["source_refs"].append(STEP4D_REL)
+    if extra: a["source_snapshot"].update(extra)
+    add_asset(a); step4d_assets.append(a)
+    return a
+
+def conn4d(src,dst,ctype,layer,protocols=None,from_port=None,to_port=None,power_transport=None,metadata=None):
+    add_conn(src,dst,ctype,layer,protocols,from_port,to_port,power_transport,metadata=metadata,ns="STEP4D")
+    c=connections[-1]
+    add_rel("connects_to",src,dst,"operational",f"Physical/logical connection {c['connection_id']} over {ctype}")
+    return c
+
+def p4d(n,x,y,z): return pos(n,x,y,z)
+
+# --- free switch / patch-panel ports per serving floor (computed from the final Step 4B graph)
+used_sw=defaultdict(set); used_pp=defaultdict(set)
+for c in connections:
+    if c["cable_type"]=="CAT6A-PATCH" and asset_type(c["from_asset_id"])=="access_switch" and asset_type(c["to_asset_id"])=="patch_panel":
+        used_sw[c["from_asset_id"]].add(c["from_port"]); used_pp[c["to_asset_id"]].add(c["to_port"])
+    if c["cable_type"] in ("CAT6A-HORIZONTAL","CAT6A-WAP-SPARE") and asset_type(c["from_asset_id"])=="patch_panel":
+        used_pp[c["from_asset_id"]].add(c["from_port"])
+CAP=policy["design_basis"]["access_switch_port_capacity"]
+
+def free_port(dev,used,prefix,cap):
+    for i in range(1,cap+1):
+        lab=f"{prefix}{i:02d}" if prefix=="PORT-" else f"{prefix}{i}"
+        if lab not in used[dev]:
+            used[dev].add(lab); return lab
+    return None
+
+def network_drop(aid,n,vlan,poe):
+    """jack -> horizontal -> patch panel port -> patch cord -> switch port, on the floor that serves n."""
+    sf=6 if n==7 else n
+    sw=pp=None; swp=ppp=None
+    for cand in switches_by_serving_floor[sf]:
+        if len(used_sw[cand])<CAP:
+            sw=cand; swp=free_port(cand,used_sw,"Gi1/0/",CAP); break
+    if sw is None:
+        lev=lid(sf); k=len(switches_by_serving_floor[sf])+1
+        sw=f"{lev}-NET-ACCESS-SW-{k:02d}"
+        add4d(sw,f"{lev} 48-Port PoE Access Switch {k}","access_switch",sf,default_pos(sf,"switch",k-1),["DATA-STRUCTURED"],"support_b","restricted")
+        switches_by_serving_floor[sf].append(sw)
+        pdu=f"{lev}-ICT-RACK-PDU-{'A' if k%2==1 else 'B'}"
+        if pdu in by_id: conn4d(pdu,sw,"IEC-POWER","power",["AC"],metadata={"rack_power":True})
+        media="10G-DAC" if sf==0 else "OS2-SM-DUPLEX"
+        for ci,coreid in enumerate(cores):
+            conn4d(sw,coreid,media,"data",["Ethernet/IP","802.1Q"],f"UPLINK-{ci+1}",f"ACCESS-{lev}-{k}",metadata={"dual_homed":True})
+        swp=free_port(sw,used_sw,"Gi1/0/",CAP)
+    for cand in panels_by_serving_floor[sf]:
+        if len(used_pp[cand])<48:
+            pp=cand; ppp=free_port(cand,used_pp,"PORT-",48); break
+    if pp is None:
+        lev=lid(sf); k=len(panels_by_serving_floor[sf])+1
+        pp=f"{lev}-NET-PATCH-PANEL-{k:02d}"
+        add4d(pp,f"{lev} 48-Port Cat6A Patch Panel {k}","patch_panel",sf,default_pos(sf,"patch_panel",k-1),["DATA-STRUCTURED"],"support_b","restricted")
+        panels_by_serving_floor[sf].append(pp); ppp=free_port(pp,used_pp,"PORT-",48)
+    pt="PoE" if poe else None
+    conn4d(sw,pp,"CAT6A-PATCH","data",["Ethernet"],swp,ppp,pt,{"vlan":vlan,"patching":True})
+    jp=endpoint_jack_position(aid)
+    jack=aid+"::DATA-JACK"
+    add4d(jack,by_id[aid]["label"]+" Data Jack","data_jack",n,jp,["DATA-STRUCTURED"],"work_area")
+    conn4d(pp,jack,"CAT6A-HORIZONTAL","data",["Ethernet/IP"],ppp,"RJ45",pt,{"vlan":vlan,"serving_floor":sf,"work_area_endpoint_id":aid,"termination_asset_id":jack})
+    conn4d(jack,aid,"CAT6A-PATCH","data",["Ethernet/IP"],"RJ45","ETH0",pt,{"work_area_patch":True,"vlan":vlan})
+    by_id[aid]["systems"]["dependency_asset_ids"]=uniq(by_id[aid]["systems"].get("dependency_asset_ids",[])+[sw])
+    return sw
+
+def branch_power(aid,n,mode="normal",cord=True):
+    """panel -> branch circuit -> receptacle -> cord -> device."""
+    op=endpoint_outlet_position(aid)
+    outlet=aid+"::PWR-OUTLET"
+    add4d(outlet,by_id[aid]["label"]+" Power Outlet","receptacle",n,op,["ELEC-EMERGENCY" if mode=="emergency" else "ELEC-NORMAL"],"work_area")
+    panel=power_panels[6 if n==7 else n][mode]
+    conn4d(panel,outlet,"120VAC-BRANCH","power",["AC"],None,"LINE",None,{"branch_circuit_role":"panel_to_receptacle","load_asset_id":aid})
+    if cord:
+        conn4d(outlet,aid,"NEMA5-15-POWER-CORD","power",["120VAC"],"NEMA-5-15R","AC-IN",None,{"plug_connected_load":True,"served_by_panel":panel})
+    return outlet
+
+# --- door hardware ----------------------------------------------------------------
+HW=DOOR_SCHEDULE["hardware_sets"]
+existing_readers=defaultdict(list)
+for a in assets:
+    if a["classification"].get("asset_type")=="access_reader" and a["source_snapshot"].get("source")=="electronics_step4a_policy":
+        existing_readers[a["location"]["level_number"]].append(a["asset_id"])
+for n in existing_readers: existing_readers[n].sort()
+door_devices={}
+dim_ports=defaultdict(int)
+zone_used=defaultdict(int)
+def side_offset(door,toward_protected,dist):
+    s=1 if toward_protected else -1
+    ax,sign=door["protected_side"][1],(1 if door["protected_side"][0]=="+" else -1)
+    x,y=door["center_ft"]
+    if ax=="x": return x+s*sign*dist,y
+    return x,y+s*sign*dist
+def latch_point(door,along):
+    x,y=door["center_ft"]; h=door["width_ft"]/2+along
+    return (x+h,y) if door["wall_axis"]=="x" else (x,y+h)
+ZEX_ZONES=CENSUS["intrusion"]["per_floor"]["zone_expander_zones"]
+zex_by_level=defaultdict(list)
+def alloc_zone(n):
+    """(expander id, zone number): fills each floor's expander to its rated zones, then adds the next one."""
+    if not zex_by_level[n] or zone_used[(n,zex_by_level[n][-1])]>=ZEX_ZONES:
+        k=len(zex_by_level[n])+1
+        zid=f"{lid(n)}-SEC-ALARM-ZEX-{k:02d}"
+        x,y=CENSUS["intrusion"]["per_floor"]["zone_expander_xy_ft"]
+        add4d(zid,f"{lid(n)} Intrusion Zone Expander {k} ({ZEX_ZONES} zones)","alarm_zone_expander",n,
+              p4d(n,x-0.9*(k-1),y,CENSUS["intrusion"]["per_floor"]["zone_expander_z_aff_ft"]),["SECURITY-ACCESS"],"support_b","restricted",
+              extra={"rated_zones":ZEX_ZONES})
+        zex_by_level[n].append(zid)
+    zid=zex_by_level[n][-1]
+    zone_used[(n,zid)]+=1
+    return zid,zone_used[(n,zid)]
+for door in DOOR_SCHEDULE["doors"]:
+    devs=HW[door["hardware_set"]]["devices"]
+    if not devs: continue
+    n=door["level"]; lev=lid(n); did=door["door_id"]
+    ctrl=f"{lev}-SEC-ACCESS-CTRL-01" if n<=6 or f"{lev}-SEC-ACCESS-CTRL-01" in by_id else None
+    rec={"door_id":did,"hardware_set":door["hardware_set"],"devices":{}}
+    lx,ly=latch_point(door,0.35)
+    if "access_reader" in devs:
+        rx,ry=latch_point(door,0.8); rx,ry=(rx,ry) if door["wall_axis"]=="x" else (rx,ry)
+        ux,uy=side_offset({**door,"center_ft":[rx,ry]},False,0.25)
+        if existing_readers[n]:
+            rid=existing_readers[n].pop(0)
+            by_id[rid]["source_snapshot"]["step4d_door_binding"]=did
+            by_id[rid]["label"]=by_id[rid]["label"]+" · "+did
+        else:
+            k=sum(1 for a in step4d_assets if a["classification"]["asset_type"]=="access_reader" and a["location"]["level_number"]==n)+1
+            rid=f"{lev}-SEC-READER-D{k:02d}"
+            add4d(rid,f"{lev} OSDP Reader at {did}","access_reader",n,p4d(n,ux,uy,3.5),["SECURITY-ACCESS"],"security","restricted",extra={"step4d_door_binding":did})
+            conn4d(ctrl,rid,"OSDP-RS485-STP","control",["OSDP"],f"READER-{door['door_id']}","RS485",None,{"door_id":did})
+            conn4d(ctrl,rid,"24VDC-CLASS2","power",["Class 2 low-voltage power"],"READER-PWR","12-24V-IN",None,{"door_id":did})
+        rec["devices"]["access_reader"]=rid
+    if "electrified_lock" in devs:
+        lid_=f"{did}::LOCK"
+        add4d(lid_,f"{did} Electrified Lock","electrified_lock",n,p4d(n,lx,ly,3.4),["SECURITY-ACCESS"],"security","restricted",extra={"door_id":did})
+        conn4d(ctrl,lid_,"LOCK-POWER-18-2","power",["switched lock power"],f"LOCK-OUT-{did}","LOCK+/-",None,{"door_id":did,"fail_mode":"fail_secure_free_egress"})
+        rec["devices"]["electrified_lock"]=lid_
+    if "door_position_switch" in devs:
+        dps=f"{did}::DPS"
+        hx,hy=latch_point(door,-0.15)
+        add4d(dps,f"{did} Door Position Switch","door_position_switch",n,p4d(n,hx,hy,door["height_ft"]-0.15),["SECURITY-ACCESS"],"security","restricted",extra={"door_id":did})
+        if ctrl and "access_reader" in devs:
+            conn4d(ctrl,dps,"DOOR-CONTACT-22-2","control",["supervised dry contact"],f"DPS-IN-{did}","CONTACT",None,{"door_id":did})
+        else:
+            zx_,zn_=alloc_zone(n)
+            conn4d(zx_,dps,"DOOR-CONTACT-22-2","control",["end-of-line supervised zone"],f"ZONE-{zn_:02d}","CONTACT",None,{"door_id":did,"alarm_zone":zn_})
+        rec["devices"]["door_position_switch"]=dps
+    if "request_to_exit" in devs:
+        rex=f"{did}::REX"
+        px,py=side_offset(door,True,0.6)
+        add4d(rex,f"{did} Request-to-Exit Sensor","request_to_exit",n,p4d(n,px,py,door["height_ft"]+0.4),["SECURITY-ACCESS"],"security","restricted",extra={"door_id":did})
+        conn4d(ctrl,rex,"DOOR-CONTACT-22-2","control",["dry contact"],f"REX-IN-{did}","CONTACT",None,{"door_id":did})
+        conn4d(ctrl,rex,"24VDC-CLASS2","power",["Class 2 low-voltage power"],"AUX-PWR","12-24V-IN",None,{"door_id":did})
+        rec["devices"]["request_to_exit"]=rex
+    door_devices[did]=rec
+unassigned_readers={lid(n):ids for n,ids in existing_readers.items() if ids}
+
+# --- intrusion alarm ----------------------------------------------------------------
+IN=CENSUS["intrusion"]
+pn=IN["panel"]; panel_id=pn["asset_id"]
+add4d(panel_id,"B1 Intrusion Alarm Control Panel","intrusion_panel",0,p4d(0,*pn["xy_ft"],pn["z_aff_ft"]),["SECURITY-ACCESS"],"security","restricted")
+branch_power(panel_id,0,"emergency")
+network_drop(panel_id,0,"LOGIC-VLAN-ACCESS",False)
+cm=IN["communicator"]
+add4d(cm["asset_id"],"B1 Intrusion Alarm Cellular Communicator","alarm_communicator",0,p4d(0,*cm["xy_ft"],cm["z_aff_ft"]),["SECURITY-ACCESS"],"security","restricted")
+conn4d(panel_id,cm["asset_id"],"ALARM-BUS-22-4","control",["keypad/communicator bus"],"BUS-OUT","BUS-IN")
+PF=IN["per_floor"]
+keypads_by_level={}
+for n in PF["levels"]:
+    lev=lid(n)
+    kp=f"{lev}-SEC-ALARM-KEYPAD-01"
+    add4d(kp,f"{lev} Intrusion Alarm Keypad","alarm_keypad",n,p4d(n,*PF["keypad_xy_ft"],PF["keypad_z_aff_ft"]),["SECURITY-ACCESS"],"security","restricted")
+    keypads_by_level[n]=kp
+    for i,(x,y) in enumerate(PF["motion_xy_ft"]):
+        m=f"{lev}-SEC-ALARM-PIR-{i+1:02d}"
+        add4d(m,f"{lev} Motion Detector {i+1}","motion_detector",n,p4d(n,x,y,PF["motion_z_aff_ft"]),["SECURITY-ACCESS"],"floor_wide","restricted")
+        zx_,zn_=alloc_zone(n)
+        conn4d(zx_,m,"ALARM-ZONE-22-4","control",["end-of-line supervised zone","12 VDC aux"],f"ZONE-{zn_:02d}","ZONE+AUX",None,{"alarm_zone":zn_})
+    if n in PF["glass_break_levels"]:
+        for i,(x,y) in enumerate(PF["glass_break_xy_ft"]):
+            g=f"{lev}-SEC-ALARM-GLASSBREAK-{i+1:02d}"
+            add4d(g,f"{lev} Glass-Break Detector {i+1}","glass_break_detector",n,p4d(n,x,y,PF["glass_break_z_aff_ft"]),["SECURITY-ACCESS"],"floor_wide","restricted")
+            zx_,zn_=alloc_zone(n)
+            conn4d(zx_,g,"ALARM-ZONE-22-4","control",["end-of-line supervised zone","12 VDC aux"],f"ZONE-{zn_:02d}","ZONE+AUX",None,{"alarm_zone":zn_})
+    sr=f"{lev}-SEC-ALARM-SIREN-01"
+    add4d(sr,f"{lev} Interior Siren / Strobe","alarm_siren",n,p4d(n,*PF["siren_xy_ft"],PF["siren_z_aff_ft"]),["SECURITY-ACCESS"],"floor_wide","restricted")
+    conn4d(zex_by_level[n][0],sr,"ALARM-SIREN-18-2","control",["12 VDC bell output"],"BELL-OUT","BELL+/-")
+ex=IN["exterior_siren"]
+add4d(ex["asset_id"],"F1 Exterior Siren / Strobe","alarm_siren",1,p4d(1,*ex["xy_ft"],ex["z_aff_ft"]),["SECURITY-ACCESS"],"floor_wide","restricted")
+conn4d(zex_by_level[1][0],ex["asset_id"],"ALARM-SIREN-18-2","control",["12 VDC bell output"],"BELL-OUT-2","BELL+/-")
+# keypad / expander data bus: panel -> each floor's expanders in order (daisy chain up the riser) -> that floor's keypad
+prev=panel_id
+for n in PF["levels"]:
+    for zid in zex_by_level[n]:
+        conn4d(prev,zid,"ALARM-BUS-22-4","control",["keypad/expander bus"],"BUS-OUT","BUS-IN",None,{"daisy_chain":True})
+        prev=zid
+    conn4d(zex_by_level[n][0],keypads_by_level[n],"ALARM-BUS-22-4","control",["keypad bus"],"KEYPAD-OUT","BUS-IN")
+
+# --- voice: analog stations, rescue assistance, desk phones ----------------------------
+V=CENSUS["voice"]
+gw=V["fxs_gateway"]
+add4d(gw["asset_id"],f"B1 Analog Voice Gateway ({gw['fxs_ports']} FXS)","voice_gateway",0,p4d(0,*gw["xy_ft"],gw["z_aff_ft"]),["DATA-STRUCTURED"],"support_b","restricted")
+conn4d("B1-ICT-PDU-01-A" if "B1-ICT-PDU-01-A" in by_id else "B1-ICT-RACK-PDU-A",gw["asset_id"],"IEC-POWER","power",["AC"],"PWR-OUT","PWR-IN",None,{"rack_power":True})
+network_drop(gw["asset_id"],0,"LOGIC-VLAN-VOICE",False)
+for i,st in enumerate(V["analog_stations"]):
+    add4d(st["asset_id"],st["role"][0].upper()+st["role"][1:],"analog_phone",st["level"],p4d(st["level"],*st["xy_ft"],st["z_aff_ft"]),["DATA-STRUCTURED"],"user_zone",extra={"role":st["role"]})
+    conn4d(gw["asset_id"],st["asset_id"],"VOICE-CAT3-2PR","voice",["POTS loop start"],f"FXS-{i+1:02d}","RJ11",None,{"analog_line":True})
+RA=V["rescue_assistance"]; ms=RA["master"]
+add4d(ms["asset_id"],"F1 Rescue Assistance Master Station","rescue_assistance_master",1,p4d(1,*ms["xy_ft"],ms["z_aff_ft"]),["FIRE-ALARM"],"security","restricted")
+branch_power(ms["asset_id"],1,"emergency")
+for n in RA["call_box_levels"]:
+    cb=f"{lid(n)}-LS-RESCUE-CALLBOX-01"
+    add4d(cb,f"{lid(n)} Area of Rescue Assistance Call Box","rescue_assistance_callbox",n,p4d(n,*RA["call_box_xy_ft"],RA["call_box_z_aff_ft"]),["FIRE-ALARM"],"security","restricted")
+    conn4d(ms["asset_id"],cb,"RESCUE-ASSIST-LISTED","life_safety",["listed two-way emergency communication"],f"STATION-{n}","LINE",None,{"not_general_lan":True})
+
+# people and desks
+LAYOUT={}
+for k in range(1,7):
+    for it in load(ROOT/f"docs/design/equity-uprise-building/production/floor-0{k}/floor-0{k}-interior-layout-v3.json")["items"]:
+        LAYOUT[it["id"]]=(k,it)
+def person_desk(lev,name):
+    first=name.split()[0].upper(); last=name.split()[-1].upper()
+    hits=sorted(i for i in LAYOUT if i.startswith(lev+"-") and (f"-{last}" in i or f"-{first}" in i)
+                and not i.endswith("CHAIR") and "VISITOR" not in i and "STOOL" not in i)
+    return LAYOUT[hits[0]] if hits else None
+NON_PEOPLE={"Pylon","PRIM2"}
+seen=set(); staff=[]
+for lev,f in OCCUPANCY["floors"].items():
+    for person in f["people"]:
+        name=person[0]
+        if name in NON_PEOPLE or name in seen: continue
+        seen.add(name); staff.append((lev,name,person[1]))
+def slug(name):
+    import unicodedata
+    s=unicodedata.normalize("NFKD",name).encode("ascii","ignore").decode().upper()
+    return "-".join(w for w in s.replace("'"," ").split())
+for lev,name,role in staff:
+    n={"B1":0,"F7":7}.get(lev,int(lev[1:]) if lev[1:].isdigit() else 0)
+    d=person_desk(lev,name)
+    if d:
+        _,it=d; x,y=it["x"],it["y"]
+    else:
+        x,y=(default_pos(n,"workstation",0)[0],default_pos(n,"workstation",0)[1])
+    lv=lid(n)
+    ph=f"{lv}-MOBILE-STAFF-{slug(name)}"
+    add4d(ph,f"{name} — Staff Smartphone","smartphone",n,p4d(n,x+0.6,y,2.55 if d else 3.0),["DATA-STRUCTURED"],"user_zone",
+          extra={"person":name,"workplace":role,"desk_id":d[1]["id"] if d else None})
+    ch=f"{ph}::CHARGER"
+    add4d(ch,f"{name} — USB-C Charger","usb_charger",n,p4d(n,x+0.9,y,2.5 if d else 3.0),["ELEC-NORMAL"],"user_zone")
+    branch_power(ch,n)
+    conn4d(ch,ph,"USB-C-CHARGE","power",["USB Power Delivery"],"USB-C-OUT","USB-C")
+    if d:
+        dp=f"{lv}-VOICE-PHONE-DESK-{slug(name)}"   # sorts after the Step 4A phones, so first-asset training selectors keep their target
+        add4d(dp,f"{name} — Desk IP Phone","ip_phone",n,p4d(n,x-0.7,y,2.55),["DATA-STRUCTURED"],"user_zone",extra={"person":name,"desk_id":d[1]["id"]})
+        network_drop(dp,n,"LOGIC-VLAN-VOICE",True)
+
+# building-owned tablets in a charging cart per floor (Step 4A transient profile -> real assets)
+M=CENSUS["mobile"]
+for n in range(0,8):
+    prof=policy["floor_profiles"][str(n)]
+    if not prof["tablets"]: continue
+    lv=lid(n); cart=f"{lv}-MOBILE-CART-01"
+    cx,cy=M["tablet_cart_xy_ft"]
+    add4d(cart,f"{lv} Device Charging Cart","charging_cart",n,p4d(n,cx,cy,0.0),["ELEC-NORMAL"],"user_zone")
+    branch_power(cart,n)
+    for i in range(prof["tablets"]):
+        t=f"{lv}-MOBILE-TABLET-{i+1:02d}"
+        add4d(t,f"{lv} Building Tablet {i+1}","tablet",n,p4d(n,cx-0.6+0.25*(i%6),cy,1.2+0.35*(i//6)),["DATA-STRUCTURED"],"user_zone")
+        conn4d(cart,t,"USB-C-CHARGE","power",["USB Power Delivery"],f"BAY-{i+1:02d}","USB-C")
+
+# A+ mobile / laptop lab bench on F1
+AL=M["a_plus_mobile_lab"]; n=AL["level"]; bx,by=AL["bench_xy_ft"]; lv=lid(n)
+dock=f"{lv}-APLUS-{AL['dock_suffix']}"
+add4d(dock,f"{lv} A+ Lab USB-C / Thunderbolt Dock","docking_station",n,p4d(n,bx,by-0.6,2.5),["DATA-STRUCTURED"],"user_zone")
+branch_power(dock,n)
+network_drop(dock,n,"LOGIC-VLAN-LAB",False)
+for i,dv in enumerate(AL["devices"]):
+    aid=f"{lv}-APLUS-{dv['suffix']}"
+    add4d(aid,f"{lv} A+ Lab — {dv['role']}",dv["asset_type"],n,p4d(n,bx-1.75+0.5*i,by,2.55),["DATA-STRUCTURED"],"user_zone",extra={"role":dv["role"]})
+    if dv["asset_type"]=="laptop":
+        conn4d(dock,aid,"USB-C-CHARGE","power",["USB Power Delivery","USB4/Thunderbolt data"],f"USB-C-{i+1}","USB-C")
+    else:
+        conn4d(dock,aid,"USB-C-CHARGE","power",["USB Power Delivery"],f"USB-A/C-{i+1}","USB-C")
+
+# --- camera coverage of every hardware door and every elevator lobby ---------------------
+CC=CENSUS["camera_coverage"]
+cam_next=defaultdict(int)
+for a in assets:
+    if a["classification"].get("asset_type")=="camera":
+        n=a["location"]["level_number"]
+        try: cam_next[n]=max(cam_next[n],int(a["asset_id"].rsplit("-",1)[1]))
+        except ValueError: pass
+coverage={}
+def add_camera(n,x,y,target):
+    cam_next[n]+=1
+    cid=f"{lid(n)}-SEC-CAM-{cam_next[n]:02d}"
+    add4d(cid,f"{lid(n)} IP Camera {cam_next[n]} (covers {target})","camera",n,p4d(n,x,y,CC["mount_z_aff_ft"]),["SECURITY-ACCESS","DATA-STRUCTURED"],"security","restricted",extra={"covers":target})
+    network_drop(cid,n,"LOGIC-VLAN-CCTV",True)
+    coverage[target]=cid
+for door in DOOR_SCHEDULE["doors"]:
+    if not HW[door["hardware_set"]]["devices"]: continue
+    x,y=side_offset(door,False,CC["door_offset_ft"])
+    x=min(max(x,1.0),71.0); y=min(max(y,1.0),71.0)
+    add_camera(door["level"],x,y,door["door_id"])
+for n in range(0,7):
+    add_camera(n,*CC["lobby_xy_ft"],f"{lid(n)}-ELEVATOR-LOBBY")
+
+# wireless links for every mobile asset to its floor's access point(s)
+for a in step4d_assets:
+    t=a["classification"]["asset_type"]
+    if t not in ("smartphone","tablet","laptop"): continue
+    n=a["location"]["level_number"]; lev=lid(n)
+    aps=sorted(x["asset_id"] for x in assets if x["classification"].get("asset_type")=="wireless_ap" and x["location"]["level_number"]==n)
+    if not aps: continue
+    ssid="SSID-EU-STAFF" if "-MOBILE-STAFF-" in a["asset_id"] else "SSID-EU-MEMBER"
+    wireless_links.append({"wireless_link_id":f"RF::STEP4D::{a['asset_id']}","client_asset_id":a["asset_id"],"access_point_id":aps[0],
+                           "ssid":ssid,"medium":"WIFI-6E-RF","also":["CELLULAR-RF"] if t=="smartphone" else [],"status":"design_intent"})
+
+STEP4D_SUMMARY={
+    "assets_added":len(step4d_assets),
+    "connections_added":connection_counter_4d,
+    "doors_with_hardware":len(door_devices),
+    "door_devices":door_devices,
+    "unassigned_existing_readers":unassigned_readers,
+    "camera_coverage":coverage,
+    "alarm_zones_used":{zid:zone_used[(n,zid)] for n in sorted(zex_by_level) for zid in zex_by_level[n]},
+    "staff_with_phones":[s[1] for s in staff],
+    "asset_type_counts":dict(sorted(Counter(a["classification"]["asset_type"] for a in step4d_assets).items())),
+}
 
 
 PATHWAYS=ROUTE["pathway_families"]
@@ -2509,14 +2869,21 @@ def physical_meshes_for_asset(a):
         elif t=="av_microphone": size=[.22,.22,.55]
         elif t in {"fire_notification"}: size=[.42,.18,.48]
         elif t in {"access_controller","bas_controller","fire_alarm_control_panel","fire_alarm_read_only_gateway"}: size=[1.25,.42,2.4]
+        elif t in STEP4D_ENVELOPES_FT: size=STEP4D_ENVELOPES_FT[t]
         m=trimesh.creation.box(extents=size)
     m.apply_translation(p)
     m.visual.face_colors=color
     m.metadata={"asset_id":a["asset_id"],"asset_type":t,"installation_status":"step4b_physical_design_intent"}
     return [("BODY",m)]
 
+# Step 4D census devices and cables go to their own layer so each GLB stays inside the
+# 16 MiB base64 publishing ceiling (the fabric GLB already sits close to it).
+census_scene=trimesh.Scene()
+STEP4D_ASSET_IDS={a["asset_id"] for a in step4d_assets}
+_fabric_scene=scene
 for a in new_assets:
     if a["classification"]["registry_role"]=="capability_semantic": continue
+    scene=census_scene if a["asset_id"] in STEP4D_ASSET_IDS else _fabric_scene
     binding=placement_bindings.get(a["asset_id"],{})
     if a["classification"]["asset_type"]=="workstation" and binding.get("model_id"):
         # One source-backed geometry per model/component, with exact instance IDs.
@@ -2539,13 +2906,17 @@ for a in new_assets:
             name=a["asset_id"] if _is_primary_component(a["classification"]["asset_type"],component_id) else f"{a['asset_id']}::PART::{component_id}"
             scene.add_geometry(mesh,node_name=name,geom_name=name)
 
+scene=_fabric_scene
 cable_colors={
  "CAT6A-HORIZONTAL":[40,120,255,180],"CAT6A-WAP-SPARE":[80,150,255,130],"OS2-SM-DUPLEX":[220,80,255,210],
  "10G-DAC":[120,120,120,200],"BACNET-MSTP-STP":[40,220,80,180],"OSDP-RS485-STP":[255,170,40,180],
  "FIRE-ALARM-SLC":[255,40,40,210],"FIRE-ALARM-NAC":[255,80,40,210],"120VAC-BRANCH":[255,210,50,150],
  "SPEAKER-PAIR":[80,220,220,180],"HDMI":[80,80,80,180],"DISPLAYPORT":[80,80,80,180],"IEC-POWER":[255,210,50,120],
  "CAT6A-PATCH":[40,120,255,100],"24VDC-CLASS2":[255,145,40,170],
- "208Y120V-FEEDER":[255,220,60,190],"NEMA5-15-POWER-CORD":[255,210,50,110]
+ "208Y120V-FEEDER":[255,220,60,190],"NEMA5-15-POWER-CORD":[255,210,50,110],
+ "DOOR-CONTACT-22-2":[255,120,200,190],"LOCK-POWER-18-2":[255,90,160,200],"ALARM-ZONE-22-4":[190,90,255,190],
+ "ALARM-BUS-22-4":[150,70,230,200],"ALARM-SIREN-18-2":[230,60,120,200],"VOICE-CAT3-2PR":[170,170,90,190],
+ "RESCUE-ASSIST-LISTED":[255,60,60,210],"USB-C-CHARGE":[230,230,230,170]
 }
 def cyl_between(a,b,radius,color):
     # Quantize the design-intent cable primitive so identical authority inputs
@@ -2587,10 +2958,11 @@ for c in connections:
         a=positions.get(c["from_asset_id"]); b=positions.get(c["to_asset_id"])
         if a and b: route=[a,b]
     if len(route)<2: continue
+    scene=_fabric_scene
     for i in range(len(route)-1):
         radius=.055 if ctype=="208Y120V-FEEDER" else (.045 if "OS2" in ctype else (.025 if ctype in {"CAT6A-PATCH","NEMA5-15-POWER-CORD","DISPLAYPORT","HDMI"} else .035))
         m=cyl_between(route[i],route[i+1],radius,cable_colors[ctype])
-        if m is not None: scene.add_geometry(m,node_name=f"{c['connection_id']}::{i}")
+        if m is not None: (census_scene if c["connection_id"].startswith("CABLE::STEP4D::") else scene).add_geometry(m,node_name=f"{c['connection_id']}::{i}")
 
 def omit_empty_mesh_extras(tree):
     # Exact node IDs are authoritative. Omit only proven-redundant optional
@@ -2604,6 +2976,9 @@ glb, export_proof = clean_glb_bytes(scene.export(file_type="glb"))
 write(OUT/"glb-export-equivalence-v2.json", export_proof)
 GLB.write_bytes(glb if isinstance(glb,(bytes,bytearray)) else bytes(glb))
 glb_sha=hashlib.sha256(GLB.read_bytes()).hexdigest()
+census_glb, census_export_proof = clean_glb_bytes(census_scene.export(file_type="glb"))
+CENSUS_GLB.write_bytes(census_glb if isinstance(census_glb,(bytes,bytearray)) else bytes(census_glb))
+census_glb_sha=hashlib.sha256(CENSUS_GLB.read_bytes()).hexdigest()
 # Normal furnished views need only authored workstations and monitors, never the
 # full cable/plant graph. Preserve their exact node IDs and existing transforms.
 workstations_scene=trimesh.Scene()
@@ -2636,7 +3011,7 @@ write(REG,registry)
 manifest={
  "schema_version":"1.1.0","status":"step4b-physical-installation-fabric","not_for_construction":True,
  "design_basis":policy["design_basis"],"physical_routing":policy["physical_routing"],
- "floor_profiles":policy["floor_profiles"],"cable_type_catalog":policy["cable_types"],
+ "floor_profiles":policy["floor_profiles"],"cable_type_catalog":{**policy["cable_types"],**CENSUS["cable_types"]},
  "new_asset_ids":sorted(a["asset_id"] for a in new_assets),"transient_client_profiles":transient_profiles,
  "vlans":policy["vlans"],"ssids":policy["ssids"],"logical_services":policy["logical_services"],
  "device_archetype_authority":"docs/design/equity-uprise-building/production/electronics/device-archetypes-v1.json",
@@ -2733,7 +3108,7 @@ fire_gateway_component_records=[x for x in device_component_records if x.get("ar
 
 ck("new asset IDs unique",len(new_assets)==len({a["asset_id"] for a in new_assets}),len(new_assets))
 ck("all physical connection endpoints exist",all(c["from_asset_id"] in allids and c["to_asset_id"] in allids for c in connections),"")
-ck("approved cable types only",set(cable_types).issubset(policy["cable_types"]),sorted(cable_types))
+ck("approved cable types only",set(cable_types).issubset({**policy["cable_types"],**CENSUS["cable_types"]}),sorted(cable_types))
 ck("all modeled physical connections have deterministic route geometry",len(routed)==len(physical_connections),f"{len(routed)}/{len(physical_connections)}")
 ck("all non-root physical connection endpoints resolve deterministic positions",all(
     connection_endpoint_position(c["from_asset_id"]) is not None or c["from_asset_id"] in {"ELEC-NORMAL","ELEC-EMERGENCY"}
@@ -2997,9 +3372,11 @@ report={
  "step4c_componentized_network_display_decoder_total":len(display_decoder_component_records),"step4c_componentized_speaker_total":len(speaker_component_records),
  "step4c_componentized_fire_detector_total":len(fire_detector_component_records),"step4c_componentized_fire_notification_total":len(fire_notification_component_records),
  "step4c_componentized_fire_alarm_control_panel_total":len(facp_component_records),"step4c_componentized_fire_alarm_read_only_gateway_total":len(fire_gateway_component_records),
- "wireless_links_total":len(wireless_links),"lab_scenarios_total":len(labs),"new_asset_type_counts":dict(sorted(asset_types.items())),
+ "wireless_links_total":len(wireless_links),"step4d_device_census":STEP4D_SUMMARY,"lab_scenarios_total":len(labs),"new_asset_type_counts":dict(sorted(asset_types.items())),
  "cable_type_counts":dict(sorted(cable_types.items())),"pathway_family_counts":dict(sorted(pathway_families.items())),"new_assets_by_level":dict(sorted(level_assets.items())),
  "transient_client_profiles":transient_profiles,"overlay_glb_bytes":GLB.stat().st_size,"overlay_glb_sha256":glb_sha,
+ "census_glb":"docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-electronics-census-v2.glb",
+ "census_glb_bytes":CENSUS_GLB.stat().st_size,"census_glb_sha256":census_glb_sha,
  "checks_total":len(checks),"checks_passed":sum(1 for x in checks if x["passed"]),"checks_failed":sum(1 for x in checks if not x["passed"]),
  "checks":checks,"passed":passed
 }

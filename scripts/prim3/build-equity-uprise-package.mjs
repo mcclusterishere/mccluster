@@ -132,7 +132,10 @@ export async function buildPackage(root = ROOT) {
   /* security cameras (every level), their cabling, and the devices a camera mission touches */
   const regById = new Map(registry.assets.map((a) => [a.asset_id, a]));
   const camConn = (id) => connections.connections.filter((c) => c.to_asset_id === id || c.to_asset_id === id + '::DATA-JACK' || c.from_asset_id === id + '::DATA-JACK').map((c) => ({ id: c.connection_id, from: c.from_asset_id, to: c.to_asset_id, cable: c.cable_type, from_port: c.from_port, to_port: c.to_port, route_ft: (c.route || []).map((p) => p.map(r2)) }));
-  const cameras = devices.devices.filter((d) => d.asset_type === 'camera').map((d) => {
+  // The PRIM3 missions were designed and balanced around the Step 4A camera fabric. Step 4D census coverage
+  // cameras (device-census-v2.json) join a mission only through a deliberate game-design pass, never silently.
+  const missionCamera = (d) => (regById.get(d.asset_id)?.source_snapshot?.source || 'electronics_step4a_policy') === 'electronics_step4a_policy';
+  const cameras = devices.devices.filter((d) => d.asset_type === 'camera' && missionCamera(d)).map((d) => {
     const reg = regById.get(d.asset_id) || {}, loc = reg.location || {};
     return { asset_id: d.asset_id, label: d.label, level_id: loc.level_id || d.asset_id.split('-')[0], zone_id: loc.zone_id || null, maturity: d.maturity, placement_authority: loc.placement_authority || null,
       position_ft: d.position_ft.map(r6), aim_vector: d.aim_vector.map(r6), optics: d.optics, lab_behaviors: d.lab_behaviors || [], connections: camConn(d.asset_id) };
