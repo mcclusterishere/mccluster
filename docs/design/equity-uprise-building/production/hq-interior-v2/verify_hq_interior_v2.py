@@ -235,8 +235,8 @@ g = halos[0]
 c = g.matrix_world.translation / FT
 hr = float(g.get("eu_radius_ft", 2.25))
 hz = c.z - 67.5
-check("Halo centre on plan (55,12); size per owner 1.66x (r 3.735 ft), centre 9.0 ft AFF, top below the 13.0 ft deck underside",
-      abs(c.x - 55) < 0.05 and abs(c.y - 12) < 0.05 and abs(hr - 2.25 * 1.66) < 0.01 and abs(hz - 9.0) < 0.05 and hz + hr < 13.0,
+check("Halo centre on plan (55,12); owner size 1.66x (r 3.735 ft), floating midway between floor and the 11 ft ceiling",
+      abs(c.x - 55) < 0.05 and abs(c.y - 12) < 0.05 and abs(hr - 2.25 * 1.66) < 0.01 and abs(hz - 5.5) < 0.05 and hz + hr < 11.0 and hz - hr > 0.5,
       {"centre_ft": [round(c.x, 2), round(c.y, 2), round(hz, 2)], "radius_ft": round(hr, 3), "underside_aff_ft": round(hz - hr, 2),
        "top_aff_ft": round(hz + hr, 2)})
 f6 = members(FLOORS[6])
@@ -247,7 +247,7 @@ for o in f6:
     lo, hi = wbbox(o)
     if lo[0] < 55 + hr and hi[0] > 55 - hr and lo[1] < 12 + hr and hi[1] > 12 - hr and lo[2] < 67.5 + hz - hr and hi[2] > 67.5 + 0.1:
         under.append(o.name)
-check("Halo is suspended: no plinth/pedestal under the sphere", not under, under)
+check("Halo floats: no plinth, pedestal, rod or canopy touches it", not under and not [o.name for o in f6 if "suspension" in o.name or "ceiling_canopy" in o.name], under)
 for ia, tgt in (("IA_F06_HALO_GLOBE", "F06_HALO_GLOBE"), ("IA_F06_PRIM2_SCREEN", "F06_PRIM2_SCREEN")):
     e = bpy.data.objects.get(ia)
     check(f"{ia} exists, targets {tgt}, and {tgt} is a separate interactive object",
@@ -541,7 +541,7 @@ R["merge"] = MERGE
 R["stack"] = {f: {k: v[1] for k, v in s.items()} for f, s in stack.items()}
 R["routes"] = ROUTES
 R["collisions"] = COLL
-R["notes"].append("Halo Globe enlarged 1.66x by the owner (2026-11-28): underside about 5.3 ft AFF, below door headroom; the floor inlay (r + 1 ft) marks the keep-out zone.")
+R["notes"].append("Halo Globe 1.66x and free-floating by the owner (2026-11-28): centre 5.5 ft AFF, sphere 1.77-9.24 ft; it is an obstacle at body height and the floor inlay (r + 1 ft) marks the keep-out zone.")
 R["summary"] = {"passed": sum(c["passed"] for c in R["checks"]), "total": len(R["checks"])}
 OUT.write_text(json.dumps(R, indent=2, default=str))
 fields = ["floor", "overlay_tag", "asset_id", "blender_object", "kit_master", "x_ft", "y_ft", "envelope_ft", "material_hint", "source", "note"]

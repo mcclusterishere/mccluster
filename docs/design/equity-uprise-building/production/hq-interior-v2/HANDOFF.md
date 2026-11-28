@@ -53,9 +53,9 @@ Windows Claude app needs updating). `System32` should be removed from that list.
 
 0. **Upgrade, don't replace.** Done for 131 pieces (README → "Meshes upgraded in place"). Remaining v3 meshes (task
    chairs, files, carrels, F4 set gear, rugs) can be upgraded the same way once a better kit master exists.
-1. **Renders.** The Halo hero shots are DONE and committed: `renders/F06_HALO_CLOSE.jpg` (1920×1080, 256 samples) and
-   `renders/F06_HALO_SUITE.jpg` (1920×1080, 160 samples). The F6 plan, eye and board views and `renders/compare/F06_*`
-   were re-rendered with the 1.66× globe.
+1. **Renders.** The Halo hero shots were re-rendered for the floating globe in the cloud session:
+   `renders/F06_HALO_CLOSE.jpg` (1920×1080, 256 samples) and `renders/F06_HALO_SUITE.jpg` (160 samples). If the
+   committed versions still show rods to the ceiling, re-render them from the current `.blend`.
    - All of these predate the workstation upfit, so their desks still show the old proxy computers.
    - The F1–F5 renders predate both changes.
    - Studio sheets of the six flagship machines (`render_device_studio.py` → `renders/devices/`) were queued in the
@@ -85,9 +85,9 @@ Windows Claude app needs updating). `System32` should be removed from that list.
    honestly where they match and where they don't.
 4. **Owner decisions still open:**
    - McCluster office artwork for the empty slot `F06_BRAND_SLOT_mccluster-office`.
-   - Halo Globe: enlarged 1.66× by the owner (2026-11-28) as the room's showcase piece (r 3.735 ft, centre 9.0 ft AFF,
-     hung from the 13.0 ft deck underside, NASA Blue Marble Earth; README → "Halo Globe — showcase upgrade"). Open:
-     the underside is at 5.27 ft AFF (keep-out inlay), and the canonical Halo spec still says r 2.25 ft at 8.25 ft.
+   - Halo Globe, per the owner (2026-11-28): enlarged 1.66× as the room's showcase piece (r 3.735 ft) and free-floating
+     midway between floor and ceiling (centre 5.5 ft AFF, no rods or canopy, NASA Blue Marble Earth; README → "Halo Globe
+     — showcase upgrade"). Open: the canonical Halo spec still says r 2.25 ft at 8.25 ft.
      Do not swap in Cesium ion imagery for a stored render (terms; see `textures/README.md`).
    - The two L7 deviations: 7.4 moved out of `F7-MECH-UNIT-01`; 7.5 is realised by the existing `F7-MECH-UNIT-02`.
    - Visual approval of the inferred board dressing (all `S…` tags in the inventory).

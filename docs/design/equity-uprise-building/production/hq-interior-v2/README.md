@@ -221,10 +221,14 @@ approved board.
 Owner: "make the halo globe render at a higher quality. try and use the real cesium ion globe it should be the highest
 quality item in the room", then "the globe should also be like 66% larger. it's a showcase piece for the room."
 
-- **Size:** 1.66× the canonical envelope, so r 3.735 ft (7.47 ft diameter) instead of 2.25 ft. Plan centre (55, 12) is
-  unchanged. The centre rises from 8.25 to 9.0 ft AFF so the sphere clears the 13.0 ft roof-deck underside (top 12.73 ft).
-  It hangs from a brass deck canopy on three rods through a brass equatorial ring (no plinth). This departs from the
-  canonical Halo spec's envelope by the owner's direction; the spec file itself is unchanged.
+- **Size and position:** 1.66× the canonical envelope, so r 3.735 ft (7.47 ft diameter) instead of 2.25 ft. Plan
+  centre (55, 12) is unchanged.
+- **Floating (owner):** "make the globe float in the middle of the floor and ceiling, not be stuck on the ceiling".
+  The centre sits at 5.5 ft AFF, halfway between the floor and the room's 11 ft ceiling line, so the sphere spans 1.77
+  to 9.24 ft AFF. It floats free: no rod, canopy or plinth. The brass equatorial ring floats with it, and a concealed
+  floor uplight in the inlay lifts it visually.
+- **Canonical spec:** this departs from the Halo spec's envelope by the owner's direction; the spec file itself is
+  unchanged.
 - **Earth:** a 192 × 96 sphere with NASA Blue Marble (4096 × 2048, bathymetry) as colour and display glow, glossy
   oceans from the water mask, relief bump from the topology map, a NASA cloud shell, a Fresnel atmosphere rim, a faint
   gold instrument graticule and a thin-shell glass case. The Americas face the command floor and suite, as on the board.
@@ -281,9 +285,10 @@ supposed to be after. the flagships."
 - **Eye height 1.65 m** (pack README) rather than the specs' 5'-4" (1.626 m) 360 datum.
 - **Kit sizes** (chairs, sofas, lamps, plants, credenzas, rugs) are generic proxies, not vendor measurements; the CSV
   envelopes are honoured for every anchored asset.
-- **Halo headroom:** at the owner's 1.66× size the underside is 5.27 ft AFF, below normal door headroom (6'-8"). The
-  dark stone floor inlay with a brass ring (radius r + 1 ft) marks a keep-out zone. The verifier treats the sphere as
-  an obstacle, and all routes and anchors still pass. Real mounting, structure and the deck-level hanger need professional design.
+- **Halo keep-out:** floating at 1.77–9.24 ft AFF, the globe is an obstacle at body height. The dark stone floor inlay
+  with a brass ring (radius r + 1 ft) marks the keep-out zone. The verifier treats the sphere as an obstacle, and all
+  routes and anchors still pass. A real floating installation (for example concealed magnetic levitation or a hidden
+  support) would need professional design.
 
 ## Deviations from the overlay (source geometry wins)
 

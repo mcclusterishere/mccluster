@@ -1161,7 +1161,7 @@ def halo_earth(globe, r, C):
     grat.parent = globe
     cu.materials.append(K.mat("F06_HaloGlow", "#E8D2A6", 0.4, emit="#E8C27A", emit_strength=0.35))
     C["equipment"].objects.link(grat)
-    # equatorial halo ring hung from the suspension (no plinth)
+    # equatorial halo ring, floating with the globe (no support)
     rc = bpy.data.curves.new("F06_HALO_GLOBE_equator_ring", "CURVE")
     rc.dimensions = "3D"
     rc.bevel_depth = 0.035 * FT
@@ -1179,12 +1179,12 @@ def halo_earth(globe, r, C):
 
 EARTH_YAW_DEG = 140.0   # Americas toward the command floor and suite, as on the approved board
 # Owner direction 2026-11-28: "the globe should also be like 66% larger. it's a showcase piece for the room."
-# The canonical envelope (HALO-GLOBE-SPATIAL-INTELLIGENCE-SPEC.md) is r 2.25 ft at 8.25 ft AFF; at 1.66x (r 3.735 ft)
-# that would pass the 11 ft line, so the centre rises to 9.0 ft AFF and the globe hangs from the roof-deck underside
-# (13.0 ft AFF; no ceiling is modelled over this zone). Plan centre (55, 12) is unchanged.
+# Owner, same day: "make the globe float in the middle of the floor and ceiling, not be stuck on the ceiling."
+# So: 1.66x the canonical r 2.25 ft (r 3.735 ft), centred halfway between the floor and the room's 11 ft ceiling line
+# (5.5 ft AFF; sphere 1.77-9.24 ft AFF), free-floating with no rod, canopy or plinth. Plan centre (55, 12) unchanged.
 HALO_SCALE = 1.66
-HALO_CENTER_AFF = 9.0
-HALO_HANG_AFF = 13.0
+HALO_CEILING_AFF = 11.0
+HALO_CENTER_AFF = HALO_CEILING_AFF / 2
 
 
 def f6_special(C, M):
@@ -1247,13 +1247,15 @@ def f6_special(C, M):
     kl.location = (gx * FT + 2.6 * FT, gy * FT - 2.4 * FT, (FFE[6] + 10.6) * FT)   # behind the globe from the room: a rim, not a reflection
     kl.rotation_euler = (Vector((gx, gy, FFE[6] + cz)) * FT - kl.location).to_track_quat("-Z", "Y").to_euler()
     C["lighting"].objects.link(kl)
-    # suspension only (no plinth): three rods to a ceiling canopy at 11 ft
-    for i in range(3):
-        a = i * 2 * math.pi / 3 + math.pi / 6
-        x, y = gx + (r + 0.35) * math.cos(a), gy + (r + 0.35) * math.sin(a)
-        box_obj(f"F06_HALO_GLOBE_suspension_{i}", C["equipment"], x - 0.02, y - 0.02, cz, x + 0.02, y + 0.02, HALO_HANG_AFF, KM["brass"], f)
-    box_obj("F06_HALO_GLOBE_ceiling_canopy", C["equipment"], gx - 1.2, gy - 1.2, HALO_HANG_AFF - 0.15, gx + 1.2, gy + 1.2, HALO_HANG_AFF, KM["brass"], f)
-    # floor inlay below the envelope (finish only; the globe's underside is 6.0 ft AFF)
+    # free-floating (owner): no rod, canopy or plinth. A concealed uplight in the floor inlay lifts it visually.
+    ul = bpy.data.objects.new("F06_HALO_GLOBE_floor_uplight", bpy.data.lights.new("F06_HALO_floor_uplight", "AREA"))
+    ul.data.shape, ul.data.size, ul.data.size_y = "DISK", 2.4 * FT, 2.4 * FT
+    ul.data.energy = 35
+    ul.data.color = (0.78, 0.88, 1.0)
+    ul.location = (gx * FT, gy * FT, (FFE[6] + 0.05) * FT)
+    ul.rotation_euler = (math.pi, 0, 0)                     # area lights emit along -Z: flip to shine up
+    C["lighting"].objects.link(ul)
+    # floor inlay below the envelope: the keep-out zone (the globe's underside is 1.77 ft AFF)
     bm = bmesh.new()
     bmesh.ops.create_circle(bm, cap_ends=True, segments=96, radius=(r + 1.0) * FT)
     ime = bpy.data.meshes.new("F06_HALO_floor_inlay")
@@ -1280,7 +1282,7 @@ def f6_special(C, M):
     globe["eu_interactive"] = True
     globe["eu_center_ft"] = [gx, gy, FFE[6] + cz]
     globe["eu_radius_ft"] = r
-    globe["eu_owner_scale"] = "1.66x canonical envelope (owner, 2026-11-28); centre raised to 9.0 ft AFF, hung from 13.0 ft"
+    globe["eu_owner_scale"] = "1.66x canonical envelope (owner, 2026-11-28); free-floating, centred 5.5 ft AFF (midway floor to 11 ft ceiling)"
     globe["eu_role"] = ("The one canonical Halo Globe / Spatial Intelligence instrument: suspended, no plinth. "
                         "Public/non-owner modes read-only; owner/admin interaction hands off to the protected console.")
     interaction_anchor("IA_F06_HALO_GLOBE", C["interaction"], (gx - r - 3.0, gy + 2.0, FFE[6] + 5.4), globe,

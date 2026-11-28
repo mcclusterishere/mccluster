@@ -47,8 +47,8 @@
       "detail": [
         "CAM_F01_EYE",
         "CAM_F01_ENTRY",
-        "CAM_F01_BOARD",
-        "CAM_F01_TOP"
+        "CAM_F01_TOP",
+        "CAM_F01_BOARD"
       ]
     },
     {
@@ -68,9 +68,9 @@
       "check": "F02 top + eye cameras",
       "passed": true,
       "detail": [
-        "CAM_F02_BOARD",
+        "CAM_F02_EYE",
         "CAM_F02_TOP",
-        "CAM_F02_EYE"
+        "CAM_F02_BOARD"
       ]
     },
     {
@@ -90,9 +90,9 @@
       "check": "F03 top + eye cameras",
       "passed": true,
       "detail": [
-        "CAM_F03_EYE",
+        "CAM_F03_TOP",
         "CAM_F03_BOARD",
-        "CAM_F03_TOP"
+        "CAM_F03_EYE"
       ]
     },
     {
@@ -112,9 +112,9 @@
       "check": "F04 top + eye cameras",
       "passed": true,
       "detail": [
-        "CAM_F04_EYE",
         "CAM_F04_BOARD",
-        "CAM_F04_TOP"
+        "CAM_F04_TOP",
+        "CAM_F04_EYE"
       ]
     },
     {
@@ -134,9 +134,9 @@
       "check": "F05 top + eye cameras",
       "passed": true,
       "detail": [
-        "CAM_F05_TOP",
+        "CAM_F05_EYE",
         "CAM_F05_BOARD",
-        "CAM_F05_EYE"
+        "CAM_F05_TOP"
       ]
     },
     {
@@ -156,10 +156,10 @@
       "check": "F06 top + eye cameras",
       "passed": true,
       "detail": [
+        "CAM_F06_TOP",
         "CAM_F06_HALO_SUITE",
         "CAM_F06_HALO_CLOSE",
         "CAM_F06_BOARD",
-        "CAM_F06_TOP",
         "CAM_F06_EYE"
       ]
     },
@@ -180,8 +180,8 @@
       "check": "F07 top + eye cameras",
       "passed": true,
       "detail": [
-        "CAM_F07_EYE",
         "CAM_F07_TOP",
+        "CAM_F07_EYE",
         "CAM_F07_BOARD"
       ]
     },
@@ -517,21 +517,21 @@
       ]
     },
     {
-      "check": "Halo centre on plan (55,12); size per owner 1.66x (r 3.735 ft), centre 9.0 ft AFF, top below the 13.0 ft deck underside",
+      "check": "Halo centre on plan (55,12); owner size 1.66x (r 3.735 ft), floating midway between floor and the 11 ft ceiling",
       "passed": true,
       "detail": {
         "centre_ft": [
           55.0,
           12.0,
-          9.0
+          5.5
         ],
         "radius_ft": 3.735,
-        "underside_aff_ft": 5.27,
-        "top_aff_ft": 12.73
+        "underside_aff_ft": 1.77,
+        "top_aff_ft": 9.23
       }
     },
     {
-      "check": "Halo is suspended: no plinth/pedestal under the sphere",
+      "check": "Halo floats: no plinth, pedestal, rod or canopy touches it",
       "passed": true,
       "detail": []
     },
@@ -914,7 +914,7 @@
     }
   ],
   "notes": [
-    "Halo Globe enlarged 1.66x by the owner (2026-11-28): underside about 5.3 ft AFF, below door headroom; the floor inlay (r + 1 ft) marks the keep-out zone."
+    "Halo Globe 1.66x and free-floating by the owner (2026-11-28): centre 5.5 ft AFF, sphere 1.77-9.24 ft; it is an obstacle at body height and the floor inlay (r + 1 ft) marks the keep-out zone."
   ],
   "anchor_deviations": [
     {
