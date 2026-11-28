@@ -40,6 +40,7 @@ internal static class DesktopTests
             CoreStagingTlsChecks();
             CoreStagingClientChecks();
             PanelRunsChecks();
+            StudioTests.Run(Assert);
             Console.WriteLine(checks + " desktop checks passed.");
             return 0;
         }
@@ -406,6 +407,17 @@ internal static class DesktopTests
         Assert(nulls[0] == null && nulls[1] == null && nulls[2] == null && nulls[3] == null, "no reading anywhere is null with no source claimed");
         Assert(Metering.DigestFromExecute.Contains("not atomic") && Metering.DigestFromTags.Contains("AFTER /api/chat") && Metering.DigestFromTags.Contains("not atomic") && Metering.DigestFromHealth.Contains("BEFORE the run"), "each digest source names the exact call and says it is not atomic with the completion");
         Assert(runner.Contains("Metering.AdapterEvidence(usage, implementation.Digest, ollama.Version)") && runner.Contains("evidenceBlock[\"model_digest_source\"] = Metering.DigestFromTags"), "the runner records where the digest came from on both paths");
+
+        int leaked;
+        string bare = ThinkTags.StripLeadingReasoning("Okay, the user wants a hook.\n</think>\n\nYour chains are heavy.", out leaked);
+        Assert(bare == "Your chains are heavy." && leaked == "Okay, the user wants a hook.".Length, "reasoning before a bare </think> is removed and counted");
+        string wrapped = ThinkTags.StripLeadingReasoning("<think>plan</think>Answer", out leaked);
+        Assert(wrapped == "Answer" && leaked == 4, "a leading <think> block is removed and counted");
+        string plain = ThinkTags.StripLeadingReasoning("Just an answer.", out leaked);
+        Assert(plain == "Just an answer." && leaked == 0, "an answer without </think> is untouched");
+        string onlyThinking = ThinkTags.StripLeadingReasoning("all reasoning</think>", out leaked);
+        Assert(onlyThinking == "" && leaked > 0, "reasoning with no answer leaves an empty answer for the no-answer check");
+        Assert(runner.Contains("ThinkTags.StripLeadingReasoning(answer, out leakedReasoning)"), "the runner strips leaked reasoning before the no-answer check");
     }
 
     // desktop\windows\src\<name>, found from the test executable's folder upward (the build runs the tests from its output folder).
