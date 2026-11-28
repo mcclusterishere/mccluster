@@ -32,7 +32,8 @@ The CSV, the proxy script and the 7 SVGs are also copied, with hashes, into `hq-
 
 **Done and pushed:**
 
-- `EU_HQ_Interiors_v2.blend` (Blender 4.2 format, self-contained).
+- `EU_HQ_Interiors_v2.blend` (Blender 4.2 format, self-contained, about 8.7 MB with packed Earth textures and device
+  masters). It includes the 1.66× Halo Globe and the 29 flagship workstations described below.
 - Scripts: `build_hq_interior_v2.py`, `eu_hq_kit.py`, `hq_interior_v2_layout.py`, `verify_hq_interior_v2.py`,
   `render_hq_interior_v2.py`, `compose_review_sheets.py`.
 - `hq-interior-v2-verification.json`: 81/81 checks pass in a fresh Blender process (v2.1).
@@ -52,7 +53,14 @@ Windows Claude app needs updating). `System32` should be removed from that list.
 
 0. **Upgrade, don't replace.** Done for 131 pieces (README → "Meshes upgraded in place"). Remaining v3 meshes (task
    chairs, files, carrels, F4 set gear, rugs) can be upgraded the same way once a better kit master exists.
-1. **Renders: DONE for v2.1 (cloud CPU, 2026-11-28).** `renders/` holds 29 JPEGs rendered from the committed v2.1
+1. **Renders.** IMPORTANT: the 29 renders in `renders/` predate two owner changes, the 1.66× Halo Globe and the
+   flagship workstation upfit. Their F6 views therefore show the old 4.5 ft globe and the old proxy computers.
+   - When this handoff was written, a cloud render of `F06_HALO_CLOSE` (1920×1080, 256 samples), `F06_HALO_SUITE` and
+     the F6 plan, eye and board views was still running.
+   - Studio sheets of the six flagship machines (`render_device_studio.py` → `renders/devices/`) were queued after it.
+   - If `renders/F06_HALO_CLOSE.jpg` or `renders/devices/` is not on the branch, those renders were lost with the
+     container. Re-render them, plus all F1–F6 views, from the current `.blend`.
+   **Earlier pass (cloud CPU, 2026-11-28):** `renders/` holds 29 JPEGs rendered from the committed v2.1
    `EU_HQ_Interiors_v2.blend`, which was re-verified at 81/81 before rendering: `F0X_TOP` (plan, cut at 9.5 ft AFF),
    `F0X_EYE` (datum 36,28 at 1.65 m), `F0X_BOARD` (framed like the board), `F06_HALO_SUITE`, `F01_ENTRY`, and
    `BEFORE_F01_*` / `BEFORE_F06_*` (official builder models, same cameras and ceiling lights). `renders/compare/` holds
@@ -86,18 +94,55 @@ Windows Claude app needs updating). `System32` should be removed from that list.
    - v2.1: staff named at both an anchored station and their existing desk — replace, or second work point?
    - The `get-it-back` music-video scene on Prime uses the canonical Floor 6 Core v2 model, not this set; keep them separate.
 
-**Flagship electronics upfit (owner, 2026-11-28; standing direction):** "upfit all the electronics in the place to be
-exact replicas inside and out of the lines of machines they are supposed to be after. the flagships."
+**Flagship electronics upfit (owner, 2026-11-28; standing direction).** Owner, quoted exactly: "upfit all the
+electronics in the place to be exact replicas inside and out of the lines of machines they are supposed to be after. the
+flagships." Then: "If a computer's company makes no monitors (This is rare) try to get monitors from a specific monitor
+company. We should also be making other electronics vendor specific like the cameras in the buildings, the sensors on
+the doors and more. make sure these are TO SPEC and actually are 1:1 to real life in both being wired up and functional
+use and also physically internally and externally perfect 1:1."
 
-- **Done:** 29 F1–F6 workstations are high-fidelity masters (`eu_hq_devices.py`, closed + `_CUTAWAY`), sourced in
-  `device-flagship-configs-v1.json`, studio renders in `renders/devices/`. Verifier 81/81.
-- **Next:**
-  - Pin flagship monitors per floor line (owner choice; F2 Framework and F3 System76 have no monitor line), then
-    model them the same way.
-  - Then keyboards and mice, phones, cameras, access points and AV (43 device types in
-    `electronics/device-archetypes-v1.json`).
-  - Never import vendor CAD, logos or wordmarks.
-  - Keep B1 and the live website GLB unchanged unless the owner says otherwise.
+Boundaries you must keep, and tell the owner about honestly:
+- No logos, wordmarks or product lettering (root `AGENTS.md`; third-party trademarks).
+- No vendor CAD, meshes or product images, even when the vendor publishes STEP/DWG. Read dimensions from datasheets.
+- Internals only as far as published. Mark everything else representative; never invent it.
+- "Wired and functional" means binding each device to its entry in
+  `production/electronics/generated/equity-uprise-electronics-connections-v1.json` (port, medium, PoE, VLAN, wireless
+  link) as a sandbox simulation. Never connect a live system.
+- B1, the live website's electronics GLB and the canonical registry stay unchanged. Devices the registry lacks, such as
+  door position switches, are added in the set only, marked `proposed_not_registered`.
+
+State:
+1. **Workstations, DONE:** 29 on F1–F6 (Dell Pro Precision 9 T6, Framework Desktop 495, System76 Thelio Major, Mac
+   Studio M5 Ultra, HP Z8 Fury G6i, ASUS ET900N G3).
+   - Built by `eu_hq_devices.py`: one closed master and one `_CUTAWAY` master per model; each build asserts the
+     catalog's exact envelope.
+   - Sources are in `device-flagship-configs-v1.json`.
+   - Wired into `build_hq_interior_v2.py` → `place_devices()` at each authored binding (0.0 ft offset from the proxies;
+     `EU_HQ_Interiors_v2-build-report.json` → `device_upfit`). Verifier 81/81.
+   - Studio previews show the Mac Studio, the towers and their cutaways reading correctly. The internals are dark and
+     need the studio interior light that `render_device_studio.py` now adds.
+2. **Vendor register, STARTED:** `device-vendor-register-v1.json` holds every pick so far with its sources, plus the
+   desk-fit rule.
+   - Fit rule: 22 of 32 monitor stations (all of F4, F5, F6) hold two monitors on 610 mm centres, so they need
+     27-inch-class flagships. F1–F3 stations are single.
+   - Monitor picks: F1 Dell UltraSharp 52 U5226KW; F2/F3 EIZO ColorEdge CG3100X (monitor maker, owner rule);
+     F4 Apple Studio Display XDR (nudge each of a pair 6 mm outward); F5 and F6 need their line's 27-inch flagship
+     (HP Z27k G3? ASUS ProArt 27-inch?): source the dimensions first.
+   - Other picks: cameras Axis P3268-LV, access points Cisco CW9178I, readers HID Signo 40, door contacts
+     Sentrol 1078.
+   - Still to source: everything under `pending_types`.
+3. **Next steps, in order:**
+   1. Finish the monitor dimensions.
+   2. Add monitor masters to `eu_hq_devices.py` (closed only, with a stand at the published height range).
+   3. Swap the 62 monitor proxies in `place_devices()` the same way as the workstations.
+   4. Re-verify.
+   5. Bring the non-computer devices into the set. They are NOT in the `.blend` yet; positions and ports are in
+      `production/electronics/generated/equity-uprise-device-components-v1.json` (819 componentized devices, absolute
+      `position_ft`). Build vendor masters per type from the register and place them on F1–L7. Write each device's
+      connection record (switch and port, PoE class, VLAN, wireless link) as custom properties on its instance.
+   6. Add Sentrol 1078 contacts at each access-reader door.
+   7. Extend the verifier: envelope versus datasheet, every device bound to a connection, no wall collisions.
+   8. Render studio sheets and in-room close-ups.
 
 **Gotchas already solved; keep them:**
 
@@ -109,6 +154,13 @@ exact replicas inside and out of the lines of machines they are supposed to be a
 - `Collection.hide_render` was not honoured in the renders, so the render script hides objects one by one.
 - Workbench rendering needs EGL, which headless Linux lacks; use Cycles.
 - `verify_*` rasterises at 6 in cells with a float epsilon; 3 ft doors are checked at the 30 in tier.
+- The image node's SPHERE projection expects coordinates centred on (0.5, 0.5, 0.5). The Halo Earth re-centres object
+  space in a Mapping node; without that the texture smears and appears mirrored.
+- Device masters must stay ONE mesh object per collection under `KIT_Assets` (the verifier checks ≤ 2 objects per
+  master). Device instances carry `eu_device_id`, so the pack-overlap check skips them; support is checked separately.
+- Rotated grille slats can leave the envelope. `build_device_masters()` asserts every master against the catalog
+  envelope (±8 mm for proud ports), so fix the recipe, never the assertion.
+- Bash on this host: running several heavy renders at once slows all of them. Queue them.
 
 Commit to the branch above. Do not push to `main` and do not open a PR unless the owner asks. End commits with the
 repository's co-author/session trailer convention.
