@@ -212422,6 +212422,254 @@
         "concealment": "local_visible_or_equipment_internal",
         "lab_traceable": true
       }
+    },
+    {
+      "connection_id": "CABLE::STEP4D::00457",
+      "from_asset_id": "ELEC-EMERGENCY",
+      "to_asset_id": "B1-ELEC-UPS-01-I001",
+      "cable_type": "208Y120V-FEEDER",
+      "layer": "power",
+      "protocols": [
+        "AC distribution"
+      ],
+      "from_port": "PORT-OUT-08",
+      "to_port": "AC-IN",
+      "power_transport": null,
+      "route": [
+        [
+          57.25,
+          70.5,
+          -4.9
+        ],
+        [
+          57.2405,
+          70.5,
+          -4.324
+        ],
+        [
+          57.2287,
+          70.4904,
+          -4.226
+        ],
+        [
+          57.1968,
+          70.4618,
+          -4.156
+        ],
+        [
+          57.145,
+          70.4139,
+          -4.114
+        ],
+        [
+          57.0731,
+          70.347,
+          -4.1
+        ],
+        [
+          49.5844,
+          63.3463,
+          -4.1
+        ],
+        [
+          49.316,
+          63.059,
+          -4.1
+        ],
+        [
+          49.095,
+          62.7432,
+          -4.1
+        ],
+        [
+          48.9216,
+          62.3991,
+          -4.1
+        ],
+        [
+          48.7956,
+          62.0266,
+          -4.1
+        ],
+        [
+          36.7044,
+          16.2734,
+          -4.1
+        ],
+        [
+          36.615,
+          15.9351,
+          -4.15
+        ],
+        [
+          36.5511,
+          15.6934,
+          -4.3
+        ],
+        [
+          36.5128,
+          15.5483,
+          -4.55
+        ],
+        [
+          36.5,
+          15.5,
+          -4.9
+        ],
+        [
+          36.5,
+          15.5,
+          -10.65
+        ]
+      ],
+      "status": "design_intent",
+      "metadata": {
+        "distribution_role": "ups_input_feeder",
+        "engineering_required": true,
+        "step4d_power_gap_closure": true,
+        "pathway_route_version": "step4-pathway-first-v1",
+        "pathway_family_id": "power_feeder",
+        "pathway_class": "electrical_riser_and_panel_raceway",
+        "support_system": "dedicated_electrical_riser_and_panel_raceway",
+        "separation_group": "power",
+        "bundle_lane_index": 1,
+        "bundle_lane_offset_ft": -0.06,
+        "visual_bend_radius_ft": 0.8,
+        "pathway_policy_ref": "electronics-population-policy-v1.json::physical_routing",
+        "field_bend_radius_verification_required": true,
+        "riser_center_ft": [
+          57.25,
+          70.5
+        ],
+        "feeder_mode": "emergency",
+        "route_length_ft": 67.111,
+        "concealment": "concealed_above_ceiling_or_in_raceway",
+        "lab_traceable": true
+      }
+    },
+    {
+      "connection_id": "CABLE::STEP4D::00458",
+      "from_asset_id": "ELEC-EMERGENCY",
+      "to_asset_id": "B1-ELEC-UPS-01-I002",
+      "cable_type": "208Y120V-FEEDER",
+      "layer": "power",
+      "protocols": [
+        "AC distribution"
+      ],
+      "from_port": "PORT-OUT-09",
+      "to_port": "AC-IN",
+      "power_transport": null,
+      "route": [
+        [
+          57.25,
+          70.5,
+          -4.9
+        ],
+        [
+          57.2595,
+          70.5,
+          -4.324
+        ],
+        [
+          57.2509,
+          70.4905,
+          -4.226
+        ],
+        [
+          57.2213,
+          70.4618,
+          -4.156
+        ],
+        [
+          57.1708,
+          70.4141,
+          -4.114
+        ],
+        [
+          57.0993,
+          70.3473,
+          -4.1
+        ],
+        [
+          49.5853,
+          63.3454,
+          -4.1
+        ],
+        [
+          49.3224,
+          63.0572,
+          -4.1
+        ],
+        [
+          49.1191,
+          62.7382,
+          -4.1
+        ],
+        [
+          48.9753,
+          62.3883,
+          -4.1
+        ],
+        [
+          48.8911,
+          62.0074,
+          -4.1
+        ],
+        [
+          42.6089,
+          16.2926,
+          -4.1
+        ],
+        [
+          42.5613,
+          15.9458,
+          -4.15
+        ],
+        [
+          42.5272,
+          15.6981,
+          -4.3
+        ],
+        [
+          42.5068,
+          15.5495,
+          -4.55
+        ],
+        [
+          42.5,
+          15.5,
+          -4.9
+        ],
+        [
+          42.5,
+          15.5,
+          -10.65
+        ]
+      ],
+      "status": "design_intent",
+      "metadata": {
+        "distribution_role": "ups_input_feeder",
+        "engineering_required": true,
+        "step4d_power_gap_closure": true,
+        "pathway_route_version": "step4-pathway-first-v1",
+        "pathway_family_id": "power_feeder",
+        "pathway_class": "electrical_riser_and_panel_raceway",
+        "support_system": "dedicated_electrical_riser_and_panel_raceway",
+        "separation_group": "power",
+        "bundle_lane_index": 2,
+        "bundle_lane_offset_ft": 0.06,
+        "visual_bend_radius_ft": 0.8,
+        "pathway_policy_ref": "electronics-population-policy-v1.json::physical_routing",
+        "field_bend_radius_verification_required": true,
+        "riser_center_ft": [
+          57.25,
+          70.5
+        ],
+        "feeder_mode": "emergency",
+        "route_length_ft": 65.928,
+        "concealment": "concealed_above_ceiling_or_in_raceway",
+        "lab_traceable": true
+      }
     }
   ],
   "wireless_links": [

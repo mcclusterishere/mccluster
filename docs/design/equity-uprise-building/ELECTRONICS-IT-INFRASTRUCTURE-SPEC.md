@@ -219,3 +219,43 @@ A learner must be able to follow the same chain a real technician would follow. 
 `device → patch/power cord → jack or receptacle → horizontal/branch cable → patch panel or panelboard → access switch / electrical distribution → riser/backbone → B1 core/source`.
 
 For PoE equipment the electrical dependency is intentionally carried over the Ethernet path rather than represented as a fake local AC cable. For fire alarm and other life-safety systems, training remains read-only/simulated and the model preserves dedicated signaling circuits instead of treating field devices as general LAN endpoints.
+
+## Step 4D device census, variants and wiring verification (2026-11-28)
+
+Owner direction: every electronic in the building is accounted for, down to door sensors, landlines and phones,
+with a real physical path behind it and an open-source counterpart for each device; the building is an IT lab.
+
+- **Authority files.** `production/electronics/device-census-v2.json` (populations, PoE classes, cable types),
+  `door-hardware-schedule-v1.json` (the 33 modelled doors and doorways, with hardware sets and recorded door gaps),
+  `device-variant-registry-v1.json` (63 archetypes: flagship candidates, backups, open counterpart and openness
+  class, swap order, chip-platform layer), `lab-partner-map-v1.json` (the owner-approved eight-level lab map).
+- **What it adds** (379 assets, 458 connections, `CABLE::STEP4D::*`):
+  - 27 doors with hardware: 14 card-access doors with readers, electrified locks, door position switches and
+    request-to-exit sensors; 12 stair and discharge doors and the vestibule door monitored by position switch,
+    never locked against egress.
+  - An intrusion alarm: B1 panel and cellular communicator, 8 zone expanders (F1 needs a second one), 7 keypads,
+    28 motion and 12 glass-break detectors, 8 sirens.
+  - Voice: an FXS gateway with 4 analog stations (lobby, MDF, both elevator cars), a listed area-of-rescue-assistance
+    system (master plus 6 call boxes), and 18 desk IP phones at the named staff desks.
+  - Mobile: 25 staff smartphones with chargers, 32 building tablets in 8 charging carts, and the F1 A+ phone and
+    laptop bench with a dock.
+  - 34 coverage cameras on every hardware door and elevator lobby.
+- **What never moves.** Step 4D runs after the Step 4A/4B graph is final: no existing asset, port, cable number or
+  relationship id changes. Devices take free switch and patch-panel ports.
+- **Two GLB layers.** Census devices and cables are `generated/equity-uprise-electronics-census-v2.glb`
+  (4.2 MB) beside the fabric (12.4 MB), keeping each file under the 16 MiB base64 publishing ceiling. The viewer
+  loads both; spatial bindings 1.2.0 know the new id families.
+- **Verification.** `verify_device_wiring_v1.py` (run inside the Step 4B verifier, so CI enforces it) passes
+  24/24: every permanent link (268) patched to a unique switch port, switches within 48 ports and the 740 W PoE
+  allocation (peak 514 W), every link within 90 m, dual-homed switches, full hardware on every scheduled door,
+  controllers within 4 doors, alarm zones within each expander's rating and unique, every expander and keypad on
+  the panel's bus, every siren on a bell output, unique FXS lines, every mobile device associated on its level and
+  charged from a powered source, and power traced from a panelboard to every device. The power trace found a real
+  gap in the existing fabric: the B1 central UPS fed the MDF rack PDUs but had no feeder. Step 4D adds a recorded
+  critical-power feeder (engineering required).
+- **Boundaries.** Partners are candidates only; no brand mark is drawn. Fire alarm, egress locking, rescue
+  assistance and monitored intrusion stay on listed equipment; their open versions are lab twins or read-only.
+  The PRIM3 missions keep their designed Step 4A camera set. New device types are honest `placeholder` maturity
+  until they are componentized (next phase); census cameras are componentized like the Step 4A cameras.
+- **Recorded gaps.** IDF/electrical closet and restroom doors, F1 interior stair doors and all B1 stair doors are not
+  modelled by the floor builders, so they carry no hardware; F2's existing reader stays unassigned for that reason.

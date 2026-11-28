@@ -26,7 +26,7 @@
       "GEMINI.md"
     ]
   },
-  "tracked_count": 467,
+  "tracked_count": 471,
   "categories": {
     "active_references": [
       "docs/design/equity-uprise-building/references/basement-b1/README.md",
@@ -325,12 +325,14 @@
       "docs/design/equity-uprise-building/production/electronics/device-stations-f2-f3-v1.json",
       "docs/design/equity-uprise-building/production/electronics/device-stations-f4-f6-repair-report-v1.md",
       "docs/design/equity-uprise-building/production/electronics/device-stations-f4-f6-v1.json",
+      "docs/design/equity-uprise-building/production/electronics/device-variant-registry-v1.json",
       "docs/design/equity-uprise-building/production/electronics/device_placement_bindings.py",
       "docs/design/equity-uprise-building/production/electronics/door-hardware-schedule-v1.json",
       "docs/design/equity-uprise-building/production/electronics/electronics-population-policy-v1.json",
       "docs/design/equity-uprise-building/production/electronics/equity-uprise-electronics-spatial-bindings-v1.mjs",
       "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-device-archetype-coverage-v1.json",
       "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-device-components-v1.json",
+      "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-device-wiring-v1.json",
       "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-electronics-census-v2.glb",
       "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-electronics-connections-v1.json",
       "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-electronics-fabric-v1.glb",
@@ -340,6 +342,7 @@
       "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-workstations-v1.glb",
       "docs/design/equity-uprise-building/production/electronics/generated/glb-export-equivalence-v2.json",
       "docs/design/equity-uprise-building/production/electronics/glb_export_hygiene.py",
+      "docs/design/equity-uprise-building/production/electronics/lab-partner-map-v1.json",
       "docs/design/equity-uprise-building/production/electronics/manufacturer-model-references-v1.json",
       "docs/design/equity-uprise-building/production/electronics/manufacturer_models.py",
       "docs/design/equity-uprise-building/production/electronics/server-lab-hardware-v1.json",
@@ -348,6 +351,7 @@
       "docs/design/equity-uprise-building/production/electronics/test_glb_export_hygiene.py",
       "docs/design/equity-uprise-building/production/electronics/test_manufacturer_models.py",
       "docs/design/equity-uprise-building/production/electronics/verify_device_archetype_coverage_v1.py",
+      "docs/design/equity-uprise-building/production/electronics/verify_device_wiring_v1.py",
       "docs/design/equity-uprise-building/production/electronics/verify_equity_uprise_electronics_v1.py",
       "docs/design/equity-uprise-building/production/equity-uprise-capability-map-v2.json",
       "docs/design/equity-uprise-building/production/equity-uprise-repo-source-map-v2.json",

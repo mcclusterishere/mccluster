@@ -2,6 +2,21 @@
 
 > Update this file whenever completion, maturity, visual direction, or next work changes.
 
+
+## Step 4D device census, variants and wiring — 2026-11-28 — BUILT AND MACHINE-VERIFIED, componentization and A+ mapping next
+
+Every electronic in the building is now accounted for with a real physical path (owner direction). Through the
+existing generator: door hardware on all 27 hardware doors from a schedule of the 33 modelled doors, an intrusion
+alarm, analog and rescue-assistance voice, a desk phone at each named staff desk, a phone for each of the 25 named
+staff, the building tablets as real assets, an F1 A+ phone and laptop bench, and 34 coverage cameras: **379 assets
+and 458 connections** under `CABLE::STEP4D::*`, without moving any existing id, port or cable number. The building
+now has **2,262 assets and 1,788 routed, port-complete connections**. A new wiring verifier (inside the Step 4B
+verifier) passes **24/24** and found a real gap: the B1 central UPS had no feeder (now a recorded critical-power
+feeder). Every one of 63 device archetypes has flagship candidates and an open counterpart with an honest openness
+class; the owner-approved eight-level lab partner map lists candidates only. Census devices publish in a separate
+census GLB beside the fabric (publishing ceiling). Next: componentize the new archetypes (placeholder today), map the
+47 A+ V15 objectives to building labs, then sandbox behaviours. Read `ELECTRONICS-IT-INFRASTRUCTURE-SPEC.md` → Step 4D.
+
 ## Production release evidence source coverage — 2026-11-20
 
 Classified the November 20 production schema snapshot as documentation support,

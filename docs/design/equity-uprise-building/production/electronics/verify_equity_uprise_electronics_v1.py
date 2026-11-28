@@ -466,3 +466,11 @@ print(" Step 4C componentized cameras:",rep["step4c_componentized_camera_total"]
 print(" wireless links:",rep["wireless_links_total"])
 print(" labs:",rep["lab_scenarios_total"])
 print(" overlay bytes:",rep["overlay_glb_bytes"])
+
+# Step 4D: whole-building physical wiring, door hardware, alarm, voice, mobile, power tracing and device variants.
+import subprocess, sys
+_wiring=subprocess.run([sys.executable,str(HERE/"verify_device_wiring_v1.py")],capture_output=True,text=True)
+print(_wiring.stdout.strip().splitlines()[-1] if _wiring.stdout.strip() else "DEVICE WIRING: no output")
+if _wiring.returncode!=0:
+    print(_wiring.stdout[-3000:]); print(_wiring.stderr[-2000:])
+    fail("Step 4D device wiring verification failed")

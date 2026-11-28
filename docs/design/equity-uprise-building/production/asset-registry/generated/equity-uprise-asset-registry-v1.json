@@ -4230,7 +4230,9 @@
           "ELEC-EMERGENCY"
         ],
         "capability_ids": [],
-        "upstream_asset_ids": [],
+        "upstream_asset_ids": [
+          "ELEC-EMERGENCY"
+        ],
         "downstream_asset_ids": [
           "B1-ICT-PDU-01-A",
           "B1-ICT-PDU-02-B",
@@ -4392,7 +4394,9 @@
           "ELEC-EMERGENCY"
         ],
         "capability_ids": [],
-        "upstream_asset_ids": [],
+        "upstream_asset_ids": [
+          "ELEC-EMERGENCY"
+        ],
         "downstream_asset_ids": [
           "B1-ICT-PDU-01-B",
           "B1-ICT-PDU-02-A",
@@ -47398,6 +47402,8 @@
         ],
         "downstream_asset_ids": [
           "B1-ELEC-PANEL-E-01",
+          "B1-ELEC-UPS-01-I001",
+          "B1-ELEC-UPS-01-I002",
           "ELEC-NORMAL",
           "F1-ELEC-PANEL-E-01",
           "F2-ELEC-PANEL-E-01",
@@ -417664,7 +417670,31 @@
       "notes": "Physical/logical connection CABLE::STEP4D::00456 over CAT6A-PATCH"
     },
     {
-      "relationship_id": "REL::STEP4A::02604::SERVED_BY::B1-NET-WAP-01::LOGIC-VLAN-MGMT",
+      "relationship_id": "REL::STEP4A::02604::CONNECTS_TO::ELEC-EMERGENCY::B1-ELEC-UPS-01-I001",
+      "type": "connects_to",
+      "from_asset_id": "ELEC-EMERGENCY",
+      "to_asset_id": "B1-ELEC-UPS-01-I001",
+      "direction": "directed",
+      "criticality": "operational",
+      "source_refs": [
+        "docs/design/equity-uprise-building/production/electronics/electronics-population-policy-v1.json"
+      ],
+      "notes": "Physical/logical connection CABLE::STEP4D::00457 over 208Y120V-FEEDER"
+    },
+    {
+      "relationship_id": "REL::STEP4A::02605::CONNECTS_TO::ELEC-EMERGENCY::B1-ELEC-UPS-01-I002",
+      "type": "connects_to",
+      "from_asset_id": "ELEC-EMERGENCY",
+      "to_asset_id": "B1-ELEC-UPS-01-I002",
+      "direction": "directed",
+      "criticality": "operational",
+      "source_refs": [
+        "docs/design/equity-uprise-building/production/electronics/electronics-population-policy-v1.json"
+      ],
+      "notes": "Physical/logical connection CABLE::STEP4D::00458 over 208Y120V-FEEDER"
+    },
+    {
+      "relationship_id": "REL::STEP4A::02606::SERVED_BY::B1-NET-WAP-01::LOGIC-VLAN-MGMT",
       "type": "served_by",
       "from_asset_id": "B1-NET-WAP-01",
       "to_asset_id": "LOGIC-VLAN-MGMT",
@@ -417676,7 +417706,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02605::SERVED_BY::B1-NET-WAP-02::LOGIC-VLAN-MGMT",
+      "relationship_id": "REL::STEP4A::02607::SERVED_BY::B1-NET-WAP-02::LOGIC-VLAN-MGMT",
       "type": "served_by",
       "from_asset_id": "B1-NET-WAP-02",
       "to_asset_id": "LOGIC-VLAN-MGMT",
@@ -417688,7 +417718,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02606::SERVED_BY::B1-USER-WS-01::LOGIC-VLAN-STAFF",
+      "relationship_id": "REL::STEP4A::02608::SERVED_BY::B1-USER-WS-01::LOGIC-VLAN-STAFF",
       "type": "served_by",
       "from_asset_id": "B1-USER-WS-01",
       "to_asset_id": "LOGIC-VLAN-STAFF",
@@ -417700,7 +417730,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02607::SERVED_BY::B1-USER-WS-02::LOGIC-VLAN-STAFF",
+      "relationship_id": "REL::STEP4A::02609::SERVED_BY::B1-USER-WS-02::LOGIC-VLAN-STAFF",
       "type": "served_by",
       "from_asset_id": "B1-USER-WS-02",
       "to_asset_id": "LOGIC-VLAN-STAFF",
@@ -417712,7 +417742,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02608::SERVED_BY::B1-USER-WS-03::LOGIC-VLAN-STAFF",
+      "relationship_id": "REL::STEP4A::02610::SERVED_BY::B1-USER-WS-03::LOGIC-VLAN-STAFF",
       "type": "served_by",
       "from_asset_id": "B1-USER-WS-03",
       "to_asset_id": "LOGIC-VLAN-STAFF",
@@ -417724,7 +417754,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02609::SERVED_BY::B1-USER-WS-04::LOGIC-VLAN-STAFF",
+      "relationship_id": "REL::STEP4A::02611::SERVED_BY::B1-USER-WS-04::LOGIC-VLAN-STAFF",
       "type": "served_by",
       "from_asset_id": "B1-USER-WS-04",
       "to_asset_id": "LOGIC-VLAN-STAFF",
@@ -417736,7 +417766,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02610::SERVED_BY::B1-VOICE-PHONE-01::LOGIC-VLAN-VOICE",
+      "relationship_id": "REL::STEP4A::02612::SERVED_BY::B1-VOICE-PHONE-01::LOGIC-VLAN-VOICE",
       "type": "served_by",
       "from_asset_id": "B1-VOICE-PHONE-01",
       "to_asset_id": "LOGIC-VLAN-VOICE",
@@ -417748,7 +417778,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02611::SERVED_BY::B1-VOICE-PHONE-02::LOGIC-VLAN-VOICE",
+      "relationship_id": "REL::STEP4A::02613::SERVED_BY::B1-VOICE-PHONE-02::LOGIC-VLAN-VOICE",
       "type": "served_by",
       "from_asset_id": "B1-VOICE-PHONE-02",
       "to_asset_id": "LOGIC-VLAN-VOICE",
@@ -417760,7 +417790,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02612::SERVED_BY::B1-PRINT-MFP-01::LOGIC-VLAN-PRINTERS",
+      "relationship_id": "REL::STEP4A::02614::SERVED_BY::B1-PRINT-MFP-01::LOGIC-VLAN-PRINTERS",
       "type": "served_by",
       "from_asset_id": "B1-PRINT-MFP-01",
       "to_asset_id": "LOGIC-VLAN-PRINTERS",
@@ -417772,7 +417802,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02613::SERVED_BY::B1-SEC-CAM-01::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02615::SERVED_BY::B1-SEC-CAM-01::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "B1-SEC-CAM-01",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -417784,7 +417814,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02614::SERVED_BY::B1-SEC-CAM-02::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02616::SERVED_BY::B1-SEC-CAM-02::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "B1-SEC-CAM-02",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -417796,7 +417826,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02615::SERVED_BY::B1-SEC-CAM-03::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02617::SERVED_BY::B1-SEC-CAM-03::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "B1-SEC-CAM-03",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -417808,7 +417838,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02616::SERVED_BY::B1-SEC-CAM-04::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02618::SERVED_BY::B1-SEC-CAM-04::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "B1-SEC-CAM-04",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -417820,7 +417850,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02617::SERVED_BY::B1-SEC-ACCESS-CTRL-01::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02619::SERVED_BY::B1-SEC-ACCESS-CTRL-01::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "B1-SEC-ACCESS-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -417832,7 +417862,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02618::SERVED_BY::B1-SEC-INTERCOM-01::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02620::SERVED_BY::B1-SEC-INTERCOM-01::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "B1-SEC-INTERCOM-01",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -417844,7 +417874,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02619::SERVED_BY::B1-BAS-CTRL-01::LOGIC-VLAN-BAS-OT",
+      "relationship_id": "REL::STEP4A::02621::SERVED_BY::B1-BAS-CTRL-01::LOGIC-VLAN-BAS-OT",
       "type": "served_by",
       "from_asset_id": "B1-BAS-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-BAS-OT",
@@ -417856,7 +417886,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02620::SERVED_BY::B1-AV-CTRL-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02622::SERVED_BY::B1-AV-CTRL-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "B1-AV-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -417868,7 +417898,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02621::SERVED_BY::B1-AV-DSP-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02623::SERVED_BY::B1-AV-DSP-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "B1-AV-DSP-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -417880,7 +417910,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02622::SERVED_BY::B1-LAB-CONSOLE-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02624::SERVED_BY::B1-LAB-CONSOLE-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "B1-LAB-CONSOLE-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -417892,7 +417922,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02623::SERVED_BY::B1-LAB-DASHBOARD-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02625::SERVED_BY::B1-LAB-DASHBOARD-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "B1-LAB-DASHBOARD-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -417904,7 +417934,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02624::SERVED_BY::B1-OPS-OCCUPANCY-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02626::SERVED_BY::B1-OPS-OCCUPANCY-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "B1-OPS-OCCUPANCY-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -417916,7 +417946,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02625::SERVED_BY::B1-OPS-ROUTE-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02627::SERVED_BY::B1-OPS-ROUTE-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "B1-OPS-ROUTE-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -417928,7 +417958,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02626::SERVED_BY::B1-OPS-STATUS-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02628::SERVED_BY::B1-OPS-STATUS-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "B1-OPS-STATUS-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -417940,7 +417970,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02627::SERVED_BY::B1-TELECOM-CONSOLE-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02629::SERVED_BY::B1-TELECOM-CONSOLE-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "B1-TELECOM-CONSOLE-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -417952,7 +417982,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02628::SERVED_BY::F1-NET-WAP-01::LOGIC-VLAN-MGMT",
+      "relationship_id": "REL::STEP4A::02630::SERVED_BY::F1-NET-WAP-01::LOGIC-VLAN-MGMT",
       "type": "served_by",
       "from_asset_id": "F1-NET-WAP-01",
       "to_asset_id": "LOGIC-VLAN-MGMT",
@@ -417964,7 +417994,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02629::SERVED_BY::F1-NET-WAP-02::LOGIC-VLAN-MGMT",
+      "relationship_id": "REL::STEP4A::02631::SERVED_BY::F1-NET-WAP-02::LOGIC-VLAN-MGMT",
       "type": "served_by",
       "from_asset_id": "F1-NET-WAP-02",
       "to_asset_id": "LOGIC-VLAN-MGMT",
@@ -417976,7 +418006,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02630::SERVED_BY::F1-USER-WS-01::LOGIC-VLAN-STAFF",
+      "relationship_id": "REL::STEP4A::02632::SERVED_BY::F1-USER-WS-01::LOGIC-VLAN-STAFF",
       "type": "served_by",
       "from_asset_id": "F1-USER-WS-01",
       "to_asset_id": "LOGIC-VLAN-STAFF",
@@ -417988,7 +418018,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02631::SERVED_BY::F1-USER-WS-02::LOGIC-VLAN-STAFF",
+      "relationship_id": "REL::STEP4A::02633::SERVED_BY::F1-USER-WS-02::LOGIC-VLAN-STAFF",
       "type": "served_by",
       "from_asset_id": "F1-USER-WS-02",
       "to_asset_id": "LOGIC-VLAN-STAFF",
@@ -418000,7 +418030,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02632::SERVED_BY::F1-USER-WS-03::LOGIC-VLAN-STAFF",
+      "relationship_id": "REL::STEP4A::02634::SERVED_BY::F1-USER-WS-03::LOGIC-VLAN-STAFF",
       "type": "served_by",
       "from_asset_id": "F1-USER-WS-03",
       "to_asset_id": "LOGIC-VLAN-STAFF",
@@ -418012,7 +418042,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02633::SERVED_BY::F1-USER-WS-04::LOGIC-VLAN-STAFF",
+      "relationship_id": "REL::STEP4A::02635::SERVED_BY::F1-USER-WS-04::LOGIC-VLAN-STAFF",
       "type": "served_by",
       "from_asset_id": "F1-USER-WS-04",
       "to_asset_id": "LOGIC-VLAN-STAFF",
@@ -418024,7 +418054,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02634::SERVED_BY::F1-VOICE-PHONE-01::LOGIC-VLAN-VOICE",
+      "relationship_id": "REL::STEP4A::02636::SERVED_BY::F1-VOICE-PHONE-01::LOGIC-VLAN-VOICE",
       "type": "served_by",
       "from_asset_id": "F1-VOICE-PHONE-01",
       "to_asset_id": "LOGIC-VLAN-VOICE",
@@ -418036,7 +418066,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02635::SERVED_BY::F1-VOICE-PHONE-02::LOGIC-VLAN-VOICE",
+      "relationship_id": "REL::STEP4A::02637::SERVED_BY::F1-VOICE-PHONE-02::LOGIC-VLAN-VOICE",
       "type": "served_by",
       "from_asset_id": "F1-VOICE-PHONE-02",
       "to_asset_id": "LOGIC-VLAN-VOICE",
@@ -418048,7 +418078,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02636::SERVED_BY::F1-VOICE-PHONE-03::LOGIC-VLAN-VOICE",
+      "relationship_id": "REL::STEP4A::02638::SERVED_BY::F1-VOICE-PHONE-03::LOGIC-VLAN-VOICE",
       "type": "served_by",
       "from_asset_id": "F1-VOICE-PHONE-03",
       "to_asset_id": "LOGIC-VLAN-VOICE",
@@ -418060,7 +418090,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02637::SERVED_BY::F1-PRINT-MFP-01::LOGIC-VLAN-PRINTERS",
+      "relationship_id": "REL::STEP4A::02639::SERVED_BY::F1-PRINT-MFP-01::LOGIC-VLAN-PRINTERS",
       "type": "served_by",
       "from_asset_id": "F1-PRINT-MFP-01",
       "to_asset_id": "LOGIC-VLAN-PRINTERS",
@@ -418072,7 +418102,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02638::SERVED_BY::F1-SEC-CAM-01::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02640::SERVED_BY::F1-SEC-CAM-01::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "F1-SEC-CAM-01",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -418084,7 +418114,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02639::SERVED_BY::F1-SEC-CAM-02::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02641::SERVED_BY::F1-SEC-CAM-02::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "F1-SEC-CAM-02",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -418096,7 +418126,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02640::SERVED_BY::F1-SEC-ACCESS-CTRL-01::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02642::SERVED_BY::F1-SEC-ACCESS-CTRL-01::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "F1-SEC-ACCESS-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -418108,7 +418138,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02641::SERVED_BY::F1-SEC-INTERCOM-01::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02643::SERVED_BY::F1-SEC-INTERCOM-01::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "F1-SEC-INTERCOM-01",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -418120,7 +418150,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02642::SERVED_BY::F1-BAS-CTRL-01::LOGIC-VLAN-BAS-OT",
+      "relationship_id": "REL::STEP4A::02644::SERVED_BY::F1-BAS-CTRL-01::LOGIC-VLAN-BAS-OT",
       "type": "served_by",
       "from_asset_id": "F1-BAS-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-BAS-OT",
@@ -418132,7 +418162,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02643::SERVED_BY::F1-AV-CTRL-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02645::SERVED_BY::F1-AV-CTRL-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F1-AV-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418144,7 +418174,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02644::SERVED_BY::F1-AV-DSP-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02646::SERVED_BY::F1-AV-DSP-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F1-AV-DSP-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418156,7 +418186,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02645::SERVED_BY::F1-AV-CAM-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02647::SERVED_BY::F1-AV-CAM-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F1-AV-CAM-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418168,7 +418198,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02646::SERVED_BY::F1-AV-MIC-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02648::SERVED_BY::F1-AV-MIC-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F1-AV-MIC-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418180,7 +418210,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02647::SERVED_BY::F1-AV-MIC-02::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02649::SERVED_BY::F1-AV-MIC-02::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F1-AV-MIC-02",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418192,7 +418222,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02648::SERVED_BY::F1-DIRECTORY-01::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02650::SERVED_BY::F1-DIRECTORY-01::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F1-DIRECTORY-01",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418204,7 +418234,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02649::SERVED_BY::F1-INTAKE-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02651::SERVED_BY::F1-INTAKE-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F1-INTAKE-DISPLAY-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418216,7 +418246,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02650::SERVED_BY::F1-JOURNEY-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02652::SERVED_BY::F1-JOURNEY-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F1-JOURNEY-DISPLAY-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418228,7 +418258,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02651::SERVED_BY::F1-JOURNEY-DISPLAY-02::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02653::SERVED_BY::F1-JOURNEY-DISPLAY-02::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F1-JOURNEY-DISPLAY-02::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418240,7 +418270,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02652::SERVED_BY::F1-JOURNEY-DISPLAY-03::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02654::SERVED_BY::F1-JOURNEY-DISPLAY-03::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F1-JOURNEY-DISPLAY-03::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418252,7 +418282,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02653::SERVED_BY::F1-JOURNEY-DISPLAY-04::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02655::SERVED_BY::F1-JOURNEY-DISPLAY-04::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F1-JOURNEY-DISPLAY-04::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418264,7 +418294,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02654::SERVED_BY::F1-LOUNGE-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02656::SERVED_BY::F1-LOUNGE-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F1-LOUNGE-DISPLAY-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418276,7 +418306,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02655::SERVED_BY::F1-PASSPORT-KIOSK-01::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02657::SERVED_BY::F1-PASSPORT-KIOSK-01::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F1-PASSPORT-KIOSK-01",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418288,7 +418318,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02656::SERVED_BY::F1-PASSPORT-KIOSK-02::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02658::SERVED_BY::F1-PASSPORT-KIOSK-02::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F1-PASSPORT-KIOSK-02",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418300,7 +418330,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02657::SERVED_BY::F1-PASSPORT-KIOSK-03::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02659::SERVED_BY::F1-PASSPORT-KIOSK-03::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F1-PASSPORT-KIOSK-03",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418312,7 +418342,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02658::SERVED_BY::F1-RECEPTION-MONITOR-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02660::SERVED_BY::F1-RECEPTION-MONITOR-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F1-RECEPTION-MONITOR-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418324,7 +418354,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02659::SERVED_BY::F2-NET-WAP-01::LOGIC-VLAN-MGMT",
+      "relationship_id": "REL::STEP4A::02661::SERVED_BY::F2-NET-WAP-01::LOGIC-VLAN-MGMT",
       "type": "served_by",
       "from_asset_id": "F2-NET-WAP-01",
       "to_asset_id": "LOGIC-VLAN-MGMT",
@@ -418336,7 +418366,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02660::SERVED_BY::F2-NET-WAP-02::LOGIC-VLAN-MGMT",
+      "relationship_id": "REL::STEP4A::02662::SERVED_BY::F2-NET-WAP-02::LOGIC-VLAN-MGMT",
       "type": "served_by",
       "from_asset_id": "F2-NET-WAP-02",
       "to_asset_id": "LOGIC-VLAN-MGMT",
@@ -418348,7 +418378,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02661::SERVED_BY::F2-USER-WS-01::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02663::SERVED_BY::F2-USER-WS-01::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F2-USER-WS-01",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418360,7 +418390,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02662::SERVED_BY::F2-USER-WS-02::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02664::SERVED_BY::F2-USER-WS-02::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F2-USER-WS-02",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418372,7 +418402,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02663::SERVED_BY::F2-VOICE-PHONE-01::LOGIC-VLAN-VOICE",
+      "relationship_id": "REL::STEP4A::02665::SERVED_BY::F2-VOICE-PHONE-01::LOGIC-VLAN-VOICE",
       "type": "served_by",
       "from_asset_id": "F2-VOICE-PHONE-01",
       "to_asset_id": "LOGIC-VLAN-VOICE",
@@ -418384,7 +418414,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02664::SERVED_BY::F2-VOICE-PHONE-02::LOGIC-VLAN-VOICE",
+      "relationship_id": "REL::STEP4A::02666::SERVED_BY::F2-VOICE-PHONE-02::LOGIC-VLAN-VOICE",
       "type": "served_by",
       "from_asset_id": "F2-VOICE-PHONE-02",
       "to_asset_id": "LOGIC-VLAN-VOICE",
@@ -418396,7 +418426,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02665::SERVED_BY::F2-PRINT-MFP-01::LOGIC-VLAN-PRINTERS",
+      "relationship_id": "REL::STEP4A::02667::SERVED_BY::F2-PRINT-MFP-01::LOGIC-VLAN-PRINTERS",
       "type": "served_by",
       "from_asset_id": "F2-PRINT-MFP-01",
       "to_asset_id": "LOGIC-VLAN-PRINTERS",
@@ -418408,7 +418438,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02666::SERVED_BY::F2-SEC-CAM-01::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02668::SERVED_BY::F2-SEC-CAM-01::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "F2-SEC-CAM-01",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -418420,7 +418450,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02667::SERVED_BY::F2-SEC-CAM-02::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02669::SERVED_BY::F2-SEC-CAM-02::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "F2-SEC-CAM-02",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -418432,7 +418462,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02668::SERVED_BY::F2-SEC-ACCESS-CTRL-01::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02670::SERVED_BY::F2-SEC-ACCESS-CTRL-01::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "F2-SEC-ACCESS-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -418444,7 +418474,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02669::SERVED_BY::F2-SEC-INTERCOM-01::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02671::SERVED_BY::F2-SEC-INTERCOM-01::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "F2-SEC-INTERCOM-01",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -418456,7 +418486,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02670::SERVED_BY::F2-BAS-CTRL-01::LOGIC-VLAN-BAS-OT",
+      "relationship_id": "REL::STEP4A::02672::SERVED_BY::F2-BAS-CTRL-01::LOGIC-VLAN-BAS-OT",
       "type": "served_by",
       "from_asset_id": "F2-BAS-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-BAS-OT",
@@ -418468,7 +418498,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02671::SERVED_BY::F2-AV-CTRL-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02673::SERVED_BY::F2-AV-CTRL-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F2-AV-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418480,7 +418510,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02672::SERVED_BY::F2-AV-DSP-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02674::SERVED_BY::F2-AV-DSP-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F2-AV-DSP-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418492,7 +418522,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02673::SERVED_BY::F2-AV-CAM-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02675::SERVED_BY::F2-AV-CAM-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F2-AV-CAM-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418504,7 +418534,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02674::SERVED_BY::F2-AV-CAM-02::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02676::SERVED_BY::F2-AV-CAM-02::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F2-AV-CAM-02",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418516,7 +418546,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02675::SERVED_BY::F2-AV-MIC-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02677::SERVED_BY::F2-AV-MIC-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F2-AV-MIC-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418528,7 +418558,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02676::SERVED_BY::F2-AV-MIC-02::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02678::SERVED_BY::F2-AV-MIC-02::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F2-AV-MIC-02",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418540,7 +418570,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02677::SERVED_BY::F2-AV-MIC-03::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02679::SERVED_BY::F2-AV-MIC-03::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F2-AV-MIC-03",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418552,7 +418582,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02678::SERVED_BY::F2-AV-MIC-04::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02680::SERVED_BY::F2-AV-MIC-04::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F2-AV-MIC-04",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418564,7 +418594,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02679::SERVED_BY::F2-MEMBER-CHECKIN-01::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02681::SERVED_BY::F2-MEMBER-CHECKIN-01::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F2-MEMBER-CHECKIN-01",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418576,7 +418606,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02680::SERVED_BY::F2-TALK-INTERFACE-01::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02682::SERVED_BY::F2-TALK-INTERFACE-01::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F2-TALK-INTERFACE-01",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418588,7 +418618,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02681::SERVED_BY::F3-NET-WAP-01::LOGIC-VLAN-MGMT",
+      "relationship_id": "REL::STEP4A::02683::SERVED_BY::F3-NET-WAP-01::LOGIC-VLAN-MGMT",
       "type": "served_by",
       "from_asset_id": "F3-NET-WAP-01",
       "to_asset_id": "LOGIC-VLAN-MGMT",
@@ -418600,7 +418630,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02682::SERVED_BY::F3-NET-WAP-02::LOGIC-VLAN-MGMT",
+      "relationship_id": "REL::STEP4A::02684::SERVED_BY::F3-NET-WAP-02::LOGIC-VLAN-MGMT",
       "type": "served_by",
       "from_asset_id": "F3-NET-WAP-02",
       "to_asset_id": "LOGIC-VLAN-MGMT",
@@ -418612,7 +418642,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02683::SERVED_BY::F3-USER-WS-01::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02685::SERVED_BY::F3-USER-WS-01::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F3-USER-WS-01",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418624,7 +418654,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02684::SERVED_BY::F3-USER-WS-02::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02686::SERVED_BY::F3-USER-WS-02::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F3-USER-WS-02",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418636,7 +418666,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02685::SERVED_BY::F3-USER-WS-03::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02687::SERVED_BY::F3-USER-WS-03::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F3-USER-WS-03",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418648,7 +418678,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02686::SERVED_BY::F3-USER-WS-04::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02688::SERVED_BY::F3-USER-WS-04::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F3-USER-WS-04",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418660,7 +418690,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02687::SERVED_BY::F3-VOICE-PHONE-01::LOGIC-VLAN-VOICE",
+      "relationship_id": "REL::STEP4A::02689::SERVED_BY::F3-VOICE-PHONE-01::LOGIC-VLAN-VOICE",
       "type": "served_by",
       "from_asset_id": "F3-VOICE-PHONE-01",
       "to_asset_id": "LOGIC-VLAN-VOICE",
@@ -418672,7 +418702,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02688::SERVED_BY::F3-VOICE-PHONE-02::LOGIC-VLAN-VOICE",
+      "relationship_id": "REL::STEP4A::02690::SERVED_BY::F3-VOICE-PHONE-02::LOGIC-VLAN-VOICE",
       "type": "served_by",
       "from_asset_id": "F3-VOICE-PHONE-02",
       "to_asset_id": "LOGIC-VLAN-VOICE",
@@ -418684,7 +418714,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02689::SERVED_BY::F3-PRINT-MFP-01::LOGIC-VLAN-PRINTERS",
+      "relationship_id": "REL::STEP4A::02691::SERVED_BY::F3-PRINT-MFP-01::LOGIC-VLAN-PRINTERS",
       "type": "served_by",
       "from_asset_id": "F3-PRINT-MFP-01",
       "to_asset_id": "LOGIC-VLAN-PRINTERS",
@@ -418696,7 +418726,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02690::SERVED_BY::F3-SEC-CAM-01::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02692::SERVED_BY::F3-SEC-CAM-01::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "F3-SEC-CAM-01",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -418708,7 +418738,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02691::SERVED_BY::F3-SEC-CAM-02::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02693::SERVED_BY::F3-SEC-CAM-02::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "F3-SEC-CAM-02",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -418720,7 +418750,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02692::SERVED_BY::F3-SEC-ACCESS-CTRL-01::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02694::SERVED_BY::F3-SEC-ACCESS-CTRL-01::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "F3-SEC-ACCESS-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -418732,7 +418762,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02693::SERVED_BY::F3-SEC-INTERCOM-01::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02695::SERVED_BY::F3-SEC-INTERCOM-01::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "F3-SEC-INTERCOM-01",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -418744,7 +418774,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02694::SERVED_BY::F3-BAS-CTRL-01::LOGIC-VLAN-BAS-OT",
+      "relationship_id": "REL::STEP4A::02696::SERVED_BY::F3-BAS-CTRL-01::LOGIC-VLAN-BAS-OT",
       "type": "served_by",
       "from_asset_id": "F3-BAS-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-BAS-OT",
@@ -418756,7 +418786,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02695::SERVED_BY::F3-AV-CTRL-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02697::SERVED_BY::F3-AV-CTRL-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F3-AV-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418768,7 +418798,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02696::SERVED_BY::F3-AV-DSP-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02698::SERVED_BY::F3-AV-DSP-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F3-AV-DSP-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418780,7 +418810,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02697::SERVED_BY::F3-AV-CAM-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02699::SERVED_BY::F3-AV-CAM-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F3-AV-CAM-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418792,7 +418822,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02698::SERVED_BY::F3-AV-CAM-02::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02700::SERVED_BY::F3-AV-CAM-02::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F3-AV-CAM-02",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418804,7 +418834,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02699::SERVED_BY::F3-AV-MIC-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02701::SERVED_BY::F3-AV-MIC-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F3-AV-MIC-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418816,7 +418846,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02700::SERVED_BY::F3-AV-MIC-02::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02702::SERVED_BY::F3-AV-MIC-02::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F3-AV-MIC-02",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418828,7 +418858,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02701::SERVED_BY::F3-AV-MIC-03::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02703::SERVED_BY::F3-AV-MIC-03::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F3-AV-MIC-03",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418840,7 +418870,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02702::SERVED_BY::F3-AV-MIC-04::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02704::SERVED_BY::F3-AV-MIC-04::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F3-AV-MIC-04",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418852,7 +418882,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02703::SERVED_BY::F3-INTERVIEW-A-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02705::SERVED_BY::F3-INTERVIEW-A-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F3-INTERVIEW-A-DISPLAY-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418864,7 +418894,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02704::SERVED_BY::F3-INTERVIEW-B-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02706::SERVED_BY::F3-INTERVIEW-B-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F3-INTERVIEW-B-DISPLAY-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -418876,7 +418906,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02705::SERVED_BY::F3-MEMBER-CHECKIN-01::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02707::SERVED_BY::F3-MEMBER-CHECKIN-01::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F3-MEMBER-CHECKIN-01",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418888,7 +418918,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02706::SERVED_BY::F4-NET-WAP-01::LOGIC-VLAN-MGMT",
+      "relationship_id": "REL::STEP4A::02708::SERVED_BY::F4-NET-WAP-01::LOGIC-VLAN-MGMT",
       "type": "served_by",
       "from_asset_id": "F4-NET-WAP-01",
       "to_asset_id": "LOGIC-VLAN-MGMT",
@@ -418900,7 +418930,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02707::SERVED_BY::F4-NET-WAP-02::LOGIC-VLAN-MGMT",
+      "relationship_id": "REL::STEP4A::02709::SERVED_BY::F4-NET-WAP-02::LOGIC-VLAN-MGMT",
       "type": "served_by",
       "from_asset_id": "F4-NET-WAP-02",
       "to_asset_id": "LOGIC-VLAN-MGMT",
@@ -418912,7 +418942,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02708::SERVED_BY::F4-USER-WS-01::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02710::SERVED_BY::F4-USER-WS-01::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F4-USER-WS-01",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418924,7 +418954,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02709::SERVED_BY::F4-USER-WS-02::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02711::SERVED_BY::F4-USER-WS-02::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F4-USER-WS-02",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418936,7 +418966,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02710::SERVED_BY::F4-USER-WS-03::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02712::SERVED_BY::F4-USER-WS-03::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F4-USER-WS-03",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418948,7 +418978,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02711::SERVED_BY::F4-USER-WS-04::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02713::SERVED_BY::F4-USER-WS-04::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F4-USER-WS-04",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418960,7 +418990,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02712::SERVED_BY::F4-USER-WS-05::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02714::SERVED_BY::F4-USER-WS-05::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F4-USER-WS-05",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418972,7 +419002,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02713::SERVED_BY::F4-USER-WS-06::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02715::SERVED_BY::F4-USER-WS-06::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F4-USER-WS-06",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418984,7 +419014,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02714::SERVED_BY::F4-USER-WS-07::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02716::SERVED_BY::F4-USER-WS-07::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F4-USER-WS-07",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -418996,7 +419026,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02715::SERVED_BY::F4-USER-WS-08::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02717::SERVED_BY::F4-USER-WS-08::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F4-USER-WS-08",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -419008,7 +419038,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02716::SERVED_BY::F4-VOICE-PHONE-01::LOGIC-VLAN-VOICE",
+      "relationship_id": "REL::STEP4A::02718::SERVED_BY::F4-VOICE-PHONE-01::LOGIC-VLAN-VOICE",
       "type": "served_by",
       "from_asset_id": "F4-VOICE-PHONE-01",
       "to_asset_id": "LOGIC-VLAN-VOICE",
@@ -419020,7 +419050,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02717::SERVED_BY::F4-VOICE-PHONE-02::LOGIC-VLAN-VOICE",
+      "relationship_id": "REL::STEP4A::02719::SERVED_BY::F4-VOICE-PHONE-02::LOGIC-VLAN-VOICE",
       "type": "served_by",
       "from_asset_id": "F4-VOICE-PHONE-02",
       "to_asset_id": "LOGIC-VLAN-VOICE",
@@ -419032,7 +419062,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02718::SERVED_BY::F4-PRINT-MFP-01::LOGIC-VLAN-PRINTERS",
+      "relationship_id": "REL::STEP4A::02720::SERVED_BY::F4-PRINT-MFP-01::LOGIC-VLAN-PRINTERS",
       "type": "served_by",
       "from_asset_id": "F4-PRINT-MFP-01",
       "to_asset_id": "LOGIC-VLAN-PRINTERS",
@@ -419044,7 +419074,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02719::SERVED_BY::F4-SEC-CAM-01::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02721::SERVED_BY::F4-SEC-CAM-01::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "F4-SEC-CAM-01",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -419056,7 +419086,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02720::SERVED_BY::F4-SEC-CAM-02::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02722::SERVED_BY::F4-SEC-CAM-02::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "F4-SEC-CAM-02",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -419068,7 +419098,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02721::SERVED_BY::F4-SEC-ACCESS-CTRL-01::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02723::SERVED_BY::F4-SEC-ACCESS-CTRL-01::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "F4-SEC-ACCESS-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -419080,7 +419110,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02722::SERVED_BY::F4-SEC-INTERCOM-01::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02724::SERVED_BY::F4-SEC-INTERCOM-01::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "F4-SEC-INTERCOM-01",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -419092,7 +419122,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02723::SERVED_BY::F4-BAS-CTRL-01::LOGIC-VLAN-BAS-OT",
+      "relationship_id": "REL::STEP4A::02725::SERVED_BY::F4-BAS-CTRL-01::LOGIC-VLAN-BAS-OT",
       "type": "served_by",
       "from_asset_id": "F4-BAS-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-BAS-OT",
@@ -419104,7 +419134,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02724::SERVED_BY::F4-AV-CTRL-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02726::SERVED_BY::F4-AV-CTRL-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-AV-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419116,7 +419146,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02725::SERVED_BY::F4-AV-DSP-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02727::SERVED_BY::F4-AV-DSP-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-AV-DSP-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419128,7 +419158,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02726::SERVED_BY::F4-AV-CAM-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02728::SERVED_BY::F4-AV-CAM-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-AV-CAM-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419140,7 +419170,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02727::SERVED_BY::F4-AV-CAM-02::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02729::SERVED_BY::F4-AV-CAM-02::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-AV-CAM-02",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419152,7 +419182,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02728::SERVED_BY::F4-AV-CAM-03::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02730::SERVED_BY::F4-AV-CAM-03::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-AV-CAM-03",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419164,7 +419194,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02729::SERVED_BY::F4-AV-CAM-04::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02731::SERVED_BY::F4-AV-CAM-04::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-AV-CAM-04",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419176,7 +419206,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02730::SERVED_BY::F4-AV-MIC-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02732::SERVED_BY::F4-AV-MIC-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-AV-MIC-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419188,7 +419218,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02731::SERVED_BY::F4-AV-MIC-02::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02733::SERVED_BY::F4-AV-MIC-02::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-AV-MIC-02",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419200,7 +419230,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02732::SERVED_BY::F4-AV-MIC-03::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02734::SERVED_BY::F4-AV-MIC-03::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-AV-MIC-03",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419212,7 +419242,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02733::SERVED_BY::F4-AV-MIC-04::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02735::SERVED_BY::F4-AV-MIC-04::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-AV-MIC-04",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419224,7 +419254,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02734::SERVED_BY::F4-AV-MIC-05::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02736::SERVED_BY::F4-AV-MIC-05::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-AV-MIC-05",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419236,7 +419266,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02735::SERVED_BY::F4-AV-MIC-06::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02737::SERVED_BY::F4-AV-MIC-06::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-AV-MIC-06",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419248,7 +419278,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02736::SERVED_BY::F4-AV-MIC-07::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02738::SERVED_BY::F4-AV-MIC-07::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-AV-MIC-07",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419260,7 +419290,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02737::SERVED_BY::F4-AV-MIC-08::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02739::SERVED_BY::F4-AV-MIC-08::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-AV-MIC-08",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419272,7 +419302,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02738::SERVED_BY::F4-EDIT-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02740::SERVED_BY::F4-EDIT-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-EDIT-DISPLAY-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419284,7 +419314,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02739::SERVED_BY::F4-FLOOR-CONTROL-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02741::SERVED_BY::F4-FLOOR-CONTROL-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-FLOOR-CONTROL-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419296,7 +419326,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02740::SERVED_BY::F4-RECORDING-MONITOR-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02742::SERVED_BY::F4-RECORDING-MONITOR-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F4-RECORDING-MONITOR-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419308,7 +419338,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02741::SERVED_BY::F5-NET-WAP-01::LOGIC-VLAN-MGMT",
+      "relationship_id": "REL::STEP4A::02743::SERVED_BY::F5-NET-WAP-01::LOGIC-VLAN-MGMT",
       "type": "served_by",
       "from_asset_id": "F5-NET-WAP-01",
       "to_asset_id": "LOGIC-VLAN-MGMT",
@@ -419320,7 +419350,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02742::SERVED_BY::F5-NET-WAP-02::LOGIC-VLAN-MGMT",
+      "relationship_id": "REL::STEP4A::02744::SERVED_BY::F5-NET-WAP-02::LOGIC-VLAN-MGMT",
       "type": "served_by",
       "from_asset_id": "F5-NET-WAP-02",
       "to_asset_id": "LOGIC-VLAN-MGMT",
@@ -419332,7 +419362,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02743::SERVED_BY::F5-USER-WS-01::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02745::SERVED_BY::F5-USER-WS-01::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F5-USER-WS-01",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -419344,7 +419374,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02744::SERVED_BY::F5-USER-WS-02::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02746::SERVED_BY::F5-USER-WS-02::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F5-USER-WS-02",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -419356,7 +419386,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02745::SERVED_BY::F5-USER-WS-03::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02747::SERVED_BY::F5-USER-WS-03::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F5-USER-WS-03",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -419368,7 +419398,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02746::SERVED_BY::F5-USER-WS-04::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02748::SERVED_BY::F5-USER-WS-04::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F5-USER-WS-04",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -419380,7 +419410,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02747::SERVED_BY::F5-USER-WS-05::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02749::SERVED_BY::F5-USER-WS-05::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F5-USER-WS-05",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -419392,7 +419422,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02748::SERVED_BY::F5-USER-WS-06::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02750::SERVED_BY::F5-USER-WS-06::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F5-USER-WS-06",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -419404,7 +419434,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02749::SERVED_BY::F5-USER-WS-07::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02751::SERVED_BY::F5-USER-WS-07::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F5-USER-WS-07",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -419416,7 +419446,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02750::SERVED_BY::F5-USER-WS-08::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02752::SERVED_BY::F5-USER-WS-08::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F5-USER-WS-08",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -419428,7 +419458,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02751::SERVED_BY::F5-VOICE-PHONE-01::LOGIC-VLAN-VOICE",
+      "relationship_id": "REL::STEP4A::02753::SERVED_BY::F5-VOICE-PHONE-01::LOGIC-VLAN-VOICE",
       "type": "served_by",
       "from_asset_id": "F5-VOICE-PHONE-01",
       "to_asset_id": "LOGIC-VLAN-VOICE",
@@ -419440,7 +419470,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02752::SERVED_BY::F5-VOICE-PHONE-02::LOGIC-VLAN-VOICE",
+      "relationship_id": "REL::STEP4A::02754::SERVED_BY::F5-VOICE-PHONE-02::LOGIC-VLAN-VOICE",
       "type": "served_by",
       "from_asset_id": "F5-VOICE-PHONE-02",
       "to_asset_id": "LOGIC-VLAN-VOICE",
@@ -419452,7 +419482,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02753::SERVED_BY::F5-PRINT-MFP-01::LOGIC-VLAN-PRINTERS",
+      "relationship_id": "REL::STEP4A::02755::SERVED_BY::F5-PRINT-MFP-01::LOGIC-VLAN-PRINTERS",
       "type": "served_by",
       "from_asset_id": "F5-PRINT-MFP-01",
       "to_asset_id": "LOGIC-VLAN-PRINTERS",
@@ -419464,7 +419494,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02754::SERVED_BY::F5-SEC-CAM-01::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02756::SERVED_BY::F5-SEC-CAM-01::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "F5-SEC-CAM-01",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -419476,7 +419506,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02755::SERVED_BY::F5-SEC-CAM-02::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02757::SERVED_BY::F5-SEC-CAM-02::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "F5-SEC-CAM-02",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -419488,7 +419518,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02756::SERVED_BY::F5-SEC-ACCESS-CTRL-01::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02758::SERVED_BY::F5-SEC-ACCESS-CTRL-01::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "F5-SEC-ACCESS-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -419500,7 +419530,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02757::SERVED_BY::F5-SEC-INTERCOM-01::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02759::SERVED_BY::F5-SEC-INTERCOM-01::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "F5-SEC-INTERCOM-01",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -419512,7 +419542,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02758::SERVED_BY::F5-BAS-CTRL-01::LOGIC-VLAN-BAS-OT",
+      "relationship_id": "REL::STEP4A::02760::SERVED_BY::F5-BAS-CTRL-01::LOGIC-VLAN-BAS-OT",
       "type": "served_by",
       "from_asset_id": "F5-BAS-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-BAS-OT",
@@ -419524,7 +419554,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02759::SERVED_BY::F5-AV-CTRL-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02761::SERVED_BY::F5-AV-CTRL-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F5-AV-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419536,7 +419566,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02760::SERVED_BY::F5-AV-DSP-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02762::SERVED_BY::F5-AV-DSP-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F5-AV-DSP-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419548,7 +419578,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02761::SERVED_BY::F5-AV-CAM-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02763::SERVED_BY::F5-AV-CAM-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F5-AV-CAM-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419560,7 +419590,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02762::SERVED_BY::F5-AV-CAM-02::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02764::SERVED_BY::F5-AV-CAM-02::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F5-AV-CAM-02",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419572,7 +419602,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02763::SERVED_BY::F5-AV-MIC-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02765::SERVED_BY::F5-AV-MIC-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F5-AV-MIC-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419584,7 +419614,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02764::SERVED_BY::F5-AV-MIC-02::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02766::SERVED_BY::F5-AV-MIC-02::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F5-AV-MIC-02",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419596,7 +419626,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02765::SERVED_BY::F5-AV-MIC-03::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02767::SERVED_BY::F5-AV-MIC-03::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F5-AV-MIC-03",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419608,7 +419638,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02766::SERVED_BY::F5-AV-MIC-04::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02768::SERVED_BY::F5-AV-MIC-04::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F5-AV-MIC-04",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419620,7 +419650,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02767::SERVED_BY::F5-ARCHIVE-SEARCH-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02769::SERVED_BY::F5-ARCHIVE-SEARCH-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F5-ARCHIVE-SEARCH-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419632,7 +419662,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02768::SERVED_BY::F5-NAVIGATOR-01::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02770::SERVED_BY::F5-NAVIGATOR-01::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F5-NAVIGATOR-01",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -419644,7 +419674,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02769::SERVED_BY::F5-PUB-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02771::SERVED_BY::F5-PUB-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F5-PUB-DISPLAY-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419656,7 +419686,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02770::SERVED_BY::F5-PUB-WORKSTATION-01::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02772::SERVED_BY::F5-PUB-WORKSTATION-01::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F5-PUB-WORKSTATION-01",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -419668,7 +419698,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02771::SERVED_BY::F5-SOURCE-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02773::SERVED_BY::F5-SOURCE-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F5-SOURCE-DISPLAY-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419680,7 +419710,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02772::SERVED_BY::F6-NET-WAP-01::LOGIC-VLAN-MGMT",
+      "relationship_id": "REL::STEP4A::02774::SERVED_BY::F6-NET-WAP-01::LOGIC-VLAN-MGMT",
       "type": "served_by",
       "from_asset_id": "F6-NET-WAP-01",
       "to_asset_id": "LOGIC-VLAN-MGMT",
@@ -419692,7 +419722,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02773::SERVED_BY::F6-NET-WAP-02::LOGIC-VLAN-MGMT",
+      "relationship_id": "REL::STEP4A::02775::SERVED_BY::F6-NET-WAP-02::LOGIC-VLAN-MGMT",
       "type": "served_by",
       "from_asset_id": "F6-NET-WAP-02",
       "to_asset_id": "LOGIC-VLAN-MGMT",
@@ -419704,7 +419734,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02774::SERVED_BY::F6-USER-WS-01::LOGIC-VLAN-STAFF",
+      "relationship_id": "REL::STEP4A::02776::SERVED_BY::F6-USER-WS-01::LOGIC-VLAN-STAFF",
       "type": "served_by",
       "from_asset_id": "F6-USER-WS-01",
       "to_asset_id": "LOGIC-VLAN-STAFF",
@@ -419716,7 +419746,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02775::SERVED_BY::F6-USER-WS-02::LOGIC-VLAN-STAFF",
+      "relationship_id": "REL::STEP4A::02777::SERVED_BY::F6-USER-WS-02::LOGIC-VLAN-STAFF",
       "type": "served_by",
       "from_asset_id": "F6-USER-WS-02",
       "to_asset_id": "LOGIC-VLAN-STAFF",
@@ -419728,7 +419758,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02776::SERVED_BY::F6-USER-WS-03::LOGIC-VLAN-STAFF",
+      "relationship_id": "REL::STEP4A::02778::SERVED_BY::F6-USER-WS-03::LOGIC-VLAN-STAFF",
       "type": "served_by",
       "from_asset_id": "F6-USER-WS-03",
       "to_asset_id": "LOGIC-VLAN-STAFF",
@@ -419740,7 +419770,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02777::SERVED_BY::F6-USER-WS-04::LOGIC-VLAN-STAFF",
+      "relationship_id": "REL::STEP4A::02779::SERVED_BY::F6-USER-WS-04::LOGIC-VLAN-STAFF",
       "type": "served_by",
       "from_asset_id": "F6-USER-WS-04",
       "to_asset_id": "LOGIC-VLAN-STAFF",
@@ -419752,7 +419782,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02778::SERVED_BY::F6-USER-WS-05::LOGIC-VLAN-STAFF",
+      "relationship_id": "REL::STEP4A::02780::SERVED_BY::F6-USER-WS-05::LOGIC-VLAN-STAFF",
       "type": "served_by",
       "from_asset_id": "F6-USER-WS-05",
       "to_asset_id": "LOGIC-VLAN-STAFF",
@@ -419764,7 +419794,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02779::SERVED_BY::F6-USER-WS-06::LOGIC-VLAN-STAFF",
+      "relationship_id": "REL::STEP4A::02781::SERVED_BY::F6-USER-WS-06::LOGIC-VLAN-STAFF",
       "type": "served_by",
       "from_asset_id": "F6-USER-WS-06",
       "to_asset_id": "LOGIC-VLAN-STAFF",
@@ -419776,7 +419806,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02780::SERVED_BY::F6-VOICE-PHONE-01::LOGIC-VLAN-VOICE",
+      "relationship_id": "REL::STEP4A::02782::SERVED_BY::F6-VOICE-PHONE-01::LOGIC-VLAN-VOICE",
       "type": "served_by",
       "from_asset_id": "F6-VOICE-PHONE-01",
       "to_asset_id": "LOGIC-VLAN-VOICE",
@@ -419788,7 +419818,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02781::SERVED_BY::F6-VOICE-PHONE-02::LOGIC-VLAN-VOICE",
+      "relationship_id": "REL::STEP4A::02783::SERVED_BY::F6-VOICE-PHONE-02::LOGIC-VLAN-VOICE",
       "type": "served_by",
       "from_asset_id": "F6-VOICE-PHONE-02",
       "to_asset_id": "LOGIC-VLAN-VOICE",
@@ -419800,7 +419830,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02782::SERVED_BY::F6-VOICE-PHONE-03::LOGIC-VLAN-VOICE",
+      "relationship_id": "REL::STEP4A::02784::SERVED_BY::F6-VOICE-PHONE-03::LOGIC-VLAN-VOICE",
       "type": "served_by",
       "from_asset_id": "F6-VOICE-PHONE-03",
       "to_asset_id": "LOGIC-VLAN-VOICE",
@@ -419812,7 +419842,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02783::SERVED_BY::F6-PRINT-MFP-01::LOGIC-VLAN-PRINTERS",
+      "relationship_id": "REL::STEP4A::02785::SERVED_BY::F6-PRINT-MFP-01::LOGIC-VLAN-PRINTERS",
       "type": "served_by",
       "from_asset_id": "F6-PRINT-MFP-01",
       "to_asset_id": "LOGIC-VLAN-PRINTERS",
@@ -419824,7 +419854,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02784::SERVED_BY::F6-SEC-CAM-01::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02786::SERVED_BY::F6-SEC-CAM-01::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "F6-SEC-CAM-01",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -419836,7 +419866,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02785::SERVED_BY::F6-SEC-CAM-02::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02787::SERVED_BY::F6-SEC-CAM-02::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "F6-SEC-CAM-02",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -419848,7 +419878,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02786::SERVED_BY::F6-SEC-ACCESS-CTRL-01::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02788::SERVED_BY::F6-SEC-ACCESS-CTRL-01::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "F6-SEC-ACCESS-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -419860,7 +419890,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02787::SERVED_BY::F6-SEC-INTERCOM-01::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02789::SERVED_BY::F6-SEC-INTERCOM-01::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "F6-SEC-INTERCOM-01",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -419872,7 +419902,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02788::SERVED_BY::F6-BAS-CTRL-01::LOGIC-VLAN-BAS-OT",
+      "relationship_id": "REL::STEP4A::02790::SERVED_BY::F6-BAS-CTRL-01::LOGIC-VLAN-BAS-OT",
       "type": "served_by",
       "from_asset_id": "F6-BAS-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-BAS-OT",
@@ -419884,7 +419914,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02789::SERVED_BY::F6-AV-CTRL-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02791::SERVED_BY::F6-AV-CTRL-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F6-AV-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419896,7 +419926,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02790::SERVED_BY::F6-AV-DSP-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02792::SERVED_BY::F6-AV-DSP-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F6-AV-DSP-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419908,7 +419938,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02791::SERVED_BY::F6-AV-CAM-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02793::SERVED_BY::F6-AV-CAM-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F6-AV-CAM-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419920,7 +419950,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02792::SERVED_BY::F6-AV-CAM-02::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02794::SERVED_BY::F6-AV-CAM-02::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F6-AV-CAM-02",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419932,7 +419962,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02793::SERVED_BY::F6-AV-MIC-01::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02795::SERVED_BY::F6-AV-MIC-01::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F6-AV-MIC-01",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419944,7 +419974,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02794::SERVED_BY::F6-AV-MIC-02::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02796::SERVED_BY::F6-AV-MIC-02::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F6-AV-MIC-02",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419956,7 +419986,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02795::SERVED_BY::F6-AV-MIC-03::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02797::SERVED_BY::F6-AV-MIC-03::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F6-AV-MIC-03",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419968,7 +419998,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02796::SERVED_BY::F6-AV-MIC-04::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02798::SERVED_BY::F6-AV-MIC-04::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F6-AV-MIC-04",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -419980,7 +420010,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02797::SERVED_BY::L7-NET-WAP-01::LOGIC-VLAN-MGMT",
+      "relationship_id": "REL::STEP4A::02799::SERVED_BY::L7-NET-WAP-01::LOGIC-VLAN-MGMT",
       "type": "served_by",
       "from_asset_id": "L7-NET-WAP-01",
       "to_asset_id": "LOGIC-VLAN-MGMT",
@@ -419992,7 +420022,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02798::SERVED_BY::L7-SEC-CAM-01::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02800::SERVED_BY::L7-SEC-CAM-01::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "L7-SEC-CAM-01",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -420004,7 +420034,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02799::SERVED_BY::L7-SEC-CAM-02::LOGIC-VLAN-CCTV",
+      "relationship_id": "REL::STEP4A::02801::SERVED_BY::L7-SEC-CAM-02::LOGIC-VLAN-CCTV",
       "type": "served_by",
       "from_asset_id": "L7-SEC-CAM-02",
       "to_asset_id": "LOGIC-VLAN-CCTV",
@@ -420016,7 +420046,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02800::SERVED_BY::L7-SEC-ACCESS-CTRL-01::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02802::SERVED_BY::L7-SEC-ACCESS-CTRL-01::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "L7-SEC-ACCESS-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -420028,7 +420058,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02801::SERVED_BY::L7-SEC-INTERCOM-01::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02803::SERVED_BY::L7-SEC-INTERCOM-01::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "L7-SEC-INTERCOM-01",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -420040,7 +420070,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02802::SERVED_BY::L7-SEC-INTERCOM-02::LOGIC-VLAN-ACCESS",
+      "relationship_id": "REL::STEP4A::02804::SERVED_BY::L7-SEC-INTERCOM-02::LOGIC-VLAN-ACCESS",
       "type": "served_by",
       "from_asset_id": "L7-SEC-INTERCOM-02",
       "to_asset_id": "LOGIC-VLAN-ACCESS",
@@ -420052,7 +420082,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02803::SERVED_BY::L7-BAS-CTRL-01::LOGIC-VLAN-BAS-OT",
+      "relationship_id": "REL::STEP4A::02805::SERVED_BY::L7-BAS-CTRL-01::LOGIC-VLAN-BAS-OT",
       "type": "served_by",
       "from_asset_id": "L7-BAS-CTRL-01",
       "to_asset_id": "LOGIC-VLAN-BAS-OT",
@@ -420064,7 +420094,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02804::SERVED_BY::F6-BRIEFING-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02806::SERVED_BY::F6-BRIEFING-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F6-BRIEFING-DISPLAY-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -420076,7 +420106,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02805::SERVED_BY::F6-HALO-GLOBE-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02807::SERVED_BY::F6-HALO-GLOBE-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F6-HALO-GLOBE-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -420088,7 +420118,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02806::SERVED_BY::F6-ROOF-TRANSITION-01::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02808::SERVED_BY::F6-ROOF-TRANSITION-01::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F6-ROOF-TRANSITION-01",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -420100,7 +420130,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02807::SERVED_BY::F6-STRATEGY-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02809::SERVED_BY::F6-STRATEGY-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F6-STRATEGY-DISPLAY-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -420112,7 +420142,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02808::SERVED_BY::F7-ECOSYSTEM-BEACON-01::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02810::SERVED_BY::F7-ECOSYSTEM-BEACON-01::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F7-ECOSYSTEM-BEACON-01",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -420124,7 +420154,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02809::SERVED_BY::F7-ECOSYSTEM-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
+      "relationship_id": "REL::STEP4A::02811::SERVED_BY::F7-ECOSYSTEM-DISPLAY-01::AV-DECODER::LOGIC-VLAN-AV",
       "type": "served_by",
       "from_asset_id": "F7-ECOSYSTEM-DISPLAY-01::AV-DECODER",
       "to_asset_id": "LOGIC-VLAN-AV",
@@ -420136,7 +420166,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02810::SERVED_BY::F7-LIGHTNING-RODS-01-I001::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02812::SERVED_BY::F7-LIGHTNING-RODS-01-I001::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F7-LIGHTNING-RODS-01-I001",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -420148,7 +420178,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02811::SERVED_BY::F7-LIGHTNING-RODS-01-I002::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02813::SERVED_BY::F7-LIGHTNING-RODS-01-I002::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F7-LIGHTNING-RODS-01-I002",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -420160,7 +420190,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02812::SERVED_BY::F7-LIGHTNING-RODS-01-I003::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02814::SERVED_BY::F7-LIGHTNING-RODS-01-I003::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F7-LIGHTNING-RODS-01-I003",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -420172,7 +420202,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02813::SERVED_BY::F7-LIGHTNING-RODS-01-I004::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02815::SERVED_BY::F7-LIGHTNING-RODS-01-I004::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F7-LIGHTNING-RODS-01-I004",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -420184,7 +420214,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02814::SERVED_BY::F7-RETURN-HOME-01::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02816::SERVED_BY::F7-RETURN-HOME-01::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F7-RETURN-HOME-01",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -420196,7 +420226,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02815::SERVED_BY::F7-ROUTE-ACCESS-STATE-01::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02817::SERVED_BY::F7-ROUTE-ACCESS-STATE-01::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F7-ROUTE-ACCESS-STATE-01",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -420208,7 +420238,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02816::SERVED_BY::F7-UPRISE-WORLD-PORTAL-01::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02818::SERVED_BY::F7-UPRISE-WORLD-PORTAL-01::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "F7-UPRISE-WORLD-PORTAL-01",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -420220,7 +420250,7 @@
       "notes": "Design-intent network segmentation"
     },
     {
-      "relationship_id": "REL::STEP4A::02817::SERVED_BY::LOGIC-SSID-EU-MEMBER::LOGIC-VLAN-LAB",
+      "relationship_id": "REL::STEP4A::02819::SERVED_BY::LOGIC-SSID-EU-MEMBER::LOGIC-VLAN-LAB",
       "type": "served_by",
       "from_asset_id": "LOGIC-SSID-EU-MEMBER",
       "to_asset_id": "LOGIC-VLAN-LAB",
@@ -420232,7 +420262,7 @@
       "notes": null
     },
     {
-      "relationship_id": "REL::STEP4A::02818::SERVED_BY::LOGIC-SSID-EU-STAFF::LOGIC-VLAN-STAFF",
+      "relationship_id": "REL::STEP4A::02820::SERVED_BY::LOGIC-SSID-EU-STAFF::LOGIC-VLAN-STAFF",
       "type": "served_by",
       "from_asset_id": "LOGIC-SSID-EU-STAFF",
       "to_asset_id": "LOGIC-VLAN-STAFF",
@@ -420244,7 +420274,7 @@
       "notes": null
     },
     {
-      "relationship_id": "REL::STEP4A::02819::SERVED_BY::LOGIC-SSID-EU-GUEST::LOGIC-VLAN-GUEST",
+      "relationship_id": "REL::STEP4A::02821::SERVED_BY::LOGIC-SSID-EU-GUEST::LOGIC-VLAN-GUEST",
       "type": "served_by",
       "from_asset_id": "LOGIC-SSID-EU-GUEST",
       "to_asset_id": "LOGIC-VLAN-GUEST",
@@ -420353,10 +420383,10 @@
     },
     "step4b": {
       "new_assets": 1243,
-      "new_relationships": 1724,
-      "physical_connections": 1786,
-      "routed_connections": 1786,
-      "port_complete_connections": 1786,
+      "new_relationships": 1726,
+      "physical_connections": 1788,
+      "routed_connections": 1788,
+      "port_complete_connections": 1788,
       "wireless_links": 110,
       "lab_scenarios": 51,
       "overlay_glb": "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-electronics-fabric-v1.glb",

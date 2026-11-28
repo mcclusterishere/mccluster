@@ -3,10 +3,10 @@
   "status": "step4b-physical-installation-fabric",
   "registry_assets_total": 2262,
   "step4b_new_assets": 1243,
-  "step4b_new_relationships": 1724,
-  "physical_connections_total": 1786,
-  "routed_connections_total": 1786,
-  "port_complete_connections_total": 1786,
+  "step4b_new_relationships": 1726,
+  "physical_connections_total": 1788,
+  "routed_connections_total": 1788,
+  "port_complete_connections_total": 1788,
   "data_jacks_total": 245,
   "receptacles_total": 223,
   "electrical_panelboards_total": 14,
@@ -43,8 +43,12 @@
   "step4c_componentized_fire_alarm_read_only_gateway_total": 1,
   "wireless_links_total": 110,
   "step4d_device_census": {
+    "power_gap_feeders": [
+      "B1-ELEC-UPS-01-I001",
+      "B1-ELEC-UPS-01-I002"
+    ],
     "assets_added": 379,
-    "connections_added": 456,
+    "connections_added": 458,
     "doors_with_hardware": 27,
     "door_devices": {
       "B1-LOCK-INNER-DOOR-01": {
@@ -454,7 +458,7 @@
   "cable_type_counts": {
     "10G-DAC": 20,
     "120VAC-BRANCH": 223,
-    "208Y120V-FEEDER": 14,
+    "208Y120V-FEEDER": 16,
     "24VDC-CLASS2": 48,
     "ALARM-BUS-22-4": 16,
     "ALARM-SIREN-18-2": 8,
@@ -484,7 +488,7 @@
     "life_safety": 42,
     "local_equipment": 1088,
     "power_branch": 223,
-    "power_feeder": 14,
+    "power_feeder": 16,
     "telecommunications": 301
   },
   "new_assets_by_level": {
@@ -591,8 +595,8 @@
   "overlay_glb_bytes": 12432680,
   "overlay_glb_sha256": "797ec46913e749902a526d43e4a51e45b4bc0ad63ad78b732bb72f89e87f2f8f",
   "census_glb": "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-electronics-census-v2.glb",
-  "census_glb_bytes": 4200444,
-  "census_glb_sha256": "0b201f3e9224e3c7e410c23301af467981970550221067ee1358d2f9e8337972",
+  "census_glb_bytes": 4221180,
+  "census_glb_sha256": "ea5bb67a3cd2093c657bb72f575961efc1d4596efec324b08b04005b9821c064",
   "checks_total": 86,
   "checks_passed": 86,
   "checks_failed": 0,
@@ -641,7 +645,7 @@
     {
       "name": "all modeled physical connections have deterministic route geometry",
       "passed": true,
-      "detail": "1786/1786"
+      "detail": "1788/1788"
     },
     {
       "name": "all non-root physical connection endpoints resolve deterministic positions",
@@ -651,7 +655,7 @@
     {
       "name": "all modeled physical connections have endpoint port identifiers",
       "passed": true,
-      "detail": "1786/1786"
+      "detail": "1788/1788"
     },
     {
       "name": "all modeled routes expose pathway and length metadata",

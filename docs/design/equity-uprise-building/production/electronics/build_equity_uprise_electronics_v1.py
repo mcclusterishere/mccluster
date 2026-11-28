@@ -1249,7 +1249,19 @@ for a in step4d_assets:
     wireless_links.append({"wireless_link_id":f"RF::STEP4D::{a['asset_id']}","client_asset_id":a["asset_id"],"access_point_id":aps[0],
                            "ssid":ssid,"medium":"WIFI-6E-RF","also":["CELLULAR-RF"] if t=="smartphone" else [],"status":"design_intent"})
 
+# --- close power gaps: a power source with outgoing distribution but no input of its own (the B1 central UPS feeds the
+# MDF rack PDUs but had no feeder) gets a dedicated critical-power feeder from the emergency riser.
+POWER_OUT={"IEC-POWER","120VAC-BRANCH","208Y120V-FEEDER","NEMA5-15-POWER-CORD"}
+power_gap_feeders=[]
+for aid in sorted({c["from_asset_id"] for c in connections if c["cable_type"] in POWER_OUT}):
+    if aid in ("ELEC-NORMAL","ELEC-EMERGENCY") or asset_type(aid)=="electrical_panel": continue
+    if any(c["to_asset_id"]==aid and (c["cable_type"] in POWER_OUT or c.get("power_transport")=="PoE") for c in connections): continue
+    conn4d("ELEC-EMERGENCY",aid,"208Y120V-FEEDER","power",["AC distribution"],None,"AC-IN",None,
+           {"distribution_role":"ups_input_feeder","engineering_required":True,"step4d_power_gap_closure":True})
+    power_gap_feeders.append(aid)
+
 STEP4D_SUMMARY={
+    "power_gap_feeders":power_gap_feeders,
     "assets_added":len(step4d_assets),
     "connections_added":connection_counter_4d,
     "doors_with_hardware":len(door_devices),
