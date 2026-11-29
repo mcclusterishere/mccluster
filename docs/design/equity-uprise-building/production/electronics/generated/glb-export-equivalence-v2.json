@@ -2,11 +2,11 @@
   "schema_version": "1.0.0",
   "status": "verified_same_export_equivalence_not_visual_approval",
   "passed": true,
-  "before_bytes": 13294264,
-  "after_bytes": 12432680,
+  "before_bytes": 13294260,
+  "after_bytes": 12432676,
   "saved_bytes": 861584,
-  "before_sha256": "f9d469f513eb9c7718360ab3bfecb781bdc5d0c0d2426de9a7e2501a7e18eb13",
-  "after_sha256": "797ec46913e749902a526d43e4a51e45b4bc0ad63ad78b732bb72f89e87f2f8f",
+  "before_sha256": "c875cb62b51bc166f14c31e46821d38f03b6f2e1e54777e360cb84ddc69c7a2b",
+  "after_sha256": "3e2d5e23db2a31467b4e43f7cf546c5cbb27d1ccdefa4752be64dee130f13bda",
   "removed_optional_fields": {
     "empty_mesh_extras": 19054,
     "generated_cable_mesh_names": 19054,
@@ -18,13 +18,13 @@
   "manufacturer_mesh_records_sha256": "3d202fb002b3d4ca5591c6b8939b50641deb13b84a24df49338a0aa3741354e8",
   "nodes_sha256": "3543760e7d361181d5ae93db676bb5de16cfcf98841d01280877726a39bd2440",
   "binary_chunk_sha256": [
-    "0f6fcf36b127368c015eee385a5f9de9185d659be194dcd89b64e8c901b86aa0"
+    "372256566adc93d25899a3db222bb8d35798aa0b0e765e3aa96b3ce89515d9d3"
   ],
-  "non_mesh_json_sha256": "994602b5681b49b2496d9d31de394de624713bfcb7c9fc549b6a11e78c9e9361",
-  "cleaned_json_sha256": "68ddf5a5a460bf3bae51a79bb18ad65a8ffff6a46f30b04633215e7e39b42123",
+  "non_mesh_json_sha256": "10ebcae96d68a223096d7b9d259f7fcf89524826b99dfe6c83457d20b79f5ccf",
+  "cleaned_json_sha256": "40d40fdc56614cc4541f9b467dc4024b9c8b12d1aadf68d98b79df5decbd1d55",
   "preserved": "Every node name and transform, mesh index and primitive, populated mesh extra, manufacturer name/metadata, accessor, buffer view, material, scene and all non-JSON chunk bytes. No geometry or numeric value is simplified.",
   "size_budget_bytes": 12500000,
   "size_budget_passed": true,
-  "base64_payload_bytes": 16576908,
-  "base64_headroom_below_16_mib_bytes": 200308
+  "base64_payload_bytes": 16576904,
+  "base64_headroom_below_16_mib_bytes": 200312
 }

@@ -1,0 +1,1761 @@
+{
+ "build_id": "eu-hq-prim3-mv-sets-1",
+ "blender": "4.2.0",
+ "source_blend": {
+  "file": "EU_HQ_Interiors_v2.blend",
+  "sha256": "7b5373c60fd2f79d170dc5995bfeacd5b506e1d61e40afa5b5220aa0b5af1802"
+ },
+ "scene_plan": {
+  "file": "docs/music/prim3/prim3-music-video-scenes.v1.json",
+  "sha256": "617f8e4ff4966a9d41a67d28df20c0d5c46a398d8246bec7e6eb5dd052d7baf0"
+ },
+ "prop_register": {
+  "file": "prim3-mv-prop-register-v1.json",
+  "sha256": "eb67c614e25f8655f9f8e08d738a1e9a1caa7cd0fc6dab17474ed6685a81ca2e"
+ },
+ "props": {
+  "prop-sdr-halfduplex-6ghz": {
+   "measured_mm_wdh": [
+    124.0,
+    93.1,
+    20.6
+   ],
+   "register_mm_wdh": [
+    124.0,
+    93.1,
+    20.6
+   ],
+   "basis": "inferred: case footprint from the class's 120 x 75 mm board; depth includes the three front SMA jacks and the rear USB",
+   "mount": "desk",
+   "faces": 674
+  },
+  "prop-sma-whip-antenna": {
+   "measured_mm_wdh": [
+    11.0,
+    11.0,
+    200.0
+   ],
+   "register_mm_wdh": [
+    11.0,
+    11.0,
+    200.0
+   ],
+   "basis": "inferred: collapsed telescoping whip length",
+   "mount": "desk",
+   "faces": 70
+  },
+  "prop-wifi-audit-appliance": {
+   "measured_mm_wdh": [
+    140.0,
+    100.1,
+    206.0
+   ],
+   "register_mm_wdh": [
+    140.0,
+    100.1,
+    206.0
+   ],
+   "basis": "inferred: body and whip lengths proportioned from the class",
+   "mount": "desk",
+   "faces": 760
+  },
+  "prop-rfid-research-tool": {
+   "measured_mm_wdh": [
+    54.0,
+    87.5,
+    16.2
+   ],
+   "register_mm_wdh": [
+    54.0,
+    87.5,
+    16.2
+   ],
+   "basis": "standard: ISO/IEC 7810 ID-1 card footprint 54 x 85.6 mm (case 86 mm) plus the USB-C jack",
+   "mount": "desk",
+   "faces": 780
+  },
+  "prop-usb-keystroke-injector": {
+   "measured_mm_wdh": [
+    18.0,
+    58.0,
+    9.0
+   ],
+   "register_mm_wdh": [
+    18.0,
+    58.0,
+    9.0
+   ],
+   "basis": "standard: USB-A plug 12 x 4.5 mm (USB 2.0 spec); shell inferred",
+   "mount": "desk",
+   "faces": 482
+  },
+  "prop-rf-shield-enclosure": {
+   "measured_mm_wdh": [
+    428.0,
+    332.0,
+    200.0
+   ],
+   "register_mm_wdh": [
+    428.0,
+    332.0,
+    200.0
+   ],
+   "basis": "inferred: body 420 x 300 x 200 mm class, plus latches and feedthroughs",
+   "mount": "desk",
+   "faces": 552
+  },
+  "prop-nas-5bay-desktop": {
+   "measured_mm_wdh": [
+    199.0,
+    229.7,
+    166.0
+   ],
+   "register_mm_wdh": [
+    199.0,
+    229.7,
+    166.0
+   ],
+   "basis": "published: 199 W x 223 D x 166 H mm body for the class; depth includes sled fronts and rear fans/ports",
+   "mount": "desk",
+   "faces": 1212
+  },
+  "prop-hdd-35-open": {
+   "measured_mm_wdh": [
+    101.6,
+    147.0,
+    24.9
+   ],
+   "register_mm_wdh": [
+    101.6,
+    147.0,
+    24.9
+   ],
+   "basis": "standard: SFF-8301 3.5 in form factor 101.6 x 147 x 26.1 mm closed; 24.9 mm with the cover off",
+   "mount": "desk",
+   "faces": 512
+  },
+  "prop-smart-meter-form2s": {
+   "measured_mm_wdh": [
+    240.0,
+    180.0,
+    340.0
+   ],
+   "register_mm_wdh": [
+    240.0,
+    180.0,
+    340.0
+   ],
+   "basis": "standard: ANSI C12.10 socket meter cover about 175 mm dia; socket box 240 x 340 x 40 mm inferred",
+   "mount": "wall",
+   "faces": 434
+  },
+  "prop-a19-smart-bulb": {
+   "measured_mm_wdh": [
+    60.0,
+    60.0,
+    112.0
+   ],
+   "register_mm_wdh": [
+    60.0,
+    60.0,
+    112.0
+   ],
+   "basis": "standard: ANSI C78.20 A19 (60.3 mm max dia, about 112 mm overall); E26 base",
+   "mount": "desk",
+   "faces": 209
+  },
+  "prop-smartwatch": {
+   "measured_mm_wdh": [
+    39.0,
+    230.0,
+    14.2
+   ],
+   "register_mm_wdh": [
+    39.0,
+    230.0,
+    14.2
+   ],
+   "basis": "inferred: 46 x 39 x 10.7 mm case class; band 230 mm flat",
+   "mount": "desk",
+   "faces": 946
+  },
+  "prop-smartphone": {
+   "measured_mm_wdh": [
+    71.5,
+    147.0,
+    8.4
+   ],
+   "register_mm_wdh": [
+    71.5,
+    147.0,
+    8.4
+   ],
+   "basis": "inferred: 147 x 71.5 x 8.25 mm class body plus cover glass",
+   "mount": "desk",
+   "faces": 888
+  },
+  "prop-sub250-quadcopter": {
+   "measured_mm_wdh": [
+    359.2,
+    201.5,
+    96.5
+   ],
+   "register_mm_wdh": [
+    373.0,
+    null,
+    101.0
+   ],
+   "basis": "published: 298 x 373 x 101 mm is the rotor-disc envelope; the static props in the mesh sweep less, so length is not asserted",
+   "mount": "desk",
+   "faces": 1450
+  },
+  "prop-cable-teaching-board": {
+   "measured_mm_wdh": [
+    1220.0,
+    30.0,
+    610.0
+   ],
+   "register_mm_wdh": [
+    1220.0,
+    30.0,
+    610.0
+   ],
+   "basis": "standard: 4 x 2 ft (1220 x 610 mm) panel; cable ODs per TIA-568 / SCTE / IEC typicals; colours per TIA-598 (fibre) and PC 99 (PS/2, VGA, audio)",
+   "mount": "wall",
+   "faces": 1148
+  },
+  "prop-phone-repair-kiosk": {
+   "measured_mm_wdh": [
+    1850.0,
+    935.0,
+    2390.0
+   ],
+   "register_mm_wdh": [
+    1850.0,
+    935.0,
+    2390.0
+   ],
+   "basis": "inferred: 6 x 3 ft cart, 42 in (1067 mm) bar-height counter (ADA 902/904 counters are separate), canopy at 90 in",
+   "mount": "floor",
+   "faces": 850
+  },
+  "prop-open-rack-frame-b1": {
+   "measured_mm_wdh": [
+    670.0,
+    916.0,
+    2286.0
+   ],
+   "register_mm_wdh": [
+    670.0,
+    914.0,
+    2286.0
+   ],
+   "basis": "standard: EIA-310 rail hole pattern (1U = 44.45 mm); footprint and height are the canonical B1 model's rack blocks (2.2 x 3.0 x 7.5 ft), kept so nothing moves",
+   "mount": "floor",
+   "faces": 3779
+  }
+ },
+ "b1_open_racks": [
+  {
+   "replaces": "B1-TELECOM-RACKS-01::0::frame",
+   "centre_ft": [
+    35.0,
+    26.0
+   ],
+   "base_ft": -13.4
+  },
+  {
+   "replaces": "B1-TELECOM-RACKS-01::1::frame",
+   "centre_ft": [
+    39.0,
+    26.0
+   ],
+   "base_ft": -13.4
+  },
+  {
+   "replaces": "B1-TELECOM-RACKS-01::2::frame",
+   "centre_ft": [
+    43.0,
+    26.0
+   ],
+   "base_ft": -13.4
+  },
+  {
+   "replaces": "B1-TELECOM-RACKS-01::3::frame",
+   "centre_ft": [
+    47.0,
+    26.0
+   ],
+   "base_ft": -13.4
+  }
+ ],
+ "b1_practical_lights": {
+  "fixture_emitters": 18,
+  "room_panels": 11
+ },
+ "placements": [
+  {
+   "object": "PRIM3_prop-sdr-halfduplex-6ghz_B1_01",
+   "prop": "prop-sdr-halfduplex-6ghz",
+   "floor": "B1",
+   "x_ft": 34.0,
+   "y_ft": 44.2,
+   "yaw_deg": 0,
+   "scenes": [
+    "MV01",
+    "MV13"
+   ],
+   "note": "lab table, red-team kit",
+   "support": "B1-LAB-TABLE-01::table_rect",
+   "support_aff_ft": 2.417
+  },
+  {
+   "object": "PRIM3_prop-sma-whip-antenna_B1_01",
+   "prop": "prop-sma-whip-antenna",
+   "floor": "B1",
+   "x_ft": 34.0,
+   "y_ft": 44.85,
+   "yaw_deg": 0,
+   "scenes": [
+    "MV01"
+   ],
+   "note": "upright on the SDR's antenna port side",
+   "support": "B1-LAB-TABLE-01::table_rect",
+   "support_aff_ft": 2.417
+  },
+  {
+   "object": "PRIM3_prop-wifi-audit-appliance_B1_01",
+   "prop": "prop-wifi-audit-appliance",
+   "floor": "B1",
+   "x_ft": 37.6,
+   "y_ft": 43.6,
+   "yaw_deg": 15,
+   "scenes": [
+    "MV01",
+    "MV12"
+   ],
+   "note": "lab table",
+   "support": "B1-LAB-TABLE-01::table_rect",
+   "support_aff_ft": 2.417
+  },
+  {
+   "object": "PRIM3_prop-rf-shield-enclosure_B1_01",
+   "prop": "prop-rf-shield-enclosure",
+   "floor": "B1",
+   "x_ft": 40.0,
+   "y_ft": 45.0,
+   "yaw_deg": -10,
+   "scenes": [
+    "MV01"
+   ],
+   "note": "lab table, lid closed",
+   "support": "B1-LAB-TABLE-01::table_rect",
+   "support_aff_ft": 2.417
+  },
+  {
+   "object": "PRIM3_prop-usb-keystroke-injector_B1_01",
+   "prop": "prop-usb-keystroke-injector",
+   "floor": "B1",
+   "x_ft": 32.2,
+   "y_ft": 43.5,
+   "yaw_deg": 30,
+   "scenes": [
+    "MV06"
+   ],
+   "note": "lab table, confiscated",
+   "support": "B1-LAB-TABLE-01::table_rect",
+   "support_aff_ft": 2.417
+  },
+  {
+   "object": "PRIM3_prop-smartphone_B1_01",
+   "prop": "prop-smartphone",
+   "floor": "B1",
+   "x_ft": 31.0,
+   "y_ft": 43.0,
+   "yaw_deg": 70,
+   "scenes": [
+    "MV12"
+   ],
+   "note": "lab table",
+   "support": "B1-LAB-TABLE-01::table_rect",
+   "support_aff_ft": 2.417
+  },
+  {
+   "object": "PRIM3_prop-nas-5bay-desktop_B1_01",
+   "prop": "prop-nas-5bay-desktop",
+   "floor": "B1",
+   "x_ft": 39.0,
+   "y_ft": 26.6,
+   "yaw_deg": 180,
+   "scenes": [
+    "MV11"
+   ],
+   "note": "telecom rack 1 shelf, front north",
+   "support": "B1-TELECOM-RACKS-01::1::shelf2",
+   "support_aff_ft": 4.07
+  },
+  {
+   "object": "PRIM3_prop-hdd-35-open_B1_01",
+   "prop": "prop-hdd-35-open",
+   "floor": "B1",
+   "x_ft": 38.7,
+   "y_ft": 26.4,
+   "yaw_deg": 200,
+   "scenes": [
+    "MV10"
+   ],
+   "note": "telecom rack 1 lower shelf",
+   "support": "B1-TELECOM-RACKS-01::1::shelf1",
+   "support_aff_ft": 2.395
+  },
+  {
+   "object": "PRIM3_prop-cable-teaching-board_B1_01",
+   "prop": "prop-cable-teaching-board",
+   "floor": "B1",
+   "x_ft": 44.5,
+   "y_ft": 33.65,
+   "yaw_deg": 0,
+   "scenes": [
+    "MV13"
+   ],
+   "note": "telecom room north wall",
+   "support": "wall",
+   "centre_aff_ft": 4.5
+  },
+  {
+   "object": "PRIM3_prop-smart-meter-form2s_B1_01",
+   "prop": "prop-smart-meter-form2s",
+   "floor": "B1",
+   "x_ft": 4.3,
+   "y_ft": 31.65,
+   "yaw_deg": 180,
+   "scenes": [
+    "MV09"
+   ],
+   "note": "on the firmware bench, upright",
+   "support": "B1-WORKSHOP-BENCH-01::workbench",
+   "support_aff_ft": 3.0
+  },
+  {
+   "object": "PRIM3_prop-a19-smart-bulb_B1_01",
+   "prop": "prop-a19-smart-bulb",
+   "floor": "B1",
+   "x_ft": 8.2,
+   "y_ft": 31.7,
+   "yaw_deg": 0,
+   "scenes": [
+    "MV09"
+   ],
+   "note": "firmware bench",
+   "support": "B1-WORKSHOP-BENCH-01::workbench",
+   "support_aff_ft": 3.0
+  },
+  {
+   "object": "PRIM3_prop-smartwatch_B1_01",
+   "prop": "prop-smartwatch",
+   "floor": "B1",
+   "x_ft": 10.0,
+   "y_ft": 31.7,
+   "yaw_deg": 25,
+   "scenes": [
+    "MV09"
+   ],
+   "note": "firmware bench",
+   "support": "B1-WORKSHOP-BENCH-01::workbench",
+   "support_aff_ft": 3.0
+  },
+  {
+   "object": "PRIM3_prop-hdd-35-open_B1_02",
+   "prop": "prop-hdd-35-open",
+   "floor": "B1",
+   "x_ft": 11.8,
+   "y_ft": 31.6,
+   "yaw_deg": 80,
+   "scenes": [
+    "MV11"
+   ],
+   "note": "firmware bench, pulled RAID 6 drive",
+   "support": "B1-WORKSHOP-BENCH-01::workbench",
+   "support_aff_ft": 3.0
+  },
+  {
+   "object": "PRIM3_prop-hdd-35-open_B1_03",
+   "prop": "prop-hdd-35-open",
+   "floor": "B1",
+   "x_ft": 12.4,
+   "y_ft": 31.2,
+   "yaw_deg": 95,
+   "scenes": [
+    "MV11"
+   ],
+   "note": "firmware bench, second pulled drive",
+   "support": "B1-WORKSHOP-BENCH-01::workbench",
+   "support_aff_ft": 3.0
+  },
+  {
+   "object": "PRIM3_prop-rfid-research-tool_1_01",
+   "prop": "prop-rfid-research-tool",
+   "floor": 1,
+   "x_ft": 37.6,
+   "y_ft": 45.6,
+   "yaw_deg": 10,
+   "scenes": [
+    "MV06"
+   ],
+   "note": "reception counter",
+   "support": "KIT_RECEPTION_COUNTER_mesh",
+   "support_aff_ft": 3.5
+  },
+  {
+   "object": "PRIM3_prop-smartphone_1_02",
+   "prop": "prop-smartphone",
+   "floor": 1,
+   "x_ft": 34.5,
+   "y_ft": 45.4,
+   "yaw_deg": -20,
+   "scenes": [
+    "MV01",
+    "MV10"
+   ],
+   "note": "reception counter, visitor's phone",
+   "support": "KIT_RECEPTION_COUNTER_mesh",
+   "support_aff_ft": 3.5
+  },
+  {
+   "object": "PRIM3_prop-smartphone_2_03",
+   "prop": "prop-smartphone",
+   "floor": 2,
+   "x_ft": 35.0,
+   "y_ft": 38.0,
+   "yaw_deg": 35,
+   "scenes": [
+    "MV01",
+    "MV04"
+   ],
+   "note": "forum table",
+   "support": "KIT_FORUM_TABLE_mesh",
+   "support_aff_ft": 2.5
+  },
+  {
+   "object": "PRIM3_prop-smartwatch_2_02",
+   "prop": "prop-smartwatch",
+   "floor": 2,
+   "x_ft": 36.6,
+   "y_ft": 38.3,
+   "yaw_deg": -15,
+   "scenes": [
+    "MV01"
+   ],
+   "note": "forum table",
+   "support": "KIT_FORUM_TABLE_mesh",
+   "support_aff_ft": 2.5
+  },
+  {
+   "object": "PRIM3_prop-sub250-quadcopter_3_01",
+   "prop": "prop-sub250-quadcopter",
+   "floor": 3,
+   "x_ft": 45.0,
+   "y_ft": 47.0,
+   "yaw_deg": 20,
+   "scenes": [
+    "MV04"
+   ],
+   "note": "Aya's antistatic mat",
+   "support": "KIT_TECH_BENCH_mesh",
+   "support_aff_ft": 3.02
+  },
+  {
+   "object": "PRIM3_prop-smartphone_6_04",
+   "prop": "prop-smartphone",
+   "floor": 6,
+   "x_ft": 34.2,
+   "y_ft": 40.4,
+   "yaw_deg": 10,
+   "scenes": [
+    "MV06"
+   ],
+   "note": "command table, MFA prompt",
+   "support": "KIT_COMMAND_TABLE_mesh",
+   "support_aff_ft": 2.5
+  },
+  {
+   "object": "PRIM3_prop-sub250-quadcopter_EXT_02",
+   "prop": "prop-sub250-quadcopter",
+   "floor": "exterior",
+   "x_ft": 30.0,
+   "y_ft": -7.0,
+   "z_ft": 34.5,
+   "yaw_deg": 160,
+   "scenes": [
+    "MV04"
+   ],
+   "note": "hovering outside the F3 south glass"
+  },
+  {
+   "object": "PRIM3_prop-phone-repair-kiosk_EXT_01",
+   "prop": "prop-phone-repair-kiosk",
+   "floor": "exterior",
+   "x_ft": 110.0,
+   "y_ft": 36.0,
+   "z_ft": 0.0,
+   "yaw_deg": 0,
+   "scenes": [
+    "MV12"
+   ],
+   "note": "CITY STAGING: HQ Waterfront kiosk (place in the city runtime)"
+  },
+  {
+   "object": "PRIM3_prop-smartphone_EXT_05",
+   "prop": "prop-smartphone",
+   "floor": "exterior",
+   "x_ft": 110.0,
+   "y_ft": 35.6,
+   "z_ft": 3.5137561679790026,
+   "yaw_deg": 30,
+   "scenes": [
+    "MV12"
+   ],
+   "note": "CITY STAGING: on the kiosk's service mat"
+  },
+  {
+   "object": "PRIM3_prop-usb-keystroke-injector_EXT_02",
+   "prop": "prop-usb-keystroke-injector",
+   "floor": "exterior",
+   "x_ft": 120.0,
+   "y_ft": 36.0,
+   "z_ft": 0.0,
+   "yaw_deg": 40,
+   "scenes": [
+    "MV06"
+   ],
+   "note": "CITY STAGING: dropped in the garage"
+  },
+  {
+   "object": "PRIM3_prop-smart-meter-form2s_EXT_02",
+   "prop": "prop-smart-meter-form2s",
+   "floor": "exterior",
+   "x_ft": 130.0,
+   "y_ft": 36.0,
+   "z_ft": 5.0,
+   "yaw_deg": 0,
+   "scenes": [
+    "MV09"
+   ],
+   "note": "CITY STAGING: Northside house side wall"
+  },
+  {
+   "object": "PRIM3_prop-a19-smart-bulb_EXT_02",
+   "prop": "prop-a19-smart-bulb",
+   "floor": "exterior",
+   "x_ft": 132.0,
+   "y_ft": 36.0,
+   "z_ft": 0.0,
+   "yaw_deg": 0,
+   "scenes": [
+    "MV09"
+   ],
+   "note": "CITY STAGING: porch light"
+  }
+ ],
+ "services": {
+  "glb": "equity-uprise-building-services-core-v2.glb",
+  "sha256": "290982cd89da5ec994adfb871dcfbf6331a664c418e56162ec5e24835d200dd0",
+  "objects": 921,
+  "in_set": 809,
+  "superseded_by_vendor_electronics": [
+   "SVC-B1-SOURCE::DATA-STRUCTURED::RACK-1",
+   "SVC-B1-SOURCE::DATA-STRUCTURED::RACK-2",
+   "SVC-B1-SOURCE::DATA-STRUCTURED::RACK-3",
+   "SVC-B1-SOURCE::DATA-STRUCTURED::RACK-4",
+   "SVC-F1-DEVICE::DATA-STRUCTURED::DATA-RACK",
+   "SVC-F1-DEVICE::ELEC-NORMAL::FLOOR-BOX-1",
+   "SVC-F1-DEVICE::ELEC-NORMAL::FLOOR-BOX-2",
+   "SVC-F1-DEVICE::ELEC-NORMAL::PANEL",
+   "SVC-F1-DEVICE::ELEC-NORMAL::RECEPTACLE-1",
+   "SVC-F1-DEVICE::ELEC-NORMAL::RECEPTACLE-2",
+   "SVC-F1-DEVICE::ELEC-NORMAL::RECEPTACLE-3",
+   "SVC-F1-DEVICE::ELEC-NORMAL::RECEPTACLE-4",
+   "SVC-F1-DEVICE::FIRE-ALARM::DETECTOR-1",
+   "SVC-F1-DEVICE::FIRE-ALARM::DETECTOR-2",
+   "SVC-F1-DEVICE::FIRE-ALARM::DETECTOR-3",
+   "SVC-F1-DEVICE::FIRE-ALARM::DETECTOR-4",
+   "SVC-F1-DEVICE::FIRE-ALARM::STROBE-1",
+   "SVC-F1-DEVICE::FIRE-ALARM::STROBE-2",
+   "SVC-F1-DEVICE::SECURITY-ACCESS::ACCESS-READER",
+   "SVC-F1-DEVICE::SECURITY-ACCESS::CAMERA-1",
+   "SVC-F1-DEVICE::SECURITY-ACCESS::CAMERA-2",
+   "SVC-F1-DEVICE::SECURITY-ACCESS::INTERCOM",
+   "SVC-F2-DEVICE::DATA-STRUCTURED::DATA-RACK",
+   "SVC-F2-DEVICE::ELEC-NORMAL::FLOOR-BOX-1",
+   "SVC-F2-DEVICE::ELEC-NORMAL::FLOOR-BOX-2",
+   "SVC-F2-DEVICE::ELEC-NORMAL::PANEL",
+   "SVC-F2-DEVICE::ELEC-NORMAL::RECEPTACLE-1",
+   "SVC-F2-DEVICE::ELEC-NORMAL::RECEPTACLE-2",
+   "SVC-F2-DEVICE::ELEC-NORMAL::RECEPTACLE-3",
+   "SVC-F2-DEVICE::ELEC-NORMAL::RECEPTACLE-4",
+   "SVC-F2-DEVICE::FIRE-ALARM::DETECTOR-1",
+   "SVC-F2-DEVICE::FIRE-ALARM::DETECTOR-2",
+   "SVC-F2-DEVICE::FIRE-ALARM::DETECTOR-3",
+   "SVC-F2-DEVICE::FIRE-ALARM::DETECTOR-4",
+   "SVC-F2-DEVICE::FIRE-ALARM::STROBE-1",
+   "SVC-F2-DEVICE::FIRE-ALARM::STROBE-2",
+   "SVC-F2-DEVICE::SECURITY-ACCESS::ACCESS-READER",
+   "SVC-F2-DEVICE::SECURITY-ACCESS::CAMERA-1",
+   "SVC-F2-DEVICE::SECURITY-ACCESS::CAMERA-2",
+   "SVC-F2-DEVICE::SECURITY-ACCESS::INTERCOM",
+   "SVC-F3-DEVICE::DATA-STRUCTURED::DATA-RACK",
+   "SVC-F3-DEVICE::ELEC-NORMAL::FLOOR-BOX-1",
+   "SVC-F3-DEVICE::ELEC-NORMAL::FLOOR-BOX-2",
+   "SVC-F3-DEVICE::ELEC-NORMAL::PANEL",
+   "SVC-F3-DEVICE::ELEC-NORMAL::RECEPTACLE-1",
+   "SVC-F3-DEVICE::ELEC-NORMAL::RECEPTACLE-2",
+   "SVC-F3-DEVICE::ELEC-NORMAL::RECEPTACLE-3",
+   "SVC-F3-DEVICE::ELEC-NORMAL::RECEPTACLE-4",
+   "SVC-F3-DEVICE::FIRE-ALARM::DETECTOR-1",
+   "SVC-F3-DEVICE::FIRE-ALARM::DETECTOR-2",
+   "SVC-F3-DEVICE::FIRE-ALARM::DETECTOR-3",
+   "SVC-F3-DEVICE::FIRE-ALARM::DETECTOR-4",
+   "SVC-F3-DEVICE::FIRE-ALARM::STROBE-1",
+   "SVC-F3-DEVICE::FIRE-ALARM::STROBE-2",
+   "SVC-F3-DEVICE::SECURITY-ACCESS::ACCESS-READER",
+   "SVC-F3-DEVICE::SECURITY-ACCESS::CAMERA-1",
+   "SVC-F3-DEVICE::SECURITY-ACCESS::CAMERA-2",
+   "SVC-F3-DEVICE::SECURITY-ACCESS::INTERCOM",
+   "SVC-F4-DEVICE::DATA-STRUCTURED::DATA-RACK",
+   "SVC-F4-DEVICE::ELEC-NORMAL::FLOOR-BOX-1",
+   "SVC-F4-DEVICE::ELEC-NORMAL::FLOOR-BOX-2",
+   "SVC-F4-DEVICE::ELEC-NORMAL::PANEL",
+   "SVC-F4-DEVICE::ELEC-NORMAL::RECEPTACLE-1",
+   "SVC-F4-DEVICE::ELEC-NORMAL::RECEPTACLE-2",
+   "SVC-F4-DEVICE::ELEC-NORMAL::RECEPTACLE-3",
+   "SVC-F4-DEVICE::ELEC-NORMAL::RECEPTACLE-4",
+   "SVC-F4-DEVICE::FIRE-ALARM::DETECTOR-1",
+   "SVC-F4-DEVICE::FIRE-ALARM::DETECTOR-2",
+   "SVC-F4-DEVICE::FIRE-ALARM::DETECTOR-3",
+   "SVC-F4-DEVICE::FIRE-ALARM::DETECTOR-4",
+   "SVC-F4-DEVICE::FIRE-ALARM::STROBE-1",
+   "SVC-F4-DEVICE::FIRE-ALARM::STROBE-2",
+   "SVC-F4-DEVICE::SECURITY-ACCESS::ACCESS-READER",
+   "SVC-F4-DEVICE::SECURITY-ACCESS::CAMERA-1",
+   "SVC-F4-DEVICE::SECURITY-ACCESS::CAMERA-2",
+   "SVC-F4-DEVICE::SECURITY-ACCESS::INTERCOM",
+   "SVC-F5-DEVICE::DATA-STRUCTURED::DATA-RACK",
+   "SVC-F5-DEVICE::ELEC-NORMAL::FLOOR-BOX-1",
+   "SVC-F5-DEVICE::ELEC-NORMAL::FLOOR-BOX-2",
+   "SVC-F5-DEVICE::ELEC-NORMAL::PANEL",
+   "SVC-F5-DEVICE::ELEC-NORMAL::RECEPTACLE-1",
+   "SVC-F5-DEVICE::ELEC-NORMAL::RECEPTACLE-2",
+   "SVC-F5-DEVICE::ELEC-NORMAL::RECEPTACLE-3",
+   "SVC-F5-DEVICE::ELEC-NORMAL::RECEPTACLE-4",
+   "SVC-F5-DEVICE::FIRE-ALARM::DETECTOR-1",
+   "SVC-F5-DEVICE::FIRE-ALARM::DETECTOR-2",
+   "SVC-F5-DEVICE::FIRE-ALARM::DETECTOR-3",
+   "SVC-F5-DEVICE::FIRE-ALARM::DETECTOR-4",
+   "SVC-F5-DEVICE::FIRE-ALARM::STROBE-1",
+   "SVC-F5-DEVICE::FIRE-ALARM::STROBE-2",
+   "SVC-F5-DEVICE::SECURITY-ACCESS::ACCESS-READER",
+   "SVC-F5-DEVICE::SECURITY-ACCESS::CAMERA-1",
+   "SVC-F5-DEVICE::SECURITY-ACCESS::CAMERA-2",
+   "SVC-F5-DEVICE::SECURITY-ACCESS::INTERCOM",
+   "SVC-F6-DEVICE::DATA-STRUCTURED::DATA-RACK",
+   "SVC-F6-DEVICE::ELEC-NORMAL::FLOOR-BOX-1",
+   "SVC-F6-DEVICE::ELEC-NORMAL::FLOOR-BOX-2",
+   "SVC-F6-DEVICE::ELEC-NORMAL::PANEL",
+   "SVC-F6-DEVICE::ELEC-NORMAL::RECEPTACLE-1",
+   "SVC-F6-DEVICE::ELEC-NORMAL::RECEPTACLE-2",
+   "SVC-F6-DEVICE::ELEC-NORMAL::RECEPTACLE-3",
+   "SVC-F6-DEVICE::ELEC-NORMAL::RECEPTACLE-4",
+   "SVC-F6-DEVICE::FIRE-ALARM::DETECTOR-1",
+   "SVC-F6-DEVICE::FIRE-ALARM::DETECTOR-2",
+   "SVC-F6-DEVICE::FIRE-ALARM::DETECTOR-3",
+   "SVC-F6-DEVICE::FIRE-ALARM::DETECTOR-4",
+   "SVC-F6-DEVICE::FIRE-ALARM::STROBE-1",
+   "SVC-F6-DEVICE::FIRE-ALARM::STROBE-2",
+   "SVC-F6-DEVICE::SECURITY-ACCESS::ACCESS-READER",
+   "SVC-F6-DEVICE::SECURITY-ACCESS::CAMERA-1",
+   "SVC-F6-DEVICE::SECURITY-ACCESS::CAMERA-2",
+   "SVC-F6-DEVICE::SECURITY-ACCESS::INTERCOM"
+  ],
+  "meshes_by_material": {
+   "SVC-BAS-CONTROLS": 62,
+   "SVC-DATA-STRUCTURED": 103,
+   "SVC-ELEC-EMERGENCY": 58,
+   "SVC-ELEC-NORMAL": 77,
+   "SVC-FIRE-PROTECTION": 74,
+   "SVC-HVAC-AIR": 106,
+   "SVC-SANITARY-VENT": 49,
+   "SVC-STORM-DRAINAGE": 49,
+   "SVC-WATER-DOMESTIC": 57,
+   "SVC-AV-MEDIA": 29,
+   "SVC-FIRE-ALARM": 28,
+   "SVC-LIGHTING-CONTROLS": 41,
+   "SVC-SECURITY-ACCESS": 30,
+   "SVC-SERVICE-HOUSEKEEPING": 29,
+   "SVC-LIGHTNING-PROTECTION": 8,
+   "SVC-SEPARATION": 9
+  },
+  "finished_materials": {
+   "SVC-AV-MEDIA": "plastic",
+   "SVC-BAS-CONTROLS": "plastic",
+   "SVC-DATA-STRUCTURED": "metal",
+   "SVC-ELEC-EMERGENCY": "paint",
+   "SVC-ELEC-NORMAL": "metal",
+   "SVC-FIRE-ALARM": "plastic",
+   "SVC-FIRE-PROTECTION": "pipe_steel",
+   "SVC-HVAC-AIR": "metal",
+   "SVC-LIGHTING-CONTROLS": "plastic",
+   "SVC-LIGHTNING-PROTECTION": "copper",
+   "SVC-SANITARY-VENT": "pipe_steel",
+   "SVC-SECURITY-ACCESS": "plastic",
+   "SVC-SEPARATION": "paint",
+   "SVC-SERVICE-HOUSEKEEPING": "paint",
+   "SVC-STORM-DRAINAGE": "pipe_steel",
+   "SVC-WATER-DOMESTIC": "copper"
+  }
+ },
+ "code_heights": [
+  {
+   "object": "F01_EL_F1-BAS-ENV-01",
+   "device": "F1-BAS-ENV-01",
+   "key": "siemens-qmx3-p74",
+   "floor": 1,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F01_EL_F1-BAS-ENV-02",
+   "device": "F1-BAS-ENV-02",
+   "key": "siemens-qmx3-p74",
+   "floor": 1,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F01_EL_F1-BAS-ENV-03",
+   "device": "F1-BAS-ENV-03",
+   "key": "siemens-qmx3-p74",
+   "floor": 1,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F01_EL_F1-BAS-ENV-04",
+   "device": "F1-BAS-ENV-04",
+   "key": "siemens-qmx3-p74",
+   "floor": 1,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F01_EL_F1-FIRE-STROBE-01",
+   "device": "F1-FIRE-STROBE-01",
+   "key": "system-sensor-l-series-sps-wall",
+   "floor": 1,
+   "from_aff_ft": 8.5,
+   "to_aff_ft": 7.5,
+   "slid_along_wall_ft": -0.25,
+   "rule": "NFPA 72 (2019) 18.5.5.1: wall-mounted visible appliance, entire lens 80-96 in AFF; 90 in centre"
+  },
+  {
+   "object": "F01_EL_F1-FIRE-STROBE-02",
+   "device": "F1-FIRE-STROBE-02",
+   "key": "system-sensor-l-series-sps-wall",
+   "floor": 1,
+   "from_aff_ft": 8.008,
+   "to_aff_ft": 7.5,
+   "slid_along_wall_ft": 0.0,
+   "rule": "NFPA 72 (2019) 18.5.5.1: wall-mounted visible appliance, entire lens 80-96 in AFF; 90 in centre"
+  },
+  {
+   "object": "F01_EL_F1-SEC-READER-01",
+   "device": "F1-SEC-READER-01",
+   "key": "hid-signo-40",
+   "floor": 1,
+   "from_aff_ft": 4.0,
+   "to_aff_ft": 3.5,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: operable parts at or below 48 in AFF; 42 in centreline (common access-control practice)"
+  },
+  {
+   "object": "F02_EL_F2-BAS-ENV-01",
+   "device": "F2-BAS-ENV-01",
+   "key": "siemens-qmx3-p74",
+   "floor": 2,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F02_EL_F2-BAS-ENV-02",
+   "device": "F2-BAS-ENV-02",
+   "key": "siemens-qmx3-p74",
+   "floor": 2,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F02_EL_F2-BAS-ENV-03",
+   "device": "F2-BAS-ENV-03",
+   "key": "siemens-qmx3-p74",
+   "floor": 2,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F02_EL_F2-BAS-ENV-04",
+   "device": "F2-BAS-ENV-04",
+   "key": "siemens-qmx3-p74",
+   "floor": 2,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F02_EL_F2-FIRE-STROBE-01",
+   "device": "F2-FIRE-STROBE-01",
+   "key": "system-sensor-l-series-sps-wall",
+   "floor": 2,
+   "from_aff_ft": 8.008,
+   "to_aff_ft": 7.5,
+   "slid_along_wall_ft": 0.167,
+   "rule": "NFPA 72 (2019) 18.5.5.1: wall-mounted visible appliance, entire lens 80-96 in AFF; 90 in centre"
+  },
+  {
+   "object": "F02_EL_F2-FIRE-STROBE-02",
+   "device": "F2-FIRE-STROBE-02",
+   "key": "system-sensor-l-series-sps-wall",
+   "floor": 2,
+   "from_aff_ft": 8.008,
+   "to_aff_ft": 7.5,
+   "slid_along_wall_ft": 0.167,
+   "rule": "NFPA 72 (2019) 18.5.5.1: wall-mounted visible appliance, entire lens 80-96 in AFF; 90 in centre"
+  },
+  {
+   "object": "F02_EL_F2-SEC-READER-01",
+   "device": "F2-SEC-READER-01",
+   "key": "hid-signo-40",
+   "floor": 2,
+   "from_aff_ft": 4.0,
+   "to_aff_ft": 3.5,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: operable parts at or below 48 in AFF; 42 in centreline (common access-control practice)"
+  },
+  {
+   "object": "F03_EL_F3-BAS-ENV-01",
+   "device": "F3-BAS-ENV-01",
+   "key": "siemens-qmx3-p74",
+   "floor": 3,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F03_EL_F3-BAS-ENV-02",
+   "device": "F3-BAS-ENV-02",
+   "key": "siemens-qmx3-p74",
+   "floor": 3,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F03_EL_F3-BAS-ENV-03",
+   "device": "F3-BAS-ENV-03",
+   "key": "siemens-qmx3-p74",
+   "floor": 3,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F03_EL_F3-BAS-ENV-04",
+   "device": "F3-BAS-ENV-04",
+   "key": "siemens-qmx3-p74",
+   "floor": 3,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F03_EL_F3-FIRE-STROBE-01",
+   "device": "F3-FIRE-STROBE-01",
+   "key": "system-sensor-l-series-sps-wall",
+   "floor": 3,
+   "from_aff_ft": 8.5,
+   "to_aff_ft": 7.5,
+   "slid_along_wall_ft": -0.5,
+   "rule": "NFPA 72 (2019) 18.5.5.1: wall-mounted visible appliance, entire lens 80-96 in AFF; 90 in centre"
+  },
+  {
+   "object": "F03_EL_F3-FIRE-STROBE-02",
+   "device": "F3-FIRE-STROBE-02",
+   "key": "system-sensor-l-series-sps-wall",
+   "floor": 3,
+   "from_aff_ft": 8.5,
+   "to_aff_ft": 7.5,
+   "slid_along_wall_ft": -0.5,
+   "rule": "NFPA 72 (2019) 18.5.5.1: wall-mounted visible appliance, entire lens 80-96 in AFF; 90 in centre"
+  },
+  {
+   "object": "F03_EL_F3-SEC-READER-01",
+   "device": "F3-SEC-READER-01",
+   "key": "hid-signo-40",
+   "floor": 3,
+   "from_aff_ft": 4.0,
+   "to_aff_ft": 3.5,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: operable parts at or below 48 in AFF; 42 in centreline (common access-control practice)"
+  },
+  {
+   "object": "F04_EL_F4-BAS-ENV-01",
+   "device": "F4-BAS-ENV-01",
+   "key": "siemens-qmx3-p74",
+   "floor": 4,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F04_EL_F4-BAS-ENV-02",
+   "device": "F4-BAS-ENV-02",
+   "key": "siemens-qmx3-p74",
+   "floor": 4,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F04_EL_F4-BAS-ENV-03",
+   "device": "F4-BAS-ENV-03",
+   "key": "siemens-qmx3-p74",
+   "floor": 4,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.083,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F04_EL_F4-BAS-ENV-04",
+   "device": "F4-BAS-ENV-04",
+   "key": "siemens-qmx3-p74",
+   "floor": 4,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F04_EL_F4-FIRE-STROBE-01",
+   "device": "F4-FIRE-STROBE-01",
+   "key": "system-sensor-l-series-sps-wall",
+   "floor": 4,
+   "from_aff_ft": 8.5,
+   "to_aff_ft": 7.5,
+   "slid_along_wall_ft": -0.5,
+   "rule": "NFPA 72 (2019) 18.5.5.1: wall-mounted visible appliance, entire lens 80-96 in AFF; 90 in centre"
+  },
+  {
+   "object": "F04_EL_F4-FIRE-STROBE-02",
+   "device": "F4-FIRE-STROBE-02",
+   "key": "system-sensor-l-series-sps-wall",
+   "floor": 4,
+   "from_aff_ft": 8.5,
+   "to_aff_ft": 7.5,
+   "slid_along_wall_ft": -0.5,
+   "rule": "NFPA 72 (2019) 18.5.5.1: wall-mounted visible appliance, entire lens 80-96 in AFF; 90 in centre"
+  },
+  {
+   "object": "F04_EL_F4-SEC-READER-01",
+   "device": "F4-SEC-READER-01",
+   "key": "hid-signo-40",
+   "floor": 4,
+   "from_aff_ft": 4.0,
+   "to_aff_ft": 3.5,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: operable parts at or below 48 in AFF; 42 in centreline (common access-control practice)"
+  },
+  {
+   "object": "F05_EL_F5-BAS-ENV-01",
+   "device": "F5-BAS-ENV-01",
+   "key": "siemens-qmx3-p74",
+   "floor": 5,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F05_EL_F5-BAS-ENV-02",
+   "device": "F5-BAS-ENV-02",
+   "key": "siemens-qmx3-p74",
+   "floor": 5,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F05_EL_F5-BAS-ENV-03",
+   "device": "F5-BAS-ENV-03",
+   "key": "siemens-qmx3-p74",
+   "floor": 5,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F05_EL_F5-BAS-ENV-04",
+   "device": "F5-BAS-ENV-04",
+   "key": "siemens-qmx3-p74",
+   "floor": 5,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F05_EL_F5-FIRE-STROBE-01",
+   "device": "F5-FIRE-STROBE-01",
+   "key": "system-sensor-l-series-sps-wall",
+   "floor": 5,
+   "from_aff_ft": 8.5,
+   "to_aff_ft": 7.5,
+   "slid_along_wall_ft": -0.5,
+   "rule": "NFPA 72 (2019) 18.5.5.1: wall-mounted visible appliance, entire lens 80-96 in AFF; 90 in centre"
+  },
+  {
+   "object": "F05_EL_F5-FIRE-STROBE-02",
+   "device": "F5-FIRE-STROBE-02",
+   "key": "system-sensor-l-series-sps-wall",
+   "floor": 5,
+   "from_aff_ft": 8.5,
+   "to_aff_ft": 7.5,
+   "slid_along_wall_ft": -0.5,
+   "rule": "NFPA 72 (2019) 18.5.5.1: wall-mounted visible appliance, entire lens 80-96 in AFF; 90 in centre"
+  },
+  {
+   "object": "F05_EL_F5-SEC-READER-01",
+   "device": "F5-SEC-READER-01",
+   "key": "hid-signo-40",
+   "floor": 5,
+   "from_aff_ft": 4.0,
+   "to_aff_ft": 3.5,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: operable parts at or below 48 in AFF; 42 in centreline (common access-control practice)"
+  },
+  {
+   "object": "F06_EL_F6-BAS-ENV-01",
+   "device": "F6-BAS-ENV-01",
+   "key": "siemens-qmx3-p74",
+   "floor": 6,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F06_EL_F6-BAS-ENV-02",
+   "device": "F6-BAS-ENV-02",
+   "key": "siemens-qmx3-p74",
+   "floor": 6,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F06_EL_F6-BAS-ENV-03",
+   "device": "F6-BAS-ENV-03",
+   "key": "siemens-qmx3-p74",
+   "floor": 6,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F06_EL_F6-BAS-ENV-04",
+   "device": "F6-BAS-ENV-04",
+   "key": "siemens-qmx3-p74",
+   "floor": 6,
+   "from_aff_ft": 7.8,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F06_EL_F6-FIRE-STROBE-01",
+   "device": "F6-FIRE-STROBE-01",
+   "key": "system-sensor-l-series-sps-wall",
+   "floor": 6,
+   "from_aff_ft": 8.5,
+   "to_aff_ft": 7.5,
+   "slid_along_wall_ft": -0.5,
+   "rule": "NFPA 72 (2019) 18.5.5.1: wall-mounted visible appliance, entire lens 80-96 in AFF; 90 in centre"
+  },
+  {
+   "object": "F06_EL_F6-FIRE-STROBE-02",
+   "device": "F6-FIRE-STROBE-02",
+   "key": "system-sensor-l-series-sps-wall",
+   "floor": 6,
+   "from_aff_ft": 8.5,
+   "to_aff_ft": 7.5,
+   "slid_along_wall_ft": -0.5,
+   "rule": "NFPA 72 (2019) 18.5.5.1: wall-mounted visible appliance, entire lens 80-96 in AFF; 90 in centre"
+  },
+  {
+   "object": "F06_EL_F6-SEC-READER-01",
+   "device": "F6-SEC-READER-01",
+   "key": "hid-signo-40",
+   "floor": 6,
+   "from_aff_ft": 4.0,
+   "to_aff_ft": 3.5,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: operable parts at or below 48 in AFF; 42 in centreline (common access-control practice)"
+  },
+  {
+   "object": "F07_EL_L7-BAS-ENV-01",
+   "device": "L7-BAS-ENV-01",
+   "key": "siemens-qmx3-p74",
+   "floor": 7,
+   "from_aff_ft": 6.0,
+   "to_aff_ft": 3.833,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: room operator unit with display and keys is an operable part; 46 in centre"
+  },
+  {
+   "object": "F07_EL_L7-SEC-READER-01",
+   "device": "L7-SEC-READER-01",
+   "key": "hid-signo-40",
+   "floor": 7,
+   "from_aff_ft": 4.2,
+   "to_aff_ft": 3.5,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: operable parts at or below 48 in AFF; 42 in centreline (common access-control practice)"
+  },
+  {
+   "object": "F07_EL_L7-SEC-READER-02",
+   "device": "L7-SEC-READER-02",
+   "key": "hid-signo-40",
+   "floor": 7,
+   "from_aff_ft": 4.2,
+   "to_aff_ft": 3.5,
+   "slid_along_wall_ft": 0.0,
+   "rule": "ADA 2010 308.2.1: operable parts at or below 48 in AFF; 42 in centreline (common access-control practice)"
+  }
+ ],
+ "pbr_refinement": {
+  "version": "prim3-mv-pbr-1",
+  "materials_by_family": {
+   "plastic": 80,
+   "rubber": 5,
+   "anodised": 5,
+   "wood": 7,
+   "glass": 13,
+   "paint": 4,
+   "metal": 20,
+   "copper": 2,
+   "emissive": 6,
+   "pcb": 3,
+   "fabric": 7
+  }
+ },
+ "scene_cameras": [
+  {
+   "camera": "CAM_MV01-S02",
+   "scene": "MV01-S02",
+   "floor": "B1",
+   "lens_mm": 35
+  },
+  {
+   "camera": "CAM_MV01-S03",
+   "scene": "MV01-S03",
+   "floor": 1,
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV01-S04",
+   "scene": "MV01-S04",
+   "floor": 1,
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV01-S05",
+   "scene": "MV01-S05",
+   "floor": "B1",
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV01-S06",
+   "scene": "MV01-S06",
+   "floor": "B1",
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV01-S07",
+   "scene": "MV01-S07",
+   "floor": 2,
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV01-S08",
+   "scene": "MV01-S08",
+   "floor": 6,
+   "lens_mm": 35
+  },
+  {
+   "camera": "CAM_MV01-S09",
+   "scene": "MV01-S09",
+   "floor": "B1",
+   "lens_mm": 14
+  },
+  {
+   "camera": "CAM_MV02-S01",
+   "scene": "MV02-S01",
+   "floor": "B1",
+   "lens_mm": 35
+  },
+  {
+   "camera": "CAM_MV02-S02",
+   "scene": "MV02-S02",
+   "floor": 3,
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV02-S03",
+   "scene": "MV02-S03",
+   "floor": 1,
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV02-S05",
+   "scene": "MV02-S05",
+   "floor": 1,
+   "lens_mm": 85
+  },
+  {
+   "camera": "CAM_MV02-S06",
+   "scene": "MV02-S06",
+   "floor": "B1",
+   "lens_mm": 35
+  },
+  {
+   "camera": "CAM_MV02-S07",
+   "scene": "MV02-S07",
+   "floor": 6,
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV03-S01",
+   "scene": "MV03-S01",
+   "floor": 5,
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV03-S03",
+   "scene": "MV03-S03",
+   "floor": 5,
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV03-S04",
+   "scene": "MV03-S04",
+   "floor": 5,
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV03-S05",
+   "scene": "MV03-S05",
+   "floor": "B1",
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV03-S06",
+   "scene": "MV03-S06",
+   "floor": 7,
+   "lens_mm": 18
+  },
+  {
+   "camera": "CAM_MV04-S01",
+   "scene": "MV04-S01",
+   "floor": 1,
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV04-S03",
+   "scene": "MV04-S03",
+   "floor": 2,
+   "lens_mm": 85
+  },
+  {
+   "camera": "CAM_MV04-S04",
+   "scene": "MV04-S04",
+   "floor": 1,
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV04-S05",
+   "scene": "MV04-S05",
+   "floor": 2,
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV04-S06",
+   "scene": "MV04-S06",
+   "floor": 3,
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV05-S01",
+   "scene": "MV05-S01",
+   "floor": 6,
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV05-S02",
+   "scene": "MV05-S02",
+   "floor": "B1",
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV05-S03",
+   "scene": "MV05-S03",
+   "floor": 1,
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV05-S04",
+   "scene": "MV05-S04",
+   "floor": 3,
+   "lens_mm": 35
+  },
+  {
+   "camera": "CAM_MV05-S05",
+   "scene": "MV05-S05",
+   "floor": 5,
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV05-S06",
+   "scene": "MV05-S06",
+   "floor": 4,
+   "lens_mm": 35
+  },
+  {
+   "camera": "CAM_MV05-S07",
+   "scene": "MV05-S07",
+   "floor": 2,
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV06-S01",
+   "scene": "MV06-S01",
+   "floor": 5,
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV06-S02",
+   "scene": "MV06-S02",
+   "floor": 4,
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV06-S03",
+   "scene": "MV06-S03",
+   "floor": 1,
+   "lens_mm": 100
+  },
+  {
+   "camera": "CAM_MV06-S05",
+   "scene": "MV06-S05",
+   "floor": 1,
+   "lens_mm": 85
+  },
+  {
+   "camera": "CAM_MV06-S06",
+   "scene": "MV06-S06",
+   "floor": 6,
+   "lens_mm": 85
+  },
+  {
+   "camera": "CAM_MV06-S07",
+   "scene": "MV06-S07",
+   "floor": "B1",
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV06-S08",
+   "scene": "MV06-S08",
+   "floor": "B1",
+   "lens_mm": 35
+  },
+  {
+   "camera": "CAM_MV06-S09",
+   "scene": "MV06-S09",
+   "floor": 5,
+   "lens_mm": 35
+  },
+  {
+   "camera": "CAM_MV07-S01",
+   "scene": "MV07-S01",
+   "floor": 4,
+   "lens_mm": 35
+  },
+  {
+   "camera": "CAM_MV07-S02",
+   "scene": "MV07-S02",
+   "floor": 6,
+   "lens_mm": 35
+  },
+  {
+   "camera": "CAM_MV07-S03",
+   "scene": "MV07-S03",
+   "floor": 6,
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV07-S04",
+   "scene": "MV07-S04",
+   "floor": "B1",
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV07-S06",
+   "scene": "MV07-S06",
+   "floor": 3,
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV08-S01",
+   "scene": "MV08-S01",
+   "floor": 7,
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV08-S02",
+   "scene": "MV08-S02",
+   "floor": "B1",
+   "lens_mm": 14
+  },
+  {
+   "camera": "CAM_MV08-S03",
+   "scene": "MV08-S03",
+   "floor": 2,
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV08-S04",
+   "scene": "MV08-S04",
+   "floor": 4,
+   "lens_mm": 35
+  },
+  {
+   "camera": "CAM_MV08-S05",
+   "scene": "MV08-S05",
+   "floor": "B1",
+   "lens_mm": 18
+  },
+  {
+   "camera": "CAM_MV09-S02",
+   "scene": "MV09-S02",
+   "floor": "B1",
+   "lens_mm": 35
+  },
+  {
+   "camera": "CAM_MV09-S03",
+   "scene": "MV09-S03",
+   "floor": "B1",
+   "lens_mm": 85
+  },
+  {
+   "camera": "CAM_MV09-S04",
+   "scene": "MV09-S04",
+   "floor": 3,
+   "lens_mm": 35
+  },
+  {
+   "camera": "CAM_MV09-S05",
+   "scene": "MV09-S05",
+   "floor": 1,
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV10-S01",
+   "scene": "MV10-S01",
+   "floor": 6,
+   "lens_mm": 35
+  },
+  {
+   "camera": "CAM_MV10-S02",
+   "scene": "MV10-S02",
+   "floor": "B1",
+   "lens_mm": 85
+  },
+  {
+   "camera": "CAM_MV10-S03",
+   "scene": "MV10-S03",
+   "floor": 4,
+   "lens_mm": 85
+  },
+  {
+   "camera": "CAM_MV10-S04",
+   "scene": "MV10-S04",
+   "floor": 5,
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV10-S05",
+   "scene": "MV10-S05",
+   "floor": 1,
+   "lens_mm": 85
+  },
+  {
+   "camera": "CAM_MV10-S06",
+   "scene": "MV10-S06",
+   "floor": 2,
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV11-S01",
+   "scene": "MV11-S01",
+   "floor": "B1",
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV11-S02",
+   "scene": "MV11-S02",
+   "floor": "B1",
+   "lens_mm": 18
+  },
+  {
+   "camera": "CAM_MV11-S05",
+   "scene": "MV11-S05",
+   "floor": "B1",
+   "lens_mm": 85
+  },
+  {
+   "camera": "CAM_MV11-S06",
+   "scene": "MV11-S06",
+   "floor": "B1",
+   "lens_mm": 85
+  },
+  {
+   "camera": "CAM_MV11-S07",
+   "scene": "MV11-S07",
+   "floor": "B1",
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV11-S08",
+   "scene": "MV11-S08",
+   "floor": "B1",
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV12-S04",
+   "scene": "MV12-S04",
+   "floor": "B1",
+   "lens_mm": 50
+  },
+  {
+   "camera": "CAM_MV12-S05",
+   "scene": "MV12-S05",
+   "floor": 4,
+   "lens_mm": 35
+  },
+  {
+   "camera": "CAM_MV12-S06",
+   "scene": "MV12-S06",
+   "floor": 1,
+   "lens_mm": 85
+  },
+  {
+   "camera": "CAM_MV12-S07",
+   "scene": "MV12-S07",
+   "floor": 6,
+   "lens_mm": 24
+  },
+  {
+   "camera": "CAM_MV13-S01",
+   "scene": "MV13-S01",
+   "floor": "B1",
+   "lens_mm": 14
+  },
+  {
+   "camera": "CAM_MV13-S02",
+   "scene": "MV13-S02",
+   "floor": "B1",
+   "lens_mm": 35
+  },
+  {
+   "camera": "CAM_MV13-S03",
+   "scene": "MV13-S03",
+   "floor": 1,
+   "lens_mm": 18
+  },
+  {
+   "camera": "CAM_MV13-S04",
+   "scene": "MV13-S04",
+   "floor": "B1",
+   "lens_mm": 100
+  },
+  {
+   "camera": "CAM_MV13-S05",
+   "scene": "MV13-S05",
+   "floor": "B1",
+   "lens_mm": 100
+  },
+  {
+   "camera": "CAM_MV13-S06",
+   "scene": "MV13-S06",
+   "floor": 1,
+   "lens_mm": 85
+  },
+  {
+   "camera": "CAM_MV13-S07",
+   "scene": "MV13-S07",
+   "floor": 1,
+   "lens_mm": 85
+  },
+  {
+   "camera": "CAM_MV13-S08",
+   "scene": "MV13-S08",
+   "floor": "B1",
+   "lens_mm": 100
+  },
+  {
+   "camera": "CAM_MV13-S09",
+   "scene": "MV13-S09",
+   "floor": "B1",
+   "lens_mm": 85
+  },
+  {
+   "camera": "CAM_MV13-S10",
+   "scene": "MV13-S10",
+   "floor": 3,
+   "lens_mm": 35
+  }
+ ],
+ "not_for_construction": true
+}

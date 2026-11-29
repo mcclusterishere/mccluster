@@ -44733,7 +44733,7 @@
         [
           36.0,
           20.0,
-          7.8
+          3.833
         ]
       ],
       "status": "design_intent",
@@ -44754,7 +44754,7 @@
           42.063,
           42.063
         ],
-        "route_length_ft": 61.903,
+        "route_length_ft": 65.87,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -44930,7 +44930,7 @@
         [
           11.05,
           19.95,
-          7.8
+          3.833
         ]
       ],
       "status": "design_intent",
@@ -44951,7 +44951,7 @@
           41.937,
           13.937
         ],
-        "route_length_ft": 86.555,
+        "route_length_ft": 90.522,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -45127,7 +45127,7 @@
         [
           7.8,
           38.0,
-          7.8
+          3.833
         ]
       ],
       "status": "design_intent",
@@ -45148,7 +45148,7 @@
           41.979,
           13.979
         ],
-        "route_length_ft": 71.755,
+        "route_length_ft": 75.722,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -45324,7 +45324,7 @@
         [
           26.75,
           36.8,
-          7.8
+          3.833
         ]
       ],
       "status": "design_intent",
@@ -45345,7 +45345,7 @@
           42.021,
           28.021
         ],
-        "route_length_ft": 54.077,
+        "route_length_ft": 58.044,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -45471,7 +45471,7 @@
         [
           36.0,
           39.0,
-          21.3
+          17.333
         ]
       ],
       "status": "design_intent",
@@ -45492,7 +45492,7 @@
           42.063,
           42.063
         ],
-        "route_length_ft": 42.903,
+        "route_length_ft": 46.87,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -45668,7 +45668,7 @@
         [
           11.05,
           21.75,
-          21.3
+          17.333
         ]
       ],
       "status": "design_intent",
@@ -45689,7 +45689,7 @@
           41.937,
           13.937
         ],
-        "route_length_ft": 84.755,
+        "route_length_ft": 88.722,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -45815,7 +45815,7 @@
         [
           48.8,
           26.5,
-          21.3
+          17.333
         ]
       ],
       "status": "design_intent",
@@ -45836,7 +45836,7 @@
           41.979,
           41.979
         ],
-        "route_length_ft": 56.245,
+        "route_length_ft": 60.212,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -45962,7 +45962,7 @@
         [
           36.0,
           40.2,
-          21.3
+          17.333
         ]
       ],
       "status": "design_intent",
@@ -45983,7 +45983,7 @@
           42.021,
           42.021
         ],
-        "route_length_ft": 41.703,
+        "route_length_ft": 45.67,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -46109,7 +46109,7 @@
         [
           36.0,
           41.0,
-          34.8
+          30.833
         ]
       ],
       "status": "design_intent",
@@ -46130,7 +46130,7 @@
           42.063,
           42.063
         ],
-        "route_length_ft": 40.903,
+        "route_length_ft": 44.87,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -46306,7 +46306,7 @@
         [
           11.05,
           26.0,
-          34.8
+          30.833
         ]
       ],
       "status": "design_intent",
@@ -46327,7 +46327,7 @@
           41.937,
           13.937
         ],
-        "route_length_ft": 80.505,
+        "route_length_ft": 84.472,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -46503,7 +46503,7 @@
         [
           6.8,
           10.0,
-          34.8
+          30.833
         ]
       ],
       "status": "design_intent",
@@ -46524,7 +46524,7 @@
           41.979,
           13.979
         ],
-        "route_length_ft": 100.755,
+        "route_length_ft": 104.722,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -46700,7 +46700,7 @@
         [
           22.0,
           11.2,
-          34.8
+          30.833
         ]
       ],
       "status": "design_intent",
@@ -46721,7 +46721,7 @@
           42.021,
           28.021
         ],
-        "route_length_ft": 84.355,
+        "route_length_ft": 88.322,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -46847,7 +46847,7 @@
         [
           36.0,
           43.0,
-          48.3
+          44.333
         ]
       ],
       "status": "design_intent",
@@ -46868,7 +46868,7 @@
           42.063,
           42.063
         ],
-        "route_length_ft": 38.903,
+        "route_length_ft": 42.87,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -47044,7 +47044,7 @@
         [
           7.7,
           7.0,
-          48.3
+          44.333
         ]
       ],
       "status": "design_intent",
@@ -47065,7 +47065,7 @@
           41.937,
           13.937
         ],
-        "route_length_ft": 102.855,
+        "route_length_ft": 106.822,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -47241,7 +47241,7 @@
         [
           21.8,
           8.5,
-          48.3
+          44.333
         ]
       ],
       "status": "design_intent",
@@ -47262,7 +47262,7 @@
           41.979,
           27.979
         ],
-        "route_length_ft": 87.255,
+        "route_length_ft": 91.222,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -47438,7 +47438,7 @@
         [
           9.5,
           31.2,
-          48.3
+          44.333
         ]
       ],
       "status": "design_intent",
@@ -47459,7 +47459,7 @@
           42.021,
           14.021
         ],
-        "route_length_ft": 76.855,
+        "route_length_ft": 80.822,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -47585,7 +47585,7 @@
         [
           36.0,
           41.0,
-          61.8
+          57.833
         ]
       ],
       "status": "design_intent",
@@ -47606,7 +47606,7 @@
           42.063,
           42.063
         ],
-        "route_length_ft": 40.903,
+        "route_length_ft": 44.87,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -47782,7 +47782,7 @@
         [
           8.7,
           10.0,
-          61.8
+          57.833
         ]
       ],
       "status": "design_intent",
@@ -47803,7 +47803,7 @@
           41.937,
           13.937
         ],
-        "route_length_ft": 98.855,
+        "route_length_ft": 102.822,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -47979,7 +47979,7 @@
         [
           22.3,
           10.0,
-          61.8
+          57.833
         ]
       ],
       "status": "design_intent",
@@ -48000,7 +48000,7 @@
           41.979,
           27.979
         ],
-        "route_length_ft": 85.255,
+        "route_length_ft": 89.222,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -48176,7 +48176,7 @@
         [
           12.0,
           33.2,
-          61.8
+          57.833
         ]
       ],
       "status": "design_intent",
@@ -48197,7 +48197,7 @@
           42.021,
           14.021
         ],
-        "route_length_ft": 72.355,
+        "route_length_ft": 76.322,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -48323,7 +48323,7 @@
         [
           36.0,
           41.0,
-          75.3
+          71.333
         ]
       ],
       "status": "design_intent",
@@ -48344,7 +48344,7 @@
           42.063,
           42.063
         ],
-        "route_length_ft": 40.903,
+        "route_length_ft": 44.87,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -48520,7 +48520,7 @@
         [
           8.7,
           10.0,
-          75.3
+          71.333
         ]
       ],
       "status": "design_intent",
@@ -48541,7 +48541,7 @@
           41.937,
           13.937
         ],
-        "route_length_ft": 98.855,
+        "route_length_ft": 102.822,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -48717,7 +48717,7 @@
         [
           22.3,
           10.0,
-          75.3
+          71.333
         ]
       ],
       "status": "design_intent",
@@ -48738,7 +48738,7 @@
           41.979,
           27.979
         ],
-        "route_length_ft": 85.255,
+        "route_length_ft": 89.222,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -48914,7 +48914,7 @@
         [
           9.5,
           30.2,
-          75.3
+          71.333
         ]
       ],
       "status": "design_intent",
@@ -48935,7 +48935,7 @@
           42.021,
           14.021
         ],
-        "route_length_ft": 77.855,
+        "route_length_ft": 81.822,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -49014,34 +49014,34 @@
           83.8
         ],
         [
-          47.55,
+          47.7108,
           63.0,
           83.8
         ],
         [
-          47.7469,
+          47.8373,
           63.0,
-          83.8281
+          83.8181
         ],
         [
-          47.8875,
+          47.9277,
           63.0,
-          83.9125
+          83.8723
         ],
         [
-          47.9719,
+          47.9819,
           63.0,
-          84.0531
-        ],
-        [
-          48.0,
-          63.0,
-          84.25
+          83.9627
         ],
         [
           48.0,
           63.0,
-          87.0
+          84.0892
+        ],
+        [
+          48.0,
+          63.0,
+          84.833
         ]
       ],
       "status": "design_intent",
@@ -49062,7 +49062,7 @@
           42.063,
           42.063
         ],
-        "route_length_ft": 13.479,
+        "route_length_ft": 11.375,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -49632,7 +49632,7 @@
         [
           49.8,
           27.0,
-          4.0
+          3.5
         ]
       ],
       "status": "design_intent",
@@ -49653,7 +49653,7 @@
           42.021,
           56.021
         ],
-        "route_length_ft": 72.555,
+        "route_length_ft": 73.055,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -49829,7 +49829,7 @@
         [
           49.8,
           27.0,
-          17.5
+          17.0
         ]
       ],
       "status": "design_intent",
@@ -49850,7 +49850,7 @@
           42.063,
           56.063
         ],
-        "route_length_ft": 72.555,
+        "route_length_ft": 73.055,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -50026,7 +50026,7 @@
         [
           49.8,
           27.0,
-          31.0
+          30.5
         ]
       ],
       "status": "design_intent",
@@ -50047,7 +50047,7 @@
           41.937,
           55.937
         ],
-        "route_length_ft": 72.555,
+        "route_length_ft": 73.055,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -50223,7 +50223,7 @@
         [
           49.8,
           27.0,
-          44.5
+          44.0
         ]
       ],
       "status": "design_intent",
@@ -50244,7 +50244,7 @@
           41.979,
           55.979
         ],
-        "route_length_ft": 72.555,
+        "route_length_ft": 73.055,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -50420,7 +50420,7 @@
         [
           49.8,
           27.0,
-          58.0
+          57.5
         ]
       ],
       "status": "design_intent",
@@ -50441,7 +50441,7 @@
           42.021,
           56.021
         ],
-        "route_length_ft": 72.555,
+        "route_length_ft": 73.055,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -50617,7 +50617,7 @@
         [
           49.8,
           27.0,
-          71.5
+          71.0
         ]
       ],
       "status": "design_intent",
@@ -50638,7 +50638,7 @@
           42.063,
           56.063
         ],
-        "route_length_ft": 72.555,
+        "route_length_ft": 73.055,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -50787,34 +50787,34 @@
           83.8
         ],
         [
-          61.108,
+          61.304,
           54.0,
           83.8
         ],
         [
-          61.2795,
+          61.3897,
           54.0,
-          83.8245
+          83.8123
         ],
         [
-          61.402,
+          61.451,
           54.0,
-          83.898
+          83.849
         ],
         [
-          61.4755,
+          61.4877,
           54.0,
-          84.0205
-        ],
-        [
-          61.5,
-          54.0,
-          84.192
+          83.9102
         ],
         [
           61.5,
           54.0,
-          85.2
+          83.996
+        ],
+        [
+          61.5,
+          54.0,
+          84.5
         ]
       ],
       "status": "design_intent",
@@ -50835,7 +50835,7 @@
           41.937,
           55.937
         ],
-        "route_length_ft": 33.412,
+        "route_length_ft": 32.788,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -50984,34 +50984,34 @@
           83.8
         ],
         [
-          14.8581,
+          15.004,
           54.0,
           83.8
         ],
         [
-          15.0077,
+          15.0897,
           54.0,
-          83.8214
+          83.8123
         ],
         [
-          15.1145,
+          15.151,
           54.0,
-          83.8855
+          83.849
         ],
         [
-          15.1786,
+          15.1877,
           54.0,
-          83.9923
-        ],
-        [
-          15.2,
-          54.0,
-          84.1419
+          83.9102
         ],
         [
           15.2,
           54.0,
-          85.2
+          83.996
+        ],
+        [
+          15.2,
+          54.0,
+          84.5
         ]
       ],
       "status": "design_intent",
@@ -51032,7 +51032,7 @@
           41.979,
           13.979
         ],
-        "route_length_ft": 43.081,
+        "route_length_ft": 42.437,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -63210,7 +63210,7 @@
         [
           31.35,
           52.16,
-          8.5
+          7.5
         ]
       ],
       "status": "design_intent",
@@ -63235,7 +63235,7 @@
           54.25,
           67.5
         ],
-        "route_length_ft": 106.719,
+        "route_length_ft": 107.719,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -63511,7 +63511,7 @@
         [
           36.75,
           52.16,
-          8.5
+          7.5
         ]
       ],
       "status": "design_intent",
@@ -63536,7 +63536,7 @@
           54.25,
           67.5
         ],
-        "route_length_ft": 110.226,
+        "route_length_ft": 111.226,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -63812,7 +63812,7 @@
         [
           28.25,
           52.09,
-          22.0
+          21.0
         ]
       ],
       "status": "design_intent",
@@ -63837,7 +63837,7 @@
           54.25,
           67.5
         ],
-        "route_length_ft": 123.741,
+        "route_length_ft": 124.741,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -64113,7 +64113,7 @@
         [
           37.2,
           52.09,
-          22.0
+          21.0
         ]
       ],
       "status": "design_intent",
@@ -64138,7 +64138,7 @@
           54.25,
           67.5
         ],
-        "route_length_ft": 124.943,
+        "route_length_ft": 125.943,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -64414,7 +64414,7 @@
         [
           27.0,
           52.09,
-          35.5
+          34.5
         ]
       ],
       "status": "design_intent",
@@ -64439,7 +64439,7 @@
           54.25,
           67.5
         ],
-        "route_length_ft": 137.936,
+        "route_length_ft": 138.936,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -64715,7 +64715,7 @@
         [
           37.2,
           52.09,
-          35.5
+          34.5
         ]
       ],
       "status": "design_intent",
@@ -64740,7 +64740,7 @@
           54.25,
           67.5
         ],
-        "route_length_ft": 137.746,
+        "route_length_ft": 138.746,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -65016,7 +65016,7 @@
         [
           27.0,
           52.09,
-          49.0
+          48.0
         ]
       ],
       "status": "design_intent",
@@ -65041,7 +65041,7 @@
           54.25,
           67.5
         ],
-        "route_length_ft": 151.991,
+        "route_length_ft": 152.991,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -65317,7 +65317,7 @@
         [
           37.2,
           52.09,
-          49.0
+          48.0
         ]
       ],
       "status": "design_intent",
@@ -65342,7 +65342,7 @@
           54.25,
           67.5
         ],
-        "route_length_ft": 151.943,
+        "route_length_ft": 152.943,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -65618,7 +65618,7 @@
         [
           27.0,
           52.09,
-          62.5
+          61.5
         ]
       ],
       "status": "design_intent",
@@ -65643,7 +65643,7 @@
           54.25,
           67.5
         ],
-        "route_length_ft": 164.936,
+        "route_length_ft": 165.936,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -65919,7 +65919,7 @@
         [
           37.2,
           52.09,
-          62.5
+          61.5
         ]
       ],
       "status": "design_intent",
@@ -65944,7 +65944,7 @@
           54.25,
           67.5
         ],
-        "route_length_ft": 164.746,
+        "route_length_ft": 165.746,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -66220,7 +66220,7 @@
         [
           27.0,
           52.09,
-          76.0
+          75.0
         ]
       ],
       "status": "design_intent",
@@ -66245,7 +66245,7 @@
           54.25,
           67.5
         ],
-        "route_length_ft": 178.991,
+        "route_length_ft": 179.991,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -66521,7 +66521,7 @@
         [
           37.2,
           52.09,
-          76.0
+          75.0
         ]
       ],
       "status": "design_intent",
@@ -66546,7 +66546,7 @@
           54.25,
           67.5
         ],
-        "route_length_ft": 178.943,
+        "route_length_ft": 179.943,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -128390,7 +128390,7 @@
         [
           36.0,
           20.0,
-          7.8
+          3.833
         ]
       ],
       "status": "design_intent",
@@ -128411,7 +128411,7 @@
           41.979,
           41.979
         ],
-        "route_length_ft": 61.903,
+        "route_length_ft": 65.87,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -128587,7 +128587,7 @@
         [
           11.05,
           19.95,
-          7.8
+          3.833
         ]
       ],
       "status": "design_intent",
@@ -128608,7 +128608,7 @@
           42.021,
           14.021
         ],
-        "route_length_ft": 86.555,
+        "route_length_ft": 90.522,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -128784,7 +128784,7 @@
         [
           7.8,
           38.0,
-          7.8
+          3.833
         ]
       ],
       "status": "design_intent",
@@ -128805,7 +128805,7 @@
           42.063,
           14.063
         ],
-        "route_length_ft": 71.755,
+        "route_length_ft": 75.722,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -128981,7 +128981,7 @@
         [
           26.75,
           36.8,
-          7.8
+          3.833
         ]
       ],
       "status": "design_intent",
@@ -129002,7 +129002,7 @@
           41.937,
           27.937
         ],
-        "route_length_ft": 54.096,
+        "route_length_ft": 58.063,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -129128,7 +129128,7 @@
         [
           36.0,
           39.0,
-          21.3
+          17.333
         ]
       ],
       "status": "design_intent",
@@ -129149,7 +129149,7 @@
           41.979,
           41.979
         ],
-        "route_length_ft": 42.903,
+        "route_length_ft": 46.87,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -129325,7 +129325,7 @@
         [
           11.05,
           21.75,
-          21.3
+          17.333
         ]
       ],
       "status": "design_intent",
@@ -129346,7 +129346,7 @@
           42.021,
           14.021
         ],
-        "route_length_ft": 84.755,
+        "route_length_ft": 88.722,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -129472,7 +129472,7 @@
         [
           48.8,
           26.5,
-          21.3
+          17.333
         ]
       ],
       "status": "design_intent",
@@ -129493,7 +129493,7 @@
           42.063,
           42.063
         ],
-        "route_length_ft": 56.077,
+        "route_length_ft": 60.044,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -129619,7 +129619,7 @@
         [
           36.0,
           40.2,
-          21.3
+          17.333
         ]
       ],
       "status": "design_intent",
@@ -129640,7 +129640,7 @@
           41.937,
           41.937
         ],
-        "route_length_ft": 41.703,
+        "route_length_ft": 45.67,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -129766,7 +129766,7 @@
         [
           36.0,
           41.0,
-          34.8
+          30.833
         ]
       ],
       "status": "design_intent",
@@ -129787,7 +129787,7 @@
           41.979,
           41.979
         ],
-        "route_length_ft": 40.903,
+        "route_length_ft": 44.87,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -129963,7 +129963,7 @@
         [
           11.05,
           26.0,
-          34.8
+          30.833
         ]
       ],
       "status": "design_intent",
@@ -129984,7 +129984,7 @@
           42.021,
           14.021
         ],
-        "route_length_ft": 80.505,
+        "route_length_ft": 84.472,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -130160,7 +130160,7 @@
         [
           6.8,
           10.0,
-          34.8
+          30.833
         ]
       ],
       "status": "design_intent",
@@ -130181,7 +130181,7 @@
           42.063,
           14.063
         ],
-        "route_length_ft": 100.755,
+        "route_length_ft": 104.722,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -130357,7 +130357,7 @@
         [
           22.0,
           11.2,
-          34.8
+          30.833
         ]
       ],
       "status": "design_intent",
@@ -130378,7 +130378,7 @@
           41.937,
           27.937
         ],
-        "route_length_ft": 84.355,
+        "route_length_ft": 88.322,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -130504,7 +130504,7 @@
         [
           36.0,
           43.0,
-          48.3
+          44.333
         ]
       ],
       "status": "design_intent",
@@ -130525,7 +130525,7 @@
           41.979,
           41.979
         ],
-        "route_length_ft": 38.903,
+        "route_length_ft": 42.87,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -130701,7 +130701,7 @@
         [
           7.7,
           7.0,
-          48.3
+          44.333
         ]
       ],
       "status": "design_intent",
@@ -130722,7 +130722,7 @@
           42.021,
           14.021
         ],
-        "route_length_ft": 102.855,
+        "route_length_ft": 106.822,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -130898,7 +130898,7 @@
         [
           21.8,
           8.5,
-          48.3
+          44.333
         ]
       ],
       "status": "design_intent",
@@ -130919,7 +130919,7 @@
           42.063,
           28.063
         ],
-        "route_length_ft": 87.255,
+        "route_length_ft": 91.222,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -131095,7 +131095,7 @@
         [
           9.5,
           31.2,
-          48.3
+          44.333
         ]
       ],
       "status": "design_intent",
@@ -131116,7 +131116,7 @@
           41.937,
           13.937
         ],
-        "route_length_ft": 76.855,
+        "route_length_ft": 80.822,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -131242,7 +131242,7 @@
         [
           36.0,
           41.0,
-          61.8
+          57.833
         ]
       ],
       "status": "design_intent",
@@ -131263,7 +131263,7 @@
           41.979,
           41.979
         ],
-        "route_length_ft": 40.903,
+        "route_length_ft": 44.87,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -131439,7 +131439,7 @@
         [
           8.7,
           10.0,
-          61.8
+          57.833
         ]
       ],
       "status": "design_intent",
@@ -131460,7 +131460,7 @@
           42.021,
           14.021
         ],
-        "route_length_ft": 98.855,
+        "route_length_ft": 102.822,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -131636,7 +131636,7 @@
         [
           22.3,
           10.0,
-          61.8
+          57.833
         ]
       ],
       "status": "design_intent",
@@ -131657,7 +131657,7 @@
           42.063,
           28.063
         ],
-        "route_length_ft": 85.255,
+        "route_length_ft": 89.222,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -131833,7 +131833,7 @@
         [
           12.0,
           33.2,
-          61.8
+          57.833
         ]
       ],
       "status": "design_intent",
@@ -131854,7 +131854,7 @@
           41.937,
           13.937
         ],
-        "route_length_ft": 72.355,
+        "route_length_ft": 76.322,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -131980,7 +131980,7 @@
         [
           36.0,
           41.0,
-          75.3
+          71.333
         ]
       ],
       "status": "design_intent",
@@ -132001,7 +132001,7 @@
           41.979,
           41.979
         ],
-        "route_length_ft": 40.903,
+        "route_length_ft": 44.87,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -132177,7 +132177,7 @@
         [
           8.7,
           10.0,
-          75.3
+          71.333
         ]
       ],
       "status": "design_intent",
@@ -132198,7 +132198,7 @@
           42.021,
           14.021
         ],
-        "route_length_ft": 98.855,
+        "route_length_ft": 102.822,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -132374,7 +132374,7 @@
         [
           22.3,
           10.0,
-          75.3
+          71.333
         ]
       ],
       "status": "design_intent",
@@ -132395,7 +132395,7 @@
           42.063,
           28.063
         ],
-        "route_length_ft": 85.255,
+        "route_length_ft": 89.222,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -132571,7 +132571,7 @@
         [
           9.5,
           30.2,
-          75.3
+          71.333
         ]
       ],
       "status": "design_intent",
@@ -132592,7 +132592,7 @@
           41.937,
           13.937
         ],
-        "route_length_ft": 77.855,
+        "route_length_ft": 81.822,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
@@ -132671,34 +132671,34 @@
           83.8
         ],
         [
-          47.55,
+          47.7108,
           63.0,
           83.8
         ],
         [
-          47.7469,
+          47.8373,
           63.0,
-          83.8281
+          83.8181
         ],
         [
-          47.8875,
+          47.9277,
           63.0,
-          83.9125
+          83.8723
         ],
         [
-          47.9719,
+          47.9819,
           63.0,
-          84.0531
-        ],
-        [
-          48.0,
-          63.0,
-          84.25
+          83.9627
         ],
         [
           48.0,
           63.0,
-          87.0
+          84.0892
+        ],
+        [
+          48.0,
+          63.0,
+          84.833
         ]
       ],
       "status": "design_intent",
@@ -132719,7 +132719,7 @@
           41.979,
           41.979
         ],
-        "route_length_ft": 13.647,
+        "route_length_ft": 11.543,
         "concealment": "concealed_above_ceiling_or_in_raceway",
         "lab_traceable": true
       }
