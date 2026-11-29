@@ -31,6 +31,7 @@ let cases: [(String, () async throws -> Void)] = [
     ("device match", { PairingStateTests.matchesNewestMacWithThisName() }),
     ("receipt verifies pinned node", { ReceiptTests.verifiesPinnedNodeFromCoreLease() }),
     ("installer arguments carry no credential", { InstallerTests.argumentsNeverCarryACredential() }),
+    ("roles, nearby devices and clusters decode", { try ClusterTests.decodesRolesNearbyAndClusters() }),
     ("credential typed once at hidden prompt", { try await InstallerTests.typesTheCredentialOnceAfterThePromptAndRedactsOutput() }),
 ]
 var passed = 0

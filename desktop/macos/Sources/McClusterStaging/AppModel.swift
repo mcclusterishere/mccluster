@@ -27,8 +27,13 @@ final class AppModel: ObservableObject {
     @Published var lastRefresh: Date?
     /// Bound to the SecureField only; cleared as soon as Pair is pressed and never persisted.
     @Published var pastedCode = ""
+    @Published var clusters: [ClusterCandidate] = []
+    @Published var chosenRole = "worker"
+    @Published var clusterName = ""
 
     private var client: StagingClient?
+    /// True while the owner is changing the role, so a background refresh does not overwrite it.
+    var roleEdited = false
     private let keychain = KeychainStore()
     private var timer: Timer?
 
@@ -95,7 +100,7 @@ final class AppModel: ObservableObject {
         if session != nil, let client {
             do {
                 let list = try await client.devices()
-                devices = list.devices; pending = list.enrollments
+                devices = list.devices; pending = list.enrollments; clusters = list.clusters ?? []
             } catch {
                 lastError = error.localizedDescription
             }
@@ -104,6 +109,7 @@ final class AppModel: ObservableObject {
             ? .paired(detail: "Sign in as the owner to read this Mac's heartbeat from Core.")
             : PairingState.derive(local: local, localError: localError, device: thisDevice)
         lastRefresh = Date()
+        if !roleEdited { syncRoleFromLocal() }
         if let current = receipt, !current.isFinished { await loadReceipt(current.task.id) }
     }
 
@@ -128,11 +134,31 @@ final class AppModel: ObservableObject {
     private func install(with credential: SecretBytes) async throws {
         guard let environment, let installer else { credential.wipe(); throw McClusterError.environmentMissing(StagingEnvironment.defaultStateFile.path) }
         busy = "Pairing this Mac and benchmarking qwen3:8b (about a minute)…"
-        try await installer.install(name: deviceName, orgId: environment.orgId, computeURL: environment.computeURL,
+        let outcome = try await installer.install(name: deviceName, orgId: environment.orgId, computeURL: environment.computeURL,
                                     caFile: environment.caFile, credential: credential) { line in
             Task { @MainActor in self.progress.append(line) }
         }
         progress.append("Worker paired. Waiting for its first signed heartbeat…")
+        if !outcome.benchmarkPassed {
+            progress.append("Paired, but the local model benchmark did not pass, so this Mac will not take model jobs yet: \(outcome.message ?? "see the benchmark receipt").")
+        }
+    }
+
+    func applyRole() async {
+        guard let environment, let installer else { return }
+        let role = chosenRole, name = clusterName
+        await perform("Saving this Mac's role…") {
+            self.roleEdited = false
+            try await installer.setRole(role, clusterName: name, name: self.deviceName, orgId: environment.orgId, computeURL: environment.computeURL)
+            self.progress.append(role == "cluster_host" ? "This Mac now offers to host \(name.isEmpty ? "a cluster" : "“\(name)”"). Core lists nearby devices as members once they report in." : "This Mac is a worker: it takes whole jobs from the network.")
+        }
+        await refresh()
+    }
+
+    func syncRoleFromLocal() {
+        guard busy == nil, let role = local?.cluster else { return }
+        chosenRole = role.role
+        if let name = role.clusterName { clusterName = name }
     }
 
     func stopWorker() async {

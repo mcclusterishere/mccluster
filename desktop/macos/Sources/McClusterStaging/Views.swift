@@ -115,6 +115,8 @@ struct PairThisMacView: View {
                 }.frame(maxWidth: .infinity, alignment: .leading).padding(4)
             }
 
+            if model.local?.installed == true { RoleView() }
+
             if model.session == nil {
                 Callout(title: "Owner sign-in required", message: "Pairing codes are issued only to the signed-in house owner. Core checks the role on every request.", tint: .blue)
                 Button("Sign in as staging owner") { Task { await model.signIn() } }.buttonStyle(.borderedProminent).disabled(model.environment == nil || model.busy != nil)
@@ -184,12 +186,15 @@ struct DevicesView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Devices").font(.largeTitle.bold())
             if model.session == nil { Text("Sign in on Pair This Mac to read devices from Core.").foregroundStyle(.secondary) }
+            if model.session != nil { ClustersView(); Text("All devices").font(.headline) }
             ForEach(model.devices) { device in
                 GroupBox {
                     VStack(alignment: .leading, spacing: 4) {
                         HStack { Text(device.displayName).font(.headline); Spacer(); Text(device.stateLabel).foregroundStyle(device.eligible ? .green : .secondary) }
                         Text("\(device.nodeId) · \(device.platform)/\(device.arch) · last seen \(device.lastSeenAt ?? "never")").font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
                         Text(device.recovery).font(.caption)
+                        Text("Role: \(device.isClusterHost ? "Cluster host\(device.clusterName.map { " (\($0))" } ?? "")" : "Worker")\((device.nearby ?? []).isEmpty ? "" : " · near " + (device.nearby ?? []).map { "\($0.displayName ?? $0.nodeId) (\($0.link))" }.joined(separator: ", "))")
+                            .font(.caption).foregroundStyle(.secondary)
                     }.frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
@@ -255,3 +260,76 @@ struct Callout: View {
 }
 
 extension String { func ifEmpty(_ fallback: String) -> String { isEmpty ? fallback : self } }
+
+struct RoleView: View {
+    @EnvironmentObject var model: AppModel
+    private var role: Binding<String> {
+        Binding(get: { model.chosenRole }, set: { model.chosenRole = $0; model.roleEdited = true })
+    }
+    private var name: Binding<String> {
+        Binding(get: { model.clusterName }, set: { model.clusterName = $0; model.roleEdited = true })
+    }
+
+    var body: some View {
+        GroupBox("This Mac's Role") {
+            VStack(alignment: .leading, spacing: 10) {
+                Picker("Role", selection: role) {
+                    Text("Worker — take whole jobs from anywhere, like OVH or Prime").tag("worker")
+                    Text("Cluster host — lead a local cluster with the devices next to this Mac").tag("cluster_host")
+                }
+                .pickerStyle(.radioGroup)
+                if model.chosenRole == "cluster_host" {
+                    TextField("Cluster name (optional)", text: name).frame(maxWidth: 300)
+                }
+                HStack {
+                    Button("Apply") { Task { await model.applyRole() } }.disabled(model.busy != nil)
+                    Text("Reported now: \(model.local?.cluster?.role == "cluster_host" ? "Cluster host" : "Worker")\(model.thisDevice?.role.map { "; Core sees \($0 == "cluster_host" ? "Cluster host" : "Worker")" } ?? "")")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                Divider()
+                Text("Nearby").font(.headline)
+                let nearby = model.thisDevice?.nearby ?? []
+                if nearby.isEmpty {
+                    Text(model.session == nil ? "Sign in to see devices Core confirms near this Mac." : "No other enrolled device has reported the same local network or Thunderbolt cable yet. Devices appear here once both sides report it.")
+                        .font(.caption).foregroundStyle(.secondary)
+                } else {
+                    ForEach(nearby, id: \.nodeId) { peer in
+                        Label("\(peer.displayName ?? peer.nodeId) · \(peer.link == "thunderbolt" ? "Thunderbolt cable" : "same local network")",
+                              systemImage: peer.link == "thunderbolt" ? "bolt.horizontal" : "wifi")
+                    }
+                }
+                Text("Only private, workspace-keyed IDs leave this Mac: no IP or hardware addresses.").font(.caption2).foregroundStyle(.secondary)
+            }.frame(maxWidth: .infinity, alignment: .leading).padding(4)
+        }
+    }
+}
+
+struct ClustersView: View {
+    @EnvironmentObject var model: AppModel
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Clusters").font(.headline)
+            if model.clusters.isEmpty {
+                Text("No device is hosting a cluster. Set a Mac's role to Cluster host on its Pair This Mac screen.").font(.caption).foregroundStyle(.secondary)
+            }
+            ForEach(model.clusters) { cluster in
+                GroupBox {
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack {
+                            Text(cluster.name).font(.headline)
+                            Spacer()
+                            Text("\(cluster.size) device\(cluster.size == 1 ? "" : "s") · \(ByteCountFormatter.string(fromByteCount: Int64(cluster.combinedMemoryBytes), countStyle: .memory)) combined")
+                                .foregroundStyle(.secondary)
+                        }
+                        Text("Host: \(cluster.hostDisplayName)").font(.caption)
+                        ForEach(cluster.members, id: \.nodeId) { member in
+                            Text("• \(member.displayName ?? member.nodeId) · \(member.link == "thunderbolt" ? "Thunderbolt" : "LAN") · \(member.platform ?? "?") · \(member.role == "cluster_host" ? "also a host" : "worker")").font(.caption)
+                        }
+                        Text(cluster.inference.enabled ? "Sharded inference available" : "Sharded inference: not enabled yet. \(cluster.inference.reason)")
+                            .font(.caption2).foregroundStyle(cluster.inference.enabled ? Color.green : Color.secondary)
+                    }.frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+        }
+    }
+}

@@ -46,8 +46,16 @@ public final class WorkerInstaller: @unchecked Sendable {
 
     /// Installs (or reinstalls) the worker for this staging Core, enrolls with `credential`, runs the
     /// local benchmark and starts the user LaunchAgents. Streams redacted progress lines.
+    /// Pairing succeeds once the worker enrolls; the model benchmark is a separate gate for taking jobs.
+    public struct InstallOutcome: Equatable, Sendable {
+        public let enrolled: Bool
+        public let benchmarkPassed: Bool
+        public let message: String?
+    }
+
+    @discardableResult
     public func install(name: String, orgId: String, computeURL: URL, caFile: String, credential: SecretBytes,
-                        onLine: @escaping @Sendable (String) -> Void) async throws {
+                        onLine: @escaping @Sendable (String) -> Void) async throws -> InstallOutcome {
         guard credential.hasEnrollmentShape else { credential.wipe(); throw McClusterError.refused("That is not a McCluster pairing code. Issue a fresh one.") }
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/script")
@@ -73,7 +81,18 @@ public final class WorkerInstaller: @unchecked Sendable {
         state.finish()
         try? input.fileHandleForWriting.close()
         guard state.credentialSent else { throw McClusterError.refused(state.lastLine ?? "The worker stopped before it asked for the pairing code.") }
-        guard exit == 0 else { throw McClusterError.refused(state.lastLine ?? "Pairing failed. Issue a fresh code; a used or expired code cannot be retried.") }
+        if exit == 0 { return InstallOutcome(enrolled: true, benchmarkPassed: true, message: nil) }
+        guard state.enrolled else { throw McClusterError.refused(state.lastLine ?? "Pairing failed. Issue a fresh code; a used or expired code cannot be retried.") }
+        return InstallOutcome(enrolled: true, benchmarkPassed: false, message: state.lastLine)
+    }
+
+    /// Sets this device's role. The running worker reports it in its next signed heartbeat.
+    public func setRole(_ role: String, clusterName: String?, name: String, orgId: String, computeURL: URL) async throws {
+        guard ["worker", "cluster_host"].contains(role) else { throw McClusterError.refused("Choose Worker or Cluster host.") }
+        var arguments = arguments("role", name: name, orgId: orgId, computeURL: computeURL) + ["--set", role]
+        if role == "cluster_host", let clusterName, !clusterName.trimmingCharacters(in: .whitespaces).isEmpty { arguments += ["--cluster-name", clusterName] }
+        let output = try await run(arguments)
+        guard output.exitCode == 0 else { throw McClusterError.unexpected(Self.lastMeaningfulLine(output.text) ?? "The role could not be saved.") }
     }
 
     public func stop(name: String, orgId: String, computeURL: URL) async throws {
@@ -114,6 +133,8 @@ final class InstallStream: @unchecked Sendable {
     private let onLine: @Sendable (String) -> Void
     private var pending = ""
     private(set) var credentialSent = false
+    /// The worker prints this only after Core accepted the credential and the device key.
+    private(set) var enrolled = false
     private(set) var lastLine: String?
 
     init(credential: SecretBytes, input: FileHandle, onLine: @escaping @Sendable (String) -> Void) {
@@ -152,6 +173,7 @@ final class InstallStream: @unchecked Sendable {
     private func emit(_ raw: String) {
         let line = redactCredentials(raw).trimmingCharacters(in: .whitespaces)
         guard !line.isEmpty, !line.hasPrefix("mcen1_") else { return }
+        if line.hasPrefix("Device enrolled.") { enrolled = true }
         lastLine = WorkerInstaller.lastMeaningfulLine(line) ?? lastLine
         onLine(line)
     }
