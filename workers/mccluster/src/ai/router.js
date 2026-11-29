@@ -207,6 +207,34 @@ async function latestSystemHealth(env, orgId) {
   };
 }
 
+
+/* Ontology refresh: owner-only manual trigger and status. The hourly timer on Core is the other trigger; a
+   manual request coalesces into a refresh that is already queued or running instead of adding a second one. */
+async function pendingOntologyRefresh(env, orgId) {
+  const params = new URLSearchParams({
+    org_id: `eq.${orgId}`,
+    job_type: 'eq.ontology_refresh',
+    status: 'in.(queued,running)',
+    select: 'id,status,input,created_at,run_after',
+    order: 'created_at.asc',
+    limit: '1'
+  });
+  const res = await fetch(`${env.SUPABASE_URL}/rest/v1/ops_agent_jobs?${params.toString()}`, { headers: serviceHeaders(env) });
+  const rows = await res.json().catch(() => []);
+  if (!res.ok) throw Object.assign(new Error('failed to read pending ontology refresh'), { status: 502 });
+  return rows?.[0] || null;
+}
+
+async function ontologyRefreshStatus(env, orgId) {
+  const res = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/ops_ontology_refresh_status_service`, {
+    method: 'POST', headers: serviceHeaders(env), body: JSON.stringify({ p_org: orgId })
+  });
+  const data = await res.json().catch(() => null);
+  if (res.status === 404) return { provisioned: false };
+  if (!res.ok) throw Object.assign(new Error('failed to read ontology refresh status'), { status: 502 });
+  return { provisioned: true, ...data };
+}
+
 export async function handleAiRequest(request, env, user) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '') || '/';
@@ -249,6 +277,7 @@ export async function handleAiRequest(request, env, user) {
       build_code: BUILD_CODE_ROUTE,
       status: '/v1/ai/status',
       system_health: '/v1/ai/system-health',
+      ontology_refresh: '/v1/ai/ontology-refresh',
       objective_synthesis: 'automatic after successful context ingest',
       allowed_job_types: [...OWNER_JOB_TYPES]
     });
@@ -311,6 +340,36 @@ export async function handleAiRequest(request, env, user) {
       input: { requested_by: 'owner_api', requested_at: new Date().toISOString() }
     });
     return reply(request, env, { queued: true, system_health_refresh: true, job }, 202);
+  }
+
+  if (path === '/v1/ai/ontology-refresh' && request.method === 'GET') {
+    const [status, pending] = await Promise.all([ontologyRefreshStatus(env, orgId), pendingOntologyRefresh(env, orgId)]);
+    return reply(request, env, { ok: true, ...status, pending_job: pending, refresh: { method: 'POST', path: '/v1/ai/ontology-refresh' } });
+  }
+
+  if (path === '/v1/ai/ontology-refresh' && request.method === 'POST') {
+    const body = await readJson(request);
+    if (body.org_id && body.org_id !== orgId) return fail(request, env, 'cross-org ontology refresh denied', 403);
+    const pending = await pendingOntologyRefresh(env, orgId);
+    if (pending) return reply(request, env, { queued: false, coalesced: true, job: pending }, 200);
+    const res = await fetch(`${env.SUPABASE_URL}/rest/v1/ops_agent_jobs`, {
+      method: 'POST',
+      headers: { ...serviceHeaders(env), Prefer: 'return=representation' },
+      body: JSON.stringify({
+        org_id: orgId,
+        job_type: 'ontology_refresh',
+        target_type: 'organization',
+        target_id: orgId,
+        status: 'queued',
+        priority: 60,
+        max_attempts: 3,
+        run_after: new Date().toISOString(),
+        input: { trigger: 'manual', force: body.force === true, requested_by: 'owner_api', requested_by_user: user.id, requested_at: new Date().toISOString() }
+      })
+    });
+    const rows = await res.json().catch(() => []);
+    if (!res.ok || !rows?.length) return fail(request, env, 'failed to enqueue ontology refresh', 502);
+    return reply(request, env, { queued: true, coalesced: false, job: rows[0] }, 202);
   }
 
   if (path === '/v1/ai/task' && request.method === 'POST') {
