@@ -9,7 +9,7 @@
 // every request to a non-local host is aborted except the API host, which is answered in-process.
 //
 // Needs: PostgreSQL 16 reachable as PGHOST/PGPORT/PGUSER (trust auth), POSTGREST_BIN (PostgREST 12), Playwright's
-// Chromium, and THREE_DIR (an unpacked three@0.180.0 npm package) for the 3D viewer step.
+// Chromium (or CHROMIUM_PATH), and THREE_DIR (an unpacked three@0.180.0 npm package) for the 3D viewer step.
 // Usage:
 //   PGHOST=127.0.0.1 PGPORT=5497 PGUSER=postgres POSTGREST_BIN=/path/postgrest THREE_DIR=/path/three/package \
 //   HQ_E2E_OUT=/path/to/screens node scripts/e2e/hq-stations.e2e.mjs
@@ -171,7 +171,7 @@ await new Promise((r) => site.listen(4173, '127.0.0.1', r));
 const SITE = 'http://127.0.0.1:4173';
 
 /* ---------- browser ---------- */
-const browser = await chromium.launch({ headless: true, args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const pageErrors = [];
 async function device(who, { profile = null, width = 390, height = 844 } = {}) {
   const opts = profile ? { ...devices[profile] } : { viewport: { width, height }, deviceScaleFactor: 2, isMobile: width < 700, hasTouch: width < 700 };
@@ -219,7 +219,7 @@ try {
     assert.equal(r.status, 200);
     const all = r.data.floors.flatMap((f) => f.stations);
     assert.equal(all.length, 19);
-    for (const id of ['f4-recording-room', 'f1-orientation', 'f5-source-review', 'f6-tabletop-briefing']) assert.deepEqual([all.find((s) => s.id === id).status, all.find((s) => s.id === id).reason], ['gated', 'not_bound'], id);
+    for (const id of ['f4-recording-room', 'f4-listening-wall', 'f1-orientation', 'f5-source-review', 'f6-tabletop-briefing']) assert.deepEqual([all.find((s) => s.id === id).status, all.find((s) => s.id === id).reason], ['gated', 'not_bound'], id);
     assert.equal(all.filter((s) => s.status === 'not_wired').length, 8);
   });
 
@@ -311,12 +311,69 @@ try {
     const src = await A2.page.locator('[data-player]').getAttribute('src');
     const bytes = await A2.page.evaluate(async (u) => (await (await fetch(u)).arrayBuffer()).byteLength, src);
     assert.ok(bytes > 0, 'the signed link serves the take');
+    await A2.page.waitForFunction(() => document.querySelector('[data-player]').currentTime > 0, null, { timeout: 5000 });
     await shot(A2.page, '05-booth-second-device.png');
   });
   await check('a second authorized member (B) sees and plays the same take', async () => {
     const r = await call('GET', '/v1/hq/stations/f4-recording-room', 'b');
     assert.equal(r.status, 200); assert.ok(r.data.view.takes.some((t) => t.id === takeId && t.mine === false));
     assert.equal((await call('POST', `/v1/hq/stations/f4-recording-room/takes/${takeId}/play`, 'b', {})).status, 200);
+  });
+
+  await check('listening wall: a member plays privately at 390px; recording and withdrawal are refused', async () => {
+    const binding = await call('POST', '/v1/hq/admin/stations/f4-listening-wall/binding', 'owner', { target_id: projectId, enabled: true });
+    assert.equal(binding.status, 200, JSON.stringify(binding.data));
+    const wall = await device('b');
+    try {
+      await wall.page.goto(station('f4-listening-wall'));
+      await wall.page.locator('[data-view="studio"][data-mode="listen"]').waitFor();
+      assert.equal(await wall.page.locator('[data-recorder], [data-withdraw-ask]').count(), 0);
+      await wall.page.locator(`[data-play="${takeId}"]`).click();
+      await wall.page.locator('[data-play-status].ok').waitFor();
+      const src = await wall.page.locator('[data-player]').getAttribute('src');
+      assert.ok(await wall.page.evaluate(async (u) => (await (await fetch(u)).arrayBuffer()).byteLength, src));
+      await wall.page.waitForFunction(() => document.querySelector('[data-player]').currentTime > 0, null, { timeout: 5000 });
+      await noSideScroll(wall.page, 'listening wall');
+      await shot(wall.page, '05b-listening-wall.png');
+      for (const suffix of ['', `/${takeId}/finalize`, `/${takeId}/withdraw`]) {
+        const r = await call('POST', `/v1/hq/stations/f4-listening-wall/takes${suffix}`, 'b', {});
+        assert.equal(r.status, 409); assert.equal(r.data.detail.state, 'listen_only');
+      }
+      for (const [who, status] of [[null, 401], ['c', 403]]) {
+        assert.equal((await call('GET', '/v1/hq/stations/f4-listening-wall', who)).status, status);
+        assert.equal((await call('POST', `/v1/hq/stations/f4-listening-wall/takes/${takeId}/play`, who, {})).status, status);
+      }
+    } finally { await wall.context.close(); }
+  });
+
+  await check('recorder withdraws with confirmation; new playback is refused and other members lose the take', async () => {
+    const panel = A2.page.locator(`[data-withdraw-panel="${takeId}"]`);
+    await panel.waitFor({ state: 'hidden' });
+    await A2.page.locator(`[data-withdraw-ask="${takeId}"]`).click();
+    await panel.waitFor({ state: 'visible' });
+    assert.equal(await A2.page.locator(`[data-withdraw-ask="${takeId}"]`).getAttribute('aria-expanded'), 'true');
+    await A2.page.locator(`[data-withdraw-cancel="${takeId}"]`).click();
+    await panel.waitFor({ state: 'hidden' });
+    assert.equal(sql(`select status from public.creator_studio_takes where id='${takeId}'`), 'ready');
+    await A2.page.locator(`[data-withdraw-ask="${takeId}"]`).click();
+    await panel.locator('[data-withdraw-reason]').fill('Synthetic rehearsal withdrawal');
+    await A2.page.locator(`[data-withdraw="${takeId}"]`).click();
+    await A2.page.locator(`[data-take="${takeId}"][data-status="withdrawn"]`).waitFor();
+    assert.equal(await A2.page.locator('[data-player]').getAttribute('src'), null);
+    assert.equal(await A2.page.evaluate(() => document.activeElement.matches('[data-takes-heading]')), true);
+    await noSideScroll(A2.page, 'withdrawn take');
+    await shot(A2.page, '05c-consent-withdrawn.png');
+    for (const id of ['f4-recording-room', 'f4-listening-wall']) {
+      const r = await call('GET', `/v1/hq/stations/${id}`, 'b');
+      assert.equal(r.status, 200); assert.ok(!r.data.view.takes.some((t) => t.id === takeId));
+      assert.equal((await call('POST', `/v1/hq/stations/${id}/takes/${takeId}/play`, 'b', {})).status, 410);
+    }
+    await A1.page.reload();
+    await A1.page.locator(`[data-take="${takeId}"][data-status="withdrawn"]`).waitFor();
+    assert.equal(sql(`select status||'|'||(withdrawn_by=created_by)||'|'||consent_version from public.creator_studio_takes where id='${takeId}'`), 'withdrawn|true|hq-booth-test-take-v1');
+    assert.ok([...objects.keys()].some((k) => k.endsWith(`${takeId}.webm`)), 'withdrawal retains the private object pending an owner retention rule');
+    // Previously issued signed URLs may remain usable until their two-minute expiry. This proves refusal of
+    // new playback requests, not immediate invalidation of already delivered bytes or storage URLs.
   });
 
   /* ---- denials ---- */
@@ -372,7 +429,7 @@ try {
     const O = await device('owner', { width: 390 });
     await O.page.goto(`${SITE}/hq/index.html`);
     await O.page.locator('[data-owner]:not([hidden])').waitFor();
-    await O.page.locator('[data-owner] summary').click();
+    await O.page.locator('[data-owner] > summary').click();
     await O.page.locator(`[data-revoke="${projectId}|${U.a}"]`).click();
     await O.page.locator('[data-owner-status].ok').waitFor();
     await O.context.close();
@@ -380,6 +437,8 @@ try {
     const r = await call('GET', '/v1/hq/stations/f4-recording-room', 'a');
     assert.equal(r.status, 403); assert.equal(r.data.detail.reason, 'revoked');
     assert.equal((await call('POST', `/v1/hq/stations/f4-recording-room/takes/${takeId}/play`, 'a', {})).status, 403);
+    assert.equal((await call('GET', '/v1/hq/stations/f4-listening-wall', 'a')).status, 403);
+    assert.equal((await call('POST', `/v1/hq/stations/f4-listening-wall/takes/${takeId}/play`, 'a', {})).status, 403);
     await A1.page.reload();
     await A1.page.locator('[data-state="denied"][data-reason="revoked"]').waitFor();
     await shot(A1.page, '10-booth-revoked.png');
@@ -482,10 +541,10 @@ try {
   /* ---- audit, not-wired, owner panel, desktop ---- */
   await check('every HQ write is in control_audit under the house org', async () => {
     const events = sql(`select string_agg(distinct event, ',' order by event) from public.control_audit where org_id='${HOUSE}' and capability='hq.stations'`).split(',');
-    for (const e of ['hq.studio.project_created', 'hq.studio.member_granted', 'hq.station.bound', 'hq.studio.take_consented', 'hq.studio.take_saved', 'hq.studio.member_revoked', 'hq.station.disabled', 'hq.exercise.created', 'hq.exercise.checked_in', 'hq.exercise.evidence_submitted', 'hq.exercise.evidence_reviewed', 'hq.exercise.debrief_drafted', 'hq.exercise.debrief_finalized']) assert.ok(events.includes(e), `missing ${e}`);
+    for (const e of ['hq.studio.project_created', 'hq.studio.member_granted', 'hq.station.bound', 'hq.studio.take_consented', 'hq.studio.take_saved', 'hq.studio.take_withdrawn', 'hq.studio.member_revoked', 'hq.station.disabled', 'hq.exercise.created', 'hq.exercise.checked_in', 'hq.exercise.evidence_submitted', 'hq.exercise.evidence_reviewed', 'hq.exercise.debrief_drafted', 'hq.exercise.debrief_finalized']) assert.ok(events.includes(e), `missing ${e}`);
     await F.page.goto(`${SITE}/hq/index.html`);
     await F.page.locator('[data-owner]:not([hidden])').waitFor();
-    await F.page.locator('[data-owner] summary').click();
+    await F.page.locator('[data-owner] > summary').click();
     await F.page.locator('[data-audit] li b').first().waitFor();
     await F.page.locator('[data-audit]').scrollIntoViewIfNeeded();
     await shot(F.page, '17-owner-controls-audit.png');

@@ -65,6 +65,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .btn:disabled { opacity: .55; cursor: not-allowed; }
 .hq-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .withdraw { display: grid; gap: 8px; margin-top: 8px; padding: 12px; border: 1px dashed var(--hq-line); border-radius: 10px; }
+.withdraw[hidden] { display: none; }
 [tabindex="-1"]:focus { outline: none; }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .btn.block { width: 100%; }
