@@ -5,7 +5,10 @@ import { spawnSync } from 'node:child_process';
 import { dryRun, redact, DryRunError, MAX_CONVERSATIONS, ADAPTER_VERSION } from '../src/context/claude-export-adapter.mjs';
 
 const ORG = '00000000-0000-4000-8000-00000000000a';
-const fx = (name) => readFileSync(new URL(`./fixtures/claude-export/${name}`, import.meta.url), 'utf8');
+// Credentials-shaped samples are assembled only in memory; tracked JSON/JSONL holds a visible marker.
+const syntheticAnthropicKey = ['sk', 'ant', 'api03', '0'.repeat(48)].join('-');
+const rawFx = (name) => readFileSync(new URL(`./fixtures/claude-export/${name}`, import.meta.url), 'utf8');
+const fx = (name) => rawFx(name).replaceAll('{{SYNTHETIC_ANTHROPIC_KEY}}', syntheticAnthropicKey);
 const exportInput = () => ({ conversationsText: fx('conversations.json'), projectsText: fx('projects.json') });
 const code = (fn) => { try { fn(); } catch (e) { return e.code; } return null; };
 
@@ -26,11 +29,11 @@ test('a project selection returns only that project, as context-ingest envelopes
 });
 
 test('the JSONL fixture path selects by id and produces the same envelopes as the export', () => {
-  const ids = ['c0000000-0000-4000-8000-000000000002'];
+  const ids = ['c0000000-0000-4000-8000-000000000001', 'c0000000-0000-4000-8000-000000000002'];
   const a = dryRun({ jsonlText: fx('sample.jsonl') }, { orgId: ORG, conversationIds: ids });
   const b = dryRun(exportInput(), { orgId: ORG, conversationIds: ids });
-  assert.deepEqual(a.envelopes[0].messages, b.envelopes[0].messages);
-  assert.equal(a.envelopes[0].idempotency_key, b.envelopes[0].idempotency_key);
+  assert.deepEqual(a.envelopes.map((e) => e.messages), b.envelopes.map((e) => e.messages));
+  assert.deepEqual(a.envelopes.map((e) => e.idempotency_key), b.envelopes.map((e) => e.idempotency_key));
 });
 
 test('there is no full-account mode: a selector is required and the selection is capped', () => {
@@ -85,3 +88,16 @@ test('the adapter and its CLI hold no network, database or send path', () => {
     assert.doesNotMatch(text, /\bfetch\(|supabase\.mjs|SUPABASE_|postgres|http\.request|https\.request/);
   }
 });
+
+test('tracked export fixtures use markers while generated samples still exercise credential redaction', () => {
+  const keyPattern = /\bsk-ant-[A-Za-z0-9_-]{20,}/;
+  for (const name of ['conversations.json', 'sample.jsonl']) {
+    assert.ok(rawFx(name).includes('{{SYNTHETIC_ANTHROPIC_KEY}}'));
+    assert.doesNotMatch(rawFx(name), keyPattern);
+    assert.match(fx(name), keyPattern);
+  }
+  const result = redact(syntheticAnthropicKey);
+  assert.equal(result.text, '[REDACTED:anthropic_key]');
+  assert.equal(result.redactions[0].kind, 'anthropic_key');
+});
+

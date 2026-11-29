@@ -7,7 +7,7 @@
     "updated_at": "2026-11-20T14:05:00Z",
     "chat_messages": [
       {"uuid": "m0000000-0000-4000-8000-000000000001", "sender": "human", "created_at": "2026-11-20T14:00:00Z",
-       "content": [{"type": "text", "text": "Draft the adapter. My test address is fixture.person@example.com and my test key is sk-ant-api03-FAKEFAKEFAKEFAKEFAKEFAKE."}],
+       "content": [{"type": "text", "text": "Draft the adapter. My test address is fixture.person@example.com and my test key is {{SYNTHETIC_ANTHROPIC_KEY}}."}],
        "attachments": [{"file_name": "private.pdf", "file_type": "pdf", "file_size": 1200, "extracted_content": "PRIVATE ATTACHMENT TEXT"}], "files": [{"file_name": "photo.jpg"}]},
       {"uuid": "m0000000-0000-4000-8000-000000000002", "sender": "assistant", "created_at": "2026-11-20T14:01:00Z",
        "content": [{"type": "thinking", "thinking": "private reasoning"}, {"type": "text", "text": "Here is a plan. Call 203-555-0147 if needed."}, {"type": "tool_use", "name": "x", "input": {}}]},
@@ -38,3 +38,4 @@
     ]
   }
 ]
+
