@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 801,
+  "candidate_count": 807,
   "capability_source_count": 107,
-  "support_only_count": 694,
-  "checks_total": 3099,
-  "checks_passed": 3099,
+  "support_only_count": 700,
+  "checks_total": 3123,
+  "checks_passed": 3123,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -84,6 +84,9 @@
     "core/data/fictional-city/district.v1.json",
     "core/data/fictional-city/places.v1.json",
     "core/ontology/graph-v2.json",
+    "core/production-executor.prime.example.json",
+    "core/test/helpers/production-fixtures.mjs",
+    "core/test/production-blend-render.test.mjs",
     "create.html",
     "css/daylight.css",
     "css/equity-uprise-app.css",
@@ -171,6 +174,7 @@
     "docs/control-plane/ONTOLOGY-GRAPH-V2.md",
     "docs/control-plane/OVH-510-CONTRACT-AND-AUTH-RUNBOOK.md",
     "docs/control-plane/POLICY-FELLOWSHIP-LADDER.md",
+    "docs/control-plane/PRODUCTION-PIPELINE.md",
     "docs/control-plane/PRODUCTION-SCHEMA-RECONCILIATION-2026-10-28.md",
     "docs/control-plane/PROGRAM-LEDGER.md",
     "docs/control-plane/REPOSITORY-GOVERNANCE.md",
@@ -178,6 +182,7 @@
     "docs/control-plane/SECURITY-POSTURE.md",
     "docs/control-plane/SPATIAL-INTELLIGENCE.md",
     "docs/control-plane/STRIPE-RECONCILER-CLAUDE-HANDOFF.md",
+    "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md",
     "docs/control-plane/WORLD-ENVIRONMENT.md",
     "docs/control-plane/WORLD-FEED-AND-MISSIONS-20261117.md",
     "docs/control-plane/WORLD-GLOBE-FEED-AND-ANALYTICS.md",
@@ -228,6 +233,7 @@
     "docs/control-plane/handoff-20261123/specs/SPEC-M5.md",
     "docs/control-plane/handoff-20261123/specs/SPEC-PLATFORM.md",
     "docs/control-plane/registry.json",
+    "docs/creator/GET-IT-BACK-60S-PRIME-HANDOFF.md",
     "docs/design/HERE-BRAND-LIBRARY.md",
     "docs/design/HERE-CURRENT-STATE-AUDIT.md",
     "docs/design/WORLD-SIGN-IN-DOOR.md",
@@ -815,7 +821,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "801 entries"
+      "detail": "807 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -2234,6 +2240,66 @@
     },
     {
       "name": "core/ontology/graph-v2.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/production-executor.prime.example.json capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/production-executor.prime.example.json classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "core/production-executor.prime.example.json support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "core/production-executor.prime.example.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/helpers/production-fixtures.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/helpers/production-fixtures.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "core/test/helpers/production-fixtures.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "core/test/helpers/production-fixtures.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/production-blend-render.test.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/production-blend-render.test.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "core/test/production-blend-render.test.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "core/test/production-blend-render.test.mjs support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -3883,6 +3949,26 @@
       "detail": ""
     },
     {
+      "name": "docs/control-plane/PRODUCTION-PIPELINE.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/PRODUCTION-PIPELINE.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/control-plane/PRODUCTION-PIPELINE.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/control-plane/PRODUCTION-PIPELINE.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "docs/control-plane/PRODUCTION-SCHEMA-RECONCILIATION-2026-10-28.md capability ids known",
       "passed": true,
       "detail": ""
@@ -4014,6 +4100,26 @@
     },
     {
       "name": "docs/control-plane/STRIPE-RECONCILER-CLAUDE-HANDOFF.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -5014,6 +5120,26 @@
     },
     {
       "name": "docs/control-plane/registry.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/creator/GET-IT-BACK-60S-PRIME-HANDOFF.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/creator/GET-IT-BACK-60S-PRIME-HANDOFF.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/creator/GET-IT-BACK-60S-PRIME-HANDOFF.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/creator/GET-IT-BACK-60S-PRIME-HANDOFF.md support rationale present",
       "passed": true,
       "detail": ""
     },
