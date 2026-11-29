@@ -2,6 +2,24 @@
 
 > Update this file whenever completion, maturity, visual direction, or next work changes.
 
+## PRIM3 music-video sets on the HQ — 2026-11-29 — BUILT AND MACHINE-VERIFIED (92/92), owner visual approval open
+
+Owner, 2026-11-29: build every PRIM3 ("Cyber Security Specialist") music video as environments in the HQ and the
+Bridgeport map, with the building's hardware (cameras, Wi-Fi, plumbing and more) in the story; make whatever is
+missing; refine all equipment for technical accuracy and photoreal shading.
+
+- Plan: `docs/music/prim3/MUSIC-VIDEO-SCENE-PLAN.md` + `prim3-music-video-scenes.v1.json`, generated from
+  `data/albums.json` and the timed lyrics: 13 tracks, 93 scenes (79 HQ with cameras, 14 city), per-track technical
+  accuracy notes. Dive In has no vocal take yet (instrumental plan: the plumbing tour).
+- Set: `production/hq-interior-v2/prim3-mv/EU_HQ_PRIM3_MV_Sets_v1.blend`, a NEW file built from the v2.2 set (opened
+  read-only; the v2 set and every canonical GLB unchanged). Adds 16 prop masters, the services layer (plumbing,
+  electrical, HVAC, fire protection; Step 7 floor devices that duplicate the vendor electronics hidden, not deleted),
+  45 wall devices moved to code heights (NFPA 72 strobes, ADA 308 readers and room units) as proposals to the
+  electronics registry, a PBR refinement pass on 152 materials, open B1 rack frames and real B1 lights (this set
+  only), and 79 scene cameras. Read `production/hq-interior-v2/prim3-mv/README.md`.
+- Open: owner visual approval; owner decision on the 45 code-height corrections before the registry changes; city-side
+  assets listed as `city:` in the plan; on-screen graphics; GPU final frames on Prime.
+
 ## HQ interior rebuild v2 (Floors 1–7) — Blender set — 2026-11-28 — BUILT AND MACHINE-VERIFIED, owner visual approval open
 
 **v2.1 (same day): merged with the existing furnished floors.** The first v2 build had dropped the whole v3 interior

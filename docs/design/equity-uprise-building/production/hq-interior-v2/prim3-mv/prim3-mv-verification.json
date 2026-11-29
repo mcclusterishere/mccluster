@@ -1,0 +1,546 @@
+{
+ "blend": "EU_HQ_PRIM3_MV_Sets_v1.blend",
+ "passed": 92,
+ "total": 92,
+ "checks": [
+  {
+   "check": "source v2 set unchanged since the build",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "scene plan unchanged since the build",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "reopens with the build id",
+   "pass": true,
+   "detail": "eu-hq-prim3-mv-sets-1"
+  },
+  {
+   "check": "prop master prop-sdr-halfduplex-6ghz envelope",
+   "pass": true,
+   "detail": [
+    124.0,
+    93.1,
+    20.6
+   ]
+  },
+  {
+   "check": "prop master prop-sdr-halfduplex-6ghz carries no logo material",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "prop master prop-sma-whip-antenna envelope",
+   "pass": true,
+   "detail": [
+    11.0,
+    11.0,
+    200.0
+   ]
+  },
+  {
+   "check": "prop master prop-sma-whip-antenna carries no logo material",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "prop master prop-wifi-audit-appliance envelope",
+   "pass": true,
+   "detail": [
+    140.0,
+    100.1,
+    206.0
+   ]
+  },
+  {
+   "check": "prop master prop-wifi-audit-appliance carries no logo material",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "prop master prop-rfid-research-tool envelope",
+   "pass": true,
+   "detail": [
+    54.0,
+    87.5,
+    16.2
+   ]
+  },
+  {
+   "check": "prop master prop-rfid-research-tool carries no logo material",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "prop master prop-usb-keystroke-injector envelope",
+   "pass": true,
+   "detail": [
+    18.0,
+    58.0,
+    9.0
+   ]
+  },
+  {
+   "check": "prop master prop-usb-keystroke-injector carries no logo material",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "prop master prop-rf-shield-enclosure envelope",
+   "pass": true,
+   "detail": [
+    428.0,
+    332.0,
+    200.0
+   ]
+  },
+  {
+   "check": "prop master prop-rf-shield-enclosure carries no logo material",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "prop master prop-nas-5bay-desktop envelope",
+   "pass": true,
+   "detail": [
+    199.0,
+    229.7,
+    166.0
+   ]
+  },
+  {
+   "check": "prop master prop-nas-5bay-desktop carries no logo material",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "prop master prop-hdd-35-open envelope",
+   "pass": true,
+   "detail": [
+    101.6,
+    147.0,
+    24.9
+   ]
+  },
+  {
+   "check": "prop master prop-hdd-35-open carries no logo material",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "prop master prop-smart-meter-form2s envelope",
+   "pass": true,
+   "detail": [
+    240.0,
+    180.0,
+    340.0
+   ]
+  },
+  {
+   "check": "prop master prop-smart-meter-form2s carries no logo material",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "prop master prop-a19-smart-bulb envelope",
+   "pass": true,
+   "detail": [
+    60.0,
+    60.0,
+    112.0
+   ]
+  },
+  {
+   "check": "prop master prop-a19-smart-bulb carries no logo material",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "prop master prop-smartwatch envelope",
+   "pass": true,
+   "detail": [
+    39.0,
+    230.0,
+    14.2
+   ]
+  },
+  {
+   "check": "prop master prop-smartwatch carries no logo material",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "prop master prop-smartphone envelope",
+   "pass": true,
+   "detail": [
+    71.5,
+    147.0,
+    8.4
+   ]
+  },
+  {
+   "check": "prop master prop-smartphone carries no logo material",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "prop master prop-sub250-quadcopter envelope",
+   "pass": true,
+   "detail": [
+    359.2,
+    201.5,
+    96.5
+   ]
+  },
+  {
+   "check": "prop master prop-sub250-quadcopter carries no logo material",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "prop master prop-cable-teaching-board envelope",
+   "pass": true,
+   "detail": [
+    1220.0,
+    30.0,
+    610.0
+   ]
+  },
+  {
+   "check": "prop master prop-cable-teaching-board carries no logo material",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "prop master prop-phone-repair-kiosk envelope",
+   "pass": true,
+   "detail": [
+    1850.0,
+    935.0,
+    2390.0
+   ]
+  },
+  {
+   "check": "prop master prop-phone-repair-kiosk carries no logo material",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "prop master prop-open-rack-frame-b1 envelope",
+   "pass": true,
+   "detail": [
+    670.0,
+    916.0,
+    2286.0
+   ]
+  },
+  {
+   "check": "prop master prop-open-rack-frame-b1 carries no logo material",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "prop masters stay out of the view layer (instanced only)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "placement PRIM3_prop-sdr-halfduplex-6ghz_B1_01 rests on B1-LAB-TABLE-01::table_rect",
+   "pass": true,
+   "detail": -0.0003
+  },
+  {
+   "check": "placement PRIM3_prop-sdr-halfduplex-6ghz_B1_01 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-sma-whip-antenna_B1_01 rests on B1-LAB-TABLE-01::table_rect",
+   "pass": true,
+   "detail": -0.0003
+  },
+  {
+   "check": "placement PRIM3_prop-sma-whip-antenna_B1_01 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-wifi-audit-appliance_B1_01 rests on B1-LAB-TABLE-01::table_rect",
+   "pass": true,
+   "detail": -0.0003
+  },
+  {
+   "check": "placement PRIM3_prop-wifi-audit-appliance_B1_01 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-rf-shield-enclosure_B1_01 rests on B1-LAB-TABLE-01::table_rect",
+   "pass": true,
+   "detail": -0.0003
+  },
+  {
+   "check": "placement PRIM3_prop-rf-shield-enclosure_B1_01 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-usb-keystroke-injector_B1_01 rests on B1-LAB-TABLE-01::table_rect",
+   "pass": true,
+   "detail": -0.0003
+  },
+  {
+   "check": "placement PRIM3_prop-usb-keystroke-injector_B1_01 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-smartphone_B1_01 rests on B1-LAB-TABLE-01::table_rect",
+   "pass": true,
+   "detail": -0.0003
+  },
+  {
+   "check": "placement PRIM3_prop-smartphone_B1_01 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-nas-5bay-desktop_B1_01 rests on B1-TELECOM-RACKS-01::1::shelf2",
+   "pass": true,
+   "detail": -0.0
+  },
+  {
+   "check": "placement PRIM3_prop-nas-5bay-desktop_B1_01 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-hdd-35-open_B1_01 rests on B1-TELECOM-RACKS-01::1::shelf1",
+   "pass": true,
+   "detail": -0.0
+  },
+  {
+   "check": "placement PRIM3_prop-hdd-35-open_B1_01 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-cable-teaching-board_B1_01 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-smart-meter-form2s_B1_01 rests on B1-WORKSHOP-BENCH-01::workbench",
+   "pass": true,
+   "detail": -0.0
+  },
+  {
+   "check": "placement PRIM3_prop-smart-meter-form2s_B1_01 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-a19-smart-bulb_B1_01 rests on B1-WORKSHOP-BENCH-01::workbench",
+   "pass": true,
+   "detail": -0.0
+  },
+  {
+   "check": "placement PRIM3_prop-a19-smart-bulb_B1_01 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-smartwatch_B1_01 rests on B1-WORKSHOP-BENCH-01::workbench",
+   "pass": true,
+   "detail": -0.0
+  },
+  {
+   "check": "placement PRIM3_prop-smartwatch_B1_01 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-hdd-35-open_B1_02 rests on B1-WORKSHOP-BENCH-01::workbench",
+   "pass": true,
+   "detail": -0.0
+  },
+  {
+   "check": "placement PRIM3_prop-hdd-35-open_B1_02 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-hdd-35-open_B1_03 rests on B1-WORKSHOP-BENCH-01::workbench",
+   "pass": true,
+   "detail": -0.0
+  },
+  {
+   "check": "placement PRIM3_prop-hdd-35-open_B1_03 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-rfid-research-tool_1_01 rests on KIT_RECEPTION_COUNTER_mesh",
+   "pass": true,
+   "detail": 0.0
+  },
+  {
+   "check": "placement PRIM3_prop-rfid-research-tool_1_01 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-smartphone_1_02 rests on KIT_RECEPTION_COUNTER_mesh",
+   "pass": true,
+   "detail": -0.0
+  },
+  {
+   "check": "placement PRIM3_prop-smartphone_1_02 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-smartphone_2_03 rests on KIT_FORUM_TABLE_mesh",
+   "pass": true,
+   "detail": 0.0
+  },
+  {
+   "check": "placement PRIM3_prop-smartphone_2_03 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-smartwatch_2_02 rests on KIT_FORUM_TABLE_mesh",
+   "pass": true,
+   "detail": 0.0
+  },
+  {
+   "check": "placement PRIM3_prop-smartwatch_2_02 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-sub250-quadcopter_3_01 rests on KIT_TECH_BENCH_mesh",
+   "pass": true,
+   "detail": -0.0
+  },
+  {
+   "check": "placement PRIM3_prop-sub250-quadcopter_3_01 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-smartphone_6_04 rests on KIT_COMMAND_TABLE_mesh",
+   "pass": true,
+   "detail": -0.0
+  },
+  {
+   "check": "placement PRIM3_prop-smartphone_6_04 clears other objects",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "placement PRIM3_prop-sub250-quadcopter_EXT_02 is outside the plate (staging)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "placement PRIM3_prop-phone-repair-kiosk_EXT_01 is outside the plate (staging)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "placement PRIM3_prop-smartphone_EXT_05 is outside the plate (staging)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "placement PRIM3_prop-usb-keystroke-injector_EXT_02 is outside the plate (staging)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "placement PRIM3_prop-smart-meter-form2s_EXT_02 is outside the plate (staging)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "placement PRIM3_prop-a19-smart-bulb_EXT_02 is outside the plate (staging)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "code-height moves applied",
+   "pass": true,
+   "detail": 45
+  },
+  {
+   "check": "moved devices clash with no other device",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "strobes: lens band inside 80-96 in AFF",
+   "pass": true,
+   "detail": 12
+  },
+  {
+   "check": "readers: top of operable face at or below 48 in AFF",
+   "pass": true,
+   "detail": [
+    44.39,
+    44.39,
+    44.39,
+    44.39,
+    44.39,
+    44.39,
+    44.39,
+    44.39
+   ]
+  },
+  {
+   "check": "services layer present (921 minus the superseded duplicates)",
+   "pass": true,
+   "detail": 809
+  },
+  {
+   "check": "every service system has its installed finish",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "services span B1 to the roof in the building frame",
+   "pass": true,
+   "detail": [
+    -13.47,
+    87.3
+   ]
+  },
+  {
+   "check": "every device and service material is refined",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "check": "bevelled-edge shading on refined materials",
+   "pass": true,
+   "detail": 165
+  },
+  {
+   "check": "one camera per HQ scene",
+   "pass": true,
+   "detail": [
+    79,
+    79
+   ]
+  },
+  {
+   "check": "scene cameras sit inside their floor and see their target",
+   "pass": true,
+   "detail": []
+  }
+ ]
+}

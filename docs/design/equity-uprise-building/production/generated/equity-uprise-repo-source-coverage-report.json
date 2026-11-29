@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 807,
+  "candidate_count": 810,
   "capability_source_count": 107,
-  "support_only_count": 700,
-  "checks_total": 3123,
-  "checks_passed": 3123,
+  "support_only_count": 703,
+  "checks_total": 3135,
+  "checks_passed": 3135,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -269,6 +269,9 @@
     "docs/legal/EXPOSURE-AUDIT.md",
     "docs/music-platform.md",
     "docs/music/ARTIST-PAGES.md",
+    "docs/music/prim3/MUSIC-VIDEO-SCENE-PLAN.md",
+    "docs/music/prim3/build_scene_plan.py",
+    "docs/music/prim3/prim3-music-video-scenes.v1.json",
     "docs/music/screenshots/artists-20261124/album-equity-uprise-390.png",
     "docs/music/screenshots/artists-20261124/artist-equity-uprise-390.png",
     "docs/pay-now.md",
@@ -821,7 +824,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "807 entries"
+      "detail": "810 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -5830,6 +5833,66 @@
     },
     {
       "name": "docs/music/ARTIST-PAGES.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/music/prim3/MUSIC-VIDEO-SCENE-PLAN.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/music/prim3/MUSIC-VIDEO-SCENE-PLAN.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/music/prim3/MUSIC-VIDEO-SCENE-PLAN.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/music/prim3/MUSIC-VIDEO-SCENE-PLAN.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/music/prim3/build_scene_plan.py capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/music/prim3/build_scene_plan.py classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/music/prim3/build_scene_plan.py support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/music/prim3/build_scene_plan.py support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/music/prim3/prim3-music-video-scenes.v1.json capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/music/prim3/prim3-music-video-scenes.v1.json classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/music/prim3/prim3-music-video-scenes.v1.json support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/music/prim3/prim3-music-video-scenes.v1.json support rationale present",
       "passed": true,
       "detail": ""
     },

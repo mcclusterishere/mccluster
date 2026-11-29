@@ -1,0 +1,3147 @@
+{
+  "schema": "prim3-music-video-scenes/1",
+  "album": {
+    "slug": "prim3",
+    "name": "Cyber Security Specialist",
+    "artist": "PRIM3",
+    "tracks": 13
+  },
+  "frames": {
+    "hq": "Core V2 plan frame: feet from the south-west corner, X east, Y north, Z = absolute elevation (F1 FFE 0). Camera pos_ft/target_ft are absolute; height_aff_ft is above that floor.",
+    "city": "core/data/fictional-city/places.v1.json metres (x, z); the HQ plate sits rotated 180 deg at city (0, 88)."
+  },
+  "boundaries": [
+    "Every attack shown is a sandbox exercise against the HQ's own systems or a fictional target; no real person's data, real company, real ISAC or working exploit string appears on screen.",
+    "Real government buildings (the two Bridgeport courthouses) are never story locations.",
+    "Personal footage and media stay on Prime; no AI-service uploads or paid generation for this plan.",
+    "Logos: none drawn. Brand slots stay empty unless the owner supplies artwork."
+  ],
+  "tracks": [
+    {
+      "n": 1,
+      "slug": "got-wifi",
+      "title": "Got WiFi?",
+      "seconds": 92.4,
+      "audio": "assets/audio/got-wifi.mp3",
+      "lyrics": "data/lyrics/got-wifi.json",
+      "lyrics_pending": false,
+      "concept": "The blue-team anthem. PRIM3 defends the HQ's own wireless network from the B1 sandbox lab while a 'black hat' tries every attack the lyric names. Each attack lands on the real HQ hardware it targets and is caught on the device that catches it. The building wins.",
+      "scenes": [
+        {
+          "id": "MV01-S01",
+          "t": 1.0,
+          "cue": "If you got Wi-Fi",
+          "location": "C-ISLAND",
+          "where": "Equity Uprise Island: the HQ seen from outside, footbridge doorway",
+          "kind": "CITY",
+          "action": "Night exterior; HQ windows flicker floor by floor as the ceiling APs come up. Push in to the footbridge doorway.",
+          "assets": [
+            "city:hq-exterior-night-glazing"
+          ],
+          "city_ref": "hq-island",
+          "city_xy_m": [
+            0,
+            74
+          ],
+          "t_end": 20.33
+        },
+        {
+          "id": "MV01-S02",
+          "t": 20.33,
+          "cue": "Blue team defense is my perspective",
+          "location": "B1-LAB",
+          "where": "B1 sandbox lab (crew hub): lab table, liaison console, dashboard wall",
+          "kind": "HQ",
+          "action": "PRIM3 at the lab table, the dashboard wall lit with the sandbox clone of the HQ network.",
+          "assets": [
+            "obj:B1-LAB-TABLE-01",
+            "obj:B1-LAB-DASHBOARD-01",
+            "prop:prop-wifi-audit-appliance"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              30,
+              41,
+              -9.3
+            ],
+            "target_ft": [
+              36,
+              47,
+              -10.5
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 4.2
+          },
+          "t_end": 26.15
+        },
+        {
+          "id": "MV01-S03",
+          "t": 26.15,
+          "cue": "Evil twin rogue access",
+          "location": "F1-LOBBY",
+          "where": "Floor 1 arrival: reception counter, passport kiosks, Journey Wall, east entrance reader and intercom",
+          "kind": "HQ",
+          "action": "A visitor's phone shows two identical network names. Cut to the lobby's ceiling AP: its scanning radio catches the clone.",
+          "assets": [
+            "dev:cisco-cw9178i",
+            "prop:prop-smartphone"
+          ],
+          "floor": 1,
+          "camera": {
+            "pos_ft": [
+              38,
+              26,
+              5.0
+            ],
+            "target_ft": [
+              36,
+              20,
+              10.65
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 5.0
+          },
+          "t_end": 27.56
+        },
+        {
+          "id": "MV01-S04",
+          "t": 27.56,
+          "cue": "Wireless intrusion prevention system detects it",
+          "location": "F1-IDF",
+          "where": "Floor 1 IDF rack (APC AR3100, Cisco C9300X, Panduit/Corning patching)",
+          "kind": "HQ",
+          "action": "Status LEDs on the floor switch; the rogue port goes amber, then dark.",
+          "assets": [
+            "dev:cisco-c9300x-48hx",
+            "dev:panduit-cp48bly"
+          ],
+          "floor": 1,
+          "camera": {
+            "pos_ft": [
+              47.5,
+              60.6,
+              5.0
+            ],
+            "target_ft": [
+              45,
+              63,
+              5.5
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 5.0
+          },
+          "t_end": 30.86
+        },
+        {
+          "id": "MV01-S05",
+          "t": 30.86,
+          "cue": "Hack RF sniffs",
+          "location": "B1-LAB",
+          "where": "B1 sandbox lab (crew hub): lab table, liaison console, dashboard wall",
+          "kind": "HQ",
+          "action": "Macro on the software-defined radio and its whip antenna on the lab table.",
+          "assets": [
+            "prop:prop-sdr-halfduplex-6ghz",
+            "prop:prop-sma-whip-antenna"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              33.2,
+              42.4,
+              -10.3
+            ],
+            "target_ft": [
+              34.0,
+              44.2,
+              -11.05
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 3.2
+          },
+          "t_end": 35.08
+        },
+        {
+          "id": "MV01-S06",
+          "t": 35.08,
+          "cue": "And if they jam spectrums",
+          "location": "B1-LAB",
+          "where": "B1 sandbox lab (crew hub): lab table, liaison console, dashboard wall",
+          "kind": "HQ",
+          "action": "The radio goes into the RF shield box; the lid closes, the screen trace flattens.",
+          "assets": [
+            "prop:prop-rf-shield-enclosure"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              38,
+              42,
+              -10.1
+            ],
+            "target_ft": [
+              39,
+              44,
+              -11.0
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 3.4
+          },
+          "t_end": 39.42
+        },
+        {
+          "id": "MV01-S07",
+          "t": 39.42,
+          "cue": "Can't blue snarf, blue jack this",
+          "location": "F2-FORUM",
+          "where": "Floor 2 public forum: oval forum table, forum display, east staff desks, restroom wet wall",
+          "kind": "HQ",
+          "action": "Phones on the forum table; a smartwatch face blanks as discoverable mode switches off.",
+          "assets": [
+            "prop:prop-smartphone",
+            "prop:prop-smartwatch",
+            "kit:FORUM_TABLE"
+          ],
+          "floor": 2,
+          "camera": {
+            "pos_ft": [
+              32,
+              36,
+              17.1
+            ],
+            "target_ft": [
+              36,
+              39,
+              16.0
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 3.6
+          },
+          "t_end": 45.73
+        },
+        {
+          "id": "MV01-S08",
+          "t": 45.73,
+          "cue": "I'm WPA3 protected",
+          "location": "F6-COMMAND",
+          "where": "Floor 6 command table and PRIM2 screen",
+          "kind": "HQ",
+          "action": "PRIM2 screen shows the handshake completing (graphics pass).",
+          "assets": [
+            "obj:F06_PRIM2_SCREEN"
+          ],
+          "floor": 6,
+          "camera": {
+            "pos_ft": [
+              36,
+              44,
+              72.5
+            ],
+            "target_ft": [
+              36,
+              51.5,
+              72.9
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 5.0
+          },
+          "t_end": 73.43
+        },
+        {
+          "id": "MV01-S09",
+          "t": 73.43,
+          "cue": "OSI layers I control",
+          "location": "RISER",
+          "where": "MEP riser X50-60 / Y66-72, all floors (services layer)",
+          "kind": "HQ",
+          "action": "Vertical move up the riser through all seven floors: layer 1 (cable tray), layer 2 (IDF switch) and up, one floor per layer.",
+          "assets": [
+            "svc:SVC-DATA-STRUCTURED",
+            "dev:apc-netshelter-sx-ar3100"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              51.5,
+              66.8,
+              -12.5
+            ],
+            "target_ft": [
+              55,
+              69.5,
+              -1.5
+            ],
+            "lens_mm": 14,
+            "height_aff_ft": 1.0
+          },
+          "t_end": 92.4
+        }
+      ],
+      "accuracy_notes": [
+        "WPA3-Personal uses SAE, which resists offline dictionary attacks on a captured handshake; the 'disassociation attack, missed' line is correct for networks with Protected Management Frames (mandatory under WPA3).",
+        "'Initialization vectors' is a WEP-era weakness; AES-CCMP/GCMP under WPA2/WPA3 does not reuse IVs that way. On screen, show the WEP crack failing against a WPA3 network rather than AES 'being cracked'.",
+        "The HQ APs (Cisco CW9178I) carry a dedicated scanning radio, which is what a WIPS uses to catch a rogue AP."
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "high-alert",
+      "title": "High Alert",
+      "seconds": 167.6,
+      "audio": "assets/audio/high-alert.m4a",
+      "lyrics": "data/lyrics/high-alert.json",
+      "lyrics_pending": false,
+      "concept": "Twenty-four hours on call. The building's alarm, camera and access systems are the rhythm section: every 'High Alert' hook is a different life-safety or security device going off in the sandbox drill. Verses are PRIM3 doing the work in person, from the merch studio to the server racks.",
+      "scenes": [
+        {
+          "id": "MV02-S01",
+          "t": 22.7,
+          "cue": "Sleep on me, then rest you may (resume) when you enter view (interview) of the scope of my work.",
+          "location": "B1-OPS",
+          "where": "B1 operations desk and gate (guard desk, status board)",
+          "kind": "HQ",
+          "action": "Guard desk at 3 a.m., camera wall on the dual monitors.",
+          "assets": [
+            "obj:B1-OPS-GUARD-DMITRI-VOLKOV",
+            "dev:axis-p3268-lv"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              23,
+              55.0,
+              -9.0
+            ],
+            "target_ft": [
+              19.4,
+              59.6,
+              -10.1
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 4.5
+          },
+          "t_end": 27.02
+        },
+        {
+          "id": "MV02-S02",
+          "t": 27.02,
+          "cue": "I’m on High Alert.",
+          "location": "F3-INTERVIEW",
+          "where": "Floor 3 Interview Rooms A and B",
+          "kind": "HQ",
+          "action": "Fire-alarm strobe fires in the corridor; smoke detector LED blinks. Drill only.",
+          "assets": [
+            "dev:system-sensor-l-series-sps-wall",
+            "dev:notifier-fsp-951-b300-6"
+          ],
+          "floor": 3,
+          "camera": {
+            "pos_ft": [
+              12,
+              20,
+              32.2
+            ],
+            "target_ft": [
+              9,
+              16,
+              34.5
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 5.2
+          },
+          "t_end": 33.8
+        },
+        {
+          "id": "MV02-S03",
+          "t": 33.8,
+          "cue": "I don’t even need a 9. I'm the 1 twice over, I’m who they dial first.",
+          "location": "F1-LOBBY",
+          "where": "Floor 1 arrival: reception counter, passport kiosks, Journey Wall, east entrance reader and intercom",
+          "kind": "HQ",
+          "action": "No weapon: the access reader and intercom at the entrance do the work. Badge tap, green LED.",
+          "assets": [
+            "dev:hid-signo-40",
+            "dev:axis-a8207-ve-mk2"
+          ],
+          "floor": 1,
+          "camera": {
+            "pos_ft": [
+              66,
+              24.5,
+              4.5
+            ],
+            "target_ft": [
+              71.1,
+              27.0,
+              3.8
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 4.5
+          },
+          "t_end": 41.87
+        },
+        {
+          "id": "MV02-S04",
+          "t": 41.87,
+          "cue": "I don’t need to move techs or packs I move tech packs design merch.",
+          "location": "C-APPAREL",
+          "where": "HQ Waterfront clothing shop (merch, tech packs)",
+          "kind": "CITY",
+          "action": "Waterfront clothing shop: tech pack spread on the counter.",
+          "assets": [
+            "city:tech-pack-flatlay"
+          ],
+          "city_ref": "hq-waterfront/thugged-out-apparel",
+          "city_xy_m": [
+            25,
+            60
+          ],
+          "t_end": 78.66
+        },
+        {
+          "id": "MV02-S05",
+          "t": 78.66,
+          "cue": "FBI Lurkin’; got me wire nervous.",
+          "location": "F1-IDF",
+          "where": "Floor 1 IDF rack (APC AR3100, Cisco C9300X, Panduit/Corning patching)",
+          "kind": "HQ",
+          "action": "Close on the patch panel: every cable accounted for, no unknown device. 'Wire nervous' = audited wiring.",
+          "assets": [
+            "dev:panduit-cp48bly",
+            "dev:corning-edge8-01u"
+          ],
+          "floor": 1,
+          "camera": {
+            "pos_ft": [
+              47.5,
+              61.0,
+              5.6
+            ],
+            "target_ft": [
+              45,
+              63,
+              5.8
+            ],
+            "lens_mm": 85,
+            "height_aff_ft": 5.6
+          },
+          "t_end": 101.67
+        },
+        {
+          "id": "MV02-S06",
+          "t": 101.67,
+          "cue": "I conduct myself so shockingly I fry circuits.",
+          "location": "B1-MECH",
+          "where": "B1 mechanical room: pumps, AHU, pipe rack, BAS panel",
+          "kind": "HQ",
+          "action": "Panelboard door opens (safety glasses, dead-front only); breaker handles line up.",
+          "assets": [
+            "dev:square-d-nq-mh62",
+            "svc:SVC-ELEC-NORMAL"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              12,
+              16,
+              -8.5
+            ],
+            "target_ft": [
+              10,
+              20,
+              -8.5
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 5.0
+          },
+          "t_end": 109.64
+        },
+        {
+          "id": "MV02-S07",
+          "t": 109.64,
+          "cue": "My team paid in full and y’all the trail version.",
+          "location": "F6-COMMAND",
+          "where": "Floor 6 command table and PRIM2 screen",
+          "kind": "HQ",
+          "action": "Full crew at the command table.",
+          "assets": [
+            "kit:COMMAND_TABLE"
+          ],
+          "floor": 6,
+          "camera": {
+            "pos_ft": [
+              36,
+              33,
+              73.0
+            ],
+            "target_ft": [
+              36,
+              41,
+              70.5
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 5.5
+          },
+          "t_end": 167.6
+        }
+      ],
+      "accuracy_notes": [
+        "NFPA 72 18.5.5: a wall strobe's whole lens sits 80-96 in above the floor. This work corrects the v2 set's strobes from 8.5 ft centres to 7.5 ft (see the code-height pass) so the drill shot is code-true.",
+        "ADA 2010 308: operable parts (badge reader face, intercom button) at or below 48 in. Readers move to a 42 in centreline in this work.",
+        "Never show a live panelboard open with the dead-front removed; NFPA 70E work requires PPE and an energised work permit. The dead-front stays on."
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "osint",
+      "title": "OSINT",
+      "seconds": 97,
+      "audio": "assets/audio/osint.mp3",
+      "lyrics": "data/lyrics/osint.json",
+      "lyrics_pending": false,
+      "concept": "Open-source intelligence as a library heist that turns into a lesson. Floor 5's archive and policy lab are the library; the city is the public record.",
+      "scenes": [
+        {
+          "id": "MV03-S01",
+          "t": 4.15,
+          "cue": "From getting these Os sent",
+          "location": "F5-POLICY",
+          "where": "Floor 5 policy lab table",
+          "kind": "HQ",
+          "action": "Papers and public records spread across the policy table; PRIM3 pins connections.",
+          "assets": [
+            "kit:POLICY_TABLE",
+            "kit:DOC_STACK"
+          ],
+          "floor": 5,
+          "camera": {
+            "pos_ft": [
+              30,
+              37,
+              59.5
+            ],
+            "target_ft": [
+              36,
+              41,
+              56.5
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 5.5
+          },
+          "t_end": 18.7
+        },
+        {
+          "id": "MV03-S02",
+          "t": 18.7,
+          "cue": "OSINT uses public sources. Social media and forums.",
+          "location": "C-HARBOR",
+          "where": "Harbor Boulevard storefronts",
+          "kind": "CITY",
+          "action": "Street level: shop signs, parked cars, posted flyers, every one a public source.",
+          "assets": [
+            "city:storefront-signage"
+          ],
+          "city_ref": "original-block",
+          "city_xy_m": [
+            0,
+            -10
+          ],
+          "t_end": 25.54
+        },
+        {
+          "id": "MV03-S03",
+          "t": 25.54,
+          "cue": "Gaining access to a library’s data cache it was proprietary",
+          "location": "F5-EVIDENCE",
+          "where": "Floor 5 evidence locker and archive bays",
+          "kind": "HQ",
+          "action": "Evidence locker drawer slides open on archive boxes.",
+          "assets": [
+            "kit:EVIDENCE_LOCKER",
+            "obj:F05_evidence_storage_drawer_3"
+          ],
+          "floor": 5,
+          "camera": {
+            "pos_ft": [
+              40.5,
+              61.5,
+              59.0
+            ],
+            "target_ft": [
+              38,
+              67,
+              58.0
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 5.0
+          },
+          "t_end": 38.51
+        },
+        {
+          "id": "MV03-S04",
+          "t": 38.51,
+          "cue": "Through the mud my villains stay updated using vulnerability databases",
+          "location": "F5-POLICY",
+          "where": "Floor 5 policy lab table",
+          "kind": "HQ",
+          "action": "Analyst desk screens (graphics pass: a public vulnerability database listing).",
+          "assets": [
+            "dev:hp-z27k-g3"
+          ],
+          "floor": 5,
+          "camera": {
+            "pos_ft": [
+              44,
+              44,
+              58.2
+            ],
+            "target_ft": [
+              46,
+              46,
+              57.4
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 4.2
+          },
+          "t_end": 47.1
+        },
+        {
+          "id": "MV03-S05",
+          "t": 47.1,
+          "cue": "Check the traffic on your log tonight I’ve been playing with your system data",
+          "location": "B1-LAB",
+          "where": "B1 sandbox lab (crew hub): lab table, liaison console, dashboard wall",
+          "kind": "HQ",
+          "action": "Dashboard wall graphs spike.",
+          "assets": [
+            "obj:B1-LAB-DASHBOARD-01"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              35,
+              44,
+              -9.5
+            ],
+            "target_ft": [
+              35,
+              52.4,
+              -6.0
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 4.0
+          },
+          "t_end": 67.92
+        },
+        {
+          "id": "MV03-S06",
+          "t": 67.92,
+          "cue": "The onion router surfing, got ghost mode on Jumping",
+          "location": "L7-ROOF",
+          "where": "Level 7 open roof: routing beacon, overlook, plant screen",
+          "kind": "HQ",
+          "action": "Night roof, city lights; layered relay hops drawn across the skyline (graphics pass).",
+          "assets": [
+            "kit:ROUTING_BEACON"
+          ],
+          "floor": 7,
+          "camera": {
+            "pos_ft": [
+              30,
+              20,
+              86.5
+            ],
+            "target_ft": [
+              36,
+              0,
+              84.0
+            ],
+            "lens_mm": 18,
+            "height_aff_ft": 5.5
+          },
+          "t_end": 97
+        }
+      ],
+      "accuracy_notes": [
+        "ISACs (Information Sharing and Analysis Centers) are membership organisations; the lyric's 'subscription payments' is right for most. Do not show a real ISAC's name or a real person's data on screen.",
+        "All on-screen 'records' are authored; no real person's social media is shown."
+      ]
+    },
+    {
+      "n": 4,
+      "slug": "anti-social-engineering",
+      "title": "Anti-Social Engineering (Draft)",
+      "seconds": 109.7,
+      "audio": "assets/audio/anti-social-engineering.mp3",
+      "lyrics": "data/lyrics/anti-social-engineering.json",
+      "lyrics_pending": false,
+      "concept": "Social engineering is the attack that walks in the front door. The video plays it as a tailgating and phishing drill against Floor 1, with a drone 'shoulder surfing' through the glass.",
+      "scenes": [
+        {
+          "id": "MV04-S01",
+          "t": 2.38,
+          "cue": "He’s antisocial cause he fears unless he’s Social Engineering",
+          "location": "F1-LOBBY",
+          "where": "Floor 1 arrival: reception counter, passport kiosks, Journey Wall, east entrance reader and intercom",
+          "kind": "HQ",
+          "action": "A visitor talks their way to the reception counter; the passport kiosk camera watches.",
+          "assets": [
+            "kit:RECEPTION_COUNTER",
+            "dev:axis-p3268-lv"
+          ],
+          "floor": 1,
+          "camera": {
+            "pos_ft": [
+              30,
+              32,
+              5.0
+            ],
+            "target_ft": [
+              36,
+              45,
+              3.5
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 5.0
+          },
+          "t_end": 12.36
+        },
+        {
+          "id": "MV04-S02",
+          "t": 12.36,
+          "cue": "Surfed your shoulder from the air wit it",
+          "location": "C-ISLAND",
+          "where": "Equity Uprise Island: the HQ seen from outside, footbridge doorway",
+          "kind": "CITY",
+          "action": "A small camera drone hovers outside the Floor 3 glass.",
+          "assets": [
+            "prop:prop-sub250-quadcopter"
+          ],
+          "city_ref": "hq-island",
+          "city_xy_m": [
+            0,
+            74
+          ],
+          "t_end": 17.46
+        },
+        {
+          "id": "MV04-S03",
+          "t": 17.46,
+          "cue": "Women are phishing with smshing attacks",
+          "location": "F2-FORUM",
+          "where": "Floor 2 public forum: oval forum table, forum display, east staff desks, restroom wet wall",
+          "kind": "HQ",
+          "action": "Phone screen: a text with a link (graphics pass), thumb hovers, does not tap.",
+          "assets": [
+            "prop:prop-smartphone"
+          ],
+          "floor": 2,
+          "camera": {
+            "pos_ft": [
+              35,
+              38,
+              16.9
+            ],
+            "target_ft": [
+              36,
+              39,
+              16.1
+            ],
+            "lens_mm": 85,
+            "height_aff_ft": 3.4
+          },
+          "t_end": 50.32
+        },
+        {
+          "id": "MV04-S04",
+          "t": 50.32,
+          "cue": "Spoof you on the router it was nothing to",
+          "location": "F1-IDF",
+          "where": "Floor 1 IDF rack (APC AR3100, Cisco C9300X, Panduit/Corning patching)",
+          "kind": "HQ",
+          "action": "Router/switch console; spoofed address flagged.",
+          "assets": [
+            "dev:cisco-c9300x-48hx"
+          ],
+          "floor": 1,
+          "camera": {
+            "pos_ft": [
+              47.5,
+              61.0,
+              5.4
+            ],
+            "target_ft": [
+              45,
+              63,
+              5.7
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 5.4
+          },
+          "t_end": 75.96
+        },
+        {
+          "id": "MV04-S05",
+          "t": 75.96,
+          "cue": "Found him at deff con",
+          "location": "F2-FORUM",
+          "where": "Floor 2 public forum: oval forum table, forum display, east staff desks, restroom wet wall",
+          "kind": "HQ",
+          "action": "Conference crowd energy in the forum, lanyards.",
+          "assets": [
+            "kit:FORUM_TABLE"
+          ],
+          "floor": 2,
+          "camera": {
+            "pos_ft": [
+              20,
+              30,
+              19.5
+            ],
+            "target_ft": [
+              36,
+              39,
+              16.5
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 6.0
+          },
+          "t_end": 104.2
+        },
+        {
+          "id": "MV04-S06",
+          "t": 104.2,
+          "cue": "This drone something serious",
+          "location": "F3-BENCH",
+          "where": "Floor 3 Aya's tech bench and field-ops room",
+          "kind": "HQ",
+          "action": "The drone on Aya's antistatic mat, props off, for analysis.",
+          "assets": [
+            "prop:prop-sub250-quadcopter",
+            "kit:TECH_BENCH"
+          ],
+          "floor": 3,
+          "camera": {
+            "pos_ft": [
+              42,
+              45,
+              31.0
+            ],
+            "target_ft": [
+              45,
+              47,
+              30.0
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 4.0
+          },
+          "t_end": 109.7
+        }
+      ],
+      "accuracy_notes": [
+        "Smishing = SMS phishing; spear phishing = targeted phishing. Both shown as received and not acted on.",
+        "Drone flight near the building: FAA Part 107 / recreational rules apply in real filming; in the set it is a prop.",
+        "This draft's verses include weapons and violence; the video stages only the security-awareness thread."
+      ]
+    },
+    {
+      "n": 5,
+      "slug": "red-blue-purple-white-team",
+      "title": "Red, Blue, Purple, White Team",
+      "seconds": 87.7,
+      "audio": "assets/audio/red-blue-purple-white-team.mp3",
+      "lyrics": "data/lyrics/red-blue-purple-white-team.json",
+      "lyrics_pending": false,
+      "concept": "A colour-wheel lesson. Each team gets a floor and a light colour; the camera rides the passenger elevator up as each team is named.",
+      "scenes": [
+        {
+          "id": "MV05-S01",
+          "t": 12.41,
+          "cue": "Red Blue Purple White team",
+          "location": "F6-HALO",
+          "where": "Floor 6 suspended Halo Globe",
+          "kind": "HQ",
+          "action": "Halo Globe cycles red, blue, purple, white (lighting cue).",
+          "assets": [
+            "obj:F06_HALO_GLOBE"
+          ],
+          "floor": 6,
+          "camera": {
+            "pos_ft": [
+              46,
+              6,
+              73.0
+            ],
+            "target_ft": [
+              55,
+              12,
+              75.5
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 5.5
+          },
+          "t_end": 24.82
+        },
+        {
+          "id": "MV05-S02",
+          "t": 24.82,
+          "cue": "Red team’s on offense, planning how they’ll breach systems",
+          "location": "B1-LAB",
+          "where": "B1 sandbox lab (crew hub): lab table, liaison console, dashboard wall",
+          "kind": "HQ",
+          "action": "Red key light, attack plan on the lab table.",
+          "assets": [
+            "obj:B1-LAB-TABLE-01"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              28,
+              40,
+              -8.5
+            ],
+            "target_ft": [
+              35,
+              44,
+              -10.5
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 5.0
+          },
+          "t_end": 27.1
+        },
+        {
+          "id": "MV05-S03",
+          "t": 27.1,
+          "cue": "Blue team block all attempts can’t be out here defenseless",
+          "location": "F1-IDF",
+          "where": "Floor 1 IDF rack (APC AR3100, Cisco C9300X, Panduit/Corning patching)",
+          "kind": "HQ",
+          "action": "Blue key light on the IDF rack.",
+          "assets": [
+            "dev:apc-netshelter-sx-ar3100"
+          ],
+          "floor": 1,
+          "camera": {
+            "pos_ft": [
+              48.5,
+              60.5,
+              4.5
+            ],
+            "target_ft": [
+              45,
+              63.5,
+              4.0
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 4.5
+          },
+          "t_end": 30.94
+        },
+        {
+          "id": "MV05-S04",
+          "t": 30.94,
+          "cue": "Purple team is a solid mix they use both techniques in it",
+          "location": "F3-BENCH",
+          "where": "Floor 3 Aya's tech bench and field-ops room",
+          "kind": "HQ",
+          "action": "Both colours mix on Aya's bench.",
+          "assets": [
+            "kit:TECH_BENCH"
+          ],
+          "floor": 3,
+          "camera": {
+            "pos_ft": [
+              41,
+              44,
+              32.0
+            ],
+            "target_ft": [
+              45,
+              47,
+              30.0
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 5.0
+          },
+          "t_end": 34.06
+        },
+        {
+          "id": "MV05-S05",
+          "t": 34.06,
+          "cue": "White team writes the Pen-Test with the rules they gon referee Niggas",
+          "location": "F5-POLICY",
+          "where": "Floor 5 policy lab table",
+          "kind": "HQ",
+          "action": "White light; rules of engagement document on the policy table.",
+          "assets": [
+            "kit:POLICY_TABLE"
+          ],
+          "floor": 5,
+          "camera": {
+            "pos_ft": [
+              36,
+              35,
+              60.0
+            ],
+            "target_ft": [
+              36,
+              41,
+              56.5
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 6.0
+          },
+          "t_end": 36.7
+        },
+        {
+          "id": "MV05-S06",
+          "t": 36.7,
+          "cue": "Yellow team is coders who legit, red and yellow’s orange it’s easy",
+          "location": "F4-BOOTH",
+          "where": "Floor 4 recording booth (vocal rig) and edit suite",
+          "kind": "HQ",
+          "action": "Yellow light in the edit suite, code on the dual displays.",
+          "assets": [
+            "kit:EDIT_DESK",
+            "dev:apple-studio-display-xdr-2026"
+          ],
+          "floor": 4,
+          "camera": {
+            "pos_ft": [
+              22,
+              13,
+              44.7
+            ],
+            "target_ft": [
+              24,
+              10,
+              43.9
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 4.2
+          },
+          "t_end": 42.94
+        },
+        {
+          "id": "MV05-S07",
+          "t": 42.94,
+          "cue": "Green writes code for defense, we all know corporate gets greedy",
+          "location": "F2-FORUM",
+          "where": "Floor 2 public forum: oval forum table, forum display, east staff desks, restroom wet wall",
+          "kind": "HQ",
+          "action": "Green light on the forum display.",
+          "assets": [
+            "kit:FORUM_TABLE"
+          ],
+          "floor": 2,
+          "camera": {
+            "pos_ft": [
+              36,
+              30,
+              18.5
+            ],
+            "target_ft": [
+              36,
+              51.5,
+              18.5
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 5.0
+          },
+          "t_end": 87.7
+        }
+      ],
+      "accuracy_notes": [
+        "Team colours follow the common security colour wheel: red attack, blue defend, purple red+blue, white referee/rules, yellow build, orange red+yellow, green blue+yellow."
+      ]
+    },
+    {
+      "n": 6,
+      "slug": "data-breach",
+      "title": "Data Breach",
+      "seconds": 256.1,
+      "audio": "assets/audio/data-breach.mp3",
+      "lyrics": "data/lyrics/data-breach.json",
+      "lyrics_pending": false,
+      "concept": "'This is how you know.' Each hook is a symptom of a breach, shown on the HQ device where it would really appear. The bridge sections are prevention, shown as the fix on the same device.",
+      "scenes": [
+        {
+          "id": "MV06-S01",
+          "t": 18.62,
+          "cue": "You clicked an ad, the computer crashed, the error message says it's booting slow.",
+          "location": "F5-POLICY",
+          "where": "Floor 5 policy lab table",
+          "kind": "HQ",
+          "action": "Analyst workstation screen freezes (graphics).",
+          "assets": [
+            "dev:hp-z8-fury-g6i-standard-panel",
+            "dev:hp-z27k-g3"
+          ],
+          "floor": 5,
+          "camera": {
+            "pos_ft": [
+              44,
+              43,
+              58.0
+            ],
+            "target_ft": [
+              46,
+              46,
+              57.4
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 4.0
+          },
+          "t_end": 28.13
+        },
+        {
+          "id": "MV06-S02",
+          "t": 28.13,
+          "cue": "The files are inaccessible, the ransom message tells you send a dough…",
+          "location": "F4-RELEASE",
+          "where": "Floor 4 screening seating and Release Wall",
+          "kind": "HQ",
+          "action": "Release Wall goes to a ransom screen (graphics, fictional).",
+          "assets": [
+            "kit:RELEASE_WALL"
+          ],
+          "floor": 4,
+          "camera": {
+            "pos_ft": [
+              36,
+              36,
+              45.7
+            ],
+            "target_ft": [
+              36,
+              51.5,
+              46.0
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 5.2
+          },
+          "t_end": 37.51
+        },
+        {
+          "id": "MV06-S03",
+          "t": 37.51,
+          "cue": "Unusual network traffic, slow performance after a download.",
+          "location": "F1-IDF",
+          "where": "Floor 1 IDF rack (APC AR3100, Cisco C9300X, Panduit/Corning patching)",
+          "kind": "HQ",
+          "action": "Switch port LEDs racing.",
+          "assets": [
+            "dev:cisco-c9300x-48hx"
+          ],
+          "floor": 1,
+          "camera": {
+            "pos_ft": [
+              47.0,
+              61.5,
+              5.7
+            ],
+            "target_ft": [
+              45,
+              63,
+              5.7
+            ],
+            "lens_mm": 100,
+            "height_aff_ft": 5.7
+          },
+          "t_end": 55.84
+        },
+        {
+          "id": "MV06-S04",
+          "t": 55.84,
+          "cue": "Physical attacks, script from a USB.",
+          "location": "C-GARAGE",
+          "where": "Harbor Boulevard garage",
+          "kind": "CITY",
+          "action": "A USB stick lying in the garage; a hand picks it up and hands it to security unplugged.",
+          "assets": [
+            "prop:prop-usb-keystroke-injector"
+          ],
+          "city_ref": "garage",
+          "city_xy_m": [
+            0,
+            -44
+          ],
+          "t_end": 58.48
+        },
+        {
+          "id": "MV06-S05",
+          "t": 58.48,
+          "cue": "Skim a couple tags quick: RFID.",
+          "location": "F1-LOBBY",
+          "where": "Floor 1 arrival: reception counter, passport kiosks, Journey Wall, east entrance reader and intercom",
+          "kind": "HQ",
+          "action": "Badge reader close-up; the RFID research tool shows the badge refusing to clone (encrypted credential).",
+          "assets": [
+            "dev:hid-signo-40",
+            "prop:prop-rfid-research-tool"
+          ],
+          "floor": 1,
+          "camera": {
+            "pos_ft": [
+              68.5,
+              25.5,
+              3.6
+            ],
+            "target_ft": [
+              71.1,
+              26.8,
+              3.5
+            ],
+            "lens_mm": 85,
+            "height_aff_ft": 3.6
+          },
+          "t_end": 71.89
+        },
+        {
+          "id": "MV06-S06",
+          "t": 71.89,
+          "cue": "Enable multi-factor security.",
+          "location": "F6-COMMAND",
+          "where": "Floor 6 command table and PRIM2 screen",
+          "kind": "HQ",
+          "action": "Phone second-factor prompt approved.",
+          "assets": [
+            "prop:prop-smartphone"
+          ],
+          "floor": 6,
+          "camera": {
+            "pos_ft": [
+              34,
+              40,
+              71.0
+            ],
+            "target_ft": [
+              36,
+              41,
+              70.1
+            ],
+            "lens_mm": 85,
+            "height_aff_ft": 3.5
+          },
+          "t_end": 93.73
+        },
+        {
+          "id": "MV06-S07",
+          "t": 93.73,
+          "cue": "Supply chain attacks; a priority.",
+          "location": "B1-OPS",
+          "where": "B1 operations desk and gate (guard desk, status board)",
+          "kind": "HQ",
+          "action": "Receiving: a vendor box inspected at the ops gate.",
+          "assets": [
+            "obj:B1-OPS-GATE-01",
+            "kit:ROAD_CASE"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              35,
+              56,
+              -8.5
+            ],
+            "target_ft": [
+              35,
+              63.5,
+              -10.5
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 5.0
+          },
+          "t_end": 113.11
+        },
+        {
+          "id": "MV06-S08",
+          "t": 113.11,
+          "cue": "To prevent these things, go review the access logs.",
+          "location": "B1-LAB",
+          "where": "B1 sandbox lab (crew hub): lab table, liaison console, dashboard wall",
+          "kind": "HQ",
+          "action": "Access log on the liaison console.",
+          "assets": [
+            "obj:B1-LAB-LIAISON-CONSOLE-JONAS-WEBER"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              24,
+              47,
+              -9.1
+            ],
+            "target_ft": [
+              23.6,
+              50.4,
+              -10.3
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 4.4
+          },
+          "t_end": 119.02
+        },
+        {
+          "id": "MV06-S09",
+          "t": 119.02,
+          "cue": "Collision with the hash? Salts for the seasoned Gs.",
+          "location": "F5-EVIDENCE",
+          "where": "Floor 5 evidence locker and archive bays",
+          "kind": "HQ",
+          "action": "Evidence locker; hashing of evidence files shown on screen.",
+          "assets": [
+            "kit:EVIDENCE_LOCKER"
+          ],
+          "floor": 5,
+          "camera": {
+            "pos_ft": [
+              40.8,
+              62,
+              59.2
+            ],
+            "target_ft": [
+              38.5,
+              66.5,
+              58.0
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 5.2
+          },
+          "t_end": 256.1
+        }
+      ],
+      "accuracy_notes": [
+        "HID Signo readers support Seos/iCLASS SE encrypted credentials with mutual authentication, which is why the clone attempt fails on screen. Legacy 125 kHz prox cards can be copied; that contrast is the lesson.",
+        "Salting defeats precomputed (rainbow table) attacks; it does not prevent collisions. Keep the on-screen caption to 'salted hashes defeat rainbow tables'.",
+        "Do not depict a real company or AI product leaking real documents; the 'secret briefs' screen is fiction."
+      ]
+    },
+    {
+      "n": 7,
+      "slug": "app-attacks",
+      "title": "App Attacks",
+      "seconds": 86.1,
+      "audio": "assets/audio/app-attacks.mp3",
+      "lyrics": "data/lyrics/app-attacks.json",
+      "lyrics_pending": false,
+      "concept": "Web application attacks and their fixes, staged in the Floor 4 edit suite (the dev room) and on the Floor 6 PRIM2 screen. Each attack is answered by its control on the next bar.",
+      "scenes": [
+        {
+          "id": "MV07-S01",
+          "t": 8.74,
+          "cue": "Privilege escalation worked, they did it using Mimikatz",
+          "location": "F4-BOOTH",
+          "where": "Floor 4 recording booth (vocal rig) and edit suite",
+          "kind": "HQ",
+          "action": "Edit suite at night; terminal on the dual displays (graphics).",
+          "assets": [
+            "kit:EDIT_DESK",
+            "dev:apple-mac-studio-m5-ultra"
+          ],
+          "floor": 4,
+          "camera": {
+            "pos_ft": [
+              20,
+              13,
+              44.7
+            ],
+            "target_ft": [
+              24,
+              10,
+              43.9
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 4.2
+          },
+          "t_end": 18.58
+        },
+        {
+          "id": "MV07-S02",
+          "t": 18.58,
+          "cue": "Stop cross site scripting, Validate the User inputs",
+          "location": "F6-COMMAND",
+          "where": "Floor 6 command table and PRIM2 screen",
+          "kind": "HQ",
+          "action": "PRIM2 screen: input validation rejecting a script tag.",
+          "assets": [
+            "obj:F06_PRIM2_SCREEN"
+          ],
+          "floor": 6,
+          "camera": {
+            "pos_ft": [
+              36,
+              45,
+              72.7
+            ],
+            "target_ft": [
+              36,
+              51.5,
+              72.9
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 5.2
+          },
+          "t_end": 25.8
+        },
+        {
+          "id": "MV07-S03",
+          "t": 25.8,
+          "cue": "A Content Security Policy I know you need that.",
+          "location": "F6-COMMAND",
+          "where": "Floor 6 command table and PRIM2 screen",
+          "kind": "HQ",
+          "action": "Header shown on screen.",
+          "assets": [
+            "obj:F06_PRIM2_SCREEN"
+          ],
+          "floor": 6,
+          "camera": {
+            "pos_ft": [
+              33,
+              47,
+              72.5
+            ],
+            "target_ft": [
+              36,
+              51.5,
+              72.9
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 5.0
+          },
+          "t_end": 53.65
+        },
+        {
+          "id": "MV07-S04",
+          "t": 53.65,
+          "cue": "SQL Map was breaching pretty well",
+          "location": "B1-LAB",
+          "where": "B1 sandbox lab (crew hub): lab table, liaison console, dashboard wall",
+          "kind": "HQ",
+          "action": "Sandbox clone database under test on the lab table laptop.",
+          "assets": [
+            "kit:LAPTOP",
+            "obj:B1-LAB-TABLE-01"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              30,
+              43,
+              -9.7
+            ],
+            "target_ft": [
+              33,
+              44,
+              -10.9
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 3.8
+          },
+          "t_end": 65.39
+        },
+        {
+          "id": "MV07-S05",
+          "t": 65.39,
+          "cue": "Pray to free my people from the cells",
+          "location": "C-CIVIC",
+          "where": "Civic Plaza (authored police station, hospital, night school)",
+          "kind": "CITY",
+          "action": "Civic Plaza at dawn (authored police station exterior).",
+          "assets": [
+            "city:civic-plaza-dawn"
+          ],
+          "city_ref": "civic-plaza",
+          "city_xy_m": [
+            -116,
+            -22
+          ],
+          "t_end": 77.08
+        },
+        {
+          "id": "MV07-S06",
+          "t": 77.08,
+          "cue": "Pull up GDB pretend to help",
+          "location": "F3-BENCH",
+          "where": "Floor 3 Aya's tech bench and field-ops room",
+          "kind": "HQ",
+          "action": "Debugger on the tech bench monitor.",
+          "assets": [
+            "kit:TECH_BENCH"
+          ],
+          "floor": 3,
+          "camera": {
+            "pos_ft": [
+              42,
+              45,
+              31.2
+            ],
+            "target_ft": [
+              45,
+              47,
+              30.2
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 4.2
+          },
+          "t_end": 86.1
+        }
+      ],
+      "accuracy_notes": [
+        "Mimikatz is a Windows credential tool; RBAC = role-based access control; CSP mitigates XSS; parameterised queries prevent SQL injection. On screen, show the fix (parameterised query, CSP header), never a working exploit string against a real target."
+      ]
+    },
+    {
+      "n": 8,
+      "slug": "dive-in",
+      "title": "Dive In",
+      "seconds": 163.9,
+      "audio": "assets/audio/dive-in.mp3",
+      "lyrics": null,
+      "lyrics_pending": true,
+      "concept": "No vocal take yet (the album marks it 'awaiting vocal take'), so this plan is instrumental and will be re-cut to the lyric when it lands. It is the plumbing video: a dive down through the building's water, from the roof drains to the B1 pumps, following the services layer pipe by pipe.",
+      "scenes": [
+        {
+          "id": "MV08-S01",
+          "t": 0.0,
+          "cue": "@0",
+          "location": "L7-ROOF",
+          "where": "Level 7 open roof: routing beacon, overlook, plant screen",
+          "kind": "HQ",
+          "action": "Rain on the roof; a roof drain takes it.",
+          "assets": [
+            "svc:SVC-STORM-DRAINAGE"
+          ],
+          "floor": 7,
+          "camera": {
+            "pos_ft": [
+              40,
+              40,
+              85.0
+            ],
+            "target_ft": [
+              45,
+              45,
+              81.0
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 4.0
+          },
+          "t_end": 20.0
+        },
+        {
+          "id": "MV08-S02",
+          "t": 20.0,
+          "cue": "@20",
+          "location": "RISER",
+          "where": "MEP riser X50-60 / Y66-72, all floors (services layer)",
+          "kind": "HQ",
+          "action": "Follow the storm leader down the riser past each floor band.",
+          "assets": [
+            "svc:SVC-STORM-DRAINAGE",
+            "svc:SVC-SANITARY-VENT"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              51.5,
+              66.8,
+              -7.5
+            ],
+            "target_ft": [
+              55,
+              69.5,
+              -14.5
+            ],
+            "lens_mm": 14,
+            "height_aff_ft": 6.0
+          },
+          "t_end": 45.0
+        },
+        {
+          "id": "MV08-S03",
+          "t": 45.0,
+          "cue": "@45",
+          "location": "F2-FORUM",
+          "where": "Floor 2 public forum: oval forum table, forum display, east staff desks, restroom wet wall",
+          "kind": "HQ",
+          "action": "Restroom wet wall: copper domestic water branches and the cast-iron sanitary stack (ceiling-off cutaway).",
+          "assets": [
+            "svc:SVC-WATER-DOMESTIC",
+            "svc:SVC-SANITARY-VENT"
+          ],
+          "floor": 2,
+          "camera": {
+            "pos_ft": [
+              33,
+              62,
+              22.0
+            ],
+            "target_ft": [
+              29,
+              66.5,
+              23.0
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 8.5
+          },
+          "t_end": 75.0
+        },
+        {
+          "id": "MV08-S04",
+          "t": 75.0,
+          "cue": "@75",
+          "location": "F4-BOOTH",
+          "where": "Floor 4 recording booth (vocal rig) and edit suite",
+          "kind": "HQ",
+          "action": "Red sprinkler branch above the ceiling, a pendent head in the booth.",
+          "assets": [
+            "svc:SVC-FIRE-PROTECTION"
+          ],
+          "floor": 4,
+          "camera": {
+            "pos_ft": [
+              14,
+              8,
+              48.0
+            ],
+            "target_ft": [
+              12,
+              10,
+              51.0
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 7.5
+          },
+          "t_end": 105.0
+        },
+        {
+          "id": "MV08-S05",
+          "t": 105.0,
+          "cue": "@105",
+          "location": "B1-MECH",
+          "where": "B1 mechanical room: pumps, AHU, pipe rack, BAS panel",
+          "kind": "HQ",
+          "action": "Pump room: three pumps, pipe rack, BAS controller; sump at the bottom.",
+          "assets": [
+            "obj:B1-MECH-PUMP-01",
+            "obj:B1-MECH-PIPE-RACK-01",
+            "obj:B1-MECH-BAS-01",
+            "svc:SVC-WATER-DOMESTIC"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              20,
+              14,
+              -8.5
+            ],
+            "target_ft": [
+              12,
+              22,
+              -10.5
+            ],
+            "lens_mm": 18,
+            "height_aff_ft": 5.0
+          },
+          "t_end": 140.0
+        },
+        {
+          "id": "MV08-S06",
+          "t": 140.0,
+          "cue": "@140",
+          "location": "C-PIER",
+          "where": "Wharf pier",
+          "kind": "CITY",
+          "action": "Out to the harbour at the pier (the dive).",
+          "assets": [
+            "city:pier-water"
+          ],
+          "city_ref": "workshop-pier",
+          "city_xy_m": [
+            -33,
+            116
+          ],
+          "t_end": 163.9
+        }
+      ],
+      "accuracy_notes": [
+        "Pipe finishes follow common US commercial practice and are set in the services layer by this work: type L copper domestic water, red-painted steel sprinkler pipe, black-coated cast-iron no-hub sanitary and storm, galvanised duct, EMT conduit, aluminium ladder tray.",
+        "Storm and sanitary stay separate systems all the way down (no combined sewer inside the building)."
+      ]
+    },
+    {
+      "n": 9,
+      "slug": "iot",
+      "title": "IOT (Draft)",
+      "seconds": 72.1,
+      "audio": "assets/audio/iot.mp3",
+      "lyrics": "data/lyrics/iot.json",
+      "lyrics_pending": false,
+      "concept": "Everything is a computer now. Northside's houses and the HQ's own building systems (thermostats, lights, cameras, meters) are the cast; default passwords are the villain.",
+      "scenes": [
+        {
+          "id": "MV09-S01",
+          "t": 14.91,
+          "cue": "Iot. Internet of things big and wide if I get a read on your device, especially a specialized I’m gon breach",
+          "location": "C-NORTHSIDE",
+          "where": "Northside houses 101-110: smart meters, doorbells, smart bulbs",
+          "kind": "CITY",
+          "action": "Dusk on Northside: smart bulbs blink on house by house; a smart meter on a side wall.",
+          "assets": [
+            "prop:prop-smart-meter-form2s",
+            "prop:prop-a19-smart-bulb"
+          ],
+          "city_ref": "northside-residential",
+          "city_xy_m": [
+            -200,
+            -60
+          ],
+          "t_end": 21.66
+        },
+        {
+          "id": "MV09-S02",
+          "t": 21.66,
+          "cue": "From your smart meter to your lights even the vehicle you drive down to that lil thing you wear for time spies for me",
+          "location": "B1-WORKSHOP",
+          "where": "B1 workshop: firmware bench, tool chest, parts racks",
+          "kind": "HQ",
+          "action": "The smart meter and a smart bulb on the firmware bench, opened for analysis.",
+          "assets": [
+            "prop:prop-smart-meter-form2s",
+            "prop:prop-a19-smart-bulb",
+            "obj:B1-WORKSHOP-BENCH-01"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              7,
+              35.5,
+              -8.7
+            ],
+            "target_ft": [
+              5.5,
+              31.9,
+              -10.1
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 4.8
+          },
+          "t_end": 25.15
+        },
+        {
+          "id": "MV09-S03",
+          "t": 25.15,
+          "cue": "From your smart meter to your lights even the vehicle you drive down to that lil thing you wear for time spies for me",
+          "location": "B1-WORKSHOP",
+          "where": "B1 workshop: firmware bench, tool chest, parts racks",
+          "kind": "HQ",
+          "action": "Smartwatch on the bench.",
+          "assets": [
+            "prop:prop-smartwatch"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              10,
+              33.5,
+              -9.5
+            ],
+            "target_ft": [
+              10,
+              31.6,
+              -10.5
+            ],
+            "lens_mm": 85,
+            "height_aff_ft": 4.0
+          },
+          "t_end": 32.13
+        },
+        {
+          "id": "MV09-S04",
+          "t": 32.13,
+          "cue": "cause I knew the keys head of time niggas never reset their device and I know the defaults to the pi like I know me",
+          "location": "F3-INTERVIEW",
+          "where": "Floor 3 Interview Rooms A and B",
+          "kind": "HQ",
+          "action": "The room's thermostat (Siemens room unit) and ceiling speaker: building IoT. Screen shows 'change default password' prompt.",
+          "assets": [
+            "dev:siemens-qmx3-p74",
+            "dev:qsys-ad-c6t"
+          ],
+          "floor": 3,
+          "camera": {
+            "pos_ft": [
+              10,
+              6,
+              31.5
+            ],
+            "target_ft": [
+              8,
+              15.8,
+              30.8
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 4.5
+          },
+          "t_end": 53.45
+        },
+        {
+          "id": "MV09-S05",
+          "t": 53.45,
+          "cue": "I got the game in a vice grip so you better hide your device. Hide",
+          "location": "F1-IDF",
+          "where": "Floor 1 IDF rack (APC AR3100, Cisco C9300X, Panduit/Corning patching)",
+          "kind": "HQ",
+          "action": "IoT devices moved onto their own VLAN on the switch (graphics).",
+          "assets": [
+            "dev:cisco-c9300x-48hx"
+          ],
+          "floor": 1,
+          "camera": {
+            "pos_ft": [
+              47.5,
+              61.0,
+              5.4
+            ],
+            "target_ft": [
+              45,
+              63,
+              5.7
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 5.4
+          },
+          "t_end": 72.1
+        }
+      ],
+      "accuracy_notes": [
+        "Smart meters are utility property and use utility-run mesh or cellular networks; tampering is illegal. The bench meter is a retired prop, not connected.",
+        "The HQ's building devices are sandbox records in the set (eu_simulation = sandbox only), already on separate VLANs in their connection records (for example VLAN-CCTV 70)."
+      ]
+    },
+    {
+      "n": 10,
+      "slug": "per-diem",
+      "title": "Per Diem (Draft)",
+      "seconds": 85.2,
+      "audio": "assets/audio/per-diem.mp3",
+      "lyrics": "data/lyrics/per-diem.json",
+      "lyrics_pending": false,
+      "concept": "Full-time versus per diem. PRIM3 'does missions on my hardware': the verse is a hardware lesson told through the flagship workstation cutaways, part by part as the lyric names it.",
+      "scenes": [
+        {
+          "id": "MV10-S01",
+          "t": 14.94,
+          "cue": "I do missions on my hardware. Carpe diem.",
+          "location": "F6-COMMAND",
+          "where": "Floor 6 command table and PRIM2 screen",
+          "kind": "HQ",
+          "action": "ASUS ET900N G3 workstation cutaway at the east-wall stations.",
+          "assets": [
+            "dev:asus-expertcenter-pro-et900n-g3"
+          ],
+          "floor": 6,
+          "camera": {
+            "pos_ft": [
+              65.5,
+              38.8,
+              70.1
+            ],
+            "target_ft": [
+              68.8,
+              36.3,
+              68.5
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 2.6
+          },
+          "t_end": 33.52
+        },
+        {
+          "id": "MV10-S02",
+          "t": 33.52,
+          "cue": "Will have us spinning like the disk in an optical drive.",
+          "location": "B1-TELECOM",
+          "where": "B1 telecom room / MDF: four open racks, cable tray",
+          "kind": "HQ",
+          "action": "Open hard drive on the rack shelf, platter spinning.",
+          "assets": [
+            "prop:prop-hdd-35-open"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              38.7,
+              28.4,
+              -10.2
+            ],
+            "target_ft": [
+              38.7,
+              26.4,
+              -11.0
+            ],
+            "lens_mm": 85,
+            "height_aff_ft": 3.3
+          },
+          "t_end": 45.39
+        },
+        {
+          "id": "MV10-S03",
+          "t": 45.39,
+          "cue": "And I’m the brain of the operation a CPU.",
+          "location": "F4-BOOTH",
+          "where": "Floor 4 recording booth (vocal rig) and edit suite",
+          "kind": "HQ",
+          "action": "Mac Studio cutaway, SoC package.",
+          "assets": [
+            "dev:apple-mac-studio-m5-ultra"
+          ],
+          "floor": 4,
+          "camera": {
+            "pos_ft": [
+              25,
+              12.5,
+              43.9
+            ],
+            "target_ft": [
+              24,
+              10,
+              43.1
+            ],
+            "lens_mm": 85,
+            "height_aff_ft": 3.4
+          },
+          "t_end": 61.81
+        },
+        {
+          "id": "MV10-S04",
+          "t": 61.81,
+          "cue": "My haters got no motion like a solid state drive",
+          "location": "F5-POLICY",
+          "where": "Floor 5 policy lab table",
+          "kind": "HQ",
+          "action": "HP Z8 cutaway: NVMe drives.",
+          "assets": [
+            "dev:hp-z8-fury-g6i-standard-panel"
+          ],
+          "floor": 5,
+          "camera": {
+            "pos_ft": [
+              42.2,
+              8.0,
+              56.6
+            ],
+            "target_ft": [
+              42.2,
+              3.7,
+              54.9
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 2.6
+          },
+          "t_end": 76.31
+        },
+        {
+          "id": "MV10-S05",
+          "t": 76.31,
+          "cue": "pull their cards from the hand they were dealt NFC",
+          "location": "F1-LOBBY",
+          "where": "Floor 1 arrival: reception counter, passport kiosks, Journey Wall, east entrance reader and intercom",
+          "kind": "HQ",
+          "action": "Phone tap at the reader (NFC credential).",
+          "assets": [
+            "dev:hid-signo-40",
+            "prop:prop-smartphone"
+          ],
+          "floor": 1,
+          "camera": {
+            "pos_ft": [
+              68.5,
+              25.5,
+              3.6
+            ],
+            "target_ft": [
+              71.1,
+              26.8,
+              3.5
+            ],
+            "lens_mm": 85,
+            "height_aff_ft": 3.6
+          },
+          "t_end": 82.47
+        },
+        {
+          "id": "MV10-S06",
+          "t": 82.47,
+          "cue": "Make connections happen fast PCIe",
+          "location": "F2-FORUM",
+          "where": "Floor 2 public forum: oval forum table, forum display, east staff desks, restroom wet wall",
+          "kind": "HQ",
+          "action": "Framework Desktop cutaway, PCIe slot.",
+          "assets": [
+            "dev:framework-desktop-ryzen-ai-max-plus-pro-495-192gb"
+          ],
+          "floor": 2,
+          "camera": {
+            "pos_ft": [
+              64.5,
+              9.8,
+              17.1
+            ],
+            "target_ft": [
+              68.6,
+              9.8,
+              16.2
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 3.6
+          },
+          "t_end": 85.2
+        }
+      ],
+      "accuracy_notes": [
+        "SSDs have no moving parts (the joke is right); magnetic hard drives spin platters (5400-7200 rpm desktop). The lyric says 'optical drive' for the spinning disk; the shot uses an opened 3.5 in hard drive, which reads the same and is what the racks hold."
+      ]
+    },
+    {
+      "n": 11,
+      "slug": "raid-hot-site",
+      "title": "RAID (Hot Site)",
+      "seconds": 219.5,
+      "audio": "assets/audio/raid-hot-site.mp3",
+      "lyrics": "data/lyrics/raid-hot-site.json",
+      "lyrics_pending": false,
+      "concept": "Disaster recovery as a getaway: when the main site is hit, the crew moves to the hot site (the HQ's own B1 MDF, fully equipped), then the warm site (a Workshop Wharf warehouse), never the cold site (an empty unit). The RAID verse is taught on a 5-bay NAS, drive by drive.",
+      "scenes": [
+        {
+          "id": "MV11-S01",
+          "t": 14.42,
+          "cue": "If raided by opps I got backups for raid I",
+          "location": "B1-TELECOM",
+          "where": "B1 telecom room / MDF: four open racks, cable tray",
+          "kind": "HQ",
+          "action": "Racks humming; the NAS on the rack shelf, all drive LEDs green.",
+          "assets": [
+            "prop:prop-nas-5bay-desktop",
+            "obj:B1-TELECOM-RACKS-01"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              41,
+              31.5,
+              -8.3
+            ],
+            "target_ft": [
+              39,
+              26.5,
+              -9.3
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 5.2
+          },
+          "t_end": 17.8
+        },
+        {
+          "id": "MV11-S02",
+          "t": 17.8,
+          "cue": "Lay low at the hot site equipped like my main site",
+          "location": "B1-TELECOM",
+          "where": "B1 telecom room / MDF: four open racks, cable tray",
+          "kind": "HQ",
+          "action": "Crew arrives through the airlock to the hot site.",
+          "assets": [
+            "obj:B1-LOCK-OUTER-DOOR-01"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              46,
+              32.5,
+              -8.0
+            ],
+            "target_ft": [
+              39,
+              25,
+              -9.0
+            ],
+            "lens_mm": 18,
+            "height_aff_ft": 5.5
+          },
+          "t_end": 22.59
+        },
+        {
+          "id": "MV11-S03",
+          "t": 22.59,
+          "cue": "They get the drop again we dip off to the warm site",
+          "location": "C-WAREHOUSE",
+          "where": "Workshop Wharf warehouse: the WARM site",
+          "kind": "CITY",
+          "action": "Warehouse with a few racks powered, some empty.",
+          "assets": [
+            "city:warm-site-racks"
+          ],
+          "city_ref": "workshop-waterfront/warehouse-01",
+          "city_xy_m": [
+            -60,
+            90
+          ],
+          "t_end": 27.8
+        },
+        {
+          "id": "MV11-S04",
+          "t": 27.8,
+          "cue": "It’s better than the cold site that’s a bare bone site",
+          "location": "C-WORKSHOP",
+          "where": "Workshop Wharf unit: the COLD site (bare room, power and fibre only)",
+          "kind": "CITY",
+          "action": "Bare unit: power, fibre stub, nothing else.",
+          "assets": [
+            "city:cold-site-empty-unit"
+          ],
+          "city_ref": "workshop-waterfront/shop-03",
+          "city_xy_m": [
+            -40,
+            90
+          ],
+          "t_end": 48.88
+        },
+        {
+          "id": "MV11-S05",
+          "t": 48.88,
+          "cue": "Raid 0 stripes all drives all data evenly divides",
+          "location": "B1-TELECOM",
+          "where": "B1 telecom room / MDF: four open racks, cable tray",
+          "kind": "HQ",
+          "action": "NAS drive sleds light in stripe order.",
+          "assets": [
+            "prop:prop-nas-5bay-desktop"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              38.4,
+              29.4,
+              -8.9
+            ],
+            "target_ft": [
+              39.0,
+              27.0,
+              -9.0
+            ],
+            "lens_mm": 85,
+            "height_aff_ft": 4.6
+          },
+          "t_end": 62.62
+        },
+        {
+          "id": "MV11-S06",
+          "t": 62.62,
+          "cue": "RAID 1, got mirroring, that’s double drives with no stripes",
+          "location": "B1-TELECOM",
+          "where": "B1 telecom room / MDF: four open racks, cable tray",
+          "kind": "HQ",
+          "action": "Two sleds light in pairs.",
+          "assets": [
+            "prop:prop-nas-5bay-desktop"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              39.6,
+              29.4,
+              -8.9
+            ],
+            "target_ft": [
+              39.0,
+              27.0,
+              -9.0
+            ],
+            "lens_mm": 85,
+            "height_aff_ft": 4.6
+          },
+          "t_end": 78.82
+        },
+        {
+          "id": "MV11-S07",
+          "t": 78.82,
+          "cue": "Raid 6 has double parity two drives down but you still up",
+          "location": "B1-WORKSHOP",
+          "where": "B1 workshop: firmware bench, tool chest, parts racks",
+          "kind": "HQ",
+          "action": "Two drives pulled and laid on the bench; array stays up.",
+          "assets": [
+            "prop:prop-hdd-35-open",
+            "obj:B1-WORKSHOP-BENCH-01"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              8,
+              35,
+              -9.1
+            ],
+            "target_ft": [
+              8,
+              31.6,
+              -10.5
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 4.4
+          },
+          "t_end": 120.61
+        },
+        {
+          "id": "MV11-S08",
+          "t": 120.61,
+          "cue": "Hot site full of honey files",
+          "location": "B1-LAB",
+          "where": "B1 sandbox lab (crew hub): lab table, liaison console, dashboard wall",
+          "kind": "HQ",
+          "action": "Honeypot dashboard on the lab wall.",
+          "assets": [
+            "obj:B1-LAB-DASHBOARD-01"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              35,
+              45,
+              -9.0
+            ],
+            "target_ft": [
+              35,
+              52.4,
+              -6.0
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 4.5
+          },
+          "t_end": 219.5
+        }
+      ],
+      "accuracy_notes": [
+        "RAID 0 stripes with no redundancy; RAID 1 mirrors; RAID 5 single distributed parity (survives one drive); RAID 6 double parity (survives two); RAID 10 = mirrored stripes. The lyric's 'if you lose a drive the other two revive' fits a minimum three-drive RAID 5.",
+        "RAID is not a backup. The plan's B1 shot of two pulled drives is RAID 6 tolerance, not recovery from deletion; the hot/warm/cold site sequence is the backup story.",
+        "Hot site = fully equipped standby; warm = partially equipped; cold = space, power and connectivity only."
+      ]
+    },
+    {
+      "n": 12,
+      "slug": "evil-twin-middle-man",
+      "title": "Evil Twin (Middle Man)",
+      "seconds": 219.5,
+      "audio": "assets/audio/evil-twin-middle-man.mp3",
+      "lyrics": "data/lyrics/evil-twin-middle-man.json",
+      "lyrics_pending": false,
+      "concept": "Wireless and phone attacks around the waterfront: a cloned Wi-Fi network at the laundromat, a SIM swap at a phone-repair kiosk, a man-in-the-middle on the HQ's guest network that the building catches.",
+      "scenes": [
+        {
+          "id": "MV12-S01",
+          "t": 12.38,
+          "cue": "She cloning Double SSIDs with it",
+          "location": "C-LAUNDRY",
+          "where": "Bridgeport block: Second Spin Laundry, free public Wi-Fi",
+          "kind": "CITY",
+          "action": "Laundromat free Wi-Fi: two identical network names on a phone.",
+          "assets": [
+            "prop:prop-smartphone",
+            "city:laundromat-wifi-sign"
+          ],
+          "city_ref": "Second Spin Laundry",
+          "city_xy_m": [
+            0,
+            -240
+          ],
+          "t_end": 37.62
+        },
+        {
+          "id": "MV12-S02",
+          "t": 37.62,
+          "cue": "Put lil bro at a kiosk",
+          "location": "C-KIOSK",
+          "where": "HQ Waterfront shop front: the phone-repair kiosk",
+          "kind": "CITY",
+          "action": "The phone-repair kiosk on the HQ Waterfront: a phone opened on the service mat, SIM tray out.",
+          "assets": [
+            "prop:prop-phone-repair-kiosk",
+            "prop:prop-smartphone"
+          ],
+          "city_ref": "hq-waterfront/shop-02",
+          "city_xy_m": [
+            40,
+            60
+          ],
+          "t_end": 51.9
+        },
+        {
+          "id": "MV12-S03",
+          "t": 51.9,
+          "cue": "Now they performing a sim swap",
+          "location": "C-KIOSK",
+          "where": "HQ Waterfront shop front: the phone-repair kiosk",
+          "kind": "CITY",
+          "action": "Close on the SIM tray.",
+          "assets": [
+            "prop:prop-smartphone"
+          ],
+          "city_ref": "hq-waterfront/shop-02",
+          "city_xy_m": [
+            40,
+            60
+          ],
+          "t_end": 62.69
+        },
+        {
+          "id": "MV12-S04",
+          "t": 62.69,
+          "cue": "Called an audible on path, Intercept and pass the hash",
+          "location": "B1-LAB",
+          "where": "B1 sandbox lab (crew hub): lab table, liaison console, dashboard wall",
+          "kind": "HQ",
+          "action": "Sandbox: the Wi-Fi audit appliance on the lab table shows a replay attempt failing.",
+          "assets": [
+            "prop:prop-wifi-audit-appliance",
+            "obj:B1-LAB-TABLE-01"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              38,
+              41,
+              -9.7
+            ],
+            "target_ft": [
+              39,
+              44,
+              -10.9
+            ],
+            "lens_mm": 50,
+            "height_aff_ft": 3.8
+          },
+          "t_end": 66.96
+        },
+        {
+          "id": "MV12-S05",
+          "t": 66.96,
+          "cue": "Shawty playing man in the browser",
+          "location": "F4-RELEASE",
+          "where": "Floor 4 screening seating and Release Wall",
+          "kind": "HQ",
+          "action": "Browser on the Release Wall (graphics).",
+          "assets": [
+            "kit:RELEASE_WALL"
+          ],
+          "floor": 4,
+          "camera": {
+            "pos_ft": [
+              36,
+              38,
+              45.5
+            ],
+            "target_ft": [
+              36,
+              51.5,
+              46.0
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 5.0
+          },
+          "t_end": 93.2
+        },
+        {
+          "id": "MV12-S06",
+          "t": 93.2,
+          "cue": "Scan a card I’m skimming that’s how I escalate my privilege then mix",
+          "location": "F1-LOBBY",
+          "where": "Floor 1 arrival: reception counter, passport kiosks, Journey Wall, east entrance reader and intercom",
+          "kind": "HQ",
+          "action": "Reader refuses the cloned card (encrypted credential).",
+          "assets": [
+            "dev:hid-signo-40"
+          ],
+          "floor": 1,
+          "camera": {
+            "pos_ft": [
+              68.5,
+              25.5,
+              3.6
+            ],
+            "target_ft": [
+              71.1,
+              26.8,
+              3.5
+            ],
+            "lens_mm": 85,
+            "height_aff_ft": 3.6
+          },
+          "t_end": 153.16
+        },
+        {
+          "id": "MV12-S07",
+          "t": 153.16,
+          "cue": "Newest technology my shit is patented",
+          "location": "F6-HALO",
+          "where": "Floor 6 suspended Halo Globe",
+          "kind": "HQ",
+          "action": "PRIM3 under the Halo Globe.",
+          "assets": [
+            "obj:F06_HALO_GLOBE"
+          ],
+          "floor": 6,
+          "camera": {
+            "pos_ft": [
+              48,
+              4,
+              73.0
+            ],
+            "target_ft": [
+              55,
+              12,
+              76.0
+            ],
+            "lens_mm": 24,
+            "height_aff_ft": 5.5
+          },
+          "t_end": 162.19
+        },
+        {
+          "id": "MV12-S08",
+          "t": 162.19,
+          "cue": "My people count on me, my people count on me just like an abacus",
+          "location": "C-OVERLOOK",
+          "where": "HQ Overlook across the water",
+          "kind": "CITY",
+          "action": "Wide: the HQ lit across the water.",
+          "assets": [
+            "city:hq-exterior-night-glazing"
+          ],
+          "city_ref": "hq-overlook",
+          "city_xy_m": [
+            35,
+            88
+          ],
+          "t_end": 219.5
+        }
+      ],
+      "accuracy_notes": [
+        "An evil twin is a rogue AP broadcasting a legitimate SSID; WPA3-Enterprise with server-certificate validation defeats it. A SIM swap is carrier social engineering; the defence is a carrier account PIN and app-based (not SMS) MFA.",
+        "Pass-the-hash and replay attacks are Windows/NTLM and protocol attacks; SMB signing and Kerberos mitigate.",
+        "The verses include violence and sexual content; the video stages only the technology thread."
+      ]
+    },
+    {
+      "n": 13,
+      "slug": "ghost-in-the-wires",
+      "title": "Ghost in the Wires",
+      "seconds": 249.8,
+      "audio": "assets/audio/ghost-in-the-wires.mp3",
+      "lyrics": "data/lyrics/ghost-in-the-wires.json",
+      "lyrics_pending": false,
+      "concept": "The infrastructure lesson. PRIM3 is the ghost moving through the building's cabling: the B1 telecom room, the cable tray up the riser, every IDF. The verse is taught on the new cable teaching board, sample by sample, with the PC 99 colour code.",
+      "scenes": [
+        {
+          "id": "MV13-S01",
+          "t": 14.39,
+          "cue": "I’m the ghost in the wires",
+          "location": "RISER",
+          "where": "MEP riser X50-60 / Y66-72, all floors (services layer)",
+          "kind": "HQ",
+          "action": "Camera travels up the cable tray in the riser, B1 to roof.",
+          "assets": [
+            "svc:SVC-DATA-STRUCTURED"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              51.5,
+              66.8,
+              -12.5
+            ],
+            "target_ft": [
+              55,
+              69.5,
+              -1.5
+            ],
+            "lens_mm": 14,
+            "height_aff_ft": 1.0
+          },
+          "t_end": 45.65
+        },
+        {
+          "id": "MV13-S02",
+          "t": 45.65,
+          "cue": "What does infrastructure mean? It’s how computers transfer data",
+          "location": "B1-TELECOM",
+          "where": "B1 telecom room / MDF: four open racks, cable tray",
+          "kind": "HQ",
+          "action": "The cable teaching board on the telecom room wall.",
+          "assets": [
+            "prop:prop-cable-teaching-board"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              44.5,
+              28.0,
+              -8.5
+            ],
+            "target_ft": [
+              44.5,
+              33.6,
+              -9.0
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 5.0
+          },
+          "t_end": 57.16
+        },
+        {
+          "id": "MV13-S03",
+          "t": 57.16,
+          "cue": "Bound is wires like cables, unbound is radio and light waves.",
+          "location": "F1-LOBBY",
+          "where": "Floor 1 arrival: reception counter, passport kiosks, Journey Wall, east entrance reader and intercom",
+          "kind": "HQ",
+          "action": "Ceiling AP (unbound) above a floor box (bound).",
+          "assets": [
+            "dev:cisco-cw9178i",
+            "dev:panduit-minicom-cat6a-2port"
+          ],
+          "floor": 1,
+          "camera": {
+            "pos_ft": [
+              38,
+              24,
+              3.0
+            ],
+            "target_ft": [
+              36,
+              20,
+              10.6
+            ],
+            "lens_mm": 18,
+            "height_aff_ft": 3.0
+          },
+          "t_end": 66.63
+        },
+        {
+          "id": "MV13-S04",
+          "t": 66.63,
+          "cue": "So out this world, need RG-6 for satellite waves.",
+          "location": "B1-TELECOM",
+          "where": "B1 telecom room / MDF: four open racks, cable tray",
+          "kind": "HQ",
+          "action": "RG-6 sample, stripped end.",
+          "assets": [
+            "prop:prop-cable-teaching-board"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              45.0,
+              31.8,
+              -8.13
+            ],
+            "target_ft": [
+              45.45,
+              33.6,
+              -8.13
+            ],
+            "lens_mm": 100,
+            "height_aff_ft": 5.37
+          },
+          "t_end": 83.03
+        },
+        {
+          "id": "MV13-S05",
+          "t": 83.03,
+          "cue": "Cat 8.2 at best 40 GBPs, 2000MHz yep",
+          "location": "B1-TELECOM",
+          "where": "B1 telecom room / MDF: four open racks, cable tray",
+          "kind": "HQ",
+          "action": "Cat 8.2 sample.",
+          "assets": [
+            "prop:prop-cable-teaching-board"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              45.0,
+              31.8,
+              -8.61
+            ],
+            "target_ft": [
+              45.45,
+              33.6,
+              -8.61
+            ],
+            "lens_mm": 100,
+            "height_aff_ft": 4.89
+          },
+          "t_end": 98.29
+        },
+        {
+          "id": "MV13-S06",
+          "t": 98.29,
+          "cue": "We don’t have the same issues, I’m fiber optics made different.",
+          "location": "F1-IDF",
+          "where": "Floor 1 IDF rack (APC AR3100, Cisco C9300X, Panduit/Corning patching)",
+          "kind": "HQ",
+          "action": "Corning fibre enclosure, aqua and yellow jumpers.",
+          "assets": [
+            "dev:corning-edge8-01u"
+          ],
+          "floor": 1,
+          "camera": {
+            "pos_ft": [
+              47.5,
+              61.2,
+              6.1
+            ],
+            "target_ft": [
+              45,
+              63,
+              6.1
+            ],
+            "lens_mm": 85,
+            "height_aff_ft": 6.1
+          },
+          "t_end": 159.12
+        },
+        {
+          "id": "MV13-S07",
+          "t": 159.12,
+          "cue": "Pull up with the RJ-45… Ethernet and got em’ back online.",
+          "location": "F1-IDF",
+          "where": "Floor 1 IDF rack (APC AR3100, Cisco C9300X, Panduit/Corning patching)",
+          "kind": "HQ",
+          "action": "Patch cord into the Panduit panel.",
+          "assets": [
+            "dev:panduit-cp48bly"
+          ],
+          "floor": 1,
+          "camera": {
+            "pos_ft": [
+              47.5,
+              61.2,
+              5.8
+            ],
+            "target_ft": [
+              45,
+              63,
+              5.85
+            ],
+            "lens_mm": 85,
+            "height_aff_ft": 5.8
+          },
+          "t_end": 162.96
+        },
+        {
+          "id": "MV13-S08",
+          "t": 162.96,
+          "cue": "PS2.. Not to play with. This is what we call mini din 6",
+          "location": "B1-TELECOM",
+          "where": "B1 telecom room / MDF: four open racks, cable tray",
+          "kind": "HQ",
+          "action": "PS/2 samples: purple keyboard, green mouse.",
+          "assets": [
+            "prop:prop-cable-teaching-board"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              45.0,
+              31.8,
+              -9.49
+            ],
+            "target_ft": [
+              45.45,
+              33.6,
+              -9.49
+            ],
+            "lens_mm": 100,
+            "height_aff_ft": 4.01
+          },
+          "t_end": 182.14
+        },
+        {
+          "id": "MV13-S09",
+          "t": 182.14,
+          "cue": "Analogue zone jacks go by this color code:",
+          "location": "B1-TELECOM",
+          "where": "B1 telecom room / MDF: four open racks, cable tray",
+          "kind": "HQ",
+          "action": "The PC 99 jack row.",
+          "assets": [
+            "prop:prop-cable-teaching-board"
+          ],
+          "floor": "B1",
+          "camera": {
+            "pos_ft": [
+              44.5,
+              31.2,
+              -9.7
+            ],
+            "target_ft": [
+              44.5,
+              33.6,
+              -9.85
+            ],
+            "lens_mm": 85,
+            "height_aff_ft": 3.8
+          },
+          "t_end": 198.02
+        },
+        {
+          "id": "MV13-S10",
+          "t": 198.02,
+          "cue": "Need a visual to go along? HDMI",
+          "location": "F3-INTERVIEW",
+          "where": "Floor 3 Interview Rooms A and B",
+          "kind": "HQ",
+          "action": "Interview room display and its decoder.",
+          "assets": [
+            "dev:qsys-nv-32-h"
+          ],
+          "floor": 3,
+          "camera": {
+            "pos_ft": [
+              8,
+              12,
+              31.5
+            ],
+            "target_ft": [
+              6,
+              15.9,
+              31.4
+            ],
+            "lens_mm": 35,
+            "height_aff_ft": 4.5
+          },
+          "t_end": 249.8
+        }
+      ],
+      "accuracy_notes": [
+        "Cable figures in the lyric are right: Cat 5 is 100 MHz (100BASE-TX, 100 Mb/s); Cat 8 is 2000 MHz and 40GBASE-T to 30 m; RG-6 is the satellite/CATV coax and RG-59 the analogue CCTV coax.",
+        "PS/2 colours are right (PC 99: purple keyboard, green mouse).",
+        "Analogue jack colours: PC 99 is lime green = line out / front speakers, light blue = line in, pink = microphone, black = rear surround, orange = centre/subwoofer, grey = side surround. The lyric's 'black: speakers', 'brown: woofer' and 'green: in line for the aux' differ from PC 99; the board shows the standard, so the on-screen captions should too (or flag the lyric as a play on words).",
+        "S/PDIF runs over 75 ohm coax (RCA) or TOSLINK optical: both samples are on the board."
+      ]
+    }
+  ],
+  "asset_usage": {
+    "city:civic-plaza-dawn": [
+      "app-attacks"
+    ],
+    "city:cold-site-empty-unit": [
+      "raid-hot-site"
+    ],
+    "city:hq-exterior-night-glazing": [
+      "evil-twin-middle-man",
+      "got-wifi"
+    ],
+    "city:laundromat-wifi-sign": [
+      "evil-twin-middle-man"
+    ],
+    "city:pier-water": [
+      "dive-in"
+    ],
+    "city:storefront-signage": [
+      "osint"
+    ],
+    "city:tech-pack-flatlay": [
+      "high-alert"
+    ],
+    "city:warm-site-racks": [
+      "raid-hot-site"
+    ],
+    "dev:apc-netshelter-sx-ar3100": [
+      "got-wifi",
+      "red-blue-purple-white-team"
+    ],
+    "dev:apple-mac-studio-m5-ultra": [
+      "app-attacks",
+      "per-diem"
+    ],
+    "dev:apple-studio-display-xdr-2026": [
+      "red-blue-purple-white-team"
+    ],
+    "dev:asus-expertcenter-pro-et900n-g3": [
+      "per-diem"
+    ],
+    "dev:axis-a8207-ve-mk2": [
+      "high-alert"
+    ],
+    "dev:axis-p3268-lv": [
+      "anti-social-engineering",
+      "high-alert"
+    ],
+    "dev:cisco-c9300x-48hx": [
+      "anti-social-engineering",
+      "data-breach",
+      "got-wifi",
+      "iot"
+    ],
+    "dev:cisco-cw9178i": [
+      "ghost-in-the-wires",
+      "got-wifi"
+    ],
+    "dev:corning-edge8-01u": [
+      "ghost-in-the-wires",
+      "high-alert"
+    ],
+    "dev:framework-desktop-ryzen-ai-max-plus-pro-495-192gb": [
+      "per-diem"
+    ],
+    "dev:hid-signo-40": [
+      "data-breach",
+      "evil-twin-middle-man",
+      "high-alert",
+      "per-diem"
+    ],
+    "dev:hp-z27k-g3": [
+      "data-breach",
+      "osint"
+    ],
+    "dev:hp-z8-fury-g6i-standard-panel": [
+      "data-breach",
+      "per-diem"
+    ],
+    "dev:notifier-fsp-951-b300-6": [
+      "high-alert"
+    ],
+    "dev:panduit-cp48bly": [
+      "ghost-in-the-wires",
+      "got-wifi",
+      "high-alert"
+    ],
+    "dev:panduit-minicom-cat6a-2port": [
+      "ghost-in-the-wires"
+    ],
+    "dev:qsys-ad-c6t": [
+      "iot"
+    ],
+    "dev:qsys-nv-32-h": [
+      "ghost-in-the-wires"
+    ],
+    "dev:siemens-qmx3-p74": [
+      "iot"
+    ],
+    "dev:square-d-nq-mh62": [
+      "high-alert"
+    ],
+    "dev:system-sensor-l-series-sps-wall": [
+      "high-alert"
+    ],
+    "kit:COMMAND_TABLE": [
+      "high-alert"
+    ],
+    "kit:DOC_STACK": [
+      "osint"
+    ],
+    "kit:EDIT_DESK": [
+      "app-attacks",
+      "red-blue-purple-white-team"
+    ],
+    "kit:EVIDENCE_LOCKER": [
+      "data-breach",
+      "osint"
+    ],
+    "kit:FORUM_TABLE": [
+      "anti-social-engineering",
+      "got-wifi",
+      "red-blue-purple-white-team"
+    ],
+    "kit:LAPTOP": [
+      "app-attacks"
+    ],
+    "kit:POLICY_TABLE": [
+      "osint",
+      "red-blue-purple-white-team"
+    ],
+    "kit:RECEPTION_COUNTER": [
+      "anti-social-engineering"
+    ],
+    "kit:RELEASE_WALL": [
+      "data-breach",
+      "evil-twin-middle-man"
+    ],
+    "kit:ROAD_CASE": [
+      "data-breach"
+    ],
+    "kit:ROUTING_BEACON": [
+      "osint"
+    ],
+    "kit:TECH_BENCH": [
+      "anti-social-engineering",
+      "app-attacks",
+      "red-blue-purple-white-team"
+    ],
+    "obj:B1-LAB-DASHBOARD-01": [
+      "got-wifi",
+      "osint",
+      "raid-hot-site"
+    ],
+    "obj:B1-LAB-LIAISON-CONSOLE-JONAS-WEBER": [
+      "data-breach"
+    ],
+    "obj:B1-LAB-TABLE-01": [
+      "app-attacks",
+      "evil-twin-middle-man",
+      "got-wifi",
+      "red-blue-purple-white-team"
+    ],
+    "obj:B1-LOCK-OUTER-DOOR-01": [
+      "raid-hot-site"
+    ],
+    "obj:B1-MECH-BAS-01": [
+      "dive-in"
+    ],
+    "obj:B1-MECH-PIPE-RACK-01": [
+      "dive-in"
+    ],
+    "obj:B1-MECH-PUMP-01": [
+      "dive-in"
+    ],
+    "obj:B1-OPS-GATE-01": [
+      "data-breach"
+    ],
+    "obj:B1-OPS-GUARD-DMITRI-VOLKOV": [
+      "high-alert"
+    ],
+    "obj:B1-TELECOM-RACKS-01": [
+      "raid-hot-site"
+    ],
+    "obj:B1-WORKSHOP-BENCH-01": [
+      "iot",
+      "raid-hot-site"
+    ],
+    "obj:F05_evidence_storage_drawer_3": [
+      "osint"
+    ],
+    "obj:F06_HALO_GLOBE": [
+      "evil-twin-middle-man",
+      "red-blue-purple-white-team"
+    ],
+    "obj:F06_PRIM2_SCREEN": [
+      "app-attacks",
+      "got-wifi"
+    ],
+    "prop:prop-a19-smart-bulb": [
+      "iot"
+    ],
+    "prop:prop-cable-teaching-board": [
+      "ghost-in-the-wires"
+    ],
+    "prop:prop-hdd-35-open": [
+      "per-diem",
+      "raid-hot-site"
+    ],
+    "prop:prop-nas-5bay-desktop": [
+      "raid-hot-site"
+    ],
+    "prop:prop-phone-repair-kiosk": [
+      "evil-twin-middle-man"
+    ],
+    "prop:prop-rf-shield-enclosure": [
+      "got-wifi"
+    ],
+    "prop:prop-rfid-research-tool": [
+      "data-breach"
+    ],
+    "prop:prop-sdr-halfduplex-6ghz": [
+      "got-wifi"
+    ],
+    "prop:prop-sma-whip-antenna": [
+      "got-wifi"
+    ],
+    "prop:prop-smart-meter-form2s": [
+      "iot"
+    ],
+    "prop:prop-smartphone": [
+      "anti-social-engineering",
+      "data-breach",
+      "evil-twin-middle-man",
+      "got-wifi",
+      "per-diem"
+    ],
+    "prop:prop-smartwatch": [
+      "got-wifi",
+      "iot"
+    ],
+    "prop:prop-sub250-quadcopter": [
+      "anti-social-engineering"
+    ],
+    "prop:prop-usb-keystroke-injector": [
+      "data-breach"
+    ],
+    "prop:prop-wifi-audit-appliance": [
+      "evil-twin-middle-man",
+      "got-wifi"
+    ],
+    "svc:SVC-DATA-STRUCTURED": [
+      "ghost-in-the-wires",
+      "got-wifi"
+    ],
+    "svc:SVC-ELEC-NORMAL": [
+      "high-alert"
+    ],
+    "svc:SVC-FIRE-PROTECTION": [
+      "dive-in"
+    ],
+    "svc:SVC-SANITARY-VENT": [
+      "dive-in"
+    ],
+    "svc:SVC-STORM-DRAINAGE": [
+      "dive-in"
+    ],
+    "svc:SVC-WATER-DOMESTIC": [
+      "dive-in"
+    ]
+  },
+  "location_usage": {
+    "B1-LAB": [
+      "app-attacks",
+      "data-breach",
+      "evil-twin-middle-man",
+      "got-wifi",
+      "osint",
+      "raid-hot-site",
+      "red-blue-purple-white-team"
+    ],
+    "B1-MECH": [
+      "dive-in",
+      "high-alert"
+    ],
+    "B1-OPS": [
+      "data-breach",
+      "high-alert"
+    ],
+    "B1-TELECOM": [
+      "ghost-in-the-wires",
+      "per-diem",
+      "raid-hot-site"
+    ],
+    "B1-WORKSHOP": [
+      "iot",
+      "raid-hot-site"
+    ],
+    "C-APPAREL": [
+      "high-alert"
+    ],
+    "C-CIVIC": [
+      "app-attacks"
+    ],
+    "C-GARAGE": [
+      "data-breach"
+    ],
+    "C-HARBOR": [
+      "osint"
+    ],
+    "C-ISLAND": [
+      "anti-social-engineering",
+      "got-wifi"
+    ],
+    "C-KIOSK": [
+      "evil-twin-middle-man"
+    ],
+    "C-LAUNDRY": [
+      "evil-twin-middle-man"
+    ],
+    "C-NORTHSIDE": [
+      "iot"
+    ],
+    "C-OVERLOOK": [
+      "evil-twin-middle-man"
+    ],
+    "C-PIER": [
+      "dive-in"
+    ],
+    "C-WAREHOUSE": [
+      "raid-hot-site"
+    ],
+    "C-WORKSHOP": [
+      "raid-hot-site"
+    ],
+    "F1-IDF": [
+      "anti-social-engineering",
+      "data-breach",
+      "ghost-in-the-wires",
+      "got-wifi",
+      "high-alert",
+      "iot",
+      "red-blue-purple-white-team"
+    ],
+    "F1-LOBBY": [
+      "anti-social-engineering",
+      "data-breach",
+      "evil-twin-middle-man",
+      "ghost-in-the-wires",
+      "got-wifi",
+      "high-alert",
+      "per-diem"
+    ],
+    "F2-FORUM": [
+      "anti-social-engineering",
+      "dive-in",
+      "got-wifi",
+      "per-diem",
+      "red-blue-purple-white-team"
+    ],
+    "F3-BENCH": [
+      "anti-social-engineering",
+      "app-attacks",
+      "red-blue-purple-white-team"
+    ],
+    "F3-INTERVIEW": [
+      "ghost-in-the-wires",
+      "high-alert",
+      "iot"
+    ],
+    "F4-BOOTH": [
+      "app-attacks",
+      "dive-in",
+      "per-diem",
+      "red-blue-purple-white-team"
+    ],
+    "F4-RELEASE": [
+      "data-breach",
+      "evil-twin-middle-man"
+    ],
+    "F5-EVIDENCE": [
+      "data-breach",
+      "osint"
+    ],
+    "F5-POLICY": [
+      "data-breach",
+      "osint",
+      "per-diem",
+      "red-blue-purple-white-team"
+    ],
+    "F6-COMMAND": [
+      "app-attacks",
+      "data-breach",
+      "got-wifi",
+      "high-alert",
+      "per-diem"
+    ],
+    "F6-HALO": [
+      "evil-twin-middle-man",
+      "red-blue-purple-white-team"
+    ],
+    "L7-ROOF": [
+      "dive-in",
+      "osint"
+    ],
+    "RISER": [
+      "dive-in",
+      "ghost-in-the-wires",
+      "got-wifi"
+    ]
+  }
+}

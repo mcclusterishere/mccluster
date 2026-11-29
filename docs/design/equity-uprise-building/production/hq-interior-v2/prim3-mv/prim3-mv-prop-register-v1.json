@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0.0",
+  "status": "set props for the PRIM3 music videos; envelopes asserted at build",
+  "owner_direction": "Owner, 2026-11-29: anything the PRIM3 videos need that the HQ set is missing gets made.",
+  "boundaries": [
+    "Original procedural geometry. No logo, wordmark, product lettering, vendor mesh, CAD or product-image texture.",
+    "A 'class' names the kind of real product the prop stands for, so its size and layout read true on camera. It is not a sponsorship, an endorsement or a claim that the building owns one.",
+    "Non-functional set props. Screens are dark glass; on-screen content is a separate graphics pass.",
+    "basis 'published' = a figure the maker publishes for the class product; 'standard' = set by a standard; 'inferred' = proportioned from the class, check before a close-up. Values marked inferred are listed in the README's open items."
+  ],
+  "props": {
+    "prop-sdr-halfduplex-6ghz": {
+      "class": "Half-duplex 1 MHz-6 GHz software-defined radio, injection-moulded case (HackRF One class)",
+      "envelope_mm_wdh": [
+        124.0,
+        93.1,
+        20.6
+      ],
+      "tolerance_mm": 1.0,
+      "basis": "inferred: case footprint from the class's 120 x 75 mm board; depth includes the three front SMA jacks and the rear USB",
+      "tracks": [
+        "got-wifi",
+        "ghost-in-the-wires"
+      ]
+    },
+    "prop-sma-whip-antenna": {
+      "class": "SMA whip antenna, collapsed (ANT500 class)",
+      "envelope_mm_wdh": [
+        11.0,
+        11.0,
+        200.0
+      ],
+      "tolerance_mm": 1.0,
+      "basis": "inferred: collapsed telescoping whip length",
+      "tracks": [
+        "got-wifi"
+      ]
+    },
+    "prop-wifi-audit-appliance": {
+      "class": "Three-antenna Wi-Fi auditing appliance used on the lab's own network (WiFi Pineapple Mark VII class)",
+      "envelope_mm_wdh": [
+        140.0,
+        100.1,
+        206.0
+      ],
+      "tolerance_mm": 1.0,
+      "basis": "inferred: body and whip lengths proportioned from the class",
+      "tracks": [
+        "got-wifi",
+        "evil-twin-middle-man"
+      ]
+    },
+    "prop-rfid-research-tool": {
+      "class": "RFID/NFC research board, LF 125 kHz + HF 13.56 MHz antennas (Proxmark3 RDV4 class)",
+      "envelope_mm_wdh": [
+        54.0,
+        87.5,
+        16.2
+      ],
+      "tolerance_mm": 1.0,
+      "basis": "standard: ISO/IEC 7810 ID-1 card footprint 54 x 85.6 mm (case 86 mm) plus the USB-C jack",
+      "tracks": [
+        "data-breach"
+      ]
+    },
+    "prop-usb-keystroke-injector": {
+      "class": "USB-A keystroke-injection stick in a flash-drive shell (USB Rubber Ducky class)",
+      "envelope_mm_wdh": [
+        18.0,
+        58.0,
+        9.0
+      ],
+      "tolerance_mm": 1.0,
+      "basis": "standard: USB-A plug 12 x 4.5 mm (USB 2.0 spec); shell inferred",
+      "tracks": [
+        "data-breach"
+      ]
+    },
+    "prop-rf-shield-enclosure": {
+      "class": "Benchtop RF test enclosure with gasketed lid and absorber lining (Ramsey STE3000 class)",
+      "envelope_mm_wdh": [
+        428.0,
+        332.0,
+        200.0
+      ],
+      "tolerance_mm": 1.0,
+      "basis": "inferred: body 420 x 300 x 200 mm class, plus latches and feedthroughs",
+      "tracks": [
+        "got-wifi"
+      ]
+    },
+    "prop-nas-5bay-desktop": {
+      "class": "Five-bay desktop NAS, front-loading drive sleds (5-bay desktop NAS class, e.g. 166 H x 199 W x 223 D mm)",
+      "envelope_mm_wdh": [
+        199.0,
+        229.7,
+        166.0
+      ],
+      "tolerance_mm": 1.0,
+      "basis": "published: 199 W x 223 D x 166 H mm body for the class; depth includes sled fronts and rear fans/ports",
+      "tracks": [
+        "raid-hot-site"
+      ]
+    },
+    "prop-hdd-35-open": {
+      "class": "3.5-inch hard disk drive, top cover removed (teaching shot)",
+      "envelope_mm_wdh": [
+        101.6,
+        147.0,
+        24.9
+      ],
+      "tolerance_mm": 0.5,
+      "basis": "standard: SFF-8301 3.5 in form factor 101.6 x 147 x 26.1 mm closed; 24.9 mm with the cover off",
+      "tracks": [
+        "per-diem",
+        "raid-hot-site"
+      ]
+    },
+    "prop-smart-meter-form2s": {
+      "class": "Residential solid-state smart electricity meter, ANSI C12.10 form 2S, on a ringless socket box",
+      "envelope_mm_wdh": [
+        240.0,
+        180.0,
+        340.0
+      ],
+      "tolerance_mm": 1.0,
+      "basis": "standard: ANSI C12.10 socket meter cover about 175 mm dia; socket box 240 x 340 x 40 mm inferred",
+      "tracks": [
+        "iot"
+      ]
+    },
+    "prop-a19-smart-bulb": {
+      "class": "A19 Wi-Fi LED bulb, E26 base",
+      "envelope_mm_wdh": [
+        60.0,
+        60.0,
+        112.0
+      ],
+      "tolerance_mm": 0.5,
+      "basis": "standard: ANSI C78.20 A19 (60.3 mm max dia, about 112 mm overall); E26 base",
+      "tracks": [
+        "iot"
+      ]
+    },
+    "prop-smartwatch": {
+      "class": "Smartwatch, 46 mm case class, band laid flat",
+      "envelope_mm_wdh": [
+        39.0,
+        230.0,
+        14.2
+      ],
+      "tolerance_mm": 1.0,
+      "basis": "inferred: 46 x 39 x 10.7 mm case class; band 230 mm flat",
+      "tracks": [
+        "got-wifi",
+        "iot"
+      ]
+    },
+    "prop-smartphone": {
+      "class": "Flagship smartphone, face up",
+      "envelope_mm_wdh": [
+        71.5,
+        147.0,
+        8.4
+      ],
+      "tolerance_mm": 0.5,
+      "basis": "inferred: 147 x 71.5 x 8.25 mm class body plus cover glass",
+      "tracks": [
+        "got-wifi",
+        "anti-social-engineering",
+        "data-breach",
+        "per-diem",
+        "evil-twin-middle-man"
+      ]
+    },
+    "prop-sub250-quadcopter": {
+      "class": "Folding sub-250 g camera quadcopter, unfolded (DJI Mini 4 Pro class: 298 L x 373 W x 101 H mm with propellers)",
+      "envelope_mm_wdh": [
+        373.0,
+        null,
+        101.0
+      ],
+      "tolerance_mm": 15.0,
+      "basis": "published: 298 x 373 x 101 mm is the rotor-disc envelope; the static props in the mesh sweep less, so length is not asserted",
+      "tracks": [
+        "anti-social-engineering"
+      ]
+    },
+    "prop-cable-teaching-board": {
+      "class": "Wall-hung birch-ply cable teaching board: 13 cable samples with stripped ends plus the PC 99 audio jack row",
+      "envelope_mm_wdh": [
+        1220.0,
+        30.0,
+        610.0
+      ],
+      "tolerance_mm": 1.0,
+      "basis": "standard: 4 x 2 ft (1220 x 610 mm) panel; cable ODs per TIA-568 / SCTE / IEC typicals; colours per TIA-598 (fibre) and PC 99 (PS/2, VGA, audio)",
+      "tracks": [
+        "ghost-in-the-wires"
+      ]
+    },
+    "prop-phone-repair-kiosk": {
+      "class": "Retail phone-repair kiosk cart with display glass, 42 in counter and canopy fascia (blank)",
+      "envelope_mm_wdh": [
+        1850.0,
+        935.0,
+        2390.0
+      ],
+      "tolerance_mm": 1.0,
+      "basis": "inferred: 6 x 3 ft cart, 42 in (1067 mm) bar-height counter (ADA 902/904 counters are separate), canopy at 90 in",
+      "tracks": [
+        "evil-twin-middle-man"
+      ]
+    },
+    "prop-open-rack-frame-b1": {
+      "class": "Open four-post 19 in rack frame, EIA-310 square-hole rails (replaces the B1 model's solid rack blocks in the music-video set only)",
+      "envelope_mm_wdh": [
+        670.0,
+        914.0,
+        2286.0
+      ],
+      "tolerance_mm": 2.5,
+      "basis": "standard: EIA-310 rail hole pattern (1U = 44.45 mm); footprint and height are the canonical B1 model's rack blocks (2.2 x 3.0 x 7.5 ft), kept so nothing moves",
+      "tracks": [
+        "raid-hot-site",
+        "per-diem",
+        "ghost-in-the-wires"
+      ]
+    }
+  }
+}
