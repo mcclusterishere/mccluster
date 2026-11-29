@@ -16,9 +16,11 @@ Paste the prompt below into the next agent session.
 - `EU_HQ_Interiors_v2.blend`, `EU_HQ_Interiors_v2-build-report.json`, `hq-interior-v2-verification.json` and the
   inventory CSV were rebuilt from that code and committed. **86/86** in a fresh process. Build counts
   (`ELECTRONICS floor placed unplaced`): 1 98 0, 2 73 2, 3 86 0, 4 120 0, 5 110 0, 6 105 0, 7 27 4.
-- **Renders are NOT yet refreshed for this build.** `renders/` still holds the previous pass. A cloud CPU chain was
-  running (studio sheets, then all views, then the Halo hero shots). If its renders are not on the branch, they were
-  lost with the container: do steps 1–4 below.
+- **Renders:** `renders/` now holds the PR #880 pass (merged into this branch on 2026-11-29): every floor view, the
+  eight `F0X_EL_*` close-ups, the studio sheets in `renders/devices/` and the recomposed `renders/compare/` sheets.
+  That pass was rendered from the vendor register 1.1.0 build, so the four devices whose dimensions 1.1.1 sourced
+  (QMX3 box, Altronix TM400, Cisco switch, Panduit patch panel) may differ slightly in close-ups. `F06_HALO_CLOSE` and
+  `BEFORE_*` were not re-rendered. The final GPU pass below (steps 1–4) is still the way to refresh them all.
 
 **Do next, in order (best on Prime: Cycles on the GPU)**
 1. Studio sheets: `render_device_studio.py -- --outdir <png>/devices --samples 64`. Then make JPEGs in
