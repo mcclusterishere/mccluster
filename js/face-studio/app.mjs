@@ -1,7 +1,7 @@
 /* FACE CAPTURE STUDIO (owner, 2026-11-29: "i need the studio deployed and fully finished end to end to finish a face
    capture ... its own module in the web app for admin").
 
-   The Prime proof (Documents\Equity Uprise Show\Face Capture Studio Proof) carried over and finished:
+   The Prime proof (the Face Capture Studio Proof folder on Prime) carried over and finished:
    consent → camera (never the microphone) → neutral take → expression range → the Floor 6 phone call
    (answer, listen, react; 5 to 10 s, with cues) → review and retake → tracked in this browser → saved to a folder the
    performer picks, with curves for Blender and Unreal.

@@ -1,6 +1,6 @@
 # Face Capture Studio
 
-The owner's face capture for animation, as its own admin page: `face-studio.html` (Control's bottom bar → Control panel → **Create → Face Capture Studio**). It finishes the Prime proof (`Documents\Equity Uprise Show\Face Capture Studio Proof`, loopback only, synthetic input only, tracking not wired) and replaces its PowerShell launcher with the published site.
+The owner's face capture for animation, as its own admin page: `face-studio.html` (Control's bottom bar → Control panel → **Create → Face Capture Studio**). It finishes the Prime proof (the `Face Capture Studio Proof` folder on Prime, loopback only, synthetic input only, tracking not wired) and replaces its PowerShell launcher with the published site.
 
 Owner, 2026-11-29: "i need the studio deployed and fully finished end to end to finish a face capture. is it ready and it's own module in the web app for admin?"
 
@@ -43,7 +43,7 @@ MediaPipe Face Landmarker runs in the browser as WebAssembly (`js/face-studio/tr
 py "C:/…/mccluster/tools/face-studio/unreal_import_face_take.py" "D:/Face/face-capture-…/call.arkit.csv" "/Game/MetaHumans/Common/Face/Face_Archetype_Skeleton" "/Game/FaceCapture" "F06_PhoneCall_Take01"
 ```
 
-It creates an AnimSequence on the face skeleton with one float curve per ARKit name plus head angles, never overwriting an existing asset. Play it through the face Anim Blueprint's ARKit mapping pose (MetaHuman: `mh_arkit_mapping_pose`), the path Live Link Face uses. **Not yet run on the Equity Uprise rig**: the first run on Prime is its test.
+It creates an AnimSequence on the face skeleton with one float curve per ARKit name plus head angles, never overwriting an existing asset. Play it through the face Anim Blueprint's ARKit mapping pose (MetaHuman: `mh_arkit_mapping_pose`), the path Live Link Face uses. **Not yet run on the show's face rig**: the first run on Prime is its test.
 
 ## Blender
 

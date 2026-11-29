@@ -16,7 +16,7 @@ MetaHuman: mh_arkit_mapping_pose) exactly as it would a live ARKit stream. The s
 Anim Blueprint or any existing asset.
 
 Status (2026-11-29): written against the documented Unreal 5 Python API (AnimSequenceFactory,
-AnimationLibrary.add_curve / add_float_curve_keys, the AnimDataController). Not yet run on the Equity Uprise rig;
+AnimationLibrary.add_curve / add_float_curve_keys, the AnimDataController). Not yet run on the show's face rig;
 the first run on Prime is its test. Read the Output Log: it prints every step and the curve count.
 """
 import csv
