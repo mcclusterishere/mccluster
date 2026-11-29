@@ -20,10 +20,11 @@ MCP (edge) ────┘   (actor stamped)     (authz, idempotency,  (lease, h
 | Contract: schemas, normalization, hashing, job keys, retake planning, status mapping, output validation | `core/src/production/contract.mjs` |
 | Service: project authorization, consent, submit/status/cancel/artifacts | `core/src/production/service.mjs` |
 | Store: Supabase tables (and an in-memory twin for tests and offline runs) | `core/src/production/store.mjs` |
-| Named tools (9) | `core/src/tools/production.mjs`, catalog `core/capabilities/catalog.json`, edge allowlist `workers/mccluster-mcp/src/mcp.js` |
+| Named tools (11) | `core/src/tools/production.mjs`, catalog `core/capabilities/catalog.json`, edge allowlist `workers/mccluster-mcp/src/mcp.js` |
 | Node executor (loopback HTTP, `127.0.0.1:4792`) | `core/src/production/executor.mjs` |
 | Offline runner (same service + executor, local ledger) | `core/src/production/local-run.mjs` |
-| Engine adapters | `tools/production/blender/export_shot.py`, `tools/production/blender/render_shot.py`, `tools/production/unreal/mcc_build_shot.py`, `tools/production/unreal/mcc_render_sequence.py` (in-editor Movie Render Queue), `tools/production/shiloh/transcript.py` |
+| Committed .blend renders (worker half: Git source at a commit, recipe pins, GPU check) | `core/src/production/blend-render.mjs` |
+| Engine adapters | `tools/production/blender/gpu_guard.py`, `tools/production/blender/render_cameras.py`, `tools/production/blender/export_shot.py`, `tools/production/blender/render_shot.py`, `tools/production/unreal/mcc_build_shot.py`, `tools/production/unreal/mcc_render_sequence.py` (in-editor Movie Render Queue), `tools/production/shiloh/transcript.py` |
 | Unreal sequence mode: owner registry, GPU from the engine log, project copy, fresh output folder | `core/src/production/unreal-sequence.mjs` |
 | Find the proven render on Prime (read-only) | `tools/production/unreal/find-proven-render.ps1` |
 | Production staging: isolated Core, signed worker, production API, proof | `scripts/staging/production/` (`serve.mjs`, `worker.mjs`, `production-api.mjs`, `client.mjs`, `prove.mjs`) |
@@ -49,6 +50,8 @@ run or code: the agent gets named actions only.
 | `core.production.artifact.get` | read | artifacts a job produced (paths, sha256, sizes) |
 | `core.production.facetrack.submit` | write | MediaPipe face curves for a consented range of a registered take |
 | `core.production.transcript.submit` | write | Faster Whisper transcript of a registered recording (needs microphone or transcript consent) |
+| `core.production.blend.submit` | write | GPU stills of a `.blend` committed to a configured repository, at one commit (below) |
+| `core.production.nodes.list` | read | owned nodes online for production work: site, GPUs, load, each capability's `gpu`/`site` features (org owner only) |
 
 Roles: the org owner, then `production_members` (`editor` submits and
 cancels; `viewer` reads). Anyone else gets 403.
@@ -307,6 +310,139 @@ npm install --prefix $env:TEMP\mcc-pglite --no-audit --no-fund @electric-sql/pgl
 6. Stop: create `stop` in `%TEMP%\mcc-s31-node` and in `%TEMP%\mcc-s31-staging`.
    The staging database ends with it; renders stay in the project folder.
 
+## Committed .blend renders on a GPU node (`mccluster-blend-render/1`)
+
+Renders stills of a `.blend` that is **committed to Git**, at an exact
+commit, on an owned GPU node, and returns them as artifacts. Built for the
+Equity Uprise HQ interior set (`EU_HQ_Interiors_v2.blend` and its render
+scripts), usable for any committed `.blend`. Worker capability
+`production.blend.cycles` (owned-only), job kind `blend_render`.
+
+**OVH does not render.** The OVH Core is a CPU VPS: it holds the queue,
+authorizes the job and routes it. The GPU work runs on an owned node that
+advertises `production.blend.cycles` (Prime: `core/node-manifests/prime-production.json`,
+AMD Radeon through Cycles HIP). Before this change no Core tool listed
+nodes or let a job pick one; `core.production.nodes.list` and the
+manifest's `node` field are that selection.
+
+### The manifest
+
+```json
+{ "project_id": "get-it-back", "render_id": "hq-halo-close", "repository": "mccluster",
+  "commit": "a29e8acf6f749de6165c3b2b8a60dc6c36ee4694",
+  "blend": "docs/design/equity-uprise-building/production/hq-interior-v2/EU_HQ_Interiors_v2.blend",
+  "recipe": { "id": "hq-interior-v2-review", "options": { "views": ["F06_HALO_CLOSE"], "samples": 200, "res": "1920x1080" } },
+  "node": "prime" }
+```
+
+- `commit` is a full 40-character sha; a branch name is refused (a branch
+  moves). `blend_blob` (optional) pins the file's Git blob as well.
+- **Cameras mode**: `cameras` (up to 64 Blender object names), `samples`
+  (1–4096, default 64), `resolution` (optional). The fixed adapter
+  `render_cameras.py` renders each camera to `<camera>.png` with the
+  scene's own settings otherwise.
+- **Recipe mode**: `recipe.id` plus typed `options` (integers, short
+  tokens, lists of plain names). A recipe is a render script in the
+  repository that does its own scene setup (the HQ views hide floors and
+  set daylight per view, which a bare camera render cannot reproduce).
+- `node`: a site id; the compute task then requires
+  `features.site = <node>`, and only that node can claim it. Without it
+  any live GPU node that advertises the capability may.
+- `require_gpu` (default true): the task requires `features.gpu`, and the
+  worker fails the job rather than render on the CPU.
+- Nothing in the manifest is a script, a command, an argument list or a
+  machine path. Unknown fields are dropped before hashing; the worker
+  re-normalizes and refuses a manifest whose hash changes.
+
+### Approval, twice
+
+1. **Core (project record).** The `.blend` must be an approved
+   `repo_blend` asset of the project with `metadata.repository` equal to
+   the job's repository. A recipe must be an approved `blender_recipe`
+   asset with that id, in that repository, and (when its metadata lists
+   `blends`) for that `.blend`.
+2. **Worker (owner's executor config).** `blend_repositories.<id>`
+   names a clone (`git_dir`, used only for `fetch` and `cat-file`, never
+   its working tree), its remote and the `allowed_prefixes` a `.blend`
+   must sit under. `blender_recipes.<id>` pins the script path **and its
+   Git blob** (`git rev-parse <commit>:<script>`), the option types and
+   ranges, and the stills it must produce
+   (`expect: { per_item_of: "views", file: "{item}.png" }`). When the
+   script changes in a later commit its blob changes and the job fails
+   `RECIPE_NOT_PINNED` until the owner reviews it and re-pins. Without that
+   pin anyone who can push a branch could run code on the node.
+
+### What the worker does
+
+1. Fetches the commit into the clone if it is missing (`COMMIT_FETCH_FAILED`
+   is retryable), checks the `.blend` (and the recipe script) blobs, and
+   writes the `.blend`'s folder out of Git blob by blob into
+   `jobs/<job id>/src/` (bounded by `max_files`/`max_bytes`; symlinks and
+   submodules skipped). Nothing outside that folder is written.
+2. Runs `blender -b --factory-startup --disable-autoexec <src .blend>
+   --python-exit-code 3 --python gpu_guard.py --python <render_cameras.py | pinned recipe> -- ...`,
+   `shell: false`. Autoexec is off, so Python embedded in the `.blend`
+   does not run.
+3. `gpu_guard.py` enables the configured Cycles backend
+   (`blender_gpu.compute_device_type`: HIP, CUDA, OPTIX, ONEAPI, METAL),
+   turns the CPU device off, and exits 3 when no GPU of that type
+   (matching `require_device`, Prime: `Radeon`) is enabled. It sets every
+   Cycles scene to the GPU and sets it again in `render_init`/`render_pre`,
+   so a script that sets `cycles.device = "CPU"` (both HQ scripts do, for
+   the cloud) still renders on the GPU. It records every render in
+   `gpu_guard.json`.
+4. The job succeeds only when every recorded render was Cycles on the GPU
+   (`GPU_NOT_VERIFIED`, final, otherwise), the expected stills exist, the
+   extracted `.blend` is unchanged, and Blender exited cleanly.
+5. Output: a new folder every run,
+   `renders/blend/<render_id>/<commit12>-<job8>-<UTC stamp>/`, holding the
+   stills and `checks.json`. Artifacts: each still (path, sha256, bytes; up
+   to 150, the folder is always one artifact), the guard receipt, the worker
+   log and the source (`repository@commit:path`, its Git blob). `job.get`
+   shows `source`, `device` (backend, enabled GPUs, evidence) and progress
+   (stills saved / expected) while it runs.
+
+Files stay on the node, as for every production job. Supabase holds the
+rows. Copying stills into the repository or a shared folder is a separate,
+reviewed step.
+
+The node agent caps one executor call at one hour
+(`core/src/compute/node-agent.mjs`), so a long set is several jobs: split a
+recipe's `views` across jobs.
+
+### Setting up Prime
+
+1. A clone for the worker, separate from any working copy with local work:
+   `git clone --bare https://github.com/mcclusterishere/mccluster %LOCALAPPDATA%\McCluster\repos\mccluster`.
+2. In the executor config (`core/production-executor.prime.example.json`):
+   add `production.blend.cycles` to `capabilities`, `tools.git`,
+   `blender_gpu` (`HIP`, `Radeon`), `blend_repositories.mccluster`, and the
+   two HQ recipes. Review each script, then pin its blob. At `a29e8acf`:
+   `render_hq_interior_v2.py` is `fdedd8e77b56556d588277300520d57dac11e363`,
+   `render_device_studio.py` is `6409b400477d74551ddaad489e60f8df27e3f62d`
+   (the `.blend` is `9b1c3836b6e5f6703571616fe27aa5aa89d7331b`).
+3. Merge the `production.blend.cycles` entry of `prime-production.json`
+   into the node's capabilities and restart the node agent and executor.
+4. Register the assets in the project (after the migration is applied):
+   `repo_blend` for the `.blend` with `metadata.repository = "mccluster"`;
+   `blender_recipe` assets `hq-interior-v2-review` and `hq-device-studio`.
+
+First use, on `a29e8acf`: `hq-device-studio` (`samples` 96), the floor set
+with `hq-interior-v2-review` at `samples` 64 (split `views` so each job
+stays under an hour), and `F06_HALO_CLOSE` at `samples` 200, `res`
+`1920x1080`.
+
+### Verified and not (2026-11-29)
+
+| Check | State |
+| --- | --- |
+| Contract, approval, node selection by site, GPU requirement, idempotency, owner-only node listing | tests (`test/production-blend-render.test.mjs`) |
+| Worker against a real Git repository: fetch of a missing commit, blob pins, folder extraction, refusals | tests, real `git`, simulated Blender |
+| `gpu_guard.py` with no GPU and `require_gpu`: exits with the error and a receipt saying `gpu_ready: false` | **real Blender 5.3** (bpy wheel, cloud CPU), on the committed HQ `.blend` |
+| `render_cameras.py` and the HQ `render_hq_interior_v2.py` through the guard, `require_gpu` off: stills written, every render recorded (as `CYCLES`/`CPU`), `.blend` unchanged | **real Blender 5.3**, cloud CPU, 1 sample, tiny resolution |
+| The render-time switch to the GPU actually used by Cycles on a Radeon | **not run**: needs Prime |
+| Through the node agent and the lease protocol on Prime | **not run**: needs Prime, PR #882's gates and the migration |
+
 ## PR #872 and Ultimate Studio
 
 Draft PR #872 (Table Read and the Prime tools for the Get It Back cut) and
@@ -327,7 +463,7 @@ retake. This pipeline does not copy either. It is the job layer around them:
 | Check | State |
 | --- | --- |
 | Contract, service, tools, retries, cancel, retake scoping | tests (`npm run test:production`), core suite 949/949 |
-| Edge allowlist for the nine tools | Worker tests |
+| Edge allowlist for the eleven tools | Worker tests |
 | Tables and cancel RPC | applied, exercised, rolled back and re-applied on a disposable Postgres 16 with stubs; **not applied** in Supabase |
 | Blender export of s31 from the v3 master | ran in the cloud on the bpy 5.3 wheel; master hash unchanged |
 | Blender fallback end to end (service → queue → executor → Blender → ffmpeg → ffprobe → status), take 1 and a retake | **cloud run**: Workbench (no GPU), no audio, in-memory queue; both takes 120 frames, 5.000 s, 720×1280, decode clean; retake rendered `t002` only |
@@ -336,4 +472,4 @@ retake. This pipeline does not copy either. It is the job layer around them:
 | Staging chain on real code: production API → service → PGlite/PostgREST → real gateway (TLS) → real node agent (signed) → executor → ffmpeg → job.get → ticketed preview; take 1 and one retake | **cloud run, SIMULATED editor** (2026-11-28): a stand-in `UnrealEditor` drew test frames with ffmpeg and wrote a log naming "AMD Radeon (SIMULATED)"; both takes 120 frames counted by ffprobe, 720×1280, 5.000 s, no audio; progress 61/120 seen over the heartbeat; retake rendered s31 t002 only into a new folder. Not Unreal, not Prime, not Creator Suite |
 | s31 in Unreal on Prime through Core, submitted from Creator Suite | **not run**: needs Prime (steps above) |
 | Shiloh face-track and transcript dispatch | contract and executor only; **blocked** until Shiloh |
-| OVH rendering | **unverified**; OVH coordinates (Core, gateway), it does not render |
+| OVH rendering | not a goal: OVH coordinates (Core, gateway); GPU work runs on owned nodes (committed `.blend` renders above) |

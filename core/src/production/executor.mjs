@@ -7,7 +7,7 @@
    task over the signed compute protocol and POSTs it here, on
    127.0.0.1 only. This process:
 
-     * accepts only the four named production capabilities;
+     * accepts only the named production capabilities;
      * re-normalizes the manifest and checks its hash, so a task can
        carry nothing the contract does not name;
      * resolves every path under the project root the MACHINE OWNER
@@ -36,8 +36,12 @@ import {
 } from './unreal-sequence.mjs';
 import {
   PRODUCTION_PROTOCOL, PRODUCTION_WORKER_CAPABILITIES, RENDER_OUTPUT_SCHEMA, SHOT_EXPORT_SCHEMA, UNREAL_SUPPORTED,
-  isRelativeProjectPath, manifestHash, normalizeFacetrack, normalizeShotRender, normalizeTranscript
+  isRelativeProjectPath, manifestHash, normalizeBlendRender, normalizeFacetrack, normalizeShotRender, normalizeTranscript
 } from './contract.mjs';
+import {
+  BLEND_RENDER_ADAPTER, CAMERAS_RESULT_SCHEMA, MAX_STILL_ARTIFACTS, blobAt, ensureCommit, gitRunner, listStills, loadBlendConfig,
+  materializeFolder, readGuardReport, recipeArgs, verifyGuard
+} from './blend-render.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_ADAPTERS_DIR = path.resolve(HERE, '../../../tools/production');
@@ -70,7 +74,10 @@ export function loadExecutorConfig(raw, { platform = process.platform } = {}) {
     capabilities,
     tools: { ...(raw.tools || {}) },
     adaptersDir: raw.adapters_dir ? path.resolve(raw.adapters_dir) : DEFAULT_ADAPTERS_DIR,
-    timeouts: { export: 900_000, build: 1_800_000, render: 3_600_000, encode: 600_000, facetrack: 1_800_000, transcript: 1_800_000, ...(raw.timeouts || {}) },
+    timeouts: { export: 900_000, build: 1_800_000, render: 3_600_000, encode: 600_000, facetrack: 1_800_000, transcript: 1_800_000, blend: 3_500_000, ...(raw.timeouts || {}) },
+    // Committed .blend renders: the owner's repositories, pinned recipes
+    // and GPU (blend-render.mjs). A job names ids from here only.
+    blend: (() => { try { return loadBlendConfig(raw); } catch (error) { throw new ExecutorError(error.message, { code: 'CONFIG_INVALID' }); } })(),
     unrealProjectName: /^[A-Za-z][A-Za-z0-9]{2,30}$/.test(raw.unreal_project_name || '') ? raw.unreal_project_name : 'McCPreviz',
     // Approved Unreal projects and Level Sequences (sequence mode). A job
     // names ids from here; it never names a path, a map or an argument.
@@ -191,7 +198,8 @@ export function defaultRunner({ platform = process.platform } = {}) {
 
 /* ---------- the executor ---------- */
 
-export function createProductionExecutor(config, { runner = defaultRunner({ platform: config.platform }), detect = detectUnreal, now = () => new Date(), fsImpl = fs } = {}) {
+export function createProductionExecutor(config, { runner = defaultRunner({ platform: config.platform }), detect = detectUnreal, now = () => new Date(), fsImpl = fs, git = null } = {}) {
+  const gitExec = git || gitRunner(config.tools.git && path.isAbsolute(config.tools.git) ? config.tools.git : 'git');
   const progress = new Map();
   const setProgress = (jobId, patch) => progress.set(jobId, { ...(progress.get(jobId) || {}), ...patch, updated_at: now().toISOString() });
 
@@ -540,6 +548,140 @@ export function createProductionExecutor(config, { runner = defaultRunner({ plat
     };
   }
 
+  // A committed .blend at one commit, rendered as stills on this node's
+  // GPU. Fixed adapters only: gpu_guard.py, then render_cameras.py or the
+  // recipe script whose content the owner pinned by Git blob.
+  async function renderCommittedBlend({ input, manifest, signal }) {
+    const blendCfg = config.blend;
+    const repo = blendCfg.repositories[manifest.repository];
+    if (!repo) throw new ExecutorError(`repository ${manifest.repository} is not configured on this node`, { code: 'REPOSITORY_NOT_ON_NODE', status: 422 });
+    if (!repo.allowedPrefixes.some((p) => manifest.blend.startsWith(`${p}/`))) throw new ExecutorError(`${manifest.blend} is outside the folders this node renders from ${manifest.repository}`, { code: 'BLEND_NOT_ALLOWED', status: 403 });
+    const folder = path.posix.dirname(manifest.blend);
+    let recipe = null;
+    if (manifest.mode === 'recipe') {
+      recipe = blendCfg.recipes[manifest.recipe.id];
+      if (!recipe) throw new ExecutorError(`recipe ${manifest.recipe.id} is not pinned on this node`, { code: 'RECIPE_NOT_ON_NODE', status: 422 });
+      if (recipe.repository !== manifest.repository) throw new ExecutorError(`recipe ${recipe.id} is pinned for repository ${recipe.repository}`, { code: 'RECIPE_NOT_ON_NODE', status: 422 });
+      if (recipe.blends.length && !recipe.blends.includes(manifest.blend)) throw new ExecutorError(`recipe ${recipe.id} is not pinned for ${manifest.blend}`, { code: 'RECIPE_NOT_ON_NODE', status: 422 });
+    }
+    const blenderBin = tool('blender');
+    if (manifest.require_gpu && !blendCfg.gpu.computeDeviceType) throw new ExecutorError('blender_gpu.compute_device_type is not configured on this node', { code: 'GPU_NOT_CONFIGURED', status: 503 });
+    const root = projectRoot(manifest.project_id);
+    const started = now();
+    const stamp = started.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+    const outDir = path.join(root, 'renders', 'blend', manifest.render_id, `${manifest.commit.slice(0, 12)}-${input.job_id.slice(0, 8)}-${stamp}`);
+    const jobDir = path.join(root, 'jobs', input.job_id);
+    const srcDir = path.join(jobDir, 'src');
+    fsImpl.rmSync(srcDir, { recursive: true, force: true });
+    for (const dir of [outDir, jobDir, srcDir]) fsImpl.mkdirSync(dir, { recursive: true });
+    const log = path.join(jobDir, 'worker.log');
+    fsImpl.appendFileSync(log, `# ${started.toISOString()} blend render ${manifest.render_id}: ${manifest.repository}@${manifest.commit}:${manifest.blend} (${manifest.mode}${manifest.node ? `, node ${manifest.node}` : ''}, require_gpu ${manifest.require_gpu})\n`);
+
+    setProgress(input.job_id, { step: 'source', detail: `${manifest.repository}@${manifest.commit.slice(0, 12)}` });
+    const fetched = await ensureCommit(gitExec, repo, manifest.commit, { signal });
+    const blendBlob = await blobAt(gitExec, repo, manifest.commit, manifest.blend, { signal });
+    if (manifest.blend_blob && blendBlob !== manifest.blend_blob) throw new ExecutorError(`${manifest.blend} at ${manifest.commit.slice(0, 12)} is blob ${blendBlob}, not the pinned ${manifest.blend_blob}`, { code: 'BLEND_VERSION_MISMATCH', status: 409 });
+    let recipeBlob = null;
+    if (recipe) {
+      recipeBlob = await blobAt(gitExec, repo, manifest.commit, recipe.script, { signal }).catch(() => null);
+      if (recipeBlob !== recipe.scriptBlob) throw new ExecutorError(`${recipe.script} at ${manifest.commit.slice(0, 12)} is ${recipeBlob ? `blob ${recipeBlob}` : 'missing'}, not the version the owner pinned (${recipe.scriptBlob}); the owner re-pins a changed script after reviewing it`, { code: 'RECIPE_NOT_PINNED', status: 409 });
+    }
+    const materialized = await materializeFolder(gitExec, repo, manifest.commit, folder, srcDir, { signal });
+    const blendFile = path.join(srcDir, ...manifest.blend.split('/'));
+    let scriptFile = null;
+    if (recipe) {
+      scriptFile = path.join(srcDir, ...recipe.script.split('/'));
+      if (!fsImpl.existsSync(scriptFile)) {
+        fsImpl.mkdirSync(path.dirname(scriptFile), { recursive: true });
+        await gitExec(['-C', repo.gitDir, 'cat-file', 'blob', recipeBlob], { toFile: scriptFile, signal });
+      }
+    }
+    const before = sha256File(blendFile);
+
+    const guardReport = path.join(jobDir, 'gpu_guard.json');
+    const guardJob = path.join(jobDir, 'gpu_guard_job.json');
+    fsImpl.rmSync(guardReport, { force: true });
+    fsImpl.writeFileSync(guardJob, JSON.stringify({ job_id: input.job_id, report: guardReport, require_gpu: manifest.require_gpu, compute_device_type: blendCfg.gpu.computeDeviceType, require_device: blendCfg.gpu.requireDevice }, null, 1));
+    let tail;
+    let expected = null;
+    let camerasResult = null;
+    if (recipe) {
+      const { args, lists } = (() => { try { return recipeArgs(recipe, manifest.recipe.options, outDir); } catch (error) { throw new ExecutorError(error.message, { code: error.code, status: error.status }); } })();
+      if (recipe.expect && lists[recipe.expect.perItemOf]) expected = lists[recipe.expect.perItemOf].map((item) => recipe.expect.file.replace('{item}', item));
+      tail = ['--python', scriptFile, '--', ...args];
+    } else {
+      camerasResult = path.join(jobDir, 'cameras_result.json');
+      const camJob = path.join(jobDir, 'cameras_job.json');
+      fsImpl.writeFileSync(camJob, JSON.stringify({ job_id: input.job_id, cameras: manifest.cameras, samples: manifest.samples, resolution: manifest.resolution, outdir: outDir, result: camerasResult }, null, 1));
+      expected = manifest.cameras.map((c) => `${c}.png`);
+      tail = ['--python', adapter('blender/render_cameras.py'), '--', camJob];
+    }
+    setProgress(input.job_id, { step: 'render', detail: recipe ? `recipe ${recipe.id}` : `${manifest.cameras.length} cameras`, frames_total: expected ? expected.length : null, frames_done: 0 });
+    let saved = 0;
+    let blenderError = null;
+    try {
+      await runner(blenderBin, ['-b', '--factory-startup', '--disable-autoexec', blendFile, '--python-exit-code', '3', '--python', adapter('blender/gpu_guard.py'), ...tail],
+        { cwd: path.dirname(blendFile), env: { MCC_BLENDER_GPU_GUARD: guardJob }, logFile: log, timeoutMs: config.timeouts.blend, signal, onLine: (line) => { if (/^Saved: /.test(line)) setProgress(input.job_id, { frames_done: ++saved }); } });
+    } catch (error) {
+      if (error.code === 'CANCELED') throw error;
+      blenderError = error;
+    }
+    const report = readGuardReport(guardReport);
+    const device = verifyGuard(report, { requireGpu: manifest.require_gpu, requireDevice: blendCfg.gpu.requireDevice });
+    if (manifest.require_gpu && !device.pass) throw new ExecutorError(`Blender did not render on the required GPU: ${device.detail}`, { code: 'GPU_NOT_VERIFIED', status: 422, detail: { report, blender_error: blenderError ? String(blenderError.message) : null } });
+    if (blenderError) throw new ExecutorError(`Blender failed: ${blenderError.message}`, { code: 'BLENDER_RENDER_FAILED', detail: { tail: blenderError.detail || null } });
+    if (sha256File(blendFile) !== before) throw new ExecutorError('the .blend changed during the render; a render script must never save it', { code: 'MASTER_MODIFIED' });
+
+    const stills = listStills(outDir);
+    const checks = { device: { pass: device.pass, detail: device.detail, measured: device.measured || null } };
+    if (expected) {
+      const missing = expected.filter((f) => !stills.includes(f));
+      checks.stills = { pass: missing.length === 0, detail: missing.length ? `missing ${missing.length} of ${expected.length}: ${missing.slice(0, 8).join(', ')}` : `${expected.length} of ${expected.length} stills`, measured: { expected: expected.length, found: stills.length } };
+    } else {
+      checks.stills = { pass: stills.length >= recipe.minStills, detail: `${stills.length} stills (at least ${recipe.minStills} expected)`, measured: { found: stills.length } };
+    }
+    if (camerasResult) {
+      const doc = readJson(camerasResult);
+      checks.cameras = { pass: doc?.schema === CAMERAS_RESULT_SCHEMA && doc.ok === true, detail: doc?.error || (doc ? `${(doc.rendered || []).length} cameras rendered` : 'no camera result written'), measured: null };
+    }
+    const checksFile = path.join(outDir, 'checks.json');
+    fsImpl.writeFileSync(checksFile, JSON.stringify(checks, null, 1));
+    const ok = Object.values(checks).every((c) => c.pass === true);
+    const enabled = (report?.devices || []).filter((d) => d.use && d.type !== 'CPU');
+    const outputs = [
+      ...stills.slice(0, MAX_STILL_ARTIFACTS).map((f) => artifact('still', path.join(outDir, f), root, f)),
+      { kind: 'frames', path: outDir, project_path: path.relative(root, outDir).split(path.sep).join('/'), sha256: null, bytes: null, label: `${stills.length} stills` },
+      artifact('checks', checksFile, root),
+      artifact('receipt', guardReport, root, 'GPU guard receipt'),
+      artifact('log', log, root, 'worker log'),
+      { kind: 'blend', path: `${manifest.repository}@${manifest.commit}:${manifest.blend}`, project_path: null, sha256: before, bytes: null, label: `git blob ${blendBlob} (unchanged)` }
+    ];
+    return {
+      schema: RENDER_OUTPUT_SCHEMA,
+      ok,
+      job_id: input.job_id, shot_id: manifest.render_id, take: null,
+      engine: { name: 'blender', version: report?.blender_version || null, changelist: null, executable: blenderBin },
+      worker: { node_id: process.env.MCCLUSTER_NODE_ID || null, hostname: os.hostname(), adapter: BLEND_RENDER_ADAPTER },
+      unreal: null,
+      device: {
+        rhi: report?.compute_device_type || null,
+        adapter: enabled.map((d) => d.name).join(', ').slice(0, 200) || null,
+        vendor_id: null, driver: null,
+        software: !manifest.require_gpu && !device.pass,
+        gpu_verified: manifest.require_gpu && device.pass,
+        evidence: [device.detail, ...(report?.renders || []).slice(0, 10).map((r) => `${r.scene}: ${r.engine}/${r.device}${r.camera ? ` ${r.camera}` : ''}`)]
+      },
+      source: { repository: manifest.repository, commit: manifest.commit, blend: manifest.blend, blend_blob: blendBlob, recipe: recipe?.id || null, recipe_blob: recipeBlob },
+      output_dir: outDir,
+      outputs,
+      checks,
+      playback: null,
+      error: ok ? null : Object.entries(checks).filter(([, c]) => !c.pass).map(([name, c]) => `${name}: ${c.detail}`).join('; '),
+      started_at: started.toISOString(), finished_at: now().toISOString(),
+      materialized: { ...materialized, fetched: fetched.fetched }
+    };
+  }
+
   async function facetrack({ input, signal }) {
     const manifest = normalizeFacetrack(input.manifest);
     const root = projectRoot(manifest.project_id);
@@ -604,6 +746,10 @@ export function createProductionExecutor(config, { runner = defaultRunner({ plat
         const manifest = normalizeShotRender(input.manifest);
         if (manifestHash(manifest) !== input.manifest_sha256) throw new ExecutorError('manifest is not normalized', { code: 'MANIFEST_TAMPERED', status: 400 });
         result = capability === 'production.render.unreal' ? await renderUnreal({ input, manifest, signal }) : await renderBlender({ input, manifest, signal });
+      } else if (capability === 'production.blend.cycles') {
+        const manifest = normalizeBlendRender(input.manifest);
+        if (manifestHash(manifest) !== input.manifest_sha256) throw new ExecutorError('manifest is not normalized', { code: 'MANIFEST_TAMPERED', status: 400 });
+        result = await renderCommittedBlend({ input, manifest, signal });
       } else if (capability === 'production.facetrack.mediapipe') result = await facetrack({ input, signal });
       else result = await transcript({ input, signal });
       setProgress(input.job_id, { step: 'done', ok: result.ok });
@@ -624,6 +770,8 @@ export function createProductionExecutor(config, { runner = defaultRunner({ plat
       projects: Object.keys(config.projects),
       // Approved Unreal ids only (no paths): what sequence-mode jobs may name.
       unreal_projects: Object.fromEntries(Object.values(config.unrealProjects).map((p) => [p.id, { production_project: p.productionProject, rhi: p.rhi, require_adapter: p.requireAdapter, isolate: p.isolate, sequences: Object.keys(p.sequences) }])),
+      // Committed .blend renders: ids only (no paths, no pins).
+      blend: { repositories: Object.keys(config.blend.repositories), recipes: Object.keys(config.blend.recipes), compute_device_type: config.blend.gpu.computeDeviceType, require_device: config.blend.gpu.requireDevice },
       engines: {
         unreal: unreal ? { ok: unreal.ok, version: unreal.version || null, changelist: unreal.changelist || null, reason: unreal.reason || null } : null,
         blender: has('blender'),

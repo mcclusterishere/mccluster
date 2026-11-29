@@ -1,5 +1,5 @@
 {
-  "_comment": "Prime: Unreal Movie Render Queue and the local Blender fallback for the production pipeline (docs/control-plane/PRODUCTION-PIPELINE.md). The executor is core/src/production/executor.mjs on 127.0.0.1:4792. Owned-only capabilities: the node must be enrolled with trust 'owned'.",
+  "_comment": "Prime: Unreal Movie Render Queue, the local Blender fallback and GPU stills of committed .blend files (production.blend.cycles) for the production pipeline (docs/control-plane/PRODUCTION-PIPELINE.md). The executor is core/src/production/executor.mjs on 127.0.0.1:4792. Owned-only capabilities: the node must be enrolled with trust 'owned'.",
   "max_leases": 1,
   "labels": {
     "site": "prime",
@@ -95,6 +95,67 @@
           },
           "kind": {
             "type": "string"
+          },
+          "manifest": {
+            "type": "object"
+          },
+          "manifest_sha256": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "mccluster-render-output/1"
+          }
+        }
+      },
+      "max_concurrency": 1,
+      "executor": {
+        "type": "http",
+        "url": "http://127.0.0.1:4792/execute",
+        "progress_url": "http://127.0.0.1:4792/progress",
+        "health_url": "http://127.0.0.1:4792/ready",
+        "health_method": "GET",
+        "health_timeout_ms": 2500,
+        "timeout_ms": 3600000
+      }
+    },
+    {
+      "capability": "production.blend.cycles",
+      "implementation": "blender.cycles.prime",
+      "backend": "blender",
+      "model": "Blender Cycles (GPU)",
+      "version": "1",
+      "features": {
+        "engine": "blender",
+        "cycles": true,
+        "gpu": true,
+        "site": "prime",
+        "compute_device": "HIP",
+        "committed_blend": true,
+        "offline": true
+      },
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "protocol",
+          "job_id",
+          "kind",
+          "manifest",
+          "manifest_sha256"
+        ],
+        "properties": {
+          "protocol": {
+            "const": "mccluster-production/1"
+          },
+          "job_id": {
+            "type": "string"
+          },
+          "kind": {
+            "const": "blend_render"
           },
           "manifest": {
             "type": "object"

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "catalogVersion": "2026-11-28.1",
+  "catalogVersion": "2026-11-29.1",
   "capabilities": [
     {
       "id": "core.resume",
@@ -2902,6 +2902,84 @@
         "transcript",
         "whisper"
       ]
+    },
+    {
+      "id": "production.blend.submit",
+      "title": "Render a committed .blend",
+      "description": "Queue stills of a .blend committed to a configured Git repository, at one exact commit, on an owned GPU node (Blender Cycles), selected by site or any live GPU node. Named cameras or an approved, worker-pinned recipe; no script, command or machine path. Never falls back to the CPU. Idempotent; bounded retries; results are node-local artifacts with sha256.",
+      "domain": "production",
+      "lifecycle": "active",
+      "execution": "async",
+      "risk": "write",
+      "approval": "none",
+      "interfaces": [
+        "mcp"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "org_id",
+          "manifest"
+        ],
+        "properties": {
+          "org_id": {
+            "type": "string"
+          },
+          "manifest": {
+            "type": "object"
+          },
+          "max_attempts": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "priority": {
+            "type": "integer"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "tags": [
+        "production",
+        "render",
+        "blender",
+        "gpu"
+      ]
+    },
+    {
+      "id": "production.nodes.list",
+      "title": "List production nodes",
+      "description": "Owned compute nodes online now that advertise production work: site, trust, GPUs, load, and each capability's gpu and site features. Owner only. Read-only.",
+      "domain": "production",
+      "lifecycle": "active",
+      "execution": "sync",
+      "risk": "read",
+      "approval": "none",
+      "interfaces": [
+        "mcp"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "org_id"
+        ],
+        "properties": {
+          "org_id": {
+            "type": "string"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "tags": [
+        "production",
+        "compute",
+        "nodes",
+        "read"
+      ]
     }
   ],
   "bindings": [
@@ -3940,6 +4018,41 @@
       "features": {
         "idempotent": true,
         "owned_workers": true,
+        "self_hosted": true
+      }
+    },
+    {
+      "id": "core.production-blend-submit",
+      "capability": "production.blend.submit",
+      "provider": "mccluster-core",
+      "tool": "core.production.blend.submit",
+      "transport": "local-control",
+      "status": "active",
+      "priority": 200,
+      "economics": {
+        "hosting": "owned",
+        "billing": "free"
+      },
+      "features": {
+        "idempotent": true,
+        "owned_workers": true,
+        "self_hosted": true
+      }
+    },
+    {
+      "id": "core.production-nodes-list",
+      "capability": "production.nodes.list",
+      "provider": "mccluster-core",
+      "tool": "core.production.nodes.list",
+      "transport": "local-control",
+      "status": "active",
+      "priority": 200,
+      "economics": {
+        "hosting": "owned",
+        "billing": "free"
+      },
+      "features": {
+        "read_only": true,
         "self_hosted": true
       }
     }
