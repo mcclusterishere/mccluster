@@ -2,6 +2,10 @@
 
 **Status: first slice wired on a branch, not deployed.** Starting contract: [HQ-MODULE-TRAINING-COHORT-MAP.md](HQ-MODULE-TRAINING-COHORT-MAP.md) and `production/hq-module-training-map-v1.json` (draft PR #878). Each station's `wiring` block in that JSON is the machine-readable form of this page; `production/verify_hq_module_training_map.py` holds them together.
 
+## Tour, free lab and cohort pilots
+
+The acquisition tour on `/hq/`, the free machine-diagnosis lab on `/hq/station.html?lab=diagnose-bench-07`, the cohort pilot path and their owner and facilitator operations: [HQ-FUNNEL-LAB-PILOT.md](HQ-FUNNEL-LAB-PILOT.md). They reuse these two routes; no new page URL.
+
 ## One station ID, one app route, two ways in
 
 Every wired station has exactly one app route, `/hq/station.html?id=<station-id>`.

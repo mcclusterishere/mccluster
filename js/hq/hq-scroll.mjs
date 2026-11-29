@@ -3,6 +3,7 @@
    (/hq/station.html?id=<station>), the same route the 3D building opens; a station that is not wired has no button.
    The owner's controls at the foot load only after the server says this account is the house owner. */
 import { api, esc, chip, REASONS, FLOOR_ORDER, signedIn, interiorFigure, anchorLine } from "./hq-api.mjs";
+import { mountFront } from "./hq-front.mjs";
 
 const floorsEl = document.querySelector("[data-floors]");
 const elevator = document.querySelector("[data-elevator] ol");
@@ -48,6 +49,7 @@ function watchFloors(ids) {
 }
 
 async function boot() {
+  mountFront();
   const res = await api("/v1/hq/stations");
   if (!res.ok || !Array.isArray(res.data.floors)) {
     floorsEl.innerHTML = `<p class="status-line err">The station directory could not be loaded. ${esc(res.data.error || "")}</p>`;
@@ -58,10 +60,19 @@ async function boot() {
     document.querySelector(location.hash.replace(/[^#a-zA-Z0-9_-]/g, "")).scrollIntoView();
   }
   if (signedIn()) {
-    const owner = await api("/v1/hq/admin/state");
+    const [owner, pilots, facilitate] = await Promise.all([api("/v1/hq/admin/state"), api("/v1/hq/admin/pilots"), api("/v1/hq/facilitate")]);
     if (owner.ok) {
       const { mountOwnerControls } = await import("./hq-owner.mjs");
       mountOwnerControls(document.querySelector("[data-owner]"), owner.data, res.data);
+    }
+    if (pilots.ok) {
+      const { mountOwnerPilots } = await import("./hq-owner-pilots.mjs");
+      document.querySelector("[data-owner]").hidden = false;
+      mountOwnerPilots(document.querySelector("[data-owner-pilots-body]"), pilots.data);
+    }
+    if (facilitate.ok) {
+      const { mountFacilitate } = await import("./hq-facilitate.mjs");
+      mountFacilitate(document.querySelector("[data-facilitate]"), facilitate.data);
     }
   }
 }

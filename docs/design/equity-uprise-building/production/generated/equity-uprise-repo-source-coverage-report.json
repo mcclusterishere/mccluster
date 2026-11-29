@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 820,
+  "candidate_count": 829,
   "capability_source_count": 107,
-  "support_only_count": 713,
-  "checks_total": 3175,
-  "checks_passed": 3175,
+  "support_only_count": 722,
+  "checks_total": 3211,
+  "checks_passed": 3211,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -356,6 +356,10 @@
     "js/gateway.js",
     "js/hire-offers.js",
     "js/hq/hq-api.mjs",
+    "js/hq/hq-facilitate.mjs",
+    "js/hq/hq-front.mjs",
+    "js/hq/hq-lab.mjs",
+    "js/hq/hq-owner-pilots.mjs",
     "js/hq/hq-owner.mjs",
     "js/hq/hq-scroll.mjs",
     "js/hq/hq-station.mjs",
@@ -465,6 +469,7 @@
     "scripts/e2e/fixtures/eu-building-visual.mjs",
     "scripts/e2e/fixtures/platform-hosts-20261123.json",
     "scripts/e2e/globe-games.e2e.mjs",
+    "scripts/e2e/hq-funnel.e2e.mjs",
     "scripts/e2e/hq-stations.e2e.mjs",
     "scripts/e2e/music-accounts.e2e.mjs",
     "scripts/e2e/prim3-artist.e2e.mjs",
@@ -488,6 +493,7 @@
     "scripts/sites-buy-smoke.mjs",
     "scripts/smoke.mjs",
     "scripts/stage-cloudflare-pages.mjs",
+    "scripts/staging/hq-funnel/serve.mjs",
     "scripts/test-environment-proofs-pglite.mjs",
     "scripts/test-music-label-db.sh",
     "scripts/test-schema-hygiene-db.sh",
@@ -681,6 +687,7 @@
     "supabase/pending/20261124190000_music_pax_stage_name.sql",
     "supabase/pending/20261125010000_ops_ontology_graph_v2.sql",
     "supabase/pending/20261128190000_hq_stations_creator_studio_projects_v1.sql",
+    "supabase/pending/20261129120000_hq_free_lab_pilot_v1.sql",
     "supabase/pending/PROMOTION-ORDER.md",
     "supabase/pending/README.md",
     "supabase/pending/eup_module_policy_v1.provenance.json",
@@ -785,6 +792,8 @@
     "workers/mccluster/src/eup/league-contract.js",
     "workers/mccluster/src/eup/league-fixture.js",
     "workers/mccluster/src/eup/modules.js",
+    "workers/mccluster/src/hq/common.js",
+    "workers/mccluster/src/hq/funnel.js",
     "workers/mccluster/src/hq/stations.js",
     "workers/mccluster/src/human-uprise/router.js",
     "workers/mccluster/src/index.js",
@@ -834,7 +843,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "820 entries"
+      "detail": "829 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -7532,6 +7541,86 @@
       "detail": ""
     },
     {
+      "name": "js/hq/hq-facilitate.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "js/hq/hq-facilitate.mjs classified",
+      "passed": true,
+      "detail": "classification='building_projection_support'"
+    },
+    {
+      "name": "js/hq/hq-facilitate.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "js/hq/hq-facilitate.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "js/hq/hq-front.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "js/hq/hq-front.mjs classified",
+      "passed": true,
+      "detail": "classification='building_projection_support'"
+    },
+    {
+      "name": "js/hq/hq-front.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "js/hq/hq-front.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "js/hq/hq-lab.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "js/hq/hq-lab.mjs classified",
+      "passed": true,
+      "detail": "classification='building_projection_support'"
+    },
+    {
+      "name": "js/hq/hq-lab.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "js/hq/hq-lab.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "js/hq/hq-owner-pilots.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "js/hq/hq-owner-pilots.mjs classified",
+      "passed": true,
+      "detail": "classification='building_projection_support'"
+    },
+    {
+      "name": "js/hq/hq-owner-pilots.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "js/hq/hq-owner-pilots.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "js/hq/hq-owner.mjs capability ids known",
       "passed": true,
       "detail": ""
@@ -9647,6 +9736,26 @@
       "detail": ""
     },
     {
+      "name": "scripts/e2e/hq-funnel.e2e.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/e2e/hq-funnel.e2e.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/e2e/hq-funnel.e2e.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/e2e/hq-funnel.e2e.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "scripts/e2e/hq-stations.e2e.mjs capability ids known",
       "passed": true,
       "detail": ""
@@ -10098,6 +10207,26 @@
     },
     {
       "name": "scripts/stage-cloudflare-pages.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/staging/hq-funnel/serve.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/staging/hq-funnel/serve.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/staging/hq-funnel/serve.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/staging/hq-funnel/serve.mjs support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -13862,6 +13991,26 @@
       "detail": ""
     },
     {
+      "name": "supabase/pending/20261129120000_hq_free_lab_pilot_v1.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/20261129120000_hq_free_lab_pilot_v1.sql classified",
+      "passed": true,
+      "detail": "classification='migration_wrapper'"
+    },
+    {
+      "name": "supabase/pending/20261129120000_hq_free_lab_pilot_v1.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/20261129120000_hq_free_lab_pilot_v1.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "supabase/pending/PROMOTION-ORDER.md capability ids known",
       "passed": true,
       "detail": ""
@@ -15833,6 +15982,46 @@
     },
     {
       "name": "workers/mccluster/src/eup/modules.js support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workers/mccluster/src/hq/common.js capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workers/mccluster/src/hq/common.js classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "workers/mccluster/src/hq/common.js support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "workers/mccluster/src/hq/common.js support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workers/mccluster/src/hq/funnel.js capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workers/mccluster/src/hq/funnel.js classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "workers/mccluster/src/hq/funnel.js support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "workers/mccluster/src/hq/funnel.js support rationale present",
       "passed": true,
       "detail": ""
     },

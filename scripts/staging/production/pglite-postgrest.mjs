@@ -59,6 +59,7 @@ function castFor(udt) {
   if (udt === 'int8') return '::bigint';
   if (udt === 'bool') return '::boolean';
   if (udt === 'numeric') return '::numeric';
+  if (udt === 'date') return '::date'; // added for the HQ funnel staging (date columns); PostgREST casts these too
   return '::text';
 }
 

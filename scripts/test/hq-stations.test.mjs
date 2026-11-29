@@ -75,7 +75,7 @@ test("HQ pages keep the phone-first rules and never carry a token in a URL", () 
     assert.ok(!/<main[^>]*aria-live/.test(read(page)), `${page}: status lines announce, not the whole page`);
   }
   assert.match(read("js/hq/hq-station.mjs"), /data-rec-status role="status" aria-live="polite"/, "the recorder announces its state");
-  for (const js of ["js/hq/hq-api.mjs", "js/hq/hq-station.mjs", "js/hq/hq-scroll.mjs", "js/hq/hq-owner.mjs"]) {
+  for (const js of ["js/hq/hq-api.mjs", "js/hq/hq-station.mjs", "js/hq/hq-scroll.mjs", "js/hq/hq-owner.mjs", "js/hq/hq-lab.mjs", "js/hq/hq-front.mjs", "js/hq/hq-owner-pilots.mjs", "js/hq/hq-facilitate.mjs"]) {
     const src = read(js);
     assert.ok(!/[?&](access_token|token)=/.test(src.replace(/x-upsert/g, "")), `${js} puts no token in a URL`);
     assert.ok(!/localStorage\.setItem/.test(src), `${js} keeps no private state in the browser`);
@@ -95,4 +95,28 @@ test("every station and floor picture is a committed HQ Interior v2 render liste
   }
   assert.deepEqual(Object.keys(manifest).sort(), [...used].sort(), "no unused pictures are shipped");
   assert.match(read("js/hq/hq-api.mjs"), /\/\^\[A-Z0-9_\]\{3,40\}\$\//, "picture names are allow-listed before they reach a URL");
+});
+
+test("the free lab and the pilot path keep the HQ rules: one route, approved renders, no 3D bypass, secrets in fragments", () => {
+  const LAB = JSON.parse(read("docs/design/equity-uprise-building/production/hq-free-lab-v1.json"));
+  const manifest = JSON.parse(read("hq/interiors/manifest.json")).images;
+  assert.equal(LAB.synthetic, true);
+  for (const lab of LAB.labs) {
+    for (const f of Object.values(lab.floors)) assert.ok(manifest[f.picture], `${lab.lab_id}: ${f.picture} is a committed HQ Interior v2 render`);
+    for (const f of Object.values(lab.floors)) assert.ok(MAP.stations.some((s) => s.id === f.station), `${f.station} is a station in the map`);
+    assert.equal(lab.diagnoses.filter((d) => d.correct).length, 1);
+    assert.equal(lab.fixes.filter((x) => x.correct).length, 1);
+    assert.match(lab.machine.maker, /Fictional/);
+  }
+  const index = read("hq/index.html");
+  assert.match(index, /data-lab-cta>Can you diagnose this machine\?</);
+  assert.match(index, /Book a cohort pilot/);
+  assert.ok(index.includes("./interiors/F01_ENTRY.webp") && index.includes("./interiors/F06_HALO_CLOSE.webp"), "the tour uses the approved arrival and Halo renders");
+  assert.ok(!/screens\/building\.html/.test(index), "the tour does not open the owner-only 3D viewer");
+  assert.match(read("js/hq/hq-station.mjs"), /params\.get\("lab"\)/, "the lab opens on the one station route");
+  assert.match(read("js/hq/hq-lab.mjs"), /location\.hash/, "a share secret is read from the fragment");
+  assert.match(read("js/hq/hq-front.mjs"), /location\.hash/, "a quote secret is read from the fragment");
+  assert.ok(!/sessionStorage\.setItem\("(?!hq-tour-visit)/.test(read("js/hq/hq-front.mjs")), "only the random tour visit id is kept, per tab");
+  const api = read("js/hq/hq-api.mjs");
+  assert.match(api, /LOOPBACK &&/, "only a loopback page may point at a staging API");
 });

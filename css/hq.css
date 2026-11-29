@@ -84,7 +84,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 label.field { display: grid; gap: 6px; font-size: 14px; color: var(--hq-text); }
 label.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
 label.check input { width: 22px; height: 22px; flex: 0 0 auto; margin: 0; }
-input[type="text"], input:not([type]), select, textarea { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--hq-line); background: #0b0e12; color: var(--hq-text); font: inherit; font-size: max(16px, 1rem); }
+input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="date"], input:not([type]), select, textarea { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--hq-line); background: #0b0e12; color: var(--hq-text); font: inherit; font-size: max(16px, 1rem); }
 textarea { min-height: 88px; resize: vertical; }
 .rec { display: grid; gap: 10px; }
 .rec-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -125,4 +125,40 @@ details.owner summary { cursor: pointer; font-weight: 800; min-height: 32px; }
 @media (min-width: 900px) {
   .hq-floor-fig { max-width: 720px; }
   .hq-place { max-width: 720px; }
+}
+
+/* the free lab: progress, choices and the printable report */
+.lab-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.lab-steps li { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--hq-line); font-size: 13px; color: var(--hq-muted); }
+.lab-steps li.now { color: var(--hq-text); border-color: var(--hq-accent); }
+.lab-steps li.done { color: var(--hq-live); }
+fieldset.choices { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lab-result { color: var(--hq-text) !important; }
+.report { display: grid; gap: 14px; padding: 18px; border-radius: var(--hq-radius); background: #fbfaf7; color: #14161a; margin-bottom: 14px; }
+.report h2, .report h3 { margin: 0; color: #14161a; }
+.report p, .report li { color: #2b2f36; overflow-wrap: anywhere; }
+.report .report-notice { font-size: 13px; padding: 8px 10px; border: 1px solid #c9c4b8; border-radius: 8px; }
+.report .hq-eyebrow { color: #5b6170; }
+
+/* the acquisition tour and the pilot request */
+.hq-tour { display: grid; gap: 14px; margin-bottom: 22px; }
+.hq-tour-figs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.hq-tour-figs .hq-fig { margin: 0; }
+.hq-tour ol { display: grid; gap: 6px; margin: 0; padding-left: 20px; color: var(--hq-muted); }
+.hq-cta { display: grid; gap: 10px; }
+.hq-cta .btn { min-height: 52px; font-size: 17px; }
+.hq-pilot { scroll-margin-top: 12px; }
+.money { font: 800 22px/1.2 "JetBrains Mono", ui-monospace, monospace; }
+table.funnel { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.funnel th, table.funnel td { padding: 6px 4px; border-bottom: 1px solid var(--hq-line); text-align: left; }
+.table-wrap { overflow-x: auto; max-width: 100%; }
+@media (min-width: 720px) {
+  .hq-tour-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hq-cta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  body { background: #fff; }
+  .no-print, .st-head, .hq-elevator, details.owner, .lab-steps, [data-synthetic] { display: none !important; }
+  .report { border: 0; padding: 0; }
 }
