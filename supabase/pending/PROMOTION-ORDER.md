@@ -784,3 +784,57 @@ receipt. The paired rollback takes the original receipt in the session setting
 |---|---|---|---|
 | `20261128090000_storage_public_bucket_listing_v1.sql` (+ `.rollback.sql`) | drops the four bucket-wide SELECT policies on `storage.objects` for `creator-artwork`, `creator-previews`, `cuts` and `mnet-avatars` (anyone could list every path), adds an owner-only SELECT for each with the predicate its DELETE policy already uses. Public URLs are unchanged. Defines no name. | readers use `/object/public/` URLs, which skip RLS; owner `remove()` (`js/music-creator-studio.js`) and avatar upsert (`js/mnet.js`) keep the SELECT they need | `bash scripts/test-storage-listing-db.sh` (scratch Postgres: finding reproduced, apply, behaviour, rollback, re-apply twice). After apply: anon `POST /storage/v1/object/list/cuts` answers `[]`, and a creator can still remove an unreleased upload. |
 | `supabase/ops/fk_cover_v1_idx.sql` (not a migration) | seven `CREATE INDEX CONCURRENTLY` on the foreign keys of the four tables over 25,000 rows | none | run each statement alone, outside a transaction; check `indisvalid` after each |
+
+## 23. HQ stations and private Creator Studio projects (written 2026-11-28; withdrawal amended 2026-11-29)
+
+**Pending. No production application is authorized by the backlog audit.** The HQ application stack is
+#879 → #888 → #889; #888 amends this still-pending SQL in place. Use the final reviewed stack's bytes,
+not #879's earlier copy. The canonical project remains `zmnhbrjyhxzhkxmhkexs`.
+
+| File (+ rollback) | Prerequisites | Adds / callers | Local proof |
+|---|---|---|---|
+| `20261128190000_hq_stations_creator_studio_projects_v1.sql` (+ `.rollback.sql`) | `auth.users`, `orgs`, `m_auth_user_links`, `control_audit`, canonical `action_cohorts` / `action_cohort_members`, and `20261103182544_learning_evidence_v1.sql` | `hq_station_bindings`, `creator_studio_projects`, `creator_studio_project_members`, `creator_studio_takes`; private `creator-studio-takes` bucket; member-read RLS and immutable consent/withdrawal. Worker `src/hq/stations.js` and the two `/hq/` pages | `scripts/test-hq-stations-db.sh`: apply twice, consent/immutability/member/stranger/revoked/anon behavior, rollback, re-apply. `scripts/e2e/hq-stations.e2e.mjs`: both entrances, 390px layout, assigned-member private playback, listening wall, withdrawal and role denials with fake microphone and Auth/Storage doubles |
+
+Before a separately approved production apply: verify these dependencies in the current production snapshot,
+review the exact pending file and rollback, confirm no earlier draft was applied, and retain the reviewed commit
+and file digest. If an earlier draft was applied, reconcile its actual ledger bytes first; do not amend an applied
+migration. The development rehearsal covers an earlier-draft upgrade separately from a fresh apply.
+
+Before participant use the owner must select the private project and cohort, confirm the station-to-anchor
+pairings, decide whether participants may enter the currently owner-only 3D viewer, approve the versioned consent
+wording and set withdrawn-file retention. Membership is server authority; the owner label alone does not grant
+private-project playback. Withdrawal refuses new playback requests; an already issued storage URL can remain
+usable until its two-minute expiry, and delivered bytes cannot be recalled. No storage purge is implemented here.
+
+After a future approved apply, use the existing promotion/ledger/snapshot procedure above and then separately
+deploy the canonical Worker and site. Verify member and denied-member journeys on the deployed revision before
+binding a real cohort. Do not mark local or mocked evidence as verified live.
+
+**Rollback:** roll back the lab/pilot file in section 24 first, restore compatible callers, then use the paired
+stations rollback only with explicit approval and an export of any project, member, take and binding records.
+It drops those tables and their helper functions. It deliberately retains the private bucket and its objects;
+deleting retained recordings requires the owner's separate retention instruction. Rehearsals use disposable data.
+
+## 24. HQ free diagnosis lab and cohort pilots (written 2026-11-29)
+
+**Pending. Apply only after section 23 in a separately approved release.**
+
+| File (+ rollback) | Prerequisites | Adds / callers | Local proof |
+|---|---|---|---|
+| `20261129120000_hq_free_lab_pilot_v1.sql` (+ `.rollback.sql`) | section 23, existing learning evidence/cohort tables, `orgs`, `m_auth_user_links`, `leads`, `events`, and `control_audit` | HQ lab-run index, revocable report shares, append-only grades, revoke-only completions, pilot settings/requests/cohorts and seat RPCs; Worker `src/hq/funnel.js`, the existing station route and `/hq/` owner/facilitator controls | `scripts/test-hq-free-lab-db.sh`: apply twice, state/seat/RLS/isolation/immutability behavior, rollback, re-apply. `scripts/e2e/hq-funnel.e2e.mjs`: 390px free lab → private report → redacted share/revoke, booking/quote/scheduling, assigned learner/facilitator and denied-role flows |
+
+Before participant use: owner-approved lab fiction, rubric and completion threshold; selected project/cohort and
+facilitator; seat limits; an explicit price per seat and checkout switch. No default price is chosen by the code.
+The internal completion record is not a certification. Retain canonical evidence and the audit trail on revocation.
+
+The local staging payment receipt uses a **local Stripe test stand-in**. It proves application transitions only;
+it is not a Stripe sandbox receipt. A real Stripe test-mode/sandbox Checkout, verified return state and recovery
+must still pass before paid onboarding. The owner also decides whether to extend webhook reconciliation beyond
+the current next-quote-view verification. Live charges stay disabled; no participant enrollment or outreach is
+part of these rehearsals.
+
+**Rollback:** restore compatible callers, export the HQ-specific rows and use this file's rollback before section
+23. It drops the HQ lab indexes, shares, grades, completions, requests, settings and pilot links/functions. It
+preserves canonical learning sessions/evidence, cohort seats, partner orgs, CRM leads and funnel events. Those
+preserved records are not automatically re-linked by a fresh apply; treat a production rollback as a deliberate
+recovery operation, not a harmless reset. Neither rollback deletes storage objects.
