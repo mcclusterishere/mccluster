@@ -14,9 +14,9 @@
       "Equity Uprise building CI/viewer artifacts"
     ]
   },
-  "candidate_count": 804,
+  "candidate_count": 805,
   "capability_source_count": 107,
-  "support_only_count": 697,
+  "support_only_count": 698,
   "entries": [
     {
       "path": ".cursorrules",
@@ -1269,6 +1269,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Control-plane design/record document; mentions Equity Uprise only as the program context for shared intelligence, fellowship, identity or mission governance. Defines no building geometry or new program capability."
+    },
+    {
+      "path": "docs/control-plane/PRODUCTION-PIPELINE.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Core production pipeline documentation: its committed .blend render section names the HQ interior v2 .blend and render scripts as example render recipes with their pinned blobs; it renders existing files and defines no building geometry, program or capability."
     },
     {
       "path": "docs/control-plane/PRODUCTION-SCHEMA-RECONCILIATION-2026-10-28.md",
