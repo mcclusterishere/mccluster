@@ -207,6 +207,28 @@ enrollment. A sleeping or logged-out Mac will remain offline until its account a
 | Offline after sleep or Wi-Fi change | Restore connectivity and wait for the signed heartbeat; inspect Core's job recovery state |
 | Revoked | Keep the old identity revoked; create a new owner-approved enrollment and separate local state directory |
 
+## Model tiers: 16 GB Macs run the compact tier
+
+The 4 GiB headroom rule is the same for every Mac; the model differs. A Mac with 24 GB or more runs the
+**standard** tier (`qwen3.8b.local`, `qwen3:8b`). A Mac with less runs the **compact** tier
+(`qwen3.4b.local`, `qwen3:4b-instruct-2507-q4_K_M`, the model OVH keeps resident). `install --model-tier
+standard|compact` overrides the choice, and a recorded tier is kept on later runs. The benchmark, the
+published manifest (implementation, model, `model_tier`, and the adapter health URL) and the adapter
+configuration all follow the tier. A receipt for a different model never publishes a capability.
+Instruct-only builds are never sent the `think` key.
+
+Measured on a 16 GB Apple Silicon Mac (Hitman) in isolated staging, Nov 29 2026:
+
+| Tier | Available memory before → lowest during run | Generation | Result |
+| --- | --- | --- | --- |
+| standard `qwen3:8b` | 7.5 GiB → 2.1 GiB (best of several runs, apps closed) | ~10.6 tok/s | headroom failed |
+| compact `qwen3:4b-instruct-2507-q4_K_M` | 4.2 GiB → 4.15 GiB (model already resident), and 4.9 → 4.7 GiB on a cold load | ~21 tok/s | passed |
+
+Core admits either tier for owner-enrolled devices: enrollments issued from this version allow
+`qwen3.8b.local`, `qwen3.4b.local` and `exo.mlx.local`. The device test uses whichever tier the device
+advertises. A device enrolled before the compact tier existed keeps its original scope and must enroll
+again to offer it.
+
 ## Isolated staging coordinator and macOS memory measurement
 
 `install --compute-url https://localhost:<port> --ca-file <certificate.pem>` lets a physical Mac enroll

@@ -4,6 +4,8 @@ import { validateNodeId } from './protocol.mjs';
 
 export const OWNER_MODELS = Object.freeze({
   'qwen3.8b.local': 'qwen3:8b',
+  // Compact tier for 16 GB Macs; the same model OVH keeps resident.
+  'qwen3.4b.local': 'qwen3:4b-instruct-2507-q4_K_M',
   'qwen3-vl.8b.local': 'qwen3-vl:8b',
   'qwen3-vl.4b.local': 'qwen3-vl:4b',
   'qwen3.14b.local': 'qwen3:14b',

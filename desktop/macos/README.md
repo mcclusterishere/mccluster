@@ -38,10 +38,11 @@ local failure, or an identity enrolled with a different Core). Core is authorita
    bytes. The credential is never shown, logged, stored, placed in a URL or passed as an argument or
    environment variable. You can instead paste a code issued in Control Room → Devices.
 3. The worker generates its own Ed25519 key (`identity.json`, mode 0600, never leaves the Mac),
-   enrolls, benchmarks `qwen3:8b` at 4K context and starts its user LaunchAgents. It publishes the
+   enrolls, benchmarks its model tier at 4K context (`qwen3:8b` at 24 GB and above, or
+   `qwen3:4b-instruct-2507-q4_K_M` below 24 GB) and starts its user LaunchAgents. It publishes the
    model to Core only if the benchmark passes, including at least 4 GiB of available memory throughout.
 4. **Run harmless test job on this Mac**: `core.compute.device.test` queues Core's fixed short
-   `qwen3:8b` prompt, pinned to this node. **Jobs** shows the result and Core's receipt: task, lease,
+   prompt on the device's own model tier, pinned to this node. **Jobs** shows the result and Core's receipt: task, lease,
    attempt, the completing node and its key fingerprint. Core accepted each lease call only with a
    fresh Ed25519 signature from that key.
 

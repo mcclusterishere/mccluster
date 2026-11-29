@@ -3,6 +3,23 @@ import { execFileSync } from 'node:child_process';
 import { performance } from 'node:perf_hooks';
 
 export const MAC_MODEL = 'qwen3:8b';
+const GiB = 1024 ** 3;
+// Each Mac runs the largest model it can hold while keeping MAC_HEADROOM_BYTES free. A 16 GB Mac cannot
+// keep 4 GiB free with qwen3:8b loaded (measured on a 16 GB M-series Mac: 7.5 GiB available before load,
+// 2.1 GiB at the lowest), so Macs under 24 GB use the compact tier. The headroom rule is the same for both.
+export const MAC_TIERS = Object.freeze({
+  standard: Object.freeze({ tier: 'standard', implementation: 'qwen3.8b.local', model: 'qwen3:8b', model_tier: '8b', thinking: true }),
+  compact: Object.freeze({ tier: 'compact', implementation: 'qwen3.4b.local', model: 'qwen3:4b-instruct-2507-q4_K_M', model_tier: '4b', thinking: false }),
+});
+export const STANDARD_TIER_MIN_MEMORY_BYTES = 24 * GiB;
+export function macTierFor(memoryBytes, override = null) {
+  if (override != null) {
+    if (!MAC_TIERS[override]) throw new Error('Choose a model tier: standard (qwen3:8b) or compact (qwen3:4b).');
+    return MAC_TIERS[override];
+  }
+  return Number(memoryBytes) >= STANDARD_TIER_MIN_MEMORY_BYTES ? MAC_TIERS.standard : MAC_TIERS.compact;
+}
+export const tierForImplementation = implementation => Object.values(MAC_TIERS).find(tier => tier.implementation === implementation) || null;
 export const MAC_CONTEXT = 4096;
 export const MAC_HEADROOM_BYTES = 4 * 1024 ** 3;
 const MAX_RESPONSE_BYTES = 2 * 1024 ** 2;
@@ -72,14 +89,15 @@ export async function benchmarkMac({
   ollamaUrl = 'http://127.0.0.1:11434', fetchImpl = fetch,
   freeMemory = () => availableMemoryBytes(), freeMemorySource = AVAILABLE_MEMORY_SOURCE, sampleRss = () => processRssBytes(),
   now = () => performance.now(), timestamp = () => new Date().toISOString(),
-  timeoutMs = 180_000, sampleIntervalMs = 250
+  timeoutMs = 180_000, sampleIntervalMs = 250, tier = MAC_TIERS.standard
 } = {}) {
+  const MAC_MODEL = tier.model;
   const base = localOllamaUrl(ollamaUrl);
   const [tags, version] = await Promise.all([
     ollamaJson(base, '/api/tags', { fetchImpl }), ollamaJson(base, '/api/version', { fetchImpl })
   ]);
   const model = (tags.models || []).find(item => item.name === MAC_MODEL || item.model === MAC_MODEL);
-  if (!model || !DIGEST.test(model.digest || '')) throw new Error('Install qwen3:8b locally before benchmarking; a model digest is required.');
+  if (!model || !DIGEST.test(model.digest || '')) throw new Error(`Install ${MAC_MODEL} locally before benchmarking; a model digest is required.`);
   let minimumFree = Infinity, peakRss = null, peakAllocated = 0, peakVram = 0, loadedDigest = null;
   let sampleCount = 0, modelSamples = 0, samplingError = false, sampling = false, timer;
   function sampleMemory() {
@@ -126,7 +144,8 @@ export async function benchmarkMac({
     const response = await fetchImpl(`${base}/api/chat`, {
       method: 'POST', redirect: 'error', signal: AbortSignal.timeout(timeoutMs),
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MAC_MODEL, stream: true, think: false, keep_alive: '5m',
+      // Instruct-only builds reject the think key, so it is sent only to thinking models.
+      body: JSON.stringify({ model: MAC_MODEL, stream: true, ...(tier.thinking ? { think: false } : {}), keep_alive: '5m',
         options: { num_ctx: MAC_CONTEXT, num_predict: 256, temperature: 0, seed: 17 },
         messages: [{ role: 'user', content: 'Write four concise steps for checking a project draft: read the request, check the facts, test the result, and report any limitation. Use plain language.' }] })
     });
@@ -159,7 +178,7 @@ export async function benchmarkMac({
   const passed = Boolean(final?.done && contentBytes > 0 && firstToken !== null && outputSpeed > 0
     && sameModel && headroom && modelSamples > 0 && peakVram > 0 && peakRss !== null);
   return {
-    model: MAC_MODEL, implementation: 'qwen3.8b.local', model_digest: normalizedDigest(model.digest),
+    model: MAC_MODEL, implementation: tier.implementation, model_tier: tier.model_tier, model_digest: normalizedDigest(model.digest),
     quantization: model.details?.quantization_level || null, parameter_size: model.details?.parameter_size || null,
     ollama_version: String(version.version || '').slice(0, 120), measured_at: timestamp(),
     num_ctx: MAC_CONTEXT, num_predict: 256, prompt_tokens: final?.prompt_eval_count ?? null,
