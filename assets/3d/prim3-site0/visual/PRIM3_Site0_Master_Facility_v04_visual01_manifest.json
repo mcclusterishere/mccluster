@@ -1,0 +1,37 @@
+{
+  "schema": "prim3.site0.visual-derivative.v1",
+  "asset": "PRIM3_Site0_Master_Facility_v04_visual01.glb",
+  "derived_from": "PRIM3_Site0_Master_Facility_v04.glb",
+  "derived_from_sha256": "9b2a550807af0824125a8a4948c74dc3dc14da468e0e9d86421b7d7d8cb0d4bd",
+  "status": "VISUAL_DERIVATIVE_NOT_CANONICAL",
+  "sha256": "1811c3699006b60945742456d51a52561cbf31cffa98c5725dac466e9da397fe",
+  "bytes": 2041156,
+  "nodes": 120,
+  "triangles": 1500,
+  "materials": [
+    "site0_cage",
+    "site0_core",
+    "site0_deck",
+    "site0_floor",
+    "site0_glass",
+    "site0_grate",
+    "site0_hazard",
+    "site0_ramp",
+    "site0_road",
+    "site0_runway",
+    "site0_shell",
+    "site0_steel",
+    "site0_wall"
+  ],
+  "images_embedded": 31,
+  "checks": {
+    "names_order_parents": true,
+    "transforms_equal": true,
+    "vertex_positions_equal": true,
+    "forbidden_absent": true,
+    "render_attributes": true,
+    "images_embedded": true
+  },
+  "texture_credits": "Poly Haven (CC0): concrete_floor_worn_001, concrete_wall_006, asphalt_02, corrugated_iron_02, metal_grate_rusty; see assets/3d/prim3-tactics/CREDITS.md. Hazard stripes are generated in code.",
+  "produced_by": "PRIM3/desktop/tools/export_site0_visual.gd (Godot 4.4.1)"
+}
