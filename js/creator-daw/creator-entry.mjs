@@ -26,10 +26,11 @@ async function boot() {
   const list = document.getElementById("studioProjects");
   if (!list || !signedIn()) return;
   const r = await api("/v1/hq/studio/projects");
-  if (!r.ok || !r.data.projects.length) return;
+  const projects = Array.isArray(r.data?.projects) ? r.data.projects : [];
+  if (!r.ok || !projects.length) return;
   list.hidden = false;
   list.innerHTML = `<h2>Studio projects</h2><p>Private projects you are a member of. Each opens in the DAW; the same projects open from Floor 4 of the HQ.</p>
-    <ul class="studio-project-list">${r.data.projects.map((p) => `<li data-studio-project="${esc(p.id)}"><b>${esc(p.title)}</b> <span>${esc(p.role)}</span>
+    <ul class="studio-project-list">${projects.map((p) => `<li data-studio-project="${esc(p.id)}"><b>${esc(p.title)}</b> <span>${esc(p.role)}</span>
       <a href="creator.html?project=${esc(p.id)}&view=record">Record</a> · <a href="creator.html?project=${esc(p.id)}&view=arrange">Arrange</a> · <a href="creator.html?project=${esc(p.id)}&view=mixer">Mix</a> · <a href="creator.html?project=${esc(p.id)}&view=archive">Archive</a></li>`).join("")}</ul>`;
 }
 boot();
