@@ -2,7 +2,7 @@ name: EquityNet Windows chat
 
 on:
   pull_request:
-    branches: [main, prime/equity-fighter-desktop]
+    branches: [main, prime/equity-fighter-desktop, feat/equitynet-prime-chat-picker]
     paths:
       - 'desktop/windows/**'
       - 'packages/equity-fighter/windows/**'

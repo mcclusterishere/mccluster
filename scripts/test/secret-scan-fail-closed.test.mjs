@@ -89,7 +89,7 @@ test('secret scanner option errors cannot be treated as clean',async()=>{
 });
 test('the scan is always on: no path filter, PRs and main, and the old path-filtered step is gone',async()=>{
   const yml=await readFile(file,'utf8');
-  assert.match(yml,/^on:\n  pull_request:\n    branches: \[main\]\n  push:\n    branches: \[main\]\n/m,'every pull request into main, every push to main');
+  assert.match(yml,/^on:\n  pull_request:\n    branches: \[main, feat\/equitynet-prime-chat-picker\]\n  push:\n    branches: \[main\]\n/m,'PRs into main and the Creator Suite dependency branch, every push to main');
   assert.doesNotMatch(yml,/paths:/,'no path filter');
   assert.doesNotMatch(yml,/':!\*\.md'/,'Markdown is scanned');
   assert.match(yml,/^permissions:\n  contents: read/m);
