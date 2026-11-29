@@ -298,6 +298,8 @@ try {
     const { page, context } = await open('learner_a', { width: 1280, height: 860 });
     await page.goto(station('f4-listening-wall'));
     await page.waitForSelector('[data-daw-view="review"]');
+    assert.equal(await page.getAttribute('.daw-tabs', 'data-locked-views'), 'review', 'the wall is playback only');
+    assert.equal(await page.$$eval('[data-view]', (x) => x.map((b) => b.dataset.view).join(',')), 'review');
     await page.click('[data-act="loadreview"]');
     await page.waitForFunction(() => document.querySelector('[data-review-audio]').src.startsWith('http'));
     await page.evaluate(async () => { const a = document.querySelector('[data-review-audio]'); await a.play(); await new Promise((r) => setTimeout(r, 1200)); a.pause(); });
@@ -332,6 +334,31 @@ try {
     assert.equal(await page.getAttribute('[data-feature="Recording"]', 'data-ok'), '1');
     assert.equal(await page.evaluate(() => window.__gum), 0, 'the setup view does not open the microphone by itself');
     await context.close();
+  });
+
+  await check('release consent: the master names its takes; release is refused until the recorder agrees to release each one', async () => {
+    const sources = psql(`select array_to_string(source_take_ids, ',') from public.creator_studio_assets where id = '${masterId}'`).split(',').filter(Boolean).sort();
+    const takes = psql(`select string_agg(id::text, ',' order by id) from public.creator_studio_takes where project_id = '${projectId}' and status = 'ready'`).split(',');
+    assert.deepEqual(sources, takes, 'the exported master records both takes as its sources');
+    const refused = await call('POST', `/v1/hq/studio/projects/${projectId}/release-requests`, 'learner_a', { master_asset_id: masterId, title: 'Night Shift' });
+    assert.equal(refused.status, 409); assert.equal(refused.data.detail.state, 'release_consent_missing');
+    assert.equal(refused.data.detail.blockers.length, 2);
+    const { page, context } = await open('learner_a');
+    await page.goto(`${SITE}/creator.html?project=${projectId}&view=record`);
+    await page.waitForSelector('[data-daw-view="record"]');
+    for (const id of takes) {
+      const panel = `[data-release-panel="${id}"]`;
+      assert.equal(await page.isHidden(panel), true);
+      await page.click(`[data-release-ask="${id}"]`);
+      assert.match(await page.textContent(`${panel} [data-release-statement]`), /released publicly through McCluster Music/);
+      await page.click(`[data-release-give="${id}"]`);
+      await page.waitForSelector(`[data-take="${id}"] [data-release-consent="given"]`);
+    }
+    await noSideScroll(page, 'release consent 390');
+    await shot(page, '10a-release-consent.png');
+    await context.close();
+    assert.equal(psql(`select count(*) from public.creator_studio_take_release_consents where project_id = '${projectId}' and withdrawn_at is null and consent_version = 'hq-studio-release-v1'`), '2');
+    assert.equal(psql(`select count(*) from public.control_audit where event = 'studio.release_consent.given'`), '2', 'each consent is audited');
   });
 
   await check('release: request, owner approval at Release Control, Music review publishes; the Release Wall and Music Tracks show it', async () => {
@@ -414,6 +441,9 @@ try {
     await page.waitForSelector('[data-export-audio]', { timeout: 60000 });
     const exp = await page.evaluate(() => [...(window.MCC_STUDIO_DAW.state.exportTakes || [])]);
     assert.ok(!exp.includes(take1), 'the export was rendered without the withdrawn take');
+    /* the earlier master contained it: no new release of that master is accepted */
+    const again = await call('POST', `/v1/hq/studio/projects/${projectId}/release-requests`, 'learner_a', { master_asset_id: masterId, title: 'Night Shift (again)' });
+    assert.equal(again.status, 409); assert.ok(again.data.detail.blockers.some((x) => x.take_id === take1 && x.reason === 'take_withdrawn'));
     assert.equal(takePlays.length, playsBefore, 'export did not fetch it either');
     await shot(page, '13-withdrawn-take-silent.png');
     await context.close();

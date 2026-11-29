@@ -30,12 +30,15 @@ async function sha256Hex(buf) {
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export async function mountDaw(root, { projectId, view = "record", api, context = "" }) {
+export async function mountDaw(root, { projectId, view = "record", views = null, api, context = "" }) {
   const base = `/v1/hq/studio/projects/${encodeURIComponent(projectId)}`;
+  /* a station can lock the DAW to some views: the listening wall is playback only (owner decision 2026-11-29) */
+  const allowed = VIEWS.filter(([v]) => !Array.isArray(views) || !views.length || views.includes(v));
+  const canView = (v) => allowed.some(([x]) => x === v);
   const engine = new Engine();
   const buffers = new Map();
   const st = {
-    view: VIEWS.some(([v]) => v === view) ? view : "record",
+    view: canView(view) ? view : allowed[0][0],
     data: null, history: null, baseVersion: 0, dirty: false, playhead: 0, selected: null,
     pxPerBeat: 24, deviceId: "", monitoring: false, recording: null, lastTake: null, consent: false,
     exportUrl: null, exportInfo: null, exportTakes: null, reviewAsset: null, busy: "",
@@ -131,7 +134,7 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
     st.history = new S.History(S.normalize(raw));
     st.baseVersion = st.data.session ? st.data.session.version : 0;
     st.dirty = false;
-    if (!keepView) st.view = "record";
+    if (!keepView) st.view = canView("record") ? "record" : allowed[0][0];
     purgeTakes();
     await loadBuffers();
     return Boolean(st.data);
@@ -311,7 +314,7 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
       if (st.exportUrl) URL.revokeObjectURL(st.exportUrl);
       st.exportUrl = URL.createObjectURL(blob);
       st.exportTakes = used;
-      const { id, version } = await upload("asset", blob, { kind: "master", label: `${st.data.project.title} mix`.slice(0, 120), duration_ms: Math.round(out.duration * 1000), session_version: st.baseVersion || undefined });
+      const { id, version } = await upload("asset", blob, { kind: "master", label: `${st.data.project.title} mix`.slice(0, 120), duration_ms: Math.round(out.duration * 1000), session_version: st.baseVersion || undefined, source_take_ids: [...used] });
       st.exportInfo = { id, version, seconds: out.duration, bytes: blob.size };
       const r = await api(base); if (r.ok) st.data.assets = r.data.view.assets;
       st.busy = ""; draw(); say(`Exported a ${out.duration.toFixed(1)} s stereo WAV, saved to the archive as master version ${version}.`, "ok");
@@ -367,6 +370,7 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
     <section class="daw-panel" aria-labelledby="takes-h"><h2 id="takes-h" data-takes-heading tabindex="-1">Takes in this project</h2>
       <ul class="daw-list" data-takes>${st.data.takes.length ? st.data.takes.map((tk) => `<li data-take="${esc(tk.id)}" data-status="${esc(tk.status)}"><b>${esc(tk.label)}</b><span class="mono">${((tk.duration_ms || 0) / 1000).toFixed(1)} s${tk.mine ? " · yours" : ""}${tk.status === "withdrawn" ? " · withdrawn" : ""}</span>
         ${tk.status === "ready" ? `<button class="dbtn" type="button" data-place-take="${esc(tk.id)}">Place at playhead</button>` : ""}
+        ${tk.mine && tk.status === "ready" ? releaseControls(tk) : ""}
         ${tk.mine && tk.status === "ready" ? `<button class="dbtn" type="button" data-withdraw-ask="${esc(tk.id)}" aria-expanded="false">Withdraw consent</button>
         <div class="daw-withdraw" data-withdraw-panel="${esc(tk.id)}" hidden>
           <p>Withdrawing is final. The take is kept on record but never played again, by anyone; clips that use it go silent.</p>
@@ -374,6 +378,15 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
           <div class="daw-rec-row"><button class="dbtn danger" type="button" data-withdraw="${esc(tk.id)}">Withdraw for good</button><button class="dbtn" type="button" data-withdraw-cancel="${esc(tk.id)}">Keep it</button></div></div>` : ""}</li>`).join("") : "<li>No takes yet.</li>"}</ul></section>`;
   }
 
+  /* Release consent: separate from the recording consent, given or withdrawn by the person who recorded the take */
+  function releaseControls(tk) {
+    if (tk.release_consent === "given") return `<span class="mono" data-release-consent="given">Release allowed</span><button class="dbtn" type="button" data-release-withdraw="${esc(tk.id)}">Withdraw release consent</button>`;
+    if (tk.release_consent === "withdrawn") return `<span class="mono" data-release-consent="withdrawn">Release consent withdrawn</span>`;
+    const rc = st.data.release_consent;
+    return `<button class="dbtn" type="button" data-release-ask="${esc(tk.id)}" aria-expanded="false">Allow release…</button>
+      <div class="daw-withdraw" data-release-panel="${esc(tk.id)}" hidden><p data-release-statement>${esc(rc ? rc.statement : "")}</p>
+        <div class="daw-rec-row"><button class="dbtn primary" type="button" data-release-give="${esc(tk.id)}">I agree</button><button class="dbtn" type="button" data-release-cancel="${esc(tk.id)}">Not now</button></div></div>`;
+  }
   function vArrange() {
     const s = sess();
     const end = Math.max(32, Math.ceil(S.sessionEndBeat(s) / 4) * 4 + 8);
@@ -503,7 +516,7 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
       <span class="daw-chip">Private project · ${esc(st.data.role)}</span></header>
       ${featureNotice()}
       ${transport()}
-      <nav class="daw-tabs" aria-label="Studio views">${VIEWS.map(([id, label]) => `<button type="button" class="daw-tab" data-view="${id}" aria-current="${id === v ? "page" : "false"}">${label}</button>`).join("")}</nav>
+      <nav class="daw-tabs" aria-label="Studio views" ${allowed.length < VIEWS.length ? `data-locked-views="${esc(allowed.map(([v]) => v).join(","))}"` : ""}>${allowed.map(([id, label]) => `<button type="button" class="daw-tab" data-view="${id}" aria-current="${id === v ? "page" : "false"}">${label}</button>`).join("")}</nav>
       <p class="daw-status" data-daw-status role="status" aria-live="polite"></p>
       <div class="daw-body" data-daw-view="${v}">${{ record: vRecord, arrange: vArrange, mixer: vMixer, patterns: vPatterns, piano: vPiano, review: vReview, archive: vArchive, brand: vBrand, setup: vSetup }[v]()}</div>`;
     if (v === "brand") showArtwork();
@@ -518,7 +531,7 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
   root.addEventListener("click", async (e) => {
     const b = e.target.closest("button"); if (!b || !st.data) return;
     const s = sess();
-    if (b.dataset.view) { st.view = b.dataset.view; draw(); return; }
+    if (b.dataset.view) { if (canView(b.dataset.view)) { st.view = b.dataset.view; draw(); } return; }
     const act = b.dataset.act;
     if (b.dataset.withdrawAsk || b.dataset.withdrawCancel) {
       const id = b.dataset.withdrawAsk || b.dataset.withdrawCancel;
@@ -526,6 +539,24 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
       const open = Boolean(b.dataset.withdrawAsk) && panel.hidden;
       panel.hidden = !open; ask.setAttribute("aria-expanded", String(open));
       (open ? panel.querySelector("[data-withdraw-reason]") : ask).focus();
+      return;
+    }
+    if (b.dataset.releaseAsk || b.dataset.releaseCancel) {
+      const id = b.dataset.releaseAsk || b.dataset.releaseCancel;
+      const panel = $(`[data-release-panel="${CSS.escape(id)}"]`); const ask = $(`[data-release-ask="${CSS.escape(id)}"]`);
+      const open = Boolean(b.dataset.releaseAsk) && panel.hidden;
+      panel.hidden = !open; ask.setAttribute("aria-expanded", String(open)); (open ? panel.querySelector("[data-release-give]") : ask).focus();
+      return;
+    }
+    if (b.dataset.releaseGive || b.dataset.releaseWithdraw) {
+      const id = b.dataset.releaseGive || b.dataset.releaseWithdraw; const give = Boolean(b.dataset.releaseGive);
+      const rc = st.data.release_consent;
+      b.disabled = true;
+      const r = await api(`${base}/takes/${encodeURIComponent(id)}/release-consent${give ? "" : "/withdraw"}`, { method: "POST", body: give ? { accepted: true, version: rc.version, sha256: rc.sha256 } : {} });
+      if (!st.data) return;
+      if (!r.ok) { b.disabled = false; return say(r.data.error || "Refused.", "err"); }
+      const tk = st.data.takes.find((x) => x.id === id); if (tk) tk.release_consent = r.data.release_consent;
+      draw(); say(give ? "You agreed this take may be released in a master the owner approves." : "Release consent withdrawn. No new release can include this take.", "ok");
       return;
     }
     if (b.dataset.withdraw) {
@@ -604,7 +635,10 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
     if (act === "release") {
       const m = st.data.assets.filter((a) => a.kind === "master")[0]; const title = ($("[data-release-title]") || {}).value || st.data.project.title;
       const r = await api(`${base}/release-requests`, { method: "POST", body: { master_asset_id: m.id, title } });
-      if (!r.ok) return say(r.data.error || "Refused.", "err");
+      if (!r.ok) {
+        const bl = r.data.detail && r.data.detail.blockers;
+        return say(bl && bl.length ? `${r.data.error}: ${bl.map((x) => x.label || "a take").join(", ")}.` : (r.data.error || "Refused."), "err");
+      }
       const fresh = await api(base); if (fresh.ok) st.data.releases = fresh.data.view.releases; draw(); say("Release requested. The owner approves it at Release Control.", "ok"); return;
     }
     if (act === "devices") {

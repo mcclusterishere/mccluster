@@ -60,6 +60,9 @@ function castFor(udt) {
   if (udt === 'bool') return '::boolean';
   if (udt === 'numeric') return '::numeric';
   if (udt === 'date') return '::date'; // added for the HQ funnel staging (date columns); PostgREST casts these too
+  // array columns (udt_name `_uuid`, `_text`, …; added for the Creator Studio DAW's source_take_ids): PostgREST takes
+  // a JSON array and casts it to the column's array type
+  if (/^_[a-z0-9]+$/.test(udt)) return `::${udt.slice(1)}[]`;
   return '::text';
 }
 
@@ -70,6 +73,7 @@ function paramValue(udt, value, native = false) {
   // array, and stringifying booleans would change the driver's true/false value.
   if (native) return value;
   if (udt === 'jsonb' || udt === 'json') return JSON.stringify(value);
+  if (/^_[a-z0-9]+$/.test(udt || '') && Array.isArray(value)) return `{${value.map((v) => `"${String(v).replace(/["\\]/g, '\\$&')}"`).join(',')}}`;
   return typeof value === 'object' ? JSON.stringify(value) : String(value);
 }
 

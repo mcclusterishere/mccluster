@@ -27,7 +27,7 @@ Anchors are verified in `production/hq-interior-v2/source/asset-map.csv`. The sc
 | --- | --- | --- | --- | --- | --- |
 | 4.4 `VOCAL_RIG` | `f4-recording-room` | DAW `record`: armed vocal, explicit Record, withdrawal | Recording Room display `SCR-F4-RECORDING-MONITOR-01` | `creator.html?project=…&view=record` | proven (DAW and stations e2e) |
 | 4.5 `EDIT_DESK` | `f4-edit-desk` | `arrange` and `mixer`. The edit desk owns the mixer; there is no mix-station anchor. | `SCR-F4-EDIT-DISPLAY-01` | `view=arrange` / `view=mixer` | proven |
-| 4.1 `LISTENING_SEATING` | `f4-listening-wall` | `review`: mix playback and timestamped notes | `SCR-F4-DISPLAY-LISTEN` | `view=review` | proven |
+| 4.1 `LISTENING_SEATING` | `f4-listening-wall` | `review` only (locked; no Record tab): mix playback and timestamped notes | `SCR-F4-DISPLAY-LISTEN` | `view=review` | proven |
 | 4.2 `RELEASE_DISPLAY` | `f4-release-wall` | Published releases, then `listen.html` (public) | `SCR-F4-DISPLAY-ARCHIVE` | Music → Listen | proven |
 | 4.3 `ARCHIVE_CABINET` | `f4-archive` | `archive`: versions, takes, stems, masters | `SCR-F4-GALLERY-FRAME-03` | `view=archive` | proven |
 | 4.6 `WORKPOINT` | `f4-brand-desk` | `brand`: artwork and credits | none (no screen) | `view=brand` | credits proven; artwork upload not browser-tested |
@@ -69,9 +69,11 @@ The Worker decides every call; the page decides nothing.
 
 ## Releasing
 
-1. A member exports a master and asks for a release (`release-requests`; one open request per project).
-2. The house owner approves or declines at Release Control (`f4-release-control`). Approval publishes nothing.
-3. Publishing is the existing Music review (`music_operator_review`), which checks the master's hash and writes the published `creator_tracks` row. The Release Wall and Music's Tracks view then list it.
+1. A member exports a master. The export records which takes the mix was rendered from (`source_take_ids`); the server accepts only ready takes of the project.
+2. **Release consent** (owner decision, 2026-11-29). Each person who recorded one of those takes agrees, in the DAW's take list (*Allow release…*), to the separate statement `hq-studio-release-v1`. Only that person can do it, the take must still be ready, and withdrawing it is final. The booth's `hq-booth-test-take-v1` consent covers a private test take and is never enough on its own.
+3. A member asks for a release (`release-requests`; one open request per project). The server refuses with `release_consent_missing` and names the takes while any take is withdrawn, or its recorder has not agreed or has withdrawn.
+4. The house owner approves or declines at Release Control (`f4-release-control`). Approval checks the same rule again, because consent can be withdrawn after the request, and the page shows what a request is waiting on. Declining is always possible. Approval publishes nothing.
+5. Publishing is the existing Music review (`music_operator_review`), which checks the master's hash and writes the published `creator_tracks` row. The Release Wall and Music's Tracks view then list it.
 
 ## Data (pending)
 
@@ -82,6 +84,8 @@ The Worker decides every call; the page decides nothing.
 - `creator_studio_review_notes`
 - `creator_studio_credits`
 - `creator_studio_release_requests`
+- `creator_studio_take_release_consents`: one row per take, recorder only, withdrawn once, never deleted
+- `creator_studio_assets.source_take_ids`
 - `creator_studio_projects.artwork_asset_id`
 - the private `creator-studio-assets` bucket
 
@@ -103,16 +107,17 @@ All of it has RLS for members. It needs only the stations file. The stack applie
 | --- | --- |
 | `scripts/test/creator-daw.test.mjs`, `workers/mccluster/test/hq-studio.test.mjs` | The model, the WAV format, route contracts and mobile CSS, refusals, stale versions, asset types, owner-only release control |
 | `scripts/test-hq-free-lab-db.sh` | All three pending files on PostgreSQL 16: behaviour, rollback in reverse order, re-apply |
-| `scripts/e2e/creator-daw.e2e.mjs` (13 checks) | The whole flow through the funnel staging stack, plus withdrawal in the DAW (confirm and cancel; playback stops; no new link; silent clip; export without it) and revoked-while-open disposal |
+| `scripts/e2e/creator-daw.e2e.mjs` (14 checks) | The whole flow through the funnel staging stack, plus withdrawal in the DAW (confirm and cancel; playback stops; no new link; silent clip; export without it) and revoked-while-open disposal |
 | `scripts/e2e/hq-stations.e2e.mjs` (26 checks) | The booth, second device, listening wall, withdrawal and revocation, now driven through the DAW, behind a real PostgREST 12 with RLS |
 
 Auth and Storage are doubles, the microphone is Chromium's fake device, and publishing uses a stand-in for `music_operator_review`. None of this proves real devices, real Supabase, real Stripe or production.
 
 ## Known gaps
 
-- **Consent scope (owner decision).** `hq-booth-test-take-v1` covers a private test take that is not published, shared or used for training. A master made from takes, and its release, has no consent or withdrawal lineage to those takes. Owner review alone is not enough authority to publish a take-derived master. Decide the consent wording and version for releasable work, and the retention and release rule for masters derived from a withdrawn take. Until then, the release path should stay with synthetic or owner-made material.
-- **Derived masters.** A master exported before a withdrawal stays in the project archive. The DAW discards only its own local copy.
-- **Listening wall scope (owner decision).** The DAW's tabs are reachable from every Floor 4 station, so a member at the listening wall can switch to Record. Membership is the boundary, and the station-level `listen_only` refusal still holds for the station API. Decide whether the wall should lock the DAW to review.
+- **Release consent wording.** The owner delegated the consent decision on 2026-11-29 (see *Release consent* above). `hq-studio-release-v1` is a draft statement. Revising it means a new version, and consents given under the old one stay as recorded.
+- **Derived masters.** A master exported before a withdrawal stays in the project archive, but it can no longer be released. The DAW discards only its own local copy. Purging stored files is still the owner's retention decision.
+- **Client-declared lineage.** A master's `source_take_ids` come from the exporting member's browser. The server checks that every one is a ready take of the project, but it cannot inspect the audio. A modified client could leave a take out, so the rule rests on membership, like every other project write.
+- **Listening wall.** Decided 2026-11-29: the wall's DAW is locked to Review. The lock is in the station view (`daw.views`) and the DAW's tabs, while the studio routes still answer any member. A member who opens the same project in Creator Studio has every view, as before.
 - **Not built yet:**
   - The 3D microphone mesh is not a click target; the Recording Room display beside it is the 3D entry. The 3D viewer is owner-only.
   - No latency compensation and no comping. A take that would overlap goes on its own track.
