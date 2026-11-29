@@ -384,6 +384,7 @@ export const SITE_TABLE = deepFreeze({
       "/embed.html",
       "/equity-uprise-server-lab-3d.html",
       "/equity-uprise.html",
+      "/face-studio.html",
       "/feed.html",
       "/fellowship.html",
       "/fellowships.html",
