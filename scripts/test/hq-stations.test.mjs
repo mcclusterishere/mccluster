@@ -19,6 +19,8 @@ test("every wired station's route is the station page with its own id, and its s
   for (const s of MAP.stations.filter((x) => x.wiring.state === "wired")) {
     assert.match(s.wiring.route, STATION_ROUTE);
     assert.equal(new URLSearchParams(s.wiring.route.split("?")[1]).get("id"), s.id);
+    /* the brand desk and the gear locker have no 3D screen; they open from the scroll view and Creator Studio */
+    if (s.screen === null && ["f4-brand-desk", "f4-gear-locker"].includes(s.id)) continue;
     assert.ok(screens.has(s.screen), `${s.id}: ${s.screen} is in the screen registry`);
   }
 });

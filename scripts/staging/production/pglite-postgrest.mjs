@@ -259,6 +259,15 @@ export async function startPostgrestShim({ db, apiKey, host = '127.0.0.1', port 
         const { rows } = await db.query(`insert into public."${name}" (${cols.map((c) => `"${c}"`).join(', ')}) values ${tuples.join(', ')}${conflict} returning *`, values);
         return prefer.representation ? reply(201, rows) : reply(201);
       }
+      if (req.method === 'DELETE') {
+        // added for the HQ funnel / Creator Studio staging (replacing a project's credits); a filter is required,
+        // like PostgREST's own guard against deleting a whole table
+        const values = [];
+        const where = buildWhere(url.searchParams, types, values);
+        if (!where) return reply(400, { code: 'PGRST106', message: 'DELETE requires a filter' });
+        const { rows } = await db.query(`delete from public."${name}"${where} returning *`, values);
+        return prefer.representation ? reply(200, rows) : reply(204);
+      }
       return reply(405, { code: 'PGRST105', message: 'Method not allowed' });
     } catch (error) {
       const mapped = pgError(error);

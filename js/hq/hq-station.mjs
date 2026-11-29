@@ -269,6 +269,34 @@ function wireRecorder(view) {
   consent.dispatchEvent(new Event("change"));
 }
 
+/* ---------- the Release Wall: Music's track-first catalog, published releases only ---------- */
+function renderCatalog(view) {
+  const rel = (view.catalog && view.catalog.creator_releases) || [];
+  main.innerHTML = `<section class="panel" data-view="catalog"><h2>Released, track first</h2>
+      <p>Everything here is published. The full catalog, with the player that keeps playing as you move around, is Music's Tracks view.</p>
+      <a class="btn primary" href="../listen.html" data-listen-link>Open Music · All tracks</a></section>
+    <section class="panel"><h2>New from creators</h2><ul class="list" data-releases>${rel.length ? rel.map((t) => `<li data-release="${esc(t.id)}"><div class="row"><b>${esc(t.title)}</b><span>${esc(t.artist || "")}</span></div><span class="mono">${esc(t.genre || "")}${t.published_at ? " · " + esc(String(t.published_at).slice(0, 10)) : ""}</span></li>`).join("") : "<li>No creator releases are published yet.</li>"}</ul></section>`;
+}
+/* ---------- Release Control: the owner's approvals (publishing stays in Music review) ---------- */
+async function renderReleaseControl() {
+  const r = await api("/v1/hq/studio/release-control");
+  if (!r.ok) { refused(r, null); return; }
+  const rows = r.data.requests || [];
+  main.innerHTML = `<section class="panel" data-view="release-control"><h2>Release requests</h2>
+      <p>Approving is your go-ahead. Publishing still happens in Music review, which checks the master's hash: <a href="..${esc(r.data.publish_route)}">open Music review</a>.</p>
+      <ul class="list">${rows.length ? rows.map((q) => `<li data-release-request="${esc(q.id)}" data-status="${esc(q.status)}"><div class="row"><b>${esc(q.title)}</b><span class="chip ${q.status === "requested" ? "gated" : "live"}">${esc(q.status)}</span></div>
+        <span class="mono">${esc(q.project_title || "")} · ${esc(String(q.requested_at).slice(0, 10))}</span>
+        ${q.status === "requested" ? `<div class="hq-actions"><button class="btn primary" type="button" data-decide="approved" data-id="${esc(q.id)}">Approve</button><button class="btn" type="button" data-decide="declined" data-id="${esc(q.id)}">Decline</button></div>` : ""}</li>`).join("") : "<li>No release requests.</li>"}</ul>
+      <p class="status-line" data-rc-status role="status" aria-live="polite"></p></section>`;
+  main.onclick = async (e) => {
+    const b = e.target.closest("[data-decide]"); if (!b) return;
+    const res = await api(`/v1/hq/studio/release-control/${b.dataset.id}/decide`, { method: "POST", body: { decision: b.dataset.decide } });
+    if (!res.ok) return say("[data-rc-status]", res.data.error || "Refused.", "err");
+    await renderReleaseControl();
+    say("[data-rc-status]", b.dataset.decide === "approved" ? "Approved. Publish it through Music review." : "Declined.", "ok");
+  };
+}
+
 /* ---------- synthetic cohort exercise ---------- */
 function syntheticBanner(view) {
   return `<div class="notice synthetic" data-synthetic><b>Synthetic exercise.</b> Fictional people, places and sources only. Nothing here is a real case, credential or official record. <span class="mono">${esc(view.exercise.title)} · ${esc(view.exercise.status)}</span></div>`;
@@ -376,12 +404,25 @@ async function load(message) {
   const dirStation = dir.ok ? dir.data.floors.flatMap((f) => f.stations.map((s) => ({ ...s, floor: f.id, floor_title: f.title, floor_interior: f.interior || null }))).find((s) => s.id === stationId) : null;
   setupBack(dirStation?.floor || null);
   if (dirStation && dirStation.status === "not_wired") { refused({ status: 409, data: { detail: { state: "not_wired", note: dirStation.note } } }, dirStation); return; }
-  if (!signedIn()) { refused({ status: 401, data: {} }, dirStation); focusFirstHeading(); return; }
+  if (!signedIn() && !(dirStation && dirStation.kind === "music_catalog")) { refused({ status: 401, data: {} }, dirStation); focusFirstHeading(); return; }
   const res = await api(`/v1/hq/stations/${stationId}`);
   if (!res.ok) { refused(res, dirStation); focusFirstHeading(); return; }
   const { station, view } = res.data;
   header({ ...station, floor_interior: dirStation ? dirStation.floor_interior : null, interior: station.interior || (dirStation && dirStation.interior) });
-  if (view.kind === "creator_studio_project") renderStudio(view);
+  if (view.kind === "creator_studio_project" && view.daw) {
+    /* Floor 4: the object opens its view of the bound project in the Creator Studio DAW, the same component and
+       the same project Creator Studio opens (creator.html?project=…); the server checks membership on every call */
+    const { mountDaw } = await import("../creator-daw/daw.mjs");
+    const host = document.createElement("div");
+    main.replaceChildren(host);
+    const link = document.createElement("p");
+    link.className = "hq-anchor";
+    link.innerHTML = `Also in Creator Studio: <a href="../creator.html?project=${encodeURIComponent(view.daw.project_id)}&view=${encodeURIComponent(view.daw.view)}" data-creator-studio-link>open this project there</a>`;
+    main.append(link);
+    globalThis.MCC_STUDIO_DAW = await mountDaw(host, { projectId: view.daw.project_id, view: view.daw.view, api, context: `${station.floor} · ${station.activity}` });
+  } else if (view.kind === "creator_studio_project") renderStudio(view);
+  else if (view.kind === "music_catalog") renderCatalog(view);
+  else if (view.kind === "release_control") renderReleaseControl();
   else { renderExercise(view); if (!wired) { wireExercise(); wired = true; } }
   if (message) { say("[data-ex-status]", message, "ok"); return; }
   /* the page was rebuilt from the server's answer: move focus to its first heading so a screen reader starts there */

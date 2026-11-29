@@ -243,14 +243,14 @@
       "access": "project-member",
       "scenario": null,
       "track": "creative-studio",
-      "activity": "Capture and review a consented test take",
+      "activity": "Record vocals over a beat in the project's DAW",
       "live_control": false,
       "wiring": {
         "state": "wired",
         "route": "/hq/station.html?id=f4-recording-room",
         "kind": "creator_studio_project",
         "step": null,
-        "note": "Private Creator Studio project: active project members record a consented take and reopen it on any signed-in device; the person who recorded a take can withdraw consent (the record stays, playback stops). The 3D entrance opens the same route from the owner-only building viewer."
+        "note": "Creator Studio DAW, record view: the bound private project opens at an armed vocal track with an explicit Record button; the microphone opens only when Record or Monitor is pressed. Same project, tracks and takes as Creator Studio (creator.html?project=…). Takes are consented, private and never edited in place."
       },
       "interior": {
         "anchor": "4.4",
@@ -275,14 +275,14 @@
         "id": "EU-DIST-F4-AV-QOS-V1"
       },
       "track": "creative-studio",
-      "activity": "Listen back to the private project's consented takes",
+      "activity": "Play back the mix and leave timestamped review notes",
       "live_control": false,
       "wiring": {
         "state": "wired",
         "route": "/hq/station.html?id=f4-listening-wall",
         "kind": "creator_studio_project",
         "step": "listen",
-        "note": "Playback only, from a private Creator Studio project the owner binds (usually the booth's): active members play its ready takes. Nothing is recorded or withdrawn here; a withdrawn take is never listed. The 3D entrance opens the same route from the owner-only building viewer."
+        "note": "Creator Studio DAW, review view: active members play the project's mix and masters and leave notes at a time in the track. Nothing is recorded or withdrawn here."
       },
       "interior": {
         "anchor": "4.1",
@@ -497,6 +497,180 @@
         "note": "The World stays on its own site surfaces; no station route yet."
       },
       "interior": null
+    },
+    {
+      "id": "f4-edit-desk",
+      "floor": "F4",
+      "module": "studio",
+      "screen": "SCR-F4-EDIT-DISPLAY-01",
+      "room": "zone_05",
+      "sandbox_route": "/screens/studio.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "project-member",
+      "scenario": null,
+      "track": "creative-studio",
+      "activity": "Arrange clips and mix the project",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f4-edit-desk",
+        "kind": "creator_studio_project",
+        "step": "arrange",
+        "note": "Creator Studio DAW, arrangement and mixer views of the bound project. The edit desk owns the mixer: levels, pan, mute, solo, meters, EQ and compression. There is no separate mix-station anchor."
+      },
+      "interior": {
+        "anchor": "4.5",
+        "asset_id": "EDIT_DESK",
+        "label": "Edit desk: dual displays and headphones",
+        "image": "F04_EL_DESK",
+        "alt": "Floor 4 edit desk: two displays and a compact computer beside the vocal booth"
+      }
+    },
+    {
+      "id": "f4-archive",
+      "floor": "F4",
+      "module": "studio",
+      "screen": "SCR-F4-GALLERY-FRAME-03",
+      "room": "culture_gallery",
+      "sandbox_route": "/screens/studio.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "project-member",
+      "scenario": null,
+      "track": "creative-studio",
+      "activity": "Browse versioned takes, stems and masters",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f4-archive",
+        "kind": "creator_studio_project",
+        "step": "archive",
+        "note": "Creator Studio DAW, archive view of the bound project: every take, every saved session version, and every stem and master export, each kept as its own version."
+      },
+      "interior": {
+        "anchor": "4.3",
+        "asset_id": "ARCHIVE_CABINET",
+        "label": "Framed releases and culture archive",
+        "image": null,
+        "alt": null
+      }
+    },
+    {
+      "id": "f4-brand-desk",
+      "floor": "F4",
+      "module": "studio",
+      "screen": null,
+      "room": null,
+      "sandbox_route": null,
+      "product_candidate": null,
+      "state": "proposed-unbound",
+      "access": "project-member",
+      "scenario": null,
+      "track": "creative-studio",
+      "activity": "Set the project's artwork and credits",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f4-brand-desk",
+        "kind": "creator_studio_project",
+        "step": "brand",
+        "note": "Creator Studio DAW, brand view of the bound project: artwork upload and credits (artist, producer, writer, engineer, ...). No 3D screen sits at this workpoint; it opens from the scroll view and Creator Studio."
+      },
+      "interior": {
+        "anchor": "4.6",
+        "asset_id": "WORKPOINT",
+        "label": "Brand review workpoint",
+        "image": null,
+        "alt": null
+      }
+    },
+    {
+      "id": "f4-gear-locker",
+      "floor": "F4",
+      "module": "studio",
+      "screen": null,
+      "room": null,
+      "sandbox_route": null,
+      "product_candidate": null,
+      "state": "proposed-unbound",
+      "access": "project-member",
+      "scenario": null,
+      "track": "creative-studio",
+      "activity": "Set up equipment and the recording session",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f4-gear-locker",
+        "kind": "creator_studio_project",
+        "step": "setup",
+        "note": "Creator Studio DAW, setup view: input device, monitoring, latency and what this browser supports. Equipment loans and the hardware pilot are a separate, gated rollout. No 3D screen sits at the locker; it opens from the scroll view and Creator Studio."
+      },
+      "interior": {
+        "anchor": "4.8",
+        "asset_id": "GEAR_LOCKER",
+        "label": "Camera, light and stand cases",
+        "image": null,
+        "alt": null
+      }
+    },
+    {
+      "id": "f4-release-wall",
+      "floor": "F4",
+      "module": "music",
+      "screen": "SCR-F4-DISPLAY-ARCHIVE",
+      "room": "zone_02",
+      "sandbox_route": "/screens/studio.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "public",
+      "scenario": null,
+      "track": "creative-studio",
+      "activity": "Browse the released catalog, track first",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f4-release-wall",
+        "kind": "music_catalog",
+        "step": null,
+        "note": "Opens Music's track-first catalog (/listen.html) and lists published creator releases from the live catalog. Shows only what is published."
+      },
+      "interior": {
+        "anchor": "4.2",
+        "asset_id": "RELEASE_DISPLAY",
+        "label": "Release Wall",
+        "image": null,
+        "alt": null
+      }
+    },
+    {
+      "id": "f4-release-control",
+      "floor": "F4",
+      "module": "music",
+      "screen": "SCR-F4-FLOOR-CONTROL-01",
+      "room": "zone_06",
+      "sandbox_route": "/screens/studio.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "owner",
+      "scenario": null,
+      "track": "creative-studio",
+      "activity": "Approve release requests",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f4-release-control",
+        "kind": "release_control",
+        "step": null,
+        "note": "House owner: release requests from projects. Approval here is a go-ahead; publishing stays in the existing Music review (/music-admin.html), which checks the master's hash."
+      },
+      "interior": {
+        "anchor": "4.7",
+        "asset_id": "CHECKIN_KIOSK",
+        "label": "Release Control kiosk",
+        "image": null,
+        "alt": null
+      }
     }
   ],
   "wiring_contract": {

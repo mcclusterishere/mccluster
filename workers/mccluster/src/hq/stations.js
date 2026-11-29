@@ -54,6 +54,10 @@ import { bad, q, uuid, text, readJson, sha256Hex, shortRef, serviceHeaders, db, 
 export { sha256Hex };
 import { registry as learningRegistry } from '../prim3/learning.js';
 import { ownsPath, routeFunnel } from './funnel.js';
+import { ownsStudioPath, routeStudio, releasesView } from './studio.js';
+/* Station kinds that open a shared view with no binding: the Release Wall (the published catalog, anyone) and
+   Release Control (the house owner's release approvals). Every other wired kind opens the record it is bound to. */
+export const UNBOUND_KINDS = new Set(['music_catalog', 'release_control']);
 
 export const HQ_PATH = '/v1/hq';
 export const TAKE_BUCKET = 'creator-studio-takes';
@@ -74,6 +78,8 @@ const STATION_ID = /^(b1|f[1-6]|l7)-[a-z0-9-]{2,60}$/;
 const RATINGS = new Set(['P', 'S', 'M', 'U']);
 const OBSERVATIONS = new Set(['strength', 'area_for_improvement']);
 const LISTEN = 'listen';
+/* wiring step → the DAW view a Floor 4 object opens */
+const DAW_VIEWS = { record: 'record', listen: 'review', arrange: 'arrange', archive: 'archive', brand: 'brand', setup: 'setup' };
 
 /* ---------- the station register (from the map; the map is the contract) ---------- */
 const STATIONS = new Map(MAP.stations.map((s) => [s.id, s]));
@@ -96,6 +102,7 @@ export async function publicDirectory(env) {
   const status = (s) => {
     if (s.wiring.state !== 'wired') return { status: 'not_wired', reason: null };
     if (!provisioned) return { status: 'gated', reason: 'not_provisioned' };
+    if (UNBOUND_KINDS.has(s.wiring.kind)) return { status: 'live', reason: null };
     if (!bound) return { status: 'gated', reason: 'unavailable' };
     const b = bound.get(s.id);
     if (!b) return { status: 'gated', reason: 'not_bound' };
@@ -163,7 +170,7 @@ async function boundOrRefuse(env, station) {
   return b;
 }
 
-async function studioMembership(env, projectId, userId) {
+export async function studioMembership(env, projectId, userId) {
   const project = one(await db(env, `creator_studio_projects?id=eq.${q(projectId)}&select=id,title,synthetic,archived_at&limit=1`));
   if (!project || project.archived_at) throw bad('This project is not available', 403, { state: 'denied', reason: 'project_unavailable' });
   const member = one(await db(env, `creator_studio_project_members?project_id=eq.${q(projectId)}&user_id=eq.${q(userId)}&select=role,revoked_at&limit=1`));
@@ -184,6 +191,12 @@ async function exerciseAccess(env, b, userId) {
 async function resolve(request, env, options, stationId) {
   const station = stationById(stationId);
   wiredOrRefuse(station);
+  if (station.wiring.kind === 'music_catalog') return { station, user: null, open: true };
+  if (station.wiring.kind === 'release_control') {
+    const user = await signedIn(request, env, options);
+    await options.requireHouseOwner(request, env);
+    return { station, user, owner: true };
+  }
   const user = await signedIn(request, env, options);
   const b = await boundOrRefuse(env, station);
   if (station.wiring.kind === 'creator_studio_project') {
@@ -195,7 +208,7 @@ async function resolve(request, env, options, stationId) {
 }
 
 /* ---------- views ---------- */
-async function consent() {
+export async function consent() {
   return { version: CONSENT_VERSION, statement: CONSENT_STATEMENT, sha256: await sha256Hex(CONSENT_STATEMENT) };
 }
 function listenOnly(station) { return station.wiring.step === LISTEN; }
@@ -212,6 +225,8 @@ async function studioView(env, ctx) {
   return {
     kind: 'creator_studio_project',
     mode: listen ? 'listen' : 'record',
+    /* the DAW view this Floor 4 object opens over the bound project (the same project Creator Studio opens) */
+    daw: { project_id: ctx.project.id, view: DAW_VIEWS[ctx.station.wiring.step || 'record'] || 'record' },
     project: { id: ctx.project.id, title: ctx.project.title, synthetic: ctx.project.synthetic },
     role: ctx.role,
     consent: listen ? null : await consent(),
@@ -277,7 +292,7 @@ function scenarioCriteria() {
 }
 
 /* ---------- F4 recording booth ---------- */
-async function createTake(request, env, ctx) {
+export async function createTake(request, env, ctx) {
   const body = await readJson(request);
   const c = body.consent || {};
   const expected = await consent();
@@ -313,7 +328,7 @@ async function takeRow(env, ctx, takeId) {
   if (!row) throw bad('No such take in this project', 404);
   return row;
 }
-async function finalizeTake(env, ctx, takeId) {
+export async function finalizeTake(env, ctx, takeId) {
   const row = await takeRow(env, ctx, takeId);
   if (row.created_by !== ctx.user.id) throw bad('Only the person who recorded a take finishes it', 403);
   if (row.status === 'ready') return { ok: true, take: { id: row.id, status: 'ready' } };
@@ -332,7 +347,7 @@ async function finalizeTake(env, ctx, takeId) {
   const audited = await audit(env, ctx.user, 'hq.studio.take_saved', 'creator_studio_take', row.id, { station: ctx.station.id, project_id: ctx.project.id, byte_size: size });
   return { ok: true, take: { id: row.id, status: 'ready', byte_size: size }, audit: audited };
 }
-async function playTake(env, ctx, takeId) {
+export async function playTake(env, ctx, takeId) {
   const row = await takeRow(env, ctx, takeId);
   if (row.status === 'withdrawn') throw bad('Consent for this take was withdrawn; it is not played again', 410, { state: 'withdrawn' });
   if (row.status !== 'ready') throw bad('This take is not finished', 409);
@@ -363,7 +378,7 @@ async function withdrawReason(request, required) {
   if (!raw && !required) return null;
   return text(raw, 'reason', 3, 400);
 }
-async function withdrawTake(request, env, ctx, takeId) {
+export async function withdrawTake(request, env, ctx, takeId) {
   const row = await takeRow(env, ctx, takeId);
   if (row.created_by !== ctx.user.id) throw bad('Only the person who recorded a take can withdraw it here; ask the owner to withdraw it for you', 403);
   const reason = await withdrawReason(request, false);
@@ -583,6 +598,8 @@ function notAllowed() { throw bad('Method not allowed', 405); }
 async function route(request, env, options, path) {
   const m = request.method;
   const rest = path.slice(HQ_PATH.length).split('/').filter(Boolean);
+  /* the Creator Studio DAW over one private project (studio.js) */
+  if (ownsStudioPath(rest)) return routeStudio(request, env, options, rest);
   /* the free lab, cohort pilots, facilitation and their owner controls (funnel.js) */
   if (ownsPath(rest)) return routeFunnel(request, env, options, rest, new URL(request.url));
 
@@ -600,7 +617,11 @@ async function route(request, env, options, path) {
     const action = rest.slice(2);
     if (!action.length) {
       if (m !== 'GET') notAllowed();
-      const view = ctx.station.wiring.kind === 'creator_studio_project' ? await studioView(env, ctx) : await exerciseView(env, ctx);
+      const kind = ctx.station.wiring.kind;
+      const view = kind === 'creator_studio_project' ? await studioView(env, ctx)
+        : kind === 'music_catalog' ? await releasesView(env)
+        : kind === 'release_control' ? { kind: 'release_control', route: '/v1/hq/studio/release-control' }
+        : await exerciseView(env, ctx);
       return { body: { ok: true, station: { id: ctx.station.id, floor: ctx.station.floor, floor_title: FLOORS.get(ctx.station.floor)?.title, activity: ctx.station.activity, wiring: 'live', route: ctx.station.wiring.route, interior: ctx.station.interior || null }, view } };
     }
     if (m !== 'POST') notAllowed();

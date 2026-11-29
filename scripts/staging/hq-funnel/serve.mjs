@@ -68,11 +68,43 @@ export async function startStaging({ db = 'hq_funnel_staging', sitePort = 4180, 
   const TOKENS = Object.fromEntries(PERSONAS.map((p) => [p, jwt({ role: 'authenticated', sub: U[p], email: `${p}@staging.invalid` })]));
   const rest = await startPostgrestShim({ db: { query: (sql, values) => pool.query(sql, values), native: false }, apiKey: SERVICE, port: restPort });
 
-  /* ---------- Supabase double: Auth user + REST ---------- */
+  /* ---------- Supabase double: Auth user + REST + private Storage (signed upload, list, signed read) ---------- */
+  const objects = new Map(); const uploadTokens = new Map(); const readTokens = new Map();
+  const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS' };
   const supa = createServer(async (req, res) => {
     const u = new URL(req.url, 'http://x');
     const chunks = []; for await (const c of req) chunks.push(c); const body = Buffer.concat(chunks);
-    const send = (status, data, headers = {}) => { res.writeHead(status, headers); res.end(data); };
+    const send = (status, data, headers = {}) => { res.writeHead(status, { ...cors, ...headers }); res.end(data); };
+    const json = (status, obj) => send(status, JSON.stringify(obj), { 'content-type': 'application/json' });
+    if (req.method === 'OPTIONS') return send(204, '');
+    const serviceOk = verify((req.headers.authorization || '').replace(/^Bearer /i, ''))?.role === 'service_role';
+    let m;
+    if ((m = /^\/storage\/v1\/object\/upload\/sign\/([^/]+)\/(.+)$/.exec(u.pathname))) {
+      const key = `${m[1]}/${m[2]}`;
+      if (req.method === 'POST') { if (!serviceOk) return json(403, {}); const t = randomUUID(); uploadTokens.set(t, key); return json(200, { url: `/object/upload/sign/${key}?token=${t}` }); }
+      if (req.method === 'PUT') {
+        if (uploadTokens.get(u.searchParams.get('token')) !== key) return json(403, { error: 'bad token' });
+        uploadTokens.delete(u.searchParams.get('token'));
+        objects.set(key, { bytes: body, type: req.headers['content-type'] || 'application/octet-stream' });
+        return json(200, { Key: key });
+      }
+    }
+    if ((m = /^\/storage\/v1\/object\/list\/([^/]+)$/.exec(u.pathname)) && req.method === 'POST') {
+      if (!serviceOk) return json(403, {});
+      const { prefix, search } = JSON.parse(body.toString() || '{}');
+      const key = `${m[1]}/${prefix}/${search}`;
+      return json(200, objects.has(key) ? [{ name: search, metadata: { size: objects.get(key).bytes.length } }] : []);
+    }
+    if ((m = /^\/storage\/v1\/object\/sign\/([^/]+)\/(.+)$/.exec(u.pathname))) {
+      const key = `${m[1]}/${m[2]}`;
+      if (req.method === 'POST') { if (!serviceOk || !objects.has(key)) return json(404, {}); const t = randomUUID(); readTokens.set(t, key); return json(200, { signedURL: `/object/sign/${key}?token=${t}` }); }
+      if (req.method === 'GET') {
+        if (readTokens.get(u.searchParams.get('token')) !== key) return json(403, { error: 'bad token' });
+        const o = objects.get(key); return send(200, o.bytes, { 'content-type': o.type.split(';')[0] });
+      }
+    }
+    /* direct reads of a stored object without a signed token are refused, like the private buckets */
+    if (u.pathname.startsWith('/storage/v1/object/')) return json(403, { error: 'private bucket' });
     if (u.pathname === '/auth/v1/user') {
       const c = verify((req.headers.authorization || '').replace(/^Bearer /i, ''));
       return c?.sub ? send(200, JSON.stringify({ id: c.sub, email: c.email }), { 'content-type': 'application/json' }) : send(401, '{"msg":"invalid JWT"}');
@@ -182,7 +214,7 @@ export async function startStaging({ db = 'hq_funnel_staging', sitePort = 4180, 
     const p = join(ROOT, decodeURIComponent(u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname));
     if (!p.startsWith(ROOT) || !existsSync(p) || !statSync(p).isFile()) { res.writeHead(404); return res.end('not found'); }
     let data = readFileSync(p);
-    if (extname(p) === '.html' && u.pathname.startsWith('/hq/')) {
+    if (extname(p) === '.html' && (u.pathname.startsWith('/hq/') || u.pathname === '/creator.html')) {
       data = Buffer.from(data.toString('utf8').replace('<head>', `<head>\n  <script>window.MCC_HQ_API_ORIGIN = ${JSON.stringify(API)};</script>`));
     }
     res.writeHead(200, { 'content-type': TYPES[extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' });
@@ -198,7 +230,7 @@ export async function startStaging({ db = 'hq_funnel_staging', sitePort = 4180, 
   };
   log(`HQ funnel staging ready:\n  entry point  ${SITE}/__staging/\n  pages        ${SITE}/hq/\n  API (Worker) ${API}\n  database     ${db} on ${PG.host}:${PG.port}\n  Stripe       ${realStripe ? 'real Stripe TEST mode' : `local test stand-in ${STRIPE_PAGE}`}`);
   return {
-    SITE, API, U, M, TOKENS, env, options, call, psql, sessions, migrationLog, restRequests: rest.requests,
+    SITE, API, U, M, TOKENS, SERVICE, env, options, call, psql, sessions, objects, migrationLog, restRequests: rest.requests, supaUrl: `http://127.0.0.1:${supaPort}`,
     close: async () => { await Promise.all([rest.close(), new Promise((r) => supa.close(r)), new Promise((r) => api.close(r)), new Promise((r) => site.close(r)), new Promise((r) => stripePage.close(r))]); await pool.end(); globalThis.fetch = realFetch; },
   };
 }

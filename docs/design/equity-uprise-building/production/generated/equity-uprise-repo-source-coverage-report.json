@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 829,
+  "candidate_count": 834,
   "capability_source_count": 107,
-  "support_only_count": 722,
-  "checks_total": 3211,
-  "checks_passed": 3211,
+  "support_only_count": 727,
+  "checks_total": 3231,
+  "checks_passed": 3231,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -88,6 +88,7 @@
     "core/test/helpers/production-fixtures.mjs",
     "core/test/production-blend-render.test.mjs",
     "create.html",
+    "creator.html",
     "css/daylight.css",
     "css/equity-uprise-app.css",
     "css/equity-uprise-institutional.css",
@@ -364,6 +365,7 @@
     "js/hq/hq-scroll.mjs",
     "js/hq/hq-station.mjs",
     "js/insights.js",
+    "js/listen.js",
     "js/lockroom.js",
     "js/masthead.js",
     "js/mccluster-creator-account.js",
@@ -509,6 +511,7 @@
     "scripts/test/control-eup.test.mjs",
     "scripts/test/control-mission-sources.test.mjs",
     "scripts/test/creator-action-distribution.test.mjs",
+    "scripts/test/creator-daw.test.mjs",
     "scripts/test/domain-architecture.test.mjs",
     "scripts/test/environment-globe-wiring.test.mjs",
     "scripts/test/environment-quake-marks.test.mjs",
@@ -688,6 +691,7 @@
     "supabase/pending/20261125010000_ops_ontology_graph_v2.sql",
     "supabase/pending/20261128190000_hq_stations_creator_studio_projects_v1.sql",
     "supabase/pending/20261129120000_hq_free_lab_pilot_v1.sql",
+    "supabase/pending/20261129180000_creator_studio_daw_v1.sql",
     "supabase/pending/PROMOTION-ORDER.md",
     "supabase/pending/README.md",
     "supabase/pending/eup_module_policy_v1.provenance.json",
@@ -795,6 +799,7 @@
     "workers/mccluster/src/hq/common.js",
     "workers/mccluster/src/hq/funnel.js",
     "workers/mccluster/src/hq/stations.js",
+    "workers/mccluster/src/hq/studio.js",
     "workers/mccluster/src/human-uprise/router.js",
     "workers/mccluster/src/index.js",
     "workers/mccluster/src/live/index.js",
@@ -843,7 +848,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "829 entries"
+      "detail": "834 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -2342,6 +2347,26 @@
     },
     {
       "name": "create.html support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "creator.html capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "creator.html classified",
+      "passed": true,
+      "detail": "classification='shared_frontend_support'"
+    },
+    {
+      "name": "creator.html support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "creator.html support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -7701,6 +7726,26 @@
       "detail": ""
     },
     {
+      "name": "js/listen.js capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "js/listen.js classified",
+      "passed": true,
+      "detail": "classification='shared_frontend_support'"
+    },
+    {
+      "name": "js/listen.js support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "js/listen.js support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "js/lockroom.js capability ids known",
       "passed": true,
       "detail": ""
@@ -10527,6 +10572,26 @@
     },
     {
       "name": "scripts/test/creator-action-distribution.test.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/test/creator-daw.test.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/test/creator-daw.test.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/test/creator-daw.test.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/test/creator-daw.test.mjs support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -14011,6 +14076,26 @@
       "detail": ""
     },
     {
+      "name": "supabase/pending/20261129180000_creator_studio_daw_v1.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/20261129180000_creator_studio_daw_v1.sql classified",
+      "passed": true,
+      "detail": "classification='migration_wrapper'"
+    },
+    {
+      "name": "supabase/pending/20261129180000_creator_studio_daw_v1.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/20261129180000_creator_studio_daw_v1.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "supabase/pending/PROMOTION-ORDER.md capability ids known",
       "passed": true,
       "detail": ""
@@ -16042,6 +16127,26 @@
     },
     {
       "name": "workers/mccluster/src/hq/stations.js support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workers/mccluster/src/hq/studio.js capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workers/mccluster/src/hq/studio.js classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "workers/mccluster/src/hq/studio.js support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "workers/mccluster/src/hq/studio.js support rationale present",
       "passed": true,
       "detail": ""
     },

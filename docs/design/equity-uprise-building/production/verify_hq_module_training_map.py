@@ -15,7 +15,7 @@ SCREENS = {
         HQ / "production/screens/equity-uprise-screen-registry-v1.json"
     )["screens"]
 }
-ACCESS = {"owner-preview", "project-member", "cohort", "staff", "facilitator"}
+ACCESS = {"owner-preview", "project-member", "cohort", "staff", "facilitator", "owner", "public"}
 
 class HQMappingTests(unittest.TestCase):
     def test_complete_directory_and_module_homes(self):
@@ -91,6 +91,12 @@ class HQMappingTests(unittest.TestCase):
     def test_wiring_is_explicit_and_honest(self):
         wired = {"f4-recording-room": ("creator_studio_project", None),
                  "f4-listening-wall": ("creator_studio_project", "listen"),
+                 "f4-edit-desk": ("creator_studio_project", "arrange"),
+                 "f4-archive": ("creator_studio_project", "archive"),
+                 "f4-brand-desk": ("creator_studio_project", "brand"),
+                 "f4-gear-locker": ("creator_studio_project", "setup"),
+                 "f4-release-wall": ("music_catalog", None),
+                 "f4-release-control": ("release_control", None),
                  "f1-orientation": ("hseep_exercise", "checkin"),
                  "f5-source-review": ("hseep_exercise", "evidence"),
                  "f6-tabletop-briefing": ("hseep_exercise", "debrief")}
@@ -103,7 +109,8 @@ class HQMappingTests(unittest.TestCase):
                     self.assertEqual(wiring["state"], "wired")
                     self.assertEqual((wiring["kind"], wiring["step"]), wired[station["id"]])
                     self.assertEqual(wiring["route"], "/hq/station.html?id=" + station["id"])
-                    self.assertIsNotNone(station["screen"])
+                    if station["id"] not in ("f4-brand-desk", "f4-gear-locker"):  # no 3D screen at these anchors; scroll view and Creator Studio only
+                        self.assertIsNotNone(station["screen"])
                 else:
                     self.assertEqual(wiring["state"], "not-wired")
                     self.assertIsNone(wiring["route"])

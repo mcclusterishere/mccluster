@@ -177,6 +177,13 @@
         "js/policy-fellowship-desk.js"
       ]
     },
+    "creator-studio-assets": {
+      "kind": "bucket",
+      "pending": "20261129180000_creator_studio_daw_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/studio.js"
+      ]
+    },
     "creator-studio-takes": {
       "kind": "bucket",
       "pending": "20261128190000_hq_stations_creator_studio_projects_v1.sql",
@@ -192,6 +199,20 @@
         "workers/mccluster/src/creator-site-view.js"
       ]
     },
+    "creator_studio_assets": {
+      "kind": "table",
+      "pending": "20261129180000_creator_studio_daw_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/studio.js"
+      ]
+    },
+    "creator_studio_credits": {
+      "kind": "table",
+      "pending": "20261129180000_creator_studio_daw_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/studio.js"
+      ]
+    },
     "creator_studio_project_members": {
       "kind": "table",
       "pending": "20261128190000_hq_stations_creator_studio_projects_v1.sql",
@@ -204,6 +225,27 @@
       "pending": "20261128190000_hq_stations_creator_studio_projects_v1.sql",
       "callers": [
         "workers/mccluster/src/hq/stations.js"
+      ]
+    },
+    "creator_studio_release_requests": {
+      "kind": "table",
+      "pending": "20261129180000_creator_studio_daw_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/studio.js"
+      ]
+    },
+    "creator_studio_review_notes": {
+      "kind": "table",
+      "pending": "20261129180000_creator_studio_daw_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/studio.js"
+      ]
+    },
+    "creator_studio_sessions": {
+      "kind": "table",
+      "pending": "20261129180000_creator_studio_daw_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/studio.js"
       ]
     },
     "creator_studio_takes": {

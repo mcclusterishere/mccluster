@@ -623,6 +623,13 @@
       "rationale": "Names Equity Uprise as the public brand of McCluster Corp's movement platform (owner, 2026-10-28: the public brand is Equity Uprise, not Human Uprise; formerly Human Uprise) in public-facing copy, metadata or labels; shared site page; adds no distinct program capability."
     },
     {
+      "path": "creator.html",
+      "classification": "shared_frontend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Music's Creator Studio page; adds the Studio projects list and the DAW over a project (?project=…), the same project Floor 4 opens; no building geometry or program."
+    },
+    {
       "path": "css/daylight.css",
       "classification": "presentation_support",
       "capability_ids": [],
@@ -2646,6 +2653,13 @@
       "rationale": "Shared analytics insights frontend contains Equity Uprise authorization/context but does not define an independent Equity Uprise capability."
     },
     {
+      "path": "js/listen.js",
+      "classification": "shared_frontend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Music's track-first Listen page; also lists published creator releases, the same rows the Floor 4 Release Wall shows; no building geometry or program."
+    },
+    {
       "path": "js/lockroom.js",
       "classification": "shared_frontend_support",
       "capability_ids": [],
@@ -3693,6 +3707,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Pins the public brand, Equity Uprise (owner, 2026-10-28: the public brand is Equity Uprise, not Human Uprise), in the strings it tests; defines no building capability."
+    },
+    {
+      "path": "scripts/test/creator-daw.test.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Tests for the Creator Studio DAW session model and the Floor 4 anchors' shared routes into Music and Creator Studio."
     },
     {
       "path": "scripts/test/domain-architecture.test.mjs",
@@ -4982,6 +5003,13 @@
       "rationale": "Pending, never auto-applied: HQ lab run index, report shares, grades, completions, pilot settings, requests and pilot cohorts behind RLS; reuses learning evidence, cohorts, orgs, leads, events and control_audit and defines no building geometry."
     },
     {
+      "path": "supabase/pending/20261129180000_creator_studio_daw_v1.sql",
+      "classification": "migration_wrapper",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Pending, never auto-applied: DAW session versions, project assets, review notes, credits and release requests behind member RLS; reuses the HQ stations project, membership and takes and defines no building geometry."
+    },
+    {
       "path": "supabase/pending/PROMOTION-ORDER.md",
       "classification": "documentation_support",
       "capability_ids": [],
@@ -5777,6 +5805,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "HQ station wiring (HQ-STATION-WIRING.md): one app route per canonical station ID, opened from the owner-gated 3D building and the mobile scroll view; stations name existing HQ Interior v2 anchors. Worker routes on the canonical mccluster Worker reusing M Account, requireHouseOwner, cohort membership and control_audit; no second backend."
+    },
+    {
+      "path": "workers/mccluster/src/hq/studio.js",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Creator Studio DAW (CREATOR-STUDIO-DAW.md): Floor 4 objects and Creator Studio open views of one private project through shared routes; Worker routes on the canonical mccluster Worker reusing M Account, project membership, consented takes, control_audit and the live Music catalog; publishing stays in the existing Music review; no second backend."
     },
     {
       "path": "workers/mccluster/src/human-uprise/router.js",

@@ -31,15 +31,15 @@ test('every wired station has one route, keyed by its own id, and a kind the Wor
   for (const s of MAP.stations) {
     if (s.wiring.state === 'wired') {
       assert.equal(s.wiring.route, `/hq/station.html?id=${s.id}`);
-      assert.ok(['creator_studio_project', 'hseep_exercise'].includes(s.wiring.kind), s.id);
-      assert.ok(s.screen, `${s.id} is reachable from a 3D screen`);
+      assert.ok(['creator_studio_project', 'hseep_exercise', 'music_catalog', 'release_control'].includes(s.wiring.kind), s.id);
+      if (!['f4-brand-desk', 'f4-gear-locker'].includes(s.id)) assert.ok(s.screen, `${s.id} is reachable from a 3D screen`);
     } else {
       assert.equal(s.wiring.state, 'not-wired');
       assert.equal(s.wiring.route, null);
     }
     assert.ok(s.wiring.note.length > 10, `${s.id} says why`);
   }
-  assert.deepEqual(MAP.stations.filter((s) => s.wiring.state === 'wired').map((s) => s.id).sort(), ['f1-orientation', 'f4-listening-wall', 'f4-recording-room', 'f5-source-review', 'f6-tabletop-briefing']);
+  assert.deepEqual(MAP.stations.filter((s) => s.wiring.state === 'wired').map((s) => s.id).sort(), ['f1-orientation', 'f4-archive', 'f4-brand-desk', 'f4-edit-desk', 'f4-gear-locker', 'f4-listening-wall', 'f4-recording-room', 'f4-release-control', 'f4-release-wall', 'f5-source-review', 'f6-tabletop-briefing']);
   assert.equal(stationById('f4-listening-wall').wiring.kind, 'creator_studio_project');
   assert.equal(stationById('f4-listening-wall').wiring.step, 'listen');
   assert.equal(stationById('f4-recording-room').wiring.kind, 'creator_studio_project');

@@ -218,9 +218,9 @@ try {
     const r = await call('GET', '/v1/hq/stations');
     assert.equal(r.status, 200);
     const all = r.data.floors.flatMap((f) => f.stations);
-    assert.equal(all.length, 13);
+    assert.equal(all.length, 19);
     for (const id of ['f4-recording-room', 'f1-orientation', 'f5-source-review', 'f6-tabletop-briefing']) assert.deepEqual([all.find((s) => s.id === id).status, all.find((s) => s.id === id).reason], ['gated', 'not_bound'], id);
-    assert.equal(all.filter((s) => s.status === 'not_wired').length, 9);
+    assert.equal(all.filter((s) => s.status === 'not_wired').length, 8);
   });
 
   /* ---- owner controls (house owner only) ---- */
