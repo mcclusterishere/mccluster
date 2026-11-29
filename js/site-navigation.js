@@ -57,6 +57,10 @@
       /* the owner's mission globe and World builder (owner, 2026-11-02: "its own tab … only admin can see as its own app");
          this panel is the owner's only, and the page checks the owner again itself */
       {label:'PRIM3 World', group:'Products', href:page('prim3-world.html'), context:'Missions · World builder'},
+      /* the owner's face capture for animation (owner, 2026-11-29: "its own module in the web app for admin"): neutral,
+         expression range and the Floor 6 phone call, tracked in the browser and saved to the owner's own disk; the page
+         repeats the owner check itself before it shows anything */
+      {label:'Face Capture Studio', group:'Create', href:page('face-studio.html'), context:'Owner only · Neutral · Range · Floor 6 call'},
       /* the admin-only E=Up product workspace (owner, 2026-11-09: "an admin only experience … the E=Up tab in the admin
          experience"): Control › System › E=Up; the Worker's /v1/eup routes repeat the owner check on every request */
       {label:'E=Up', group:'Products', href:page('control.html#system:eup'), context:'Admin only · League · Civic · Companies · Sources'},
