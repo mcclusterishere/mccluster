@@ -80,6 +80,22 @@ Clean up: in the app, use **Stop local worker**, or run
 Then remove `~/Library/LaunchAgents/org.mccluster.node.{adapter,agent}.plist` and the staging state
 directory. The staging Core and its data disappear when its process exits.
 
+## Long-term staging on Hitman
+
+Hitman hosts the persistent staging Core (owner's decision, Nov 29 2026):
+
+```sh
+PGLITE_MODULE_PATH=~/Developer/.mccluster-staging-deps/node_modules/@electric-sql/pglite/dist/index.js \
+  scripts/staging/persistent-staging.sh install 169.254.161.234   # Hitman's Thunderbolt address
+scripts/staging/persistent-staging.sh status
+```
+
+- Data lives in `~/Library/Application Support/McCluster Staging/persistent`. The database, coordinator
+  `https://localhost:57640` and certificate survive restarts. Delete that folder to reset staging.
+- Paired devices reconnect without a new code after a restart (verified).
+- Hosting staging uses about 0.7 GB, so Hitman (16 GB) stays paired and online but does not pass the
+  4 GiB headroom rule for model jobs while it hosts. Other devices take the jobs.
+
 ## Not covered here
 
 No iOS build (the iPhone SDK needs Xcode), no notarized or distributable app, no production
