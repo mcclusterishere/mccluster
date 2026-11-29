@@ -5,7 +5,9 @@
 
    f4-recording-room: the private Creator Studio project. Consent first, then record a test take in the browser
    (MediaRecorder), upload it to the private bucket through a one-time signed URL, and play any ready take back
-   through a short-lived link, on this device or any other signed-in device of an authorized member.
+   through a short-lived link, on this device or any other signed-in device of an authorized member. The person
+   who recorded a take can withdraw consent; the server keeps the record and never plays it again.
+   f4-listening-wall: the same project kind, playback only (view.mode "listen").
    f1-orientation / f5-source-review / f6-tabletop-briefing: the synthetic cohort exercise (check-in, evidence
    packet and facilitator review, debrief). Fictional data only, marked so on every screen. */
 import { api, esc, STATION_ID, REASONS, signedIn, interiorFigure } from "./hq-api.mjs";
@@ -110,40 +112,99 @@ function fmt(ms) { const s = Math.round((ms || 0) / 1000); return `${Math.floor(
 
 function renderStudio(view) {
   const p = view.project;
+  const listen = view.mode === "listen";
   main.innerHTML = `
-    <section class="panel" data-view="studio">
-      <div class="row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="chip live">Live</span><span class="chip">Private project</span>${p.synthetic ? '<span class="chip synthetic">Test project</span>' : ""}</div>
+    <section class="panel" data-view="studio" data-mode="${listen ? "listen" : "record"}">
+      <div class="row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="chip live">Live</span><span class="chip">Private project</span>${p.synthetic ? '<span class="chip synthetic">Test project</span>' : ""}${listen ? '<span class="chip">Playback only</span>' : ""}</div>
       <h2 data-project-title>${esc(p.title)}</h2>
-      <p>Creator Studio · you are a project ${esc(view.role)}. Only active members of this project can open it.</p>
+      <p>Creator Studio · you are a project ${esc(view.role)}. Only active members of this project can open it.${listen ? " This wall plays the project's ready takes; record and manage takes at the Floor 4 recording room." : ""}</p>
     </section>
-    <section class="panel rec" data-recorder>
+    ${listen ? "" : `<section class="panel rec" data-recorder>
       <h2>Record a test take</h2>
       <div class="consent" data-consent-text>${esc(view.consent.statement)}</div>
       <label class="check"><input type="checkbox" data-consent> I have read this and I consent to recording this take.</label>
       <label class="field">Take name<input data-label maxlength="80" value="Test take"></label>
       <div class="rec-row">
-        <button class="btn record" type="button" data-rec disabled>Record</button>
+        <button class="btn record" type="button" data-rec disabled aria-pressed="false">Record</button>
         <button class="btn" type="button" data-stop disabled>Stop</button>
-        <span class="timer" data-timer aria-live="off">0:00</span>
+        <span class="timer" data-timer aria-hidden="true">0:00</span>
       </div>
       <audio data-preview controls hidden></audio>
       <button class="btn primary" type="button" data-save disabled>Save take to the project</button>
-      <p class="status-line" data-rec-status>Tick the consent box to enable recording.</p>
-    </section>
-    <section class="panel">
-      <h2>Takes in this project</h2>
+      <p class="status-line" data-rec-status role="status" aria-live="polite">Tick the consent box to enable recording.</p>
+    </section>`}
+    <section class="panel" aria-labelledby="takes-h">
+      <h2 id="takes-h" tabindex="-1" data-takes-heading>${listen ? "Listen back" : "Takes in this project"}</h2>
       <ul class="list" data-takes></ul>
       <audio data-player controls hidden></audio>
-      <p class="status-line" data-play-status></p>
+      <p class="status-line" data-play-status role="status" aria-live="polite"></p>
     </section>`;
-  drawTakes(view.takes);
-  wireRecorder(view);
+  drawTakes(view.takes, listen);
+  wireTakes(listen);
+  if (!listen) wireRecorder(view);
 }
-function drawTakes(takes) {
+function takeMeta(t) {
+  return `${esc(new Date(t.created_at).toLocaleString())}${t.mine ? " · yours" : ""} · consent ${esc(t.consent_version)}`;
+}
+function drawTakes(takes, listen) {
   const list = $("[data-takes]");
-  list.innerHTML = takes.length ? takes.map((t) => `<li data-take="${esc(t.id)}"><div class="row"><b>${esc(t.label)}</b><span class="mono">${fmt(t.duration_ms)} · ${Math.max(1, Math.round(t.byte_size / 1024))} KB</span></div>
-      <span class="mono">${esc(new Date(t.created_at).toLocaleString())}${t.mine ? " · yours" : ""} · consent ${esc(t.consent_version)}</span>
-      <button class="btn" type="button" data-play="${esc(t.id)}">Play</button></li>`).join("") : "<li>No takes yet.</li>";
+  list.innerHTML = takes.length ? takes.map((t) => {
+    if (t.status === "withdrawn") {
+      return `<li data-take="${esc(t.id)}" data-status="withdrawn"><div class="row"><b>${esc(t.label)}</b><span class="chip">Withdrawn</span></div>
+        <span class="mono">${takeMeta(t)} · consent withdrawn ${esc(new Date(t.withdrawn_at).toLocaleString())}</span>
+        <span>Only you see this entry. It is not played again; the consent record stays.</span></li>`;
+    }
+    return `<li data-take="${esc(t.id)}" data-status="ready"><div class="row"><b>${esc(t.label)}</b><span class="mono">${fmt(t.duration_ms)} · ${Math.max(1, Math.round(t.byte_size / 1024))} KB</span></div>
+      <span class="mono">${takeMeta(t)}</span>
+      <div class="hq-actions"><button class="btn" type="button" data-play="${esc(t.id)}" aria-label="Play ${esc(t.label)}">Play</button>
+      ${t.mine && !listen ? `<button class="btn" type="button" data-withdraw-ask="${esc(t.id)}" aria-expanded="false">Withdraw consent</button>` : ""}</div>
+      ${t.mine && !listen ? `<div class="withdraw" data-withdraw-panel="${esc(t.id)}" hidden>
+        <p>Withdrawing stops playback for good and hides this take from other members. The consent record stays.</p>
+        <label class="field">Reason (optional)<input data-withdraw-reason maxlength="400"></label>
+        <div class="hq-actions"><button class="btn danger" type="button" data-withdraw="${esc(t.id)}">Withdraw for good</button><button class="btn" type="button" data-withdraw-cancel="${esc(t.id)}">Keep it</button></div></div>` : ""}</li>`;
+  }).join("") : `<li>${listen ? "No ready takes in this project yet." : "No takes yet."}</li>`;
+}
+async function refreshTakes(listen, focus) {
+  const again = await api(`/v1/hq/stations/${stationId}`);
+  if (again.ok) drawTakes(again.data.view.takes, listen);
+  if (focus) $("[data-takes-heading]").focus();
+}
+let takesWired = false;
+function wireTakes(listen) {
+  if (takesWired) return;
+  takesWired = true;
+  main.addEventListener("click", async (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.play) {
+      say("[data-play-status]", "Opening the take…");
+      const r = await api(`/v1/hq/stations/${stationId}/takes/${b.dataset.play}/play`, { method: "POST", body: {} });
+      if (!r.ok) return say("[data-play-status]", r.data.error || "Playback was refused.", "err");
+      const player = $("[data-player]");
+      player.src = r.data.url; player.hidden = false;
+      player.play().catch(() => {});
+      say("[data-play-status]", "Playing. The link expires in two minutes.", "ok");
+    }
+    if (b.dataset.withdrawAsk || b.dataset.withdrawCancel) {
+      const id = b.dataset.withdrawAsk || b.dataset.withdrawCancel;
+      const panel = $(`[data-withdraw-panel="${CSS.escape(id)}"]`);
+      const ask = $(`[data-withdraw-ask="${CSS.escape(id)}"]`);
+      const open = Boolean(b.dataset.withdrawAsk) && panel.hidden;
+      panel.hidden = !open; ask.setAttribute("aria-expanded", String(open));
+      (open ? panel.querySelector("[data-withdraw-reason]") : ask).focus();
+    }
+    if (b.dataset.withdraw) {
+      const li = b.closest("li");
+      const reason = li.querySelector("[data-withdraw-reason]").value.trim();
+      b.disabled = true;
+      const r = await api(`/v1/hq/stations/${stationId}/takes/${b.dataset.withdraw}/withdraw`, { method: "POST", body: reason ? { reason } : {} });
+      if (!r.ok) { b.disabled = false; return say("[data-play-status]", r.data.error || "The withdrawal was refused.", "err"); }
+      const player = $("[data-player]");
+      player.pause(); player.removeAttribute("src"); player.hidden = true;
+      await refreshTakes(listen, true);
+      say("[data-play-status]", "Consent withdrawn. The take will not be played again.", "ok");
+    }
+  });
 }
 function wireRecorder(view) {
   const consent = $("[data-consent]");
@@ -171,13 +232,17 @@ function wireRecorder(view) {
       recorder = null;
       preview.src = URL.createObjectURL(blob); preview.hidden = false;
       recBtn.disabled = !consent.checked; stopBtn.disabled = true; saveBtn.disabled = !consent.checked;
-      say("[data-rec-status]", `Recorded ${fmt(duration)}. Listen back, then save it to the project.`);
+      recBtn.setAttribute("aria-pressed", "false");
+      say("[data-rec-status]", `Recording stopped at ${fmt(duration)}. Listen back, then save it to the project.`);
+      (consent.checked ? saveBtn : preview).focus();
     });
     started = Date.now();
     recorder.start(250);
     tick = setInterval(() => { timer.textContent = fmt(Date.now() - started); if (Date.now() - started > 120000) recorder && recorder.stop(); }, 250);
     recBtn.disabled = true; stopBtn.disabled = false; saveBtn.disabled = true;
-    say("[data-rec-status]", "Recording… (a test take stops itself after two minutes)");
+    recBtn.setAttribute("aria-pressed", "true");
+    stopBtn.focus();
+    say("[data-rec-status]", "Recording. Press Stop when you are done; a test take stops itself after two minutes.");
   });
   stopBtn.addEventListener("click", () => { if (recorder && recorder.state !== "inactive") recorder.stop(); });
   saveBtn.addEventListener("click", async () => {
@@ -197,21 +262,9 @@ function wireRecorder(view) {
     if (!put || !put.ok) { saveBtn.disabled = false; return say("[data-rec-status]", "The upload did not finish. Try saving again.", "err"); }
     const fin = await api(`/v1/hq/stations/${stationId}/takes/${created.data.take.id}/finalize`, { method: "POST", body: {} });
     if (!fin.ok) { saveBtn.disabled = false; return say("[data-rec-status]", fin.data.error || "The take could not be finished.", "err"); }
-    say("[data-rec-status]", "Saved to the project. Any signed-in member device can play it.", "ok");
     blob = null;
-    const again = await api(`/v1/hq/stations/${stationId}`);
-    if (again.ok) drawTakes(again.data.view.takes);
-  });
-  main.addEventListener("click", async (e) => {
-    const b = e.target.closest("[data-play]");
-    if (!b) return;
-    say("[data-play-status]", "Opening the take…");
-    const r = await api(`/v1/hq/stations/${stationId}/takes/${b.dataset.play}/play`, { method: "POST", body: {} });
-    if (!r.ok) return say("[data-play-status]", r.data.error || "Playback was refused.", "err");
-    const player = $("[data-player]");
-    player.src = r.data.url; player.hidden = false;
-    player.play().catch(() => {});
-    say("[data-play-status]", "Playing. The link expires in two minutes.", "ok");
+    await refreshTakes(false, true);
+    say("[data-rec-status]", "Saved to the project. Any signed-in member device can play it.", "ok");
   });
   consent.dispatchEvent(new Event("change"));
 }
@@ -231,7 +284,7 @@ function renderExercise(view) {
   if (view.step === "checkin") html += facilitator ? rosterPanel(view) : checkinPanel(view);
   if (view.step === "evidence") html += facilitator ? reviewPanel(view) : evidencePanel(view);
   if (view.step === "debrief") html += facilitator ? debriefForm(view) : debriefRead(view);
-  html += `<p class="status-line" data-ex-status></p><div class="hq-actions">${nextLink(view.step)}</div>`;
+  html += `<p class="status-line" data-ex-status role="status" aria-live="polite"></p><div class="hq-actions">${nextLink(view.step)}</div>`;
   main.innerHTML = html;
 }
 function checkinPanel(view) {
@@ -323,14 +376,22 @@ async function load(message) {
   const dirStation = dir.ok ? dir.data.floors.flatMap((f) => f.stations.map((s) => ({ ...s, floor: f.id, floor_title: f.title, floor_interior: f.interior || null }))).find((s) => s.id === stationId) : null;
   setupBack(dirStation?.floor || null);
   if (dirStation && dirStation.status === "not_wired") { refused({ status: 409, data: { detail: { state: "not_wired", note: dirStation.note } } }, dirStation); return; }
-  if (!signedIn()) { refused({ status: 401, data: {} }, dirStation); return; }
+  if (!signedIn()) { refused({ status: 401, data: {} }, dirStation); focusFirstHeading(); return; }
   const res = await api(`/v1/hq/stations/${stationId}`);
-  if (!res.ok) { refused(res, dirStation); return; }
+  if (!res.ok) { refused(res, dirStation); focusFirstHeading(); return; }
   const { station, view } = res.data;
   header({ ...station, floor_interior: dirStation ? dirStation.floor_interior : null, interior: station.interior || (dirStation && dirStation.interior) });
   if (view.kind === "creator_studio_project") renderStudio(view);
   else { renderExercise(view); if (!wired) { wireExercise(); wired = true; } }
-  if (message) say("[data-ex-status]", message, "ok");
+  if (message) { say("[data-ex-status]", message, "ok"); return; }
+  /* the page was rebuilt from the server's answer: move focus to its first heading so a screen reader starts there */
+  focusFirstHeading();
+}
+function focusFirstHeading() {
+  const h = main.querySelector("h2");
+  if (!h) return;
+  if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
+  h.focus({ preventScroll: true });
 }
 if (globalThis.MCC && globalThis.MCC.onAccountChange) globalThis.MCC.onAccountChange(() => location.reload());
 load();

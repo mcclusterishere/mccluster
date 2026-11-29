@@ -250,7 +250,7 @@
         "route": "/hq/station.html?id=f4-recording-room",
         "kind": "creator_studio_project",
         "step": null,
-        "note": "Private Creator Studio project: active project members record a consented take and reopen it on any signed-in device. The 3D entrance opens the same route from the owner-only building viewer."
+        "note": "Private Creator Studio project: active project members record a consented take and reopen it on any signed-in device; the person who recorded a take can withdraw consent (the record stays, playback stops). The 3D entrance opens the same route from the owner-only building viewer."
       },
       "interior": {
         "anchor": "4.4",
@@ -269,20 +269,20 @@
       "sandbox_route": "/screens/studio.html",
       "product_candidate": null,
       "state": "existing-screen-proposed-binding",
-      "access": "owner-preview",
+      "access": "project-member",
       "scenario": {
         "file": "production/lab-runtime/distributed-building-scenario-pack-v1.json",
         "id": "EU-DIST-F4-AV-QOS-V1"
       },
       "track": "creative-studio",
-      "activity": "Listen to released work or an approved cohort sample",
+      "activity": "Listen back to the private project's consented takes",
       "live_control": false,
       "wiring": {
-        "state": "not-wired",
-        "route": null,
-        "kind": null,
-        "step": null,
-        "note": "Owner-only screen app; no approved cohort sample or station route yet."
+        "state": "wired",
+        "route": "/hq/station.html?id=f4-listening-wall",
+        "kind": "creator_studio_project",
+        "step": "listen",
+        "note": "Playback only, from a private Creator Studio project the owner binds (usually the booth's): active members play its ready takes. Nothing is recorded or withdrawn here; a withdrawn take is never listed. The 3D entrance opens the same route from the owner-only building viewer."
       },
       "interior": {
         "anchor": "4.1",

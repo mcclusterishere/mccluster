@@ -13,7 +13,10 @@
 --   creator_studio_project_members   who may open it; revocation keeps the row (revoked_at) so
 --                                    history survives and a revoked member fails closed
 --   creator_studio_takes             a consented recording take; the row cannot exist without the
---                                    consent version, statement digest and time
+--                                    consent version, statement digest and time. Consent can be
+--                                    withdrawn (by the person who recorded it, or by the house owner
+--                                    on their request): the row and its audit trail stay, playback
+--                                    stops for good, and other members no longer see it
 --   storage bucket creator-studio-takes   private; no storage policies, so only the Worker's
 --                                    service role reaches it, through short-lived signed URLs
 --
@@ -65,16 +68,36 @@ create table if not exists public.creator_studio_takes (
   content_type text not null check (content_type in ('audio/webm', 'audio/ogg', 'audio/mp4')),
   byte_size integer not null check (byte_size between 1 and 26214400),
   duration_ms integer check (duration_ms between 0 and 600000),
-  status text not null default 'pending' check (status in ('pending', 'ready')),
+  status text not null default 'pending',
   created_at timestamptz not null default now(),
   finalized_at timestamptz,
-  check ((status = 'ready') = (finalized_at is not null)),
-  check (consented_at <= created_at + interval '5 minutes')
+  withdrawn_at timestamptz,
+  withdrawn_by uuid references auth.users(id),
+  withdrawal_reason text,
+  constraint creator_studio_takes_consent_window check (consented_at <= created_at + interval '5 minutes')
+);
+-- Columns and checks are (re)stated here so a database that already ran the first draft of this file converges.
+alter table public.creator_studio_takes add column if not exists withdrawn_at timestamptz;
+alter table public.creator_studio_takes add column if not exists withdrawn_by uuid references auth.users(id);
+alter table public.creator_studio_takes add column if not exists withdrawal_reason text;
+alter table public.creator_studio_takes drop constraint if exists creator_studio_takes_status_check;
+-- the first draft's unnamed status/finalized check was auto-named creator_studio_takes_check; every check in this
+-- file is named, so that name only ever means the old rule
+alter table public.creator_studio_takes drop constraint if exists creator_studio_takes_check;
+alter table public.creator_studio_takes drop constraint if exists creator_studio_takes_lifecycle;
+alter table public.creator_studio_takes add constraint creator_studio_takes_lifecycle check (
+  status in ('pending', 'ready', 'withdrawn')
+  and (status <> 'ready' or finalized_at is not null)
+  and (status <> 'pending' or finalized_at is null)
+  and ((status = 'withdrawn') = (withdrawn_at is not null))
+  and ((withdrawn_at is null) = (withdrawn_by is null))
+  and (withdrawal_reason is null or char_length(withdrawal_reason) between 3 and 400)
 );
 create index if not exists creator_studio_takes_project
   on public.creator_studio_takes (project_id, created_at desc);
 
--- A take keeps what it was consented as: only pending -> ready may change, and only once.
+-- A take keeps what it was consented as. Only pending -> ready (once), and pending or ready -> withdrawn
+-- (once, for good) may change; a withdrawn take never changes again and is never deleted here.
 create or replace function public.creator_studio_take_guard()
 returns trigger
 language plpgsql
@@ -90,6 +113,19 @@ begin
      or new.storage_path <> old.storage_path or new.content_type <> old.content_type
      or new.created_at <> old.created_at then
     raise exception 'a take keeps its consent and file' using errcode = '42501';
+  end if;
+  if old.status = 'withdrawn' then
+    raise exception 'a withdrawn take does not change' using errcode = '42501';
+  end if;
+  if new.status = 'withdrawn' then
+    if new.finalized_at is distinct from old.finalized_at or new.byte_size <> old.byte_size
+       or new.duration_ms is distinct from old.duration_ms then
+      raise exception 'withdrawing a take changes nothing else' using errcode = '42501';
+    end if;
+    return new;
+  end if;
+  if new.withdrawn_at is not null or new.withdrawn_by is not null or new.withdrawal_reason is not null then
+    raise exception 'only a withdrawal sets the withdrawal fields' using errcode = '42501';
   end if;
   if old.status = 'ready' and (new.status <> 'ready' or new.finalized_at is distinct from old.finalized_at
      or new.byte_size <> old.byte_size or new.duration_ms is distinct from old.duration_ms) then
@@ -134,7 +170,10 @@ create policy creator_studio_members_member_read on public.creator_studio_projec
   for select to authenticated using ((select public.creator_studio_is_member(project_id)));
 drop policy if exists creator_studio_takes_member_read on public.creator_studio_takes;
 create policy creator_studio_takes_member_read on public.creator_studio_takes
-  for select to authenticated using ((select public.creator_studio_is_member(project_id)));
+  for select to authenticated using (
+    (select public.creator_studio_is_member(project_id))
+    and (status <> 'withdrawn' or created_by = (select auth.uid()))
+  );
 
 revoke all on table public.creator_studio_projects, public.creator_studio_project_members, public.creator_studio_takes
   from public, anon, authenticated;
@@ -182,4 +221,4 @@ end $$;
 
 comment on table public.hq_station_bindings is 'Which app record an Equity Uprise HQ station opens. Navigation only: every call re-checks the target''s own membership. Station IDs: docs/design/equity-uprise-building/production/hq-module-training-map-v1.json.';
 comment on table public.creator_studio_projects is 'Private Creator Studio projects. Members in creator_studio_project_members; consented takes in creator_studio_takes; files in the private bucket creator-studio-takes.';
-comment on table public.creator_studio_takes is 'A recording take. Cannot exist without consent version, statement digest and time; keeps them forever.';
+comment on table public.creator_studio_takes is 'A recording take. Cannot exist without consent version, statement digest and time; keeps them forever. A withdrawn take keeps its row and audit trail, is never played again, and is visible only to the person who recorded it. Its file stays in the private bucket until the owner sets a retention rule.';

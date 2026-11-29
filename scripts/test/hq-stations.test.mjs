@@ -71,6 +71,10 @@ test("HQ pages keep the phone-first rules and never carry a token in a URL", () 
     assert.match(html, /width=device-width, initial-scale=1/);
     assert.ok(!/user-scalable=no|maximum-scale=1/.test(html), page);
   }
+  for (const page of ["hq/index.html", "hq/station.html"]) {
+    assert.ok(!/<main[^>]*aria-live/.test(read(page)), `${page}: status lines announce, not the whole page`);
+  }
+  assert.match(read("js/hq/hq-station.mjs"), /data-rec-status role="status" aria-live="polite"/, "the recorder announces its state");
   for (const js of ["js/hq/hq-api.mjs", "js/hq/hq-station.mjs", "js/hq/hq-scroll.mjs", "js/hq/hq-owner.mjs"]) {
     const src = read(js);
     assert.ok(!/[?&](access_token|token)=/.test(src.replace(/x-upsert/g, "")), `${js} puts no token in a URL`);
