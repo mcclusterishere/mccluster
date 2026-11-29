@@ -234,6 +234,13 @@
         "workers/mccluster/src/hq/studio.js"
       ]
     },
+    "creator_studio_take_release_consents": {
+      "kind": "table",
+      "pending": "20261129180000_creator_studio_daw_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/studio.js"
+      ]
+    },
     "creator_studio_review_notes": {
       "kind": "table",
       "pending": "20261129180000_creator_studio_daw_v1.sql",
