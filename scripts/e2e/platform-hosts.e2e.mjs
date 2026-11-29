@@ -68,6 +68,9 @@ export const FIXTURE = 'scripts/e2e/fixtures/platform-hosts-20261123.json';
    (--capture-added-page): a page this tree adds is judged against its own capture, never against nothing */
 export const ADDED_PAGE_FIXTURES = [
   'scripts/e2e/fixtures/platform-hosts-artist-20261124.json',
+  'scripts/e2e/fixtures/platform-hosts-uprise-fellowship-20261125.json',
+  'scripts/e2e/fixtures/platform-hosts-equity-uprise-cohort-2026-20261125.json',
+  'scripts/e2e/fixtures/platform-hosts-fellow-onboarding-20261125.json',
   'scripts/e2e/fixtures/platform-hosts-table-read-20261128.json',
 ];
 
