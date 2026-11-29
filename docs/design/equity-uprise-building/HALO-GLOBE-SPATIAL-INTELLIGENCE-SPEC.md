@@ -22,6 +22,8 @@ The architectural reading is:
 
 Hitman's Halo remains a separate application/runtime. Equity Uprise consumes a permissioned spatial-intelligence projection from the canonical McCluster control plane.
 
+**Narrative and production companion:** [F6 Halo Globe fictional replay canon](HALO-GLOBE-FICTIONAL-REPLAY-CANON.md) defines the on-screen hand-to-globe and orbit-to-street replay. It does not expand these real architectural, product, or entitlement contracts.
+
 ## 2. System authority
 
 Canonical control/data plane:
