@@ -326,7 +326,20 @@ export function createProductionService({ store, compute, now = () => new Date()
 }
 
 function publicAsset(a) {
-  return { asset_id: a.asset_id, version: a.version, kind: a.kind, path: a.path, sha256: a.sha256 || null, bytes: a.bytes ?? null, approved: a.approved === true, editable: a.editable !== false, label: a.label || null };
+  const view = { asset_id: a.asset_id, version: a.version, kind: a.kind, path: a.path, sha256: a.sha256 || null, bytes: a.bytes ?? null, approved: a.approved === true, editable: a.editable !== false, label: a.label || null };
+  // An approved Unreal sequence names what a client may submit against it (the
+  // same fields Core checks a sequence-mode submit with); nothing else of the
+  // metadata leaves the service.
+  if (a.kind === 'unreal_sequence') {
+    const m = a.metadata || {};
+    view.sequence = {
+      unreal_project_id: typeof m.unreal_project_id === 'string' ? m.unreal_project_id : null,
+      shot_ids: Array.isArray(m.shot_ids) ? m.shot_ids.map(String) : [],
+      frame_start: Number.isInteger(m.frame_start) ? m.frame_start : null,
+      frame_end: Number.isInteger(m.frame_end) ? m.frame_end : null
+    };
+  }
+  return view;
 }
 
 function publicArtifact(a) {
