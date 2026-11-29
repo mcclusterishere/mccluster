@@ -7,6 +7,15 @@ const DB = 'mcc-face-studio';
 const VERSION = 1;
 const STORE = 'takes';
 
+// Preserve call order even if opening a database or completing a write is slow.
+// In particular, withdrawal must clear after every save already in progress.
+let writes = Promise.resolve();
+function write(fn) {
+  const next = writes.catch(() => {}).then(() => run('readwrite', fn));
+  writes = next;
+  return next;
+}
+
 function open() {
   return new Promise((resolve, reject) => {
     let req;
@@ -34,11 +43,11 @@ export async function available() {
 }
 
 export function saveTake(take) {
-  return run('readwrite', (s) => { s.put(take); });
+  return write((s) => { s.put(take); });
 }
 
 export function deleteTake(kind) {
-  return run('readwrite', (s) => { s.delete(kind); });
+  return write((s) => { s.delete(kind); });
 }
 
 export async function loadTakes() {
@@ -50,5 +59,5 @@ export async function loadTakes() {
 }
 
 export function clearAll() {
-  return run('readwrite', (s) => { s.clear(); });
+  return write((s) => { s.clear(); });
 }

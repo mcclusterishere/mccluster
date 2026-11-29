@@ -129,14 +129,22 @@ function stopCamera() {
 }
 
 async function withdraw(reason) {
-  state.attempt++;
+  const ticket = ++state.attempt;
   $('fsConsent').checked = false;
   cancelCurrent();
   stopCamera();
   state.takes = {};
+  state.persistent = false;
   state.armedNeutral = false;
   renderReview();
-  try { await store.clearAll(); } catch (e) { /* nothing stored */ }
+  status('Camera stopped. Clearing the takes saved in this browser…');
+  try { await store.clearAll(); } catch (e) {
+    if (ticket !== state.attempt) return;
+    status('Camera stopped and the takes on this page are cleared. This browser could not clear its saved takes. Clear this site’s browser data to remove those copies. Files you already saved stay on your disk.');
+    render();
+    return;
+  }
+  if (ticket !== state.attempt) return;
   status((reason ? reason + ' ' : '') + 'Camera stopped and the takes on this page and in this browser are cleared. Files you already saved stay on your disk.');
   render();
 }
@@ -253,6 +261,7 @@ function startRecording(cur) {
 async function finish(cur, rec) {
   clearTimeout(cur.timer);
   if (state.current !== cur) return;
+  const ticket = state.attempt;
   state.current = null;
   const durationMs = performance.now() - cur.start;
   const spec = TAKES[cur.kind];
@@ -271,10 +280,15 @@ async function finish(cur, rec) {
   if (cur.kind === 'neutral') for (const k of KINDS) if (k !== 'neutral' && state.takes[k]) { delete state.takes[k]; cleared.push(k); }
   state.takes[cur.kind] = take;
   try {
-    for (const k of cleared) await store.deleteTake(k);
+    for (const k of cleared) {
+      await store.deleteTake(k);
+      if (ticket !== state.attempt) return;
+    }
     await store.saveTake(take);
+    if (ticket !== state.attempt) return;
     state.persistent = true;
-  } catch (e) { state.persistent = false; }
+  } catch (e) { if (ticket === state.attempt) state.persistent = false; }
+  if (ticket !== state.attempt) return;
   $('fsChoice').value = cur.kind;
   renderReview();
   const next = cur.kind === 'neutral' ? ' Next: the expression range, then the phone call.' : cur.kind === 'range' ? ' Next: the Floor 6 phone call.' : ' Review it, retake if you like, then save the session.';
@@ -346,9 +360,13 @@ async function saveFiles() {
 /* ---------- start ---------- */
 
 async function restore() {
-  if (!(await store.available())) { status('This browser will not keep takes after a reload (storage is blocked). Save each session before you leave.'); return; }
+  const ticket = state.attempt;
+  const persistent = await store.available();
+  if (ticket !== state.attempt) return;
+  if (!persistent) { status('This browser will not keep takes after a reload (storage is blocked). Save each session before you leave.'); return; }
   try {
     const saved = await store.loadTakes();
+    if (ticket !== state.attempt) return;
     const kinds = KINDS.filter((k) => saved[k]);
     if (!kinds.length) return;
     state.takes = saved; state.persistent = true;
