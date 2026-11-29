@@ -133,7 +133,7 @@ final class AppModel: ObservableObject {
 
     private func install(with credential: SecretBytes) async throws {
         guard let environment, let installer else { credential.wipe(); throw McClusterError.environmentMissing(StagingEnvironment.defaultStateFile.path) }
-        busy = "Pairing this Mac and benchmarking qwen3:8b (about a minute)…"
+        busy = "Pairing this Mac and benchmarking its local model (about a minute)…"
         let outcome = try await installer.install(name: deviceName, orgId: environment.orgId, computeURL: environment.computeURL,
                                     caFile: environment.caFile, credential: credential) { line in
             Task { @MainActor in self.progress.append(line) }

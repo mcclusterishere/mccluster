@@ -10,15 +10,16 @@ import { Writable } from 'node:stream';
 import { execFileSync } from 'node:child_process';
 import { validateCapabilityManifest } from '../../core/src/compute/protocol.mjs';
 import { readMeasuredInferenceSidecar } from '../../core/src/compute/node-agent-config.mjs';
-import { benchmarkMac, localOllamaUrl, processRssBytes, availableMemoryBytes } from '../../core/macos/benchmark.mjs';
+import { benchmarkMac, localOllamaUrl, processRssBytes, availableMemoryBytes, macTierFor, MAC_TIERS } from '../../core/macos/benchmark.mjs';
 import { parseArgs, readSetupFile, resolveConfig, renderLaunchAgent, runtimeEnv, runtimeBundle,
-  prepareInstall, privateWrite, enrollWithPipe, saveBenchmark, readCoordinatorCertificate } from '../../core/macos/mccluster-node.mjs';
+  prepareInstall, privateWrite, enrollWithPipe, saveBenchmark, readCoordinatorCertificate, manifestForTier } from '../../core/macos/mccluster-node.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const ORG = '11111111-1111-4111-8111-111111111111';
 const DIGEST = 'a'.repeat(64);
 const read = file => fs.readFile(path.join(ROOT, file), 'utf8').then(JSON.parse);
-const configFor = directory => resolveConfig({ state_root: path.join(directory, 'node'), org_id: ORG, display_name: 'Studio & review <Mac>' }, {}, { home: directory });
+// Existing cases describe a 32 GB Mac (standard tier) so they do not depend on the test machine's memory.
+const configFor = directory => resolveConfig({ state_root: path.join(directory, 'node'), org_id: ORG, display_name: 'Studio & review <Mac>' }, {}, { home: directory, memoryBytes: 32 * 1024 ** 3 });
 
 async function temporary(t) {
   // macOS links /var and /tmp to /private; the installer refuses symlinked paths, so test in the real directory.
@@ -27,15 +28,15 @@ async function temporary(t) {
   return directory;
 }
 
-async function fakeOllama(t, { digestChanges = false, truncate = false, redirect = false } = {}) {
+async function fakeOllama(t, { digestChanges = false, truncate = false, redirect = false, model = 'qwen3:8b' } = {}) {
   let tagCalls = 0, request = null, redirected = 0;
   const server = http.createServer(async (req, res) => {
     if (req.url === '/api/tags') {
       res.setHeader('content-type', 'application/json');
-      res.end(JSON.stringify({ models: [{ name: 'qwen3:8b', digest: digestChanges && tagCalls++ ? 'b'.repeat(64) : DIGEST,
+      res.end(JSON.stringify({ models: [{ name: model, digest: digestChanges && tagCalls++ ? 'b'.repeat(64) : DIGEST,
         details: { parameter_size: '8.2B', quantization_level: 'Q4_K_M' } }] }));
     } else if (req.url === '/api/version') res.end(JSON.stringify({ version: 'test-fixture-only' }));
-    else if (req.url === '/api/ps') res.end(JSON.stringify({ models: [{ name: 'qwen3:8b', digest: DIGEST, size: 6 * 1024 ** 3, size_vram: 6 * 1024 ** 3 }] }));
+    else if (req.url === '/api/ps') res.end(JSON.stringify({ models: [{ name: model, digest: DIGEST, size: 6 * 1024 ** 3, size_vram: 6 * 1024 ** 3 }] }));
     else if (req.url === '/api/chat') {
       const chunks = []; for await (const chunk of req) chunks.push(chunk);
       request = JSON.parse(Buffer.concat(chunks));
@@ -266,4 +267,53 @@ test('macOS headroom counts free, file-backed and purgeable pages from vm_stat, 
   assert.equal(availableMemoryBytes({ platform: 'darwin', run: () => 'garbage' }), null);
   assert.equal(availableMemoryBytes({ platform: 'darwin', run: () => { throw new Error('denied'); } }), null);
   assert.equal(availableMemoryBytes({ platform: 'linux', freemem: () => 123 }), 123);
+});
+
+test('Macs under 24 GB run the compact qwen3:4b tier; larger Macs the standard qwen3:8b tier; the owner can override', () => {
+  assert.equal(macTierFor(16 * 1024 ** 3).model, 'qwen3:4b-instruct-2507-q4_K_M');
+  assert.equal(macTierFor(24 * 1024 ** 3).model, 'qwen3:8b');
+  assert.equal(macTierFor(16 * 1024 ** 3, 'standard').model, 'qwen3:8b');
+  assert.throws(() => macTierFor(16 * 1024 ** 3, 'huge'), /standard .* or compact/);
+  const base = { state_root: '/tmp/x/node', org_id: ORG, display_name: 'Hitman' };
+  const compact = resolveConfig(base, {}, { home: '/tmp/x', memoryBytes: 16 * 1024 ** 3 });
+  assert.deepEqual([compact.model_tier, compact.implementation, compact.model], ['compact', 'qwen3.4b.local', 'qwen3:4b-instruct-2507-q4_K_M']);
+  const env = runtimeEnv({ ...compact, runtime_root: '/tmp/x/node/runtime/a' });
+  assert.equal(env.MCCLUSTER_OLLAMA_MODEL, 'qwen3:4b-instruct-2507-q4_K_M');
+  assert.equal(env.MCCLUSTER_OLLAMA_IMPLEMENTATIONS, 'qwen3.4b.local=qwen3:4b-instruct-2507-q4_K_M');
+  // A recorded tier survives a later run, and an explicit override wins.
+  assert.equal(resolveConfig(base, compact, { home: '/tmp/x', memoryBytes: 64 * 1024 ** 3 }).model_tier, 'compact');
+  assert.equal(resolveConfig({ ...base, model_tier: 'standard' }, compact, { home: '/tmp/x', memoryBytes: 16 * 1024 ** 3 }).model_tier, 'standard');
+  assert.equal(parseArgs(['install', '--model-tier', 'compact']).opts.model_tier, 'compact');
+});
+
+test('the compact manifest advertises qwen3.4b.local with the same OVH schemas and no thinking control', async () => {
+  const template = await read('core/node-manifests/owner-macos-metal.json');
+  const manifest = manifestForTier(template, MAC_TIERS.compact);
+  const chat = manifest.capabilities.find(entry => entry.capability === 'ai.chat');
+  assert.equal(chat.implementation, 'qwen3.4b.local');
+  assert.equal(chat.model, 'qwen3:4b-instruct-2507-q4_K_M');
+  assert.equal(chat.features.model_tier, '4b');
+  assert.equal(chat.features.thinking_control, false);
+  assert.equal(chat.executor.health_url, 'http://127.0.0.1:4790/ready?implementation=qwen3.4b.local', 'the health check asks about the model this Mac serves');
+  assert.equal(chat.executor.url, 'http://127.0.0.1:4790/execute');
+  assert.equal(manifestForTier(template, MAC_TIERS.standard).capabilities[0].executor.health_url, 'http://127.0.0.1:4790/ready?implementation=qwen3.8b.local');
+  assert.deepEqual(chat.input_schema, template.capabilities.find(entry => entry.capability === 'ai.chat').input_schema);
+  assert.doesNotThrow(() => validateCapabilityManifest(manifest.capabilities));
+});
+
+test('the compact benchmark loads the 4B model, never sends the think key, and only its own receipt admits the model', async t => {
+  const server = await fakeOllama(t, { model: 'qwen3:4b-instruct-2507-q4_K_M' });
+  const receipt = await benchmarkMac({ ollamaUrl: server.url, freeMemory: () => 6 * 1024 ** 3, sampleRss: () => 1024 ** 2, sampleIntervalMs: 10, tier: MAC_TIERS.compact });
+  assert.equal(server.request.model, 'qwen3:4b-instruct-2507-q4_K_M');
+  assert.equal('think' in server.request, false);
+  assert.equal(receipt.implementation, 'qwen3.4b.local');
+  assert.equal(receipt.benchmark_passed, true);
+  const directory = await temporary(t);
+  const config = resolveConfig({ state_root: path.join(directory, 'node'), org_id: ORG, display_name: 'Hitman' }, {}, { home: directory, memoryBytes: 16 * 1024 ** 3 });
+  await prepareInstall(config);
+  await saveBenchmark(config, receipt);
+  const caps = JSON.parse(await fs.readFile(path.join(config.state_root, 'capabilities.json'))).capabilities;
+  assert.deepEqual(caps.map(entry => entry.implementation), ['qwen3.4b.local']);
+  await saveBenchmark(config, { ...receipt, model: 'qwen3:8b' });
+  assert.deepEqual(JSON.parse(await fs.readFile(path.join(config.state_root, 'capabilities.json'))).capabilities, [], 'a receipt for another model admits nothing');
 });

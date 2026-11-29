@@ -63,7 +63,7 @@ const VISION_MODELS = VISION_MODELS_ENV.length
 const THINK_MODELS_ENV = String(process.env.MCCLUSTER_OLLAMA_THINK_MODELS || '').split(',').map(s => s.trim()).filter(Boolean);
 const THINK_MODELS = THINK_MODELS_ENV.length
   ? new Set(THINK_MODELS_ENV)
-  : new Set([MODEL, ...[...MAPPED_MODELS].filter(model => /^qwen3(?:-vl)?:(?!.*instruct)/i.test(model))]);
+  : new Set([MODEL, ...[...MAPPED_MODELS].filter(model => /^qwen3(?:-vl)?:(?!.*instruct)/i.test(model))].filter(model => !/instruct/i.test(model)));
 // GET /api/ps is the engine's own account of what is loaded and whether it sits
 // in VRAM; it is read at most once per window and never costs a generation.
 const EVIDENCE_TTL_MS = Math.max(5_000, Number(process.env.MCCLUSTER_OLLAMA_EVIDENCE_TTL_MS) || 60_000);
@@ -383,7 +383,7 @@ async function readiness({ inference = false } = {}) {
   try {
     const response = await fetch(`${OLLAMA}/api/chat`, {
       method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ model: MODEL, stream: false, think: false, messages: [{ role: 'user', content: 'ok' }], options: { num_predict: 1 } }),
+      body: JSON.stringify({ model: MODEL, stream: false, ...(THINK_MODELS.has(MODEL) ? { think: false } : {}), messages: [{ role: 'user', content: 'ok' }], options: { num_predict: 1 } }),
       signal: AbortSignal.timeout(Number(process.env.MCCLUSTER_OLLAMA_READY_PROBE_TIMEOUT_MS || 20_000)),
     });
     const ok = response.ok;

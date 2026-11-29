@@ -77,13 +77,17 @@ function testForDevice(tests, id) {
   return tests.find((item) => item?.metadata?.device_id === id) || null;
 }
 
+// Owner devices run one of two Mac/PC chat tiers; the device test uses whichever one the device offers.
+export const DEVICE_CHAT_IMPLEMENTATIONS = Object.freeze(['qwen3.8b.local', 'qwen3.4b.local']);
+const DEVICE_TEST_MODELS = new Set(DEVICE_CHAT_IMPLEMENTATIONS.map((implementation) => OWNER_MODELS[implementation]));
+
 export function deviceSummary(node, tests = [], now = Date.now()) {
   const capabilities = Array.isArray(node.capabilities) ? node.capabilities : [];
   const live = Number.isFinite(Date.parse(node.last_seen_at)) && now - Date.parse(node.last_seen_at) < 180_000;
   const modelReady = capabilities.some((entry) => entry.capability === 'ai.chat');
   const test = testForDevice(tests, node.id);
   const completedLease = array(test?.ops_compute_leases).find((lease) => lease.node_id === node.id && lease.status === 'done');
-  const testPassed = test?.status === 'done' && Boolean(completedLease) && test?.metadata?.expected_model === 'qwen3:8b' && test?.output?.model === test.metadata.expected_model && typeof test?.output?.content === 'string' && test.output.content.trim().length > 0;
+  const testPassed = test?.status === 'done' && Boolean(completedLease) && DEVICE_TEST_MODELS.has(test?.metadata?.expected_model) && test?.output?.model === test.metadata.expected_model && typeof test?.output?.content === 'string' && test.output.content.trim().length > 0;
   let state = 'connected';
   let recovery = 'The worker is connected. Start Ollama locally and install the model to make it ready.';
   if (node.state === 'revoked' || node.revoked_at) {
@@ -185,7 +189,7 @@ export function createDeviceService({ restImpl = rest, now = Date.now, secret = 
     const issuedAtMs = now();
     const issuedAt = new Date(issuedAtMs).toISOString();
     const expiresAt = new Date(issuedAtMs + ENROLLMENT_TTL_MS).toISOString();
-    const record = { id, org_id: orgId, issued_by: actor.user_id, display_name: displayName, platform, credential_hash: enrollmentDigest(credential), issued_at: issuedAt, expires_at: expiresAt, allowed_implementations: ['qwen3.8b.local', 'exo.mlx.local'], max_leases: 1 };
+    const record = { id, org_id: orgId, issued_by: actor.user_id, display_name: displayName, platform, credential_hash: enrollmentDigest(credential), issued_at: issuedAt, expires_at: expiresAt, allowed_implementations: ['qwen3.8b.local', 'qwen3.4b.local', 'exo.mlx.local'], max_leases: 1 };
     let row;
     try {
       const result = args.enrollment_id
@@ -231,8 +235,9 @@ export function createDeviceService({ restImpl = rest, now = Date.now, secret = 
     const node = await readNode(orgId, args.node_id);
     const summary = deviceSummary(node, [], now());
     if (!summary.eligible) throw failure(`This device is ${summary.state_label.toLowerCase()}. ${summary.recovery}`, 'DEVICE_NOT_READY', 409);
-    if (!summary.capabilities.some((entry) => entry.capability === 'ai.chat' && entry.implementation === 'qwen3.8b.local')) throw failure('Install qwen3:8b locally before running this test.', 'DEVICE_MODEL_NOT_READY', 409);
-    const result = await rpc('compute_enqueue_task', { p_org_id: orgId, p_capability: 'ai.chat', p_implementation: 'qwen3.8b.local', p_input: { prompt: 'Reply with a short sentence confirming this worker can answer.', temperature: 0, num_predict: 64, num_ctx: 4096, strict_model: true }, p_requirements: { node_id: node.id }, p_priority: 30, p_run_after: null, p_max_attempts: 1, p_metadata: { purpose: 'owner-device-test', device_id: node.id, expected_model: 'qwen3:8b' }, p_idempotency_key: `device-test:${node.id}:${randomUUID()}` });
+    const chat = DEVICE_CHAT_IMPLEMENTATIONS.find((implementation) => summary.capabilities.some((entry) => entry.capability === 'ai.chat' && entry.implementation === implementation));
+    if (!chat) throw failure('Install this device\'s local model (qwen3:8b, or qwen3:4b on a 16 GB Mac) and pass its benchmark before running this test.', 'DEVICE_MODEL_NOT_READY', 409);
+    const result = await rpc('compute_enqueue_task', { p_org_id: orgId, p_capability: 'ai.chat', p_implementation: chat, p_input: { prompt: 'Reply with a short sentence confirming this worker can answer.', temperature: 0, num_predict: 64, num_ctx: 4096, strict_model: true }, p_requirements: { node_id: node.id }, p_priority: 30, p_run_after: null, p_max_attempts: 1, p_metadata: { purpose: 'owner-device-test', device_id: node.id, expected_model: OWNER_MODELS[chat] }, p_idempotency_key: `device-test:${node.id}:${randomUUID()}` });
     if (!result?.task?.id) throw failure('Core did not accept the device test. Refresh and try again.', 'DEVICE_TEST_NOT_QUEUED', 503);
     return { task_id: result.task.id, status: result.task.status || 'queued', node_id: node.id };
   }
@@ -261,7 +266,7 @@ export function constrainScopedHeartbeat(node, { capabilities, maxLeases, labels
   const scope = node.labels?.enrollment_scope;
   if (!scope || typeof scope !== 'object') return { capabilities, maxLeases, labels };
   const allowed = new Set(Array.isArray(scope.implementations) ? scope.implementations : []);
-  return { capabilities: capabilities?.filter((entry) => allowed.has(entry.implementation) && ((entry.capability === 'ai.chat' && entry.implementation === 'qwen3.8b.local') || (entry.capability === 'compute.pair.control' && entry.implementation === 'exo.mlx.local'))).map((entry) => ({ ...entry, max_concurrency: 1 })), maxLeases: 1, labels: { ...(labels || node.labels), enrollment_scope: scope, enrollment_id: node.labels.enrollment_id } };
+  return { capabilities: capabilities?.filter((entry) => allowed.has(entry.implementation) && ((entry.capability === 'ai.chat' && DEVICE_CHAT_IMPLEMENTATIONS.includes(entry.implementation)) || (entry.capability === 'compute.pair.control' && entry.implementation === 'exo.mlx.local'))).map((entry) => ({ ...entry, max_concurrency: 1 })), maxLeases: 1, labels: { ...(labels || node.labels), enrollment_scope: scope, enrollment_id: node.labels.enrollment_id } };
 }
 
 export async function acknowledgePairCleanup(node, body, { restImpl = rest } = {}) {

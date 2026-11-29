@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash, randomUUID } from 'node:crypto';
 import { spawn, execFileSync } from 'node:child_process';
 import { ReadStream, WriteStream } from 'node:tty';
-import { benchmarkMac, localOllamaUrl, ollamaJson, MAC_MODEL, MAC_CONTEXT } from './benchmark.mjs';
+import { benchmarkMac, localOllamaUrl, ollamaJson, MAC_CONTEXT, MAC_TIERS, macTierFor, tierForImplementation } from './benchmark.mjs';
 import { normalizeCluster, readClusterRole, ROLES } from '../src/compute/locality.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -36,7 +36,7 @@ export function parseArgs(argv) {
   if (!['install', 'enroll', 'benchmark', 'status', 'start', 'stop', 'role', 'help'].includes(command)) throw new Error('Unknown command. Use help.');
   const opts = {};
   const names = new Map([['--name', 'display_name'], ['--org-id', 'org_id'], ['--compute-url', 'compute_url'],
-    ['--state-root', 'state_root'], ['--setup-file', 'setup_file'], ['--ca-file', 'ca_file'], ['--set', 'role'], ['--cluster-name', 'cluster_name']]);
+    ['--state-root', 'state_root'], ['--setup-file', 'setup_file'], ['--ca-file', 'ca_file'], ['--set', 'role'], ['--cluster-name', 'cluster_name'], ['--model-tier', 'model_tier']]);
   for (let index = 1; index < argv.length; index++) {
     const flag = argv[index];
     if (flag === '--dry-run') { opts.dry_run = true; continue; }
@@ -54,14 +54,16 @@ export async function readSetupFile(filename) {
   const allowed = new Set(['org_id', 'compute_url', 'enrollment_id', 'display_name', 'platform', 'implementation', 'model', 'context', 'max_leases']);
   if (Object.keys(value).some(key => !allowed.has(key))) throw new Error('Setup files may contain only the nonsecret device setup fields.');
   if (value.platform && !['macos', 'darwin'].includes(value.platform)) throw new Error('This setup is for a different platform.');
-  if (value.model && value.model !== MAC_MODEL || value.implementation && value.implementation !== 'qwen3.8b.local'
+  const tier = value.implementation ? tierForImplementation(value.implementation) : null;
+  if (value.implementation && !tier || value.model && !Object.values(MAC_TIERS).some(item => item.model === value.model)
+    || tier && value.model && value.model !== tier.model
     || value.context != null && value.context !== MAC_CONTEXT || value.max_leases != null && value.max_leases !== 1) {
-    throw new Error('This installer supports qwen3:8b, 4K context and one active job.');
+    throw new Error('This installer supports qwen3:8b or qwen3:4b, 4K context and one active job.');
   }
   return value;
 }
 
-export function resolveConfig(opts = {}, previous = {}, { home = os.homedir(), node = process.execPath } = {}) {
+export function resolveConfig(opts = {}, previous = {}, { home = os.homedir(), node = process.execPath, memoryBytes = os.totalmem() } = {}) {
   const stateRoot = path.resolve(opts.state_root || defaultStateRoot());
   const displayName = opts.display_name ?? previous.display_name ?? 'Studio iMac';
   const orgId = opts.org_id || previous.org_id;
@@ -80,11 +82,30 @@ export function resolveConfig(opts = {}, previous = {}, { home = os.homedir(), n
     ...(opts.ca_file ? { ca_source: path.resolve(opts.ca_file) } : {}), ca_file: caFile,
     enrollment_id: opts.enrollment_id || previous.enrollment_id || null,
     state_root: stateRoot, launch_dir: path.join(home, 'Library', 'LaunchAgents'), node_path: node,
-    model: MAC_MODEL, context: MAC_CONTEXT, max_leases: 1,
+    ...tierConfig(opts.model_tier ? macTierFor(memoryBytes, opts.model_tier) : tierForImplementation(previous.implementation) || macTierFor(memoryBytes)),
+    context: MAC_CONTEXT, max_leases: 1,
     runtime_root: previous.runtime_root || null, enrolled_at: previous.enrolled_at || null };
 }
 
+const tierConfig = tier => ({ model_tier: tier.tier, implementation: tier.implementation, model: tier.model });
+export const configTier = config => tierForImplementation(config.implementation) || MAC_TIERS.standard;
+
+/** The canonical Mac manifest, published for the model tier this Mac actually runs. */
+export function manifestForTier(template, tier) {
+  const healthUrl = value => {
+    if (typeof value !== 'string') return value;
+    const url = new URL(value);
+    if (url.searchParams.has('implementation')) url.searchParams.set('implementation', tier.implementation);
+    return url.toString();
+  };
+  return { ...template, capabilities: template.capabilities.map(entry => entry.capability !== 'ai.chat' ? entry : {
+    ...entry, implementation: tier.implementation, model: tier.model, features: { ...entry.features, model_tier: tier.model_tier, thinking_control: tier.thinking },
+    // The agent checks the adapter for exactly this implementation before advertising it.
+    ...(entry.executor ? { executor: { ...entry.executor, health_url: healthUrl(entry.executor.health_url) } } : {}) }) };
+}
+
 export function runtimeEnv(config) {
+  const tier = configTier(config);
   return {
     PATH: '/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin',
     MCCLUSTER_COMPUTE_URL: config.compute_url, MCCLUSTER_ORG_ID: config.org_id,
@@ -92,8 +113,8 @@ export function runtimeEnv(config) {
     MCCLUSTER_NODE_MANIFEST: path.join(config.state_root, 'capabilities.json'),
     MCCLUSTER_NODE_POLL_MS: '1000', MCCLUSTER_NODE_HEARTBEAT_MS: '30000',
     MCCLUSTER_NODE_ENGINE_PROBE_MS: '15000', MCCLUSTER_NODE_SHUTDOWN_GRACE_MS: '30000',
-    MCCLUSTER_OLLAMA_URL: 'http://127.0.0.1:11434', MCCLUSTER_OLLAMA_MODEL: MAC_MODEL,
-    MCCLUSTER_OLLAMA_IMPLEMENTATIONS: 'qwen3.8b.local=qwen3:8b',
+    MCCLUSTER_OLLAMA_URL: 'http://127.0.0.1:11434', MCCLUSTER_OLLAMA_MODEL: tier.model,
+    MCCLUSTER_OLLAMA_IMPLEMENTATIONS: `${tier.implementation}=${tier.model}`,
     MCCLUSTER_OLLAMA_CONTEXT: String(MAC_CONTEXT), MCCLUSTER_OLLAMA_KEEP_ALIVE: '5m',
     MCCLUSTER_OLLAMA_ON_DEMAND_KEEP_ALIVE: '5m', MCCLUSTER_OLLAMA_WARM_ON_START: 'false',
     MCCLUSTER_OLLAMA_ADAPTER_PORT: '4790', MCCLUSTER_OLLAMA_ADAPTER_MAX_QUEUE: '1',
@@ -199,7 +220,7 @@ export async function prepareInstall(config, { coreRoot = CORE_ROOT, dryRun = fa
   const certificate = caSource ? await readCoordinatorCertificate(caSource) : null;
   const next = { ...rest, runtime_root: path.join(config.state_root, 'runtime', bundle.digest), runtime_digest: bundle.digest,
     ...(certificate ? { ca_file: path.join(config.state_root, 'coordinator-ca.pem') } : {}) };
-  const plan = { device: config.display_name, model: MAC_MODEL, context: MAC_CONTEXT, max_leases: 1,
+  const plan = { device: config.display_name, model: configTier(config).model, model_tier: configTier(config).tier, context: MAC_CONTEXT, max_leases: 1,
     state_root: config.state_root, runtime_digest: bundle.digest, runtime_files: bundle.files.size,
     launch_agents: LABELS, credential_input: 'hidden terminal prompt, then one child stdin pipe',
     coordinator_trust: certificate ? 'loopback staging certificate copied into the private state directory' : 'system public certificate authorities',
@@ -222,7 +243,7 @@ export async function prepareInstall(config, { coreRoot = CORE_ROOT, dryRun = fa
     await noSymlinkPath(log);
     await fs.writeFile(log, '', { mode: 0o600, flag: 'a' }); await fs.chmod(log, 0o600);
   }
-  const manifest = JSON.parse(bundle.files.get('node-manifests/owner-macos-metal.json'));
+  const manifest = manifestForTier(JSON.parse(bundle.files.get('node-manifests/owner-macos-metal.json')), configTier(next));
   // No job can arrive until this installation passes its benchmark.
   await writeJson(path.join(config.state_root, 'capabilities.json'), { ...manifest, capabilities: [] });
   await writeJson(path.join(config.state_root, 'node.config.json'), next);
@@ -311,19 +332,19 @@ export async function saveBenchmark(config, receipt, { coreRoot = CORE_ROOT } = 
   let existing = {};
   try { existing = JSON.parse(await fs.readFile(measurementsFile, 'utf8')); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   if (existing.schema && existing.schema !== 'mccluster-measured-inference/1') throw new Error('Unknown measurement file schema.');
-  await writeJson(measurementsFile, { schema: 'mccluster-measured-inference/1', measurements: { ...existing.measurements, [MAC_MODEL]: receipt } });
+  await writeJson(measurementsFile, { schema: 'mccluster-measured-inference/1', measurements: { ...existing.measurements, [receipt.model]: receipt } });
   await writeJson(path.join(config.state_root, 'macos-benchmark.json'), { schema: 'mccluster-macos-benchmark/1', ...receipt });
-  const template = JSON.parse(await fs.readFile(path.join(coreRoot, 'node-manifests/owner-macos-metal.json'), 'utf8'));
-  await writeJson(path.join(config.state_root, 'capabilities.json'), receipt.benchmark_passed ? template : { ...template, capabilities: [] });
+  const template = manifestForTier(JSON.parse(await fs.readFile(path.join(coreRoot, 'node-manifests/owner-macos-metal.json'), 'utf8')), configTier(config));
+  await writeJson(path.join(config.state_root, 'capabilities.json'), receipt.benchmark_passed && receipt.model === configTier(config).model ? template : { ...template, capabilities: [] });
 }
 
-async function preflightOllama() {
+async function preflightOllama(model) {
   const base = localOllamaUrl();
   let tags;
   try { tags = await ollamaJson(base, '/api/tags'); }
   catch { throw new Error('Open the owner-installed Ollama app on this Mac first. It must listen only on 127.0.0.1:11434.'); }
-  if (!(tags.models || []).some(model => model.name === MAC_MODEL || model.model === MAC_MODEL)) {
-    throw new Error('Install the starting model locally first: ollama pull qwen3:8b. Then repeat this command.');
+  if (!(tags.models || []).some(item => item.name === model || item.model === model)) {
+    throw new Error(`Install this Mac's model locally first: ollama pull ${model}. Then repeat this command.`);
   }
 }
 
@@ -332,17 +353,17 @@ async function status(config) {
   try { receipt = JSON.parse(await fs.readFile(path.join(config.state_root, 'macos-benchmark.json'), 'utf8')); } catch { /* absent */ }
   try { await fs.access(path.join(config.state_root, 'identity.json')); identity = true; } catch { /* absent */ }
   let adapter = false;
-  try { adapter = (await ollamaJson('http://127.0.0.1:4790', '/ready?implementation=qwen3.8b.local')).ready === true; } catch { /* unavailable */ }
+  try { adapter = (await ollamaJson('http://127.0.0.1:4790', `/ready?implementation=${configTier(config).implementation}`)).ready === true; } catch { /* unavailable */ }
   return { installed: Boolean(config.runtime_root), device_identity_present: identity, enrollment_recorded: Boolean(config.enrolled_at),
     cluster: readClusterRole(config.state_root),
-    adapter_ready: adapter, model: MAC_MODEL, context: MAC_CONTEXT, benchmark: receipt,
+    adapter_ready: adapter, model: configTier(config).model, model_tier: configTier(config).tier, context: MAC_CONTEXT, benchmark: receipt,
     note: 'Core Devices is authoritative for connected, paused, revoked and lease status.' };
 }
 
 export async function main(argv = process.argv.slice(2)) {
   const { command, opts } = parseArgs(argv);
   if (command === 'help') {
-    console.log('McCluster Mac worker\n  install --setup-file ./mccluster-device-setup.json [--dry-run]\n  install --name "Studio iMac" --org-id <uuid> --compute-url https://compute.mccluster.org [--dry-run]\n  install ... --compute-url https://localhost:<port> --ca-file <staging certificate.pem>   (isolated staging only)\n  enroll | benchmark | status | start | stop [--state-root <absolute path>]\n  role [--set worker|cluster_host] [--cluster-name "Studio cluster"]\nRequires owner-installed Node 20+, Ollama and qwen3:8b. Credentials are read only by a hidden terminal prompt.');
+    console.log('McCluster Mac worker\n  install --setup-file ./mccluster-device-setup.json [--dry-run]\n  install --name "Studio iMac" --org-id <uuid> --compute-url https://compute.mccluster.org [--dry-run]\n  install ... --compute-url https://localhost:<port> --ca-file <staging certificate.pem>   (isolated staging only)\n  enroll | benchmark | status | start | stop [--state-root <absolute path>]\n  role [--set worker|cluster_host] [--cluster-name "Studio cluster"]\n  install ... [--model-tier standard|compact]   (default: standard at 24 GB or more, compact below)\nRequires owner-installed Node 20+, Ollama and qwen3:8b. Credentials are read only by a hidden terminal prompt.');
     return;
   }
   if (opts.ca_file && command !== 'install') throw new Error('A staging coordinator CA is set only by install.');
@@ -368,7 +389,7 @@ export async function main(argv = process.argv.slice(2)) {
     launch(config, 'adapter', 'start'); launch(config, 'agent', 'start'); console.log('Background worker started. Check Devices for its signed heartbeat.'); return;
   }
   if (command === 'install') {
-    await preflightOllama();
+    await preflightOllama(configTier(config).model);
     if (previous.runtime_root) { launch(config, 'agent', 'stop'); launch(config, 'adapter', 'stop'); }
     config = (await prepareInstall(config)).config;
   } else if (!config.runtime_root) throw new Error('Install this worker first.');
@@ -382,11 +403,11 @@ export async function main(argv = process.argv.slice(2)) {
   if (command === 'install' || command === 'benchmark') {
     // Pause claims locally while the owner explicitly benchmarks. This does not cancel a Core job silently.
     if (command === 'benchmark') { launch(config, 'agent', 'stop'); launch(config, 'adapter', 'stop'); }
-    console.log('Benchmarking qwen3:8b at 4K context. The worker will accept jobs only if the benchmark passes.');
+    console.log(`Benchmarking ${configTier(config).model} at 4K context. The worker will accept jobs only if the benchmark passes.`);
     let receipt;
-    try { receipt = await benchmarkMac(); }
+    try { receipt = await benchmarkMac({ tier: configTier(config) }); }
     catch (error) {
-      const template = JSON.parse(await fs.readFile(path.join(CORE_ROOT, 'node-manifests/owner-macos-metal.json'), 'utf8'));
+      const template = manifestForTier(JSON.parse(await fs.readFile(path.join(CORE_ROOT, 'node-manifests/owner-macos-metal.json'), 'utf8')), configTier(config));
       await writeJson(path.join(config.state_root, 'capabilities.json'), { ...template, capabilities: [] });
       throw error;
     }
