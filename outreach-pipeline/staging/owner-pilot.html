@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>McCluster | Outreach Control Proof</title><script type="module" src="/ui.js"></script></head>
+<body><main>
+<h1>Outreach Control Room</h1><p>Local staging proof. Fictional contacts only. Real email and worker routing are disabled.</p>
+<form id="settings">
+<h2>Campaign</h2>
+<p>Source: verified fixture pages</p>
+<p><label>Preferred worker <select name="preferredNode"><option value="shiloh">Shiloh</option><option value="ovh">OVH</option></select></label></p>
+<p><label>Fallback <select name="fallback"><option value="none">Wait for preferred worker</option><option value="ovh">Allow OVH</option></select></label></p>
+<p><label>Drafts per run <input type="number" name="maxDrafts" min="1" max="3" value="1" required></label></p>
+<p><label><input type="checkbox" name="paused"> Pause campaign</label></p>
+<button>Save campaign settings</button>
+</form>
+<form id="research"><h2>Research run</h2>
+<p><label>Simulate Shiloh capacity <select name="shiloh"><option>ready</option><option>busy</option><option>offline</option></select></label></p>
+<button>Run mock research</button><p id="job"></p></form>
+<p id="notice" role="status"></p>
+<h2>Drafts and provenance</h2><div id="drafts"></div>
+<h2>Outbox and replies</h2><div id="outbox"></div>
+<h2>Audit</h2><ol id="events"></ol>
+</main></body></html>
