@@ -2,6 +2,8 @@
 
 > This is the human-readable map. The exhaustive file list is `BUILDING-FILE-INDEX.json`.
 
+[Owner-reviewed HQ interior concept boards and Blender asset map](references/hq-interior-concept-v2/README.md) (F1–F7; visual and prop-placement reference only).
+
 ## 0. Mandatory context
 
 - `AGENTS.md` — local agent contract.
@@ -364,6 +366,7 @@ MDF rack 01 in B1 (42U EIA-310, mirrors `B1-TELECOM-RACKS-01-I001`) and a generi
 
 ## v3 interiors, brand slots and model consistency (2026-11-03)
 
+- `production/hq-interior-v2/` — HQ Interior Rebuild v2: editable Blender set `EU_HQ_Interiors_v2.blend` for Floors 1–7 built from the approved HQ Interior Concept v2 pack on the Core V2 shell; builder, instanced kit, layout, v2.1 merge with the existing v3 interior layer and device layer (`hq_interior_v2_merge.py`), flagship workstation, vendor monitor and building-electronics upfit (`eu_hq_devices.py`, `eu_hq_electronics.py`, `device-vendor-register-v1.json`; sandbox connection records only), fresh-process verifier (86/86), asset inventory keyed to the overlay tags, review renders and device studio sheets. Read its `README.md` (inferred placements and deviations listed there).
 - `production/interiors/furniture-catalog-v3.json` — shared furniture types with real dimensions.
 - `production/interiors/eu_furniture_kit.py` — catalog → instanced meshes for every floor builder.
 - `production/interiors/audit_interior_consistency.py` — model-consistency audit (CI + deploy); report `production/generated/equity-uprise-interior-consistency-report.json`.
@@ -417,3 +420,8 @@ ownership, commissioned device or live connection is asserted. The ASUS ET900N
 reference covers its published main body only; installed height including
 unsized projecting handles/feet is unverified. L7 stays an open roof and its
 closed ProArt laptop remains a portable prospect with no permanent station.
+
+## HQ module / training / cohort integration
+
+- [Pre-work, station map and first vertical slice](HQ-MODULE-TRAINING-COHORT-MAP.md)
+- Machine-readable proposal: production/hq-module-training-map-v1.json.

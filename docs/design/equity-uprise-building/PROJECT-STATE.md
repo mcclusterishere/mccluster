@@ -17,6 +17,69 @@ class; the owner-approved eight-level lab partner map lists candidates only. Cen
 census GLB beside the fabric (publishing ceiling). Next: componentize the new archetypes (placeholder today), map the
 47 A+ V15 objectives to building labs, then sandbox behaviours. Read `ELECTRONICS-IT-INFRASTRUCTURE-SPEC.md` → Step 4D.
 
+## HQ interior rebuild v2 (Floors 1–7) — Blender set — 2026-11-28 — BUILT AND MACHINE-VERIFIED, owner visual approval open
+
+**v2.1 (same day): merged with the existing furnished floors.** The first v2 build had dropped the whole v3 interior
+layer (286 catalog-sized pieces with stable IDs, including the named staff desks), about 100 other builder objects
+(room displays, gallery/archive frames) and never loaded the device layer. `production/hq-interior-v2/hq_interior_v2_merge.py`
+now keeps that layer and reconciles it with the pack piece by piece: **219 of 286 v3 pieces kept** and restyled with
+the board palettes, 67 superseded by the approved anchors that re-make them (each with a recorded reason), 31 builder
+objects restored, 83 board-dressing rows dropped as redundant, **79 of 86 F1–F6 devices kept** on their bound supports,
+existing pieces moved off room doors and walls (5) or relocated as a group (the three F6 preparation desks). Re-made tables keep their existing seating (F2 eight forum armchairs, F3 six
+exchange chairs, F5 eight policy chairs, F6 six executive chairs). A fresh-process verification passes **81/81** (the
+original 61 plus routes that count furniture, piece-to-piece overlap by real vertex hulls, device supports, and
+per-floor accounting of the existing layer). The F6 preparation desks displaced by Matthew's suite now sit next to
+Helen's office along the east wall, with their chairs and devices (owner decision). Open: staff named both at an
+anchor and at their existing desk. 131 kept pieces then had their meshes
+upgraded in place to the board kit (same IDs, positions and catalog footprints). Read the folder README's v2.1 section.
+
+A new, separate editable Blender file, `production/hq-interior-v2/EU_HQ_Interiors_v2.blend` (Blender 4.2 LTS format),
+rebuilds the Floor 1–7 interiors on the unchanged Core V2 shell from the approved HQ Interior Concept v2 pack
+(seven GPT Image boards, seven north-up overlays, `asset-map.csv` with 52 anchors, `place-asset-proxies.py`; reference
+branch `docs/equity-uprise-hq-interior-concepts`, draft PR #871). The shell is the official builders' geometry, copied
+with new finishes; the canonical chassis, B1 and the official F1–F7 "before" models are imported unchanged and excluded.
+Boards drive furniture, materials, equipment, lighting and mood only. B1 stays the crew hub (existing model, unchanged).
+F6 has one suspended Halo Globe (no plinth) and the PRIM2 screen as separate interactive objects with named interaction
+anchors, Matthew McCluster's executive suite as story staging beside them, and the only McCluster office brand slot
+(empty; no artwork drawn). Repeated assets are instanced (67 kit masters, 343 instances).
+
+A fresh-process verification passes **61/61**: reopen and assets, collection structure, 52/52 anchors (two documented
+L7 deviations: 7.4 moved out of `F7-MECH-UNIT-01`; 7.5 realised by the existing `F7-MECH-UNIT-02`), Core V2 shaft/stair
+lines and FFEs on every floor, identical passenger door through the F6 arrival, overlay rooms closed by the shell,
+36 in routes plus door-threshold access to every anchor, no furniture/wall intersections, Halo/PRIM2/brand-slot rules.
+Review renders (plan, eye level, board-matching, F1/F6 before/after) are in `production/hq-interior-v2/renders/`.
+
+Built in the cloud session's Linux container with the Blender 4.2.0 module because Prime was not connected; no file on
+Prime was read or written. Open: owner visual approval on Prime, McCluster office artwork for the F6 slot, and the Halo
+underside at 6.0 ft AFF (canonical envelope) below normal headroom. No geometry authority, floor program, capability,
+website, Worker or database changed. Read `production/hq-interior-v2/README.md`.
+
+### Update 2026-11-28 (owner directions): Halo showcase and flagship electronics upfit (monitors and building electronics done)
+
+In `production/hq-interior-v2/` only (no live website, Worker or database change):
+
+- **Halo Globe.** Enlarged 1.66× as the room's showcase piece. It is now r 3.735 ft, centred 9.0 ft AFF and hung from
+  the 13.0 ft deck. It has a NASA Blue Marble Earth; Cesium ion imagery is not baked, per its terms.
+- **Workstations.** The 29 F1–F6 workstations are upfitted to their floor's flagship. Each is a high-fidelity
+  exterior plus a cutaway of the top published configuration, sourced in `device-flagship-configs-v1.json`.
+- **Status (earlier the same day).** Verifier 81/81. Monitors and the rest of the device layer are next, and monitors need an owner choice.
+- **Monitors.** 50 of 54 F1–F6 monitors are now their floor's flagship display (Dell UltraSharp 52, EIZO CG3100X on
+  F2/F3, Apple Studio Display XDR, HP Z27k G3, ASUS ProArt PA27UCX-K) at datasheet envelopes; 4 lost their supports in
+  v2.1; B1 unchanged. Picks are this build's proposal for owner review.
+- **Building electronics.** 619 of 625 registered F1–L7 non-computer devices are placed as vendor masters on real
+  surfaces, each carrying its sandbox connection record (port, switch, PoE, VLAN, circuit, bus or wireless link), plus
+  an APC AR3100 IDF rack with vendor gear on F1–F6 and Sentrol 1078 contacts at the L7 headhouse doors (set only,
+  `proposed_not_registered`). Six are unplaced with reasons (L7 open-roof access point and decoder, F2 AV cameras).
+- **Status.** Verifier 86/86. Studio sheets, every floor and eight electronics close-ups re-rendered. Prime rebuild
+  skipped (Prime offline). Open: monitor picks, F1–F6 reader doors (the readers stand in open floor), L7 and F2
+  mounting, F6 preparation-desk placement (kept as built), plus the earlier items.
+
+## Owner-reviewed HQ interior concepts — 2026-11-28
+
+Matthew reviewed and requested preserving seven GPT Image interior reference boards for F1–F7. The [interior concept pack](references/hq-interior-concept-v2/README.md) contains the exact PNGs, seven editable placement overlays, 52 proposed furnishing/equipment anchors, and a Blender wire-proxy placement script. The PNGs are a visual direction only; retain the existing Core V2 shell, vertical circulation, site/discharge authority and plan dimensions. Use the v2 plan for the suspended F6 Halo; the image pedestal is not approved geometry. F7 remains an open roof.
+
+Next: rebuild the interiors in a duplicate of the assembled editable Blender source. Reconcile history, current floor plans, inventory and existing furnishings before replacing anything. This reference upload does not finish, replace or redeploy any 3D scene.
+
 ## Production release evidence source coverage — 2026-11-20
 
 Classified the November 20 production schema snapshot as documentation support,
@@ -376,7 +439,7 @@ Required references:
 
 - detailed real 3D floor active at **FFE +54 ft**;
 - **431 meshes**;
-- **80/80 inventory records** represented;
+- **81/81 inventory records** represented;
 - **22/22 checks passing**;
 - Policy Lab, RESEARCH / EVIDENCE / RECORD wall, Evidence + Proof Archive, Source Review, Publication / Submission Review and Research / Publication Navigator;
 - visual-completeness gate and true isolation active;
@@ -1373,3 +1436,7 @@ Owner, 2026-11-03: every screen in the building opens a whole page on your phone
 - Authority: `SCREENS-AND-SCREEN-APPS-SPEC.md`. The registry is derived data and not geometry authority; placement sources are recorded per screen.
 
 **NEXT:** wire `enter.mjs` into the canonical viewer's Room Mode and the PRIM3 game adapter; owner visual review of the apps on a phone.
+
+## HQ module and cohort integration pre-work
+
+A checked planning map now reuses canonical room, screen and sandbox-scenario references. No station or cohort has been activated. F4 consented recording is the proposed first end-to-end slice; permission enforcement, persistence and both user entry points remain to be implemented and verified.
