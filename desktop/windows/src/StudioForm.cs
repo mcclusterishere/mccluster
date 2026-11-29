@@ -31,6 +31,9 @@ namespace McClusterDesktop
         private CoreWebView2Environment environment;
         private CancellationTokenSource running;
         private string runningId, runningStage;
+        // Core production jobs (StudioCore): previews already checked against the sha256 the worker reported
+        // (job id -> file), the only files /core-preview/ serves.
+        private readonly Dictionary<string, string> corePreviews = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
         internal StudioForm(JobStore jobs)
         {
@@ -129,6 +132,13 @@ namespace McClusterDesktop
                 {
                     string file = store.Media(parts[2], parts[3]);
                     if (File.Exists(file)) { MediaFile(e, file); return; }
+                }
+                // /core-preview/<job id>: a Core job's preview, only once it was verified for that job
+                if (parts.Length == 3 && parts[1] == "core-preview" && StudioCore.IsJobId(parts[2]))
+                {
+                    string verified;
+                    lock (corePreviews) corePreviews.TryGetValue(parts[2], out verified);
+                    if (verified != null && File.Exists(verified)) { MediaFile(e, verified); return; }
                 }
                 e.Response = environment.CreateWebResourceResponse(null, 404, "Not Found", "Content-Type: text/plain");
             }
@@ -287,6 +297,26 @@ namespace McClusterDesktop
                         jobs.Log("studio_production_opened", "file", Path.GetFileName(file));
                         return true;
                     }
+                case "coreStatus": return await Task.Run(delegate { return CoreStatus(); });
+                case "coreSubmit": return await Task.Run(delegate { return CoreSubmit(args); });
+                case "coreRetake": return await Task.Run(delegate { return CoreRetake(args); });
+                case "coreJob": return await Task.Run(delegate { return CoreJob(Json.Str(args, "job")); });
+                case "coreCancel":
+                    {
+                        string job = CoreJobArg(args);
+                        return await Task.Run(delegate { return StudioCore.Request(CoreProfile(), "POST", "/v1/production/tools/core.production.job.cancel", new Dictionary<string, object> { { "job_id", job }, { "reason", "canceled in Creator Suite" } }, 15000); });
+                    }
+                case "coreOpen":
+                case "coreReveal":
+                    {
+                        string job = CoreJobArg(args), file;
+                        lock (corePreviews) corePreviews.TryGetValue(job, out file);
+                        if (file == null || !File.Exists(file)) throw new FileNotFoundException("That job has no verified preview on this PC yet.");
+                        if (op == "coreOpen") Process.Start(new ProcessStartInfo(file) { UseShellExecute = true });
+                        else Process.Start(new ProcessStartInfo("explorer.exe", "/select," + Contribution.QuoteArg(file)) { UseShellExecute = false });
+                        jobs.Log("studio_core_preview_opened", "job", job);
+                        return true;
+                    }
                 case "openRoom":
                     if (!StudioProductions.RoomRunning())
                         throw new InvalidOperationException("The Ultimate Studio room is not running. Start it on this PC with room_server.py (see studio/production/ultimate/README.md).");
@@ -295,6 +325,104 @@ namespace McClusterDesktop
                 default:
                     throw new ArgumentException("Unknown request.");
             }
+        }
+
+        private StudioCore.Profile CoreProfile()
+        {
+            string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            return StudioCore.Load(StudioCore.RunDir(local, Path.GetTempPath()));
+        }
+
+        private string CoreLedger() { return Path.Combine(jobs.Root, "studio-core-jobs.json"); }
+
+        private static string CoreJobArg(Dictionary<string, object> args)
+        {
+            string job = Json.Str(args, "job");
+            if (!StudioCore.IsJobId(job)) throw new ArgumentException("Unknown job.");
+            return job;
+        }
+
+        private static Dictionary<string, object> CoreFailure(StudioCore.CoreError ex)
+        {
+            string state = ex.Status == 401 || ex.Status == 403 ? "denied" : ex.Status == 0 ? "offline" : "error";
+            return new Dictionary<string, object> { { "state", state }, { "error", ex.Message }, { "status", (double)ex.Status } };
+        }
+
+        // Connection, the project Core knows (shots, approved sequences) and the jobs submitted from here.
+        private object CoreStatus()
+        {
+            StudioCore.Profile p = CoreProfile();
+            var result = new Dictionary<string, object> { { "profile", p.Name }, { "run_dir", p.RunDir }, { "api", p.Api }, { "client", StudioCore.Client } };
+            if (!p.Ready) { result["state"] = "offline"; result["error"] = p.Error; result["jobs"] = new List<object>(); return result; }
+            result["jobs"] = StudioCore.Ledger(CoreLedger(), p);
+            try
+            {
+                result["project"] = StudioCore.Request(p, "POST", "/v1/production/tools/core.production.project.get", new Dictionary<string, object> { { "project_id", p.Project } }, 10000);
+                result["state"] = "connected";
+            }
+            catch (StudioCore.CoreError ex) { foreach (var kv in CoreFailure(ex)) result[kv.Key] = kv.Value; }
+            return result;
+        }
+
+        private object CoreSubmit(Dictionary<string, object> args)
+        {
+            StudioCore.Profile p = CoreProfile();
+            object project = StudioCore.Request(p, "POST", "/v1/production/tools/core.production.project.get", new Dictionary<string, object> { { "project_id", p.Project } }, 10000);
+            var manifest = StudioCore.SequenceManifest(project, Json.Str(args, "shot"), Json.Str(args, "asset"), (int)Json.Num(args, "width"), (int)Json.Num(args, "height"), Json.Str(args, "note"));
+            object result = StudioCore.Request(p, "POST", "/v1/production/tools/core.production.render.submit", new Dictionary<string, object> { { "manifest", manifest } }, 20000);
+            CoreRemember(p, Json.Get(result, "job"), null);
+            return result;
+        }
+
+        private object CoreRetake(Dictionary<string, object> args)
+        {
+            string job = CoreJobArg(args);
+            string note = StudioCore.Clip(Json.Str(args, "note"), 400);
+            if (string.IsNullOrEmpty(note)) throw new ArgumentException("Say what changes in this retake.");
+            StudioCore.Profile p = CoreProfile();
+            object result = StudioCore.Request(p, "POST", "/v1/production/tools/core.production.render.submit",
+                new Dictionary<string, object> { { "retake_of", job }, { "changes", new Dictionary<string, object> { { "note", note } } } }, 20000);
+            CoreRemember(p, Json.Get(result, "job"), job);
+            return result;
+        }
+
+        private void CoreRemember(StudioCore.Profile p, object job, string retakeOf)
+        {
+            string id = Json.Str(job, "id");
+            if (!StudioCore.IsJobId(id)) return;
+            StudioCore.Remember(CoreLedger(), p, new Dictionary<string, object>
+            {
+                { "id", id }, { "project_id", Json.Str(job, "project_id") }, { "shot_id", Json.Str(job, "shot_id") }, { "take", Json.Get(job, "take") },
+                { "retake_of", retakeOf }, { "submitted_at", DateTime.UtcNow.ToString("o", CultureInfo.InvariantCulture) },
+            });
+            jobs.Log("studio_core_submitted", "job", id);
+        }
+
+        private object CoreJob(string jobId)
+        {
+            if (!StudioCore.IsJobId(jobId)) throw new ArgumentException("Unknown job.");
+            StudioCore.Profile p = CoreProfile();
+            object read;
+            try { read = StudioCore.Request(p, "GET", "/v1/production/jobs/" + jobId, null, 10000); }
+            catch (StudioCore.CoreError ex) { return CoreFailure(ex); }
+            object job = Json.Get(read, "job") ?? read;
+            var result = new Dictionary<string, object> { { "state", "connected" }, { "job", job } };
+            string root = StudioProductions.Root();
+            if (Json.Str(job, "status") == "succeeded")
+            {
+                string file;
+                lock (corePreviews) corePreviews.TryGetValue(jobId, out file);
+                if (file == null)
+                {
+                    file = StudioCore.VerifiedPreview(job, root);
+                    if (file != null) lock (corePreviews) corePreviews[jobId] = file;
+                }
+                result["preview_url"] = file == null ? null : "/core-preview/" + jobId;
+                result["preview_path"] = file;
+                if (file == null) result["preview_error"] = "The preview on this PC is missing or is not the file the worker reported.";
+            }
+            result["logs"] = StudioCore.Logs(root, Json.Str(job, "project_id"), jobId, 6000);
+            return result;
         }
 
         private void Busy()

@@ -195,6 +195,243 @@
     list.appendChild(grid);
     mainNode.appendChild(list);
     mainNode.appendChild(productionsCard());
+    mainNode.appendChild(coreCard());
+  }
+
+  // ------------------------------------------------------------------ Core production jobs
+  // A shot rendered by McCluster Core's production pipeline on an owned worker (today the loopback staging on this
+  // PC). The app holds the connection and the token; this page sends named requests and shows what Core reports.
+
+  var CORE_TERMINAL = { succeeded: 1, failed: 1, canceled: 1 };
+  var CORE_SIZES = [["720x1280", "720 × 1280"], ["1080x1920", "1080 × 1920"]];
+  var C = { status: null, jobs: {}, open: null, timer: null, node: null };
+
+  function coreCard() {
+    var card = el("section", { class: "card core", "aria-labelledby": "core-h" });
+    C.node = card;
+    paintCore();
+    refreshCore();
+    return card;
+  }
+
+  function refreshCore() {
+    return rpc("coreStatus").then(function (s) {
+      C.status = s;
+      (s.jobs || []).forEach(function (r) { if (!C.jobs[r.id]) C.jobs[r.id] = { row: r, data: null }; });
+      if (!C.open && s.jobs && s.jobs.length) C.open = s.jobs[0].id;
+      paintCore();
+      pollCore();
+    }).catch(function (e) { C.status = { state: "offline", error: e.message }; paintCore(); });
+  }
+
+  function corePoll(id) {
+    return rpc("coreJob", { job: id }).then(function (r) {
+      var j = C.jobs[id] || (C.jobs[id] = { row: { id: id }, data: null });
+      if (r.state !== "connected") { j.error = r.error; j.state = r.state; } else { j.data = r; j.error = null; j.state = "connected"; }
+      return j;
+    });
+  }
+
+  // Poll every job that is not finished (and the open one once), every 2 s, while the home view shows the card.
+  function pollCore() {
+    clearTimeout(C.timer);
+    if (!C.node || !document.body.contains(C.node)) return;
+    var ids = Object.keys(C.jobs).filter(function (id) {
+      var d = C.jobs[id].data;
+      return !d || !CORE_TERMINAL[d.job.status] || (id === C.open && !C.jobs[id].polledDone);
+    });
+    if (!ids.length) return;
+    Promise.all(ids.map(function (id) {
+      return corePoll(id).then(function (j) { if (j.data && CORE_TERMINAL[j.data.job.status]) j.polledDone = true; }).catch(function () {});
+    })).then(function () { paintCore(); C.timer = setTimeout(pollCore, 2000); });
+  }
+
+  function coreBadge(status) {
+    var cls = status === "succeeded" ? "done" : status === "failed" || status === "canceled" ? "failed" : "running";
+    var label = { queued: "Queued", running: "Rendering", cancel_requested: "Stopping", succeeded: "Done", failed: "Failed", canceled: "Canceled" }[status] || status || "…";
+    return el("span", { class: "badge " + cls }, label);
+  }
+
+  function paintCore() {
+    var card = C.node;
+    if (!card) return;
+    var s = C.status;
+    var focused = document.activeElement && card.contains(document.activeElement) ? document.activeElement.getAttribute("data-k") : null;
+    var keep = card.querySelector("video.core-video");
+    // A repaint keeps what was typed or chosen (polling repaints every 2 s).
+    var typed = {};
+    Array.prototype.forEach.call(card.querySelectorAll("input[data-k], select[data-k]"), function (n) { typed[n.getAttribute("data-k") + "|" + (n.id || "")] = n.value; });
+    C.typed = typed;
+    card.textContent = "";
+    var state = s ? s.state : "checking";
+    var chipText = { connected: "Core staging · connected", offline: "Core offline", denied: "Core refused this account", error: "Core error", checking: "Checking Core…" }[state] || state;
+    card.appendChild(el("div", { class: "core-head" },
+      el("h2", { id: "core-h" }, "Render on Core"),
+      el("span", { class: "chip " + (state === "connected" ? "ok" : state === "checking" ? "" : "bad") }, el("i"), chipText)));
+    if (!s || state !== "connected") {
+      card.appendChild(el("p", { class: "core-note" }, s && s.error ? s.error : "Looking for McCluster Core on this PC…"));
+      if (state === "offline") card.appendChild(el("p", { class: "core-note muted" }, "Start the production staging and its worker (docs/control-plane/PRODUCTION-PIPELINE.md → Production staging), then check again."));
+      if (state === "denied") card.appendChild(el("p", { class: "core-note muted" }, "Only the production's owner or an editor can render. Nothing was sent."));
+      card.appendChild(el("div", { class: "row" }, el("button", { class: "btn small", "data-k": "retry", onclick: function () { C.status = null; paintCore(); refreshCore(); } }, "Check again")));
+      restoreFocus(card, focused);
+      return;
+    }
+    card.appendChild(coreForm(s));
+    card.appendChild(coreJobs(keep));
+    restoreFocus(card, focused);
+  }
+
+  function restoreFocus(card, key) {
+    var typed = C.typed || {};
+    ["shot", "seq", "size", "note"].concat(Object.keys(typed).map(function (k) { return k.split("|")[0]; })).forEach(function (k) {
+      Array.prototype.forEach.call(card.querySelectorAll('[data-k="' + k + '"]'), function (n) {
+        var v = typed[k + "|" + (n.id || "")];
+        if (v === undefined || n.value === v) return;
+        n.value = v;
+        if (n.tagName === "SELECT") n.dispatchEvent(new Event("change"));
+      });
+    });
+    if (!key) return;
+    var n = card.querySelector('[data-k="' + key + '"]');
+    if (n) n.focus();
+  }
+
+  function approvedSequences(project) {
+    var out = [];
+    ((project && project.assets) || []).forEach(function (a) {
+      if (a.kind === "unreal_sequence" && a.approved && a.sequence && a.sequence.unreal_project_id) out.push(a);
+    });
+    return out;
+  }
+
+  function coreForm(s) {
+    var project = s.project || {};
+    var seqs = approvedSequences(project);
+    var shots = (project.shots || []).filter(function (sh) { return seqs.some(function (a) { return (a.sequence.shot_ids || []).indexOf(sh.shot_id) >= 0; }); });
+    var wrap = el("div", { class: "core-form" });
+    var title = (project.project && project.project.title) || (project.project && project.project.id) || "";
+    wrap.appendChild(el("p", { class: "core-note muted" }, title + " · " + (project.role ? project.role : "") + " · " + s.api));
+    if (!shots.length) {
+      wrap.appendChild(el("p", { class: "empty" }, "Core lists no shot with an approved Unreal sequence in this production. Nothing can be rendered here yet."));
+      return wrap;
+    }
+    var shotSel = el("select", { "data-k": "shot", id: "core-shot" }, shots.map(function (sh) { return option(sh.shot_id, sh.shot_id + " · " + sh.fps + " fps"); }));
+    var seqSel = el("select", { "data-k": "seq", id: "core-seq" });
+    var sizeSel = el("select", { "data-k": "size", id: "core-size" }, CORE_SIZES.map(function (z) { return option(z[0], z[1]); }));
+    var note = el("input", { class: "input", "data-k": "note", id: "core-note", maxlength: "400", placeholder: "Note for this render (optional)" });
+    var frames = el("p", { class: "core-note muted" });
+    function fill() {
+      seqSel.textContent = "";
+      seqs.filter(function (a) { return a.sequence.shot_ids.indexOf(shotSel.value) >= 0; }).forEach(function (a) { seqSel.appendChild(option(a.asset_id, (a.label || a.asset_id))); });
+      var a = seqs.filter(function (x) { return x.asset_id === seqSel.value; })[0];
+      frames.textContent = a ? "Unreal project " + a.sequence.unreal_project_id + " · frames " + a.sequence.frame_start + "–" + a.sequence.frame_end + " (" + (a.sequence.frame_end - a.sequence.frame_start + 1) + ")" : "";
+    }
+    shotSel.addEventListener("change", fill);
+    seqSel.addEventListener("change", fill);
+    fill();
+    var renderBtn = el("button", { class: "btn primary", "data-k": "render", onclick: function () {
+      var wh = sizeSel.value.split("x");
+      renderBtn.disabled = true;
+      rpc("coreSubmit", { shot: shotSel.value, asset: seqSel.value, width: Number(wh[0]), height: Number(wh[1]), note: note.value }).then(function (r) {
+        var job = r && r.job;
+        if (!job) throw new Error("Core did not return a job.");
+        C.jobs[job.id] = { row: { id: job.id, shot_id: job.shot_id, take: job.take }, data: null };
+        C.open = job.id;
+        toast(r.replayed ? "Core already has this exact render: showing it." : "Queued " + job.shot_id + " take " + job.take + " on Core.");
+        return refreshCore();
+      }).catch(fail).then(function () { renderBtn.disabled = false; });
+    } }, "Render shot");
+    wrap.appendChild(el("div", { class: "core-fields" },
+      el("label", { class: "field", for: "core-shot" }, el("span", null, "Shot"), shotSel),
+      el("label", { class: "field", for: "core-seq" }, el("span", null, "Approved Unreal sequence"), seqSel),
+      el("label", { class: "field", for: "core-size" }, el("span", null, "Resolution"), sizeSel),
+      el("label", { class: "field wide", for: "core-note" }, el("span", null, "Note"), note)));
+    wrap.appendChild(frames);
+    wrap.appendChild(el("div", { class: "row" }, renderBtn, el("span", { class: "muted small-note" }, "Engine: Unreal, on the worker Core assigns. No Blender fallback.")));
+    return wrap;
+  }
+
+  function coreJobs(keepVideo) {
+    var ids = Object.keys(C.jobs);
+    var box = el("div", { class: "core-jobs" });
+    if (!ids.length) { box.appendChild(el("p", { class: "empty" }, "No renders from Creator Suite on this Core yet.")); return box; }
+    var list = el("div", { class: "core-list", role: "list" });
+    ids.sort(function (a, b) { return String((C.jobs[b].row || {}).submitted_at || "").localeCompare(String((C.jobs[a].row || {}).submitted_at || "")); });
+    ids.forEach(function (id) {
+      var j = C.jobs[id], d = j.data && j.data.job, row = j.row || {};
+      var p = d && d.progress;
+      list.appendChild(el("button", { class: "core-item", role: "listitem", "aria-pressed": id === C.open ? "true" : "false", "data-k": "job-" + id, onclick: function () { C.open = id; C.jobs[id].polledDone = false; paintCore(); pollCore(); } },
+        el("span", { class: "core-item-top" }, el("b", null, (d ? d.shot_id : row.shot_id || "shot") + " · take " + (d ? d.take : row.take || "?")), d ? coreBadge(d.status) : el("span", { class: "badge" }, j.error ? "Unreachable" : "…")),
+        el("small", null, id.slice(0, 8) + (row.retake_of || (d && d.retake_of) ? " · retake of " + String(row.retake_of || d.retake_of).slice(0, 8) : "")),
+        p && p.frames_total ? el("span", { class: "bar-track" }, el("span", { class: "bar-fill", style: { width: Math.min(100, Math.round(100 * (p.frames_done || 0) / p.frames_total)) + "%" } })) : null));
+    });
+    box.appendChild(list);
+    if (C.open && C.jobs[C.open]) box.appendChild(coreDetail(C.open, keepVideo));
+    return box;
+  }
+
+  function kv(label, value) { return value === null || value === undefined || value === "" ? null : el("div", { class: "kv" }, el("dt", null, label), el("dd", null, String(value))); }
+
+  function coreDetail(id, keepVideo) {
+    var j = C.jobs[id], r = j.data, d = r && r.job;
+    var panel = el("section", { class: "core-detail", "aria-label": "Render " + id });
+    if (!d) { panel.appendChild(el("p", { class: "core-note" }, j.error || "Reading the job from Core…")); return panel; }
+    var p = d.progress || {};
+    var eng = d.engine_version || {};
+    var dev = d.device || {};
+    var w = d.worker || {};
+    if (d.simulated) panel.appendChild(el("p", { class: "status error" }, "Core marked this render SIMULATED: it did not come from a real engine."));
+    if (r.preview_url) {
+      var v = keepVideo && keepVideo.getAttribute("src") === r.preview_url ? keepVideo : el("video", { class: "core-video", src: r.preview_url, controls: true, playsinline: true, preload: "metadata" });
+      panel.appendChild(el("div", { class: "screen core-screen" }, v));
+      panel.classList.add("has-screen");
+    } else if (d.status === "succeeded") {
+      panel.appendChild(el("p", { class: "status error" }, r.preview_error || "No preview."));
+    } else if (!CORE_TERMINAL[d.status]) {
+      var pct = p.frames_total ? Math.round(100 * (p.frames_done || 0) / p.frames_total) : null;
+      panel.appendChild(el("div", { class: "status" }, el("span", { class: "pulse" }),
+        el("span", null, (d.status === "queued" ? "Waiting for a worker" : (p.step || "Rendering")) + (pct !== null ? " · " + (p.frames_done || 0) + " / " + p.frames_total + " frames (" + pct + "%)" : ""))));
+    }
+    if (d.error) panel.appendChild(el("p", { class: "status error" }, d.error));
+    panel.appendChild(el("dl", { class: "kvs" },
+      kv("Status", d.status), kv("Job", d.id), kv("Engine", eng.name ? eng.name + " " + (eng.version || "") + (eng.changelist ? " (CL " + eng.changelist + ")" : "") : d.engine),
+      kv("Worker", w.node_id ? w.node_id + (w.hostname ? " · " + w.hostname : "") : (d.status === "queued" ? "not claimed yet" : null)),
+      kv("GPU", dev.adapter ? dev.adapter + (dev.rhi ? " · " + dev.rhi : "") : null),
+      kv("Attempts", d.attempts ? d.attempts.used + " of " + d.attempts.max : null),
+      kv("Frames", d.playback ? d.playback.frames + " · " + d.playback.width + "×" + d.playback.height + " · " + d.playback.duration_s + " s" : null),
+      kv("Output folder", d.output_dir), kv("Preview file", r.preview_path),
+      kv("Sequence", d.unreal ? (d.unreal.sequence || "") : null)));
+    var actions = el("div", { class: "row wrap" });
+    if (r.preview_url) {
+      actions.appendChild(el("button", { class: "btn small", "data-k": "open", onclick: function () { rpc("coreOpen", { job: id }).catch(fail); } }, "Open in player"));
+      actions.appendChild(el("button", { class: "btn small", "data-k": "reveal", onclick: function () { rpc("coreReveal", { job: id }).catch(fail); } }, "Show in folder"));
+    }
+    if (!CORE_TERMINAL[d.status] && d.status !== "cancel_requested") {
+      actions.appendChild(el("button", { class: "btn small danger", "data-k": "cancel", onclick: function () {
+        rpc("coreCancel", { job: id }).then(function () { toast("Asked Core to stop this render."); j.polledDone = false; pollCore(); }).catch(fail);
+      } }, "Cancel"));
+    }
+    panel.appendChild(actions);
+    if (d.status === "succeeded" || d.status === "failed") {
+      var change = el("input", { class: "input", "data-k": "retake-note", id: "core-retake-" + id, maxlength: "400", placeholder: "What changes in this retake" });
+      var rt = el("button", { class: "btn small primary", "data-k": "retake", onclick: function () {
+        if (!change.value.trim()) { toast("Say what changes in this retake.", true); change.focus(); return; }
+        rt.disabled = true;
+        rpc("coreRetake", { job: id, note: change.value }).then(function (res) {
+          var job = res && res.job;
+          if (!job) throw new Error("Core did not return a job.");
+          C.jobs[job.id] = { row: { id: job.id, shot_id: job.shot_id, take: job.take, retake_of: id }, data: null };
+          C.open = job.id;
+          toast("Retake queued: " + job.shot_id + " take " + job.take + ".");
+          return refreshCore();
+        }).catch(fail).then(function () { rt.disabled = false; });
+      } }, d.status === "failed" ? "Retry as retake" : "Retake");
+      panel.appendChild(el("div", { class: "core-retake" }, el("label", { class: "field", for: "core-retake-" + id }, el("span", null, "Retake: one change"), change), rt));
+    }
+    (r.logs || []).forEach(function (log) {
+      panel.appendChild(el("details", { class: "core-log" }, el("summary", null, log.name + " · " + Math.round(log.bytes / 1024) + " KB"), el("pre", null, log.tail)));
+    });
+    return panel;
   }
 
   // Ultimate Studio productions: directed episodes from the production tooling, opened from here
