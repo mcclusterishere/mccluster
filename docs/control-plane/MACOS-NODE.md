@@ -207,6 +207,23 @@ enrollment. A sleeping or logged-out Mac will remain offline until its account a
 | Offline after sleep or Wi-Fi change | Restore connectivity and wait for the signed heartbeat; inspect Core's job recovery state |
 | Revoked | Keep the old identity revoked; create a new owner-approved enrollment and separate local state directory |
 
+## Isolated staging coordinator and macOS memory measurement
+
+`install --compute-url https://localhost:<port> --ca-file <certificate.pem>` lets a physical Mac enroll
+with an isolated staging Core running on that same Mac (`scripts/owner-workspace-staging.mjs`), whose
+loopback HTTPS front presents a throwaway self-signed certificate. The option is refused for any
+coordinator other than `localhost`/`127.0.0.1` and accepts only a regular file holding exactly one PEM
+certificate (no keys). The certificate is copied into the private state directory (mode 0600), and the
+LaunchAgents receive it as `NODE_EXTRA_CA_CERTS`. A saved certificate is never applied to a hosted
+coordinator. Production and hosted staging keep using public certificate authorities.
+`desktop/macos` (System → Pair This Mac) drives this path.
+
+The benchmark's headroom check on macOS counts free, file-backed and purgeable pages from
+`/usr/bin/vm_stat` (`free_memory_source: vm_stat_free_file_backed_purgeable`). `os.freemem()` counts
+only never-used pages on macOS, often under 100 MB on a busy Mac, which made the 4 GiB check fail
+regardless of real headroom. An unreadable `vm_stat` fails the check closed. The 4 GiB requirement is
+unchanged.
+
 ## Verification commands and remaining physical checks
 
 `node --test scripts/test/macos-node.test.mjs` verifies the manifest against the real protocol/OVH schemas,

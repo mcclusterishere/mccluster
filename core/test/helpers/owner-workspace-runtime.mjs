@@ -24,7 +24,8 @@ async function listen(server) { server.listen(0, '127.0.0.1'); await once(server
 async function port() { const server = http.createServer(); const value = await listen(server); await new Promise(resolve => server.close(resolve)); return value; }
 
 export async function startOwnerWorkspaceRuntime({ modulePath = process.env.PGLITE_MODULE_PATH, workers = 2, fixtureUsers } = {}) {
-  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'mccluster-owner-fixture-')); fs.chmodSync(temp, 0o700);
+  // macOS links /var to /private/var; worker state refuses symlinked paths, so use the real directory.
+  const temp = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'mccluster-owner-fixture-')); fs.chmodSync(temp, 0o700);
   const children = [], servers = [], logs = [], credentials = [], testWorkers = [];
   const db = await createOwnerWorkspaceDatabase({ modulePath });
   const restFixture = await startOwnerWorkspaceRestFixture(db, { serviceKey: randomBytes(32).toString('hex'), ...(fixtureUsers ? { users: fixtureUsers } : {}) });
@@ -130,6 +131,6 @@ export async function startOwnerWorkspaceRuntime({ modulePath = process.env.PGLI
       env.CORE_COMPUTE_PUBLIC_URL = url.origin; process.env.CORE_COMPUTE_PUBLIC_URL = url.origin;
       await stopChild(broker); broker = spawnService('core/src/tool-broker.mjs'); await ready(broker, 'core_tool_broker_ready');
     }
-    return { db, restFixture, env, edgeEnv, gateway, broker, gatewayUrl: `http://127.0.0.1:${gatewayPort}`, computeUrl: localComputeUrl, deviceService, ownerOptions, mcp, handleCoreMcp, workers: testWorkers, logs, credentials, addWorker, setPublicComputeUrl, close, spawnService, ready, stopChild, ORG, OWNER, MEMBER };
+    return { db, restFixture, env, edgeEnv, gateway, broker, gatewayUrl: `http://127.0.0.1:${gatewayPort}`, computeUrl: localComputeUrl, caFile: certFile, deviceService, ownerOptions, mcp, handleCoreMcp, workers: testWorkers, logs, credentials, addWorker, setPublicComputeUrl, close, spawnService, ready, stopChild, ORG, OWNER, MEMBER };
   } catch (error) { await close(); throw error; }
 }

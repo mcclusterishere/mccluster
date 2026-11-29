@@ -159,7 +159,7 @@ test('runtime read timeout, redirects and oversized state are bounded and fail c
 });
 
 test('opt-in config refuses writable shared files and symlinks', async () => {
-  const folder = await fs.mkdtemp(path.join(os.tmpdir(), 'mccluster-pair-config-'));
+  const folder = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()), 'mccluster-pair-config-'));
   try {
     const filename = path.join(folder, 'pair.json'); await fs.writeFile(filename, JSON.stringify(config()), { mode: 0o600 });
     assert.equal((await readPairConfig(filename)).enabled, true);
@@ -169,7 +169,7 @@ test('opt-in config refuses writable shared files and symlinks', async () => {
 });
 
 async function cleanupFixture() {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'mccluster-pair-cleanup-'));
+  const root = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()), 'mccluster-pair-cleanup-'));
   const identity = generateNodeIdentity();
   const cfg = config(); cfg.local_node_id = identity.nodeId; cfg.members[0].node_id = identity.nodeId;
   await fs.writeFile(path.join(root, 'identity.json'), JSON.stringify(identity), { mode: 0o600 });

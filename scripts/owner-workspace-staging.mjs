@@ -34,7 +34,18 @@ let publicOrigin = null, tunnel = null, closed = false;
 let installingTestWorker = false;
 const allowedTools = new Set(['core.ai.turn.submit', 'core.ai.turn.get', 'core.ai.turn.stop', 'core.compute.devices.list', 'core.compute.enrollment.create', 'core.compute.device.update', 'core.compute.device.test', 'core.compute.pairs.list', 'core.compute.pair.create', 'core.compute.pair.benchmark']);
 const cookieName = 'mccluster_owner_staging';
-const state = () => ({ url: publicOrigin, access_code: accessCode, expires_at: new Date(expiresAt).toISOString(), port: server.address().port, workers: runtime.workers.map(worker => ({ name: worker.name, node_id: worker.nodeId })), evidence: 'Synthetic auth identities and model text; actual Core, SQL, TLS worker enrollment, signatures, leases and streamed progress.' });
+const state = () => ({ url: publicOrigin, access_code: accessCode, expires_at: new Date(expiresAt).toISOString(), port: server.address().port, workers: runtime.workers.map(worker => ({ name: worker.name, node_id: worker.nodeId })), evidence: 'Synthetic auth identities and model text; actual Core, SQL, TLS worker enrollment, signatures, leases and streamed progress.',
+  // Nonsecret facts a physical Mac on this host needs to pair with this isolated Core: its loopback
+  // HTTPS coordinator, the throwaway certificate that coordinator presents, and the reviewed installer.
+  org_id: runtime.ORG, compute_url: runtime.computeUrl, ca_file: runtime.caFile,
+  mac_worker: { node_path: process.execPath, installer: path.join(ROOT, 'core/macos/mccluster-node.mjs') } });
+const RECEIPT_TASK = 'id,status,capability,implementation,requirements,attempts,max_attempts,output,last_error,metadata,created_at,updated_at,ops_compute_leases(id,node_id,status,attempt,started_at,completed_at,last_error)';
+const RECEIPT_NODE = 'id,display_name,key_fingerprint,protocol_version,agent_version,state,enrolled_at,last_seen_at,revoked_at';
+async function serviceRead(table, params) {
+  const response = await fetch(`${runtime.restFixture.url}/rest/v1/${table}?${new URLSearchParams(params)}`, { headers: { apikey: runtime.restFixture.serviceKey, authorization: `Bearer ${runtime.restFixture.serviceKey}` } });
+  if (!response.ok) throw Object.assign(new Error('The isolated database could not read this receipt.'), { status: 502 });
+  return response.json();
+}
 function writeState() { fs.mkdirSync(path.dirname(OUT), { recursive: true, mode: 0o700 }); fs.writeFileSync(OUT, JSON.stringify(state(), null, 2), { mode: 0o600 }); fs.chmodSync(OUT, 0o600); }
 function sameSecret(left, right) { return timingSafeEqual(createHash('sha256').update(String(left || '')).digest(), createHash('sha256').update(String(right || '')).digest()); }
 function send(res, status, value, type = 'application/json', extra = {}) {
@@ -94,6 +105,17 @@ const server = http.createServer(async (req, res) => {
       try { const worker = await runtime.addWorker(input.display_name.trim(), { credential: input.credential }, true); input.credential = ''; writeState(); return send(res, 201, { node_id: worker.nodeId, simulated: true, message: 'Simulated Mac worker installed. Refresh Devices, then run its device test. No physical Mac or GPU was verified.' }); }
       catch { return send(res, 409, { error: 'The simulated worker could not enroll. Create a fresh credential for macOS in Devices and try again.' }); }
       finally { input.credential = ''; installingTestWorker = false; }
+    }
+    const receiptMatch = url.pathname.match(/^\/__staging\/receipts\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/);
+    if (receiptMatch && req.method === 'GET') {
+      // Owner-only, read-only view of Core's own record of one job. Lease tokens and keys are never selected.
+      if (user?.id !== OWNER) return send(res, 403, { error: 'House owner required.' });
+      const [task] = await serviceRead('ops_compute_tasks', { id: `eq.${receiptMatch[1]}`, org_id: `eq.${runtime.ORG}`, select: RECEIPT_TASK });
+      if (!task) return send(res, 404, { error: 'No job with that ID in this staging workspace.' });
+      const nodeIds = [...new Set((task.ops_compute_leases || []).map(lease => lease.node_id).filter(Boolean))];
+      const nodes = nodeIds.length ? await serviceRead('ops_compute_nodes', { id: `in.(${nodeIds.join(',')})`, org_id: `eq.${runtime.ORG}`, select: RECEIPT_NODE }) : [];
+      return send(res, 200, { schema: 'mccluster-staging-job-receipt/1', environment: 'isolated-staging', task, nodes,
+        signature_policy: 'Core accepted each lease start/heartbeat/complete only with a fresh Ed25519 request signature from the listed node key (fingerprint above) and its lease token; it stores the verified outcome, not the raw signature.' });
     }
     if (url.pathname === '/auth/v1/user') return user ? send(res, 200, user) : send(res, 401, { error: 'Fixture session required.' });
     if (url.pathname === '/auth/v1/logout' && req.method === 'POST') return send(res, 200, {});

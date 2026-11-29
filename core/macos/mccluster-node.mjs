@@ -26,12 +26,16 @@ export function computeOrigin(value) {
   return url.origin;
 }
 
+// A coordinator CA override exists only for an isolated staging Core on this Mac's loopback
+// interface. A hosted or production coordinator must present a publicly trusted certificate.
+export const isLoopbackOrigin = origin => ['localhost', '127.0.0.1'].includes(new URL(origin).hostname);
+
 export function parseArgs(argv) {
   const command = argv[0] || 'help';
   if (!['install', 'enroll', 'benchmark', 'status', 'start', 'stop', 'help'].includes(command)) throw new Error('Unknown command. Use help.');
   const opts = {};
   const names = new Map([['--name', 'display_name'], ['--org-id', 'org_id'], ['--compute-url', 'compute_url'],
-    ['--state-root', 'state_root'], ['--setup-file', 'setup_file']]);
+    ['--state-root', 'state_root'], ['--setup-file', 'setup_file'], ['--ca-file', 'ca_file']]);
   for (let index = 1; index < argv.length; index++) {
     const flag = argv[index];
     if (flag === '--dry-run') { opts.dry_run = true; continue; }
@@ -67,7 +71,12 @@ export function resolveConfig(opts = {}, previous = {}, { home = os.homedir(), n
   if (previous.enrolled_at && (previous.org_id !== orgId || previous.compute_url !== computeUrl)) {
     throw new Error('This identity is already bound to another coordinator or workspace. Use a separate state directory for a new enrollment.');
   }
+  if (opts.ca_file && (!isLoopbackOrigin(computeUrl) || !safePath(opts.ca_file))) {
+    throw new Error('A coordinator CA file is accepted only for an isolated staging Core at https://localhost, as an absolute path.');
+  }
+  const caFile = isLoopbackOrigin(computeUrl) ? previous.ca_file || null : null;
   return { schema: CONFIG_SCHEMA, display_name: displayName.trim(), org_id: orgId, compute_url: computeUrl,
+    ...(opts.ca_file ? { ca_source: path.resolve(opts.ca_file) } : {}), ca_file: caFile,
     enrollment_id: opts.enrollment_id || previous.enrollment_id || null,
     state_root: stateRoot, launch_dir: path.join(home, 'Library', 'LaunchAgents'), node_path: node,
     model: MAC_MODEL, context: MAC_CONTEXT, max_leases: 1,
@@ -86,8 +95,20 @@ export function runtimeEnv(config) {
     MCCLUSTER_OLLAMA_IMPLEMENTATIONS: 'qwen3.8b.local=qwen3:8b',
     MCCLUSTER_OLLAMA_CONTEXT: String(MAC_CONTEXT), MCCLUSTER_OLLAMA_KEEP_ALIVE: '5m',
     MCCLUSTER_OLLAMA_ON_DEMAND_KEEP_ALIVE: '5m', MCCLUSTER_OLLAMA_WARM_ON_START: 'false',
-    MCCLUSTER_OLLAMA_ADAPTER_PORT: '4790', MCCLUSTER_OLLAMA_ADAPTER_MAX_QUEUE: '1'
+    MCCLUSTER_OLLAMA_ADAPTER_PORT: '4790', MCCLUSTER_OLLAMA_ADAPTER_MAX_QUEUE: '1',
+    ...(config.ca_file && isLoopbackOrigin(config.compute_url) ? { NODE_EXTRA_CA_CERTS: config.ca_file } : {})
   };
+}
+
+/** Read a staging coordinator's public certificate. Keys, bundles with keys and oversized files are refused. */
+export async function readCoordinatorCertificate(filename) {
+  const stat = await fs.lstat(filename);
+  if (!stat.isFile() || stat.isSymbolicLink() || stat.size > 65_536) throw new Error('The coordinator CA must be a regular PEM file smaller than 64 KB.');
+  const text = await fs.readFile(filename, 'utf8');
+  if (!/^-----BEGIN CERTIFICATE-----\r?\n[A-Za-z0-9+/=\r\n]+-----END CERTIFICATE-----\s*$/.test(text) || /PRIVATE KEY/.test(text)) {
+    throw new Error('The coordinator CA file must contain exactly one PEM certificate and no key.');
+  }
+  return text;
 }
 
 function xml(value) { return String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[character]); }
@@ -173,15 +194,20 @@ export async function runtimeBundle(coreRoot = CORE_ROOT) {
 
 export async function prepareInstall(config, { coreRoot = CORE_ROOT, dryRun = false } = {}) {
   const bundle = await runtimeBundle(coreRoot);
-  const next = { ...config, runtime_root: path.join(config.state_root, 'runtime', bundle.digest), runtime_digest: bundle.digest };
+  const { ca_source: caSource, ...rest } = config;
+  const certificate = caSource ? await readCoordinatorCertificate(caSource) : null;
+  const next = { ...rest, runtime_root: path.join(config.state_root, 'runtime', bundle.digest), runtime_digest: bundle.digest,
+    ...(certificate ? { ca_file: path.join(config.state_root, 'coordinator-ca.pem') } : {}) };
   const plan = { device: config.display_name, model: MAC_MODEL, context: MAC_CONTEXT, max_leases: 1,
     state_root: config.state_root, runtime_digest: bundle.digest, runtime_files: bundle.files.size,
     launch_agents: LABELS, credential_input: 'hidden terminal prompt, then one child stdin pipe',
+    coordinator_trust: certificate ? 'loopback staging certificate copied into the private state directory' : 'system public certificate authorities',
     writes: !dryRun, launches: false, downloads: false };
   if (dryRun) return { config: next, plan };
   await privateDir(config.state_root);
   await noSymlinkPath(path.join(config.state_root, 'identity.json'));
   await privateDir(path.join(config.state_root, 'logs'));
+  if (certificate) await privateWrite(next.ca_file, certificate);
   for (const [name, bytes] of bundle.files) await privateWrite(path.join(next.runtime_root, name), bytes);
   await privateDir(config.launch_dir, { sharedParent: true });
   for (const kind of ['adapter', 'agent']) {
@@ -314,9 +340,10 @@ async function status(config) {
 export async function main(argv = process.argv.slice(2)) {
   const { command, opts } = parseArgs(argv);
   if (command === 'help') {
-    console.log('McCluster Mac worker\n  install --setup-file ./mccluster-device-setup.json [--dry-run]\n  install --name "Studio iMac" --org-id <uuid> --compute-url https://compute.mccluster.org [--dry-run]\n  enroll | benchmark | status | start | stop [--state-root <absolute path>]\nRequires owner-installed Node 20+, Ollama and qwen3:8b. Credentials are read only by a hidden terminal prompt.');
+    console.log('McCluster Mac worker\n  install --setup-file ./mccluster-device-setup.json [--dry-run]\n  install --name "Studio iMac" --org-id <uuid> --compute-url https://compute.mccluster.org [--dry-run]\n  install ... --compute-url https://localhost:<port> --ca-file <staging certificate.pem>   (isolated staging only)\n  enroll | benchmark | status | start | stop [--state-root <absolute path>]\nRequires owner-installed Node 20+, Ollama and qwen3:8b. Credentials are read only by a hidden terminal prompt.');
     return;
   }
+  if (opts.ca_file && command !== 'install') throw new Error('A staging coordinator CA is set only by install.');
   const setup = opts.setup_file ? await readSetupFile(opts.setup_file) : {};
   const previous = await savedConfig(path.resolve(opts.state_root || defaultStateRoot()));
   let config = resolveConfig({ ...setup, ...opts }, previous);

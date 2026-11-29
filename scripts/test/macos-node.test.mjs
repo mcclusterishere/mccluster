@@ -10,9 +10,9 @@ import { Writable } from 'node:stream';
 import { execFileSync } from 'node:child_process';
 import { validateCapabilityManifest } from '../../core/src/compute/protocol.mjs';
 import { readMeasuredInferenceSidecar } from '../../core/src/compute/node-agent-config.mjs';
-import { benchmarkMac, localOllamaUrl, processRssBytes } from '../../core/macos/benchmark.mjs';
+import { benchmarkMac, localOllamaUrl, processRssBytes, availableMemoryBytes } from '../../core/macos/benchmark.mjs';
 import { parseArgs, readSetupFile, resolveConfig, renderLaunchAgent, runtimeEnv, runtimeBundle,
-  prepareInstall, privateWrite, enrollWithPipe, saveBenchmark } from '../../core/macos/mccluster-node.mjs';
+  prepareInstall, privateWrite, enrollWithPipe, saveBenchmark, readCoordinatorCertificate } from '../../core/macos/mccluster-node.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const ORG = '11111111-1111-4111-8111-111111111111';
@@ -21,7 +21,8 @@ const read = file => fs.readFile(path.join(ROOT, file), 'utf8').then(JSON.parse)
 const configFor = directory => resolveConfig({ state_root: path.join(directory, 'node'), org_id: ORG, display_name: 'Studio & review <Mac>' }, {}, { home: directory });
 
 async function temporary(t) {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'mccluster-macos-'));
+  // macOS links /var and /tmp to /private; the installer refuses symlinked paths, so test in the real directory.
+  const directory = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()), 'mccluster-macos-'));
   t.after(() => fs.rm(directory, { recursive: true, force: true }));
   return directory;
 }
@@ -211,4 +212,58 @@ test('Mac RSS sampling selects only Ollama process resident memory and labels un
   const run = () => ' 100 /Applications/Ollama.app/Contents/Resources/ollama\n200 /usr/local/bin/ollama_llama_server\n900 unrelated\n';
   assert.equal(processRssBytes({ platform: 'darwin', run }), 300 * 1024);
   assert.equal(processRssBytes({ platform: 'linux', run }), null);
+});
+
+const STAGING_CERT = '-----BEGIN CERTIFICATE-----\nMIIBszCCAVmgAwIBAgIUc3RhZ2luZy1maXh0dXJlLW9ubHkwCgYIKoZIzj0EAwIw\n-----END CERTIFICATE-----\n';
+
+test('a coordinator CA is accepted only for a loopback staging Core and is copied privately', async t => {
+  const directory = await temporary(t);
+  const certificate = path.join(directory, 'staging.pem');
+  await fs.writeFile(certificate, STAGING_CERT, { mode: 0o600 });
+  const base = { state_root: path.join(directory, 'node'), org_id: ORG, display_name: 'Hitman', ca_file: certificate };
+  assert.throws(() => resolveConfig(base, {}, { home: directory }), /only for an isolated staging Core/);
+  assert.throws(() => resolveConfig({ ...base, compute_url: 'https://compute.mccluster.org' }, {}, { home: directory }), /only for an isolated staging Core/);
+  assert.throws(() => resolveConfig({ ...base, compute_url: 'https://localhost:8443', ca_file: 'relative.pem' }, {}, { home: directory }), /absolute path/);
+  const config = resolveConfig({ ...base, compute_url: 'https://localhost:8443' }, {}, { home: directory });
+  assert.equal(config.ca_source, certificate);
+  assert.equal(runtimeEnv(config).NODE_EXTRA_CA_CERTS, undefined, 'no trust is granted before the certificate is copied');
+  const { config: installed, plan } = await prepareInstall(config);
+  assert.equal(installed.ca_source, undefined);
+  assert.equal(installed.ca_file, path.join(directory, 'node', 'coordinator-ca.pem'));
+  assert.equal(await fs.readFile(installed.ca_file, 'utf8'), STAGING_CERT);
+  assert.equal((await fs.stat(installed.ca_file)).mode & 0o777, 0o600);
+  assert.match(plan.coordinator_trust, /loopback staging certificate/);
+  assert.equal(runtimeEnv(installed).NODE_EXTRA_CA_CERTS, installed.ca_file);
+  const agent = renderLaunchAgent(installed, 'agent');
+  assert.match(agent, /<key>NODE_EXTRA_CA_CERTS<\/key><string>[^<]+coordinator-ca\.pem<\/string>/);
+  // A saved CA is never carried to a hosted coordinator.
+  assert.equal(runtimeEnv({ ...installed, compute_url: 'https://compute.mccluster.org' }).NODE_EXTRA_CA_CERTS, undefined);
+  assert.equal(resolveConfig({ state_root: base.state_root, org_id: ORG, compute_url: 'https://compute.mccluster.org' }, { ...installed, enrolled_at: null }, { home: directory }).ca_file, null);
+});
+
+test('a coordinator CA file must be one public certificate, never a key', async t => {
+  const directory = await temporary(t);
+  const write = async (name, text) => { const file = path.join(directory, name); await fs.writeFile(file, text); return file; };
+  assert.equal(await readCoordinatorCertificate(await write('ok.pem', STAGING_CERT)), STAGING_CERT);
+  await assert.rejects(readCoordinatorCertificate(await write('key.pem', STAGING_CERT + ['-----BEGIN', 'PRIVATE KEY-----\nAAAA\n-----END', 'PRIVATE KEY-----\n'].join(' '))), /no key/);
+  await assert.rejects(readCoordinatorCertificate(await write('junk.pem', 'not a certificate')), /exactly one PEM certificate/);
+  await assert.rejects(readCoordinatorCertificate(await write('big.pem', 'A'.repeat(70_000))), /smaller than 64 KB/);
+  const link = path.join(directory, 'link.pem'); await fs.symlink(path.join(directory, 'ok.pem'), link);
+  await assert.rejects(readCoordinatorCertificate(link), /regular PEM file/);
+});
+
+test('the CLI accepts --ca-file only for install', () => {
+  assert.equal(parseArgs(['install', '--ca-file', '/tmp/x.pem']).opts.ca_file, '/tmp/x.pem');
+  assert.equal(parseArgs(['enroll', '--ca-file', '/tmp/x.pem']).opts.ca_file, '/tmp/x.pem');
+});
+
+test('macOS headroom counts free, file-backed and purgeable pages from vm_stat, and fails closed', () => {
+  const vmStat = 'Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4096.\nPages active:                                 153648.\nPages speculative:                              3846.\nPages wired down:                             482487.\nPages purgeable:                                2130.\nFile-backed pages:                            115073.\nAnonymous pages:                              191359.\n';
+  let call = null;
+  const bytes = availableMemoryBytes({ platform: 'darwin', run: (file, args) => { call = [file, args]; return vmStat; } });
+  assert.deepEqual(call, ['/usr/bin/vm_stat', []]);
+  assert.equal(bytes, (4096 + 115073 + 2130) * 16384, 'speculative pages are already file-backed and are not counted twice');
+  assert.equal(availableMemoryBytes({ platform: 'darwin', run: () => 'garbage' }), null);
+  assert.equal(availableMemoryBytes({ platform: 'darwin', run: () => { throw new Error('denied'); } }), null);
+  assert.equal(availableMemoryBytes({ platform: 'linux', freemem: () => 123 }), 123);
 });
