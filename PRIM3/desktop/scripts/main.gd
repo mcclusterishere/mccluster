@@ -25,10 +25,13 @@ func _ready() -> void:
 
 ## --prim3-capture=<png> [--prim3-screen=menu|brief|board|facility] [--prim3-mission=<n>]: render one
 ## screen, save it and quit. Used to check the build renders (and for screenshots) without a person.
+## For the facility, also [--prim3-view=<view>] [--prim3-look=real|plain] [--prim3-quality=high|low]
+## (see scripts/facility.gd VIEWS) and [--prim3-frames=<n>] to let GI and exposure settle.
 func _maybe_capture(args: PackedStringArray) -> void:
 	var out := ""
 	var screen := "menu"
 	var index := 0
+	var frames := 45
 	for a in args:
 		if a.begins_with("--prim3-capture="):
 			out = a.get_slice("=", 1)
@@ -36,6 +39,8 @@ func _maybe_capture(args: PackedStringArray) -> void:
 			screen = a.get_slice("=", 1)
 		elif a.begins_with("--prim3-mission="):
 			index = int(a.get_slice("=", 1))
+		elif a.begins_with("--prim3-frames="):
+			frames = int(a.get_slice("=", 1))
 	if out == "":
 		return
 	match screen:
@@ -45,14 +50,17 @@ func _maybe_capture(args: PackedStringArray) -> void:
 			start_mission(index)
 		"facility":
 			show_facility()
-	for _i in 45:
+			await get_tree().process_frame
+			if current.has_method("apply_args"):
+				current.apply_args(args)
+	for _i in frames:
 		await get_tree().process_frame
 	if screen == "board" and current.has_method("demo_hover"):
 		current.demo_hover()
 		for _i in 10:
 			await get_tree().process_frame
 	get_viewport().get_texture().get_image().save_png(out)
-	print("captured ", out)
+	print("captured ", out, " draw_calls=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " primitives=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " objects=", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME))
 	get_tree().quit()
 
 static func load_missions() -> Array:

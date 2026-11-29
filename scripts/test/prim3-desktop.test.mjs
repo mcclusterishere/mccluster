@@ -60,6 +60,29 @@ test('the Site 0 master is copied in at build time, checked against its manifest
   for (const banned of ['v02', 'v03', 'Handoff']) assert.ok(!read('scripts/facility.gd').includes(banned), `no ${banned}`);
 });
 
+test('the Site 0 realistic look is presentation only and keeps v04 authority', async () => {
+  const look = read('scripts/site0_look.gd');
+  const fac = read('scripts/facility.gd');
+  for (const src of [look, fac]) {
+    for (const banned of ['v02', 'v03', 'Handoff', 'write_to_filesystem', 'save_png']) assert.ok(!src.includes(banned), `viewer code has no ${banned}`);
+  }
+  assert.ok(fac.includes('"plain"') && fac.includes('VIEWS'), 'the original look and fixed camera views stay available');
+  assert.ok(look.includes('HOLE_X := 0.220') && look.includes('HOLE_Z := 0.110'), 'void size read from tools/carve_l1_l2_void.py');
+  const carve = fs.readFileSync(path.join(root, 'assets/3d/prim3-site0/tools/carve_l1_l2_void.py'), 'utf8');
+  assert.match(carve, /HOLE_X = 0\.220/);
+  assert.match(carve, /HOLE_Z = 0\.110/);
+  for (const set of ['concrete_floor_worn_001', 'concrete_wall_006', 'asphalt_02', 'corrugated_iron_02', 'metal_grate_rusty', 'concrete_pavement']) {
+    assert.ok(look.includes(`"${set}"`), `uses ${set}`);
+    assert.ok(fs.existsSync(path.join(root, 'assets/3d/prim3-tactics/pbr', `${set}_diff.jpg`)), `${set} is in the repo`);
+  }
+  const visual = JSON.parse(fs.readFileSync(path.join(root, 'assets/3d/prim3-site0/visual/PRIM3_Site0_Master_Facility_v04_visual01_manifest.json'), 'utf8'));
+  assert.equal(visual.status, 'VISUAL_DERIVATIVE_NOT_CANONICAL');
+  assert.ok(Object.values(visual.checks).every(Boolean), 'the visual derivative passed its v04 comparison');
+  const derivative = fs.readFileSync(path.join(root, 'assets/3d/prim3-site0/visual', visual.asset));
+  const { createHash } = await import('node:crypto');
+  assert.equal(createHash('sha256').update(derivative).digest('hex'), visual.sha256, 'derivative matches its manifest');
+});
+
 test('the board reuses the web game\'s art, copied in at build time and never duplicated in git', () => {
   assert.match(read('.gitignore'), /^assets\/web\/$/m);
   const build = read('build.sh');
@@ -104,6 +127,9 @@ const godot = process.env.MCCLUSTER_GODOT_BIN || process.env.GODOT_BIN;
 test('Godot rules tests and a studio playtest pass headless', { skip: !godot && 'set MCCLUSTER_GODOT_BIN to run Godot' }, () => {
   const t = spawnSync(godot, ['--headless', '--path', desk, '-s', 'res://tests/run_tests.gd'], { encoding: 'utf8', timeout: 120000 });
   assert.equal(t.status, 0, t.stdout + t.stderr);
+  const look = spawnSync(godot, ['--headless', '--path', desk, '-s', 'res://tests/site0_look_test.gd'], { encoding: 'utf8', timeout: 300000 });
+  assert.equal(look.status, 0, look.stdout + look.stderr);
+  assert.match(look.stdout, /Site 0 look tests: \d+ passed, 0 failed/);
   const run = spawnSync(godot, ['--headless', '--path', desk, '--', '--mccluster-scenario=ci', '--mccluster-mission=site0-through-road', '--mccluster-seed=2', '--mccluster-max-steps=4000'], { encoding: 'utf8', timeout: 120000 });
   const events = run.stdout.split(/\r?\n/).map(parseStudioLine).filter(Boolean);
   const terminal = events.find((e) => e.kind === 'terminal');
