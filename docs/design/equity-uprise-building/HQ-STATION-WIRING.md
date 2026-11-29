@@ -29,6 +29,12 @@ The pairings are inferred from the anchor notes and are a proposal for the owner
 | `f4-recording-room` | 4.4 `VOCAL_RIG` (beside the 4.5 edit desk) | `F04_EL_DESK` close-up |
 | `f4-listening-wall` | 4.1 `LISTENING_SEATING` | F4 floor |
 | `f4-screening-wall` | 4.2 `RELEASE_DISPLAY` | F4 floor |
+| `f4-release-wall` | 4.2 `RELEASE_DISPLAY` (shared with the screening wall; owner to confirm) | F4 floor |
+| `f4-edit-desk` | 4.5 `EDIT_DESK` | `F04_EL_DESK` close-up |
+| `f4-archive` | 4.3 `ARCHIVE_CABINET` | F4 floor |
+| `f4-brand-desk` | 4.6 `WORKPOINT` | F4 floor |
+| `f4-release-control` | 4.7 `CHECKIN_KIOSK` | F4 floor |
+| `f4-gear-locker` | 4.8 `GEAR_LOCKER` | F4 floor |
 | `f5-source-review` | 5.4 `WORKPOINT` (source review) | `F05_EL_CARREL` close-up |
 | `f6-tabletop-briefing` | 6.1 `COMMAND_TABLE` | F6 floor |
 | `f6-halo-desk` | 6.8 `HALO_GLOBE` | `F06_HALO_CLOSE` |
@@ -65,6 +71,12 @@ Status words: **live** = wired, bound by the owner and switched on, so the route
 | F5 | `f5-source-review` | **Live**: synthetic evidence packet (hash-chained), facilitator HSEEP rating | **Gated** (`not_provisioned`) | Open station | Same route from `SCR-F5-SOURCE-DISPLAY-01`; owner-only viewer |
 | F6 | `f6-tabletop-briefing` | **Live**: facilitator hotwash and AAR, draft then final (final needs a Floor 5 review) | **Gated** (`not_provisioned`) | Open station | Same route from `SCR-F6-BRIEFING-DISPLAY-01`; owner-only viewer |
 | F4 | `f4-listening-wall` | **Live** (Worker tests): playback only of a bound private project's ready takes for its active members; recording and withdrawal refused (`listen_only`); a withdrawn take is never listed | **Gated** (`not_provisioned`) | Open station | Same route from `SCR-F4-DISPLAY-LISTEN`; owner-only viewer |
+| F4 | `f4-edit-desk` | **Live**: the Creator Studio DAW's arrangement and mixer over the bound project (move, trim, split, undo/redo, levels, pan, EQ, compression, stereo WAV export) | **Gated** (`not_provisioned`) | Open station | Same route from `SCR-F4-EDIT-DISPLAY-01`; owner-only viewer |
+| F4 | `f4-archive` | **Live**: the DAW archive: session versions (reopen any), original takes, masters, stems, beats | **Gated** (`not_provisioned`) | Open station | Same route from `SCR-F4-GALLERY-FRAME-03`; owner-only viewer |
+| F4 | `f4-brand-desk` | **Live**: artwork and credits, the release request (credits browser-proven; artwork upload not) | **Gated** (`not_provisioned`) | Open station | None (no screen) |
+| F4 | `f4-gear-locker` | **Live**: the DAW setup view: what this browser can do, input devices, latency. Gear loans are the separate hardware pilot | **Gated** (`not_provisioned`) | Open station | None (no screen) |
+| F4 | `f4-release-wall` | **Live, public**: published creator releases from the live catalog, then Music's `/listen.html` | **Gated** (Worker not deployed) | Open station | Same route from `SCR-F4-DISPLAY-ARCHIVE`; owner-only viewer |
+| F4 | `f4-release-control` | **Live, house owner only**: approve or decline release requests; publishing stays in Music review | **Gated** (`not_provisioned`) | Open station (owner) | Same route from `SCR-F4-FLOOR-CONTROL-01`; owner-only viewer |
 | B1 | `b1-systems-lab` | Not wired | Not wired | Card only | Owner-only sandbox screen app |
 | F2 | `f2-issue-desk` | Not wired | Not wired | Card only | Owner-only sandbox screen app |
 | F3 | `f3-assignment-desk` | Not wired | Not wired | Card only | Owner-only sandbox screen app |
@@ -89,9 +101,17 @@ The owner-only sandbox screen apps are training clones, not working labs; this r
 
    The file stays in the private bucket: nothing is deleted through this path. Whether and when withdrawn files are purged is an owner decision (release blocker 7).
 
+   Withdrawal refuses new playback requests immediately. A storage URL already issued before withdrawal can
+   remain usable until its two-minute expiry; a file already downloaded cannot be recalled. The browser proof
+   checks the new-request refusal and retained object, not immediate invalidation of old signed URLs.
+
 ## The F4 listening wall
 
 `f4-listening-wall` binds to a private Creator Studio project like the booth (owner controls: **Bind to f4-listening-wall**, usually the booth's project) and opens in playback-only mode (wiring step `listen`). Active members see and play the project's ready takes; signed-out, unassigned and revoked accounts are refused the same way as at the booth. Recording, finalizing and withdrawing answer 409 `listen_only`. It does not publish anything: the takes stay private to the project's members.
+
+## Floor 4 in the Creator Studio DAW
+
+Every bound Floor 4 project station (`f4-recording-room`, `f4-edit-desk`, `f4-listening-wall`, `f4-archive`, `f4-brand-desk`, `f4-gear-locker`) now opens the Creator Studio DAW: the same component and the same private project that `creator.html?project=…` opens, at the view the station's wiring step names. The booth's record, consent and withdrawal and the wall's playback above happen inside the DAW. The station API's own rules (`listen_only`, consent, withdrawal) are unchanged, and the DAW's `/v1/hq/studio/…` routes check the same membership. The Release Wall is public; Release Control is house-owner only. The contract, the per-anchor table, the browser privacy rules and the known gaps are in [CREATOR-STUDIO-DAW.md](CREATOR-STUDIO-DAW.md). The DAW's tables are a separate pending file (PROMOTION-ORDER section 25), so these stations stay **Gated** (`not_provisioned`) until it is applied.
 
 ## The synthetic cohort exercise (F1 → F5 → F6)
 
@@ -107,9 +127,33 @@ The F1 station's own sandbox scenario in the map (`EU-PSC-VITA-INTAKE-V1`) is un
 ## Verification
 
 - `scripts/test-hq-stations-db.sh`: the pending migration on a throwaway PostgreSQL 16 as the real API roles, applied twice, behaviour tests (consent required, take immutability, RLS for member, stranger, revoked and anon, binding checks), then rollback and re-apply.
-- `scripts/e2e/hq-stations.e2e.mjs`: the real Worker handler and pages against that schema behind a real PostgREST, Auth and Storage doubles, Chromium with a fake microphone, phone viewport. Covers both entrances, the second device, every refusal, revocation through the owner controls, the exercise end to end, the audit rows, the HQ Interior v2 pictures and anchors, and `scrollWidth === clientWidth` at 390 px (24 checks).
+- `scripts/e2e/hq-stations.e2e.mjs`: the real Worker handler and pages against that schema behind a real PostgREST, Auth and Storage doubles, Chromium with a fake microphone, phone viewport. Covers both entrances, the second device, every refusal, revocation through the owner controls, the exercise end to end, the audit rows, the HQ Interior v2 pictures and anchors, and `scrollWidth === clientWidth` at 390 px (26 checks).
 - `workers/mccluster/test/hq-stations.test.mjs` (with an in-memory PostgREST stand-in: the booth's take list, consent withdrawal by the recorder and by the owner on request, playback refused after withdrawal, the listening wall's playback-only refusals, and the fresh directory for signed-in callers), `scripts/test/hq-stations.test.mjs`, `production/verify_hq_module_training_map.py`.
-- The end-to-end browser run (`scripts/e2e/hq-stations.e2e.mjs`) has not yet been extended to withdrawal or the listening wall. Those are covered by the Worker and DB suites; adding them to the e2e is the next test step.
+- The end-to-end browser run (`scripts/e2e/hq-stations.e2e.mjs`) includes the listening wall's private playback,
+  recording/withdrawal refusals, confirmation/cancellation of self-withdrawal, the recorder's retained entry,
+  other members losing the take, revoked-member denials and the withdrawal audit event. The directory assertion
+  now expects five wired and eight directory-only stations. `CHROMIUM_PATH` can select an installed browser.
+
+### 2026-11-29 backlog rehearsal
+
+The review topic is based on #889 head `1c17576434a888aa81fc1327d73f83d2aba14e38`, with the
+withdrawal visibility fix and regression additions above. Current main
+`251dde77be4f749585c2caa94a8d5e8ef51b08ec` includes #878 and reconciles with the stack without a
+content conflict. The original #879, #888 and #889 branches remain unchanged.
+
+Both DB scripts passed on native PostgreSQL 16.11, including their rollback/re-apply paths. The station
+browser rehearsal passed **26/26** with PostgREST 12.2.12 and Chromium 137.0.7151.0; the free-lab and
+booking rehearsal passed **17/17** with the same native database engine and the funnel harness's
+PostgREST subset. Focused HQ tests passed **27/27**, map verification **8/8**, and the building context
+audit passed with 664 indexed files. The local CLI adapter executes the original SQL through the
+Postgres driver and strips only psql metadata commands; it is not a simulated database.
+
+Auth and Storage are doubles, the microphone is fake, and checkout is a **local Stripe test stand-in**.
+This proves browser flows, role handling and pending SQL on disposable data; physical-device recording,
+real Supabase Auth/Storage, Stripe sandbox and deployed/live behavior remain separate proof. The
+canonical repository Secret scan also passed after removing a committed synthetic Stripe-shaped
+fixture; staging now generates an explicitly marked local stand-in and requires an explicit test key
+before real Stripe mode can start. No credential was rotated because that fixture was invented.
 
 ## Release blockers (owner decisions)
 

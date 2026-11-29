@@ -367,6 +367,79 @@ try {
     await wall.context.close();
   });
 
+  await check('privacy: withdrawing a take in the DAW stops it, forgets it, keeps it out of playback and export', async () => {
+    const take1 = psql(`select id from public.creator_studio_takes where project_id = '${projectId}' and label = 'Vocal take 1'`);
+    const { page, context } = await open('learner_a', { width: 1280, height: 860 });
+    const takePlays = [];
+    page.on('request', (r) => { if (r.url().includes(`/takes/${take1}/play`)) takePlays.push(Date.now()); });
+    await page.goto(`${SITE}/creator.html?project=${projectId}&view=record`);
+    await page.waitForSelector('[data-daw-view="record"]');
+    /* the site's one music player: the studio must pause it before it plays */
+    await page.evaluate(() => { window.__musicPauses = 0; const real = window.MCC_MUSIC || {}; window.MCC_MUSIC = { ...real, pause() { window.__musicPauses += 1; } }; });
+    await page.click('[data-act="play"]');
+    await page.waitForFunction(() => window.MCC_STUDIO_DAW.engine.playing);
+    assert.ok(await page.evaluate((id) => window.MCC_STUDIO_DAW.buffers.has(`take:${id}`), take1), 'take 1 is decoded while it is ready');
+    assert.ok(await page.evaluate(() => window.__musicPauses) >= 1, 'the shared music player is paused when the studio plays');
+    /* the withdrawal control is in the DAW; its confirmation honours hidden and can be cancelled */
+    const ask = `[data-withdraw-ask="${take1}"]`, panel = `[data-withdraw-panel="${take1}"]`;
+    assert.equal(await page.isHidden(panel), true, 'the confirmation starts hidden');
+    await page.click(ask);
+    assert.equal(await page.isVisible(panel), true);
+    await page.click(`[data-withdraw-cancel="${take1}"]`);
+    assert.equal(await page.isHidden(panel), true, 'Keep it hides the confirmation again');
+    assert.equal(psql(`select status from public.creator_studio_takes where id = '${take1}'`), 'ready');
+    await page.click(ask);
+    await page.fill(`${panel} [data-withdraw-reason]`, 'changed my mind');
+    const playsBefore = takePlays.length;
+    await page.click(`[data-withdraw="${take1}"]`);
+    await page.waitForFunction(() => /Consent withdrawn/.test(document.querySelector('[data-daw-status]').textContent));
+    const after = await page.evaluate((id) => { const d = window.MCC_STUDIO_DAW; return { playing: d.engine.playing, cached: d.buffers.has(`take:${id}`) }; }, take1);
+    assert.deepEqual(after, { playing: false, cached: false }, 'playback stopped and the decoded take is gone');
+    assert.equal(psql(`select status from public.creator_studio_takes where id = '${take1}'`), 'withdrawn');
+    assert.equal(psql(`select count(*) from public.control_audit where event = 'hq.studio.take_withdrawn' and resource_id = '${take1}'`), '1', 'the withdrawal is audited');
+    assert.equal(await page.isVisible(`[data-take="${take1}"][data-status="withdrawn"]`), true, 'the recorder sees it as withdrawn');
+    /* Play again: the server is asked first, the withdrawn take is never fetched or heard again */
+    await page.click('[data-act="play"]');
+    await page.waitForFunction(() => window.MCC_STUDIO_DAW.engine.playing);
+    await page.waitForTimeout(600);
+    assert.equal(await page.evaluate((id) => window.MCC_STUDIO_DAW.buffers.has(`take:${id}`), take1), false, 'Play does not bring the take back');
+    assert.equal(takePlays.length, playsBefore, 'no playback link is requested for the withdrawn take');
+    await page.click('[data-act="stop"]');
+    await page.click('[data-view="arrange"]');
+    const clip = (await daw(page)).session.clips.find((c) => c.source.takeId === take1);
+    assert.ok(await page.$(`[data-clip="${clip.id}"][data-silent]`), 'its clip shows as silent');
+    /* export: the master never contains the withdrawn take */
+    await page.click('[data-view="mixer"]');
+    await page.click('[data-act="export"]');
+    await page.waitForSelector('[data-export-audio]', { timeout: 60000 });
+    const exp = await page.evaluate(() => [...(window.MCC_STUDIO_DAW.state.exportTakes || [])]);
+    assert.ok(!exp.includes(take1), 'the export was rendered without the withdrawn take');
+    assert.equal(takePlays.length, playsBefore, 'export did not fetch it either');
+    await shot(page, '13-withdrawn-take-silent.png');
+    await context.close();
+  });
+
+  await check('privacy: losing access disposes the open DAW; Play and reload never redraw the private project', async () => {
+    assert.equal((await call('POST', `/v1/hq/admin/projects/${projectId}/members`, 'owner', { user_id: U.learner_c })).status, 200);
+    const { page, context } = await open('learner_c', { width: 1280, height: 860 });
+    await page.goto(`${SITE}/creator.html?project=${projectId}&view=mixer`);
+    await page.waitForSelector('[data-daw-view="mixer"]');
+    await page.click('[data-act="play"]');
+    await page.waitForFunction(() => window.MCC_STUDIO_DAW.engine.playing);
+    assert.ok(await page.evaluate(() => window.MCC_STUDIO_DAW.buffers.size) > 0, 'a member hears the project');
+    assert.equal((await call('POST', `/v1/hq/admin/projects/${projectId}/members/${U.learner_c}/revoke`, 'owner', {})).status, 200);
+    await page.click('[data-act="stop"]');
+    await page.click('[data-act="play"]');
+    await page.waitForSelector('[data-daw-state="revoked"]');
+    const gone = await page.evaluate(() => { const d = window.MCC_STUDIO_DAW; return { playing: d.engine.playing, buffers: d.buffers.size, data: d.state.data, title: !!document.querySelector('[data-daw-project]'), play: !!document.querySelector('[data-act="play"]'), audio: document.querySelectorAll('.daw audio[src]').length }; });
+    assert.deepEqual(gone, { playing: false, buffers: 0, data: null, title: false, play: false, audio: 0 }, 'the revoked view replaces the project; nothing private is kept');
+    assert.equal(await page.evaluate(() => window.MCC_STUDIO_DAW.reload()), false, 'reload is refused');
+    await page.waitForSelector('[data-daw-state="revoked"]');
+    assert.equal(await page.$('[data-daw-project]'), null, 'reload does not redraw the private title');
+    await shot(page, '14-revoked-disposed.png');
+    await context.close();
+  });
+
   await check('no page errors in the DAW and HQ pages', async () => {
     const relevant = pageErrors.filter((e) => !/listen|music|analytics|now-playing|gated|tabbar/i.test(e));
     assert.deepEqual(relevant, []);

@@ -8,7 +8,11 @@
    sessions, stems and masters), brand (artwork and credits), setup (devices, monitoring, what this browser can do).
 
    Privacy: the microphone opens only when Record or Monitor is pressed. Takes need the project's recording consent,
-   upload to the private take bucket and are never edited in place: clips only point at them. */
+   upload to the private take bucket and are never edited in place: clips only point at them. The person who recorded
+   a take can withdraw consent here (the record view's take list). This browser holds a take's decoded audio only
+   while the server still lists it as ready: playback and export ask the server first, a withdrawn take's audio is
+   dropped at once (what was playing stops, an export rendered from it is discarded), and losing access to the
+   project disposes everything private on this page. Contract: docs/design/equity-uprise-building/CREATOR-STUDIO-DAW.md. */
 import * as S from "./session.mjs";
 import { Engine, features, render, recordType } from "./engine.mjs";
 
@@ -34,44 +38,129 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
     view: VIEWS.some(([v]) => v === view) ? view : "record",
     data: null, history: null, baseVersion: 0, dirty: false, playhead: 0, selected: null,
     pxPerBeat: 24, deviceId: "", monitoring: false, recording: null, lastTake: null, consent: false,
-    exportUrl: null, exportInfo: null, reviewAsset: null, busy: "",
+    exportUrl: null, exportInfo: null, exportTakes: null, reviewAsset: null, busy: "",
+    /* gen counts privacy events (withdrawal, lost access, disposal): an async job that started before one never
+       writes its result back */
+    gen: 0, denied: false,
   };
   const sess = () => st.history.present;
   root.classList.add("daw");
   root.innerHTML = `<p class="daw-status" role="status">Opening the project…</p>`;
   const $ = (sel) => root.querySelector(sel);
   const say = (msg, tone = "") => { const n = $("[data-daw-status]"); if (n) { n.textContent = msg; n.className = "daw-status " + tone; } };
+  let raf = null;
+
+  /* ---------- privacy: what this browser may keep ---------- */
+  const readyTakes = () => new Set((st.data ? st.data.takes : []).filter((t) => t.status === "ready").map((t) => t.id));
+  const takesIn = (session) => new Set(session.clips.filter((c) => c.kind === "audio" && c.source.takeId).map((c) => c.source.takeId));
+  function clearMedia(selector) {
+    for (const a of root.querySelectorAll(selector)) { try { a.pause(); } catch (e) { /* not playing */ } a.removeAttribute("src"); try { a.load(); } catch (e) { /* detached */ } }
+  }
+  /* the site has one music player; the studio pauses it (and any other page audio) before it plays or records */
+  function pauseOtherAudio() {
+    try { if (globalThis.MCC_MUSIC && typeof globalThis.MCC_MUSIC.pause === "function") globalThis.MCC_MUSIC.pause(); } catch (e) { /* no player here */ }
+    if (typeof document === "undefined") return;
+    for (const el of document.querySelectorAll("audio, video")) if (!root.contains(el) && !el.paused) { try { el.pause(); } catch (e) { /* gone */ } }
+  }
+  /* Forget every take that is no longer ready: stop what is playing, drop its decoded audio and any export rendered
+     from it, and empty the players that may hold one of its signed links. */
+  function purgeTakes() {
+    const keep = readyTakes();
+    const gone = [...buffers.keys()].filter((k) => k.startsWith("take:") && !keep.has(k.slice(5)));
+    const exportGone = st.exportTakes && [...st.exportTakes].some((id) => !keep.has(id));
+    if (!gone.length && !exportGone) return 0;
+    st.gen++;
+    for (const k of gone) buffers.delete(k);
+    if (engine.playing) { engine.stop(); st.playhead = engine.position(); }
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    clearMedia("[data-archive-audio]");
+    if (exportGone) {
+      clearMedia("[data-export-audio]");
+      if (st.exportUrl) URL.revokeObjectURL(st.exportUrl);
+      st.exportUrl = null; st.exportInfo = null; st.exportTakes = null;
+    }
+    return gone.length + (exportGone ? 1 : 0);
+  }
+  /* Lost access (signed out, revoked, project closed) or the page is going away: nothing private stays. */
+  function dispose() {
+    st.gen++;
+    try { engine.stop(); } catch (e) { /* no context */ }
+    if (engine.recorder && engine.recorder.state !== "inactive") { try { engine.recorder.stop(); } catch (e) { /* stopped */ } }
+    engine.closeInput();
+    st.monitoring = false; st.recording = null;
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+    buffers.clear();
+    clearMedia("audio, video");
+    for (const u of [st.exportUrl, st.lastTake && st.lastTake.url]) if (u) URL.revokeObjectURL(u);
+    st.exportUrl = null; st.exportInfo = null; st.exportTakes = null; st.lastTake = null;
+    st.data = null; st.history = null;
+  }
+  function deniedView(r) {
+    const d = (r.data && r.data.detail) || {};
+    root.innerHTML = `<section class="daw-panel" data-daw-state="${esc(d.reason || d.state || "error")}"><h2>${r.status === 401 ? "Sign in to open this project" : r.status === 403 ? "No access to this project" : "The project could not be opened"}</h2>
+        <p>${esc((r.data && r.data.error) || "")}</p>${d.account_id ? `<p>Give the project owner your account ID: <code>${esc(d.account_id)}</code></p>` : ""}</section>`;
+  }
+  function deny(r) { dispose(); st.denied = true; deniedView(r); }
+  /* Ask the server who may hear what, before anything plays or is rendered. Keeps unsaved edits; refreshes the takes
+     and files; a refusal of access disposes the page. */
+  async function revalidate() {
+    const g = st.gen;
+    const r = await api(base);
+    if (!st.data) return false;
+    if (!r.ok) {
+      if (r.status === 401 || r.status === 403 || r.status === 404) { deny(r); return false; }
+      say("Could not confirm your access to this project, so nothing was played. Try again.", "err");
+      return false;
+    }
+    st.data.takes = r.data.view.takes; st.data.assets = r.data.view.assets; st.data.role = r.data.view.role;
+    purgeTakes();
+    return true;
+  }
 
   /* ---------- server ---------- */
   async function load(keepView = true) {
     const r = await api(base);
     if (!r.ok) {
-      const d = r.data.detail || {};
-      root.innerHTML = `<section class="daw-panel" data-daw-state="${esc(d.reason || d.state || "error")}"><h2>${r.status === 401 ? "Sign in to open this project" : r.status === 403 ? "No access to this project" : "The project could not be opened"}</h2>
-        <p>${esc(r.data.error || "")}</p>${d.account_id ? `<p>Give the project owner your account ID: <code>${esc(d.account_id)}</code></p>` : ""}</section>`;
+      /* a denied reload never redraws what was shown before: the private view, its audio and links are disposed */
+      if (st.data || r.status === 401 || r.status === 403) deny(r); else deniedView(r);
       return false;
     }
+    st.denied = false;
     st.data = r.data.view;
     const raw = st.data.session ? st.data.session.data : null;
     st.history = new S.History(S.normalize(raw));
     st.baseVersion = st.data.session ? st.data.session.version : 0;
     st.dirty = false;
     if (!keepView) st.view = "record";
+    purgeTakes();
     await loadBuffers();
-    return true;
+    return Boolean(st.data);
   }
   async function fetchBuffer(key, path) {
     if (buffers.has(key)) return buffers.get(key);
+    const g = st.gen;
+    const [kind, id] = key.split(":");
     const r = await api(path, { method: "POST", body: {} });
-    if (!r.ok) throw new Error(r.data.error || "Playback was refused");
+    if (!r.ok) {
+      /* the server says the take was withdrawn: forget it here too */
+      if (kind === "take" && r.data && r.data.detail && r.data.detail.state === "withdrawn" && st.data) {
+        const tk = st.data.takes.find((t) => t.id === id); if (tk) tk.status = "withdrawn";
+        purgeTakes();
+      }
+      throw new Error(r.data.error || "Playback was refused");
+    }
     const bytes = await (await fetch(r.data.url)).arrayBuffer();
     const buf = await engine.decode(bytes);
+    /* never store audio that was withdrawn or lost while it downloaded */
+    if (g !== st.gen || !st.data || (kind === "take" && !readyTakes().has(id))) throw new Error("This take is no longer available here.");
     buffers.set(key, buf);
     return buf;
   }
   async function loadBuffers() {
     const need = new Set();
-    for (const c of sess().clips) if (c.kind === "audio") need.add(c.source.takeId ? `take:${c.source.takeId}` : `asset:${c.source.assetId}`);
+    const ready = readyTakes();
+    /* a take the server no longer lists as ready is never asked for: its clips stay silent */
+    for (const c of sess().clips) if (c.kind === "audio") { if (c.source.takeId) { if (ready.has(c.source.takeId)) need.add(`take:${c.source.takeId}`); } else need.add(`asset:${c.source.assetId}`); }
     const jobs = [...need].filter((k) => !buffers.has(k)).map((k) => {
       const [kind, id] = k.split(":");
       return fetchBuffer(k, `${base}/${kind === "take" ? "takes" : "assets"}/${id}/play`).catch(() => null);
@@ -110,13 +199,16 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
   const beatTrack = () => sess().tracks.find((t) => t.kind === "beat");
 
   /* ---------- transport ---------- */
-  let raf = null;
   async function play() {
-    try { await loadBuffers(); await engine.play(sess(), buffers, st.playhead); } catch (e) { return say(e.message, "err"); }
+    pauseOtherAudio();
+    if (!(await revalidate())) { if (st.data) draw(); return; }
+    const g = st.gen;
+    try { await loadBuffers(); if (g !== st.gen || !st.data) return; await engine.play(sess(), buffers, st.playhead); } catch (e) { return say(e.message, "err"); }
     tick(); drawTransport();
   }
   function stop() { engine.stop(); st.playhead = engine.position(); cancelAnimationFrame(raf); raf = null; draw(); }
   function tick() {
+    if (!st.data) { raf = null; return; }
     const pos = engine.position();
     const p = $("[data-pos]"); if (p) p.textContent = `${bbt(sess(), pos)} · ${fmtTime(S.beatsToSec(sess(), pos))}`;
     const line = $("[data-playline]"); if (line) line.style.transform = `translateX(${pos * st.pxPerBeat}px)`;
@@ -134,6 +226,8 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
     const f = features();
     if (!f.microphone || !f.recorder) return say("This browser or device cannot record audio here. Open the project on a phone or desktop browser that supports recording.", "err");
     const t = armedTrack(); if (!t) return say("Arm an audio track first.", "err");
+    pauseOtherAudio();
+    if (!(await revalidate())) { if (st.data) draw(); return; }
     try {
       await engine.ensure();
       const at = st.playhead;
@@ -163,6 +257,7 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
       const label = `Vocal take ${n}`;
       const { id } = await upload("take", lt.blob, { label, duration_ms: Math.min(600000, Math.round(lt.durationMs)), consent: { accepted: true, version: st.data.consent.version, sha256: st.data.consent.sha256 } });
       const buf = await engine.decode(await lt.blob.arrayBuffer());
+      if (!st.data) return;
       buffers.set(`take:${id}`, buf);
       let s0 = sess();
       /* keep earlier takes playable: a take that would overlap one already on the track goes on its own track */
@@ -200,19 +295,27 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
 
   /* ---------- export a stereo WAV ---------- */
   async function exportWav() {
+    if (!(await revalidate())) { if (st.data) draw(); return; }
     st.busy = "export"; draw(); say("Rendering the mix…");
+    const g = st.gen;
     try {
       await loadBuffers();
+      if (g !== st.gen || !st.data) throw new Error("A take was withdrawn while the mix was prepared; export again.");
+      const used = new Set([...takesIn(sess())].filter((id) => buffers.has(`take:${id}`)));
       const out = await render(sess(), buffers);
+      /* ask again after rendering: a take withdrawn meanwhile never leaves this browser inside a master */
+      if (!(await revalidate()) || g !== st.gen) throw new Error("A take was withdrawn while the mix rendered; nothing was exported. Export again.");
+      if ([...used].some((id) => !readyTakes().has(id))) throw new Error("A take in this mix was withdrawn; nothing was exported.");
       const wav = S.encodeWav(out.getChannelData(0), out.getChannelData(1), out.sampleRate);
       const blob = new Blob([wav], { type: "audio/wav" });
       if (st.exportUrl) URL.revokeObjectURL(st.exportUrl);
       st.exportUrl = URL.createObjectURL(blob);
+      st.exportTakes = used;
       const { id, version } = await upload("asset", blob, { kind: "master", label: `${st.data.project.title} mix`.slice(0, 120), duration_ms: Math.round(out.duration * 1000), session_version: st.baseVersion || undefined });
       st.exportInfo = { id, version, seconds: out.duration, bytes: blob.size };
       const r = await api(base); if (r.ok) st.data.assets = r.data.view.assets;
       st.busy = ""; draw(); say(`Exported a ${out.duration.toFixed(1)} s stereo WAV, saved to the archive as master version ${version}.`, "ok");
-    } catch (e) { st.busy = ""; draw(); say(e.message || "Export failed.", "err"); }
+    } catch (e) { st.busy = ""; if (!st.data) return; draw(); say(e.message || "Export failed.", "err"); }
   }
 
   /* ---------- views ---------- */
@@ -261,9 +364,14 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
         <div class="daw-rec-row"><button class="dbtn primary" type="button" data-act="keep" ${st.busy ? "disabled" : ""}>Keep take</button><button class="dbtn" type="button" data-act="retry">Retry</button></div></div>` : ""}
       <div class="daw-rec-row"><label class="dbtn file">Import a beat<input type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg" data-import hidden></label></div>
     </section>
-    <section class="daw-panel" aria-labelledby="takes-h"><h2 id="takes-h">Takes in this project</h2>
+    <section class="daw-panel" aria-labelledby="takes-h"><h2 id="takes-h" data-takes-heading tabindex="-1">Takes in this project</h2>
       <ul class="daw-list" data-takes>${st.data.takes.length ? st.data.takes.map((tk) => `<li data-take="${esc(tk.id)}" data-status="${esc(tk.status)}"><b>${esc(tk.label)}</b><span class="mono">${((tk.duration_ms || 0) / 1000).toFixed(1)} s${tk.mine ? " · yours" : ""}${tk.status === "withdrawn" ? " · withdrawn" : ""}</span>
-        ${tk.status === "ready" ? `<button class="dbtn" type="button" data-place-take="${esc(tk.id)}">Place at playhead</button>` : ""}</li>`).join("") : "<li>No takes yet.</li>"}</ul></section>`;
+        ${tk.status === "ready" ? `<button class="dbtn" type="button" data-place-take="${esc(tk.id)}">Place at playhead</button>` : ""}
+        ${tk.mine && tk.status === "ready" ? `<button class="dbtn" type="button" data-withdraw-ask="${esc(tk.id)}" aria-expanded="false">Withdraw consent</button>
+        <div class="daw-withdraw" data-withdraw-panel="${esc(tk.id)}" hidden>
+          <p>Withdrawing is final. The take is kept on record but never played again, by anyone; clips that use it go silent.</p>
+          <label class="daw-mini">Reason (optional)<input data-withdraw-reason maxlength="400"></label>
+          <div class="daw-rec-row"><button class="dbtn danger" type="button" data-withdraw="${esc(tk.id)}">Withdraw for good</button><button class="dbtn" type="button" data-withdraw-cancel="${esc(tk.id)}">Keep it</button></div></div>` : ""}</li>`).join("") : "<li>No takes yet.</li>"}</ul></section>`;
   }
 
   function vArrange() {
@@ -272,6 +380,8 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
     const width = end * st.pxPerBeat;
     const bars = Math.ceil(end / S.beatsPerBar(s));
     const sel = s.clips.find((c) => c.id === st.selected);
+    const ready = readyTakes();
+    const silent = (c) => c.kind === "audio" && c.source.takeId && !ready.has(c.source.takeId);
     return `<section class="daw-panel" aria-labelledby="arr-h"><h2 id="arr-h">Arrangement</h2>
       <div class="daw-tools" role="toolbar" aria-label="Clip tools">
         <button class="dbtn" type="button" data-act="split" ${sel ? "" : "disabled"}>Split at playhead</button>
@@ -289,7 +399,7 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
             <div class="daw-lane-head"><b>${esc(t.name)}</b><span class="mono">${esc(t.kind)}</span>
               <button class="dmini" type="button" data-toggle="mute" data-track="${esc(t.id)}" aria-pressed="${t.mute}">M</button>
               <button class="dmini" type="button" data-toggle="solo" data-track="${esc(t.id)}" aria-pressed="${t.solo}">S</button></div>
-            <div class="daw-lane-body" style="width:${width}px">${s.clips.filter((c) => c.trackId === t.id).map((c) => `<div class="daw-clip ${c.kind} ${c.id === st.selected ? "sel" : ""}" data-clip="${esc(c.id)}" style="left:${c.startBeat * st.pxPerBeat}px;width:${Math.max(6, S.clipBeats(s, c) * st.pxPerBeat)}px" tabindex="0" aria-label="${esc(c.name)} at bar ${bbt(s, c.startBeat)}">
+            <div class="daw-lane-body" style="width:${width}px">${s.clips.filter((c) => c.trackId === t.id).map((c) => `<div class="daw-clip ${c.kind} ${c.id === st.selected ? "sel" : ""} ${silent(c) ? "silent" : ""}" data-clip="${esc(c.id)}" ${silent(c) ? "data-silent" : ""} style="left:${c.startBeat * st.pxPerBeat}px;width:${Math.max(6, S.clipBeats(s, c) * st.pxPerBeat)}px" tabindex="0" aria-label="${esc(c.name)} at bar ${bbt(s, c.startBeat)}${silent(c) ? ", silent: its take is not available" : ""}">
               <span class="daw-handle l" data-trim="start" aria-hidden="true"></span><span class="daw-clip-name">${esc(c.name)}</span><span class="daw-handle r" data-trim="end" aria-hidden="true"></span></div>`).join("")}</div>
           </div>`).join("")}
           <div class="daw-playline" data-playline style="transform:translateX(${st.playhead * st.pxPerBeat}px)"></div>
@@ -406,10 +516,32 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
 
   /* ---------- interaction ---------- */
   root.addEventListener("click", async (e) => {
-    const b = e.target.closest("button"); if (!b) return;
+    const b = e.target.closest("button"); if (!b || !st.data) return;
     const s = sess();
     if (b.dataset.view) { st.view = b.dataset.view; draw(); return; }
     const act = b.dataset.act;
+    if (b.dataset.withdrawAsk || b.dataset.withdrawCancel) {
+      const id = b.dataset.withdrawAsk || b.dataset.withdrawCancel;
+      const panel = $(`[data-withdraw-panel="${CSS.escape(id)}"]`); const ask = $(`[data-withdraw-ask="${CSS.escape(id)}"]`);
+      const open = Boolean(b.dataset.withdrawAsk) && panel.hidden;
+      panel.hidden = !open; ask.setAttribute("aria-expanded", String(open));
+      (open ? panel.querySelector("[data-withdraw-reason]") : ask).focus();
+      return;
+    }
+    if (b.dataset.withdraw) {
+      const id = b.dataset.withdraw; const li = b.closest("li");
+      const reason = ((li && li.querySelector("[data-withdraw-reason]")) || { value: "" }).value.trim();
+      b.disabled = true;
+      const r = await api(`${base}/takes/${encodeURIComponent(id)}/withdraw`, { method: "POST", body: reason ? { reason } : {} });
+      if (!st.data) return;
+      if (!r.ok) { b.disabled = false; return say(r.data.error || "The withdrawal was refused.", "err"); }
+      const tk = st.data.takes.find((x) => x.id === id);
+      if (tk) { tk.status = "withdrawn"; tk.withdrawn_at = (r.data.take && r.data.take.withdrawn_at) || new Date().toISOString(); }
+      purgeTakes(); draw();
+      const h = $("[data-takes-heading]"); if (h) h.focus({ preventScroll: true });
+      say("Consent withdrawn. This take will not be played again; clips that used it are silent.", "ok");
+      return;
+    }
     if (act === "play") return play();
     if (act === "stop") return stop();
     if (act === "home") { engine.stop(); st.playhead = 0; draw(); return; }
@@ -432,7 +564,7 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
     if (act === "addnotes") { const t = s.tracks.find((x) => x.kind === "instrument"); if (!t) return; const r = S.addPatternClip(s, { trackId: t.id, startBeat: S.snapBeat(s, st.playhead), patternId: s.patterns[0].id, kind: "midi" }); commit(r.session, "Keys placed."); return; }
     if (b.dataset.placeTake) {
       const tk = st.data.takes.find((x) => x.id === b.dataset.placeTake); const t = armedTrack();
-      try { const buf = await fetchBuffer(`take:${tk.id}`, `${base}/takes/${tk.id}/play`); const r = S.addAudioClip(s, { trackId: t.id, startBeat: S.snapBeat(s, st.playhead), source: { takeId: tk.id }, durationSec: buf.duration, name: tk.label }); st.selected = r.clip.id; commit(r.session, `${tk.label} placed at ${bbt(s, st.playhead)}.`); }
+      try { if (!(await revalidate()) || !readyTakes().has(tk.id)) { if (st.data) { draw(); say("That take is no longer available.", "err"); } return; } const buf = await fetchBuffer(`take:${tk.id}`, `${base}/takes/${tk.id}/play`); const r = S.addAudioClip(s, { trackId: t.id, startBeat: S.snapBeat(s, st.playhead), source: { takeId: tk.id }, durationSec: buf.duration, name: tk.label }); st.selected = r.clip.id; commit(r.session, `${tk.label} placed at ${bbt(s, st.playhead)}.`); }
       catch (err) { say(err.message, "err"); }
       return;
     }
@@ -457,6 +589,7 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
     }
     if (b.dataset.seek) { const a = $("[data-review-audio]"); if (a) { a.currentTime = Number(b.dataset.seek) / 1000; a.play().catch(() => {}); } return; }
     if (b.dataset.playAsset || b.dataset.playTake) {
+      pauseOtherAudio();
       const path = b.dataset.playAsset ? `${base}/assets/${b.dataset.playAsset}/play` : `${base}/takes/${b.dataset.playTake}/play`;
       const r = await api(path, { method: "POST", body: {} }); const a = $("[data-archive-audio]");
       if (r.ok && a) { a.hidden = false; a.src = r.data.url; a.play().catch(() => {}); } else say(r.data.error || "Refused.", "err"); return;
@@ -494,6 +627,7 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
     st.data.credits = credits; draw(); say("Credits saved.", "ok");
   });
   root.addEventListener("change", async (e) => {
+    if (!st.data) return;
     const el = e.target; const s = sess();
     if (el.matches("[data-consent]")) { st.consent = el.checked; draw(); return; }
     if (el.matches("[data-import]")) { importBeat(el.files && el.files[0]); return; }
@@ -518,7 +652,7 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
   });
   /* live feedback while a slider moves, committed on change */
   root.addEventListener("input", (e) => {
-    const el = e.target; if (!el.dataset.mix && !el.matches("[data-master]")) return;
+    const el = e.target; if (!st.data || (!el.dataset.mix && !el.matches("[data-master]"))) return;
     const out = el.parentElement.querySelector("output"); if (out) out.textContent = el.dataset.mix === "pan" ? Number(el.value).toFixed(2) : `${Number(el.value).toFixed(1)} dB`;
     if (engine.ctx) { const live = el.matches("[data-master]") ? S.setSession(sess(), { master: { volumeDb: Number(el.value) } }) : S.setTrack(sess(), el.dataset.track, { [el.dataset.mix]: Number(el.value) }); engine.apply(live); }
   });
@@ -557,7 +691,7 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
     commit(next, d.mode === "move" ? "Moved." : "Trimmed. The original take is unchanged.");
   });
   root.addEventListener("keydown", (e) => {
-    if (e.target.matches("input, textarea, select")) return;
+    if (!st.data || e.target.matches("input, textarea, select")) return;
     const mod = e.ctrlKey || e.metaKey;
     if (mod && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); }
     else if (mod && e.key.toLowerCase() === "y") { e.preventDefault(); redo(); }
@@ -568,11 +702,14 @@ export async function mountDaw(root, { projectId, view = "record", api, context 
   });
   root.setAttribute("tabindex", "-1");
   globalThis.addEventListener("beforeunload", (e) => { if (st.dirty) { e.preventDefault(); e.returnValue = ""; } });
+  /* leaving the page (or the browser freezing it) disposes the private audio; coming back reloads from the server */
+  globalThis.addEventListener("pagehide", () => dispose());
+  globalThis.addEventListener("pageshow", (e) => { if (e.persisted) load().then((ok) => { if (ok) draw(); }); });
 
   if (!(await load())) return null;
   draw();
   say(st.baseVersion ? `Opened version ${st.baseVersion}.` : "New project: import a beat, then record over it.");
   tick();
   /* a handle for tests and for the hosting page */
-  return { state: st, session: sess, engine, save, reload: () => load().then(draw), buffers };
+  return { state: st, session: sess, engine, save, reload: () => load().then((ok) => { if (ok) draw(); return ok; }), revalidate, dispose, buffers };
 }

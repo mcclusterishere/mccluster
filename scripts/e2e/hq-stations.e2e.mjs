@@ -9,7 +9,7 @@
 // every request to a non-local host is aborted except the API host, which is answered in-process.
 //
 // Needs: PostgreSQL 16 reachable as PGHOST/PGPORT/PGUSER (trust auth), POSTGREST_BIN (PostgREST 12), Playwright's
-// Chromium, and THREE_DIR (an unpacked three@0.180.0 npm package) for the 3D viewer step.
+// Chromium (or CHROMIUM_PATH), and THREE_DIR (an unpacked three@0.180.0 npm package) for the 3D viewer step.
 // Usage:
 //   PGHOST=127.0.0.1 PGPORT=5497 PGUSER=postgres POSTGREST_BIN=/path/postgrest THREE_DIR=/path/three/package \
 //   HQ_E2E_OUT=/path/to/screens node scripts/e2e/hq-stations.e2e.mjs
@@ -36,6 +36,11 @@ const check = (name, fn) => Promise.resolve().then(fn).then(() => { results.push
 /* ---------- database ---------- */
 execFileSync(join(ROOT, 'scripts/test-hq-stations-db.sh'), { env: { ...process.env, KEEP_DB: DB, PGHOST: PG.host, PGPORT: PG.port, PGUSER: PG.user }, stdio: 'inherit' });
 const sql = (q) => execFileSync('psql', ['-h', PG.host, '-p', PG.port, '-U', PG.user, '-d', DB, '-At', '-v', 'ON_ERROR_STOP=1', '-c', q], { encoding: 'utf8' }).trim();
+/* the Floor 4 stations open the Creator Studio DAW, whose sessions and project files are the DAW's pending migration
+   (applied on top, in the promotion order of supabase/pending/PROMOTION-ORDER.md; the free-lab file is independent of it) */
+for (const f of ['supabase/tests/creator_studio_daw.stub.sql', 'supabase/pending/20261129180000_creator_studio_daw_v1.sql']) {
+  execFileSync('psql', ['-h', PG.host, '-p', PG.port, '-U', PG.user, '-d', DB, '-q', '-v', 'ON_ERROR_STOP=1', '-f', join(ROOT, f)], { stdio: 'inherit' });
+}
 const U = { owner: randomUUID(), a: randomUUID(), b: randomUUID(), c: randomUUID() };
 const M = { a: randomUUID(), b: randomUUID(), c: randomUUID() };
 const HOUSE = randomUUID(), COHORT = randomUUID();
@@ -171,7 +176,7 @@ await new Promise((r) => site.listen(4173, '127.0.0.1', r));
 const SITE = 'http://127.0.0.1:4173';
 
 /* ---------- browser ---------- */
-const browser = await chromium.launch({ headless: true, args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const pageErrors = [];
 async function device(who, { profile = null, width = 390, height = 844 } = {}) {
   const opts = profile ? { ...devices[profile] } : { viewport: { width, height }, deviceScaleFactor: 2, isMobile: width < 700, hasTouch: width < 700 };
@@ -219,7 +224,7 @@ try {
     assert.equal(r.status, 200);
     const all = r.data.floors.flatMap((f) => f.stations);
     assert.equal(all.length, 19);
-    for (const id of ['f4-recording-room', 'f1-orientation', 'f5-source-review', 'f6-tabletop-briefing']) assert.deepEqual([all.find((s) => s.id === id).status, all.find((s) => s.id === id).reason], ['gated', 'not_bound'], id);
+    for (const id of ['f4-recording-room', 'f4-listening-wall', 'f1-orientation', 'f5-source-review', 'f6-tabletop-briefing']) assert.deepEqual([all.find((s) => s.id === id).status, all.find((s) => s.id === id).reason], ['gated', 'not_bound'], id);
     assert.equal(all.filter((s) => s.status === 'not_wired').length, 8);
   });
 
@@ -257,21 +262,24 @@ try {
   await check('assigned participant opens the booth, consents, records and saves a take', async () => {
     await A1.page.locator('[data-station-card="f4-recording-room"] a').click();
     await A1.page.waitForURL('**/hq/station.html?id=f4-recording-room');
-    await A1.page.locator('[data-view="studio"]').waitFor();
-    assert.equal(await A1.page.locator('[data-rec]').isDisabled(), true, 'recording is off until consent');
+    /* the booth opens the Creator Studio DAW's record view over the bound project (js/creator-daw/daw.mjs) */
+    await A1.page.locator('[data-daw-view="record"]').waitFor();
+    assert.equal(await A1.page.locator('[data-act="record"]').isDisabled(), true, 'recording is off until consent');
     await noSideScroll(A1.page, 'booth');
     await shot(A1.page, '03-booth-consent.png');
     await A1.page.locator('[data-consent]').check();
-    await A1.page.locator('[data-label]').fill('Phone test take');
-    await A1.page.locator('[data-rec]').click();
+    await A1.page.locator('[data-act="record"]').click();
+    await A1.page.locator('[data-act="stoprec"]').waitFor({ timeout: 15000 });
     await A1.page.waitForTimeout(2200);
-    await A1.page.locator('[data-stop]').click();
-    await A1.page.locator('[data-save]:not([disabled])').waitFor();
-    await A1.page.locator('[data-save]').click();
-    await A1.page.locator('[data-rec-status].ok').waitFor({ timeout: 15000 });
+    await A1.page.locator('[data-act="stoprec"]').click();
+    await A1.page.locator('[data-take-preview]').waitFor();
+    await A1.page.locator('[data-act="keep"]').click();
+    await A1.page.waitForFunction(() => /Vocal take 1 saved/.test(document.querySelector('[data-daw-status]').textContent), null, { timeout: 15000 });
+    await A1.page.locator('[data-act="save"]').click();
+    await A1.page.waitForFunction(() => /Saved as version 1/.test(document.querySelector('[data-daw-status]').textContent), null, { timeout: 15000 });
     await A1.page.locator('[data-takes] li[data-take]').first().waitFor();
     takeId = await A1.page.locator('[data-takes] li[data-take]').first().getAttribute('data-take');
-    await A1.page.locator('[data-recorder]').scrollIntoViewIfNeeded();
+    await A1.page.locator('[data-takes]').scrollIntoViewIfNeeded();
     await shot(A1.page, '04-booth-saved.png');
     const row = sql(`select status, consent_version, length(consent_statement_sha256), content_type, byte_size > 0 from public.creator_studio_takes where id='${takeId}'`);
     assert.equal(row, 'ready|hq-booth-test-take-v1|64|audio/webm|t');
@@ -306,17 +314,80 @@ try {
   await check('the same participant reopens and plays the take on a second device', async () => {
     await A2.page.goto(station('f4-recording-room'));
     await A2.page.locator(`[data-take="${takeId}"]`).waitFor();
-    await A2.page.locator(`[data-play="${takeId}"]`).click();
-    await A2.page.locator('[data-play-status].ok').waitFor();
-    const src = await A2.page.locator('[data-player]').getAttribute('src');
+    /* the DAW's archive plays an original take through a fresh signed link */
+    await A2.page.locator('[data-view="archive"]').click();
+    await A2.page.locator(`[data-play-take="${takeId}"]`).click();
+    await A2.page.waitForFunction(() => (document.querySelector('[data-archive-audio]').getAttribute('src') || '').startsWith('http'));
+    const src = await A2.page.locator('[data-archive-audio]').getAttribute('src');
     const bytes = await A2.page.evaluate(async (u) => (await (await fetch(u)).arrayBuffer()).byteLength, src);
     assert.ok(bytes > 0, 'the signed link serves the take');
+    await A2.page.waitForFunction(() => document.querySelector('[data-archive-audio]').currentTime > 0, null, { timeout: 5000 });
     await shot(A2.page, '05-booth-second-device.png');
+    await A2.page.locator('[data-view="record"]').click();
   });
   await check('a second authorized member (B) sees and plays the same take', async () => {
     const r = await call('GET', '/v1/hq/stations/f4-recording-room', 'b');
     assert.equal(r.status, 200); assert.ok(r.data.view.takes.some((t) => t.id === takeId && t.mine === false));
     assert.equal((await call('POST', `/v1/hq/stations/f4-recording-room/takes/${takeId}/play`, 'b', {})).status, 200);
+  });
+
+  await check('listening wall: a member plays privately at 390px; recording and withdrawal are refused', async () => {
+    const binding = await call('POST', '/v1/hq/admin/stations/f4-listening-wall/binding', 'owner', { target_id: projectId, enabled: true });
+    assert.equal(binding.status, 200, JSON.stringify(binding.data));
+    const wall = await device('b');
+    try {
+      await wall.page.goto(station('f4-listening-wall'));
+      /* the wall opens the DAW's review view; it shows no recorder and no withdrawal control */
+      await wall.page.locator('[data-daw-view="review"]').waitFor();
+      assert.equal(await wall.page.locator('[data-act="record"], [data-withdraw-ask]').count(), 0);
+      /* private playback of the saved arrangement: the take is decoded from a signed link and the meters move */
+      await wall.page.locator('[data-act="play"]').click();
+      await wall.page.waitForFunction((id) => window.MCC_STUDIO_DAW.engine.playing && window.MCC_STUDIO_DAW.buffers.has(`take:${id}`), takeId, { timeout: 15000 });
+      const heard = await wall.page.evaluate(async () => { let m = 0; for (let i = 0; i < 30; i++) { m = Math.max(m, window.MCC_STUDIO_DAW.engine.level('master')); await new Promise((r) => setTimeout(r, 50)); } return m; });
+      assert.ok(heard > 0, `the take plays on the wall (master level ${heard})`);
+      await wall.page.locator('[data-act="stop"]').click();
+      await noSideScroll(wall.page, 'listening wall');
+      await shot(wall.page, '05b-listening-wall.png');
+      for (const suffix of ['', `/${takeId}/finalize`, `/${takeId}/withdraw`]) {
+        const r = await call('POST', `/v1/hq/stations/f4-listening-wall/takes${suffix}`, 'b', {});
+        assert.equal(r.status, 409); assert.equal(r.data.detail.state, 'listen_only');
+      }
+      for (const [who, status] of [[null, 401], ['c', 403]]) {
+        assert.equal((await call('GET', '/v1/hq/stations/f4-listening-wall', who)).status, status);
+        assert.equal((await call('POST', `/v1/hq/stations/f4-listening-wall/takes/${takeId}/play`, who, {})).status, status);
+      }
+    } finally { await wall.context.close(); }
+  });
+
+  await check('recorder withdraws with confirmation; new playback is refused and other members lose the take', async () => {
+    const panel = A2.page.locator(`[data-withdraw-panel="${takeId}"]`);
+    await panel.waitFor({ state: 'hidden' });
+    await A2.page.locator(`[data-withdraw-ask="${takeId}"]`).click();
+    await panel.waitFor({ state: 'visible' });
+    assert.equal(await A2.page.locator(`[data-withdraw-ask="${takeId}"]`).getAttribute('aria-expanded'), 'true');
+    await A2.page.locator(`[data-withdraw-cancel="${takeId}"]`).click();
+    await panel.waitFor({ state: 'hidden' });
+    assert.equal(sql(`select status from public.creator_studio_takes where id='${takeId}'`), 'ready');
+    await A2.page.locator(`[data-withdraw-ask="${takeId}"]`).click();
+    await panel.locator('[data-withdraw-reason]').fill('Synthetic rehearsal withdrawal');
+    await A2.page.locator(`[data-withdraw="${takeId}"]`).click();
+    await A2.page.locator(`[data-take="${takeId}"][data-status="withdrawn"]`).waitFor();
+    assert.equal(await A2.page.evaluate((id) => window.MCC_STUDIO_DAW.buffers.has(`take:${id}`), takeId), false, 'the decoded take is gone from this device');
+    assert.equal(await A2.page.locator('[data-archive-audio][src]').count(), 0, 'no player keeps its link');
+    assert.equal(await A2.page.evaluate(() => document.activeElement.matches('[data-takes-heading]')), true);
+    await noSideScroll(A2.page, 'withdrawn take');
+    await shot(A2.page, '05c-consent-withdrawn.png');
+    for (const id of ['f4-recording-room', 'f4-listening-wall']) {
+      const r = await call('GET', `/v1/hq/stations/${id}`, 'b');
+      assert.equal(r.status, 200); assert.ok(!r.data.view.takes.some((t) => t.id === takeId));
+      assert.equal((await call('POST', `/v1/hq/stations/${id}/takes/${takeId}/play`, 'b', {})).status, 410);
+    }
+    await A1.page.reload();
+    await A1.page.locator(`[data-take="${takeId}"][data-status="withdrawn"]`).waitFor();
+    assert.equal(sql(`select status||'|'||(withdrawn_by=created_by)||'|'||consent_version from public.creator_studio_takes where id='${takeId}'`), 'withdrawn|true|hq-booth-test-take-v1');
+    assert.ok([...objects.keys()].some((k) => k.endsWith(`${takeId}.webm`)), 'withdrawal retains the private object pending an owner retention rule');
+    // Previously issued signed URLs may remain usable until their two-minute expiry. This proves refusal of
+    // new playback requests, not immediate invalidation of already delivered bytes or storage URLs.
   });
 
   /* ---- denials ---- */
@@ -359,7 +430,7 @@ try {
     await O.page.waitForURL(/\/hq\/station\.html\?id=f4-recording-room&return=/);
     const u = new URL(O.page.url());
     assert.equal(u.pathname, '/hq/station.html'); assert.equal(u.searchParams.get('id'), 'f4-recording-room');
-    await O.page.locator('[data-view="studio"]').waitFor();
+    await O.page.locator('[data-daw-view="record"]').waitFor();
     assert.match(await O.page.locator('[data-back]').textContent(), /Back to the building/);
     await shot(O.page, '09-booth-opened-from-3d.png');
     await O.page.locator('[data-back]').click();
@@ -372,7 +443,7 @@ try {
     const O = await device('owner', { width: 390 });
     await O.page.goto(`${SITE}/hq/index.html`);
     await O.page.locator('[data-owner]:not([hidden])').waitFor();
-    await O.page.locator('[data-owner] summary').click();
+    await O.page.locator('[data-owner] > summary').click();
     await O.page.locator(`[data-revoke="${projectId}|${U.a}"]`).click();
     await O.page.locator('[data-owner-status].ok').waitFor();
     await O.context.close();
@@ -380,6 +451,8 @@ try {
     const r = await call('GET', '/v1/hq/stations/f4-recording-room', 'a');
     assert.equal(r.status, 403); assert.equal(r.data.detail.reason, 'revoked');
     assert.equal((await call('POST', `/v1/hq/stations/f4-recording-room/takes/${takeId}/play`, 'a', {})).status, 403);
+    assert.equal((await call('GET', '/v1/hq/stations/f4-listening-wall', 'a')).status, 403);
+    assert.equal((await call('POST', `/v1/hq/stations/f4-listening-wall/takes/${takeId}/play`, 'a', {})).status, 403);
     await A1.page.reload();
     await A1.page.locator('[data-state="denied"][data-reason="revoked"]').waitFor();
     await shot(A1.page, '10-booth-revoked.png');
@@ -482,10 +555,10 @@ try {
   /* ---- audit, not-wired, owner panel, desktop ---- */
   await check('every HQ write is in control_audit under the house org', async () => {
     const events = sql(`select string_agg(distinct event, ',' order by event) from public.control_audit where org_id='${HOUSE}' and capability='hq.stations'`).split(',');
-    for (const e of ['hq.studio.project_created', 'hq.studio.member_granted', 'hq.station.bound', 'hq.studio.take_consented', 'hq.studio.take_saved', 'hq.studio.member_revoked', 'hq.station.disabled', 'hq.exercise.created', 'hq.exercise.checked_in', 'hq.exercise.evidence_submitted', 'hq.exercise.evidence_reviewed', 'hq.exercise.debrief_drafted', 'hq.exercise.debrief_finalized']) assert.ok(events.includes(e), `missing ${e}`);
+    for (const e of ['hq.studio.project_created', 'hq.studio.member_granted', 'hq.station.bound', 'hq.studio.take_consented', 'hq.studio.take_saved', 'hq.studio.take_withdrawn', 'hq.studio.member_revoked', 'hq.station.disabled', 'hq.exercise.created', 'hq.exercise.checked_in', 'hq.exercise.evidence_submitted', 'hq.exercise.evidence_reviewed', 'hq.exercise.debrief_drafted', 'hq.exercise.debrief_finalized']) assert.ok(events.includes(e), `missing ${e}`);
     await F.page.goto(`${SITE}/hq/index.html`);
     await F.page.locator('[data-owner]:not([hidden])').waitFor();
-    await F.page.locator('[data-owner] summary').click();
+    await F.page.locator('[data-owner] > summary').click();
     await F.page.locator('[data-audit] li b').first().waitFor();
     await F.page.locator('[data-audit]').scrollIntoViewIfNeeded();
     await shot(F.page, '17-owner-controls-audit.png');

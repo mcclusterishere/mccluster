@@ -1424,6 +1424,15 @@ Owner, 2026-11-03: every screen in the building opens a whole page on your phone
 
 ## HQ module and cohort integration pre-work
 
+**2026-11-29, backlog rehearsal (branch only):** the stack includes the F4 listening wall, consent withdrawal,
+free diagnosis lab and cohort booking/owner/facilitator paths. The station browser rehearsal exposed a confirmation
+panel that ignored `hidden`; `.withdraw[hidden]` now keeps it hidden until opened and after cancellation. The
+rehearsal also corrects the stale four-wired-station expectation and nested owner-summary selector. The missing
+free-lab contract/content entries were added to the building file index. Ordered migration dependencies and reverse
+rollback notes are in `supabase/pending/PROMOTION-ORDER.md` sections 23–24. Payment proof uses a local Stripe test
+stand-in; real Stripe sandbox, owner decisions and production release remain separate gates. No station/cohort was
+activated in production and no floor geometry, render asset or furniture file changed.
+
 A checked planning map now reuses canonical room, screen and sandbox-scenario references. No station or cohort has been activated. F4 consented recording is the proposed first end-to-end slice.
 
 **2026-11-28, first slice wired on a branch (not deployed):** `f4-recording-room` opens a private Creator Studio project, and `f1-orientation` → `f5-source-review` → `f6-tabletop-briefing` run a synthetic cohort exercise on the existing learning record. Both entrances use `/hq/station.html?id=<station>`; the 3D viewer stays owner-only. Tables are in a pending migration (not applied). Register, verification and release blockers: [HQ-STATION-WIRING.md](HQ-STATION-WIRING.md). No floor geometry, render asset or furniture file was changed.
