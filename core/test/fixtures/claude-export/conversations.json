@@ -1,0 +1,41 @@
+[
+  {
+    "uuid": "c0000000-0000-4000-8000-000000000001",
+    "name": "Synthetic: design the ingest adapter",
+    "project_uuid": "6f1c0e2a-1b2c-4d3e-8f40-000000000001",
+    "created_at": "2026-11-20T14:00:00Z",
+    "updated_at": "2026-11-20T14:05:00Z",
+    "chat_messages": [
+      {"uuid": "m0000000-0000-4000-8000-000000000001", "sender": "human", "created_at": "2026-11-20T14:00:00Z",
+       "content": [{"type": "text", "text": "Draft the adapter. My test address is fixture.person@example.com and my test key is {{SYNTHETIC_ANTHROPIC_KEY}}."}],
+       "attachments": [{"file_name": "private.pdf", "file_type": "pdf", "file_size": 1200, "extracted_content": "PRIVATE ATTACHMENT TEXT"}], "files": [{"file_name": "photo.jpg"}]},
+      {"uuid": "m0000000-0000-4000-8000-000000000002", "sender": "assistant", "created_at": "2026-11-20T14:01:00Z",
+       "content": [{"type": "thinking", "thinking": "private reasoning"}, {"type": "text", "text": "Here is a plan. Call 203-555-0147 if needed."}, {"type": "tool_use", "name": "x", "input": {}}]},
+      {"uuid": "m0000000-0000-4000-8000-000000000003", "sender": "human", "created_at": "2026-11-20T14:02:00Z", "content": [{"type": "text", "text": "ok"}]},
+      {"uuid": "m0000000-0000-4000-8000-000000000004", "sender": "assistant", "created_at": "2026-11-20T14:03:00Z", "content": [{"type": "text", "text": "Done."}]},
+      {"uuid": "m0000000-0000-4000-8000-000000000005", "sender": "human", "created_at": "2026-11-20T14:04:00Z", "content": [{"type": "text", "text": "ok"}]},
+      {"uuid": "m0000000-0000-4000-8000-000000000006", "sender": "human", "created_at": "2026-11-20T14:05:00Z", "content": [], "files": [{"file_name": "screenshot.png"}]}
+    ]
+  },
+  {
+    "uuid": "c0000000-0000-4000-8000-000000000002",
+    "name": "Synthetic: password reset",
+    "project_uuid": "6f1c0e2a-1b2c-4d3e-8f40-000000000001",
+    "created_at": "2026-11-21T09:00:00Z",
+    "updated_at": "2026-11-21T09:01:00Z",
+    "chat_messages": [
+      {"uuid": "m1000000-0000-4000-8000-000000000001", "sender": "human", "created_at": "2026-11-21T09:00:00Z", "text": "password=hunter2fixture and card 4242 4242 4242 4242, token Bearer abcdefghijklmnopqrstuvwxyz012345"},
+      {"uuid": "m1000000-0000-4000-8000-000000000002", "sender": "assistant", "created_at": "2026-11-21T09:01:00Z", "text": "Never paste those. Rotate them."}
+    ]
+  },
+  {
+    "uuid": "c0000000-0000-4000-8000-000000000003",
+    "name": "Synthetic: unrelated chat outside the project",
+    "created_at": "2026-11-22T09:00:00Z",
+    "updated_at": "2026-11-22T09:01:00Z",
+    "chat_messages": [
+      {"uuid": "m2000000-0000-4000-8000-000000000001", "sender": "human", "created_at": "2026-11-22T09:00:00Z", "text": "This one must not be selected by the project filter."}
+    ]
+  }
+]
+

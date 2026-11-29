@@ -1,0 +1,13 @@
+[Unit]
+Description=Seed the incremental ontology refresh once an hour
+
+[Timer]
+OnBootSec=10min
+OnCalendar=hourly
+RandomizedDelaySec=5min
+AccuracySec=15s
+Persistent=true
+Unit=mccluster-core-ontology-refresh.service
+
+[Install]
+WantedBy=timers.target
