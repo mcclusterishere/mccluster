@@ -16,9 +16,12 @@ Paste the prompt below into the next agent session.
 - `EU_HQ_Interiors_v2.blend`, `EU_HQ_Interiors_v2-build-report.json`, `hq-interior-v2-verification.json` and the
   inventory CSV were rebuilt from that code and committed. **86/86** in a fresh process. Build counts
   (`ELECTRONICS floor placed unplaced`): 1 98 0, 2 73 2, 3 86 0, 4 120 0, 5 110 0, 6 105 0, 7 27 4.
-- **Renders are NOT yet refreshed for this build.** `renders/` still holds the previous pass. A cloud CPU chain was
-  running (studio sheets, then all views, then the Halo hero shots). If its renders are not on the branch, they were
-  lost with the container: do steps 1–4 below.
+- **Renders refreshed from this build** (cloud CPU, 2026-11-29): `renders/` (all `F0X_TOP/EYE/BOARD`, eight `F0X_EL_*`
+  close-ups, `F01_ENTRY`, `BEFORE_F01/F06_*`, 40 samples; Halo hero shots `F06_HALO_CLOSE` 200 samples and
+  `F06_HALO_SUITE` 128 samples at 1920×1080), `renders/compare/` recomposed, and 88 studio views in `renders/devices/`
+  with the contact sheet `flagship_studio_sheet.jpg`. Known flaw: the two Sentrol 1078 studio views are badly framed
+  (the part is about 25 mm; the auto-framing misses it). Fix the framing in `render_device_studio.py` for tiny masters.
+- These are review quality on CPU. The steps below are now the **GPU final-quality pass** on Prime.
 
 **Do next, in order (best on Prime: Cycles on the GPU)**
 1. Studio sheets: `render_device_studio.py -- --outdir <png>/devices --samples 64`. Then make JPEGs in
