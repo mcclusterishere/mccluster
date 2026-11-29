@@ -90,6 +90,7 @@ class HQMappingTests(unittest.TestCase):
 
     def test_wiring_is_explicit_and_honest(self):
         wired = {"f4-recording-room": ("creator_studio_project", None),
+                 "f4-listening-wall": ("creator_studio_project", "listen"),
                  "f1-orientation": ("hseep_exercise", "checkin"),
                  "f5-source-review": ("hseep_exercise", "evidence"),
                  "f6-tabletop-briefing": ("hseep_exercise", "debrief")}

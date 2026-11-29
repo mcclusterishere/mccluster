@@ -52,18 +52,18 @@ No second auth, database, audit ledger or cohort store. New tables (`hq_station_
 
 ## Status register
 
-Status words: **live** = wired, bound by the owner and switched on, so the route opens real app records through server checks. **Gated** = wired, but not bound, switched off, or its tables are not provisioned yet; the route shows the plain reason and no app. **Not wired** = no app route; directory card only. The public directory (`GET /v1/hq/stations`) computes live/gated at request time from the bindings, so the page never claims more than the database holds.
+Status words: **live** = wired, bound by the owner and switched on, so the route opens real app records through server checks. **Gated** = wired, but not bound, switched off, or its tables are not provisioned yet; the route shows the plain reason and no app. **Not wired** = no app route; directory card only. The public directory (`GET /v1/hq/stations`) computes live/gated at request time from the bindings, so the page never claims more than the database holds. A signed-in caller always gets it uncached (`private, no-store`, `Vary: Authorization`), so the scroll view and the 3D building show the same status right after a bind or a switch; a guest may be served from a 30-second cache.
 
 | Floor | Station | In the tested build (this branch) | In production today | Scroll entrance | 3D entrance |
 | --- | --- | --- | --- | --- | --- |
-| F4 | `f4-recording-room` | **Live**: private Creator Studio project, consented take, reopen on a second device; unassigned, signed-out and revoked refused | **Gated** (`not_provisioned`): pending migration, Worker not deployed | Open station | Same route from `SCR-F4-RECORDING-MONITOR-01`. **Gated**: the 3D viewer is owner-only, so participants use the scroll view |
+| F4 | `f4-recording-room` | **Live**: private Creator Studio project, consented take, reopen on a second device; unassigned, signed-out and revoked refused; the recorder withdraws consent (Worker and DB tests) | **Gated** (`not_provisioned`): pending migration, Worker not deployed | Open station | Same route from `SCR-F4-RECORDING-MONITOR-01`. **Gated**: the 3D viewer is owner-only, so participants use the scroll view |
 | F1 | `f1-orientation` | **Live**: synthetic exercise check-in for a cohort seat | **Gated** (`not_provisioned`) | Open station | Same route from `SCR-F1-DIRECTORY-01`; owner-only viewer |
 | F5 | `f5-source-review` | **Live**: synthetic evidence packet (hash-chained), facilitator HSEEP rating | **Gated** (`not_provisioned`) | Open station | Same route from `SCR-F5-SOURCE-DISPLAY-01`; owner-only viewer |
 | F6 | `f6-tabletop-briefing` | **Live**: facilitator hotwash and AAR, draft then final (final needs a Floor 5 review) | **Gated** (`not_provisioned`) | Open station | Same route from `SCR-F6-BRIEFING-DISPLAY-01`; owner-only viewer |
+| F4 | `f4-listening-wall` | **Live** (Worker tests): playback only of a bound private project's ready takes for its active members; recording and withdrawal refused (`listen_only`); a withdrawn take is never listed | **Gated** (`not_provisioned`) | Open station | Same route from `SCR-F4-DISPLAY-LISTEN`; owner-only viewer |
 | B1 | `b1-systems-lab` | Not wired | Not wired | Card only | Owner-only sandbox screen app |
 | F2 | `f2-issue-desk` | Not wired | Not wired | Card only | Owner-only sandbox screen app |
 | F3 | `f3-assignment-desk` | Not wired | Not wired | Card only | Owner-only sandbox screen app |
-| F4 | `f4-listening-wall` | Not wired | Not wired | Card only | Owner-only sandbox screen app |
 | F4 | `f4-screening-wall` | Not wired | Not wired | Card only | Owner-only sandbox screen app |
 | F6 | `f6-halo-desk` | Not wired (no screen) | Not wired | Card only | None |
 | F6 | `f6-prim2-desk` | Not wired (no screen) | Not wired | Card only | None |
@@ -77,6 +77,17 @@ The owner-only sandbox screen apps are training clones, not working labs; this r
 1. The owner creates a private project (`POST /v1/hq/admin/projects`; the owner becomes its first member), grants members by account ID, and binds `f4-recording-room` to it. A member who is refused sees their own account ID to give the owner.
 2. A member opens the station, reads the consent statement (`hq-booth-test-take-v1`), ticks it, records in the browser, listens back and saves. The server refuses a take whose consent version or statement digest does not match, and the database refuses a take row without consent; consent and file never change once saved, and takes are never deleted through this path.
 3. The file goes to the private bucket through a one-time signed upload URL; playback is a two-minute signed link. Any active member on any signed-in device can play a ready take. Revocation keeps the row (`revoked_at`) and fails closed on the next call.
+4. **Withdrawing consent.** The person who recorded a take can withdraw it at the booth (`POST …/takes/<take>/withdraw`, reason optional). The house owner can do it for them on request (`POST /v1/hq/admin/projects/<project>/takes/<take>/withdraw`, the request noted as the reason). Either way:
+   - the row, its consent record and the audit row (`hq.studio.take_withdrawn`) stay;
+   - status becomes `withdrawn` for good, and the database refuses any later change or deletion;
+   - playback answers 410 and the listening wall never lists it;
+   - other members stop seeing it, including through RLS; the recorder still sees it, marked withdrawn.
+
+   The file stays in the private bucket: nothing is deleted through this path. Whether and when withdrawn files are purged is an owner decision (release blocker 7).
+
+## The F4 listening wall
+
+`f4-listening-wall` binds to a private Creator Studio project like the booth (owner controls: **Bind to f4-listening-wall**, usually the booth's project) and opens in playback-only mode (wiring step `listen`). Active members see and play the project's ready takes; signed-out, unassigned and revoked accounts are refused the same way as at the booth. Recording, finalizing and withdrawing answer 409 `listen_only`. It does not publish anything: the takes stay private to the project's members.
 
 ## The synthetic cohort exercise (F1 → F5 → F6)
 
@@ -93,7 +104,8 @@ The F1 station's own sandbox scenario in the map (`EU-PSC-VITA-INTAKE-V1`) is un
 
 - `scripts/test-hq-stations-db.sh`: the pending migration on a throwaway PostgreSQL 16 as the real API roles, applied twice, behaviour tests (consent required, take immutability, RLS for member, stranger, revoked and anon, binding checks), then rollback and re-apply.
 - `scripts/e2e/hq-stations.e2e.mjs`: the real Worker handler and pages against that schema behind a real PostgREST, Auth and Storage doubles, Chromium with a fake microphone, phone viewport. Covers both entrances, the second device, every refusal, revocation through the owner controls, the exercise end to end, the audit rows, the HQ Interior v2 pictures and anchors, and `scrollWidth === clientWidth` at 390 px (24 checks).
-- `workers/mccluster/test/hq-stations.test.mjs`, `scripts/test/hq-stations.test.mjs`, `production/verify_hq_module_training_map.py`.
+- `workers/mccluster/test/hq-stations.test.mjs` (with an in-memory PostgREST stand-in: the booth's take list, consent withdrawal by the recorder and by the owner on request, playback refused after withdrawal, the listening wall's playback-only refusals, and the fresh directory for signed-in callers), `scripts/test/hq-stations.test.mjs`, `production/verify_hq_module_training_map.py`.
+- The end-to-end browser run (`scripts/e2e/hq-stations.e2e.mjs`) has not yet been extended to withdrawal or the listening wall. Those are covered by the Worker and DB suites; adding them to the e2e is the next test step.
 
 ## Release blockers (owner decisions)
 
@@ -102,3 +114,5 @@ The F1 station's own sandbox scenario in the map (`EU-PSC-VITA-INTAKE-V1`) is un
 3. Decide whether station members (not only the house owner) may enter the 3D building viewer. Until then the 3D entrance is gated for participants and the scroll view is their way in.
 4. Bind the booth to a real private project and the exercise to a real cohort, then switch them on.
 5. Confirm the station-to-anchor pairings above, or move a station to a different HQ Interior v2 anchor.
+6. Consent wording: `hq-booth-test-take-v1` still reads "I can ask the project owner to remove it". That remains true, and members can now also withdraw a take themselves. Decide whether the statement should say so (a new version) and whether it needs legal review before real people record.
+7. Retention for withdrawn takes: keep the file in the private bucket (today), or purge it after a set period while keeping the row and audit trail. Purging is a storage deletion, so it needs the owner's rule first.

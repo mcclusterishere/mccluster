@@ -61,6 +61,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--hq-line); background: var(--hq-panel-2); color: var(--hq-text); font: 700 15px/1.2 inherit; text-decoration: none; cursor: pointer; }
 .btn.primary { background: #e6f7f1; color: #062018; border-color: transparent; }
 .btn.record { background: #ff5d5d; color: #1b0505; border-color: transparent; }
+.btn.danger { background: transparent; color: var(--hq-danger); border-color: currentColor; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.hq-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.withdraw { display: grid; gap: 8px; margin-top: 8px; padding: 12px; border: 1px dashed var(--hq-line); border-radius: 10px; }
+[tabindex="-1"]:focus { outline: none; }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .btn.block { width: 100%; }
 

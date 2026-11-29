@@ -11,6 +11,10 @@
    - f4-recording-room   a private Creator Studio project. Only an active, unrevoked member of that
                          project may open it, record a consented take and play takes back. Takes live
                          in the private bucket creator-studio-takes behind short-lived signed URLs.
+                         The person who recorded a take may withdraw their consent: the row and its
+                         audit trail stay, playback stops for good, other members stop seeing it.
+   - f4-listening-wall   the same kind of binding, playback only (wiring step "listen"): members play
+                         the project's ready takes; nothing is recorded or withdrawn there.
    - f1-orientation      a synthetic cohort exercise (a learning HSEEP exercise), check-in
    - f5-source-review    the same exercise: a participant submits a synthetic evidence packet onto
                          their hash-chained lab session; a facilitator rates it (HSEEP P/S/M/U)
@@ -29,6 +33,8 @@
    POST /v1/hq/stations/f4-recording-room/takes           consent + a signed upload for one take
    POST /v1/hq/stations/f4-recording-room/takes/:take/finalize
    POST /v1/hq/stations/f4-recording-room/takes/:take/play   short-lived playback link
+   POST /v1/hq/stations/f4-recording-room/takes/:take/withdraw   the recorder withdraws consent
+   POST /v1/hq/stations/f4-listening-wall/takes/:take/play   short-lived playback link (playback only)
    POST /v1/hq/stations/f1-orientation/checkin
    POST /v1/hq/stations/f5-source-review/evidence
    POST /v1/hq/stations/f5-source-review/review           facilitator
@@ -38,6 +44,7 @@
    POST /v1/hq/admin/projects                             house owner: a private project (owner is its first member)
    POST /v1/hq/admin/projects/:id/members                 house owner: grant { user_id }
    POST /v1/hq/admin/projects/:id/members/:user/revoke    house owner
+   POST /v1/hq/admin/projects/:id/takes/:take/withdraw     house owner, on the recorder's request (reason required)
    POST /v1/hq/admin/exercises                            house owner: a synthetic exercise for a cohort
    POST /v1/hq/admin/stations/:id/binding                 house owner: bind / switch a station */
 
@@ -64,6 +71,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const STATION_ID = /^(b1|f[1-6]|l7)-[a-z0-9-]{2,60}$/;
 const RATINGS = new Set(['P', 'S', 'M', 'U']);
 const OBSERVATIONS = new Set(['strength', 'area_for_improvement']);
+const LISTEN = 'listen';
 
 /* ---------- the station register (from the map; the map is the contract) ---------- */
 const STATIONS = new Map(MAP.stations.map((s) => [s.id, s]));
@@ -255,14 +263,24 @@ async function resolve(request, env, options, stationId) {
 async function consent() {
   return { version: CONSENT_VERSION, statement: CONSENT_STATEMENT, sha256: await sha256Hex(CONSENT_STATEMENT) };
 }
+function listenOnly(station) { return station.wiring.step === LISTEN; }
 async function studioView(env, ctx) {
-  const takes = await db(env, `creator_studio_takes?project_id=eq.${q(ctx.project.id)}&status=eq.ready&select=id,label,created_by,created_at,duration_ms,byte_size,content_type,consent_version,consented_at&order=created_at.desc&limit=50`);
+  const listen = listenOnly(ctx.station);
+  /* Ready takes for every member. A withdrawn take is shown only to the person who recorded it (as withdrawn,
+     never playable), so they can see their withdrawal took effect; the playback-only wall never lists it. */
+  const statuses = listen ? 'eq.ready' : 'in.(ready,withdrawn)';
+  const rows = await db(env, `creator_studio_takes?project_id=eq.${q(ctx.project.id)}&status=${statuses}&select=id,label,status,created_by,created_at,duration_ms,byte_size,content_type,consent_version,consented_at,withdrawn_at&order=created_at.desc&limit=100`);
+  const takes = (rows || [])
+    .filter((t) => t.status === 'ready' || t.created_by === ctx.user.id)
+    .slice(0, 50)
+    .map((t) => ({ ...t, created_by: undefined, mine: t.created_by === ctx.user.id, withdrawn_at: t.withdrawn_at || null }));
   return {
     kind: 'creator_studio_project',
+    mode: listen ? 'listen' : 'record',
     project: { id: ctx.project.id, title: ctx.project.title, synthetic: ctx.project.synthetic },
     role: ctx.role,
-    consent: await consent(),
-    takes: (takes || []).map((t) => ({ ...t, created_by: undefined, mine: t.created_by === ctx.user.id })),
+    consent: listen ? null : await consent(),
+    takes,
   };
 }
 
@@ -364,6 +382,7 @@ async function finalizeTake(env, ctx, takeId) {
   const row = await takeRow(env, ctx, takeId);
   if (row.created_by !== ctx.user.id) throw bad('Only the person who recorded a take finishes it', 403);
   if (row.status === 'ready') return { ok: true, take: { id: row.id, status: 'ready' } };
+  if (row.status === 'withdrawn') throw bad('This take was withdrawn', 409, { state: 'withdrawn' });
   const [folder, name] = row.storage_path.split('/');
   const res = await fetch(`${env.SUPABASE_URL}/storage/v1/object/list/${TAKE_BUCKET}`, {
     method: 'POST', headers: serviceHeaders(env), body: JSON.stringify({ prefix: folder, search: name, limit: 1 }), signal: AbortSignal.timeout(12_000),
@@ -380,6 +399,7 @@ async function finalizeTake(env, ctx, takeId) {
 }
 async function playTake(env, ctx, takeId) {
   const row = await takeRow(env, ctx, takeId);
+  if (row.status === 'withdrawn') throw bad('Consent for this take was withdrawn; it is not played again', 410, { state: 'withdrawn' });
   if (row.status !== 'ready') throw bad('This take is not finished', 409);
   const res = await fetch(`${env.SUPABASE_URL}/storage/v1/object/sign/${TAKE_BUCKET}/${row.storage_path}`, {
     method: 'POST', headers: serviceHeaders(env), body: JSON.stringify({ expiresIn: 120 }), signal: AbortSignal.timeout(12_000),
@@ -387,6 +407,32 @@ async function playTake(env, ctx, takeId) {
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data?.signedURL) throw bad('Could not prepare playback', 502);
   return { ok: true, url: `${env.SUPABASE_URL}/storage/v1${data.signedURL}`, expires_in: 120, content_type: row.content_type };
+}
+/* Consent withdrawal. The row, its consent record and the audit trail stay; the take is never played again and
+   other members stop seeing it. The file stays in the private bucket (no deletion through this path) until the
+   owner sets a retention rule: see HQ-STATION-WIRING.md. Idempotent. */
+async function markWithdrawn(env, actor, row, reason, how) {
+  if (row.status === 'withdrawn') return { ok: true, take: { id: row.id, status: 'withdrawn' }, already: true };
+  const now = new Date().toISOString();
+  await db(env, `creator_studio_takes?id=eq.${q(row.id)}&status=in.(pending,ready)`, {
+    method: 'PATCH', body: { status: 'withdrawn', withdrawn_at: now, withdrawn_by: actor.id, withdrawal_reason: reason },
+  });
+  const audited = await audit(env, actor, 'hq.studio.take_withdrawn', 'creator_studio_take', row.id, { project_id: row.project_id, by: how, previous_status: row.status, reason: reason ? 'given' : null });
+  return { ok: true, take: { id: row.id, status: 'withdrawn', withdrawn_at: now }, audit: audited };
+}
+async function withdrawReason(request, required) {
+  let body = {};
+  try { body = await request.json(); } catch { body = {}; }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) body = {};
+  const raw = body.reason == null ? '' : String(body.reason).trim();
+  if (!raw && !required) return null;
+  return text(raw, 'reason', 3, 400);
+}
+async function withdrawTake(request, env, ctx, takeId) {
+  const row = await takeRow(env, ctx, takeId);
+  if (row.created_by !== ctx.user.id) throw bad('Only the person who recorded a take can withdraw it here; ask the owner to withdraw it for you', 403);
+  const reason = await withdrawReason(request, false);
+  return markWithdrawn(env, ctx.user, row, reason, 'recorder');
 }
 
 /* ---------- synthetic cohort exercise ---------- */
@@ -499,12 +545,14 @@ async function debrief(request, env, ctx) {
 
 /* ---------- owner controls ---------- */
 async function adminState(env) {
-  const [bindings, projects, members] = await Promise.all([
+  const [bindings, projects, members, takes] = await Promise.all([
     db(env, 'hq_station_bindings?select=*&order=station_id.asc'),
     db(env, 'creator_studio_projects?select=id,title,synthetic,created_at,archived_at&order=created_at.desc&limit=50'),
     db(env, 'creator_studio_project_members?select=project_id,user_id,role,granted_at,revoked_at&order=granted_at.asc&limit=500'),
+    /* metadata only: the owner never gets a playback link here, only what is needed to act on a withdrawal request */
+    db(env, 'creator_studio_takes?select=id,project_id,label,status,created_by,created_at,withdrawn_at&order=created_at.desc&limit=200'),
   ]);
-  return { ok: true, bindings, projects, members };
+  return { ok: true, bindings, projects, members, takes };
 }
 async function adminAudit(env) {
   const org = await houseOrgId(env);
@@ -543,6 +591,12 @@ async function revokeMember(env, owner, projectId, userId) {
   }
   const audited = await audit(env, owner, 'hq.studio.member_revoked', 'creator_studio_project', projectId, { user_id: userId });
   return { ok: true, audit: audited };
+}
+async function ownerWithdrawTake(request, env, owner, projectId, takeId) {
+  const row = one(await db(env, `creator_studio_takes?id=eq.${q(takeId)}&project_id=eq.${q(projectId)}&select=id,project_id,status,created_by&limit=1`));
+  if (!row) throw bad('No such take in this project', 404);
+  const reason = await withdrawReason(request, true);
+  return markWithdrawn(env, owner, row, reason, 'owner_on_request');
 }
 async function createExercise(request, env, owner) {
   const body = await readJson(request);
@@ -597,7 +651,10 @@ async function route(request, env, options, path) {
 
   if (rest[0] === 'stations' && rest.length === 1) {
     if (m !== 'GET') notAllowed();
-    return { body: await publicDirectory(env), cache: 'public, max-age=30' };
+    /* A signed-in caller (the owner after a bind, a member after a grant) always gets the current state; a guest may
+       be served from a 30-second cache. The directory carries no private data either way. */
+    const authed = Boolean(request.headers.get('authorization'));
+    return { body: await publicDirectory(env), cache: authed ? 'private, no-store' : 'public, max-age=30', vary: 'Authorization' };
   }
   if (rest[0] === 'stations' && rest.length >= 2) {
     const stationId = rest[1];
@@ -613,9 +670,11 @@ async function route(request, env, options, path) {
     const kind = ctx.station.wiring.kind;
     const step = ctx.station.wiring.step;
     if (kind === 'creator_studio_project' && action[0] === 'takes') {
+      if (action.length === 3 && action[2] === 'play') return { body: await playTake(env, ctx, action[1]) };
+      if (listenOnly(ctx.station)) throw bad('This station plays takes back; record and withdraw at the recording room', 409, { state: 'listen_only' });
       if (action.length === 1) return { body: await createTake(request, env, ctx) };
       if (action.length === 3 && action[2] === 'finalize') return { body: await finalizeTake(env, ctx, action[1]) };
-      if (action.length === 3 && action[2] === 'play') return { body: await playTake(env, ctx, action[1]) };
+      if (action.length === 3 && action[2] === 'withdraw') return { body: await withdrawTake(request, env, ctx, action[1]) };
     }
     if (kind === 'hseep_exercise' && action.length === 1) {
       if (step === 'checkin' && action[0] === 'checkin') return { body: await checkin(request, env, ctx) };
@@ -633,6 +692,7 @@ async function route(request, env, options, path) {
     if (rest[1] === 'projects' && rest.length === 2) return { body: await createProject(request, env, owner) };
     if (rest[1] === 'projects' && rest[3] === 'members' && rest.length === 4) return { body: await grantMember(request, env, owner, uuid(rest[2], 'project id')) };
     if (rest[1] === 'projects' && rest[3] === 'members' && rest[5] === 'revoke' && rest.length === 6) return { body: await revokeMember(env, owner, uuid(rest[2], 'project id'), uuid(rest[4], 'user id')) };
+    if (rest[1] === 'projects' && rest[3] === 'takes' && rest[5] === 'withdraw' && rest.length === 6) return { body: await ownerWithdrawTake(request, env, owner, uuid(rest[2], 'project id'), uuid(rest[4], 'take id')) };
     if (rest[1] === 'exercises' && rest.length === 2) return { body: await createExercise(request, env, owner) };
     if (rest[1] === 'stations' && rest[3] === 'binding' && rest.length === 4) {
       if (!STATION_ID.test(rest[2])) throw bad('There is no station with that ID', 404);
@@ -656,10 +716,12 @@ export async function handleHq(request, env, options = {}) {
       return withCache(fail(request, env, 'HQ stations are not configured', 503, { state: 'not_provisioned' }));
     }
     const out = await route(request, env, options, path);
-    return withCache(reply(request, env, out.body), out.cache);
+    const res = withCache(reply(request, env, out.body), out.cache);
+    if (out.vary) res.headers.append('vary', out.vary);
+    return res;
   } catch (error) {
     const status = Number(error.status) || 500;
-    const known = [400, 401, 403, 404, 405, 409, 413, 502, 503].includes(status);
+    const known = [400, 401, 403, 404, 405, 409, 410, 413, 502, 503].includes(status);
     return withCache(fail(request, env, known ? error.message : 'HQ stations are unavailable right now', known ? status : 503, error.extra));
   }
 }

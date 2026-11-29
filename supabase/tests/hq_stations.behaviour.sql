@@ -97,5 +97,60 @@ do $$ begin
     values ('Not A Station', 'creator_studio_project', gen_random_uuid(), '00000000-0000-4000-8000-0000000000a1');
   raise exception 'FAIL: a malformed station id was accepted';
 exception when check_violation then null; end $$;
+-- 6. consent withdrawal: once, for good; the row stays; other members stop seeing it; the recorder still does
+update public.creator_studio_project_members set revoked_at = null, revoked_by = null
+  where user_id = '00000000-0000-4000-8000-0000000000b1';
+insert into auth.users(id, email) values ('00000000-0000-4000-8000-0000000000d1', 'second@test.invalid');
+insert into public.creator_studio_project_members(project_id, user_id, role, granted_by)
+  values ('11111111-1111-4111-8111-111111111111', '00000000-0000-4000-8000-0000000000d1', 'participant', '00000000-0000-4000-8000-0000000000a1');
+do $$ begin
+  update public.creator_studio_takes set withdrawn_at = now() where id = '22222222-2222-4222-8222-222222222222';
+  raise exception 'FAIL: a withdrawal without status or actor was accepted';
+exception when insufficient_privilege or check_violation then null; end $$;
+do $$ begin
+  update public.creator_studio_takes set status = 'withdrawn', withdrawn_at = now(), withdrawn_by = '00000000-0000-4000-8000-0000000000b1', byte_size = 1
+    where id = '22222222-2222-4222-8222-222222222222';
+  raise exception 'FAIL: a withdrawal changed the file size';
+exception when insufficient_privilege then null; end $$;
+do $$ begin
+  update public.creator_studio_takes set status = 'withdrawn', withdrawn_at = now(), withdrawn_by = '00000000-0000-4000-8000-0000000000b1', withdrawal_reason = 'x'
+    where id = '22222222-2222-4222-8222-222222222222';
+  raise exception 'FAIL: a one-character withdrawal reason was accepted';
+exception when check_violation then null; end $$;
+update public.creator_studio_takes set status = 'withdrawn', withdrawn_at = now(), withdrawn_by = '00000000-0000-4000-8000-0000000000b1', withdrawal_reason = 'Changed my mind'
+  where id = '22222222-2222-4222-8222-222222222222';
+do $$ begin
+  update public.creator_studio_takes set status = 'ready', withdrawn_at = null, withdrawn_by = null, withdrawal_reason = null
+    where id = '22222222-2222-4222-8222-222222222222';
+  raise exception 'FAIL: a withdrawn take came back';
+exception when insufficient_privilege then null; end $$;
+do $$ begin
+  delete from public.creator_studio_takes where id = '22222222-2222-4222-8222-222222222222';
+  raise exception 'FAIL: a withdrawn take was deleted';
+exception when insufficient_privilege then null; end $$;
+-- a pending take (upload never finished) can be withdrawn too
+insert into public.creator_studio_takes(id, project_id, created_by, label, consent_version, consent_statement_sha256, consented_at, storage_path, content_type, byte_size)
+  values ('55555555-5555-4555-8555-555555555555', '11111111-1111-4111-8111-111111111111', '00000000-0000-4000-8000-0000000000d1', 'Take 2',
+          'hq-booth-test-take-v1', repeat('a', 64), now(),
+          '11111111-1111-4111-8111-111111111111/55555555-5555-4555-8555-555555555555.webm', 'audio/webm', 10);
+update public.creator_studio_takes set status = 'withdrawn', withdrawn_at = now(), withdrawn_by = '00000000-0000-4000-8000-0000000000a1', withdrawal_reason = 'On the member''s request'
+  where id = '55555555-5555-4555-8555-555555555555';
+set local role authenticated;
+do $$ begin perform set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-0000000000d1","role":"authenticated"}', true); end $$;
+do $$ begin
+  if exists (select 1 from public.creator_studio_takes where id = '22222222-2222-4222-8222-222222222222') then
+    raise exception 'FAIL: another member still sees a withdrawn take';
+  end if;
+  if not exists (select 1 from public.creator_studio_takes where id = '55555555-5555-4555-8555-555555555555') then
+    raise exception 'FAIL: the recorder cannot see their own withdrawn take';
+  end if;
+end $$;
+do $$ begin perform set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-8000-0000000000b1","role":"authenticated"}', true); end $$;
+do $$ begin
+  if not exists (select 1 from public.creator_studio_takes where id = '22222222-2222-4222-8222-222222222222' and status = 'withdrawn') then
+    raise exception 'FAIL: the recorder cannot see their own withdrawn take';
+  end if;
+end $$;
+reset role;
 rollback;
 \echo hq stations behaviour: ok
