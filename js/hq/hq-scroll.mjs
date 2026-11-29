@@ -2,7 +2,7 @@
    card per station with its true status. Live and gated stations link to the one station route
    (/hq/station.html?id=<station>), the same route the 3D building opens; a station that is not wired has no button.
    The owner's controls at the foot load only after the server says this account is the house owner. */
-import { api, esc, chip, REASONS, FLOOR_ORDER, signedIn } from "./hq-api.mjs";
+import { api, esc, chip, REASONS, FLOOR_ORDER, signedIn, interiorFigure, anchorLine } from "./hq-api.mjs";
 
 const floorsEl = document.querySelector("[data-floors]");
 const elevator = document.querySelector("[data-elevator] ol");
@@ -15,6 +15,7 @@ function stationCard(st) {
   return `<article class="hq-card" data-station-card="${esc(st.id)}" data-status="${esc(st.status)}">
     <div class="meta">${chip(st.status)}${synthetic}<code>${esc(st.id)}</code><span>${esc(st.module)}</span></div>
     <h3>${esc(st.activity)}</h3>
+    ${anchorLine(st.interior)}
     <p>${esc(st.note)}</p>
     ${reason}
     ${wired ? `<div class="hq-actions"><a class="btn ${st.status === "live" ? "primary" : ""}" href="${esc(href)}">Open station</a></div>` : ""}
@@ -27,6 +28,7 @@ function render(dir) {
   floorsEl.innerHTML = floors.map((f) => `<section class="hq-floor" id="floor-${esc(f.id)}" aria-labelledby="h-${esc(f.id)}">
       <h2 id="h-${esc(f.id)}"><span class="lv">${esc(f.id)}</span>${esc(f.title)}</h2>
       <p class="hq-training">${esc(f.training)}</p>
+      ${f.interior ? interiorFigure(f.interior.image, f.interior.alt, "", "hq-fig hq-floor-fig") : ""}
       <div class="hq-cards">${f.stations.map(stationCard).join("")}</div>
     </section>`).join("");
   watchFloors(floors.map((f) => f.id));

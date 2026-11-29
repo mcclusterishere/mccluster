@@ -271,7 +271,7 @@ function select(screen) {
     <b style="font-size:18px">${esc(screen.title || screen.label)}</b>
     <span class="muted" style="font-size:13px">${esc(screen.host ? screen.host + " · " : "")}${esc(screen.kind.replace(/_/g, " "))} · ${isModeled(screen) ? "modeled device" : "directory only; physical model unavailable"}${screen.asset_type === "monitor" ? " · <span data-monitor-state>Sandbox: " + esc(monitorStates.get(screen.screen_id)?.label || "State unavailable") + "</span>" : ""}${ok ? "" : ` · opens in Workplace (not part of ${esc(MODE_LABELS[mode])})`}</span>
     ${modelNote}
-    ${stationRoutes.get(screen.screen_id) ? `<span class="muted" style="font-size:12px" data-station-note>HQ station ${esc(stationRoutes.get(screen.screen_id).id)} · ${esc(stationRoutes.get(screen.screen_id).status === "live" ? "live" : "gated: " + (stationRoutes.get(screen.screen_id).reason || "").replace(/_/g, " "))}. Opens the same station page as the scroll view.</span>` : ""}
+    ${stationRoutes.get(screen.screen_id) ? `<span class="muted" style="font-size:12px" data-station-note>HQ station ${esc(stationRoutes.get(screen.screen_id).id)} · ${esc(stationRoutes.get(screen.screen_id).status === "live" ? "live" : "gated: " + (stationRoutes.get(screen.screen_id).reason || "").replace(/_/g, " "))}${stationRoutes.get(screen.screen_id).interior ? ` · at ${esc(stationRoutes.get(screen.screen_id).interior.anchor)} ${esc(stationRoutes.get(screen.screen_id).interior.label)}` : ""}. Opens the same station page as the scroll view.</span>` : ""}
     <button class="btn primary block" type="button" data-open="${esc(screen.screen_id)}" style="min-height:54px">${stationRoutes.get(screen.screen_id) ? "Open station" : "Open device interface"}</button></div>`);
 }
 function listSheet() {

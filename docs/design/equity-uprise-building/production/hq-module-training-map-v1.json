@@ -34,49 +34,78 @@
       "id": "B1",
       "title": "Technical Operations",
       "lead": "ops",
-      "training": "Crew diagnosis and handoff"
+      "training": "Crew diagnosis and handoff",
+      "interior": null
     },
     {
       "id": "F1",
       "title": "Arrival / Orientation / Intake",
       "lead": "home",
-      "training": "Orientation and synthetic intake"
+      "training": "Orientation and synthetic intake",
+      "interior": {
+        "image": "F01_ENTRY",
+        "alt": "Floor 1 arrival: lounge seating, reception and the directory beyond the entry glass"
+      }
     },
     {
       "id": "F2",
       "title": "Public Forum",
       "lead": "news",
-      "training": "Public briefing and source comparison"
+      "training": "Public briefing and source comparison",
+      "interior": {
+        "image": "F02_EYE",
+        "alt": "Floor 2 forum: a round table with armchairs facing the conversation display"
+      }
     },
     {
       "id": "F3",
       "title": "Fellowship / Network",
       "lead": "cohorts",
-      "training": "Mentored team assignments"
+      "training": "Mentored team assignments",
+      "interior": {
+        "image": "F03_EYE",
+        "alt": "Floor 3 exchange: a long table with task chairs in front of the opportunity wall"
+      }
     },
     {
       "id": "F4",
       "title": "Media / Culture",
       "lead": "music",
-      "training": "Recording, revision and production credits"
+      "training": "Recording, revision and production credits",
+      "interior": {
+        "image": "F04_EYE",
+        "alt": "Floor 4 media and culture: listening seating facing the release wall"
+      }
     },
     {
       "id": "F5",
       "title": "Policy / Proof",
       "lead": "research",
-      "training": "Evidence, review and debrief"
+      "training": "Evidence, review and debrief",
+      "interior": {
+        "image": "F05_EYE",
+        "alt": "Floor 5 policy and proof: workpoints and the policy lab in front of the archive"
+      }
     },
     {
       "id": "F6",
       "title": "Institutional Command",
       "lead": "halo",
-      "training": "Facilitated decision tabletop"
+      "training": "Facilitated decision tabletop",
+      "interior": {
+        "image": "F06_EYE",
+        "alt": "Floor 6 executive command: the stone command table facing the institutional wall"
+      }
     },
     {
       "id": "L7",
       "title": "Roof / Mobility Portal",
       "lead": "travel",
-      "training": "Accessible travel planning and return"
+      "training": "Accessible travel planning and return",
+      "interior": {
+        "image": "F07_EYE",
+        "alt": "Roof level: the open deck with the headhouse and the city overlook"
+      }
     }
   ],
   "stations": [
@@ -103,7 +132,8 @@
         "kind": null,
         "step": null,
         "note": "The B1 sandbox dashboard exists as an owner-only screen app (/screens/noc.html); no station route, crew or cohort access yet."
-      }
+      },
+      "interior": null
     },
     {
       "id": "f1-orientation",
@@ -128,6 +158,13 @@
         "kind": "hseep_exercise",
         "step": "checkin",
         "note": "Synthetic cohort exercise, step 1: a cohort seat checks in and starts a sandbox lab session. Fictional data only."
+      },
+      "interior": {
+        "anchor": "1.6",
+        "asset_id": "DIRECTORY_KIOSK",
+        "label": "Directory kiosk by the arrival lounge",
+        "image": null,
+        "alt": null
       }
     },
     {
@@ -153,6 +190,13 @@
         "kind": null,
         "step": null,
         "note": "The forum wall exists as an owner-only screen app; the sourced-perspectives activity has no app route yet."
+      },
+      "interior": {
+        "anchor": "2.4",
+        "asset_id": "FORUM_DISPLAY",
+        "label": "Forum display, conversation prompts",
+        "image": null,
+        "alt": null
       }
     },
     {
@@ -178,6 +222,13 @@
         "kind": null,
         "step": null,
         "note": "Cohort pages exist (/action-network-cohorts.html) but the mentor-assignment activity has no station route yet."
+      },
+      "interior": {
+        "anchor": "3.1",
+        "asset_id": "EXCHANGE_TABLE",
+        "label": "Central opportunity exchange table",
+        "image": null,
+        "alt": null
       }
     },
     {
@@ -200,6 +251,13 @@
         "kind": "creator_studio_project",
         "step": null,
         "note": "Private Creator Studio project: active project members record a consented take and reopen it on any signed-in device. The 3D entrance opens the same route from the owner-only building viewer."
+      },
+      "interior": {
+        "anchor": "4.4",
+        "asset_id": "VOCAL_RIG",
+        "label": "Vocal rig, beside the edit desk (4.5)",
+        "image": "F04_EL_DESK",
+        "alt": "Floor 4 edit desk: two displays and a compact computer beside the vocal booth"
       }
     },
     {
@@ -225,6 +283,13 @@
         "kind": null,
         "step": null,
         "note": "Owner-only screen app; no approved cohort sample or station route yet."
+      },
+      "interior": {
+        "anchor": "4.1",
+        "asset_id": "LISTENING_SEATING",
+        "label": "Listening and screening seating",
+        "image": null,
+        "alt": null
       }
     },
     {
@@ -247,6 +312,13 @@
         "kind": null,
         "step": null,
         "note": "Films page exists (/films.html); no rights-cleared review flow or station route yet."
+      },
+      "interior": {
+        "anchor": "4.2",
+        "asset_id": "RELEASE_DISPLAY",
+        "label": "Release wall",
+        "image": null,
+        "alt": null
       }
     },
     {
@@ -272,6 +344,13 @@
         "kind": "hseep_exercise",
         "step": "evidence",
         "note": "Synthetic cohort exercise, step 2: a participant submits a synthetic evidence packet onto their hash-chained session; a facilitator rates it."
+      },
+      "interior": {
+        "anchor": "5.4",
+        "asset_id": "WORKPOINT",
+        "label": "Source review workpoint",
+        "image": "F05_EL_CARREL",
+        "alt": "Floor 5 source review carrel: two displays, keyboard and microphone in a privacy carrel"
       }
     },
     {
@@ -297,6 +376,13 @@
         "kind": "hseep_exercise",
         "step": "debrief",
         "note": "Synthetic cohort exercise, step 3: the facilitator records the hotwash and the AAR, draft then final, in the existing learning record."
+      },
+      "interior": {
+        "anchor": "6.1",
+        "asset_id": "COMMAND_TABLE",
+        "label": "Command table and conference audio",
+        "image": null,
+        "alt": null
       }
     },
     {
@@ -319,6 +405,13 @@
         "kind": null,
         "step": null,
         "note": "Proposed and unbound: no screen, room or route."
+      },
+      "interior": {
+        "anchor": "6.8",
+        "asset_id": "HALO_GLOBE",
+        "label": "Suspended Halo Globe",
+        "image": "F06_HALO_CLOSE",
+        "alt": "Floor 6: the suspended Halo Globe, no plinth"
       }
     },
     {
@@ -341,6 +434,13 @@
         "kind": null,
         "step": null,
         "note": "Proposed and unbound: no screen, room or route."
+      },
+      "interior": {
+        "anchor": "6.2",
+        "asset_id": "COMMAND_DISPLAY",
+        "label": "Institutional wall, the one PRIM2 interface",
+        "image": null,
+        "alt": null
       }
     },
     {
@@ -366,6 +466,13 @@
         "kind": null,
         "step": null,
         "note": "Owner-only screen app; the roof routing registry is not exposed as a station route yet."
+      },
+      "interior": {
+        "anchor": "7.1",
+        "asset_id": "ROUTING_BEACON",
+        "label": "Routing beacon, destinations digital",
+        "image": null,
+        "alt": null
       }
     },
     {
@@ -388,7 +495,8 @@
         "kind": null,
         "step": null,
         "note": "The World stays on its own site surfaces; no station route yet."
-      }
+      },
+      "interior": null
     }
   ],
   "wiring_contract": {
@@ -400,5 +508,11 @@
       "not_wired": "no app route; the station shows a directory card only"
     },
     "register": "docs/design/equity-uprise-building/HQ-STATION-WIRING.md"
+  },
+  "interior_source": {
+    "set": "docs/design/equity-uprise-building/production/hq-interior-v2/",
+    "asset_map": "docs/design/equity-uprise-building/production/hq-interior-v2/source/asset-map.csv",
+    "images": "hq/interiors/manifest.json",
+    "rule": "Each station names the HQ Interior v2 anchor it stands at (tag and asset_id from asset-map.csv; the pairing is inferred from the anchor notes and is a proposal). B1 is not in the v2 interior set and the roof portal has no anchor, so both carry null. Pictures are downscaled review renders, never geometry authority."
   }
 }

@@ -111,6 +111,40 @@ class HQMappingTests(unittest.TestCase):
         self.assertTrue((ROOT / "hq/index.html").is_file())
         self.assertEqual(DATA["wiring_contract"]["register"], "docs/design/equity-uprise-building/HQ-STATION-WIRING.md")
 
+    def test_stations_stand_at_hq_interior_v2_anchors(self):
+        import csv, hashlib
+        src = DATA["interior_source"]
+        with (ROOT / src["asset_map"]).open(encoding="utf-8", newline="") as fh:
+            anchors = {row["tag"]: row for row in csv.DictReader(fh)}
+        manifest = read(ROOT / src["images"])["images"]
+        floor_no = {"F1": "1", "F2": "2", "F3": "3", "F4": "4", "F5": "5", "F6": "6", "L7": "7"}
+        for name, image in manifest.items():
+            with self.subTest(image=name):
+                self.assertEqual(hashlib.sha256((ROOT / image["file"]).read_bytes()).hexdigest(), image["sha256"])
+                self.assertEqual(hashlib.sha256((ROOT / image["source"]).read_bytes()).hexdigest(), image["source_sha256"])
+        for floor in DATA["floors"]:
+            with self.subTest(floor=floor["id"]):
+                if floor["id"] == "B1":
+                    self.assertIsNone(floor["interior"], "B1 is not in the v2 interior set")
+                else:
+                    self.assertIn(floor["interior"]["image"], manifest)
+                    self.assertGreater(len(floor["interior"]["alt"]), 20)
+        for station in DATA["stations"]:
+            with self.subTest(station=station["id"]):
+                interior = station["interior"]
+                if station["id"] in {"b1-systems-lab", "l7-world-portal"}:
+                    self.assertIsNone(interior)
+                    continue
+                row = anchors[interior["anchor"]]
+                self.assertEqual(row["floor"], floor_no[station["floor"]])
+                self.assertEqual(row["asset_id"], interior["asset_id"])
+                if interior["image"]:
+                    self.assertIn(interior["image"], manifest)
+                    self.assertTrue(interior["alt"])
+        by_id = {item["id"]: item for item in DATA["stations"]}
+        self.assertEqual(by_id["f6-halo-desk"]["interior"]["asset_id"], "HALO_GLOBE")
+        self.assertEqual(by_id["f6-prim2-desk"]["interior"]["asset_id"], "COMMAND_DISPLAY")
+
 
 if __name__ == "__main__":
     unittest.main()

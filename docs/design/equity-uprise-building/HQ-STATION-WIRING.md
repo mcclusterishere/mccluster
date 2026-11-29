@@ -11,6 +11,31 @@ Every wired station has exactly one app route, `/hq/station.html?id=<station-id>
 
 The station ID is navigation, never authorization. The station page asks `GET /v1/hq/stations/<id>` on every load and shows only what the server returns: the private view, or one plain reason (signed out, not assigned, revoked, gated, not wired). No token travels in a URL; the session is the shared M Account in the Authorization header.
 
+## Where each station stands: HQ Interior v2
+
+The stations sit in the HQ Interior v2 set from PR #874 (`production/hq-interior-v2/`). Each station in the map carries an `interior` block. It holds the anchor `tag` and `asset_id` from `hq-interior-v2/source/asset-map.csv`, a short label and, where a close-up exists, a render. Each floor carries its eye-level render.
+
+The pairings are inferred from the anchor notes and are a proposal for the owner to confirm. B1 is not in the v2 set, and the roof World portal has no anchor, so both have none.
+
+| Station | Anchor | Picture |
+| --- | --- | --- |
+| `f1-orientation` | 1.6 `DIRECTORY_KIOSK` | F1 floor (`F01_ENTRY`) |
+| `f2-issue-desk` | 2.4 `FORUM_DISPLAY` | F2 floor |
+| `f3-assignment-desk` | 3.1 `EXCHANGE_TABLE` | F3 floor |
+| `f4-recording-room` | 4.4 `VOCAL_RIG` (beside the 4.5 edit desk) | `F04_EL_DESK` close-up |
+| `f4-listening-wall` | 4.1 `LISTENING_SEATING` | F4 floor |
+| `f4-screening-wall` | 4.2 `RELEASE_DISPLAY` | F4 floor |
+| `f5-source-review` | 5.4 `WORKPOINT` (source review) | `F05_EL_CARREL` close-up |
+| `f6-tabletop-briefing` | 6.1 `COMMAND_TABLE` | F6 floor |
+| `f6-halo-desk` | 6.8 `HALO_GLOBE` | `F06_HALO_CLOSE` |
+| `f6-prim2-desk` | 6.2 `COMMAND_DISPLAY` (the one PRIM2 interface) | F6 floor |
+| `l7-departure-board` | 7.1 `ROUTING_BEACON` | L7 floor |
+| `b1-systems-lab`, `l7-world-portal` | none | none |
+
+The pictures are 960 × 540 WebP copies of the committed review renders, kept in `/hq/interiors/`. `manifest.json` records each copy's source render and both SHA-256 hashes, and the map verifier checks them. They appear in three places: the floor sections of the scroll view, the head of the station page (captioned "a render of the HQ interior set, not a live view"), and the anchor line of the 3D station sheet.
+
+They are pictures, not plans. Geometry authority stays with the Blender set and Core V2. A picture never makes a station live: status still comes only from the server. When the GPU render pass in `hq-interior-v2/HANDOFF.md` replaces the renders, regenerate the copies and the manifest.
+
 ## What decides access (all existing)
 
 | Question | Answered by |
@@ -67,7 +92,7 @@ The F1 station's own sandbox scenario in the map (`EU-PSC-VITA-INTAKE-V1`) is un
 ## Verification
 
 - `scripts/test-hq-stations-db.sh`: the pending migration on a throwaway PostgreSQL 16 as the real API roles, applied twice, behaviour tests (consent required, take immutability, RLS for member, stranger, revoked and anon, binding checks), then rollback and re-apply.
-- `scripts/e2e/hq-stations.e2e.mjs`: the real Worker handler and pages against that schema behind a real PostgREST, Auth and Storage doubles, Chromium with a fake microphone, phone viewport. Covers both entrances, the second device, every refusal, revocation through the owner controls, the exercise end to end, the audit rows, and `scrollWidth === clientWidth` at 390 px.
+- `scripts/e2e/hq-stations.e2e.mjs`: the real Worker handler and pages against that schema behind a real PostgREST, Auth and Storage doubles, Chromium with a fake microphone, phone viewport. Covers both entrances, the second device, every refusal, revocation through the owner controls, the exercise end to end, the audit rows, the HQ Interior v2 pictures and anchors, and `scrollWidth === clientWidth` at 390 px (24 checks).
 - `workers/mccluster/test/hq-stations.test.mjs`, `scripts/test/hq-stations.test.mjs`, `production/verify_hq_module_training_map.py`.
 
 ## Release blockers (owner decisions)
@@ -76,3 +101,4 @@ The F1 station's own sandbox scenario in the map (`EU-PSC-VITA-INTAKE-V1`) is un
 2. Deploy Worker `mccluster` with `workers/mccluster/src/hq/stations.js`, and publish `/hq/` with the site.
 3. Decide whether station members (not only the house owner) may enter the 3D building viewer. Until then the 3D entrance is gated for participants and the scroll view is their way in.
 4. Bind the booth to a real private project and the exercise to a real cohort, then switch them on.
+5. Confirm the station-to-anchor pairings above, or move a station to a different HQ Interior v2 anchor.

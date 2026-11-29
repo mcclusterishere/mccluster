@@ -109,3 +109,15 @@ details.owner summary { cursor: pointer; font-weight: 800; min-height: 32px; }
   .hq-elevator .hq-elev-label { display: block; font: 600 12px/1.25 Inter, system-ui, sans-serif; color: var(--hq-muted); }
   .hq-floor { scroll-margin-top: 16px; }
 }
+
+/* HQ Interior v2: where a floor or station sits. Pictures, not plans. */
+.hq-fig { margin: 0 0 12px; border-radius: var(--hq-radius); overflow: hidden; border: 1px solid var(--hq-line); background: var(--hq-panel-2); }
+.hq-fig img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.hq-fig figcaption { padding: 8px 12px; font-size: 13px; color: var(--hq-muted); }
+.hq-place { margin-top: 12px; }
+.hq-card .hq-anchor { font-size: 13px; color: var(--hq-text); }
+.hq-anchor .mono { color: var(--hq-accent); margin-right: 4px; }
+@media (min-width: 900px) {
+  .hq-floor-fig { max-width: 720px; }
+  .hq-place { max-width: 720px; }
+}

@@ -278,6 +278,24 @@ try {
     assert.ok([...objects.keys()].some((k) => k.endsWith(`${takeId}.webm`)), 'the take file is in the private bucket');
   });
 
+  await check('the scroll view and the booth show where the station stands in HQ Interior v2', async () => {
+    const loaded = (page, sel) => page.locator(sel).evaluate((img) => (img.complete ? Promise.resolve() : new Promise((r) => img.addEventListener('load', r, { once: true }))).then(() => img.naturalWidth));
+    assert.equal(await loaded(A1.page, '[data-place] img'), 960, 'the booth picture loads');
+    assert.match(await A1.page.locator('[data-place] figcaption').innerText(), /4\.4 Vocal rig.*not a live view/);
+    const S = await device('a');
+    await S.page.goto(`${SITE}/hq/index.html#floor-F4`);
+    await S.page.locator('[data-station-card="f4-recording-room"] .hq-anchor').waitFor();
+    assert.match(await S.page.locator('[data-station-card="f4-recording-room"] .hq-anchor').innerText(), /^4\.4\s+Vocal rig/);
+    const floorImg = S.page.locator('#floor-F4 .hq-floor-fig img');
+    await floorImg.scrollIntoViewIfNeeded();
+    assert.equal(await loaded(S.page, '#floor-F4 .hq-floor-fig img'), 960, 'the F4 floor picture loads');
+    assert.equal(await S.page.locator('#floor-B1 .hq-floor-fig').count(), 0, 'B1 is not in the v2 set, so it shows no picture');
+    await noSideScroll(S.page, 'scroll view with pictures');
+    await S.page.locator('#floor-F4').scrollIntoViewIfNeeded();
+    await shot(S.page, '02b-scroll-view-f4-interior.png');
+    await S.context.close();
+  });
+
   await check('a take without consent is refused by the server', async () => {
     const r = await call('POST', '/v1/hq/stations/f4-recording-room/takes', 'a', { content_type: 'audio/webm', byte_size: 100, consent: { accepted: false } });
     assert.equal(r.status, 400); assert.equal(r.data.detail.state, 'consent_required');

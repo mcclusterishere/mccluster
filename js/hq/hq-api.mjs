@@ -41,3 +41,15 @@ export const REASONS = {
   not_provisioned: "its database tables are not provisioned yet",
   unavailable: "the station register could not be read just now",
 };
+
+/* A picture of where a floor or station sits in the HQ Interior v2 set: a downscaled review render committed
+   under /hq/interiors/ (see manifest.json). It is a picture, not a plan, and never stands in for a working lab. */
+const IMAGE = /^[A-Z0-9_]{3,40}$/;
+export function interiorFigure(name, alt, caption = "", cls = "hq-fig") {
+  if (!name || !IMAGE.test(name)) return "";
+  return `<figure class="${esc(cls)}"><img src="./interiors/${name}.webp" width="960" height="540" loading="lazy" decoding="async" alt="${esc(alt || "")}">${caption ? `<figcaption>${esc(caption)}</figcaption>` : ""}</figure>`;
+}
+export function anchorLine(interior) {
+  if (!interior || !interior.anchor) return "";
+  return `<p class="hq-anchor"><span class="mono">${esc(interior.anchor)}</span> ${esc(interior.label)}</p>`;
+}

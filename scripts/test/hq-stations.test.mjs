@@ -77,3 +77,18 @@ test("HQ pages keep the phone-first rules and never carry a token in a URL", () 
     assert.ok(!/localStorage\.setItem/.test(src), `${js} keeps no private state in the browser`);
   }
 });
+
+test("every station and floor picture is a committed HQ Interior v2 render listed in the manifest", () => {
+  const manifest = JSON.parse(read("hq/interiors/manifest.json")).images;
+  const used = new Set();
+  for (const f of MAP.floors) if (f.interior) used.add(f.interior.image);
+  for (const s of MAP.stations) if (s.interior && s.interior.image) used.add(s.interior.image);
+  for (const name of used) {
+    assert.ok(manifest[name], `${name} is in the manifest`);
+    assert.equal(manifest[name].file, `hq/interiors/${name}.webp`);
+    assert.ok(readFileSync(join(ROOT, manifest[name].file)).length > 1000, `${name} exists`);
+    assert.match(manifest[name].source, /^docs\/design\/equity-uprise-building\/production\/hq-interior-v2\/renders\//);
+  }
+  assert.deepEqual(Object.keys(manifest).sort(), [...used].sort(), "no unused pictures are shipped");
+  assert.match(read("js/hq/hq-api.mjs"), /\/\^\[A-Z0-9_\]\{3,40\}\$\//, "picture names are allow-listed before they reach a URL");
+});

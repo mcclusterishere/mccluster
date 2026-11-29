@@ -8,7 +8,7 @@
    through a short-lived link, on this device or any other signed-in device of an authorized member.
    f1-orientation / f5-source-review / f6-tabletop-briefing: the synthetic cohort exercise (check-in, evidence
    packet and facilitator review, debrief). Fictional data only, marked so on every screen. */
-import { api, esc, STATION_ID, REASONS, signedIn } from "./hq-api.mjs";
+import { api, esc, STATION_ID, REASONS, signedIn, interiorFigure } from "./hq-api.mjs";
 import { parseEnterUrl, buildReturnUrl } from "../eu-screens/contract.mjs";
 import { readEntry, clearEntry, setPendingReturn } from "../eu-screens/state.mjs";
 
@@ -44,6 +44,18 @@ function header(station, extra = "") {
   document.querySelector("[data-title]").textContent = station ? station.activity : "Station";
   document.querySelector("[data-meta]").innerHTML = station ? `<code class="mono">${esc(station.id)}</code> ${extra}` : "";
   document.title = station ? `${station.activity} · Equity Uprise HQ` : "Equity Uprise HQ · Station";
+  place(station);
+}
+
+/* where the station stands in the HQ Interior v2 set: its anchor, and the closest committed render */
+function place(station) {
+  const slot = document.querySelector("[data-place]");
+  if (!slot) return;
+  const it = station && station.interior;
+  if (!it) { slot.innerHTML = ""; return; }
+  const img = it.image || (station.floor_interior && station.floor_interior.image);
+  const alt = it.image ? it.alt : station.floor_interior && station.floor_interior.alt;
+  slot.innerHTML = interiorFigure(img, alt, `${station.floor} · ${it.anchor} ${it.label}. A render of the HQ interior set, not a live view.`, "hq-fig hq-place");
 }
 
 function say(sel, msg, tone = "") { const n = $(sel); if (n) { n.textContent = msg || ""; n.className = "status-line " + tone; } }
@@ -308,14 +320,14 @@ let wired = false;
 async function load(message) {
   if (!STATION_ID.test(stationId)) { setupBack(null); refused({ status: 404, data: {} }, null); return; }
   const dir = await api("/v1/hq/stations");
-  const dirStation = dir.ok ? dir.data.floors.flatMap((f) => f.stations.map((s) => ({ ...s, floor: f.id, floor_title: f.title }))).find((s) => s.id === stationId) : null;
+  const dirStation = dir.ok ? dir.data.floors.flatMap((f) => f.stations.map((s) => ({ ...s, floor: f.id, floor_title: f.title, floor_interior: f.interior || null }))).find((s) => s.id === stationId) : null;
   setupBack(dirStation?.floor || null);
   if (dirStation && dirStation.status === "not_wired") { refused({ status: 409, data: { detail: { state: "not_wired", note: dirStation.note } } }, dirStation); return; }
   if (!signedIn()) { refused({ status: 401, data: {} }, dirStation); return; }
   const res = await api(`/v1/hq/stations/${stationId}`);
   if (!res.ok) { refused(res, dirStation); return; }
   const { station, view } = res.data;
-  header(station);
+  header({ ...station, floor_interior: dirStation ? dirStation.floor_interior : null, interior: station.interior || (dirStation && dirStation.interior) });
   if (view.kind === "creator_studio_project") renderStudio(view);
   else { renderExercise(view); if (!wired) { wireExercise(); wired = true; } }
   if (message) say("[data-ex-status]", message, "ok");

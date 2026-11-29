@@ -100,6 +100,7 @@ export async function publicDirectory(env) {
       id: f.id,
       title: f.title,
       training: f.training,
+      interior: f.interior || null,
       stations: MAP.stations.filter((s) => s.floor === f.id).map((s) => ({
         id: s.id,
         module: s.module,
@@ -112,6 +113,7 @@ export async function publicDirectory(env) {
         kind: s.wiring.kind,
         step: s.wiring.step,
         synthetic: s.wiring.kind === 'hseep_exercise',
+        interior: s.interior || null,
       })),
     })),
   };
@@ -605,7 +607,7 @@ async function route(request, env, options, path) {
     if (!action.length) {
       if (m !== 'GET') notAllowed();
       const view = ctx.station.wiring.kind === 'creator_studio_project' ? await studioView(env, ctx) : await exerciseView(env, ctx);
-      return { body: { ok: true, station: { id: ctx.station.id, floor: ctx.station.floor, floor_title: FLOORS.get(ctx.station.floor)?.title, activity: ctx.station.activity, wiring: 'live', route: ctx.station.wiring.route }, view } };
+      return { body: { ok: true, station: { id: ctx.station.id, floor: ctx.station.floor, floor_title: FLOORS.get(ctx.station.floor)?.title, activity: ctx.station.activity, wiring: 'live', route: ctx.station.wiring.route, interior: ctx.station.interior || null }, view } };
     }
     if (m !== 'POST') notAllowed();
     const kind = ctx.station.wiring.kind;

@@ -26,7 +26,7 @@
       "GEMINI.md"
     ]
   },
-  "tracked_count": 666,
+  "tracked_count": 662,
   "categories": {
     "active_references": [
       "docs/design/equity-uprise-building/references/basement-b1/README.md",
@@ -239,8 +239,6 @@
       "docs/design/equity-uprise-building/AGENTS.md",
       "docs/design/equity-uprise-building/BUILD-PIPELINE.md",
       "docs/design/equity-uprise-building/BUILDING-FILE-INDEX.json",
-      "docs/design/equity-uprise-building/BUILDING-FILE-INDEX.json",
-      "docs/design/equity-uprise-building/BUILDING-FILE-INDEX.json",
       "docs/design/equity-uprise-building/HISTORICAL-REFERENCE-BUILDS.md",
       "docs/design/equity-uprise-building/MASTER-INDEX.md",
       "docs/design/equity-uprise-building/PROJECT-STATE.md",
@@ -256,8 +254,6 @@
     ],
     "generated_artifacts": [
       "docs/design/equity-uprise-building/production/generated/.gitignore",
-      "docs/design/equity-uprise-building/production/generated/equity-uprise-authority-hygiene-report.json",
-      "docs/design/equity-uprise-building/production/generated/equity-uprise-authority-hygiene-report.json",
       "docs/design/equity-uprise-building/production/generated/equity-uprise-authority-hygiene-report.json",
       "docs/design/equity-uprise-building/production/generated/equity-uprise-basement-b1-core-v2-report.json",
       "docs/design/equity-uprise-building/production/generated/equity-uprise-basement-b1-core-v2.glb",
