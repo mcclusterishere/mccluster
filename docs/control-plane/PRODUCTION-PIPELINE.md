@@ -107,7 +107,7 @@ cancels; `viewer` reads). Anyone else gets 403.
    CineCamera and a camera cut; framing and phone-grip checks re-measured from
    the keys read back; an MRQ queue saved to a manifest.
 4. **Render** in the editor's own queue (`UnrealEditor.exe <uproject>
-   -ExecutePythonScript=mcc_render_sequence.py -d3d12 ...`): the script builds
+   -ExecCmds="py mcc_render_sequence.py" -d3d12 ...`): the script builds
    the queue in memory and runs it with the PIE executor, as "Render (Local)"
    does. The old `-game -MoviePipelineConfig=<queue>` launch failed on Prime
    parsing its queue manifest and is no longer used. PNG frames; the frame
