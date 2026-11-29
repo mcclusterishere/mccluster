@@ -5,16 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <title>Equity Uprise HQ · Stations</title>
-  <meta name="description" content="Every floor and station of the Equity Uprise HQ, with which ones are live, gated or not wired yet.">
+  <meta name="description" content="Tour the Equity Uprise HQ, try the free machine-diagnosis lab, or book a cohort pilot for your school, workforce program or repair shop.">
   <meta name="theme-color" content="#07090c">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/eu-favicon.png">
   <link rel="stylesheet" href="../css/hq.css?v=__STAMP__">
 </head>
 <body>
   <div class="hq-wrap">
-    <header class="hq-top">
+    <section class="hq-tour" data-tour aria-labelledby="tour-h">
       <span class="hq-eyebrow">Equity Uprise HQ</span>
-      <h1 class="hq-title">Floors and stations</h1>
+      <h1 class="hq-title" id="tour-h">Walk in. Find the fault. Prove it.</h1>
+      <div class="hq-tour-figs">
+        <figure class="hq-fig"><img src="./interiors/F01_ENTRY.webp" width="960" height="540" alt="Floor 1 arrival and intake, seen from inside the main entrance" decoding="async"><figcaption>Floor 1 · you arrive and meet the machine</figcaption></figure>
+        <figure class="hq-fig"><img src="./interiors/F06_HALO_CLOSE.webp" width="960" height="540" alt="Floor 6 executive command: the suspended Halo globe" loading="lazy" decoding="async"><figcaption>Floor 6 · you leave with a report under the Halo</figcaption></figure>
+      </div>
+      <ol>
+        <li><b>Floor 1:</b> a fictional workstation comes in with a repair ticket.</li>
+        <li><b>Floor 5:</b> run real diagnostic checks, name the fault, choose the fix. Wrong answers get feedback; try again.</li>
+        <li><b>Floor 6:</b> print a diagnostic report built from what you actually did.</li>
+      </ol>
+      <p class="hq-lede">Renders of the HQ interior set, not live views. The lab uses fictional equipment and data, and your work stays private to your account.</p>
+      <div class="hq-cta">
+        <a class="btn primary" href="./station.html?lab=diagnose-bench-07" data-lab-cta>Can you diagnose this machine?</a>
+        <a class="btn" href="#pilot" data-pilot-cta>Book a cohort pilot</a>
+      </div>
+    </section>
+    <header class="hq-top">
+      <h2 class="hq-title">Floors and stations</h2>
       <p class="hq-lede">The 3D building and this page open the same stations. Pick a floor, then a station. A station opens only what your account is allowed to see.</p>
       <ul class="hq-legend" aria-label="Station status">
         <li><span class="chip live">Live</span> works now</li>
@@ -26,9 +43,20 @@
       <nav class="hq-elevator" aria-label="Floors" data-elevator><ol></ol></nav>
       <main data-floors><p class="status-line" role="status">Loading the station directory…</p></main>
     </div>
+    <section class="panel hq-pilot" id="pilot" data-pilot aria-labelledby="pilot-h">
+      <h2 id="pilot-h">Book a cohort pilot</h2>
+      <p>For schools, workforce programs and repair shops. Tell us about your group; we reply with a quote. Nothing is charged by sending this.</p>
+      <div data-quote></div>
+      <div data-pilot-body><p class="status-line" role="status">Loading pilot terms…</p></div>
+    </section>
+    <details class="owner" data-facilitate hidden>
+      <summary>Facilitator</summary>
+      <div data-facilitate-body></div>
+    </details>
     <details class="owner" data-owner hidden>
       <summary>Owner controls</summary>
       <div data-owner-body><p class="status-line">Checking owner access…</p></div>
+      <div data-owner-pilots-body></div>
     </details>
   </div>
   <script src="../js/mcc-auth.js?v=__STAMP__"></script>

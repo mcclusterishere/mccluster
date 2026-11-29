@@ -290,6 +290,69 @@
         "workers/mccluster/src/eup/intake.js"
       ]
     },
+    "hq_lab_completions": {
+      "kind": "table",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_lab_grades": {
+      "kind": "table",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_lab_report_shares": {
+      "kind": "table",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_lab_runs": {
+      "kind": "table",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_pilot_cohorts": {
+      "kind": "table",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_pilot_grant_seat": {
+      "kind": "function",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_pilot_requests": {
+      "kind": "table",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_pilot_revoke_seat": {
+      "kind": "function",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_pilot_settings": {
+      "kind": "table",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
     "hq_station_bindings": {
       "kind": "table",
       "pending": "20261128190000_hq_stations_creator_studio_projects_v1.sql",

@@ -2590,6 +2590,34 @@
       "rationale": "HQ station wiring (HQ-STATION-WIRING.md): one app route per canonical station ID, opened from the owner-gated 3D building and the mobile scroll view; stations name existing HQ Interior v2 anchors. Client for the authenticated Worker station routes; no client-side authority."
     },
     {
+      "path": "js/hq/hq-facilitate.mjs",
+      "classification": "building_projection_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ tour, free lab and cohort pilots (HQ-FUNNEL-LAB-PILOT.md) on the existing /hq/ and /hq/station.html routes; the facilitator panel: evidence review, versioned-rubric grade and internal completion record, server-scoped to the facilitator's own pilots; adds no program capability."
+    },
+    {
+      "path": "js/hq/hq-front.mjs",
+      "classification": "building_projection_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ tour, free lab and cohort pilots (HQ-FUNNEL-LAB-PILOT.md) on the existing /hq/ and /hq/station.html routes; the tour, its two calls to action, the pilot request form and a partner's quote; adds no program capability."
+    },
+    {
+      "path": "js/hq/hq-lab.mjs",
+      "classification": "building_projection_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ tour, free lab and cohort pilots (HQ-FUNNEL-LAB-PILOT.md) on the existing /hq/ and /hq/station.html routes; the fictional machine-diagnosis lab across Floors 1, 5 and 6 and its printable and redacted shared report; adds no program capability."
+    },
+    {
+      "path": "js/hq/hq-owner-pilots.mjs",
+      "classification": "building_projection_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ tour, free lab and cohort pilots (HQ-FUNNEL-LAB-PILOT.md) on the existing /hq/ and /hq/station.html routes; owner controls for pilot pricing, requests, seats, facilitators and funnel counts; adds no program capability."
+    },
+    {
       "path": "js/hq/hq-owner.mjs",
       "classification": "shared_frontend_support",
       "capability_ids": [],
@@ -3385,6 +3413,13 @@
       "rationale": "Browser checks for the owner-only globe Games overlay verify that its Bridgeport links reach the existing Equity Uprise HQ and B1 routes; verification support only, with no building program or geometry implementation."
     },
     {
+      "path": "scripts/e2e/hq-funnel.e2e.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "End-to-end tests for the HQ tour, free lab, pilot booking, payment state and facilitator grading against local staging, with isolation, revocation and funnel checks."
+    },
+    {
       "path": "scripts/e2e/hq-stations.e2e.mjs",
       "classification": "test_support",
       "capability_ids": [],
@@ -3546,6 +3581,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Public-only static asset exporter references the Equity Uprise preview directory as a frontend asset; it does not define any Equity Uprise program capability."
+    },
+    {
+      "path": "scripts/staging/hq-funnel/serve.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Local staging for the HQ funnel: pending migrations on a throwaway PostgreSQL, the repository PostgREST subset, the real Worker handler and pages, an Auth double and a local Stripe test stand-in; never production."
     },
     {
       "path": "scripts/test-environment-proofs-pglite.mjs",
@@ -4933,6 +4975,13 @@
       "rationale": "Pending, never auto-applied: station bindings and private Creator Studio projects, members and takes behind RLS for the HQ stations; reuses existing auth, cohort and audit tables and defines no building geometry."
     },
     {
+      "path": "supabase/pending/20261129120000_hq_free_lab_pilot_v1.sql",
+      "classification": "migration_wrapper",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Pending, never auto-applied: HQ lab run index, report shares, grades, completions, pilot settings, requests and pilot cohorts behind RLS; reuses learning evidence, cohorts, orgs, leads, events and control_audit and defines no building geometry."
+    },
+    {
       "path": "supabase/pending/PROMOTION-ORDER.md",
       "classification": "documentation_support",
       "capability_ids": [],
@@ -5707,6 +5756,20 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Owner-only Worker routes and the shared refusal mapping for the E=Up module policy; names the Equity Uprise policy schema identifier. Shared backend; no building capability, program or geometry."
+    },
+    {
+      "path": "workers/mccluster/src/hq/common.js",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Shared helpers for the HQ Worker routes (moved unchanged from stations.js): input checks, the service-role PostgREST call, the house org and the audit write; no second backend."
+    },
+    {
+      "path": "workers/mccluster/src/hq/funnel.js",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ tour, free lab and cohort pilots (HQ-FUNNEL-LAB-PILOT.md) on the existing /hq/ and /hq/station.html routes; Worker routes on the canonical mccluster Worker reusing M Account, requireHouseOwner, learning evidence, action cohorts, orgs, leads, events, control_audit and the existing Stripe client; no second backend."
     },
     {
       "path": "workers/mccluster/src/hq/stations.js",

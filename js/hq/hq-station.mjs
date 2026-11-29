@@ -393,5 +393,10 @@ function focusFirstHeading() {
   if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
   h.focus({ preventScroll: true });
 }
-if (globalThis.MCC && globalThis.MCC.onAccountChange) globalThis.MCC.onAccountChange(() => location.reload());
-load();
+/* ?lab=<lab> opens the free lab (js/hq/hq-lab.mjs) on this same route; everything else is a station */
+if (params.get("lab")) {
+  import("./hq-lab.mjs").then((m) => m.mountLab(main, params));
+} else {
+  if (globalThis.MCC && globalThis.MCC.onAccountChange) globalThis.MCC.onAccountChange(() => location.reload());
+  load();
+}

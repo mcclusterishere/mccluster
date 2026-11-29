@@ -1,7 +1,11 @@
 /* Equity Uprise HQ: the one way these pages talk to Worker mccluster. The session is the shared M Account
    (js/mcc-auth.js); a token goes only in the Authorization header, never in a URL. The server decides every
    access; nothing here is a permission check. */
-export const API = "https://api.mccluster.org";
+/* The API host. A local staging run (scripts/staging/hq-funnel/serve.mjs) may point loopback pages at its own
+   in-process Worker; nothing but a loopback page can change it. */
+const LOOPBACK = /^(127\.0\.0\.1|localhost)$/.test(globalThis.location ? location.hostname : "");
+export const API = (LOOPBACK && typeof globalThis.MCC_HQ_API_ORIGIN === "string" && /^http:\/\/127\.0\.0\.1:\d{2,5}$/.test(globalThis.MCC_HQ_API_ORIGIN))
+  ? globalThis.MCC_HQ_API_ORIGIN : "https://api.mccluster.org";
 export const STATION_ID = /^(b1|f[1-6]|l7)-[a-z0-9-]{2,60}$/;
 export const FLOOR_ORDER = ["L7", "F6", "F5", "F4", "F3", "F2", "F1", "B1"];
 
