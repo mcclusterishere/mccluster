@@ -187,7 +187,7 @@
       "screen": "SCR-F4-RECORDING-MONITOR-01",
       "room": "zone_04",
       "sandbox_route": "/screens/studio.html",
-      "product_candidate": "/mccluster-creator-studio.html",
+      "product_candidate": null,
       "state": "existing-screen-proposed-binding",
       "access": "project-member",
       "scenario": null,
