@@ -128,7 +128,6 @@
   }));
 })(typeof window !== 'undefined' ? window : this);
 /* END GENERATED SITE HOSTS */
-
 /* Before first paint: reserve navigation while the server verifies this session.
    This is only a visual loading state. It never grants an owner role. */
 (function () {
