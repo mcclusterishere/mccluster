@@ -16,11 +16,19 @@ Paste the prompt below into the next agent session.
 - `EU_HQ_Interiors_v2.blend`, `EU_HQ_Interiors_v2-build-report.json`, `hq-interior-v2-verification.json` and the
   inventory CSV were rebuilt from that code and committed. **86/86** in a fresh process. Build counts
   (`ELECTRONICS floor placed unplaced`): 1 98 0, 2 73 2, 3 86 0, 4 120 0, 5 110 0, 6 105 0, 7 27 4.
-- **Renders:** `renders/` now holds the PR #880 pass (merged into this branch on 2026-11-29): every floor view, the
-  eight `F0X_EL_*` close-ups, the studio sheets in `renders/devices/` and the recomposed `renders/compare/` sheets.
-  That pass was rendered from the vendor register 1.1.0 build, so the four devices whose dimensions 1.1.1 sourced
-  (QMX3 box, Altronix TM400, Cisco switch, Panduit patch panel) may differ slightly in close-ups. `F06_HALO_CLOSE` and
-  `BEFORE_*` were not re-rendered. The final GPU pass below (steps 1–4) is still the way to refresh them all.
+- **Renders:** `renders/` holds the pass rendered from THIS build (vendor register 1.1.1, 86/86; cloud CPU,
+  2026-11-29 01:44 UTC, commit `7472af077`). It covers:
+  - every `F0X_TOP/EYE/BOARD`;
+  - the eight `F0X_EL_*` close-ups;
+  - `F01_ENTRY`;
+  - `BEFORE_F01/F06_*`;
+  - the Halo hero shots (`F06_HALO_CLOSE` at 200 samples, `F06_HALO_SUITE` at 128, 1920×1080);
+  - 88 studio views in `renders/devices/`, with `flagship_studio_sheet.jpg`;
+  - the recomposed `renders/compare/` sheets.
+
+  It supersedes the PR #880 pass (vendor register 1.1.0). Known flaw: the two Sentrol 1078 studio views are badly
+  framed, because the part is about 25 mm. These are review quality on CPU; the GPU pass below is the
+  final-quality refresh.
 
 **Do next, in order (best on Prime: Cycles on the GPU)**
 1. Studio sheets: `render_device_studio.py -- --outdir <png>/devices --samples 64`. Then make JPEGs in

@@ -26,7 +26,7 @@
       "GEMINI.md"
     ]
   },
-  "tracked_count": 665,
+  "tracked_count": 664,
   "categories": {
     "active_references": [
       "docs/design/equity-uprise-building/references/basement-b1/README.md",
@@ -255,8 +255,6 @@
     ],
     "generated_artifacts": [
       "docs/design/equity-uprise-building/production/generated/.gitignore",
-      "docs/design/equity-uprise-building/production/generated/equity-uprise-authority-hygiene-report.json",
-      "docs/design/equity-uprise-building/production/generated/equity-uprise-authority-hygiene-report.json",
       "docs/design/equity-uprise-building/production/generated/equity-uprise-authority-hygiene-report.json",
       "docs/design/equity-uprise-building/production/generated/equity-uprise-basement-b1-core-v2-report.json",
       "docs/design/equity-uprise-building/production/generated/equity-uprise-basement-b1-core-v2.glb",
@@ -575,6 +573,7 @@
       "docs/design/equity-uprise-building/production/hq-interior-v2/renders/devices/dell-ultrasharp-52-u5226kw__rear.jpg",
       "docs/design/equity-uprise-building/production/hq-interior-v2/renders/devices/eizo-coloredge-cg3100x__front.jpg",
       "docs/design/equity-uprise-building/production/hq-interior-v2/renders/devices/eizo-coloredge-cg3100x__rear.jpg",
+      "docs/design/equity-uprise-building/production/hq-interior-v2/renders/devices/flagship_studio_sheet.jpg",
       "docs/design/equity-uprise-building/production/hq-interior-v2/renders/devices/framework-desktop-ryzen-ai-max-plus-pro-495-192gb__front.jpg",
       "docs/design/equity-uprise-building/production/hq-interior-v2/renders/devices/framework-desktop-ryzen-ai-max-plus-pro-495-192gb__open.jpg",
       "docs/design/equity-uprise-building/production/hq-interior-v2/renders/devices/framework-desktop-ryzen-ai-max-plus-pro-495-192gb__rear.jpg",
