@@ -100,3 +100,97 @@ test('every Floor 4 object is a live station once provisioned; the release views
   assert.equal(f4['f4-release-control'].status, 'live');
   for (const id of ['f4-recording-room', 'f4-edit-desk', 'f4-listening-wall', 'f4-archive', 'f4-brand-desk', 'f4-gear-locker']) assert.deepEqual([f4[id].status, f4[id].reason], ['gated', 'not_bound'], id);
 });
+
+/* Release consent (owner decision 2026-11-29): a master is released only with the release consent of everyone who
+   recorded a take in it; asking and approving both check it. */
+const TAKE_A = '22222222-2222-4222-8222-2222222222a1';
+const TAKE_B = '22222222-2222-4222-8222-2222222222b1';
+const MASTER = '33333333-3333-4333-8333-333333333331';
+const OTHER = '00000000-0000-4000-8000-0000000000c3';
+function releaseDb({ takes, consents }) {
+  const writes = [];
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(typeof input === 'string' ? input : input.url);
+    const path = url.pathname.replace('/rest/v1/', '');
+    const method = init.method || 'GET';
+    const j = (b, status = 200) => new Response(JSON.stringify(b), { status, headers: { 'content-type': 'application/json' } });
+    const idEq = (url.searchParams.get('id') || '').replace(/^eq\./, '');
+    if (method !== 'GET') { writes.push({ path, method, query: url.search, body: init.body && JSON.parse(init.body) }); return j(path === 'creator_studio_release_requests' ? [{ id: 'r1' }] : [{}], 201); }
+    if (path === 'creator_studio_projects') return j([{ id: PROJECT, title: 'Demo', synthetic: true, archived_at: null }]);
+    if (path === 'creator_studio_project_members') return j([{ role: 'participant', revoked_at: null }]);
+    if (path === 'orgs') return j([{ id: '99999999-9999-4999-8999-999999999999' }]);
+    if (path === 'creator_studio_assets') return j([{ id: MASTER, project_id: PROJECT, kind: 'master', status: 'ready', version: 1, source_take_ids: [TAKE_A, TAKE_B] }]);
+    if (path === 'creator_studio_takes') return j(takes.filter((t) => !idEq || idEq.startsWith('in.') ? (!idEq || idEq.includes(t.id)) : t.id === idEq));
+    if (path === 'creator_studio_take_release_consents') { const tid = (url.searchParams.get('take_id') || '').replace(/^eq\./, ''); return j(consents.filter((c) => !tid || tid.startsWith('in.') || c.take_id === tid)); }
+    if (path === 'creator_studio_release_requests') return j([]);
+    return j([]);
+  };
+  return writes;
+}
+const ready = (id, by = MEMBER) => ({ id, label: `Take ${id.slice(-2)}`, status: 'ready', created_by: by, project_id: PROJECT });
+
+test('release: refused until every recorder of a take in the master consents; withdrawn takes or consents block it', async () => {
+  const ask = () => handleHq(req('POST', `/v1/hq/studio/projects/${PROJECT}/release-requests`, { master_asset_id: MASTER, title: 'Single' }), env, as(MEMBER));
+  let writes = releaseDb({ takes: [ready(TAKE_A), ready(TAKE_B, OTHER)], consents: [{ take_id: TAKE_A, withdrawn_at: null }] });
+  let r = await ask(); let b = await r.json();
+  assert.equal(r.status, 409); assert.equal(b.detail.state, 'release_consent_missing');
+  assert.deepEqual(b.detail.blockers.map((x) => [x.take_id, x.reason]), [[TAKE_B, 'release_consent_missing']]);
+  assert.equal(writes.filter((w) => w.path === 'creator_studio_release_requests').length, 0, 'nothing is requested');
+  releaseDb({ takes: [ready(TAKE_A), { ...ready(TAKE_B, OTHER), status: 'withdrawn' }], consents: [{ take_id: TAKE_A, withdrawn_at: null }, { take_id: TAKE_B, withdrawn_at: null }] });
+  b = await (await ask()).json(); assert.deepEqual(b.detail.blockers.map((x) => x.reason), ['take_withdrawn']);
+  releaseDb({ takes: [ready(TAKE_A), ready(TAKE_B, OTHER)], consents: [{ take_id: TAKE_A, withdrawn_at: '2026-11-29T10:00:00Z' }, { take_id: TAKE_B, withdrawn_at: null }] });
+  b = await (await ask()).json(); assert.deepEqual(b.detail.blockers.map((x) => x.reason), ['release_consent_withdrawn']);
+  writes = releaseDb({ takes: [ready(TAKE_A), ready(TAKE_B, OTHER)], consents: [{ take_id: TAKE_A, withdrawn_at: null }, { take_id: TAKE_B, withdrawn_at: null }] });
+  r = await ask(); assert.equal(r.status, 200);
+  assert.equal(writes.filter((w) => w.path === 'creator_studio_release_requests').length, 1);
+});
+
+test('release consent: only the recorder, only the current statement, and withdrawal is final', async () => {
+  const { RELEASE_CONSENT_VERSION, releaseConsent } = await import('../src/hq/studio.js');
+  const rc = await releaseConsent();
+  assert.equal(rc.version, RELEASE_CONSENT_VERSION); assert.match(rc.sha256, /^[0-9a-f]{64}$/);
+  const give = (who, body) => handleHq(req('POST', `/v1/hq/studio/projects/${PROJECT}/takes/${TAKE_A}/release-consent`, body), env, as(who));
+  releaseDb({ takes: [ready(TAKE_A)], consents: [] });
+  assert.equal((await give(OTHER, { accepted: true, version: rc.version, sha256: rc.sha256 })).status, 403, 'not the recorder');
+  assert.equal((await give(MEMBER, { accepted: true, version: rc.version, sha256: 'f'.repeat(64) })).status, 400, 'a stale statement');
+  let writes = releaseDb({ takes: [ready(TAKE_A)], consents: [] });
+  let r = await give(MEMBER, { accepted: true, version: rc.version, sha256: rc.sha256 });
+  assert.equal(r.status, 200);
+  const row = writes.find((w) => w.path === 'creator_studio_take_release_consents').body;
+  assert.deepEqual([row.take_id, row.user_id, row.consent_version, row.consent_statement_sha256], [TAKE_A, MEMBER, rc.version, rc.sha256]);
+  releaseDb({ takes: [ready(TAKE_A)], consents: [{ take_id: TAKE_A, withdrawn_at: '2026-11-29T10:00:00Z' }] });
+  r = await give(MEMBER, { accepted: true, version: rc.version, sha256: rc.sha256 });
+  assert.equal(r.status, 409); assert.equal((await r.json()).detail.state, 'release_consent_withdrawn');
+  releaseDb({ takes: [{ ...ready(TAKE_A), status: 'withdrawn' }], consents: [] });
+  assert.equal((await give(MEMBER, { accepted: true, version: rc.version, sha256: rc.sha256 })).status, 409, 'a withdrawn take');
+  writes = releaseDb({ takes: [ready(TAKE_A)], consents: [{ take_id: TAKE_A, withdrawn_at: null }] });
+  r = await handleHq(req('POST', `/v1/hq/studio/projects/${PROJECT}/takes/${TAKE_A}/release-consent/withdraw`, {}), env, as(MEMBER));
+  assert.equal(r.status, 200); assert.equal((await r.json()).release_consent, 'withdrawn');
+  assert.ok(writes.find((w) => w.path === 'creator_studio_take_release_consents' && w.method === 'PATCH').body.withdrawn_at);
+});
+
+test('a mix may only name ready takes of its own project as its sources', async () => {
+  releaseDb({ takes: [ready(TAKE_A)], consents: [] });
+  const r = await handleHq(req('POST', `/v1/hq/studio/projects/${PROJECT}/assets`, { kind: 'master', content_type: 'audio/wav', byte_size: 100, source_take_ids: [TAKE_A, TAKE_B] }), env, as(MEMBER));
+  assert.equal(r.status, 409); assert.equal((await r.json()).detail.state, 'source_take_unavailable');
+  const beat = await handleHq(req('POST', `/v1/hq/studio/projects/${PROJECT}/assets`, { kind: 'beat', content_type: 'audio/wav', byte_size: 100, source_take_ids: [TAKE_A] }), env, as(MEMBER));
+  assert.equal(beat.status, 400, 'only masters and stems carry sources');
+});
+
+test('the owner cannot approve a release once a recorder has withdrawn release consent', async () => {
+  const owner = { authUser: async () => ({ id: OTHER }), requireHouseOwner: async () => ({ id: OTHER }) };
+  const REQ = '44444444-4444-4444-8444-444444444441';
+  const base = releaseDb({ takes: [ready(TAKE_A), ready(TAKE_B, OTHER)], consents: [{ take_id: TAKE_A, withdrawn_at: null }, { take_id: TAKE_B, withdrawn_at: '2026-11-29T11:00:00Z' }] });
+  const inner = globalThis.fetch;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(typeof input === 'string' ? input : input.url);
+    if (url.pathname.endsWith('/creator_studio_release_requests') && (init.method || 'GET') === 'GET') return new Response(JSON.stringify([{ id: REQ, project_id: PROJECT, master_asset_id: MASTER, status: 'requested' }]), { status: 200 });
+    return inner(input, init);
+  };
+  const r = await handleHq(req('POST', `/v1/hq/studio/release-control/${REQ}/decide`, { decision: 'approved' }), env, owner);
+  const b = await r.json();
+  assert.equal(r.status, 409); assert.deepEqual(b.detail.blockers.map((x) => x.reason), ['release_consent_withdrawn']);
+  assert.equal(base.filter((w) => w.path === 'creator_studio_release_requests').length, 0, 'the request stays undecided');
+  const declined = await handleHq(req('POST', `/v1/hq/studio/release-control/${REQ}/decide`, { decision: 'declined' }), env, owner);
+  assert.equal(declined.status, 200, 'declining is always possible');
+});

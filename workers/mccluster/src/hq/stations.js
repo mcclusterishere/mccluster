@@ -226,7 +226,8 @@ async function studioView(env, ctx) {
     kind: 'creator_studio_project',
     mode: listen ? 'listen' : 'record',
     /* the DAW view this Floor 4 object opens over the bound project (the same project Creator Studio opens) */
-    daw: { project_id: ctx.project.id, view: DAW_VIEWS[ctx.station.wiring.step || 'record'] || 'record' },
+    /* the listening wall is playback only (owner decision 2026-11-29): its DAW shows the review view and nothing else */
+    daw: { project_id: ctx.project.id, view: DAW_VIEWS[ctx.station.wiring.step || 'record'] || 'record', views: listen ? ['review'] : null },
     project: { id: ctx.project.id, title: ctx.project.title, synthetic: ctx.project.synthetic },
     role: ctx.role,
     consent: listen ? null : await consent(),

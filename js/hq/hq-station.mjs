@@ -286,7 +286,8 @@ async function renderReleaseControl() {
       <p>Approving is your go-ahead. Publishing still happens in Music review, which checks the master's hash: <a href="..${esc(r.data.publish_route)}">open Music review</a>.</p>
       <ul class="list">${rows.length ? rows.map((q) => `<li data-release-request="${esc(q.id)}" data-status="${esc(q.status)}"><div class="row"><b>${esc(q.title)}</b><span class="chip ${q.status === "requested" ? "gated" : "live"}">${esc(q.status)}</span></div>
         <span class="mono">${esc(q.project_title || "")} · ${esc(String(q.requested_at).slice(0, 10))}</span>
-        ${q.status === "requested" ? `<div class="hq-actions"><button class="btn primary" type="button" data-decide="approved" data-id="${esc(q.id)}">Approve</button><button class="btn" type="button" data-decide="declined" data-id="${esc(q.id)}">Decline</button></div>` : ""}</li>`).join("") : "<li>No release requests.</li>"}</ul>
+        ${q.status === "requested" && q.blockers && q.blockers.length ? `<p class="mono" data-release-blocked>Waiting on release consent: ${q.blockers.map((x) => esc(x.label || "a take")).join(", ")}. Approval stays refused until each recorder agrees.</p>` : ""}
+        ${q.status === "requested" ? `<div class="hq-actions"><button class="btn primary" type="button" data-decide="approved" data-id="${esc(q.id)}" ${q.blockers && q.blockers.length ? "disabled" : ""}>Approve</button><button class="btn" type="button" data-decide="declined" data-id="${esc(q.id)}">Decline</button></div>` : ""}</li>`).join("") : "<li>No release requests.</li>"}</ul>
       <p class="status-line" data-rc-status role="status" aria-live="polite"></p></section>`;
   main.onclick = async (e) => {
     const b = e.target.closest("[data-decide]"); if (!b) return;
@@ -419,7 +420,7 @@ async function load(message) {
     link.className = "hq-anchor";
     link.innerHTML = `Also in Creator Studio: <a href="../creator.html?project=${encodeURIComponent(view.daw.project_id)}&view=${encodeURIComponent(view.daw.view)}" data-creator-studio-link>open this project there</a>`;
     main.append(link);
-    globalThis.MCC_STUDIO_DAW = await mountDaw(host, { projectId: view.daw.project_id, view: view.daw.view, api, context: `${station.floor} · ${station.activity}` });
+    globalThis.MCC_STUDIO_DAW = await mountDaw(host, { projectId: view.daw.project_id, view: view.daw.view, views: view.daw.views || null, api, context: `${station.floor} · ${station.activity}` });
   } else if (view.kind === "creator_studio_project") renderStudio(view);
   else if (view.kind === "music_catalog") renderCatalog(view);
   else if (view.kind === "release_control") renderReleaseControl();

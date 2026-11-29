@@ -846,12 +846,12 @@ HQ branch stack applies it after section 24 so the three files land in one order
 
 | File (+ rollback) | Prerequisites | Adds / callers | Local proof |
 |---|---|---|---|
-| `20261129180000_creator_studio_daw_v1.sql` (+ `.rollback.sql`) | section 23 (`creator_studio_projects`, members, takes, `creator_studio_is_member`) and the live `public.creator_tracks` for the release link | `creator_studio_sessions` (append-only versions), `creator_studio_assets`, `creator_studio_review_notes`, `creator_studio_credits`, `creator_studio_release_requests`, `creator_studio_projects.artwork_asset_id`; private `creator-studio-assets` bucket; member-read RLS, no client writes. Worker `src/hq/studio.js`, `creator.html`, the Floor 4 station views | `scripts/test-hq-free-lab-db.sh` (applies 23 → 24 → 25 twice, DAW behaviour, rollback 25 then 24, re-apply). `scripts/e2e/creator-daw.e2e.mjs` and `scripts/e2e/hq-stations.e2e.mjs` (the stations run applies this file on top of section 23 behind a real PostgREST) |
+| `20261129180000_creator_studio_daw_v1.sql` (+ `.rollback.sql`) | section 23 (`creator_studio_projects`, members, takes, `creator_studio_is_member`) and the live `public.creator_tracks` for the release link | `creator_studio_sessions` (append-only versions), `creator_studio_assets` (with `source_take_ids`), `creator_studio_review_notes`, `creator_studio_credits`, `creator_studio_release_requests`, `creator_studio_take_release_consents` (recorder only, withdraw-once), `creator_studio_projects.artwork_asset_id`; private `creator-studio-assets` bucket; member-read RLS, no client writes. Worker `src/hq/studio.js`, `creator.html`, the Floor 4 station views | `scripts/test-hq-free-lab-db.sh` (applies 23 → 24 → 25 twice, DAW behaviour, rollback 25 then 24, re-apply). `scripts/e2e/creator-daw.e2e.mjs` and `scripts/e2e/hq-stations.e2e.mjs` (the stations run applies this file on top of section 23 behind a real PostgREST) |
 
-Contract and gaps: `docs/design/equity-uprise-building/CREATOR-STUDIO-DAW.md`. Before participant use the owner
-also decides the consent scope for releasable work: the current `hq-booth-test-take-v1` statement covers private
-test takes only, and a master derived from takes carries no consent lineage yet. Release approval publishes
-nothing; publishing stays in the existing Music review.
+Contract and gaps: `docs/design/equity-uprise-building/CREATOR-STUDIO-DAW.md`. Release consent (owner decision
+2026-11-29): a master records its source takes, and asking for and approving its release both need every one of
+them ready and carrying its recorder's separate `hq-studio-release-v1` consent (draft wording; a revision is a new
+version). Release approval publishes nothing; publishing stays in the existing Music review.
 
 **Rollback:** roll this file back before section 23. It drops the DAW tables, the artwork column and their guard
 functions. Takes (section 23) are untouched, and files in `creator-studio-assets` are retained; deleting them needs

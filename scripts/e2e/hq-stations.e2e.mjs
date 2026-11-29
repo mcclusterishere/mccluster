@@ -340,6 +340,9 @@ try {
       /* the wall opens the DAW's review view; it shows no recorder and no withdrawal control */
       await wall.page.locator('[data-daw-view="review"]').waitFor();
       assert.equal(await wall.page.locator('[data-act="record"], [data-withdraw-ask]').count(), 0);
+      /* owner decision 2026-11-29: the wall's DAW is locked to review; there is no Record tab to switch to */
+      assert.equal(await wall.page.locator('.daw-tabs').getAttribute('data-locked-views'), 'review');
+      assert.equal(await wall.page.locator('[data-view="record"], [data-view="mixer"]').count(), 0);
       /* private playback of the saved arrangement: the take is decoded from a signed link and the meters move */
       await wall.page.locator('[data-act="play"]').click();
       await wall.page.waitForFunction((id) => window.MCC_STUDIO_DAW.engine.playing && window.MCC_STUDIO_DAW.buffers.has(`take:${id}`), takeId, { timeout: 15000 });
