@@ -1,5 +1,6 @@
 import Foundation
 import SwiftUI
+import AppKit
 import McClusterKit
 
 @MainActor
@@ -28,6 +29,12 @@ final class AppModel: ObservableObject {
     /// Bound to the SecureField only; cleared as soon as Pair is pressed and never persisted.
     @Published var pastedCode = ""
     @Published var clusters: [ClusterCandidate] = []
+    /// A pairing code issued for another device, shown once on this screen and wiped when dismissed.
+    struct ShownCode: Equatable { let name: String; let enrollmentId: String; let expiresAt: String; var code: String }
+    @Published var otherDeviceName = "iMac"
+    @Published var shownCode: ShownCode?
+    @Published var revealCode = false
+    private var clipboardChange: Int?
     @Published var chosenRole = "worker"
     @Published var clusterName = ""
 
@@ -159,6 +166,42 @@ final class AppModel: ObservableObject {
         guard busy == nil, let role = local?.cluster else { return }
         chosenRole = role.role
         if let name = role.clusterName { clusterName = name }
+    }
+
+    /// Issues a single-use, ten-minute code for a different Mac. It is displayed only here, for the owner
+    /// to enter at that Mac's hidden installer prompt; it is never logged or saved.
+    func issueCodeForAnotherDevice() async {
+        guard let client else { return }
+        let name = otherDeviceName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty, name != deviceName else { lastError = "Name the other device (it must differ from this Mac's name)."; return }
+        await perform("Requesting a one-time code for \(name)…") {
+            let (issued, secret) = try await client.issueEnrollment(displayName: name)
+            let code = secret.consume { String(decoding: $0, as: UTF8.self) }
+            self.revealCode = false
+            self.shownCode = ShownCode(name: name, enrollmentId: issued.enrollmentId, expiresAt: issued.expiresAt, code: code)
+            self.progress.append("Core issued a one-time code for \(name) (enrollment \(issued.enrollmentId.prefix(8))…), valid until \(issued.expiresAt). It is shown only on the Devices screen.")
+        }
+        await refresh()
+    }
+
+    func copyShownCode() {
+        guard let code = shownCode?.code else { return }
+        let board = NSPasteboard.general
+        board.clearContents(); board.setString(code, forType: .string)
+        let change = board.changeCount
+        clipboardChange = change
+        // Clear the clipboard after 90 s unless something else was copied since.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 90) { [weak self] in
+            if NSPasteboard.general.changeCount == change { NSPasteboard.general.clearContents() }
+            if self?.clipboardChange == change { self?.clipboardChange = nil }
+        }
+    }
+
+    func dismissShownCode() {
+        if let change = clipboardChange, NSPasteboard.general.changeCount == change { NSPasteboard.general.clearContents() }
+        clipboardChange = nil
+        shownCode = nil
+        revealCode = false
     }
 
     func stopWorker() async {

@@ -186,7 +186,7 @@ struct DevicesView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Devices").font(.largeTitle.bold())
             if model.session == nil { Text("Sign in on Pair This Mac to read devices from Core.").foregroundStyle(.secondary) }
-            if model.session != nil { ClustersView(); Text("All devices").font(.headline) }
+            if model.session != nil { AddDeviceView(); ClustersView(); Text("All devices").font(.headline) }
             ForEach(model.devices) { device in
                 GroupBox {
                     VStack(alignment: .leading, spacing: 4) {
@@ -330,6 +330,42 @@ struct ClustersView: View {
                     }.frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
+        }
+    }
+}
+
+struct AddDeviceView: View {
+    @EnvironmentObject var model: AppModel
+    var body: some View {
+        GroupBox("Add another device") {
+            VStack(alignment: .leading, spacing: 10) {
+                if let shown = model.shownCode {
+                    Text("One-time code for \(shown.name)").font(.headline)
+                    Text(model.revealCode ? shown.code : "mcen1_" + String(repeating: "•", count: 16))
+                        .font(.system(.body, design: .monospaced)).textSelection(.enabled)
+                        .padding(8).frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color.secondary.opacity(0.12), in: RoundedRectangle(cornerRadius: 6))
+                    HStack {
+                        Button(model.revealCode ? "Hide" : "Reveal") { model.revealCode.toggle() }
+                        Button("Copy") { model.copyShownCode() }
+                        Spacer()
+                        Button("Done") { model.dismissShownCode() }.keyboardShortcut(.defaultAction)
+                    }
+                    Text("Single use, expires \(shown.expiresAt). Enter it only at the worker's hidden prompt on \(shown.name). Copy clears the clipboard after 90 s; Done wipes it from this app.")
+                        .font(.caption).foregroundStyle(.secondary)
+                    if let environment = model.environment {
+                        Text("That Mac's installer needs: workspace \(environment.orgId), coordinator \(environment.computeURL.absoluteString) (through the staging relay), and this staging Core's certificate.")
+                            .font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+                    }
+                } else {
+                    HStack {
+                        TextField("Device name", text: $model.otherDeviceName).frame(maxWidth: 220)
+                        Button("Issue one-time code") { Task { await model.issueCodeForAnotherDevice() } }.disabled(model.busy != nil)
+                    }
+                    Text("For a Mac or PC other than this one. The code is shown once here; it never appears in a log, a file or a URL.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+            }.frame(maxWidth: .infinity, alignment: .leading).padding(4)
         }
     }
 }
