@@ -49,6 +49,7 @@ export const EXCLUDED_JOB_TYPES = Object.freeze({
   game_implementation_collect: 'Continuation enqueued by game_studio_cycle; reached through game.build.',
   game_branch_smoke: 'Needs the approval packet of a game_studio_cycle iteration; reached through game.build.',
   game_release_decision: 'Records the owner\'s release decision on an approval packet; reached through game.build, never from a free-text message.',
+  ontology_refresh: 'Seeded hourly by its own timer and started manually only by the house-org owner through /v1/ai/ontology-refresh; chat never fans out refreshes.',
 });
 
 /* Job types reached through a capability route (the capability's Core

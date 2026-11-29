@@ -481,6 +481,13 @@
         "workers/mccluster/src/news-briefs.js"
       ]
     },
+    "ops_ontology_refresh_status_service": {
+      "kind": "function",
+      "pending": "20261129020000_ops_ontology_refresh_incremental_v1.sql",
+      "callers": [
+        "workers/mccluster/src/ai/router.js"
+      ]
+    },
     "policy_ladder_status": {
       "kind": "function",
       "pending": "policy_fellowship_ladder_v1.sql",
