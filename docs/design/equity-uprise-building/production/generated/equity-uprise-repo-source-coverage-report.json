@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 801,
-  "capability_source_count": 107,
-  "support_only_count": 694,
-  "checks_total": 3099,
-  "checks_passed": 3099,
+  "candidate_count": 822,
+  "capability_source_count": 114,
+  "support_only_count": 708,
+  "checks_total": 3176,
+  "checks_passed": 3176,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -15,6 +15,7 @@
     ".github/workflows/api-economic-core-ci.yml",
     ".github/workflows/equity-uprise-core-v2-ci.yml",
     ".github/workflows/equity-uprise-visual.yml",
+    ".github/workflows/eu-fellow-onboarding-db.yml",
     ".github/workflows/human-uprise-editorial.yml",
     ".github/workflows/reconciliation-ci.yml",
     "AGENTS.md",
@@ -84,6 +85,9 @@
     "core/data/fictional-city/district.v1.json",
     "core/data/fictional-city/places.v1.json",
     "core/ontology/graph-v2.json",
+    "core/production-executor.prime.example.json",
+    "core/test/helpers/production-fixtures.mjs",
+    "core/test/production-blend-render.test.mjs",
     "create.html",
     "css/daylight.css",
     "css/equity-uprise-app.css",
@@ -96,11 +100,13 @@
     "css/onboard.css",
     "css/server-lab.css",
     "css/style.css",
+    "css/uprise-fellowship.css",
     "css/world-audio-continuity.css",
     "css/world-environment.css",
     "css/world-gate.css",
     "data/README.md",
     "data/action/docket-516r-archive.json",
+    "data/action/equity-uprise-2026-cohort.json",
     "data/albums.json",
     "data/analytics/application-schema-inventory.json",
     "data/brands.json",
@@ -171,6 +177,7 @@
     "docs/control-plane/ONTOLOGY-GRAPH-V2.md",
     "docs/control-plane/OVH-510-CONTRACT-AND-AUTH-RUNBOOK.md",
     "docs/control-plane/POLICY-FELLOWSHIP-LADDER.md",
+    "docs/control-plane/PRODUCTION-PIPELINE.md",
     "docs/control-plane/PRODUCTION-SCHEMA-RECONCILIATION-2026-10-28.md",
     "docs/control-plane/PROGRAM-LEDGER.md",
     "docs/control-plane/REPOSITORY-GOVERNANCE.md",
@@ -178,6 +185,7 @@
     "docs/control-plane/SECURITY-POSTURE.md",
     "docs/control-plane/SPATIAL-INTELLIGENCE.md",
     "docs/control-plane/STRIPE-RECONCILER-CLAUDE-HANDOFF.md",
+    "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md",
     "docs/control-plane/WORLD-ENVIRONMENT.md",
     "docs/control-plane/WORLD-FEED-AND-MISSIONS-20261117.md",
     "docs/control-plane/WORLD-GLOBE-FEED-AND-ANALYTICS.md",
@@ -228,6 +236,7 @@
     "docs/control-plane/handoff-20261123/specs/SPEC-M5.md",
     "docs/control-plane/handoff-20261123/specs/SPEC-PLATFORM.md",
     "docs/control-plane/registry.json",
+    "docs/creator/GET-IT-BACK-60S-PRIME-HANDOFF.md",
     "docs/design/HERE-BRAND-LIBRARY.md",
     "docs/design/HERE-CURRENT-STATE-AUDIT.md",
     "docs/design/WORLD-SIGN-IN-DOOR.md",
@@ -291,10 +300,12 @@
     "docs/uprise-world/AUDIT-REPORT.md",
     "ecosystem.html",
     "engineering/mccluster-platform.html",
+    "equity-uprise-cohort-2026.html",
     "equity-uprise-server-lab-3d.html",
     "equity-uprise.html",
     "fbi.html",
     "feed.xml",
+    "fellow-onboarding.html",
     "gallery.html",
     "heal-the-3rd-world.html",
     "help.html",
@@ -339,6 +350,7 @@
     "js/eup-league-member.js",
     "js/fan-intake.js",
     "js/fbi.js",
+    "js/fellow-onboarding.js",
     "js/fictional-city/app.mjs",
     "js/fictional-city/scene.mjs",
     "js/fictional-city/spatial.mjs",
@@ -380,6 +392,7 @@
     "js/site-navigation.js",
     "js/tabbar.js",
     "js/travel/world-travel.mjs",
+    "js/uprise-fellowship.js",
     "js/world-audio-continuity.js",
     "js/world-countries.js",
     "js/world-environment-mccluster.mjs",
@@ -450,8 +463,10 @@
     "scripts/e2e/fixtures/axe-baseline.json",
     "scripts/e2e/fixtures/eu-building-visual.mjs",
     "scripts/e2e/fixtures/platform-hosts-20261123.json",
+    "scripts/e2e/fixtures/platform-hosts-equity-uprise-cohort-2026-20261125.json",
     "scripts/e2e/globe-games.e2e.mjs",
     "scripts/e2e/music-accounts.e2e.mjs",
+    "scripts/e2e/platform-hosts.e2e.mjs",
     "scripts/e2e/prim3-artist.e2e.mjs",
     "scripts/e2e/prim3-direct-landings.e2e.mjs",
     "scripts/e2e/prim3-hq-stairs.e2e.mjs",
@@ -474,6 +489,7 @@
     "scripts/smoke.mjs",
     "scripts/stage-cloudflare-pages.mjs",
     "scripts/test-environment-proofs-pglite.mjs",
+    "scripts/test-eu-fellow-onboarding-db.sh",
     "scripts/test-music-label-db.sh",
     "scripts/test-schema-hygiene-db.sh",
     "scripts/test/action-gamification.test.mjs",
@@ -666,7 +682,10 @@
     "supabase/pending/20261125010000_ops_ontology_graph_v2.sql",
     "supabase/pending/PROMOTION-ORDER.md",
     "supabase/pending/README.md",
+    "supabase/pending/eu_fellow_onboarding_v1.rollback.sql",
+    "supabase/pending/eu_fellow_onboarding_v1.sql",
     "supabase/pending/eup_module_policy_v1.provenance.json",
+    "supabase/pending/live-callers.json",
     "supabase/pending/live_missions_v1.sql",
     "supabase/pending/mission_admin_approval_v1.sql",
     "supabase/pending/music_label_artists_v1.sql",
@@ -720,6 +739,7 @@
     "supabase/tests/analytics_geo_audience.behaviour.sql",
     "supabase/tests/analytics_measurement.deps.sql",
     "supabase/tests/definer_views_invoker_v1.stub.sql",
+    "supabase/tests/eu_fellow_onboarding.behaviour.sql",
     "supabase/tests/eu_platform_replay.stub.sql",
     "supabase/tests/eu_platform_test.sql",
     "supabase/tests/eu_runtime_and_media_rollup_v1.behaviour.sql",
@@ -746,6 +766,7 @@
     "tools/build-newsroom.mjs",
     "tools/eu-export-seed.sh",
     "tools/verify-llms.py",
+    "uprise-fellowship.html",
     "vendor/equity-uprise/LICENSE",
     "vendor/equity-uprise/product-source.lock.json",
     "vendor/equity-uprise/src/environment/evidence.mjs",
@@ -815,7 +836,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "801 entries"
+      "detail": "822 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -939,6 +960,26 @@
     },
     {
       "name": ".github/workflows/equity-uprise-visual.yml support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": ".github/workflows/eu-fellow-onboarding-db.yml capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": ".github/workflows/eu-fellow-onboarding-db.yml classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": ".github/workflows/eu-fellow-onboarding-db.yml support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": ".github/workflows/eu-fellow-onboarding-db.yml support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -2238,6 +2279,66 @@
       "detail": ""
     },
     {
+      "name": "core/production-executor.prime.example.json capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/production-executor.prime.example.json classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "core/production-executor.prime.example.json support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "core/production-executor.prime.example.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/helpers/production-fixtures.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/helpers/production-fixtures.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "core/test/helpers/production-fixtures.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "core/test/helpers/production-fixtures.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/production-blend-render.test.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/production-blend-render.test.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "core/test/production-blend-render.test.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "core/test/production-blend-render.test.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "create.html capability ids known",
       "passed": true,
       "detail": ""
@@ -2478,6 +2579,26 @@
       "detail": ""
     },
     {
+      "name": "css/uprise-fellowship.css capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "css/uprise-fellowship.css classified",
+      "passed": true,
+      "detail": "classification='presentation_support'"
+    },
+    {
+      "name": "css/uprise-fellowship.css support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "css/uprise-fellowship.css support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "css/world-audio-continuity.css capability ids known",
       "passed": true,
       "detail": ""
@@ -2569,6 +2690,21 @@
     },
     {
       "name": "data/action/docket-516r-archive.json support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "data/action/equity-uprise-2026-cohort.json capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "data/action/equity-uprise-2026-cohort.json classified",
+      "passed": true,
+      "detail": "classification='fellowship_cohort'"
+    },
+    {
+      "name": "data/action/equity-uprise-2026-cohort.json support-only semantics coherent",
       "passed": true,
       "detail": "support-only sources must not also claim capability ownership"
     },
@@ -3883,6 +4019,26 @@
       "detail": ""
     },
     {
+      "name": "docs/control-plane/PRODUCTION-PIPELINE.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/PRODUCTION-PIPELINE.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/control-plane/PRODUCTION-PIPELINE.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/control-plane/PRODUCTION-PIPELINE.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "docs/control-plane/PRODUCTION-SCHEMA-RECONCILIATION-2026-10-28.md capability ids known",
       "passed": true,
       "detail": ""
@@ -4014,6 +4170,26 @@
     },
     {
       "name": "docs/control-plane/STRIPE-RECONCILER-CLAUDE-HANDOFF.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -5014,6 +5190,26 @@
     },
     {
       "name": "docs/control-plane/registry.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/creator/GET-IT-BACK-60S-PRIME-HANDOFF.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/creator/GET-IT-BACK-60S-PRIME-HANDOFF.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/creator/GET-IT-BACK-60S-PRIME-HANDOFF.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/creator/GET-IT-BACK-60S-PRIME-HANDOFF.md support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -6248,6 +6444,21 @@
       "detail": ""
     },
     {
+      "name": "equity-uprise-cohort-2026.html capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "equity-uprise-cohort-2026.html classified",
+      "passed": true,
+      "detail": "classification='fellowship_cohort'"
+    },
+    {
+      "name": "equity-uprise-cohort-2026.html support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
       "name": "equity-uprise-server-lab-3d.html capability ids known",
       "passed": true,
       "detail": ""
@@ -6326,6 +6537,21 @@
       "name": "feed.xml support rationale present",
       "passed": true,
       "detail": ""
+    },
+    {
+      "name": "fellow-onboarding.html capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fellow-onboarding.html classified",
+      "passed": true,
+      "detail": "classification='fellowship_cohort'"
+    },
+    {
+      "name": "fellow-onboarding.html support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
     },
     {
       "name": "gallery.html capability ids known",
@@ -7178,6 +7404,21 @@
       "detail": ""
     },
     {
+      "name": "js/fellow-onboarding.js capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "js/fellow-onboarding.js classified",
+      "passed": true,
+      "detail": "classification='fellowship_cohort'"
+    },
+    {
+      "name": "js/fellow-onboarding.js support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
       "name": "js/fictional-city/app.mjs capability ids known",
       "passed": true,
       "detail": ""
@@ -7966,6 +8207,21 @@
       "name": "js/travel/world-travel.mjs support rationale present",
       "passed": true,
       "detail": ""
+    },
+    {
+      "name": "js/uprise-fellowship.js capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "js/uprise-fellowship.js classified",
+      "passed": true,
+      "detail": "classification='fellowship_cohort'"
+    },
+    {
+      "name": "js/uprise-fellowship.js support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
     },
     {
       "name": "js/world-audio-continuity.js capability ids known",
@@ -9328,6 +9584,26 @@
       "detail": ""
     },
     {
+      "name": "scripts/e2e/fixtures/platform-hosts-equity-uprise-cohort-2026-20261125.json capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/e2e/fixtures/platform-hosts-equity-uprise-cohort-2026-20261125.json classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/e2e/fixtures/platform-hosts-equity-uprise-cohort-2026-20261125.json support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/e2e/fixtures/platform-hosts-equity-uprise-cohort-2026-20261125.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "scripts/e2e/globe-games.e2e.mjs capability ids known",
       "passed": true,
       "detail": ""
@@ -9364,6 +9640,26 @@
     },
     {
       "name": "scripts/e2e/music-accounts.e2e.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/e2e/platform-hosts.e2e.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/e2e/platform-hosts.e2e.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/e2e/platform-hosts.e2e.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/e2e/platform-hosts.e2e.mjs support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -9799,6 +10095,26 @@
     },
     {
       "name": "scripts/test-environment-proofs-pglite.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/test-eu-fellow-onboarding-db.sh capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/test-eu-fellow-onboarding-db.sh classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/test-eu-fellow-onboarding-db.sh support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/test-eu-fellow-onboarding-db.sh support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -13543,6 +13859,41 @@
       "detail": ""
     },
     {
+      "name": "supabase/pending/eu_fellow_onboarding_v1.rollback.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/eu_fellow_onboarding_v1.rollback.sql classified",
+      "passed": true,
+      "detail": "classification='recovery_support'"
+    },
+    {
+      "name": "supabase/pending/eu_fellow_onboarding_v1.rollback.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/eu_fellow_onboarding_v1.rollback.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/eu_fellow_onboarding_v1.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/eu_fellow_onboarding_v1.sql classified",
+      "passed": true,
+      "detail": "classification='fellowship_cohort'"
+    },
+    {
+      "name": "supabase/pending/eu_fellow_onboarding_v1.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
       "name": "supabase/pending/eup_module_policy_v1.provenance.json capability ids known",
       "passed": true,
       "detail": ""
@@ -13559,6 +13910,26 @@
     },
     {
       "name": "supabase/pending/eup_module_policy_v1.provenance.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/live-callers.json capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/live-callers.json classified",
+      "passed": true,
+      "detail": "classification='governance_support'"
+    },
+    {
+      "name": "supabase/pending/live-callers.json support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/live-callers.json support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -14528,6 +14899,26 @@
       "detail": ""
     },
     {
+      "name": "supabase/tests/eu_fellow_onboarding.behaviour.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/tests/eu_fellow_onboarding.behaviour.sql classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "supabase/tests/eu_fellow_onboarding.behaviour.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/tests/eu_fellow_onboarding.behaviour.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "supabase/tests/eu_platform_replay.stub.sql capability ids known",
       "passed": true,
       "detail": ""
@@ -15046,6 +15437,21 @@
       "name": "tools/verify-llms.py support rationale present",
       "passed": true,
       "detail": ""
+    },
+    {
+      "name": "uprise-fellowship.html capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "uprise-fellowship.html classified",
+      "passed": true,
+      "detail": "classification='fellowship_cohort'"
+    },
+    {
+      "name": "uprise-fellowship.html support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
     },
     {
       "name": "vendor/equity-uprise/LICENSE capability ids known",
