@@ -20,14 +20,17 @@ export async function fixtureUntil(predicate, timeout = 20_000) {
   while (Date.now() < until) { const value = await predicate(); if (value) return value; await fixturePause(100); }
   throw new Error('Owner workspace fixture condition timed out.');
 }
-async function listen(server) { server.listen(0, '127.0.0.1'); await once(server, 'listening'); return server.address().port; }
+async function listen(server, wanted = 0) { server.listen(wanted, '127.0.0.1'); await once(server, 'listening'); return server.address().port; }
 async function port() { const server = http.createServer(); const value = await listen(server); await new Promise(resolve => server.close(resolve)); return value; }
 
-export async function startOwnerWorkspaceRuntime({ modulePath = process.env.PGLITE_MODULE_PATH, workers = 2, fixtureUsers } = {}) {
+export async function startOwnerWorkspaceRuntime({ modulePath = process.env.PGLITE_MODULE_PATH, workers = 2, fixtureUsers, persistDir = null, tlsPort: wantedTlsPort = 0 } = {}) {
   // macOS links /var to /private/var; worker state refuses symlinked paths, so use the real directory.
-  const temp = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'mccluster-owner-fixture-')); fs.chmodSync(temp, 0o700);
+  // Persistent staging keeps its runtime folder (TLS identity, logs) and database; a disposable run uses a temp folder.
+  const temp = persistDir ? path.join(persistDir, 'runtime') : fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'mccluster-owner-fixture-'));
+  if (persistDir) fs.mkdirSync(temp, { recursive: true, mode: 0o700 });
+  fs.chmodSync(temp, 0o700);
   const children = [], servers = [], logs = [], credentials = [], testWorkers = [];
-  const db = await createOwnerWorkspaceDatabase({ modulePath });
+  const db = await createOwnerWorkspaceDatabase({ modulePath, dataDir: persistDir ? path.join(persistDir, 'pgdata') : null });
   const restFixture = await startOwnerWorkspaceRestFixture(db, { serviceKey: randomBytes(32).toString('hex'), ...(fixtureUsers ? { users: fixtureUsers } : {}) });
   const brokerToken = randomBytes(32).toString('hex'), signingKey = randomBytes(32).toString('hex');
   const gatewayPort = await port(), brokerPort = await port();
@@ -56,18 +59,19 @@ export async function startOwnerWorkspaceRuntime({ modulePath = process.env.PGLI
   const close = async () => {
     await Promise.allSettled(children.map(stopChild));
     await Promise.allSettled(servers.map(server => { server.closeAllConnections(); return new Promise(resolve => server.close(resolve)); }));
-    await restFixture.close(); await db.close(); fs.rmSync(temp, { recursive: true, force: true });
+    await restFixture.close(); await db.close(); if (!persistDir) fs.rmSync(temp, { recursive: true, force: true });
   };
   try {
     const gateway = spawnService('core/src/compute/gateway.mjs'); await ready(gateway, 'compute_gateway_ready');
     const keyFile = path.join(temp, 'fixture-tls.key'), certFile = path.join(temp, 'fixture-tls.crt');
-    execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', keyFile, '-out', certFile, '-days', '1', '-subj', '/CN=localhost', '-addext', 'subjectAltName=DNS:localhost,IP:127.0.0.1'], { stdio: 'ignore' });
+    // A persistent staging Core keeps one certificate (about two years) so paired devices keep trusting it.
+    if (!persistDir || !fs.existsSync(keyFile) || !fs.existsSync(certFile)) execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-keyout', keyFile, '-out', certFile, '-days', persistDir ? '825' : '1', '-subj', '/CN=localhost', '-addext', 'subjectAltName=DNS:localhost,IP:127.0.0.1'], { stdio: 'ignore' });
     fs.chmodSync(keyFile, 0o600);
     const tls = https.createServer({ key: fs.readFileSync(keyFile), cert: fs.readFileSync(certFile) }, (req, res) => {
       const forwarded = http.request(`http://127.0.0.1:${gatewayPort}${req.url}`, { method: req.method, headers: req.headers }, reply => { res.writeHead(reply.statusCode, reply.headers); reply.pipe(res); });
       forwarded.on('error', () => res.destroy()); req.pipe(forwarded);
     });
-    servers.push(tls); const tlsPort = await listen(tls); const localComputeUrl = `https://localhost:${tlsPort}`; env.CORE_COMPUTE_PUBLIC_URL = localComputeUrl; process.env.CORE_COMPUTE_PUBLIC_URL = localComputeUrl;
+    servers.push(tls); const tlsPort = await listen(tls, wantedTlsPort); const localComputeUrl = `https://localhost:${tlsPort}`; env.CORE_COMPUTE_PUBLIC_URL = localComputeUrl; process.env.CORE_COMPUTE_PUBLIC_URL = localComputeUrl;
     let broker = spawnService('core/src/tool-broker.mjs'); await ready(broker, 'core_tool_broker_ready');
     const { createDeviceService } = await import('../../src/compute/devices.mjs');
     const { handleCoreMcp } = await import('../../../workers/mccluster-mcp/src/mcp.js');

@@ -14,11 +14,21 @@ export const WORKSPACE_FIXTURE_MEMBER = '00000000-0000-4000-8000-000000000004';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const read = (name) => fs.readFileSync(path.join(ROOT, name), 'utf8');
 
-export async function createOwnerWorkspaceDatabase({ modulePath = process.env.PGLITE_MODULE_PATH } = {}) {
+export async function createOwnerWorkspaceDatabase({ modulePath = process.env.PGLITE_MODULE_PATH, dataDir = null } = {}) {
   if (!modulePath || !path.isAbsolute(modulePath)) throw new Error('Set an absolute pinned PGLITE_MODULE_PATH for the disposable database.');
   const { PGlite } = await import(pathToFileURL(modulePath));
   const { pgcrypto } = await import(pathToFileURL(path.join(path.dirname(modulePath), 'contrib/pgcrypto.js')));
-  const db = new PGlite({ extensions: { pgcrypto } });
+  // Persistent staging keeps its database on disk. The schema and fixture rows are applied once; the
+  // marker beside the data directory records that. A data directory without the marker is a half-built
+  // database and is refused rather than reused.
+  const marker = dataDir ? `${dataDir}.schema-ready` : null;
+  if (dataDir) {
+    if (!path.isAbsolute(dataDir)) throw new Error('Use an absolute persistent staging data directory.');
+    if (fs.existsSync(marker)) return new PGlite({ dataDir, extensions: { pgcrypto } });
+    if (fs.existsSync(dataDir) && fs.readdirSync(dataDir).length) throw new Error(`Incomplete staging database at ${dataDir}; move it aside and start again.`);
+    fs.mkdirSync(dataDir, { recursive: true, mode: 0o700 });
+  }
+  const db = new PGlite({ ...(dataDir ? { dataDir } : {}), extensions: { pgcrypto } });
   try {
     await db.exec(`
       create role anon; create role authenticated; create role service_role bypassrls;
@@ -56,6 +66,7 @@ export async function createOwnerWorkspaceDatabase({ modulePath = process.env.PG
     await db.query("insert into public.orgs(id,slug) values($1,'mccluster')", [WORKSPACE_FIXTURE_ORG]);
     await db.query("insert into auth.users(id,email) values($1,'owner@example.invalid'),($2,'member@example.invalid')", [WORKSPACE_FIXTURE_OWNER, WORKSPACE_FIXTURE_MEMBER]);
     await db.query("insert into public.org_members(org_id,profile_id,role) values($1,$2,'owner'),($1,$3,'member')", [WORKSPACE_FIXTURE_ORG,WORKSPACE_FIXTURE_OWNER,WORKSPACE_FIXTURE_MEMBER]);
+    if (marker) fs.writeFileSync(marker, new Date().toISOString() + '\n', { mode: 0o600 });
     return db;
   } catch (error) { await db.close(); throw error; }
 }

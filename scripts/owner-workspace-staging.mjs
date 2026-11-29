@@ -15,9 +15,24 @@ import { renderOwnerAiStagingPage, BOOTSTRAP_PATH } from './staging/owner-ai/ren
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = process.env.MCCLUSTER_STAGING_STATE_FILE;
 if (!OUT || !path.isAbsolute(OUT) || OUT.startsWith(ROOT + path.sep)) throw new Error('Use an absolute private staging-state path outside the repository.');
-const lifetimeMs = Math.max(10 * 60_000, Math.min(2 * 60 * 60_000, Number(process.env.MCCLUSTER_STAGING_LIFETIME_MS) || 2 * 60 * 60_000));
+// Persistent mode (MCCLUSTER_STAGING_PERSIST_DIR, absolute, outside the repository) keeps one long-lived
+// staging Core: database on disk, fixed ports and certificate, stable gate secrets, no expiry, and no
+// simulated test workers. Without it, this stays a disposable walkthrough of at most two hours.
+const PERSIST = process.env.MCCLUSTER_STAGING_PERSIST_DIR || null;
+if (PERSIST && (!path.isAbsolute(PERSIST) || PERSIST.startsWith(ROOT + path.sep))) throw new Error('Use an absolute persistent staging directory outside the repository.');
+function persistentSecrets() {
+  fs.mkdirSync(PERSIST, { recursive: true, mode: 0o700 }); fs.chmodSync(PERSIST, 0o700);
+  const file = path.join(PERSIST, 'staging-secrets.json');
+  if (!fs.existsSync(file)) fs.writeFileSync(file, JSON.stringify({ auth_key: randomBytes(32).toString('hex'), access_code: randomBytes(24).toString('base64url'),
+    http_port: Number(process.env.MCCLUSTER_STAGING_HTTP_PORT) || 57658, tls_port: Number(process.env.MCCLUSTER_STAGING_TLS_PORT) || 57640 }, null, 2), { mode: 0o600, flag: 'wx' });
+  fs.chmodSync(file, 0o600);
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+const secrets = PERSIST ? persistentSecrets() : null;
+// Sessions and fixture tokens roll forward 30 days from each start in persistent mode.
+const lifetimeMs = PERSIST ? 30 * 24 * 60 * 60_000 : Math.max(10 * 60_000, Math.min(2 * 60 * 60_000, Number(process.env.MCCLUSTER_STAGING_LIFETIME_MS) || 2 * 60 * 60_000));
 const expiresAt = Date.now() + lifetimeMs;
-const authKey = randomBytes(32), accessCode = randomBytes(24).toString('base64url');
+const authKey = secrets ? Buffer.from(secrets.auth_key, 'hex') : randomBytes(32), accessCode = secrets ? secrets.access_code : randomBytes(24).toString('base64url');
 const sessions = new Map(), attempts = new Map(), users = {}, identities = {};
 for (const [role, id] of [['owner', OWNER], ['member', MEMBER]]) {
   const user = { id, email: `${role}@staging.invalid`, role: 'authenticated', aud: 'authenticated', user_metadata: { name: `Staging ${role}` } };
@@ -27,14 +42,14 @@ for (const [role, id] of [['owner', OWNER], ['member', MEMBER]]) {
   identities[role] = { access_token, refresh_token: randomBytes(32).toString('base64url'), expires_in: Math.floor(lifetimeMs / 1000), expires_at: Math.floor(expiresAt / 1000), token_type: 'bearer', user };
   users[access_token] = user;
 }
-const runtime = await startOwnerWorkspaceRuntime({ fixtureUsers: users, workers: 1 });
+const runtime = await startOwnerWorkspaceRuntime({ fixtureUsers: users, workers: PERSIST ? 0 : 1, ...(PERSIST ? { persistDir: PERSIST, tlsPort: secrets.tls_port } : {}) });
 const runner = runtime.spawnService('core/src/runner.mjs');
 await runtime.ready(runner, 'core_runner_started');
 let publicOrigin = null, tunnel = null, closed = false;
 let installingTestWorker = false;
 const allowedTools = new Set(['core.ai.turn.submit', 'core.ai.turn.get', 'core.ai.turn.stop', 'core.compute.devices.list', 'core.compute.enrollment.create', 'core.compute.device.update', 'core.compute.device.test', 'core.compute.pairs.list', 'core.compute.pair.create', 'core.compute.pair.benchmark']);
 const cookieName = 'mccluster_owner_staging';
-const state = () => ({ url: publicOrigin, access_code: accessCode, expires_at: new Date(expiresAt).toISOString(), port: server.address().port, workers: runtime.workers.map(worker => ({ name: worker.name, node_id: worker.nodeId })), evidence: 'Synthetic auth identities and model text; actual Core, SQL, TLS worker enrollment, signatures, leases and streamed progress.',
+const state = () => ({ url: publicOrigin, access_code: accessCode, expires_at: new Date(expiresAt).toISOString(), persistent: Boolean(PERSIST), port: server.address().port, workers: runtime.workers.map(worker => ({ name: worker.name, node_id: worker.nodeId })), evidence: 'Synthetic auth identities and model text; actual Core, SQL, TLS worker enrollment, signatures, leases and streamed progress.',
   // Nonsecret facts a physical Mac on this host needs to pair with this isolated Core: its loopback
   // HTTPS coordinator, the throwaway certificate that coordinator presents, and the reviewed installer.
   org_id: runtime.ORG, compute_url: runtime.computeUrl, ca_file: runtime.caFile,
@@ -151,7 +166,7 @@ const server = http.createServer(async (req, res) => {
     const bytes = fs.readFileSync(filename); return send(res, 200, type === 'application/json' ? JSON.parse(bytes) : bytes, type);
   } catch (error) { return send(res, error.status || 500, { error: error.status ? error.message : 'The isolated staging request failed. Retry or consult its test report.' }); }
 });
-server.listen(0, '127.0.0.1'); await once(server, 'listening'); writeState();
+server.listen(secrets ? secrets.http_port : 0, '127.0.0.1'); await once(server, 'listening'); writeState();
 console.log(JSON.stringify({ event: 'owner_staging_ready', local_port: server.address().port, expires_at: new Date(expiresAt).toISOString(), credentials_written_to_private_state: true }));
 
 async function localRequest(route, { method = 'GET', headers = {}, value } = {}) {
@@ -177,23 +192,31 @@ checks.push((await localRequest('/v1/status', { headers: { cookie: smokeCookie, 
 checks.push(unlocked.headers['set-cookie'][0].includes('; Secure;'));
 for (const route of ['/assets/%2e%2e%2fpackage.json', '/js/%2e%2e%2fcore%2fpackage.json']) checks.push((await localRequest(route, { headers: { cookie: smokeCookie } })).status === 404);
 const ownerHeaders = { cookie: smokeCookie, authorization: `Bearer ${identities.owner.access_token}`, 'content-type': 'application/json' };
-const issuedReply = await localRequest('/v1/core/mcp', { method: 'POST', headers: ownerHeaders, value: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'core.compute.enrollment.create', arguments: { org_id: runtime.ORG, display_name: 'Staging proof Mac (simulated)', platform: 'darwin' } } }) });
-let issued = JSON.parse(JSON.parse(issuedReply.text).result.content[0].text);
-while (issued?.result) issued = issued.result;
-checks.push(Boolean(issued.credential && issued.setup?.compute_url.startsWith('https://localhost:')));
-const installed = await localRequest('/__staging/workers', { method: 'POST', headers: ownerHeaders, value: JSON.stringify({ display_name: 'Staging proof Mac (simulated)', credential: issued.credential }) });
-checks.push(installed.status === 201 && JSON.parse(installed.text).simulated === true);
-const reused = await localRequest('/__staging/workers', { method: 'POST', headers: ownerHeaders, value: JSON.stringify({ display_name: 'Reused credential must fail', credential: issued.credential }) });
-checks.push(reused.status === 409);
+// Persistent staging does not issue a throwaway enrollment on every start (it would accumulate).
+let issued = { credential: '' };
+if (!PERSIST) {
+  const issuedReply = await localRequest('/v1/core/mcp', { method: 'POST', headers: ownerHeaders, value: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'core.compute.enrollment.create', arguments: { org_id: runtime.ORG, display_name: 'Staging proof Mac (simulated)', platform: 'darwin' } } }) });
+  issued = JSON.parse(JSON.parse(issuedReply.text).result.content[0].text);
+  while (issued?.result) issued = issued.result;
+  checks.push(Boolean(issued.credential && issued.setup?.compute_url.startsWith('https://localhost:')));
+}
+// The simulated install and reuse check adds a test device each start; persistent staging skips it so its
+// database holds only real devices. Disposable runs keep proving reuse rejection.
+if (!PERSIST) {
+  const installed = await localRequest('/__staging/workers', { method: 'POST', headers: ownerHeaders, value: JSON.stringify({ display_name: 'Staging proof Mac (simulated)', credential: issued.credential }) });
+  checks.push(installed.status === 201 && JSON.parse(installed.text).simulated === true);
+  const reused = await localRequest('/__staging/workers', { method: 'POST', headers: ownerHeaders, value: JSON.stringify({ display_name: 'Reused credential must fail', credential: issued.credential }) });
+  checks.push(reused.status === 409);
+}
 issued.credential = '';
 if (checks.some(value => !value)) { await runtime.close(); server.close(); throw new Error('Staging authorization smoke failed; no public tunnel was started.'); }
 sessions.delete(smokeCookie.split('=').slice(1).join('='));
 writeState();
-console.log(JSON.stringify({ event: 'owner_staging_gate_verified', checks: checks.length, passed: true, simulated_install_and_reuse_rejection: true }));
+console.log(JSON.stringify({ event: 'owner_staging_gate_verified', checks: checks.length, passed: true, simulated_install_and_reuse_rejection: !PERSIST, persistent: Boolean(PERSIST) }));
 
 async function shutdown() { if (closed) return; closed = true; if (tunnel) tunnel.kill('SIGTERM'); server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); await runtime.close(); }
 for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => { shutdown().then(() => process.exit(0)); });
-setTimeout(() => { shutdown().then(() => process.exit(0)); }, lifetimeMs).unref();
+if (!PERSIST) setTimeout(() => { shutdown().then(() => process.exit(0)); }, lifetimeMs).unref();
 
 if (process.argv.includes('--smoke')) { await shutdown(); process.exit(0); }
 
