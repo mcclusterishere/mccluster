@@ -87,9 +87,9 @@ test('secret scanner option errors cannot be treated as clean',async()=>{
     assert.match(result.stderr,/Secret scanner failed/);
   }finally{await rm(dir,{recursive:true,force:true});}
 });
-test('the scan is always on: no path filter, PRs and main, and the old path-filtered step is gone',async()=>{
+test('the scan is always on: main and reviewed stacked PRs, main-only pushes, no path filter',async()=>{
   const yml=await readFile(file,'utf8');
-  assert.match(yml,/^on:\n  pull_request:\n    branches: \[main, feat\/equitynet-prime-chat-picker\]\n  push:\n    branches: \[main\]\n/m,'PRs into main and the Creator Suite dependency branch, every push to main');
+  assert.match(yml,/^on:\n  pull_request:\n    branches: \[main, 'feat\/equitynet-prime-chat-picker', 'claude\/hq-funnel-lab-pilot'\]\n  push:\n    branches: \[main\]\n/m,'PRs into main or the two exact reviewed stack bases, and only main pushes');
   assert.doesNotMatch(yml,/paths:/,'no path filter');
   assert.doesNotMatch(yml,/':!\*\.md'/,'Markdown is scanned');
   assert.match(yml,/^permissions:\n  contents: read/m);
