@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { deterministicZip, packageMacosWorker, MAC_ARCHIVE_NAME } from '../package-macos-worker.mjs';
 
 test('package is reproducible, validates with an independent ZIP reader and runs without a repository', async () => {
-  const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'mccluster-macos-package-'));
+  const temp = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()), 'mccluster-macos-package-'));
   try {
     const first = await packageMacosWorker({ outputDir: path.join(temp, 'one') });
     const second = await packageMacosWorker({ outputDir: path.join(temp, 'two') });

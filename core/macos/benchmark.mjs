@@ -27,6 +27,25 @@ export function processRssBytes({ platform = process.platform, run = execFileSyn
   } catch { return null; }
 }
 
+/**
+ * Memory macOS can hand to a new allocation without swapping: free pages plus file-backed cache and
+ * purgeable pages, which the kernel reclaims first. `os.freemem()` reports only never-used pages on
+ * macOS (often under 100 MB on a busy Mac), so it cannot answer a headroom question there. Returns
+ * null when vm_stat cannot be read, which fails the headroom check closed.
+ */
+export function availableMemoryBytes({ platform = process.platform, run = execFileSync, freemem = os.freemem } = {}) {
+  if (platform !== 'darwin') return freemem();
+  try {
+    const text = run('/usr/bin/vm_stat', [], { encoding: 'utf8', timeout: 2000, maxBuffer: 64 * 1024 });
+    const pageSize = Number(text.match(/page size of (\d+) bytes/)?.[1]);
+    const pages = label => Number(text.match(new RegExp(`^${label}:\\s+(\\d+)\\.`, 'm'))?.[1]);
+    const values = [pageSize, pages('Pages free'), pages('File-backed pages'), pages('Pages purgeable')];
+    if (!values.every(value => Number.isFinite(value) && value >= 0) || pageSize <= 0) return null;
+    return (values[1] + values[2] + values[3]) * pageSize;
+  } catch { return null; }
+}
+export const AVAILABLE_MEMORY_SOURCE = process.platform === 'darwin' ? 'vm_stat_free_file_backed_purgeable' : 'os_freemem';
+
 async function boundedJson(response) {
   if (!response.ok) throw new Error(`Local Ollama returned HTTP ${response.status}.`);
   const chunks = [];
@@ -51,7 +70,7 @@ export async function ollamaJson(base, endpoint, { fetchImpl = fetch, timeoutMs 
 /** Fixed 4K context, bounded public prompt. Metrics describe this single run, not a capacity promise. */
 export async function benchmarkMac({
   ollamaUrl = 'http://127.0.0.1:11434', fetchImpl = fetch,
-  freeMemory = () => os.freemem(), sampleRss = () => processRssBytes(),
+  freeMemory = () => availableMemoryBytes(), freeMemorySource = AVAILABLE_MEMORY_SOURCE, sampleRss = () => processRssBytes(),
   now = () => performance.now(), timestamp = () => new Date().toISOString(),
   timeoutMs = 180_000, sampleIntervalMs = 250
 } = {}) {
@@ -64,7 +83,8 @@ export async function benchmarkMac({
   let minimumFree = Infinity, peakRss = null, peakAllocated = 0, peakVram = 0, loadedDigest = null;
   let sampleCount = 0, modelSamples = 0, samplingError = false, sampling = false, timer;
   function sampleMemory() {
-    const available = Number(freeMemory());
+    const measured = freeMemory();
+    const available = measured === null || measured === undefined ? NaN : Number(measured);
     if (Number.isFinite(available) && available >= 0) minimumFree = Math.min(minimumFree, available);
     else samplingError = true;
     const rss = sampleRss();
@@ -150,6 +170,7 @@ export async function benchmarkMac({
     peak_model_allocated_bytes: peakAllocated || null, peak_gpu_allocated_bytes: peakVram || null,
     memory_sample_interval_ms: sampleIntervalMs, memory_sample_count: sampleCount,
     memory_is_sampled_lower_bound: true, free_memory_before_bytes: freeBefore, free_memory_min_bytes: freeMin,
+    free_memory_source: freeMemorySource,
     headroom_required_bytes: MAC_HEADROOM_BYTES, headroom_passed: headroom,
     processor_gpu_percent: peakAllocated > 0 ? Math.min(100, Math.round(peakVram / peakAllocated * 100)) : null,
     model_digest_verified: sameModel, benchmark_passed: passed,
