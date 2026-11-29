@@ -232,8 +232,8 @@ test('worker output is validated; status mapping covers every task state', () =>
   assert.equal(productionStatus({ status: 'done', output: { ok: true } }), 'succeeded');
 });
 
-test('tools: nine named actions, none takes a command, and the actor comes from the broker', async () => {
-  assert.equal(PRODUCTION_TOOLS.length, 9);
+test('tools: eleven named actions, none takes a command, and the actor comes from the broker', async () => {
+  assert.equal(PRODUCTION_TOOLS.length, 11);
   for (const tool of PRODUCTION_TOOLS) {
     const keys = [];
     (function walk(node) { if (node && typeof node === 'object') { if (node.properties) keys.push(...Object.keys(node.properties)); Object.values(node).forEach(walk); } })(tool.inputSchema);

@@ -147,7 +147,8 @@ export const OWNED_ONLY_CAPABILITIES = new Set([
   'production.render.unreal',
   'production.render.blender',
   'production.facetrack.mediapipe',
-  'production.transcript.whisper'
+  'production.transcript.whisper',
+  'production.blend.cycles'
 ]);
 export const ENROLLED_TRUST_LABEL = 'enrolled_trust';
 // Labels the enrolment fixes: a heartbeat keeps the stored value (or leaves the

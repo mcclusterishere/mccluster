@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 802,
+  "candidate_count": 805,
   "capability_source_count": 107,
-  "support_only_count": 695,
-  "checks_total": 3103,
-  "checks_passed": 3103,
+  "support_only_count": 698,
+  "checks_total": 3115,
+  "checks_passed": 3115,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -84,7 +84,9 @@
     "core/data/fictional-city/district.v1.json",
     "core/data/fictional-city/places.v1.json",
     "core/ontology/graph-v2.json",
+    "core/production-executor.prime.example.json",
     "core/test/helpers/production-fixtures.mjs",
+    "core/test/production-blend-render.test.mjs",
     "create.html",
     "css/daylight.css",
     "css/equity-uprise-app.css",
@@ -172,6 +174,7 @@
     "docs/control-plane/ONTOLOGY-GRAPH-V2.md",
     "docs/control-plane/OVH-510-CONTRACT-AND-AUTH-RUNBOOK.md",
     "docs/control-plane/POLICY-FELLOWSHIP-LADDER.md",
+    "docs/control-plane/PRODUCTION-PIPELINE.md",
     "docs/control-plane/PRODUCTION-SCHEMA-RECONCILIATION-2026-10-28.md",
     "docs/control-plane/PROGRAM-LEDGER.md",
     "docs/control-plane/REPOSITORY-GOVERNANCE.md",
@@ -816,7 +819,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "802 entries"
+      "detail": "805 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -2239,6 +2242,26 @@
       "detail": ""
     },
     {
+      "name": "core/production-executor.prime.example.json capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/production-executor.prime.example.json classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "core/production-executor.prime.example.json support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "core/production-executor.prime.example.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "core/test/helpers/production-fixtures.mjs capability ids known",
       "passed": true,
       "detail": ""
@@ -2255,6 +2278,26 @@
     },
     {
       "name": "core/test/helpers/production-fixtures.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/production-blend-render.test.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/production-blend-render.test.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "core/test/production-blend-render.test.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "core/test/production-blend-render.test.mjs support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -3900,6 +3943,26 @@
     },
     {
       "name": "docs/control-plane/POLICY-FELLOWSHIP-LADDER.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/PRODUCTION-PIPELINE.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/PRODUCTION-PIPELINE.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/control-plane/PRODUCTION-PIPELINE.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/control-plane/PRODUCTION-PIPELINE.md support rationale present",
       "passed": true,
       "detail": ""
     },

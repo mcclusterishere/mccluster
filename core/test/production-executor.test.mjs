@@ -156,7 +156,7 @@ test('executor (SIMULATED runner): a short render is retryable, a wrong-length p
 test('node manifests: Prime and Shiloh declare only production worker capabilities on loopback executors', async () => {
   const { validateCapabilityManifest, OWNED_ONLY_CAPABILITIES } = await import('../src/compute/protocol.mjs');
   const here = path.dirname(new URL(import.meta.url).pathname);
-  for (const [file, expected] of [['prime-production.json', ['production.render.unreal', 'production.render.blender']], ['shiloh-production.json', ['production.facetrack.mediapipe', 'production.transcript.whisper']]]) {
+  for (const [file, expected] of [['prime-production.json', ['production.render.unreal', 'production.render.blender', 'production.blend.cycles']], ['shiloh-production.json', ['production.facetrack.mediapipe', 'production.transcript.whisper']]]) {
     const raw = JSON.parse(fs.readFileSync(path.join(here, '..', 'node-manifests', file), 'utf8'));
     assert.equal(raw.labels.trust, 'owned');
     assert.deepEqual(validateCapabilityManifest(raw.capabilities).map((c) => c.capability), expected);

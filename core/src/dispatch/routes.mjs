@@ -124,6 +124,8 @@ const HINTS = {
   'production.artifact.get': { summary: 'Read the artifacts a production job produced.', uuid: 'job_id' },
   'production.facetrack.submit': { summary: 'Queue a consented face-track range (structured manifest in args).' },
   'production.transcript.submit': { summary: 'Queue a transcript of a registered media file (structured manifest in args).' },
+  'production.blend.submit': { summary: 'Queue GPU stills of a .blend committed at one commit (structured manifest in args: cameras or an approved recipe, optional node).' },
+  'production.nodes.list': { summary: 'List the owned nodes online for production work: site, GPUs, capabilities.' },
 };
 
 /* Direct job routes: executors with no capability of their own,
