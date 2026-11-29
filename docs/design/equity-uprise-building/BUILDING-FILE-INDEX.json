@@ -26,7 +26,7 @@
       "GEMINI.md"
     ]
   },
-  "tracked_count": 638,
+  "tracked_count": 664,
   "categories": {
     "active_references": [
       "docs/design/equity-uprise-building/references/basement-b1/README.md",
@@ -139,7 +139,25 @@
       "docs/design/equity-uprise-building/references/floor-07/README.md",
       "docs/design/equity-uprise-building/references/floor-07/equity-uprise-level-07-roof-mobility-portal-core-v2-schematic-v1.dxf",
       "docs/design/equity-uprise-building/references/floor-07/equity-uprise-level-07-roof-mobility-portal-core-v2-schematic-v1.png",
-      "docs/design/equity-uprise-building/references/floor-07/equity-uprise-level-07-roof-mobility-portal-core-v2-schematic-v1.svg"
+      "docs/design/equity-uprise-building/references/floor-07/equity-uprise-level-07-roof-mobility-portal-core-v2-schematic-v1.svg",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/EU-HQ-01-Arrival-Intake.png",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/EU-HQ-02-Public-Forum.png",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/EU-HQ-03-Fellowship-Field-Ops.png",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/EU-HQ-04-Media-Culture.png",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/EU-HQ-05-Policy-Proof.png",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/EU-HQ-06-Executive-Command.png",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/EU-HQ-07-Roof-Mobility.png",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/F01-Asset-Placement.svg",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/F02-Asset-Placement.svg",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/F03-Asset-Placement.svg",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/F04-Asset-Placement.svg",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/F05-Asset-Placement.svg",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/F06-Asset-Placement.svg",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/F07-Asset-Placement.svg",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/README.md",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/SHA256SUMS.txt",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/asset-map.csv",
+      "docs/design/equity-uprise-building/references/hq-interior-concept-v2/place-asset-proxies.py"
     ],
     "agent_entrypoints": [
       ".cursorrules",
@@ -200,8 +218,10 @@
       "docs/design/equity-uprise-building/FLOOR-07-SCHEMATIC-PLAN-BASIS.md",
       "docs/design/equity-uprise-building/FLOOR-07-V1-V2-PRESERVATION-MAP.md",
       "docs/design/equity-uprise-building/FLOOR-DEVICE-REPAIR-V1.md",
+      "docs/design/equity-uprise-building/HALO-GLOBE-FICTIONAL-REPLAY-CANON.md",
       "docs/design/equity-uprise-building/HALO-GLOBE-SPATIAL-INTELLIGENCE-SPEC.md",
       "docs/design/equity-uprise-building/HIGGSFIELD-EQUIPMENT-EXPLAINERS.md",
+      "docs/design/equity-uprise-building/HQ-MODULE-TRAINING-COHORT-MAP.md",
       "docs/design/equity-uprise-building/INTERIOR-ENVELOPE-AND-GEOMETRY-UPGRADE-SPEC.md",
       "docs/design/equity-uprise-building/LAB-RUNTIME-SPEC.md",
       "docs/design/equity-uprise-building/MANUFACTURER-MODEL-REFERENCES.md",
@@ -217,6 +237,8 @@
     "context": [
       "docs/design/equity-uprise-building/AGENTS.md",
       "docs/design/equity-uprise-building/BUILD-PIPELINE.md",
+      "docs/design/equity-uprise-building/BUILDING-FILE-INDEX.json",
+      "docs/design/equity-uprise-building/BUILDING-FILE-INDEX.json",
       "docs/design/equity-uprise-building/BUILDING-FILE-INDEX.json",
       "docs/design/equity-uprise-building/HISTORICAL-REFERENCE-BUILDS.md",
       "docs/design/equity-uprise-building/MASTER-INDEX.md",
@@ -510,6 +532,8 @@
       "docs/design/equity-uprise-building/production/hq-interior-v2/renders/compare/F06_before_after_TOP.jpg",
       "docs/design/equity-uprise-building/production/hq-interior-v2/renders/compare/F06_board_vs_rebuild.jpg",
       "docs/design/equity-uprise-building/production/hq-interior-v2/renders/compare/F07_board_vs_rebuild.jpg",
+      "docs/design/equity-uprise-building/production/hq-interior-v2/renders/compare/electronics_closeups.jpg",
+      "docs/design/equity-uprise-building/production/hq-interior-v2/renders/devices/_contact-sheet.jpg",
       "docs/design/equity-uprise-building/production/hq-interior-v2/renders/devices/apc-ap8841__front.jpg",
       "docs/design/equity-uprise-building/production/hq-interior-v2/renders/devices/apc-ap8841__rear.jpg",
       "docs/design/equity-uprise-building/production/hq-interior-v2/renders/devices/apc-netshelter-sx-ar3100__front.jpg",
@@ -616,6 +640,7 @@
       "docs/design/equity-uprise-building/production/hq-interior-v2/textures/earth-topology.png",
       "docs/design/equity-uprise-building/production/hq-interior-v2/textures/earth-water.png",
       "docs/design/equity-uprise-building/production/hq-interior-v2/verify_hq_interior_v2.py",
+      "docs/design/equity-uprise-building/production/hq-module-training-map-v1.json",
       "docs/design/equity-uprise-building/production/interior-envelope-audit.json",
       "docs/design/equity-uprise-building/production/interiors/audit_device_placement.py",
       "docs/design/equity-uprise-building/production/interiors/audit_interior_consistency.py",
@@ -676,6 +701,7 @@
       "docs/design/equity-uprise-building/production/verify_equity_uprise_program_coverage.py",
       "docs/design/equity-uprise-building/production/verify_equity_uprise_repo_sources.py",
       "docs/design/equity-uprise-building/production/verify_floor_01_b1_simulation.py",
+      "docs/design/equity-uprise-building/production/verify_hq_module_training_map.py",
       "docs/design/equity-uprise-building/production/vertical-risers-core-v2.json",
       "docs/design/equity-uprise-building/production/workplace-occupancy-v1.json"
     ],
