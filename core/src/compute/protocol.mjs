@@ -1,3 +1,4 @@
+import { normalizeCluster, normalizeLocality } from './locality.mjs';
 export const COMPUTE_PROTOCOL = 'mccluster-compute/1';
 export const SIGNATURE_ALGORITHM = 'ed25519';
 export const DEFAULT_LEASE_SECONDS = 120;
@@ -54,6 +55,12 @@ export function validateCapabilityManifest(input) {
   });
 }
 
+function runtimeWithLocality(runtime) {
+  const { locality, cluster, ...rest } = runtime;
+  return { ...rest, ...(cluster !== undefined ? { cluster: normalizeCluster(cluster) } : {}),
+    ...(locality !== undefined ? { locality: normalizeLocality(locality) } : {}) };
+}
+
 export function validateInventory(input) {
   const inventory = object(input || {}, 'inventory');
   const gpus = Array.isArray(inventory.gpus) ? inventory.gpus.map((gpu, i) => {
@@ -80,7 +87,7 @@ export function validateInventory(input) {
     memory_bytes: Math.floor(finite(inventory.memory_bytes ?? 0, 'inventory.memory_bytes', { min: 0 })),
     disk_free_bytes: Math.floor(finite(inventory.disk_free_bytes ?? 0, 'inventory.disk_free_bytes', { min: 0 })),
     gpus,
-    runtime: object(inventory.runtime || {}, 'inventory.runtime')
+    runtime: runtimeWithLocality(object(inventory.runtime || {}, 'inventory.runtime'))
   };
 }
 

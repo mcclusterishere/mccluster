@@ -163,3 +163,23 @@ final class LockedLines: @unchecked Sendable {
     var all: [String] { lock.lock(); defer { lock.unlock() }; return lines }
 }
 #endif
+
+enum ClusterTests {
+    static func decodesRolesNearbyAndClusters() throws {
+        let json = """
+        {"devices":[{"node_id":"node_a","display_name":"Hitman","state":"connected","state_label":"Connected","recovery":"r","platform":"darwin","arch":"arm64",
+          "hardware_mode":"apple-metal","last_seen_at":null,"enrolled_at":null,"active_jobs":0,"eligible":false,"models":[],"test":null,
+          "role":"cluster_host","cluster_name":"Studio","nearby":[{"node_id":"node_b","link":"thunderbolt","display_name":"iMac"}]}],
+         "enrollments":[],"enrollment_available":true,
+         "clusters":[{"host_node_id":"node_a","name":"Studio","host_display_name":"Hitman","size":2,"link":"thunderbolt","combined_memory_bytes":34359738368,
+           "members":[{"node_id":"node_b","display_name":"iMac","link":"thunderbolt","role":"worker","memory_bytes":17179869184,"platform":"darwin"}],
+           "inference":{"enabled":false,"reason":"not verified"}}]}
+        """
+        let list = try JSONDecoder().decode(DeviceList.self, from: Data(json.utf8))
+        check(list.devices[0].isClusterHost && list.devices[0].clusterName == "Studio")
+        check(list.devices[0].nearby?.first?.link == "thunderbolt")
+        check(list.clusters?.first?.size == 2 && list.clusters?.first?.inference.enabled == false)
+        let older = #"{"devices":[],"enrollments":[]}"#
+        try check(try JSONDecoder().decode(DeviceList.self, from: Data(older.utf8)).clusters == nil, "older Core without clusters still decodes")
+    }
+}

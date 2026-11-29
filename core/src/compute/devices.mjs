@@ -1,6 +1,7 @@
 // Owner device controls use the existing Supabase compute inventory. Bootstrap
 // credentials exist only in the response that issues them and the installer's
 // memory; the data plane stores a digest, never a usable enrollment credential.
+import { clusterCandidates, localityGroups, nearbyDevices, roleOf } from './locality.mjs';
 import { createHash, createPublicKey, randomBytes, randomUUID } from 'node:crypto';
 import { rest } from '../supabase.mjs';
 import { keyFingerprint, nodeIdFromPublicKey } from './signature.mjs';
@@ -160,7 +161,13 @@ export function createDeviceService({ restImpl = rest, now = Date.now, secret = 
     if (testResult.status === 'rejected') throw testResult.reason;
     if (enrollmentResult.status === 'rejected' && !missingEnrollmentSchema(enrollmentResult.reason)) throw enrollmentResult.reason;
     const time = now();
-    return { devices: array(nodeResult.value.body).map((node) => deviceSummary(node, array(testResult.value.body), time)),
+    const nodes = array(nodeResult.value.body);
+    const groups = localityGroups(nodes, time);
+    const names = new Map(nodes.map((node) => [node.id, node.display_name]));
+    return { devices: nodes.map((node) => ({ ...deviceSummary(node, array(testResult.value.body), time),
+        role: roleOf(node).role, cluster_name: roleOf(node).cluster_name,
+        nearby: nearbyDevices(node.id, groups).map((peer) => ({ ...peer, display_name: names.get(peer.node_id) || null })) })),
+      clusters: clusterCandidates(nodes, time, groups),
       enrollments: enrollmentResult.status === 'fulfilled' ? array(enrollmentResult.value.body).map((row) => pendingSummary(row, time)) : [],
       enrollment_available: enrollmentResult.status === 'fulfilled',
       ...(enrollmentResult.status === 'rejected' ? { enrollment_unavailable_reason: schemaError(enrollmentResult.reason).message } : {}),

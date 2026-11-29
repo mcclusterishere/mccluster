@@ -8,6 +8,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { spawn, execFileSync } from 'node:child_process';
 import { ReadStream, WriteStream } from 'node:tty';
 import { benchmarkMac, localOllamaUrl, ollamaJson, MAC_MODEL, MAC_CONTEXT } from './benchmark.mjs';
+import { normalizeCluster, readClusterRole, ROLES } from '../src/compute/locality.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CORE_ROOT = path.resolve(HERE, '..');
@@ -32,10 +33,10 @@ export const isLoopbackOrigin = origin => ['localhost', '127.0.0.1'].includes(ne
 
 export function parseArgs(argv) {
   const command = argv[0] || 'help';
-  if (!['install', 'enroll', 'benchmark', 'status', 'start', 'stop', 'help'].includes(command)) throw new Error('Unknown command. Use help.');
+  if (!['install', 'enroll', 'benchmark', 'status', 'start', 'stop', 'role', 'help'].includes(command)) throw new Error('Unknown command. Use help.');
   const opts = {};
   const names = new Map([['--name', 'display_name'], ['--org-id', 'org_id'], ['--compute-url', 'compute_url'],
-    ['--state-root', 'state_root'], ['--setup-file', 'setup_file'], ['--ca-file', 'ca_file']]);
+    ['--state-root', 'state_root'], ['--setup-file', 'setup_file'], ['--ca-file', 'ca_file'], ['--set', 'role'], ['--cluster-name', 'cluster_name']]);
   for (let index = 1; index < argv.length; index++) {
     const flag = argv[index];
     if (flag === '--dry-run') { opts.dry_run = true; continue; }
@@ -333,6 +334,7 @@ async function status(config) {
   let adapter = false;
   try { adapter = (await ollamaJson('http://127.0.0.1:4790', '/ready?implementation=qwen3.8b.local')).ready === true; } catch { /* unavailable */ }
   return { installed: Boolean(config.runtime_root), device_identity_present: identity, enrollment_recorded: Boolean(config.enrolled_at),
+    cluster: readClusterRole(config.state_root),
     adapter_ready: adapter, model: MAC_MODEL, context: MAC_CONTEXT, benchmark: receipt,
     note: 'Core Devices is authoritative for connected, paused, revoked and lease status.' };
 }
@@ -340,7 +342,7 @@ async function status(config) {
 export async function main(argv = process.argv.slice(2)) {
   const { command, opts } = parseArgs(argv);
   if (command === 'help') {
-    console.log('McCluster Mac worker\n  install --setup-file ./mccluster-device-setup.json [--dry-run]\n  install --name "Studio iMac" --org-id <uuid> --compute-url https://compute.mccluster.org [--dry-run]\n  install ... --compute-url https://localhost:<port> --ca-file <staging certificate.pem>   (isolated staging only)\n  enroll | benchmark | status | start | stop [--state-root <absolute path>]\nRequires owner-installed Node 20+, Ollama and qwen3:8b. Credentials are read only by a hidden terminal prompt.');
+    console.log('McCluster Mac worker\n  install --setup-file ./mccluster-device-setup.json [--dry-run]\n  install --name "Studio iMac" --org-id <uuid> --compute-url https://compute.mccluster.org [--dry-run]\n  install ... --compute-url https://localhost:<port> --ca-file <staging certificate.pem>   (isolated staging only)\n  enroll | benchmark | status | start | stop [--state-root <absolute path>]\n  role [--set worker|cluster_host] [--cluster-name "Studio cluster"]\nRequires owner-installed Node 20+, Ollama and qwen3:8b. Credentials are read only by a hidden terminal prompt.');
     return;
   }
   if (opts.ca_file && command !== 'install') throw new Error('A staging coordinator CA is set only by install.');
@@ -348,6 +350,15 @@ export async function main(argv = process.argv.slice(2)) {
   const previous = await savedConfig(path.resolve(opts.state_root || defaultStateRoot()));
   let config = resolveConfig({ ...setup, ...opts }, previous);
   if (command === 'status') { console.log(JSON.stringify(await status(config), null, 2)); return; }
+  if (command === 'role') {
+    if (opts.role === undefined) { console.log(JSON.stringify(readClusterRole(config.state_root), null, 2)); return; }
+    if (!ROLES.includes(opts.role)) throw new Error('Choose a role: worker or cluster_host.');
+    const cluster = normalizeCluster({ role: opts.role, cluster_name: opts.cluster_name });
+    await privateDir(config.state_root);
+    await writeJson(path.join(config.state_root, 'cluster.json'), cluster);
+    console.log(JSON.stringify({ ...cluster, note: 'The running worker reports this role in its next signed heartbeat. Core decides which devices form a cluster.' }, null, 2));
+    return;
+  }
   if (opts.dry_run) { console.log(JSON.stringify((await prepareInstall(config, { dryRun: true })).plan, null, 2)); return; }
   requireMac();
   if (Number(process.versions.node.split('.')[0]) < 20) throw new Error('Install Node.js 20 or newer before the worker.');

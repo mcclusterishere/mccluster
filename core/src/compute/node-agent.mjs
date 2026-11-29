@@ -6,6 +6,7 @@ import { runLease, systemClock } from './lease-runtime.mjs';
 import { collectAdapterStream } from './ndjson.mjs';
 import { requestJson, readBoundedText } from './request-json.mjs';
 import { COMPUTE_PROTOCOL, validateCapabilityManifest } from './protocol.mjs';
+import { probeLocality, readClusterRole } from './locality.mjs';
 import { generateNodeIdentity, nodeIdFromPublicKey, signRequest } from './signature.mjs';
 import { deriveHardwareMode, discoverHardware, loadSnapshot } from './hardware.mjs';
 import { capabilityReadiness, engineHealthSummary, healthyCapabilities, probeExecutors } from './engine-probes.mjs';
@@ -209,6 +210,16 @@ function labelsFor(manifest) {
   return labels;
 }
 
+// Locality is re-observed at most once a minute; a failed probe reports nothing rather than a guess.
+let localityCache = { at: 0, value: null };
+function currentLocality() {
+  if (Date.now() - localityCache.at < 60_000) return localityCache.value;
+  let value = null;
+  try { value = ORG_ID ? probeLocality({ orgId: ORG_ID }) : null; } catch { value = null; }
+  localityCache = { at: Date.now(), value };
+  return value;
+}
+
 function inventory(hardware, engineHealth = [], manifest = { publicCapabilities: [] }) {
   const value = structuredClone(hardware);
   value.runtime = {
@@ -219,7 +230,10 @@ function inventory(hardware, engineHealth = [], manifest = { publicCapabilities:
     gpu_evidence: observed.gpuEvidence,
     gpu_verified_at: verifiedAtWithinTtl(),
     measured_inference: selectMeasuredInference(observed.measurements, manifest.publicCapabilities),
-    measured_inference_by_model: observed.measurements
+    measured_inference_by_model: observed.measurements,
+    // Role is the owner's local choice (cluster.json); locality carries private IDs only.
+    cluster: readClusterRole(STATE_DIR),
+    locality: currentLocality()
   };
   return value;
 }

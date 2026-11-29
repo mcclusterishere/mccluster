@@ -54,7 +54,7 @@ struct ProofRunner {
         var online: Device?
         for _ in 0..<36 {
             await model.refresh()
-            if case .online = model.state, let device = model.thisDevice, device.eligible { online = device; break }
+            if case .online = model.state, let device = model.thisDevice { online = device; break }
             try? await Task.sleep(nanoseconds: 5_000_000_000)
         }
         guard let device = online else { return finish(1, "This Mac did not report a fresh, eligible heartbeat. Last state: \(model.state.title) \(model.thisDevice?.recovery ?? model.localError ?? "")") }
@@ -65,6 +65,13 @@ struct ProofRunner {
         if let local = model.local { evidence["local_worker"] = ["installed": local.installed, "device_key_present": local.deviceIdentityPresent, "enrollment_recorded": local.enrollmentRecorded, "adapter_ready": local.adapterReady, "benchmark_passed": local.benchmark?.benchmarkPassed as Any, "model_digest": local.benchmark?.modelDigest as Any, "tokens_per_second": local.benchmark?.generationTokensPerSecond as Any] }
         log("Online: \(device.displayName) \(device.nodeId), heartbeat \(evidence["device"].flatMap { ($0 as? [String: Any])?["heartbeat_age_seconds"] } ?? "?")s ago")
 
+        if let role = model.local?.cluster { evidence["role"] = ["local": role.role, "core": device.role ?? "unknown", "cluster_name": role.clusterName as Any] }
+        evidence["nearby"] = (device.nearby ?? []).map { ["node_id": $0.nodeId, "display_name": $0.displayName ?? "", "link": $0.link] }
+        evidence["clusters"] = model.clusters.map { ["name": $0.name, "host": $0.hostDisplayName, "size": $0.size, "link": $0.link ?? "none", "members": $0.members.map { "\($0.displayName ?? $0.nodeId) (\($0.link))" }, "inference_enabled": $0.inference.enabled] }
+        guard device.eligible else {
+            log("Paired and online, but not eligible for jobs: \(device.recovery)")
+            return finish(3, "PAIRED_ONLINE_JOB_BLOCKED: \(device.recovery)")
+        }
         await model.runTestJob()
         if let error = model.lastError { return finish(1, "Test job refused: \(error)") }
         for _ in 0..<60 {

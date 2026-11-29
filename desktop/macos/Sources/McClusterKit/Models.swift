@@ -29,14 +29,54 @@ public struct Device: Decodable, Equatable, Identifiable, Sendable {
     public let eligible: Bool
     public let models: [Model]
     public let test: Test?
+    /// `worker` or `cluster_host`, as the device reports it in its signed heartbeat.
+    public let role: String?
+    public let clusterName: String?
+    /// Devices Core corroborated as near this one (two keys reported the same private ID).
+    public let nearby: [Nearby]?
+
+    public struct Nearby: Decodable, Equatable, Sendable {
+        public let nodeId: String
+        public let link: String
+        public let displayName: String?
+        enum CodingKeys: String, CodingKey { case nodeId = "node_id", link, displayName = "display_name" }
+    }
 
     public var id: String { nodeId }
+    public var isClusterHost: Bool { role == "cluster_host" }
     public var lastSeen: Date? { parseCoreDate(lastSeenAt) }
 
     enum CodingKeys: String, CodingKey {
         case nodeId = "node_id", displayName = "display_name", state, stateLabel = "state_label", recovery, platform, arch
         case hardwareMode = "hardware_mode", lastSeenAt = "last_seen_at", enrolledAt = "enrolled_at", activeJobs = "active_jobs"
-        case eligible, models, test
+        case eligible, models, test, role, clusterName = "cluster_name", nearby
+    }
+}
+
+/// A local cluster Core proposes around a cluster host: the host plus its corroborated neighbors.
+public struct ClusterCandidate: Decodable, Equatable, Identifiable, Sendable {
+    public struct Member: Decodable, Equatable, Sendable {
+        public let nodeId: String
+        public let displayName: String?
+        public let link: String
+        public let role: String
+        public let memoryBytes: Double?
+        public let platform: String?
+        enum CodingKeys: String, CodingKey { case nodeId = "node_id", displayName = "display_name", link, role, memoryBytes = "memory_bytes", platform }
+    }
+    public struct Inference: Decodable, Equatable, Sendable { public let enabled: Bool; public let reason: String }
+    public let hostNodeId: String
+    public let name: String
+    public let hostDisplayName: String
+    public let members: [Member]
+    public let size: Int
+    public let link: String?
+    public let combinedMemoryBytes: Double
+    public let inference: Inference
+    public var id: String { hostNodeId }
+    enum CodingKeys: String, CodingKey {
+        case hostNodeId = "host_node_id", name, hostDisplayName = "host_display_name", members, size, link
+        case combinedMemoryBytes = "combined_memory_bytes", inference
     }
 }
 
@@ -53,10 +93,11 @@ public struct PendingEnrollment: Decodable, Equatable, Identifiable, Sendable {
 public struct DeviceList: Decodable, Equatable, Sendable {
     public let devices: [Device]
     public let enrollments: [PendingEnrollment]
+    public let clusters: [ClusterCandidate]?
     public let enrollmentAvailable: Bool?
     public let enrollmentUnavailableReason: String?
     enum CodingKeys: String, CodingKey {
-        case devices, enrollments, enrollmentAvailable = "enrollment_available", enrollmentUnavailableReason = "enrollment_unavailable_reason"
+        case devices, enrollments, clusters, enrollmentAvailable = "enrollment_available", enrollmentUnavailableReason = "enrollment_unavailable_reason"
     }
 }
 
@@ -152,8 +193,18 @@ public struct LocalWorkerStatus: Decodable, Equatable, Sendable {
     public let adapterReady: Bool
     public let model: String?
     public let benchmark: Benchmark?
+    public let cluster: Role?
+    public struct Role: Decodable, Equatable, Sendable {
+        public let role: String
+        public let clusterName: String?
+        enum CodingKeys: String, CodingKey { case role, clusterName = "cluster_name" }
+    }
+    public init(installed: Bool, deviceIdentityPresent: Bool, enrollmentRecorded: Bool, adapterReady: Bool, model: String?, benchmark: Benchmark?, cluster: Role? = nil) {
+        self.installed = installed; self.deviceIdentityPresent = deviceIdentityPresent; self.enrollmentRecorded = enrollmentRecorded
+        self.adapterReady = adapterReady; self.model = model; self.benchmark = benchmark; self.cluster = cluster
+    }
     enum CodingKeys: String, CodingKey {
         case installed, deviceIdentityPresent = "device_identity_present", enrollmentRecorded = "enrollment_recorded"
-        case adapterReady = "adapter_ready", model, benchmark
+        case adapterReady = "adapter_ready", model, benchmark, cluster
     }
 }
