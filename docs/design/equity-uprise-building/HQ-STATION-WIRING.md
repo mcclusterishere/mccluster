@@ -29,6 +29,12 @@ The pairings are inferred from the anchor notes and are a proposal for the owner
 | `f4-recording-room` | 4.4 `VOCAL_RIG` (beside the 4.5 edit desk) | `F04_EL_DESK` close-up |
 | `f4-listening-wall` | 4.1 `LISTENING_SEATING` | F4 floor |
 | `f4-screening-wall` | 4.2 `RELEASE_DISPLAY` | F4 floor |
+| `f4-release-wall` | 4.2 `RELEASE_DISPLAY` (shared with the screening wall; owner to confirm) | F4 floor |
+| `f4-edit-desk` | 4.5 `EDIT_DESK` | `F04_EL_DESK` close-up |
+| `f4-archive` | 4.3 `ARCHIVE_CABINET` | F4 floor |
+| `f4-brand-desk` | 4.6 `WORKPOINT` | F4 floor |
+| `f4-release-control` | 4.7 `CHECKIN_KIOSK` | F4 floor |
+| `f4-gear-locker` | 4.8 `GEAR_LOCKER` | F4 floor |
 | `f5-source-review` | 5.4 `WORKPOINT` (source review) | `F05_EL_CARREL` close-up |
 | `f6-tabletop-briefing` | 6.1 `COMMAND_TABLE` | F6 floor |
 | `f6-halo-desk` | 6.8 `HALO_GLOBE` | `F06_HALO_CLOSE` |
@@ -65,6 +71,12 @@ Status words: **live** = wired, bound by the owner and switched on, so the route
 | F5 | `f5-source-review` | **Live**: synthetic evidence packet (hash-chained), facilitator HSEEP rating | **Gated** (`not_provisioned`) | Open station | Same route from `SCR-F5-SOURCE-DISPLAY-01`; owner-only viewer |
 | F6 | `f6-tabletop-briefing` | **Live**: facilitator hotwash and AAR, draft then final (final needs a Floor 5 review) | **Gated** (`not_provisioned`) | Open station | Same route from `SCR-F6-BRIEFING-DISPLAY-01`; owner-only viewer |
 | F4 | `f4-listening-wall` | **Live** (Worker tests): playback only of a bound private project's ready takes for its active members; recording and withdrawal refused (`listen_only`); a withdrawn take is never listed | **Gated** (`not_provisioned`) | Open station | Same route from `SCR-F4-DISPLAY-LISTEN`; owner-only viewer |
+| F4 | `f4-edit-desk` | **Live**: the Creator Studio DAW's arrangement and mixer over the bound project (move, trim, split, undo/redo, levels, pan, EQ, compression, stereo WAV export) | **Gated** (`not_provisioned`) | Open station | Same route from `SCR-F4-EDIT-DISPLAY-01`; owner-only viewer |
+| F4 | `f4-archive` | **Live**: the DAW archive: session versions (reopen any), original takes, masters, stems, beats | **Gated** (`not_provisioned`) | Open station | Same route from `SCR-F4-GALLERY-FRAME-03`; owner-only viewer |
+| F4 | `f4-brand-desk` | **Live**: artwork and credits, the release request (credits browser-proven; artwork upload not) | **Gated** (`not_provisioned`) | Open station | None (no screen) |
+| F4 | `f4-gear-locker` | **Live**: the DAW setup view: what this browser can do, input devices, latency. Gear loans are the separate hardware pilot | **Gated** (`not_provisioned`) | Open station | None (no screen) |
+| F4 | `f4-release-wall` | **Live, public**: published creator releases from the live catalog, then Music's `/listen.html` | **Gated** (Worker not deployed) | Open station | Same route from `SCR-F4-DISPLAY-ARCHIVE`; owner-only viewer |
+| F4 | `f4-release-control` | **Live, house owner only**: approve or decline release requests; publishing stays in Music review | **Gated** (`not_provisioned`) | Open station (owner) | Same route from `SCR-F4-FLOOR-CONTROL-01`; owner-only viewer |
 | B1 | `b1-systems-lab` | Not wired | Not wired | Card only | Owner-only sandbox screen app |
 | F2 | `f2-issue-desk` | Not wired | Not wired | Card only | Owner-only sandbox screen app |
 | F3 | `f3-assignment-desk` | Not wired | Not wired | Card only | Owner-only sandbox screen app |
@@ -96,6 +108,10 @@ The owner-only sandbox screen apps are training clones, not working labs; this r
 ## The F4 listening wall
 
 `f4-listening-wall` binds to a private Creator Studio project like the booth (owner controls: **Bind to f4-listening-wall**, usually the booth's project) and opens in playback-only mode (wiring step `listen`). Active members see and play the project's ready takes; signed-out, unassigned and revoked accounts are refused the same way as at the booth. Recording, finalizing and withdrawing answer 409 `listen_only`. It does not publish anything: the takes stay private to the project's members.
+
+## Floor 4 in the Creator Studio DAW
+
+Every bound Floor 4 project station (`f4-recording-room`, `f4-edit-desk`, `f4-listening-wall`, `f4-archive`, `f4-brand-desk`, `f4-gear-locker`) now opens the Creator Studio DAW: the same component and the same private project that `creator.html?project=…` opens, at the view the station's wiring step names. The booth's record, consent and withdrawal and the wall's playback above happen inside the DAW. The station API's own rules (`listen_only`, consent, withdrawal) are unchanged, and the DAW's `/v1/hq/studio/…` routes check the same membership. The Release Wall is public; Release Control is house-owner only. The contract, the per-anchor table, the browser privacy rules and the known gaps are in [CREATOR-STUDIO-DAW.md](CREATOR-STUDIO-DAW.md). The DAW's tables are a separate pending file (PROMOTION-ORDER section 25), so these stations stay **Gated** (`not_provisioned`) until it is applied.
 
 ## The synthetic cohort exercise (F1 → F5 → F6)
 

@@ -12,7 +12,7 @@ Each branch contains the one below it. Merge from the bottom up; never merge a h
 | 1 | `claude/project-thread-cl0q8u` | [#879](https://github.com/mcclusterishere/mccluster/pull/879) | `8df7f7032` | HQ stations: one route per station, the F4 booth (private project + consented takes), the synthetic F1→F5→F6 exercise, live captures for `/hq/` |
 | 2 | `claude/hq-stations-next` | [#888](https://github.com/mcclusterishere/mccluster/pull/888) | `100f5c5e2` | Take consent withdrawal, the F4 listening wall (playback), fresh directory, accessible status lines |
 | 3 | `claude/hq-funnel-lab-pilot` | [#889](https://github.com/mcclusterishere/mccluster/pull/889) | `1c1757643` | Tour on `/hq/`, free machine-diagnosis lab, cohort pilot booking, quote and payment gates, owner and facilitator operations, funnel events, staging harness |
-| 4 | `claude/creator-studio-daw` | none yet (open a draft PR with base `claude/hq-funnel-lab-pilot`) | this commit | The Creator Studio DAW and all of Floor 4 wired to Music and Creator Studio |
+| 4 | `claude/creator-studio-daw` | [#894](https://github.com/mcclusterishere/mccluster/pull/894) (+ follow-up `claude/project-thread-23l2fq`, which merges #893) | `dff6e22bf` | The Creator Studio DAW and all of Floor 4 wired to Music and Creator Studio |
 
 Separate and independent, not in this stack: `claude/equity-uprise-hq-rebuild-zoz1v7` (the Blender interior set, renders and handoff). It shares no files with the stack except the generated building index, so merge it on its own. When both land, regenerate `docs/design/equity-uprise-building/BUILDING-FILE-INDEX.json` with `python3 docs/design/equity-uprise-building/production/audit_building_context.py --write`; don't hand-merge that file.
 
@@ -69,21 +69,20 @@ Separate and independent, not in this stack: `claude/equity-uprise-hq-rebuild-zo
 | 4.7 CHECKIN_KIOSK | `f4-release-control` | Owner approval; publishing stays in Music review (`music-admin.html`) | `SCR-F4-FLOOR-CONTROL-01` | Music → Review | proven |
 | 4.8 GEAR_LOCKER | `f4-gear-locker` | Device/feature setup (the hardware pilot gate is separate) | none (no screen) | `view=setup` | proven |
 
-**Still to do on branch 4 (in order):**
-1. Commit is done but not yet run through the full gates. Run:
-   - `npm test` at the root and in `workers/mccluster`;
-   - `scripts/test-hq-free-lab-db.sh`;
-   - both e2e (`hq-funnel`, `creator-daw`);
-   - the building gates. Revert the machine-path noise in `production/generated/equity-uprise-program-coverage-report.json`.
-2. Write `docs/design/equity-uprise-building/CREATOR-STUDIO-DAW.md`: the contract, the table above, and gaps. The code comments already point at it. Add F4 rows to `HQ-STATION-WIRING.md`.
-3. Open the draft PR (base `claude/hq-funnel-lab-pilot`). Put the per-anchor table and the receipts in it.
+**Status of branch 4 (2026-11-29).** Draft PR [#894](https://github.com/mcclusterishere/mccluster/pull/894) is the DAW PR, with base `claude/hq-funnel-lab-pilot`. Its follow-up branch, `claude/project-thread-23l2fq`, is a draft PR stacked on #894. It does four things:
+- It merges the HQ audit fix [#893](https://github.com/mcclusterishere/mccluster/pull/893), which brings in the withdrawal fix, the synthetic staging key and the stack-base CI gates.
+- It fixes the privacy blockers that #894 reproduced: there was no withdrawal in the DAW, withdrawn audio stayed cached and replayable, export used it, and a revoked reload redrew the project.
+- It moves the stations e2e onto the DAW.
+- It writes the contract [CREATOR-STUDIO-DAW.md](CREATOR-STUDIO-DAW.md), the Floor 4 rows in [HQ-STATION-WIRING.md](HQ-STATION-WIRING.md) and PROMOTION-ORDER section 25.
 
-**Known gaps (say them in the PR):**
-- The 3D *microphone mesh* itself isn't a click target. The 3D entry is the Recording Room display beside it, and the viewer stays owner-only.
-- No latency compensation or comping. A take that would overlap goes on its own track.
-- Stems aren't exported per track yet; only the stereo master is.
-- Publishing in staging used a stand-in for `music_operator_review`.
-- The real Stripe test-mode proof for #889 is blocked: the Stripe connector exposes only the live account.
+The receipts and the known gaps are in that PR and in the contract. The known gaps are:
+- the consent scope for take-derived masters;
+- the listening wall can reach the Record tab;
+- the mic mesh is not a click target;
+- there is no latency compensation, comping or stem export;
+- artwork upload has no browser e2e;
+- publishing uses a Music review stand-in;
+- the real Stripe test-mode proof is still owed by #889.
 
 **Staging:**
 

@@ -64,6 +64,11 @@
 .daw-clip { position: absolute; top: 6px; height: 44px; border-radius: 6px; background: var(--d-clip-audio); border: 1px solid rgba(255, 255, 255, .25); color: #fff; font-size: 12px; overflow: hidden; cursor: grab; touch-action: none; user-select: none; }
 .daw-clip.pattern { background: var(--d-clip-pattern); } .daw-clip.midi { background: var(--d-clip-midi); }
 .daw-clip.sel { outline: 2px solid var(--d-accent); outline-offset: 1px; }
+.daw-clip.silent { background: repeating-linear-gradient(135deg, #2a2d36 0 6px, #22252d 6px 12px); color: var(--d-muted); }
+/* `hidden` always wins over a component's display rule (the withdrawal confirmation is a flex row) */
+.daw [hidden] { display: none !important; }
+.daw-withdraw { display: grid; gap: 8px; padding: 10px; border-radius: 10px; border: 1px solid var(--d-rec); width: 100%; }
+.dbtn.danger { border-color: var(--d-rec); color: #ffd7dc; }
 .daw-clip-name { position: absolute; left: 10px; right: 10px; top: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 .daw-handle { position: absolute; top: 0; bottom: 0; width: 10px; background: rgba(255, 255, 255, .18); cursor: ew-resize; }
 .daw-handle.l { left: 0; } .daw-handle.r { right: 0; }
