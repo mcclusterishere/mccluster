@@ -106,8 +106,8 @@ const REMOTE_CAPABILITIES = new Set([
   'facts.claim',
   // The production job service (docs/control-plane/PRODUCTION-PIPELINE.md).
   // Named actions only: none takes a command, script, machine path or
-  // code. Reads (risk: read) and the four writes (render, cancel,
-  // face-track, transcript submit; risk: write, approval: none) queue
+  // code. Reads (risk: read) and the five writes (render, cancel,
+  // face-track, transcript and blend submit; risk: write, approval: none) queue
   // work only for owned workers over the signed compute protocol, and
   // the service authorizes the stamped actor against the project and
   // its actors' consent. All run on the house organization only.
@@ -119,7 +119,9 @@ const REMOTE_CAPABILITIES = new Set([
   'production.job.cancel',
   'production.artifact.get',
   'production.facetrack.submit',
-  'production.transcript.submit'
+  'production.transcript.submit',
+  'production.blend.submit',
+  'production.nodes.list'
 ]);
 
 // Tools whose org_id is never the caller's to choose: the edge overwrites it
@@ -142,7 +144,9 @@ const HOUSE_ORG_ONLY = new Set([
   'production.job.cancel',
   'production.artifact.get',
   'production.facetrack.submit',
-  'production.transcript.submit'
+  'production.transcript.submit',
+  'production.blend.submit',
+  'production.nodes.list'
 ]);
 
 function serviceHeaders(env) {

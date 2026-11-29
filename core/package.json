@@ -41,6 +41,6 @@
     "weather:live": "node src/weather-snapshot-cli.mjs --live",
     "test:characters": "node --test test/character-cast.test.mjs test/character-posts.test.mjs",
     "characters:check": "node scripts/character-cast.mjs --check",
-    "test:production": "node --test test/production-service.test.mjs test/production-executor.test.mjs test/production-unreal-sequence.test.mjs test/compute-lease-runtime.test.mjs"
+    "test:production": "node --test test/production-blend-render.test.mjs test/production-service.test.mjs test/production-executor.test.mjs test/production-unreal-sequence.test.mjs test/compute-lease-runtime.test.mjs"
   }
 }

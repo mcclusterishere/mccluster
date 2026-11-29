@@ -24,10 +24,10 @@
    ============================================================ */
 
 import {
-  JOB_KINDS, ROLES_THAT_READ, ROLES_THAT_SUBMIT, ProductionContractError,
-  boundedAttempts, checksPassed, computeIdempotencyKey, manifestHash, normalizeFacetrack, normalizeShotRender,
-  normalizeTranscript, planRetake, productionStatus, renderJobKey, validateRenderOutput, validateShotAgainstProject,
-  workerCapabilityFor
+  JOB_KINDS, ROLES_THAT_READ, ROLES_THAT_SUBMIT, ProductionContractError, WORKER_CAPABILITIES,
+  blendRenderJobKey, blendRenderRequirements, boundedAttempts, checksPassed, computeIdempotencyKey, manifestHash,
+  normalizeBlendRender, normalizeFacetrack, normalizeShotRender, normalizeTranscript, planRetake, productionStatus,
+  renderJobKey, validateBlendRenderAgainstProject, validateRenderOutput, validateShotAgainstProject, workerCapabilityFor
 } from './contract.mjs';
 
 function fail(message, status, code, extra = {}) {
@@ -42,6 +42,9 @@ function requireActor(actor) {
 function text(value, max = 200) { return String(value ?? '').trim().slice(0, max); }
 
 export function createProductionService({ store, compute, now = () => new Date() } = {}) {
+  // compute.liveImplementations ({ orgId }) is optional: it lists the live
+  // nodes' advertised capabilities (compute/store.mjs) for nodes.list and
+  // for the "that node is offline" warning on a blend render.
   if (!store) throw new Error('production store is required');
   if (!compute?.enqueue || !compute?.taskById || !compute?.cancelQueued) throw new Error('compute adapter (enqueue, taskById, cancelQueued) is required');
 
@@ -83,6 +86,7 @@ export function createProductionService({ store, compute, now = () => new Date()
       // Live progress belongs to a running job; a finished one reports its outputs.
       progress: ['running', 'cancel_requested'].includes(productionStatus(task, job)) && lease?.progress && Object.keys(lease.progress).length ? lease.progress : null,
       engine_version: output?.engine || null,
+      source: output?.source || null,
       unreal: output?.unreal || null,
       device: output?.device || null,
       output_dir: output?.output_dir || null,
@@ -143,13 +147,13 @@ export function createProductionService({ store, compute, now = () => new Date()
     return rows.length ? store.insertArtifacts(rows) : [];
   }
 
-  async function enqueueFor(job, input, { maxAttempts, priority, source }) {
+  async function enqueueFor(job, input, { maxAttempts, priority, source, requirements = {} }) {
     const result = await compute.enqueue({
       orgId: job.org_id,
       capability: workerCapabilityFor(job.kind, job.engine),
       implementation: null,
       input,
-      requirements: {},
+      requirements,
       priority: Math.max(-100, Math.min(100, Number(priority || 0))),
       maxAttempts: boundedAttempts(maxAttempts),
       idempotencyKey: computeIdempotencyKey(job.job_key),
@@ -174,9 +178,9 @@ export function createProductionService({ store, compute, now = () => new Date()
       org_id: orgId,
       project_id: manifest.project_id,
       kind,
-      shot_id: manifest.shot_id || manifest.selection_id || null,
+      shot_id: manifest.shot_id || manifest.selection_id || manifest.render_id || null,
       take: manifest.take || null,
-      engine: manifest.engine || (kind === 'facetrack' ? 'mediapipe' : kind === 'transcript' ? 'faster-whisper' : null),
+      engine: manifest.engine || (kind === 'facetrack' ? 'mediapipe' : kind === 'transcript' ? 'faster-whisper' : kind === 'blend_render' ? 'blender-cycles' : null),
       job_key: jobKey,
       manifest,
       manifest_sha256: manifestHash(manifest),
@@ -196,6 +200,15 @@ export function createProductionService({ store, compute, now = () => new Date()
   // its hash. Never a path on the worker, never a command.
   function workerInput(job, manifest) {
     return { protocol: 'mccluster-production/1', job_id: job.id, kind: job.kind, manifest, manifest_sha256: manifestHash(manifest) };
+  }
+
+  async function liveBlendNodes(orgId) {
+    if (!compute.liveImplementations) return null;
+    try {
+      const rows = await compute.liveImplementations({ orgId });
+      return (rows || []).filter((r) => r.capability === WORKER_CAPABILITIES.blend_render)
+        .map((r) => ({ node_id: r.node_id, node_name: r.node_name || null, site: typeof r.features?.site === 'string' ? r.features.site : (r.labels?.site || null), gpu: r.features?.gpu === true }));
+    } catch { return null; }
   }
 
   return {
@@ -272,6 +285,49 @@ export function createProductionService({ store, compute, now = () => new Date()
       return { job: await submitJob({ orgId, actor, kind: 'transcript', manifest, jobKey: key, options: { maxAttempts, priority, source } }) };
     },
 
+    // Render stills from a .blend committed to a configured repository, at
+    // one commit, on a GPU node (named, or any live GPU node that
+    // advertises production.blend.cycles).
+    async blendRenderSubmit({ orgId, actor, manifest: raw, maxAttempts, priority, source }) {
+      const manifest = normalizeBlendRender(raw);
+      await authorize(orgId, manifest.project_id, actor, ROLES_THAT_SUBMIT);
+      const project = await loadProject(orgId, manifest.project_id);
+      const validation = validateBlendRenderAgainstProject(manifest, project);
+      if (!validation.ok) throw fail(`blend render ${manifest.render_id} is not valid: ${validation.errors[0]}`, 422, 'PRODUCTION_BLEND_INVALID', { detail: validation });
+      const warnings = [...validation.warnings];
+      const live = await liveBlendNodes(orgId);
+      if (live) {
+        const eligible = live.filter((n) => (!manifest.require_gpu || n.gpu) && (!manifest.node || n.site === manifest.node));
+        if (!eligible.length) {
+          const names = live.map((n) => n.site || n.node_name).filter(Boolean);
+          warnings.push(`${manifest.node ? `node ${manifest.node}` : 'no GPU node'} is not online with production.blend.cycles right now${names.length ? ` (online: ${names.join(', ')})` : ' (none online)'}; the job waits in the queue until one is`);
+        }
+      }
+      const job = await submitJob({ orgId, actor, kind: 'blend_render', manifest, jobKey: blendRenderJobKey(manifest), options: { maxAttempts, priority, source, requirements: blendRenderRequirements(manifest) } });
+      return { job, warnings, requirements: blendRenderRequirements(manifest) };
+    },
+
+    // The owned nodes online now that can take production work, with the
+    // labels and features a job can select by (site, gpu). Read-only.
+    async nodesList({ orgId, actor }) {
+      requireActor(actor);
+      if (!(await store.isOrgOwner(orgId, actor.user_id))) throw fail('Only the org owner can list compute nodes', 403, 'PRODUCTION_FORBIDDEN');
+      if (!compute.liveImplementations) return { nodes: [], available: false, reason: 'live node listing is not wired in this runtime' };
+      const rows = await compute.liveImplementations({ orgId });
+      const production = new Set(Object.values(WORKER_CAPABILITIES));
+      const byNode = new Map();
+      for (const row of rows || []) {
+        if (!production.has(row.capability)) continue;
+        const node = byNode.get(row.node_id) || {
+          node_id: row.node_id, node_name: row.node_name || null, site: row.labels?.site || null, trust: row.labels?.enrolled_trust || row.labels?.trust || null,
+          last_seen_at: row.last_seen_at || null, gpus: gpuSummary(row.inventory), load: row.load || {}, capabilities: []
+        };
+        node.capabilities.push({ capability: row.capability, implementation: row.implementation, backend: row.backend || null, model: row.model || null, gpu: row.features?.gpu === true, site: typeof row.features?.site === 'string' ? row.features.site : null, compute_device: typeof row.features?.compute_device === 'string' ? row.features.compute_device : null });
+        byNode.set(row.node_id, node);
+      }
+      return { nodes: [...byNode.values()], available: true, select_with: 'manifest.node = a site from this list; manifest.require_gpu (default true) needs features.gpu' };
+    },
+
     async jobGet({ orgId, jobId, actor }) {
       const job = await store.getJob(orgId, text(jobId, 64));
       if (!job) throw fail('production job not found', 404, 'PRODUCTION_JOB_NOT_FOUND');
@@ -338,8 +394,19 @@ function publicAsset(a) {
       frame_start: Number.isInteger(m.frame_start) ? m.frame_start : null,
       frame_end: Number.isInteger(m.frame_end) ? m.frame_end : null
     };
+  } else {
+    // Keep the existing repo_blend/recipe client contract while sequence
+    // clients receive only the approved submit fields above.
+    view.metadata = a.metadata && typeof a.metadata === 'object' ? a.metadata : {};
   }
   return view;
+}
+
+// GPU names and memory from a node's inventory, whatever shape the agent
+// reported (core/src/compute/hardware-*.mjs); nothing else of the inventory.
+function gpuSummary(inventory) {
+  const list = Array.isArray(inventory?.gpus) ? inventory.gpus : (Array.isArray(inventory?.gpu) ? inventory.gpu : []);
+  return list.slice(0, 8).map((g) => ({ name: String(g?.name || g?.model || 'unknown').slice(0, 120), vram_bytes: Number.isFinite(Number(g?.vram_bytes ?? g?.memory_bytes)) ? Number(g.vram_bytes ?? g.memory_bytes) : null }));
 }
 
 function publicArtifact(a) {

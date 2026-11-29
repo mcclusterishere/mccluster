@@ -23,6 +23,7 @@ export const RENDER_OUTPUT_SCHEMA = 'mccluster-render-output/1';
 export const FACETRACK_SCHEMA = 'mccluster-facetrack/1';
 export const TRANSCRIPT_SCHEMA = 'mccluster-transcript/1';
 export const SHOT_EXPORT_SCHEMA = 'mccluster-shot-export/1';
+export const BLEND_RENDER_SCHEMA = 'mccluster-blend-render/1';
 
 // Named worker capabilities. Each is owned-only (protocol.mjs): a node
 // whose enrolment did not record trust 'owned' can never lease one, so
@@ -31,11 +32,15 @@ export const WORKER_CAPABILITIES = Object.freeze({
   'render.unreal': 'production.render.unreal',
   'render.blender': 'production.render.blender',
   facetrack: 'production.facetrack.mediapipe',
-  transcript: 'production.transcript.whisper'
+  transcript: 'production.transcript.whisper',
+  // Stills from a .blend committed to a configured Git repository, at one
+  // commit, on a GPU node (Cycles). Its own capability so a node opts in
+  // separately from the shot pipeline's Blender fallback.
+  'blend_render': 'production.blend.cycles'
 });
 export const PRODUCTION_WORKER_CAPABILITIES = Object.freeze(Object.values(WORKER_CAPABILITIES));
 
-export const JOB_KINDS = Object.freeze(['render', 'facetrack', 'transcript']);
+export const JOB_KINDS = Object.freeze(['render', 'facetrack', 'transcript', 'blend_render']);
 export const ENGINES = Object.freeze(['unreal', 'blender']);
 export const JOB_STATUSES = Object.freeze(['queued', 'running', 'succeeded', 'failed', 'canceled', 'cancel_requested']);
 export const ROLES_THAT_SUBMIT = Object.freeze(['owner', 'editor']);
@@ -319,6 +324,170 @@ export function normalizeTranscript(raw) {
   };
 }
 
+/* ---------- committed .blend render input (GPU stills) ---------- */
+
+// mccluster-blend-render/1: render stills from a .blend that is committed
+// to a Git repository the worker's owner configured, at one exact commit.
+// Two modes, both named:
+//   cameras  the fixed adapter tools/production/blender/render_cameras.py
+//            renders each named camera of the scene;
+//   recipe   a render script the project approved by id AND the worker's
+//            owner pinned to one exact Git blob (its content), with typed
+//            options the worker checks against the pin.
+// Neither carries a script, a command, an argument list or a machine path:
+// the repository, recipe and node are ids, the .blend is a repo-relative
+// path at a full commit sha.
+export const BLEND_RENDER_BOUNDS = Object.freeze({
+  maxCameras: 64,
+  minSamples: 1,
+  maxSamples: 4096,
+  maxOptions: 16,
+  maxListItems: 64,
+  maxOptionChars: 200
+});
+export const REPO_ID = /^[a-z0-9][a-z0-9_.-]{0,63}$/;
+export const RECIPE_ID = /^[a-z0-9][a-z0-9_.-]{0,63}$/;
+export const NODE_ID = /^[a-z0-9][a-z0-9_.-]{0,63}$/;
+export const COMMIT_SHA = /^[a-f0-9]{40}$/;
+export const GIT_BLOB = /^[a-f0-9]{40}$/;
+// Blender object names the adapters accept for cameras and recipe list
+// items: letters, digits, '_', '.', '-'; no spaces, quotes or separators.
+export const BLENDER_NAME = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$/;
+const OPTION_KEY = /^[a-z][a-z0-9_]{0,31}$/;
+// Recipe option values: a bounded token (letters, digits and _ . , x -).
+// The worker validates each against the owner's declared type and range.
+const OPTION_TOKEN = /^[A-Za-z0-9_.,x-]{1,200}$/;
+// Option names the worker sets itself; a job can never choose them.
+export const RESERVED_RECIPE_OPTIONS = Object.freeze(['outdir', 'out', 'output', 'blend', 'python', 'script']);
+
+export function normalizeBlendRender(raw) {
+  const errors = [];
+  if (!isObject(raw)) throw new ProductionContractError('blend render manifest must be an object');
+  const projectId = str(raw.project_id, 64);
+  if (!PROJECT_ID.test(projectId)) errors.push('project_id is invalid');
+  const renderId = str(raw.render_id, 64);
+  if (!SHOT_ID.test(renderId)) errors.push('render_id must be a short slug (a-z, 0-9, _ and -)');
+  const repository = str(raw.repository, 64);
+  if (!REPO_ID.test(repository)) errors.push('repository must be the id of a repository the worker is configured with');
+  const commit = str(raw.commit, 64).toLowerCase();
+  if (!COMMIT_SHA.test(commit)) errors.push('commit must be a full 40-character commit sha (no branch names: a branch moves)');
+  const blend = isRelativeProjectPath(raw.blend) && /\.blend$/i.test(raw.blend) ? raw.blend : null;
+  if (!blend) errors.push('blend must be a repo-relative path to a .blend');
+  const blendBlob = raw.blend_blob == null || raw.blend_blob === '' ? null : String(raw.blend_blob).toLowerCase();
+  if (blendBlob != null && !GIT_BLOB.test(blendBlob)) errors.push('blend_blob must be a 40-character Git blob id');
+  const hasCameras = Array.isArray(raw.cameras) && raw.cameras.length > 0;
+  const hasRecipe = raw.recipe != null;
+  if (hasCameras === hasRecipe) errors.push('name either cameras (render those cameras) or recipe (an approved render recipe), not both or neither');
+
+  let cameras = null;
+  if (hasCameras) {
+    if (raw.cameras.length > BLEND_RENDER_BOUNDS.maxCameras) errors.push(`at most ${BLEND_RENDER_BOUNDS.maxCameras} cameras per job`);
+    cameras = [...new Set(raw.cameras.slice(0, BLEND_RENDER_BOUNDS.maxCameras).map((c) => String(c ?? '')))];
+    for (const c of cameras) if (!BLENDER_NAME.test(c)) errors.push(`camera ${JSON.stringify(c).slice(0, 80)} is not a plain Blender object name`);
+  }
+
+  let recipe = null;
+  if (hasRecipe) {
+    if (!isObject(raw.recipe)) errors.push('recipe must be an object { id, options }');
+    else {
+      const id = str(raw.recipe.id, 64);
+      if (!RECIPE_ID.test(id)) errors.push('recipe.id is invalid');
+      const options = {};
+      const rawOptions = raw.recipe.options == null ? {} : raw.recipe.options;
+      if (!isObject(rawOptions)) errors.push('recipe.options must be an object');
+      else {
+        const entries = Object.entries(rawOptions);
+        if (entries.length > BLEND_RENDER_BOUNDS.maxOptions) errors.push(`at most ${BLEND_RENDER_BOUNDS.maxOptions} recipe options`);
+        for (const [key, value] of entries.slice(0, BLEND_RENDER_BOUNDS.maxOptions)) {
+          if (!OPTION_KEY.test(key)) { errors.push(`recipe option ${JSON.stringify(key).slice(0, 40)} is not a plain name`); continue; }
+          if (RESERVED_RECIPE_OPTIONS.includes(key)) { errors.push(`recipe option ${key} is set by the worker`); continue; }
+          if (Number.isInteger(value)) options[key] = value;
+          else if (typeof value === 'string' && OPTION_TOKEN.test(value)) options[key] = value;
+          else if (Array.isArray(value) && value.length && value.length <= BLEND_RENDER_BOUNDS.maxListItems && value.every((v) => typeof v === 'string' && BLENDER_NAME.test(v))) options[key] = [...value];
+          else errors.push(`recipe option ${key} must be an integer, a short token, or a list of plain names`);
+        }
+      }
+      recipe = { id, options };
+    }
+  }
+
+  const samples = raw.samples == null ? null : int(raw.samples);
+  if (samples != null && !(samples >= BLEND_RENDER_BOUNDS.minSamples && samples <= BLEND_RENDER_BOUNDS.maxSamples)) errors.push(`samples must be ${BLEND_RENDER_BOUNDS.minSamples}..${BLEND_RENDER_BOUNDS.maxSamples}`);
+  if (hasRecipe && raw.samples != null) errors.push('a recipe takes samples in recipe.options');
+  let resolution = null;
+  if (raw.resolution != null) {
+    if (hasRecipe) errors.push('a recipe takes its resolution in recipe.options');
+    const width = int(raw.resolution?.width);
+    const height = int(raw.resolution?.height);
+    if (!(width >= BOUNDS.minEdge && width <= 7680 && height >= BOUNDS.minEdge && height <= 7680)) errors.push(`resolution must be ${BOUNDS.minEdge}..7680 on each edge`);
+    resolution = { width, height };
+  }
+  const node = raw.node == null || raw.node === '' ? null : str(raw.node, 64);
+  if (node != null && !NODE_ID.test(node)) errors.push('node must be a node site id (for example prime)');
+  const note = str(raw.note, BOUNDS.maxNoteChars) || null;
+  if (errors.length) throw new ProductionContractError(`blend render manifest is invalid: ${errors[0]}`, { errors });
+  return {
+    schema: BLEND_RENDER_SCHEMA,
+    project_id: projectId,
+    render_id: renderId,
+    repository,
+    commit,
+    blend,
+    blend_blob: blendBlob,
+    mode: cameras ? 'cameras' : 'recipe',
+    cameras,
+    recipe,
+    samples: cameras ? (samples ?? 64) : null,
+    resolution: cameras ? resolution : null,
+    node,
+    // A GPU job never falls back to the CPU: the worker fails it instead.
+    require_gpu: raw.require_gpu !== false,
+    note
+  };
+}
+
+// Checks against the project record. The .blend must be an approved
+// repo_blend asset of this project in this repository; a recipe must be an
+// approved blender_recipe asset (and, when the record lists blends, for
+// this one). The worker checks its own pins again.
+export function validateBlendRenderAgainstProject(manifest, project) {
+  const errors = [];
+  const warnings = [];
+  if (!project) return { ok: false, errors: ['project not found'], warnings };
+  if (project.id !== manifest.project_id) errors.push('manifest project_id does not match the project');
+  if (project.status && project.status !== 'active') errors.push(`project is ${project.status}`);
+  const assets = Array.isArray(project.assets) ? project.assets : [];
+  const blend = assets.find((a) => a?.kind === 'repo_blend' && a.path === manifest.blend && (isObject(a.metadata) ? a.metadata.repository : null) === manifest.repository);
+  if (!blend) errors.push(`${manifest.blend} in ${manifest.repository} is not a registered repo_blend asset of this project`);
+  else if (blend.approved !== true) errors.push(`${manifest.blend} is not approved for rendering`);
+  if (manifest.recipe) {
+    const recipe = assets.find((a) => a?.kind === 'blender_recipe' && a.asset_id === manifest.recipe.id);
+    const meta = isObject(recipe?.metadata) ? recipe.metadata : {};
+    if (!recipe) errors.push(`recipe ${manifest.recipe.id} is not a registered blender_recipe asset of this project`);
+    else if (recipe.approved !== true) errors.push(`recipe ${manifest.recipe.id} is not approved`);
+    else if (meta.repository !== manifest.repository) errors.push(`recipe ${manifest.recipe.id} is not approved in repository ${manifest.repository}`);
+    else if (Array.isArray(meta.blends) && meta.blends.length && !meta.blends.includes(manifest.blend)) errors.push(`recipe ${manifest.recipe.id} is not approved for ${manifest.blend}`);
+  }
+  if (!manifest.blend_blob) warnings.push('no blend_blob: the worker records the blob it found at the commit');
+  if (!manifest.require_gpu) warnings.push('require_gpu is off: the worker may render on the CPU');
+  return { ok: errors.length === 0, errors, warnings };
+}
+
+export function blendRenderJobKey(manifest) {
+  return `blend:${manifest.project_id}:${manifest.render_id}:${manifest.commit.slice(0, 12)}:${manifestHash(manifest).slice(0, 24)}`;
+}
+
+// What the compute task requires of the node that claims it: an advertised
+// GPU when the job requires one, and the named site when the job names a
+// node. The scheduler matches these against the node's advertised
+// features (requirements.features <@ advertised.features).
+export function blendRenderRequirements(manifest) {
+  const features = {};
+  if (manifest.require_gpu) features.gpu = true;
+  if (manifest.node) features.site = manifest.node;
+  return Object.keys(features).length ? { features } : {};
+}
+
 /* ---------- shot validation against the project record ---------- */
 
 // Checks that need the project record (assets, consents, shots). Pure:
@@ -443,6 +612,7 @@ export function workerCapabilityFor(kind, engine) {
   if (kind === 'render') return engine === 'blender' ? WORKER_CAPABILITIES['render.blender'] : WORKER_CAPABILITIES['render.unreal'];
   if (kind === 'facetrack') return WORKER_CAPABILITIES.facetrack;
   if (kind === 'transcript') return WORKER_CAPABILITIES.transcript;
+  if (kind === 'blend_render') return WORKER_CAPABILITIES.blend_render;
   throw new ProductionContractError(`unknown job kind ${kind}`);
 }
 
@@ -467,14 +637,14 @@ export function productionStatus(task, job = {}) {
 
 /* ---------- worker output manifest ---------- */
 
-const OUTPUT_KINDS = new Set(['preview_mp4', 'frames', 'log', 'export', 'unreal_project', 'level_sequence', 'checks', 'curves', 'transcript', 'receipt', 'blend', 'render_result']);
+const OUTPUT_KINDS = new Set(['preview_mp4', 'frames', 'log', 'export', 'unreal_project', 'level_sequence', 'checks', 'curves', 'transcript', 'receipt', 'blend', 'render_result', 'still']);
 
 export function validateRenderOutput(raw) {
   const errors = [];
   if (!isObject(raw)) throw new ProductionContractError('worker output must be an object', { code: 'OUTPUT_INVALID' });
   if (raw.schema !== RENDER_OUTPUT_SCHEMA) errors.push(`schema must be ${RENDER_OUTPUT_SCHEMA}`);
   const outputs = Array.isArray(raw.outputs) ? raw.outputs : [];
-  const normalized = outputs.slice(0, 64).map((item, i) => {
+  const normalized = outputs.slice(0, 160).map((item, i) => {
     if (!OUTPUT_KINDS.has(item?.kind)) errors.push(`outputs[${i}].kind is not a known artifact kind`);
     if (typeof item?.path !== 'string' || !item.path || item.path.length > 1000) errors.push(`outputs[${i}].path is required`);
     if (item?.sha256 != null && !SHA256.test(item.sha256)) errors.push(`outputs[${i}].sha256 is invalid`);
@@ -513,6 +683,15 @@ export function validateRenderOutput(raw) {
       rhi: str(raw.device.rhi, 40) || null, adapter: str(raw.device.adapter, 200) || null, vendor_id: str(raw.device.vendor_id, 20) || null,
       driver: str(raw.device.driver, 120) || null, software: raw.device.software === true, gpu_verified: raw.device.gpu_verified === true,
       evidence: Array.isArray(raw.device.evidence) ? raw.device.evidence.slice(0, 12).map((line) => str(line, 300)) : []
+    } : null,
+    // A committed .blend render: what was rendered, by Git identity.
+    source: isObject(raw.source) ? {
+      repository: str(raw.source.repository, 64) || null,
+      commit: COMMIT_SHA.test(String(raw.source.commit || '')) ? raw.source.commit : null,
+      blend: isRelativeProjectPath(raw.source.blend) ? raw.source.blend : null,
+      blend_blob: GIT_BLOB.test(String(raw.source.blend_blob || '')) ? raw.source.blend_blob : null,
+      recipe: str(raw.source.recipe, 64) || null,
+      recipe_blob: GIT_BLOB.test(String(raw.source.recipe_blob || '')) ? raw.source.recipe_blob : null
     } : null,
     output_dir: str(raw.output_dir, 1000) || null,
     outputs: normalized,
