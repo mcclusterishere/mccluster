@@ -190,6 +190,19 @@ def anchored_pos(n,group,i,z_aff,fallback_xy):
     dx,dy=ANCHOR_OFFSETS[i%len(ANCHOR_OFFSETS)]
     return pos(n,xy[0]+dx,xy[1]+dy,z_aff)
 
+# Code mounting heights, AFF in feet. Owner approved 2026-11-29 (PRIM3 music-video set review, 45 devices):
+# wall strobes NFPA 72 (2019) 18.5.5.1, whole lens 80-96 in AFF -> 90 in centre; badge readers and room operator
+# units ADA 2010 308.2.1, operable parts <= 48 in -> 42 in and 46 in centres. The v2 set's wall mounting keeps its own
+# clash-free slide along the wall at the new height.
+CODE_AFF={"fire_notification_wall":7.5,"access_reader":3.5,"environment_sensor":3.833}
+
+# The approval covers F1-L7 (the HQ set); B1 keeps its heights until the owner rules on it.
+def code_aff(n,kind,old):
+    return CODE_AFF[kind] if n>=1 else old
+
+def at_aff(p,n,z_aff):
+    return [p[0],p[1],ffe(n)+float(z_aff)]
+
 def default_pos(n,kind,i=0,count=1):
     # Support equipment aligns with the Services Step 7 rack/panel zone.
     if kind in {"rack","switch","patch_panel","fiber_panel","ups","pdu","bas_controller","access_controller"}:
@@ -202,8 +215,9 @@ def default_pos(n,kind,i=0,count=1):
             return pos(n,x,y,8.8)
         return anchored_pos(n,"security",i,8.8,(48,24))
     if kind=="reader":
-        if 1<=n<=6:return pos(n,49.8,27.0,4.0)
-        return anchored_pos(n,"security",i,4.2,(50,27))
+        # Owner 2026-11-29 (approved code-height pass): ADA 2010 308.2.1, operable parts <= 48 in; 42 in centre
+        if 1<=n<=6:return pos(n,49.8,27.0,code_aff(n,"access_reader",4.0))
+        return anchored_pos(n,"security",i,code_aff(n,"access_reader",4.2),(50,27))
     if kind=="intercom":
         if 1<=n<=6:return pos(n,50.35,27.225,4.0)
         return anchored_pos(n,"security",i,4.2,(50,27))
@@ -217,14 +231,15 @@ def default_pos(n,kind,i=0,count=1):
             x,y=((20,20),(48,50))[i%2]
             return pos(n,x,y,6.6)
         return anchored_pos(n,"fire",i,6.6,(38,26))
-    if kind=="sensor": return anchored_pos(n,"ceiling",i,7.8,(36,39))
+    # Room operator units (display + keys) are operable parts: ADA 2010 308.2.1, 46 in centre (owner 2026-11-29)
+    if kind=="sensor": return anchored_pos(n,"ceiling",i,code_aff(n,"environment_sensor",7.8),(36,39))
     if kind in {"workstation","phone","monitor"}:
         return anchored_pos(n,"work",i,3.15 if kind!="monitor" else 4.25,(36,40))
     if kind=="mfp": return anchored_pos(n,"work",i,3.0,(42,52))
     if kind in {"av_camera","av_mic","speaker"}:
         return anchored_pos(n,"av",i,7.4 if kind=="av_camera" else (4.6 if kind=="av_mic" else 8.5),(36,50))
     if kind=="fire": return anchored_pos(n,"fire",i,9.7,(38,26))
-    if kind=="weather": return pos(n,48,63,6.0)
+    if kind=="weather": return pos(n,48,63,code_aff(n,"environment_sensor",6.0))
     return anchored_pos(n,"work",i,3.5,(36,40))
 
 # B1 detailed builder is geometric authority for these current-pass objects even
@@ -657,7 +672,7 @@ for n in range(0,8):
             fire_slc.append((facp,aid))
         for i in range(strobe_count):
             aid=f"{lev}-FIRE-STROBE-{i+1:02d}"
-            add_asset(make_asset(aid,f"{lev} Fire Notification Appliance {i+1}","fire_notification",n,default_pos(n,"speaker",i),["FIRE-ALARM"],False,"floor_wide",security="restricted"))
+            add_asset(make_asset(aid,f"{lev} Fire Notification Appliance {i+1}","fire_notification",n,(at_aff(default_pos(n,"speaker",i),n,CODE_AFF["fire_notification_wall"]) if n>=1 else default_pos(n,"speaker",i)),["FIRE-ALARM"],False,"floor_wide",security="restricted"))
             fire_nac.append((facp,aid))
     # transient wireless client profile
     transient_profiles.append({"level_id":lev,"level_number":n,"tablets_building_owned":profile["tablets"],

@@ -20,7 +20,7 @@ never written) with everything the videos need.
 | --- | --- | --- |
 | 1 | **Missing props** (`eu_prim3_props.py`, register `prim3-mv-prop-register-v1.json`): SDR and whip antenna, Wi-Fi audit appliance, RFID research tool, USB keystroke injector, RF shield box, 5-bay NAS, open 3.5 in HDD, smart meter (ANSI form 2S), A19 smart bulb, smartwatch, smartphone, sub-250 g drone, cable teaching board (13 cables + PC 99 jack row), phone-repair kiosk, open four-post B1 rack frame | 16 masters, envelopes asserted |
 | 2 | **Services layer** (`equity-uprise-building-services-core-v2.glb`): domestic water, sanitary/vent, storm, fire protection, HVAC, normal/emergency power, data, BAS, fire alarm, security, lighting controls, AV, lightning protection; installed finishes (type L copper, red sprinkler steel, black cast iron, galvanised duct, EMT, aluminium ladder tray, listed cable jackets) | 921 imported; the Step 7 floor devices that duplicate the v2 vendor electronics, and the B1 solid rack blocks, sit in a hidden, excluded collection (kept, not deleted) |
-| 3 | **Code mounting heights** (wall devices whose registry height broke the code; slid along the wall where the move met another device) | 45 moved: 12 strobes to 90 in (NFPA 72 18.5.5.1, lens 80–96 in), 8 badge readers to 42 in and 25 room operator units to 46 in (ADA 308.2.1, operable parts ≤ 48 in) |
+| 3 | **Code mounting heights** (wall devices whose registry height broke the code; slid along the wall where the move met another device) | 45 moved (owner-approved, now in the registry): 12 strobes to 90 in (NFPA 72 18.5.5.1, lens 80–96 in), 8 badge readers to 42 in and 25 room operator units to 46 in (ADA 308.2.1, operable parts ≤ 48 in) |
 | 4 | **PBR refinement** (`eu_pbr_refine.py`) on every device, kit, shell, floor and service material: Cycles bevel normals (0.3–2 mm edge radii without touching a mesh), object-space roughness variation, moulding stipple / paint orange-peel / brushed-metal anisotropy / rubber grain / glass and display smudge on the coat layer / PCB sheen / veneer grain / copper tarnish / painted-steel edge wear; clear plastics transmit | 152 materials |
 | 5 | **Prop placement** by ray cast onto real surfaces (B1 lab table, telecom rack shelves, workshop bench, F1 reception, F2 forum table, F3 tech bench, F6 command table), plus exterior/city staging outside the plate | 26 placements |
 | 5b | **B1 open racks**: the canonical B1 model draws its four telecom racks as solid 8-vertex blocks, which would hide the shelves; in this set only they are replaced by open EIA-310 four-post frames of the same footprint | 4 |
@@ -54,9 +54,11 @@ and with a clear line to its subject.
   vendor mesh or product-image texture; screens dark (on-screen content is a separate graphics pass). Envelopes marked
   `inferred` in the register (SDR case, Wi-Fi appliance, whip, RF box, smart-meter socket box, smartwatch, phone,
   kiosk) should be checked against a real unit before a close-up.
-- **Code heights are proposals to the electronics registry.** The canonical registry
-  (`production/electronics/`) keeps its values; this set records each move (`eu_code_height` on the instance and
-  `code_heights` in the build report) for the owner to approve before the registry changes.
+- **Code heights: approved and in the registry.** The owner approved the 45 moves on 2026-11-29; the electronics
+  registry generator (`production/electronics/build_equity_uprise_electronics_v1.py`, `CODE_AFF`) now places these
+  devices at code height on F1–L7. This set still applies the moves itself (`eu_code_height` on the instance and
+  `code_heights` in the build report) because `EU_HQ_Interiors_v2.blend` carries the old heights until its next
+  rebuild. B1's 8 matching devices (readers, strobes, room units) are unchanged pending an owner decision.
 - **B1 stays the canonical B1.** The open racks, the B1 lights and the hidden services duplicates exist only in this
   set; `EU_HQ_Interiors_v2.blend` and every canonical GLB are untouched.
 - **City scenes** (14 of 93) are planned against `core/data/fictional-city/places.v1.json` and the Bridgeport

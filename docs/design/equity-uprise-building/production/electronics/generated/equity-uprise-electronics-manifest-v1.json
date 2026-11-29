@@ -1583,7 +1583,7 @@
   "device_component_catalog": "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-device-components-v1.json",
   "step4c_componentized_devices_total": 819,
   "overlay_glb": "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-electronics-fabric-v1.glb",
-  "overlay_sha256": "797ec46913e749902a526d43e4a51e45b4bc0ad63ad78b732bb72f89e87f2f8f",
+  "overlay_sha256": "3e2d5e23db2a31467b4e43f7cf546c5cbb27d1ccdefa4752be64dee130f13bda",
   "workstations_glb": "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-workstations-v1.glb",
   "workstations_sha256": "b3b2fbff96a81c999528d06b54aa4004efd0f5c13ae97817f9d84d7ccd0fc0b1",
   "workstations_asset_ids": [

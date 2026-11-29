@@ -43010,10 +43010,10 @@
         "center_ft": [
           36.0,
           20.0,
-          7.8
+          3.833
         ],
         "bounds_ft": null,
-        "elevation_ft": 7.8,
+        "elevation_ft": 3.833,
         "access_path_ids": []
       },
       "authority": {
@@ -43234,10 +43234,10 @@
         "center_ft": [
           11.049999999999999,
           19.95,
-          7.8
+          3.833
         ],
         "bounds_ft": null,
-        "elevation_ft": 7.8,
+        "elevation_ft": 3.833,
         "access_path_ids": []
       },
       "authority": {
@@ -43458,10 +43458,10 @@
         "center_ft": [
           7.8,
           38.0,
-          7.8
+          3.833
         ],
         "bounds_ft": null,
-        "elevation_ft": 7.8,
+        "elevation_ft": 3.833,
         "access_path_ids": []
       },
       "authority": {
@@ -43682,10 +43682,10 @@
         "center_ft": [
           26.75,
           36.800000000000004,
-          7.8
+          3.833
         ],
         "bounds_ft": null,
-        "elevation_ft": 7.8,
+        "elevation_ft": 3.833,
         "access_path_ids": []
       },
       "authority": {
@@ -46705,10 +46705,10 @@
         "center_ft": [
           31.35,
           52.16,
-          8.5
+          7.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 8.5,
+        "elevation_ft": 7.5,
         "access_path_ids": []
       },
       "authority": {
@@ -46874,10 +46874,10 @@
         "center_ft": [
           36.75000000000001,
           52.16,
-          8.5
+          7.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 8.5,
+        "elevation_ft": 7.5,
         "access_path_ids": []
       },
       "authority": {
@@ -64903,10 +64903,10 @@
         "center_ft": [
           49.8,
           27.0,
-          4.0
+          3.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 4.0,
+        "elevation_ft": 3.5,
         "access_path_ids": []
       },
       "authority": {
@@ -75477,10 +75477,10 @@
         "center_ft": [
           36.0,
           39.0,
-          7.800000000000001
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 21.3,
+        "elevation_ft": 17.333,
         "access_path_ids": []
       },
       "authority": {
@@ -75701,10 +75701,10 @@
         "center_ft": [
           11.049999999999999,
           21.75,
-          7.800000000000001
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 21.3,
+        "elevation_ft": 17.333,
         "access_path_ids": []
       },
       "authority": {
@@ -75925,10 +75925,10 @@
         "center_ft": [
           48.8,
           26.5,
-          7.800000000000001
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 21.3,
+        "elevation_ft": 17.333,
         "access_path_ids": []
       },
       "authority": {
@@ -76149,10 +76149,10 @@
         "center_ft": [
           36.0,
           40.2,
-          7.800000000000001
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 21.3,
+        "elevation_ft": 17.333,
         "access_path_ids": []
       },
       "authority": {
@@ -78728,10 +78728,10 @@
         "center_ft": [
           28.25,
           52.09,
-          8.5
+          7.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 22.0,
+        "elevation_ft": 21.0,
         "access_path_ids": []
       },
       "authority": {
@@ -78897,10 +78897,10 @@
         "center_ft": [
           37.2,
           52.09,
-          8.5
+          7.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 22.0,
+        "elevation_ft": 21.0,
         "access_path_ids": []
       },
       "authority": {
@@ -89140,10 +89140,10 @@
         "center_ft": [
           49.8,
           27.0,
-          4.0
+          3.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 17.5,
+        "elevation_ft": 17.0,
         "access_path_ids": []
       },
       "authority": {
@@ -97534,10 +97534,10 @@
         "center_ft": [
           36.0,
           41.0,
-          7.799999999999997
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 34.8,
+        "elevation_ft": 30.833,
         "access_path_ids": []
       },
       "authority": {
@@ -97758,10 +97758,10 @@
         "center_ft": [
           11.049999999999999,
           26.0,
-          7.799999999999997
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 34.8,
+        "elevation_ft": 30.833,
         "access_path_ids": []
       },
       "authority": {
@@ -97982,10 +97982,10 @@
         "center_ft": [
           6.8,
           10.0,
-          7.799999999999997
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 34.8,
+        "elevation_ft": 30.833,
         "access_path_ids": []
       },
       "authority": {
@@ -98206,10 +98206,10 @@
         "center_ft": [
           22.0,
           11.2,
-          7.799999999999997
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 34.8,
+        "elevation_ft": 30.833,
         "access_path_ids": []
       },
       "authority": {
@@ -100776,10 +100776,10 @@
         "center_ft": [
           27.0,
           52.09,
-          8.5
+          7.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 35.5,
+        "elevation_ft": 34.5,
         "access_path_ids": []
       },
       "authority": {
@@ -100945,10 +100945,10 @@
         "center_ft": [
           37.2,
           52.09,
-          8.5
+          7.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 35.5,
+        "elevation_ft": 34.5,
         "access_path_ids": []
       },
       "authority": {
@@ -115417,10 +115417,10 @@
         "center_ft": [
           49.8,
           27.0,
-          4.0
+          3.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 31.0,
+        "elevation_ft": 30.5,
         "access_path_ids": []
       },
       "authority": {
@@ -127737,10 +127737,10 @@
         "center_ft": [
           36.0,
           43.0,
-          7.799999999999997
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 48.3,
+        "elevation_ft": 44.333,
         "access_path_ids": []
       },
       "authority": {
@@ -127961,10 +127961,10 @@
         "center_ft": [
           7.7,
           7.0,
-          7.799999999999997
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 48.3,
+        "elevation_ft": 44.333,
         "access_path_ids": []
       },
       "authority": {
@@ -128185,10 +128185,10 @@
         "center_ft": [
           21.8,
           8.5,
-          7.799999999999997
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 48.3,
+        "elevation_ft": 44.333,
         "access_path_ids": []
       },
       "authority": {
@@ -128409,10 +128409,10 @@
         "center_ft": [
           9.5,
           31.2,
-          7.799999999999997
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 48.3,
+        "elevation_ft": 44.333,
         "access_path_ids": []
       },
       "authority": {
@@ -133327,10 +133327,10 @@
         "center_ft": [
           27.0,
           52.09,
-          8.5
+          7.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 49.0,
+        "elevation_ft": 48.0,
         "access_path_ids": []
       },
       "authority": {
@@ -133496,10 +133496,10 @@
         "center_ft": [
           37.2,
           52.09,
-          8.5
+          7.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 49.0,
+        "elevation_ft": 48.0,
         "access_path_ids": []
       },
       "authority": {
@@ -146659,10 +146659,10 @@
         "center_ft": [
           49.8,
           27.0,
-          4.0
+          3.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 44.5,
+        "elevation_ft": 44.0,
         "access_path_ids": []
       },
       "authority": {
@@ -166343,10 +166343,10 @@
         "center_ft": [
           36.0,
           41.0,
-          7.799999999999997
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 61.8,
+        "elevation_ft": 57.833,
         "access_path_ids": []
       },
       "authority": {
@@ -166567,10 +166567,10 @@
         "center_ft": [
           8.7,
           10.0,
-          7.799999999999997
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 61.8,
+        "elevation_ft": 57.833,
         "access_path_ids": []
       },
       "authority": {
@@ -166791,10 +166791,10 @@
         "center_ft": [
           22.3,
           10.0,
-          7.799999999999997
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 61.8,
+        "elevation_ft": 57.833,
         "access_path_ids": []
       },
       "authority": {
@@ -167015,10 +167015,10 @@
         "center_ft": [
           12.0,
           33.2,
-          7.799999999999997
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 61.8,
+        "elevation_ft": 57.833,
         "access_path_ids": []
       },
       "authority": {
@@ -169605,10 +169605,10 @@
         "center_ft": [
           27.0,
           52.09,
-          8.5
+          7.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 62.5,
+        "elevation_ft": 61.5,
         "access_path_ids": []
       },
       "authority": {
@@ -169774,10 +169774,10 @@
         "center_ft": [
           37.2,
           52.09,
-          8.5
+          7.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 62.5,
+        "elevation_ft": 61.5,
         "access_path_ids": []
       },
       "authority": {
@@ -182043,10 +182043,10 @@
         "center_ft": [
           49.8,
           27.0,
-          4.0
+          3.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 58.0,
+        "elevation_ft": 57.5,
         "access_path_ids": []
       },
       "authority": {
@@ -200824,10 +200824,10 @@
         "center_ft": [
           36.0,
           41.0,
-          7.799999999999997
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 75.3,
+        "elevation_ft": 71.333,
         "access_path_ids": []
       },
       "authority": {
@@ -201048,10 +201048,10 @@
         "center_ft": [
           8.7,
           10.0,
-          7.799999999999997
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 75.3,
+        "elevation_ft": 71.333,
         "access_path_ids": []
       },
       "authority": {
@@ -201272,10 +201272,10 @@
         "center_ft": [
           22.3,
           10.0,
-          7.799999999999997
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 75.3,
+        "elevation_ft": 71.333,
         "access_path_ids": []
       },
       "authority": {
@@ -201496,10 +201496,10 @@
         "center_ft": [
           9.5,
           30.2,
-          7.799999999999997
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 75.3,
+        "elevation_ft": 71.333,
         "access_path_ids": []
       },
       "authority": {
@@ -208536,10 +208536,10 @@
         "center_ft": [
           27.0,
           52.09,
-          8.5
+          7.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 76.0,
+        "elevation_ft": 75.0,
         "access_path_ids": []
       },
       "authority": {
@@ -208705,10 +208705,10 @@
         "center_ft": [
           37.2,
           52.09,
-          8.5
+          7.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 76.0,
+        "elevation_ft": 75.0,
         "access_path_ids": []
       },
       "authority": {
@@ -218806,10 +218806,10 @@
         "center_ft": [
           49.8,
           27.0,
-          4.0
+          3.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 71.5,
+        "elevation_ft": 71.0,
         "access_path_ids": []
       },
       "authority": {
@@ -308371,10 +308371,10 @@
         "center_ft": [
           48.0,
           63.0,
-          6.0
+          3.8329999999999984
         ],
         "bounds_ft": null,
-        "elevation_ft": 87.0,
+        "elevation_ft": 84.833,
         "access_path_ids": []
       },
       "authority": {
@@ -311147,10 +311147,10 @@
         "center_ft": [
           61.5,
           54.0,
-          4.200000000000003
+          3.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 85.2,
+        "elevation_ft": 84.5,
         "access_path_ids": []
       },
       "authority": {
@@ -311316,10 +311316,10 @@
         "center_ft": [
           15.2,
           54.0,
-          4.200000000000003
+          3.5
         ],
         "bounds_ft": null,
-        "elevation_ft": 85.2,
+        "elevation_ft": 84.5,
         "access_path_ids": []
       },
       "authority": {
