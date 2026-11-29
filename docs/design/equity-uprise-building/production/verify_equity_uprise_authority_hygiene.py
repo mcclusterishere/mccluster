@@ -35,7 +35,7 @@ control_metadata={BUILDING/"BUILDING-FILE-INDEX.json"}
 for p in sorted(BUILDING.rglob("*"), key=lambda path: path.as_posix()):
     if not p.is_file() or p.suffix.lower() not in {".md",".json",".py"} or "references/archive" in p.as_posix() or GENERATED in p.parents or p in {stub_f1,stub_b1} or p in intentional_compatibility_checkers or p in control_metadata: continue
     txt=p.read_text(errors="ignore")
-    for old in ("FLOOR-01-LOBBY-INTAKE-360-SPEC.md","BASEMENT-B1-TECHNICAL-SERVICE-PROGRAM.md"): check(f"no deprecated authority ref: {p.relative_to(ROOT)} :: {old}",old not in txt,old)
+    for old in ("FLOOR-01-LOBBY-INTAKE-360-SPEC.md","BASEMENT-B1-TECHNICAL-SERVICE-PROGRAM.md"): check(f"no deprecated authority ref: {rel(p)} :: {old}",old not in txt,old)
 programs=json.loads((HERE/"core-v2-floor-programs.json").read_text())
 levels={x["level"]:x for x in programs["levels"]}
 for n in range(1,8):
@@ -44,6 +44,6 @@ for n in range(1,8):
     check(f"{label} reconciled",level.get("design_maturity")=="reconciled-current-iterative-pass",str(level.get("design_maturity")))
 
 failed=[x for x in checks if not x["passed"]];report={"schema_version":"1.0.0","scope":"Equity Uprise active authority hygiene","checks_total":len(checks),"checks_passed":len(checks)-len(failed),"checks_failed":len(failed),"passed":not failed,"checks":checks}
-GENERATED.mkdir(exist_ok=True);(GENERATED/"equity-uprise-authority-hygiene-report.json").write_text(json.dumps(report,indent=2)+"\n");print(json.dumps({k:report[k] for k in ("checks_total","checks_passed","checks_failed","passed")},indent=2))
+GENERATED.mkdir(exist_ok=True);(GENERATED/"equity-uprise-authority-hygiene-report.json").write_text(json.dumps(report,indent=2)+"\n", encoding="utf-8", newline="\n");print(json.dumps({k:report[k] for k in ("checks_total","checks_passed","checks_failed","passed")},indent=2))
 if failed:
     [print("FAIL:",x["name"],x["detail"],file=sys.stderr) for x in failed];sys.exit(1)
