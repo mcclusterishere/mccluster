@@ -177,12 +177,40 @@
         "js/policy-fellowship-desk.js"
       ]
     },
+    "creator-studio-takes": {
+      "kind": "bucket",
+      "pending": "20261128190000_hq_stations_creator_studio_projects_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/stations.js"
+      ]
+    },
     "creator_site_cohort_grants": {
       "kind": "table",
       "pending": "20261010009000_creator_site_cohort_grants.sql",
       "callers": [
         "workers/mccluster/src/creator-site-publish.js",
         "workers/mccluster/src/creator-site-view.js"
+      ]
+    },
+    "creator_studio_project_members": {
+      "kind": "table",
+      "pending": "20261128190000_hq_stations_creator_studio_projects_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/stations.js"
+      ]
+    },
+    "creator_studio_projects": {
+      "kind": "table",
+      "pending": "20261128190000_hq_stations_creator_studio_projects_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/stations.js"
+      ]
+    },
+    "creator_studio_takes": {
+      "kind": "table",
+      "pending": "20261128190000_hq_stations_creator_studio_projects_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/stations.js"
       ]
     },
     "eup_civic_read": {
@@ -260,6 +288,13 @@
       "pending": "eup_intake_v1.sql",
       "callers": [
         "workers/mccluster/src/eup/intake.js"
+      ]
+    },
+    "hq_station_bindings": {
+      "kind": "table",
+      "pending": "20261128190000_hq_stations_creator_studio_projects_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/stations.js"
       ]
     },
     "identity_apply_persona_event": {

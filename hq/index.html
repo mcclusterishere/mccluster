@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Equity Uprise HQ · Stations</title>
+  <meta name="description" content="Every floor and station of the Equity Uprise HQ, with which ones are live, gated or not wired yet.">
+  <meta name="theme-color" content="#07090c">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/eu-favicon.png">
+  <link rel="stylesheet" href="../css/hq.css?v=__STAMP__">
+</head>
+<body>
+  <div class="hq-wrap">
+    <header class="hq-top">
+      <span class="hq-eyebrow">Equity Uprise HQ</span>
+      <h1 class="hq-title">Floors and stations</h1>
+      <p class="hq-lede">The 3D building and this page open the same stations. Pick a floor, then a station. A station opens only what your account is allowed to see.</p>
+      <ul class="hq-legend" aria-label="Station status">
+        <li><span class="chip live">Live</span> works now</li>
+        <li><span class="chip gated">Gated</span> wired, not open yet</li>
+        <li><span class="chip not_wired">Not wired</span> no app yet</li>
+      </ul>
+    </header>
+    <div class="hq-layout">
+      <nav class="hq-elevator" aria-label="Floors" data-elevator><ol></ol></nav>
+      <main data-floors aria-live="polite"><p class="status-line">Loading the station directory…</p></main>
+    </div>
+    <details class="owner" data-owner hidden>
+      <summary>Owner controls</summary>
+      <div data-owner-body><p class="status-line">Checking owner access…</p></div>
+    </details>
+  </div>
+  <script src="../js/mcc-auth.js?v=__STAMP__"></script>
+  <script type="module" src="../js/hq/hq-scroll.mjs?v=__STAMP__"></script>
+</body>
+</html>

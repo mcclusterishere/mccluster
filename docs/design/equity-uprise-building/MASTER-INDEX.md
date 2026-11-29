@@ -422,3 +422,4 @@ closed ProArt laptop remains a portable prospect with no permanent station.
 
 - [Pre-work, station map and first vertical slice](HQ-MODULE-TRAINING-COHORT-MAP.md)
 - Machine-readable proposal: production/hq-module-training-map-v1.json.
+- [Station wiring and live / gated / not wired register](HQ-STATION-WIRING.md): the one app route `/hq/station.html?id=<station>` for the 3D building and the scroll view.
