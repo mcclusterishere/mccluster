@@ -31,7 +31,7 @@ const check = async (name, fn) => {
 
 const s = await startStaging({ log: () => {} });
 const { call, SITE, U, TOKENS, psql } = s;
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH || undefined });
 const pageErrors = [];
 async function phone(who) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });

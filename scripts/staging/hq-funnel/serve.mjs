@@ -33,6 +33,12 @@ const PG = { host: process.env.PGHOST || '127.0.0.1', port: process.env.PGPORT |
 export const PERSONAS = ['owner', 'learner_a', 'learner_b', 'learner_c', 'facilitator_a', 'facilitator_b', 'no_m_account'];
 
 export async function startStaging({ db = 'hq_funnel_staging', sitePort = 4180, apiPort = 8790, supaPort = 8791, restPort = 8792, stripePort = 8793, log = console.log } = {}) {
+  const realStripe = process.env.HQ_REAL_STRIPE === '1';
+  if (realStripe && !process.env.STRIPE_SECRET_KEY) throw new Error('Real Stripe staging requires an explicit Stripe TEST key');
+  // The stand-in credential is invented for this process and never sent to Stripe. No key-shaped fixture is
+  // committed, and opting into real Stripe can never fall back to that invented credential.
+  const testKey = process.env.STRIPE_SECRET_KEY || ['sk', 'test', 'LOCAL_STAND_IN', randomBytes(18).toString('hex')].join('_');
+  if (!/^(sk|rk)_test_/.test(testKey)) throw new Error('Staging only ever uses a Stripe TEST key');
   /* ---------- database: the pending migrations, rehearsed ---------- */
   const migrationLog = execFileSync(join(ROOT, 'scripts/test-hq-free-lab-db.sh'), { env: { ...process.env, KEEP_DB: db, PGHOST: PG.host, PGPORT: PG.port, PGUSER: PG.user }, encoding: 'utf8' });
   const psql = (q) => execFileSync('psql', ['-h', PG.host, '-p', PG.port, '-U', PG.user, '-d', db, '-At', '-v', 'ON_ERROR_STOP=1', '-c', q], { encoding: 'utf8' }).trim();
@@ -90,9 +96,6 @@ export async function startStaging({ db = 'hq_funnel_staging', sitePort = 4180, 
   /* ---------- local Stripe test stand-in (never Stripe; refuses anything but a test key) ---------- */
   const sessions = new Map();
   const STRIPE_PAGE = `http://127.0.0.1:${stripePort}`;
-  const realStripe = process.env.HQ_REAL_STRIPE === '1';
-  const testKey = process.env.STRIPE_SECRET_KEY || 'sk_test_localstandin0000000000';
-  if (!/^(sk|rk)_test_/.test(testKey)) throw new Error('Staging only ever uses a Stripe TEST key');
   const realFetch = globalThis.fetch;
   if (!realStripe) {
     globalThis.fetch = async (input, init = {}) => {

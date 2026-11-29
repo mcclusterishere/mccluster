@@ -89,6 +89,10 @@ The owner-only sandbox screen apps are training clones, not working labs; this r
 
    The file stays in the private bucket: nothing is deleted through this path. Whether and when withdrawn files are purged is an owner decision (release blocker 7).
 
+   Withdrawal refuses new playback requests immediately. A storage URL already issued before withdrawal can
+   remain usable until its two-minute expiry; a file already downloaded cannot be recalled. The browser proof
+   checks the new-request refusal and retained object, not immediate invalidation of old signed URLs.
+
 ## The F4 listening wall
 
 `f4-listening-wall` binds to a private Creator Studio project like the booth (owner controls: **Bind to f4-listening-wall**, usually the booth's project) and opens in playback-only mode (wiring step `listen`). Active members see and play the project's ready takes; signed-out, unassigned and revoked accounts are refused the same way as at the booth. Recording, finalizing and withdrawing answer 409 `listen_only`. It does not publish anything: the takes stay private to the project's members.
@@ -107,9 +111,33 @@ The F1 station's own sandbox scenario in the map (`EU-PSC-VITA-INTAKE-V1`) is un
 ## Verification
 
 - `scripts/test-hq-stations-db.sh`: the pending migration on a throwaway PostgreSQL 16 as the real API roles, applied twice, behaviour tests (consent required, take immutability, RLS for member, stranger, revoked and anon, binding checks), then rollback and re-apply.
-- `scripts/e2e/hq-stations.e2e.mjs`: the real Worker handler and pages against that schema behind a real PostgREST, Auth and Storage doubles, Chromium with a fake microphone, phone viewport. Covers both entrances, the second device, every refusal, revocation through the owner controls, the exercise end to end, the audit rows, the HQ Interior v2 pictures and anchors, and `scrollWidth === clientWidth` at 390 px (24 checks).
+- `scripts/e2e/hq-stations.e2e.mjs`: the real Worker handler and pages against that schema behind a real PostgREST, Auth and Storage doubles, Chromium with a fake microphone, phone viewport. Covers both entrances, the second device, every refusal, revocation through the owner controls, the exercise end to end, the audit rows, the HQ Interior v2 pictures and anchors, and `scrollWidth === clientWidth` at 390 px (26 checks).
 - `workers/mccluster/test/hq-stations.test.mjs` (with an in-memory PostgREST stand-in: the booth's take list, consent withdrawal by the recorder and by the owner on request, playback refused after withdrawal, the listening wall's playback-only refusals, and the fresh directory for signed-in callers), `scripts/test/hq-stations.test.mjs`, `production/verify_hq_module_training_map.py`.
-- The end-to-end browser run (`scripts/e2e/hq-stations.e2e.mjs`) has not yet been extended to withdrawal or the listening wall. Those are covered by the Worker and DB suites; adding them to the e2e is the next test step.
+- The end-to-end browser run (`scripts/e2e/hq-stations.e2e.mjs`) includes the listening wall's private playback,
+  recording/withdrawal refusals, confirmation/cancellation of self-withdrawal, the recorder's retained entry,
+  other members losing the take, revoked-member denials and the withdrawal audit event. The directory assertion
+  now expects five wired and eight directory-only stations. `CHROMIUM_PATH` can select an installed browser.
+
+### 2026-11-29 backlog rehearsal
+
+The review topic is based on #889 head `1c17576434a888aa81fc1327d73f83d2aba14e38`, with the
+withdrawal visibility fix and regression additions above. Current main
+`251dde77be4f749585c2caa94a8d5e8ef51b08ec` includes #878 and reconciles with the stack without a
+content conflict. The original #879, #888 and #889 branches remain unchanged.
+
+Both DB scripts passed on native PostgreSQL 16.11, including their rollback/re-apply paths. The station
+browser rehearsal passed **26/26** with PostgREST 12.2.12 and Chromium 137.0.7151.0; the free-lab and
+booking rehearsal passed **17/17** with the same native database engine and the funnel harness's
+PostgREST subset. Focused HQ tests passed **27/27**, map verification **8/8**, and the building context
+audit passed with 664 indexed files. The local CLI adapter executes the original SQL through the
+Postgres driver and strips only psql metadata commands; it is not a simulated database.
+
+Auth and Storage are doubles, the microphone is fake, and checkout is a **local Stripe test stand-in**.
+This proves browser flows, role handling and pending SQL on disposable data; physical-device recording,
+real Supabase Auth/Storage, Stripe sandbox and deployed/live behavior remain separate proof. The
+canonical repository Secret scan also passed after removing a committed synthetic Stripe-shaped
+fixture; staging now generates an explicitly marked local stand-in and requires an explicit test key
+before real Stripe mode can start. No credential was rotated because that fixture was invented.
 
 ## Release blockers (owner decisions)
 
