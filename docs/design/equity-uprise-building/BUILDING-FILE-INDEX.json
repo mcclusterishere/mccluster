@@ -26,7 +26,7 @@
       "GEMINI.md"
     ]
   },
-  "tracked_count": 662,
+  "tracked_count": 665,
   "categories": {
     "active_references": [
       "docs/design/equity-uprise-building/references/basement-b1/README.md",
@@ -221,6 +221,7 @@
       "docs/design/equity-uprise-building/HALO-GLOBE-FICTIONAL-REPLAY-CANON.md",
       "docs/design/equity-uprise-building/HALO-GLOBE-SPATIAL-INTELLIGENCE-SPEC.md",
       "docs/design/equity-uprise-building/HIGGSFIELD-EQUIPMENT-EXPLAINERS.md",
+      "docs/design/equity-uprise-building/HQ-MODULE-TRAINING-COHORT-MAP.md",
       "docs/design/equity-uprise-building/INTERIOR-ENVELOPE-AND-GEOMETRY-UPGRADE-SPEC.md",
       "docs/design/equity-uprise-building/LAB-RUNTIME-SPEC.md",
       "docs/design/equity-uprise-building/MANUFACTURER-MODEL-REFERENCES.md",
@@ -640,6 +641,7 @@
       "docs/design/equity-uprise-building/production/hq-interior-v2/textures/earth-topology.png",
       "docs/design/equity-uprise-building/production/hq-interior-v2/textures/earth-water.png",
       "docs/design/equity-uprise-building/production/hq-interior-v2/verify_hq_interior_v2.py",
+      "docs/design/equity-uprise-building/production/hq-module-training-map-v1.json",
       "docs/design/equity-uprise-building/production/interior-envelope-audit.json",
       "docs/design/equity-uprise-building/production/interiors/audit_device_placement.py",
       "docs/design/equity-uprise-building/production/interiors/audit_interior_consistency.py",
@@ -700,6 +702,7 @@
       "docs/design/equity-uprise-building/production/verify_equity_uprise_program_coverage.py",
       "docs/design/equity-uprise-building/production/verify_equity_uprise_repo_sources.py",
       "docs/design/equity-uprise-building/production/verify_floor_01_b1_simulation.py",
+      "docs/design/equity-uprise-building/production/verify_hq_module_training_map.py",
       "docs/design/equity-uprise-building/production/vertical-risers-core-v2.json",
       "docs/design/equity-uprise-building/production/workplace-occupancy-v1.json"
     ],

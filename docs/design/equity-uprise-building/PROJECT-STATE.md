@@ -1421,3 +1421,7 @@ Owner, 2026-11-03: every screen in the building opens a whole page on your phone
 - Authority: `SCREENS-AND-SCREEN-APPS-SPEC.md`. The registry is derived data and not geometry authority; placement sources are recorded per screen.
 
 **NEXT:** wire `enter.mjs` into the canonical viewer's Room Mode and the PRIM3 game adapter; owner visual review of the apps on a phone.
+
+## HQ module and cohort integration pre-work
+
+A checked planning map now reuses canonical room, screen and sandbox-scenario references. No station or cohort has been activated. F4 consented recording is the proposed first end-to-end slice; permission enforcement, persistence and both user entry points remain to be implemented and verified.
