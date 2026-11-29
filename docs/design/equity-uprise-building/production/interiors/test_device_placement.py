@@ -126,6 +126,10 @@ class GeneratedFabricExportTest(unittest.TestCase):
         data = (audit.PROD / 'electronics/generated/equity-uprise-electronics-fabric-v1.glb').read_bytes()
         assert data[:4] == b'glTF'
         cls.scene = json.loads(data[20:20 + struct.unpack_from('<I', data, 12)[0]])
+        # Step 4D census devices live in their own layer beside the fabric (publishing size ceiling)
+        census = (audit.PROD / 'electronics/generated/equity-uprise-electronics-census-v2.glb').read_bytes()
+        assert census[:4] == b'glTF'
+        cls.census = json.loads(census[20:20 + struct.unpack_from('<I', census, 12)[0]])
 
     def test_cable_constructor_recipes_are_not_shipped(self):
         segments = [n for n in self.scene['nodes'] if n['name'].startswith('CABLE::STEP4A::')]
@@ -136,7 +140,7 @@ class GeneratedFabricExportTest(unittest.TestCase):
 
     def test_all_declared_device_component_nodes_are_preserved(self):
         devices = json.loads((audit.PROD / 'electronics/generated/equity-uprise-device-components-v1.json').read_text())['devices']
-        names = {n['name'] for n in self.scene['nodes']}
+        names = {n['name'] for n in self.scene['nodes']} | {n['name'] for n in self.census['nodes']}
         for device in devices:
             for component in device['components']:
                 self.assertIn(component['mesh_name'], names)

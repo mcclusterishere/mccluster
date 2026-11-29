@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0.0",
+  "status": "step4d-device-wiring-verification",
+  "not_for_construction": true,
+  "summary": {
+    "passed": 24,
+    "total": 24
+  },
+  "live_permanent_links": 268,
+  "poe_allocation_w": {
+    "B1-NET-ACCESS-SW-01": 257.2,
+    "F1-NET-ACCESS-SW-01": 511.4,
+    "F2-NET-ACCESS-SW-01": 309.0,
+    "F3-NET-ACCESS-SW-01": 406.8,
+    "F4-NET-ACCESS-SW-01": 514.4,
+    "F5-NET-ACCESS-SW-01": 429.8,
+    "F6-NET-ACCESS-SW-01": 481.4,
+    "F6-NET-ACCESS-SW-02": 107.8
+  },
+  "access_controller_doors": {
+    "B1-SEC-ACCESS-CTRL-01": [
+      "B1-LOCK-INNER-DOOR-01",
+      "B1-LOCK-OUTER-DOOR-01"
+    ],
+    "F1-SEC-ACCESS-CTRL-01": [
+      "F1-DOOR-SERVICE-WEST",
+      "F1-ENTRY-DOOR-OUTER"
+    ],
+    "F3-SEC-ACCESS-CTRL-01": [
+      "F3-INTERVIEW-A-DOOR-01",
+      "F3-INTERVIEW-B-DOOR-01"
+    ],
+    "F4-SEC-ACCESS-CTRL-01": [
+      "F4-EDIT-DOOR-01",
+      "F4-RECORDING-DOOR-01"
+    ],
+    "F5-SEC-ACCESS-CTRL-01": [
+      "F5-PUB-DOOR-01",
+      "F5-SOURCE-DOOR-01"
+    ],
+    "F6-SEC-ACCESS-CTRL-01": [
+      "F6-BRIEFING-DOOR-01",
+      "F6-STRATEGY-DOOR-01"
+    ],
+    "L7-SEC-ACCESS-CTRL-01": [
+      "F7-STAIR-A-DOOR-01",
+      "F7-STAIR-B-DOOR-01"
+    ]
+  },
+  "alarm_zones": {
+    "B1-SEC-ALARM-ZEX-01": 4,
+    "F1-SEC-ALARM-ZEX-01": 8,
+    "F1-SEC-ALARM-ZEX-02": 1,
+    "F2-SEC-ALARM-ZEX-01": 8,
+    "F3-SEC-ALARM-ZEX-01": 8,
+    "F4-SEC-ALARM-ZEX-01": 8,
+    "F5-SEC-ALARM-ZEX-01": 8,
+    "F6-SEC-ALARM-ZEX-01": 8
+  },
+  "analog_lines": 4,
+  "checks": [
+    {
+      "check": "every switch port carries one patch cord",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "check": "no access switch exceeds 48 ports",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "check": "every patch-panel port terminates one permanent link and at most one patch cord",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "every live permanent link is patched to a switch port",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "every work-area jack is patched to its device",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "every permanent link within the 90 m horizontal limit",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "every access switch is dual-homed to both core switches",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "check": "every access switch's PoE allocation within 740 W",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "check": "every scheduled door carries its full hardware set",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "check": "every door device is wired (reader bus, lock power, contact or zone loop)",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "no access controller serves more than 4 doors",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "check": "zones within each expander's 8-zone rating",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "check": "zone numbers are unique per expander",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "check": "every motion and glass-break detector is on a supervised zone",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "every expander, keypad and communicator is reachable on the panel's bus",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "every siren is on a bell output",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "every analog station has its own FXS port within the gateway's 24",
+      "passed": true,
+      "detail": {
+        "lines": 4
+      }
+    },
+    {
+      "check": "every powered device traces its power back to a panelboard",
+      "passed": true,
+      "detail": {
+        "count": 0,
+        "sample": []
+      }
+    },
+    {
+      "check": "every phone, tablet and laptop associates to an access point on its own level",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "every phone, tablet and laptop charges from a powered source",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "every Step 4D device has at least one physical connection",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "every device archetype has a variant entry (flagship candidates, open counterpart, openness class)",
+      "passed": true,
+      "detail": {
+        "missing": [],
+        "incomplete": []
+      }
+    },
+    {
+      "check": "no partner is presented as confirmed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "the lab partner map covers B1 to L7 and references real archetypes",
+      "passed": true,
+      "detail": []
+    }
+  ]
+}

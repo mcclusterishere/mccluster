@@ -244,6 +244,9 @@ Generated electronics artifacts:
 - `production/electronics/generated/equity-uprise-it-lab-catalog-v1.json`
 - `production/electronics/generated/equity-uprise-electronics-step4a-report.json`
 - `production/electronics/generated/equity-uprise-electronics-fabric-v1.glb`
+- `production/electronics/generated/equity-uprise-electronics-census-v2.glb` — Step 4D census devices and cables (layer beside the fabric)
+- `production/electronics/device-census-v2.json`, `door-hardware-schedule-v1.json`, `device-variant-registry-v1.json`, `lab-partner-map-v1.json` — Step 4D authority (census, door hardware, brand/open variants, eight-level lab partner map)
+- `production/electronics/verify_device_wiring_v1.py` → `generated/equity-uprise-device-wiring-v1.json` — Step 4D whole-building wiring verifier
 
 The electronics layer extends, rather than replaces, the Digital-to-Physical Asset Registry and Step 3A/3B causal graph. Step 4B reconciles this graph with the locked Services/riser geometry: explicit panelboards, outlets, data jacks, equipment cords, routed copper/fiber/control/fire/power paths, port IDs and native physical device placement are now part of the canonical training model. Step 4C then promotes device types from schematic physical placeholders into componentized, inspectable, stateful equipment. Security cameras are the first `lab_complete` archetype.
 

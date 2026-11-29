@@ -1,0 +1,1534 @@
+{
+  "schema_version": "1.0.0",
+  "status": "step4d-device-variant-registry-design-intent",
+  "not_for_construction": true,
+  "purpose": "For every device archetype in the building: flagship brand candidates, backup brands, and an open counterpart, with an honest openness class. The swap rule: a device slot shows a confirmed partner's product; if that partner declines, the next candidate that confirms; if none, the open counterpart; where code requires listed equipment (fire alarm, egress locking, rescue assistance, monitored intrusion), the listed product stays and the open version is a lab twin or read-only layer only.",
+  "partner_status": "every brand here is a CANDIDATE. None is confirmed, contacted, sponsoring, or a supplier. Product lines are named for planning; exact models are chosen only with a confirmed partner.",
+  "brand_mark_policy": "Brand marks are never drawn. A slot shows a partner's mark only from that partner's own supplied brand kit, under its guidelines.",
+  "openness_classes": {
+    "open_hardware": "published hardware design files plus open software",
+    "open_firmware": "open firmware/OS replacing the vendor's on commodity or supported hardware",
+    "open_software_layer": "open software, protocol or control stack over vendor hardware",
+    "open_standard_passive": "passive standards-based part; nothing proprietary to replace",
+    "listed_hardware_required": "code or listing requires certified equipment; any open version is lab-only or read-only",
+    "carrier_provided": "owned by the carrier at the demarcation"
+  },
+  "swap_order": [
+    "confirmed_partner",
+    "next_confirmed_candidate",
+    "open_counterpart",
+    "listed_product_kept"
+  ],
+  "chip_platform_layer": {
+    "purpose": "building-wide platform partners whose silicon appears inside many floors' devices",
+    "candidates": [
+      {
+        "brand": "AMD"
+      },
+      {
+        "brand": "Intel"
+      },
+      {
+        "brand": "NVIDIA"
+      },
+      {
+        "brand": "Qualcomm"
+      },
+      {
+        "brand": "Apple (Apple silicon)"
+      }
+    ],
+    "open_counterpart": {
+      "name": "RISC-V",
+      "kind": "open instruction set architecture",
+      "reference": "https://riscv.org/"
+    },
+    "status": "candidates only"
+  },
+  "variants": {
+    "access_controller": {
+      "role": "access controller",
+      "flagship_candidates": [
+        {
+          "brand": "HID",
+          "product": "Mercury controllers"
+        },
+        {
+          "brand": "Axis",
+          "product": "A1601"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Genetec",
+          "product": "Synergis"
+        }
+      ],
+      "open_counterpart": {
+        "name": "open access stack (LibOSDP controller side)",
+        "kind": "open protocol + open library",
+        "reference": "https://libosdp.sidcha.dev/"
+      },
+      "openness": "open_software_layer",
+      "notes": "Door locking that affects egress stays on listed hardware."
+    },
+    "access_reader": {
+      "role": "OSDP card reader",
+      "flagship_candidates": [
+        {
+          "brand": "HID",
+          "product": "Signo"
+        },
+        {
+          "brand": "Allegion",
+          "product": "aptiQ"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "ASSA ABLOY",
+          "product": "reader"
+        }
+      ],
+      "open_counterpart": {
+        "name": "OSDP reader driven by LibOSDP",
+        "kind": "open protocol + open library",
+        "reference": "https://libosdp.sidcha.dev/"
+      },
+      "openness": "open_software_layer",
+      "notes": "OSDP is an open SIA standard."
+    },
+    "access_switch": {
+      "role": "48-port PoE access switch",
+      "flagship_candidates": [
+        {
+          "brand": "Cisco",
+          "product": "Catalyst 9300"
+        },
+        {
+          "brand": "HPE Aruba Networking",
+          "product": "CX"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Juniper",
+          "product": "EX"
+        }
+      ],
+      "open_counterpart": {
+        "name": "SONiC on an open (white-box) switch",
+        "kind": "open network OS",
+        "reference": "https://sonicfoundation.dev/"
+      },
+      "openness": "open_firmware",
+      "notes": null
+    },
+    "alarm_communicator": {
+      "role": "alarm cellular communicator",
+      "flagship_candidates": [
+        {
+          "brand": "Bosch",
+          "product": "communicator"
+        },
+        {
+          "brand": "Resideo",
+          "product": "communicator"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "none: listed signalling equipment",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "listed_hardware_required",
+      "notes": null
+    },
+    "alarm_keypad": {
+      "role": "alarm keypad",
+      "flagship_candidates": [
+        {
+          "brand": "Bosch",
+          "product": "keypad"
+        },
+        {
+          "brand": "Resideo",
+          "product": "keypad"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "Home Assistant alarm panel UI (lab only)",
+        "kind": "open software (lab only)",
+        "reference": null
+      },
+      "openness": "listed_hardware_required",
+      "notes": null
+    },
+    "alarm_siren": {
+      "role": "siren / strobe",
+      "flagship_candidates": [
+        {
+          "brand": "System Sensor",
+          "product": "commercial siren/strobe"
+        },
+        {
+          "brand": "Bosch",
+          "product": "siren"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "none at listed grade",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "listed_hardware_required",
+      "notes": null
+    },
+    "alarm_zone_expander": {
+      "role": "zone expander",
+      "flagship_candidates": [
+        {
+          "brand": "Bosch",
+          "product": "zone expander"
+        },
+        {
+          "brand": "DSC",
+          "product": "zone expander"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "ESPHome zone board (lab only)",
+        "kind": "open firmware (lab only)",
+        "reference": "https://esphome.io/"
+      },
+      "openness": "listed_hardware_required",
+      "notes": null
+    },
+    "analog_phone": {
+      "role": "analog telephone station",
+      "flagship_candidates": [
+        {
+          "brand": "Cisco",
+          "product": "analog station via ATA"
+        },
+        {
+          "brand": "Avaya",
+          "product": "analog station"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Grandstream",
+          "product": "HT series ATA"
+        }
+      ],
+      "open_counterpart": {
+        "name": "Asterisk with an analog (FXS) interface",
+        "kind": "open software platform",
+        "reference": "https://www.asterisk.org/"
+      },
+      "openness": "open_software_layer",
+      "notes": "Elevator car phones are listed elevator equipment; only the line behind them is ours."
+    },
+    "av_camera": {
+      "role": "PTZ / conference camera",
+      "flagship_candidates": [
+        {
+          "brand": "Sony",
+          "product": "PTZ cameras"
+        },
+        {
+          "brand": "Panasonic",
+          "product": "PTZ cameras"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Logitech",
+          "product": "Rally"
+        }
+      ],
+      "open_counterpart": {
+        "name": "OBS Studio capture over standard UVC / NDI",
+        "kind": "open software",
+        "reference": "https://obsproject.com/"
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "av_controller": {
+      "role": "AV control processor",
+      "flagship_candidates": [
+        {
+          "brand": "Crestron",
+          "product": "control processors"
+        },
+        {
+          "brand": "Extron",
+          "product": "control processors"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "QSC",
+          "product": "Q-SYS"
+        }
+      ],
+      "open_counterpart": {
+        "name": "Bitfocus Companion",
+        "kind": "open control software",
+        "reference": "https://bitfocus.io/companion"
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "av_dsp": {
+      "role": "AV DSP / amplifier",
+      "flagship_candidates": [
+        {
+          "brand": "QSC",
+          "product": "Q-SYS Core"
+        },
+        {
+          "brand": "Biamp",
+          "product": "Tesira"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "none at this class",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "open_software_layer",
+      "notes": "No open DSP appliance at this class; open layer is control only (Companion)."
+    },
+    "av_microphone": {
+      "role": "ceiling / table microphone",
+      "flagship_candidates": [
+        {
+          "brand": "Shure",
+          "product": "MXA"
+        },
+        {
+          "brand": "Sennheiser",
+          "product": "TeamConnect"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "none at this class",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "open_software_layer",
+      "notes": "Open layer is the capture chain, not the array hardware."
+    },
+    "backup_appliance": {
+      "role": "backup appliance",
+      "flagship_candidates": [
+        {
+          "brand": "Rubrik",
+          "product": "appliance"
+        },
+        {
+          "brand": "Datto",
+          "product": "SIRIS"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Veeam",
+          "product": "software on a backup server"
+        }
+      ],
+      "open_counterpart": {
+        "name": "Proxmox Backup Server",
+        "kind": "open backup software",
+        "reference": "https://www.proxmox.com/"
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "bas_controller": {
+      "role": "building automation controller",
+      "flagship_candidates": [
+        {
+          "brand": "Siemens",
+          "product": "Desigo"
+        },
+        {
+          "brand": "Johnson Controls",
+          "product": "Metasys"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Distech Controls",
+          "product": "ECLYPSE"
+        }
+      ],
+      "open_counterpart": {
+        "name": "VOLTTRON platform over BACnet",
+        "kind": "open software platform + open protocol",
+        "reference": "https://volttron.org/"
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "camera": {
+      "role": "IP security camera",
+      "flagship_candidates": [
+        {
+          "brand": "Axis",
+          "product": "Q / P series"
+        },
+        {
+          "brand": "Hanwha Vision",
+          "product": "Wisenet"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Bosch",
+          "product": "FLEXIDOME"
+        }
+      ],
+      "open_counterpart": {
+        "name": "OpenIPC firmware on a supported camera, recorded by Frigate",
+        "kind": "open firmware + open NVR",
+        "reference": "https://openipc.org/"
+      },
+      "openness": "open_firmware",
+      "notes": null
+    },
+    "carrier_cpe": {
+      "role": "carrier CPE",
+      "flagship_candidates": [
+        {
+          "brand": "carrier provided",
+          "product": "-"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "none: carrier equipment",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "carrier_provided",
+      "notes": null
+    },
+    "carrier_handoff": {
+      "role": "carrier handoff",
+      "flagship_candidates": [
+        {
+          "brand": "carrier provided",
+          "product": "-"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "none: carrier demarcation",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "carrier_provided",
+      "notes": null
+    },
+    "carrier_handoff_reserved": {
+      "role": "reserved second carrier handoff",
+      "flagship_candidates": [
+        {
+          "brand": "carrier provided",
+          "product": "-"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "none: carrier demarcation",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "carrier_provided",
+      "notes": null
+    },
+    "charging_cart": {
+      "role": "device charging cart",
+      "flagship_candidates": [
+        {
+          "brand": "LocknCharge",
+          "product": "carts"
+        },
+        {
+          "brand": "Bretford",
+          "product": "carts"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "standard cart (passive)",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "open_standard_passive",
+      "notes": null
+    },
+    "collapsed_core_switch": {
+      "role": "collapsed core switch",
+      "flagship_candidates": [
+        {
+          "brand": "Cisco",
+          "product": "Catalyst 9500"
+        },
+        {
+          "brand": "Arista",
+          "product": "7050"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Juniper",
+          "product": "QFX"
+        }
+      ],
+      "open_counterpart": {
+        "name": "SONiC on an open (white-box) switch",
+        "kind": "open network OS",
+        "reference": "https://sonicfoundation.dev/"
+      },
+      "openness": "open_firmware",
+      "notes": null
+    },
+    "data_jack": {
+      "role": "Cat6A work-area jack",
+      "flagship_candidates": [
+        {
+          "brand": "Panduit",
+          "product": "Mini-Com"
+        },
+        {
+          "brand": "Leviton",
+          "product": "eXtreme"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "CommScope",
+          "product": "jack"
+        }
+      ],
+      "open_counterpart": {
+        "name": "TIA-568 standard cabling",
+        "kind": "open standard",
+        "reference": null
+      },
+      "openness": "open_standard_passive",
+      "notes": null
+    },
+    "display_surface": {
+      "role": "wall display",
+      "flagship_candidates": [
+        {
+          "brand": "Samsung",
+          "product": "commercial display"
+        },
+        {
+          "brand": "LG",
+          "product": "commercial display"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Sony",
+          "product": "BRAVIA Professional"
+        }
+      ],
+      "open_counterpart": {
+        "name": "open signage software (e.g. Xibo)",
+        "kind": "open software",
+        "reference": "https://xibo.org.uk/"
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "docking_station": {
+      "role": "USB-C / Thunderbolt dock",
+      "flagship_candidates": [
+        {
+          "brand": "CalDigit",
+          "product": "TS4"
+        },
+        {
+          "brand": "Dell",
+          "product": "Thunderbolt Dock"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Lenovo",
+          "product": "ThinkPad Thunderbolt Dock"
+        }
+      ],
+      "open_counterpart": {
+        "name": "USB4 / Thunderbolt standards",
+        "kind": "open standard",
+        "reference": null
+      },
+      "openness": "open_standard_passive",
+      "notes": null
+    },
+    "door_position_switch": {
+      "role": "door position switch",
+      "flagship_candidates": [
+        {
+          "brand": "GRI (Honeywell)",
+          "product": "door contacts"
+        },
+        {
+          "brand": "Sentrol (Allegion)",
+          "product": "door contacts"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "standard dry-contact switch (passive)",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "open_standard_passive",
+      "notes": null
+    },
+    "edge_router": {
+      "role": "edge router",
+      "flagship_candidates": [
+        {
+          "brand": "Cisco",
+          "product": "Catalyst 8000 edge"
+        },
+        {
+          "brand": "Juniper",
+          "product": "MX / SRX"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "MikroTik",
+          "product": "CCR"
+        }
+      ],
+      "open_counterpart": {
+        "name": "VyOS",
+        "kind": "open router OS",
+        "reference": "https://vyos.io/"
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "electrical_panel": {
+      "role": "panelboard",
+      "flagship_candidates": [
+        {
+          "brand": "Square D (Schneider Electric)",
+          "product": "panelboard"
+        },
+        {
+          "brand": "Eaton",
+          "product": "panelboard"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "none: listed electrical equipment",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "listed_hardware_required",
+      "notes": null
+    },
+    "electrified_lock": {
+      "role": "electrified lock / strike / trim",
+      "flagship_candidates": [
+        {
+          "brand": "ASSA ABLOY (HES)",
+          "product": "electric strikes"
+        },
+        {
+          "brand": "Allegion (Von Duprin / Schlage)",
+          "product": "electrified exit devices / locks"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "none: listed door hardware",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "listed_hardware_required",
+      "notes": "Fire-rated and egress doors require listed hardware."
+    },
+    "environment_sensor": {
+      "role": "environment sensor",
+      "flagship_candidates": [
+        {
+          "brand": "Siemens",
+          "product": "room sensors"
+        },
+        {
+          "brand": "Vaisala",
+          "product": "sensors"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "ESPHome sensor node",
+        "kind": "open firmware on open boards",
+        "reference": "https://esphome.io/"
+      },
+      "openness": "open_hardware",
+      "notes": null
+    },
+    "fiber_panel": {
+      "role": "fiber termination panel",
+      "flagship_candidates": [
+        {
+          "brand": "Corning",
+          "product": "fiber enclosure"
+        },
+        {
+          "brand": "Panduit",
+          "product": "fiber enclosure"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "CommScope",
+          "product": "fiber"
+        }
+      ],
+      "open_counterpart": {
+        "name": "TIA-568 standard cabling",
+        "kind": "open standard",
+        "reference": null
+      },
+      "openness": "open_standard_passive",
+      "notes": null
+    },
+    "fire_alarm_control_panel": {
+      "role": "fire alarm control panel",
+      "flagship_candidates": [
+        {
+          "brand": "Notifier (Honeywell)",
+          "product": "fire alarm panels"
+        },
+        {
+          "brand": "Simplex (Johnson Controls)",
+          "product": "fire alarm panels"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Edwards",
+          "product": "fire alarm panels"
+        }
+      ],
+      "open_counterpart": {
+        "name": "none: listed life-safety equipment; open read-only monitoring only",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "listed_hardware_required",
+      "notes": "Never replaced by an open system."
+    },
+    "fire_alarm_read_only_gateway": {
+      "role": "fire alarm read-only gateway",
+      "flagship_candidates": [
+        {
+          "brand": "panel manufacturer gateway",
+          "product": "-"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "read-only open monitoring of a listed gateway",
+        "kind": "open software (read-only)",
+        "reference": null
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "fire_detector": {
+      "role": "addressable fire detector",
+      "flagship_candidates": [
+        {
+          "brand": "Notifier / System Sensor",
+          "product": "detectors"
+        },
+        {
+          "brand": "Simplex",
+          "product": "detectors"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "none: listed life-safety equipment",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "listed_hardware_required",
+      "notes": null
+    },
+    "fire_notification": {
+      "role": "fire notification appliance",
+      "flagship_candidates": [
+        {
+          "brand": "System Sensor",
+          "product": "L-Series"
+        },
+        {
+          "brand": "Wheelock",
+          "product": "notification"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "none: listed life-safety equipment",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "listed_hardware_required",
+      "notes": null
+    },
+    "firewall": {
+      "role": "next-generation firewall",
+      "flagship_candidates": [
+        {
+          "brand": "Palo Alto Networks",
+          "product": "PA series"
+        },
+        {
+          "brand": "Fortinet",
+          "product": "FortiGate"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Cisco",
+          "product": "Secure Firewall"
+        }
+      ],
+      "open_counterpart": {
+        "name": "OPNsense",
+        "kind": "open firewall OS",
+        "reference": "https://opnsense.org/"
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "glass_break_detector": {
+      "role": "glass-break detector",
+      "flagship_candidates": [
+        {
+          "brand": "Honeywell",
+          "product": "FG series"
+        },
+        {
+          "brand": "Bosch",
+          "product": "glass-break"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "none at listed grade",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "listed_hardware_required",
+      "notes": null
+    },
+    "interactive_terminal_surface": {
+      "role": "interactive kiosk / terminal surface",
+      "flagship_candidates": [
+        {
+          "brand": "Elo",
+          "product": "touch computer"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Samsung",
+          "product": "interactive display"
+        }
+      ],
+      "open_counterpart": {
+        "name": "Linux kiosk on open hardware (Raspberry Pi class board)",
+        "kind": "open software on low-cost hardware",
+        "reference": null
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "intercom": {
+      "role": "IP intercom",
+      "flagship_candidates": [
+        {
+          "brand": "2N (Axis)",
+          "product": "IP intercoms"
+        },
+        {
+          "brand": "Aiphone",
+          "product": "IX series"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Commend",
+          "product": "intercoms"
+        }
+      ],
+      "open_counterpart": {
+        "name": "SIP door station on Asterisk",
+        "kind": "open software platform",
+        "reference": "https://www.asterisk.org/"
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "intrusion_panel": {
+      "role": "intrusion alarm control panel",
+      "flagship_candidates": [
+        {
+          "brand": "Bosch",
+          "product": "B / G series"
+        },
+        {
+          "brand": "Honeywell / Resideo",
+          "product": "VISTA / ProSeries"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "DSC (Johnson Controls)",
+          "product": "PowerSeries Neo"
+        }
+      ],
+      "open_counterpart": {
+        "name": "Home Assistant + ESPHome alarm (lab only, not listed)",
+        "kind": "open software (lab only)",
+        "reference": "https://www.home-assistant.io/"
+      },
+      "openness": "listed_hardware_required",
+      "notes": "A monitored commercial alarm needs a listed panel; the open stack is a lab twin."
+    },
+    "ip_phone": {
+      "role": "desk IP phone",
+      "flagship_candidates": [
+        {
+          "brand": "Cisco",
+          "product": "IP Phone 8800 series"
+        },
+        {
+          "brand": "Poly",
+          "product": "Edge E series"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Yealink",
+          "product": "T5 series"
+        }
+      ],
+      "open_counterpart": {
+        "name": "SIP phone provisioned by Asterisk / FreePBX",
+        "kind": "open software platform",
+        "reference": "https://www.asterisk.org/"
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "laptop": {
+      "role": "laptop",
+      "flagship_candidates": [
+        {
+          "brand": "Lenovo",
+          "product": "ThinkPad X1 Carbon"
+        },
+        {
+          "brand": "Dell",
+          "product": "XPS / Latitude"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Framework",
+          "product": "Framework Laptop 13 (repairable)"
+        }
+      ],
+      "open_counterpart": {
+        "name": "MNT Reform",
+        "kind": "open-hardware laptop",
+        "reference": "https://mntre.com/"
+      },
+      "openness": "open_hardware",
+      "notes": null
+    },
+    "mfp": {
+      "role": "multifunction printer",
+      "flagship_candidates": [
+        {
+          "brand": "HP",
+          "product": "LaserJet Enterprise MFP"
+        },
+        {
+          "brand": "Xerox",
+          "product": "AltaLink"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Canon",
+          "product": "imageRUNNER ADVANCE"
+        }
+      ],
+      "open_counterpart": {
+        "name": "CUPS print server",
+        "kind": "open software",
+        "reference": "https://openprinting.github.io/cups/"
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "monitor": {
+      "role": "desktop monitor",
+      "flagship_candidates": [
+        {
+          "brand": "Dell",
+          "product": "UltraSharp"
+        },
+        {
+          "brand": "LG",
+          "product": "UltraFine"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "ASUS",
+          "product": "ProArt Display"
+        }
+      ],
+      "open_counterpart": {
+        "name": "DDC/CI control with ddcutil",
+        "kind": "open control software",
+        "reference": "https://www.ddcutil.com/"
+      },
+      "openness": "open_software_layer",
+      "notes": "No open-hardware display panel exists at this class; the open layer is control and calibration."
+    },
+    "motion_detector": {
+      "role": "motion detector",
+      "flagship_candidates": [
+        {
+          "brand": "Bosch",
+          "product": "Blue Line / commercial PIR"
+        },
+        {
+          "brand": "Honeywell",
+          "product": "DUAL TEC"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "ESPHome PIR sensor (lab only)",
+        "kind": "open firmware (lab only)",
+        "reference": "https://esphome.io/"
+      },
+      "openness": "listed_hardware_required",
+      "notes": null
+    },
+    "nas_storage": {
+      "role": "network storage",
+      "flagship_candidates": [
+        {
+          "brand": "NetApp",
+          "product": "AFF / FAS"
+        },
+        {
+          "brand": "Synology",
+          "product": "rack NAS"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "QNAP",
+          "product": "rack NAS"
+        }
+      ],
+      "open_counterpart": {
+        "name": "TrueNAS",
+        "kind": "open storage OS",
+        "reference": "https://www.truenas.com/"
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "network_display_decoder": {
+      "role": "AV-over-IP decoder",
+      "flagship_candidates": [
+        {
+          "brand": "Crestron",
+          "product": "DM NVX"
+        },
+        {
+          "brand": "Extron",
+          "product": "NAV"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Matrox",
+          "product": "Maevex"
+        }
+      ],
+      "open_counterpart": {
+        "name": "GStreamer / NDI decoding on open hardware",
+        "kind": "open software",
+        "reference": "https://gstreamer.freedesktop.org/"
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "patch_panel": {
+      "role": "Cat6A patch panel",
+      "flagship_candidates": [
+        {
+          "brand": "Panduit",
+          "product": "Cat6A"
+        },
+        {
+          "brand": "CommScope",
+          "product": "SYSTIMAX"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Leviton",
+          "product": "Cat6A"
+        }
+      ],
+      "open_counterpart": {
+        "name": "TIA-568 standard cabling",
+        "kind": "open standard",
+        "reference": null
+      },
+      "openness": "open_standard_passive",
+      "notes": null
+    },
+    "pdu": {
+      "role": "rack PDU",
+      "flagship_candidates": [
+        {
+          "brand": "APC by Schneider Electric",
+          "product": "metered PDU"
+        },
+        {
+          "brand": "Raritan",
+          "product": "PX"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Vertiv",
+          "product": "Geist"
+        }
+      ],
+      "open_counterpart": {
+        "name": "Network UPS Tools / SNMP monitoring",
+        "kind": "open monitoring software",
+        "reference": null
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "rack_ups": {
+      "role": "rack UPS",
+      "flagship_candidates": [
+        {
+          "brand": "APC by Schneider Electric",
+          "product": "Smart-UPS"
+        },
+        {
+          "brand": "Eaton",
+          "product": "9PX"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Vertiv",
+          "product": "Liebert"
+        }
+      ],
+      "open_counterpart": {
+        "name": "Network UPS Tools (monitoring)",
+        "kind": "open monitoring software",
+        "reference": "https://networkupstools.org/"
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "receptacle": {
+      "role": "power receptacle",
+      "flagship_candidates": [
+        {
+          "brand": "Leviton",
+          "product": "commercial receptacle"
+        },
+        {
+          "brand": "Hubbell",
+          "product": "commercial receptacle"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "NEMA 5-15 standard (listed device)",
+        "kind": "open standard, listed",
+        "reference": null
+      },
+      "openness": "listed_hardware_required",
+      "notes": null
+    },
+    "request_to_exit": {
+      "role": "request-to-exit sensor",
+      "flagship_candidates": [
+        {
+          "brand": "Bosch",
+          "product": "request-to-exit PIR"
+        },
+        {
+          "brand": "Honeywell",
+          "product": "request-to-exit"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "ESPHome PIR sensor (lab only, not listed)",
+        "kind": "open firmware (lab only)",
+        "reference": "https://esphome.io/"
+      },
+      "openness": "listed_hardware_required",
+      "notes": "Egress-related sensing stays on listed hardware in the building; the open version is for the lab bench."
+    },
+    "rescue_assistance_callbox": {
+      "role": "area of rescue assistance call box",
+      "flagship_candidates": [
+        {
+          "brand": "Viking Electronics",
+          "product": "call boxes"
+        },
+        {
+          "brand": "Cornell Communications",
+          "product": "call boxes"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "none: listed two-way communication",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "listed_hardware_required",
+      "notes": null
+    },
+    "rescue_assistance_master": {
+      "role": "rescue assistance master station",
+      "flagship_candidates": [
+        {
+          "brand": "Viking Electronics",
+          "product": "area of rescue systems"
+        },
+        {
+          "brand": "Cornell Communications",
+          "product": "area of rescue systems"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "none: listed two-way communication",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "listed_hardware_required",
+      "notes": null
+    },
+    "smartphone": {
+      "role": "smartphone",
+      "flagship_candidates": [
+        {
+          "brand": "Apple",
+          "product": "iPhone Pro"
+        },
+        {
+          "brand": "Samsung",
+          "product": "Galaxy S Ultra"
+        },
+        {
+          "brand": "Google",
+          "product": "Pixel Pro"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Fairphone",
+          "product": "Fairphone (repairable)"
+        }
+      ],
+      "open_counterpart": {
+        "name": "PinePhone Pro running postmarketOS",
+        "kind": "open-hardware Linux phone + open OS",
+        "reference": "https://pine64.org/"
+      },
+      "openness": "open_hardware",
+      "notes": "Fairphone is repairable but not open hardware; it is a backup brand, not the open counterpart."
+    },
+    "speaker": {
+      "role": "ceiling speaker",
+      "flagship_candidates": [
+        {
+          "brand": "Bose Professional",
+          "product": "ceiling speakers"
+        },
+        {
+          "brand": "JBL",
+          "product": "Control series"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "passive speaker (standard)",
+        "kind": "-",
+        "reference": null
+      },
+      "openness": "open_standard_passive",
+      "notes": null
+    },
+    "staff_console_surface": {
+      "role": "staff console surface",
+      "flagship_candidates": [
+        {
+          "brand": "per level workstation maker",
+          "product": "-"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "Linux console",
+        "kind": "open OS",
+        "reference": null
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "tablet": {
+      "role": "tablet",
+      "flagship_candidates": [
+        {
+          "brand": "Apple",
+          "product": "iPad Pro"
+        },
+        {
+          "brand": "Samsung",
+          "product": "Galaxy Tab S"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Lenovo",
+          "product": "Tab"
+        }
+      ],
+      "open_counterpart": {
+        "name": "PineTab2",
+        "kind": "open-hardware Linux tablet",
+        "reference": "https://pine64.org/"
+      },
+      "openness": "open_hardware",
+      "notes": null
+    },
+    "usb_charger": {
+      "role": "USB-C charger",
+      "flagship_candidates": [
+        {
+          "brand": "Anker",
+          "product": "GaN charger"
+        },
+        {
+          "brand": "Apple",
+          "product": "USB-C power adapter"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Belkin",
+          "product": "charger"
+        }
+      ],
+      "open_counterpart": {
+        "name": "USB Power Delivery standard (listed device)",
+        "kind": "open standard, listed",
+        "reference": null
+      },
+      "openness": "listed_hardware_required",
+      "notes": null
+    },
+    "virtualization_host": {
+      "role": "virtualization server",
+      "flagship_candidates": [
+        {
+          "brand": "Dell",
+          "product": "PowerEdge"
+        },
+        {
+          "brand": "HPE",
+          "product": "ProLiant"
+        },
+        {
+          "brand": "Lenovo",
+          "product": "ThinkSystem"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Supermicro",
+          "product": "rack server"
+        }
+      ],
+      "open_counterpart": {
+        "name": "Open Compute Project server with OpenBMC, running Proxmox VE",
+        "kind": "open hardware spec + open BMC + open hypervisor",
+        "reference": "https://www.opencompute.org/"
+      },
+      "openness": "open_hardware",
+      "notes": "CPU platform is a building-wide chip-partner layer (AMD EPYC / Intel Xeon)."
+    },
+    "vms_nvr": {
+      "role": "video management / NVR",
+      "flagship_candidates": [
+        {
+          "brand": "Milestone",
+          "product": "XProtect"
+        },
+        {
+          "brand": "Genetec",
+          "product": "Security Center"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Axis",
+          "product": "Camera Station"
+        }
+      ],
+      "open_counterpart": {
+        "name": "Frigate NVR",
+        "kind": "open software",
+        "reference": "https://frigate.video/"
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "voice_gateway": {
+      "role": "analog voice gateway (FXS)",
+      "flagship_candidates": [
+        {
+          "brand": "Cisco",
+          "product": "VG series"
+        },
+        {
+          "brand": "AudioCodes",
+          "product": "MediaPack"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Grandstream",
+          "product": "GXW series"
+        }
+      ],
+      "open_counterpart": {
+        "name": "Asterisk with an FXS interface card",
+        "kind": "open software platform",
+        "reference": "https://www.asterisk.org/"
+      },
+      "openness": "open_software_layer",
+      "notes": null
+    },
+    "wap_spare_jack": {
+      "role": "spare Wi-Fi jack",
+      "flagship_candidates": [
+        {
+          "brand": "Panduit",
+          "product": "Mini-Com"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Leviton",
+          "product": "eXtreme"
+        }
+      ],
+      "open_counterpart": {
+        "name": "TIA-568 standard cabling",
+        "kind": "open standard",
+        "reference": null
+      },
+      "openness": "open_standard_passive",
+      "notes": null
+    },
+    "wireless_ap": {
+      "role": "Wi-Fi access point",
+      "flagship_candidates": [
+        {
+          "brand": "Cisco",
+          "product": "Meraki / Catalyst Wi-Fi"
+        },
+        {
+          "brand": "HPE Aruba Networking",
+          "product": "Wi-Fi access points"
+        }
+      ],
+      "backup_candidates": [
+        {
+          "brand": "Ubiquiti",
+          "product": "UniFi"
+        }
+      ],
+      "open_counterpart": {
+        "name": "OpenWrt on a supported access point",
+        "kind": "open firmware",
+        "reference": "https://openwrt.org/"
+      },
+      "openness": "open_firmware",
+      "notes": null
+    },
+    "workstation": {
+      "role": "desktop workstation (one flagship maker per level, already modelled)",
+      "flagship_candidates": [
+        {
+          "brand": "per level",
+          "product": "see model_ids_by_level"
+        }
+      ],
+      "backup_candidates": [],
+      "open_counterpart": {
+        "name": "coreboot / Dasharo-firmware desktop running Linux",
+        "kind": "open firmware + open OS on commodity hardware",
+        "reference": "https://www.dasharo.com/"
+      },
+      "openness": "open_firmware",
+      "notes": "Per-level makers are the existing proposed exteriors: B1 Lenovo ThinkStation PX, F1 Dell Pro Precision, F2 Framework Desktop, F3 System76 Thelio Major, F4 Apple Mac Studio, F5 HP Z8 Fury, F6 ASUS ExpertCenter Pro ET900N."
+    }
+  }
+}

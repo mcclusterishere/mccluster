@@ -1,31 +1,31 @@
 {
   "schema_version": "1.1.0",
   "status": "step4b-physical-installation-fabric",
-  "registry_assets_total": 1883,
-  "step4b_new_assets": 864,
-  "step4b_new_relationships": 1340,
-  "physical_connections_total": 1330,
-  "routed_connections_total": 1330,
-  "port_complete_connections_total": 1330,
-  "data_jacks_total": 190,
-  "receptacles_total": 187,
+  "registry_assets_total": 2262,
+  "step4b_new_assets": 1243,
+  "step4b_new_relationships": 1726,
+  "physical_connections_total": 1788,
+  "routed_connections_total": 1788,
+  "port_complete_connections_total": 1788,
+  "data_jacks_total": 245,
+  "receptacles_total": 223,
   "electrical_panelboards_total": 14,
-  "step4c_componentized_devices_total": 819,
-  "step4c_componentized_camera_total": 18,
+  "step4c_componentized_devices_total": 967,
+  "step4c_componentized_camera_total": 52,
   "step4c_componentized_access_switch_total": 8,
   "step4c_componentized_patch_panel_total": 8,
   "step4c_componentized_rack_ups_total": 7,
   "step4c_componentized_pdu_total": 22,
   "step4c_componentized_fiber_panel_total": 7,
-  "step4c_componentized_data_jack_total": 190,
-  "step4c_componentized_receptacle_total": 187,
+  "step4c_componentized_data_jack_total": 245,
+  "step4c_componentized_receptacle_total": 223,
   "step4c_componentized_wap_spare_jack_total": 15,
   "step4c_componentized_wireless_ap_total": 15,
   "step4c_componentized_workstation_total": 36,
   "step4c_componentized_monitor_total": 62,
-  "step4c_componentized_ip_phone_total": 16,
+  "step4c_componentized_ip_phone_total": 34,
   "step4c_componentized_mfp_total": 7,
-  "step4c_componentized_access_reader_total": 10,
+  "step4c_componentized_access_reader_total": 15,
   "step4c_componentized_intercom_total": 9,
   "step4c_componentized_access_controller_total": 8,
   "step4c_componentized_electrical_panel_total": 14,
@@ -41,26 +41,382 @@
   "step4c_componentized_fire_notification_total": 14,
   "step4c_componentized_fire_alarm_control_panel_total": 1,
   "step4c_componentized_fire_alarm_read_only_gateway_total": 1,
-  "wireless_links_total": 45,
+  "wireless_links_total": 110,
+  "step4d_device_census": {
+    "power_gap_feeders": [
+      "B1-ELEC-UPS-01-I001",
+      "B1-ELEC-UPS-01-I002"
+    ],
+    "assets_added": 379,
+    "connections_added": 458,
+    "doors_with_hardware": 27,
+    "door_devices": {
+      "B1-LOCK-INNER-DOOR-01": {
+        "door_id": "B1-LOCK-INNER-DOOR-01",
+        "hardware_set": "HW-ACCESS",
+        "devices": {
+          "access_reader": "B1-SEC-READER-01",
+          "electrified_lock": "B1-LOCK-INNER-DOOR-01::LOCK",
+          "door_position_switch": "B1-LOCK-INNER-DOOR-01::DPS",
+          "request_to_exit": "B1-LOCK-INNER-DOOR-01::REX"
+        }
+      },
+      "B1-LOCK-OUTER-DOOR-01": {
+        "door_id": "B1-LOCK-OUTER-DOOR-01",
+        "hardware_set": "HW-ACCESS",
+        "devices": {
+          "access_reader": "B1-SEC-READER-02",
+          "electrified_lock": "B1-LOCK-OUTER-DOOR-01::LOCK",
+          "door_position_switch": "B1-LOCK-OUTER-DOOR-01::DPS",
+          "request_to_exit": "B1-LOCK-OUTER-DOOR-01::REX"
+        }
+      },
+      "F1-DOOR-SERVICE-WEST": {
+        "door_id": "F1-DOOR-SERVICE-WEST",
+        "hardware_set": "HW-ACCESS-EXTERIOR",
+        "devices": {
+          "access_reader": "F1-SEC-READER-01",
+          "electrified_lock": "F1-DOOR-SERVICE-WEST::LOCK",
+          "door_position_switch": "F1-DOOR-SERVICE-WEST::DPS",
+          "request_to_exit": "F1-DOOR-SERVICE-WEST::REX"
+        }
+      },
+      "F1-DOOR-STAIR-A-DISCHARGE": {
+        "door_id": "F1-DOOR-STAIR-A-DISCHARGE",
+        "hardware_set": "HW-MONITORED-EGRESS",
+        "devices": {
+          "door_position_switch": "F1-DOOR-STAIR-A-DISCHARGE::DPS"
+        }
+      },
+      "F1-DOOR-STAIR-B-DISCHARGE": {
+        "door_id": "F1-DOOR-STAIR-B-DISCHARGE",
+        "hardware_set": "HW-MONITORED-EGRESS",
+        "devices": {
+          "door_position_switch": "F1-DOOR-STAIR-B-DISCHARGE::DPS"
+        }
+      },
+      "F1-ENTRY-DOOR-INNER": {
+        "door_id": "F1-ENTRY-DOOR-INNER",
+        "hardware_set": "HW-MONITORED",
+        "devices": {
+          "door_position_switch": "F1-ENTRY-DOOR-INNER::DPS"
+        }
+      },
+      "F1-ENTRY-DOOR-OUTER": {
+        "door_id": "F1-ENTRY-DOOR-OUTER",
+        "hardware_set": "HW-ACCESS-EXTERIOR",
+        "devices": {
+          "access_reader": "F1-SEC-READER-D01",
+          "electrified_lock": "F1-ENTRY-DOOR-OUTER::LOCK",
+          "door_position_switch": "F1-ENTRY-DOOR-OUTER::DPS",
+          "request_to_exit": "F1-ENTRY-DOOR-OUTER::REX"
+        }
+      },
+      "F2-STAIR-A-DOOR-01": {
+        "door_id": "F2-STAIR-A-DOOR-01",
+        "hardware_set": "HW-MONITORED-EGRESS",
+        "devices": {
+          "door_position_switch": "F2-STAIR-A-DOOR-01::DPS"
+        }
+      },
+      "F2-STAIR-B-DOOR-01": {
+        "door_id": "F2-STAIR-B-DOOR-01",
+        "hardware_set": "HW-MONITORED-EGRESS",
+        "devices": {
+          "door_position_switch": "F2-STAIR-B-DOOR-01::DPS"
+        }
+      },
+      "F3-INTERVIEW-A-DOOR-01": {
+        "door_id": "F3-INTERVIEW-A-DOOR-01",
+        "hardware_set": "HW-ACCESS",
+        "devices": {
+          "access_reader": "F3-SEC-READER-01",
+          "electrified_lock": "F3-INTERVIEW-A-DOOR-01::LOCK",
+          "door_position_switch": "F3-INTERVIEW-A-DOOR-01::DPS",
+          "request_to_exit": "F3-INTERVIEW-A-DOOR-01::REX"
+        }
+      },
+      "F3-INTERVIEW-B-DOOR-01": {
+        "door_id": "F3-INTERVIEW-B-DOOR-01",
+        "hardware_set": "HW-ACCESS",
+        "devices": {
+          "access_reader": "F3-SEC-READER-D01",
+          "electrified_lock": "F3-INTERVIEW-B-DOOR-01::LOCK",
+          "door_position_switch": "F3-INTERVIEW-B-DOOR-01::DPS",
+          "request_to_exit": "F3-INTERVIEW-B-DOOR-01::REX"
+        }
+      },
+      "F3-STAIR-A-DOOR-01": {
+        "door_id": "F3-STAIR-A-DOOR-01",
+        "hardware_set": "HW-MONITORED-EGRESS",
+        "devices": {
+          "door_position_switch": "F3-STAIR-A-DOOR-01::DPS"
+        }
+      },
+      "F3-STAIR-B-DOOR-01": {
+        "door_id": "F3-STAIR-B-DOOR-01",
+        "hardware_set": "HW-MONITORED-EGRESS",
+        "devices": {
+          "door_position_switch": "F3-STAIR-B-DOOR-01::DPS"
+        }
+      },
+      "F4-EDIT-DOOR-01": {
+        "door_id": "F4-EDIT-DOOR-01",
+        "hardware_set": "HW-ACCESS",
+        "devices": {
+          "access_reader": "F4-SEC-READER-01",
+          "electrified_lock": "F4-EDIT-DOOR-01::LOCK",
+          "door_position_switch": "F4-EDIT-DOOR-01::DPS",
+          "request_to_exit": "F4-EDIT-DOOR-01::REX"
+        }
+      },
+      "F4-RECORDING-DOOR-01": {
+        "door_id": "F4-RECORDING-DOOR-01",
+        "hardware_set": "HW-ACCESS",
+        "devices": {
+          "access_reader": "F4-SEC-READER-D01",
+          "electrified_lock": "F4-RECORDING-DOOR-01::LOCK",
+          "door_position_switch": "F4-RECORDING-DOOR-01::DPS",
+          "request_to_exit": "F4-RECORDING-DOOR-01::REX"
+        }
+      },
+      "F4-STAIR-A-DOOR-01": {
+        "door_id": "F4-STAIR-A-DOOR-01",
+        "hardware_set": "HW-MONITORED-EGRESS",
+        "devices": {
+          "door_position_switch": "F4-STAIR-A-DOOR-01::DPS"
+        }
+      },
+      "F4-STAIR-B-DOOR-01": {
+        "door_id": "F4-STAIR-B-DOOR-01",
+        "hardware_set": "HW-MONITORED-EGRESS",
+        "devices": {
+          "door_position_switch": "F4-STAIR-B-DOOR-01::DPS"
+        }
+      },
+      "F5-PUB-DOOR-01": {
+        "door_id": "F5-PUB-DOOR-01",
+        "hardware_set": "HW-ACCESS",
+        "devices": {
+          "access_reader": "F5-SEC-READER-01",
+          "electrified_lock": "F5-PUB-DOOR-01::LOCK",
+          "door_position_switch": "F5-PUB-DOOR-01::DPS",
+          "request_to_exit": "F5-PUB-DOOR-01::REX"
+        }
+      },
+      "F5-SOURCE-DOOR-01": {
+        "door_id": "F5-SOURCE-DOOR-01",
+        "hardware_set": "HW-ACCESS",
+        "devices": {
+          "access_reader": "F5-SEC-READER-D01",
+          "electrified_lock": "F5-SOURCE-DOOR-01::LOCK",
+          "door_position_switch": "F5-SOURCE-DOOR-01::DPS",
+          "request_to_exit": "F5-SOURCE-DOOR-01::REX"
+        }
+      },
+      "F5-STAIR-A-DOOR-01": {
+        "door_id": "F5-STAIR-A-DOOR-01",
+        "hardware_set": "HW-MONITORED-EGRESS",
+        "devices": {
+          "door_position_switch": "F5-STAIR-A-DOOR-01::DPS"
+        }
+      },
+      "F5-STAIR-B-DOOR-01": {
+        "door_id": "F5-STAIR-B-DOOR-01",
+        "hardware_set": "HW-MONITORED-EGRESS",
+        "devices": {
+          "door_position_switch": "F5-STAIR-B-DOOR-01::DPS"
+        }
+      },
+      "F6-BRIEFING-DOOR-01": {
+        "door_id": "F6-BRIEFING-DOOR-01",
+        "hardware_set": "HW-ACCESS",
+        "devices": {
+          "access_reader": "F6-SEC-READER-01",
+          "electrified_lock": "F6-BRIEFING-DOOR-01::LOCK",
+          "door_position_switch": "F6-BRIEFING-DOOR-01::DPS",
+          "request_to_exit": "F6-BRIEFING-DOOR-01::REX"
+        }
+      },
+      "F6-STAIR-A-DOOR-01": {
+        "door_id": "F6-STAIR-A-DOOR-01",
+        "hardware_set": "HW-MONITORED-EGRESS",
+        "devices": {
+          "door_position_switch": "F6-STAIR-A-DOOR-01::DPS"
+        }
+      },
+      "F6-STAIR-B-DOOR-01": {
+        "door_id": "F6-STAIR-B-DOOR-01",
+        "hardware_set": "HW-MONITORED-EGRESS",
+        "devices": {
+          "door_position_switch": "F6-STAIR-B-DOOR-01::DPS"
+        }
+      },
+      "F6-STRATEGY-DOOR-01": {
+        "door_id": "F6-STRATEGY-DOOR-01",
+        "hardware_set": "HW-ACCESS",
+        "devices": {
+          "access_reader": "F6-SEC-READER-D01",
+          "electrified_lock": "F6-STRATEGY-DOOR-01::LOCK",
+          "door_position_switch": "F6-STRATEGY-DOOR-01::DPS",
+          "request_to_exit": "F6-STRATEGY-DOOR-01::REX"
+        }
+      },
+      "F7-STAIR-A-DOOR-01": {
+        "door_id": "F7-STAIR-A-DOOR-01",
+        "hardware_set": "HW-ACCESS-EXTERIOR",
+        "devices": {
+          "access_reader": "L7-SEC-READER-01",
+          "electrified_lock": "F7-STAIR-A-DOOR-01::LOCK",
+          "door_position_switch": "F7-STAIR-A-DOOR-01::DPS",
+          "request_to_exit": "F7-STAIR-A-DOOR-01::REX"
+        }
+      },
+      "F7-STAIR-B-DOOR-01": {
+        "door_id": "F7-STAIR-B-DOOR-01",
+        "hardware_set": "HW-ACCESS-EXTERIOR",
+        "devices": {
+          "access_reader": "L7-SEC-READER-02",
+          "electrified_lock": "F7-STAIR-B-DOOR-01::LOCK",
+          "door_position_switch": "F7-STAIR-B-DOOR-01::DPS",
+          "request_to_exit": "F7-STAIR-B-DOOR-01::REX"
+        }
+      }
+    },
+    "unassigned_existing_readers": {
+      "F2": [
+        "F2-SEC-READER-01"
+      ]
+    },
+    "camera_coverage": {
+      "B1-LOCK-INNER-DOOR-01": "B1-SEC-CAM-05",
+      "B1-LOCK-OUTER-DOOR-01": "B1-SEC-CAM-06",
+      "F1-DOOR-SERVICE-WEST": "F1-SEC-CAM-03",
+      "F1-DOOR-STAIR-A-DISCHARGE": "F1-SEC-CAM-04",
+      "F1-DOOR-STAIR-B-DISCHARGE": "F1-SEC-CAM-05",
+      "F1-ENTRY-DOOR-INNER": "F1-SEC-CAM-06",
+      "F1-ENTRY-DOOR-OUTER": "F1-SEC-CAM-07",
+      "F2-STAIR-A-DOOR-01": "F2-SEC-CAM-03",
+      "F2-STAIR-B-DOOR-01": "F2-SEC-CAM-04",
+      "F3-INTERVIEW-A-DOOR-01": "F3-SEC-CAM-03",
+      "F3-INTERVIEW-B-DOOR-01": "F3-SEC-CAM-04",
+      "F3-STAIR-A-DOOR-01": "F3-SEC-CAM-05",
+      "F3-STAIR-B-DOOR-01": "F3-SEC-CAM-06",
+      "F4-EDIT-DOOR-01": "F4-SEC-CAM-03",
+      "F4-RECORDING-DOOR-01": "F4-SEC-CAM-04",
+      "F4-STAIR-A-DOOR-01": "F4-SEC-CAM-05",
+      "F4-STAIR-B-DOOR-01": "F4-SEC-CAM-06",
+      "F5-PUB-DOOR-01": "F5-SEC-CAM-03",
+      "F5-SOURCE-DOOR-01": "F5-SEC-CAM-04",
+      "F5-STAIR-A-DOOR-01": "F5-SEC-CAM-05",
+      "F5-STAIR-B-DOOR-01": "F5-SEC-CAM-06",
+      "F6-BRIEFING-DOOR-01": "F6-SEC-CAM-03",
+      "F6-STAIR-A-DOOR-01": "F6-SEC-CAM-04",
+      "F6-STAIR-B-DOOR-01": "F6-SEC-CAM-05",
+      "F6-STRATEGY-DOOR-01": "F6-SEC-CAM-06",
+      "F7-STAIR-A-DOOR-01": "L7-SEC-CAM-03",
+      "F7-STAIR-B-DOOR-01": "L7-SEC-CAM-04",
+      "B1-ELEVATOR-LOBBY": "B1-SEC-CAM-07",
+      "F1-ELEVATOR-LOBBY": "F1-SEC-CAM-08",
+      "F2-ELEVATOR-LOBBY": "F2-SEC-CAM-05",
+      "F3-ELEVATOR-LOBBY": "F3-SEC-CAM-07",
+      "F4-ELEVATOR-LOBBY": "F4-SEC-CAM-07",
+      "F5-ELEVATOR-LOBBY": "F5-SEC-CAM-07",
+      "F6-ELEVATOR-LOBBY": "F6-SEC-CAM-07"
+    },
+    "alarm_zones_used": {
+      "B1-SEC-ALARM-ZEX-01": 4,
+      "F1-SEC-ALARM-ZEX-01": 8,
+      "F1-SEC-ALARM-ZEX-02": 1,
+      "F2-SEC-ALARM-ZEX-01": 8,
+      "F3-SEC-ALARM-ZEX-01": 8,
+      "F4-SEC-ALARM-ZEX-01": 8,
+      "F5-SEC-ALARM-ZEX-01": 8,
+      "F6-SEC-ALARM-ZEX-01": 8
+    },
+    "staff_with_phones": [
+      "Hassan Raza",
+      "Dmitri Volkov",
+      "Emre Y\u0131ld\u0131z",
+      "Jonas Weber",
+      "Minh Tran",
+      "Grace Mbala",
+      "Miguel Santos",
+      "Valeria Soto",
+      "McCluster",
+      "Chioma Okeke",
+      "Sari Wulandari",
+      "Thandiwe Nkosi",
+      "Aya Shinoda",
+      "Arjun Mehta",
+      "Rafael Costa",
+      "Nusrat Rahman",
+      "Priya Srisawat",
+      "Maren Quill",
+      "Oksana Bondarenko",
+      "Leila Hosseini",
+      "Amira Hassan",
+      "Li Wei",
+      "Helen Clarke",
+      "Marc Dubois",
+      "Yonas Bekele"
+    ],
+    "asset_type_counts": {
+      "access_reader": 5,
+      "alarm_communicator": 1,
+      "alarm_keypad": 7,
+      "alarm_siren": 8,
+      "alarm_zone_expander": 8,
+      "analog_phone": 4,
+      "camera": 34,
+      "charging_cart": 8,
+      "data_jack": 55,
+      "docking_station": 1,
+      "door_position_switch": 27,
+      "electrified_lock": 14,
+      "glass_break_detector": 12,
+      "intrusion_panel": 1,
+      "ip_phone": 18,
+      "laptop": 4,
+      "motion_detector": 28,
+      "receptacle": 36,
+      "request_to_exit": 14,
+      "rescue_assistance_callbox": 6,
+      "rescue_assistance_master": 1,
+      "smartphone": 29,
+      "tablet": 32,
+      "usb_charger": 25,
+      "voice_gateway": 1
+    }
+  },
   "lab_scenarios_total": 51,
   "new_asset_type_counts": {
     "access_controller": 8,
-    "access_reader": 10,
+    "access_reader": 15,
     "access_switch": 8,
+    "alarm_communicator": 1,
+    "alarm_keypad": 7,
+    "alarm_siren": 8,
+    "alarm_zone_expander": 8,
+    "analog_phone": 4,
     "av_camera": 13,
     "av_controller": 7,
     "av_dsp": 7,
     "av_microphone": 26,
     "backup_appliance": 1,
     "bas_controller": 8,
-    "camera": 18,
+    "camera": 52,
     "carrier_cpe": 1,
     "carrier_handoff": 1,
     "carrier_handoff_reserved": 1,
+    "charging_cart": 8,
     "collapsed_core_switch": 2,
-    "data_jack": 190,
+    "data_jack": 245,
+    "docking_station": 1,
+    "door_position_switch": 27,
     "edge_router": 1,
     "electrical_panel": 14,
+    "electrified_lock": 14,
     "environment_sensor": 29,
     "fiber_panel": 7,
     "fire_alarm_control_panel": 1,
@@ -68,64 +424,83 @@
     "fire_detector": 28,
     "fire_notification": 14,
     "firewall": 2,
+    "glass_break_detector": 12,
     "intercom": 9,
-    "ip_phone": 16,
+    "intrusion_panel": 1,
+    "ip_phone": 34,
+    "laptop": 4,
     "logical_service": 15,
     "mfp": 7,
     "monitor": 62,
+    "motion_detector": 28,
     "nas_storage": 1,
     "network_display_decoder": 20,
     "patch_panel": 8,
     "pdu": 22,
     "rack_ups": 7,
-    "receptacle": 187,
+    "receptacle": 223,
+    "request_to_exit": 14,
+    "rescue_assistance_callbox": 6,
+    "rescue_assistance_master": 1,
+    "smartphone": 29,
     "speaker": 26,
     "ssid": 3,
+    "tablet": 32,
+    "usb_charger": 25,
     "virtualization_host": 3,
     "vlan": 13,
     "vms_nvr": 1,
+    "voice_gateway": 1,
     "wap_spare_jack": 15,
     "wireless_ap": 15,
     "workstation": 36
   },
   "cable_type_counts": {
     "10G-DAC": 20,
-    "120VAC-BRANCH": 187,
-    "208Y120V-FEEDER": 14,
-    "24VDC-CLASS2": 29,
+    "120VAC-BRANCH": 223,
+    "208Y120V-FEEDER": 16,
+    "24VDC-CLASS2": 48,
+    "ALARM-BUS-22-4": 16,
+    "ALARM-SIREN-18-2": 8,
+    "ALARM-ZONE-22-4": 40,
     "BACNET-MSTP-STP": 29,
-    "CAT6A-HORIZONTAL": 215,
-    "CAT6A-PATCH": 404,
+    "CAT6A-HORIZONTAL": 270,
+    "CAT6A-PATCH": 514,
     "CAT6A-WAP-SPARE": 15,
     "DISPLAYPORT": 62,
+    "DOOR-CONTACT-22-2": 41,
     "FIRE-ALARM-NAC": 14,
     "FIRE-ALARM-SLC": 28,
     "HDMI": 20,
-    "IEC-POWER": 54,
-    "NEMA5-15-POWER-CORD": 187,
+    "IEC-POWER": 55,
+    "LOCK-POWER-18-2": 14,
+    "NEMA5-15-POWER-CORD": 223,
     "OS2-SM-DUPLEX": 16,
-    "OSDP-RS485-STP": 10,
-    "SPEAKER-PAIR": 26
+    "OSDP-RS485-STP": 15,
+    "RESCUE-ASSIST-LISTED": 6,
+    "SPEAKER-PAIR": 26,
+    "USB-C-CHARGE": 65,
+    "VOICE-CAT3-2PR": 4
   },
   "pathway_family_counts": {
     "av_audio": 26,
-    "controls_security": 68,
+    "controls_security": 92,
     "life_safety": 42,
-    "local_equipment": 747,
-    "power_branch": 187,
-    "power_feeder": 14,
-    "telecommunications": 246
+    "local_equipment": 1088,
+    "power_branch": 223,
+    "power_feeder": 16,
+    "telecommunications": 301
   },
   "new_assets_by_level": {
-    "B1": 122,
+    "B1": 168,
     "BUILDING": 31,
-    "F1": 106,
-    "F2": 79,
-    "F3": 94,
-    "F4": 144,
-    "F5": 134,
-    "F6": 123,
-    "L7": 31
+    "F1": 179,
+    "F2": 118,
+    "F3": 149,
+    "F4": 191,
+    "F5": 186,
+    "F6": 173,
+    "L7": 48
   },
   "transient_client_profiles": [
     {
@@ -219,6 +594,9 @@
   ],
   "overlay_glb_bytes": 12432680,
   "overlay_glb_sha256": "797ec46913e749902a526d43e4a51e45b4bc0ad63ad78b732bb72f89e87f2f8f",
+  "census_glb": "docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-electronics-census-v2.glb",
+  "census_glb_bytes": 4221180,
+  "census_glb_sha256": "ea5bb67a3cd2093c657bb72f575961efc1d4596efec324b08b04005b9821c064",
   "checks_total": 86,
   "checks_passed": 86,
   "checks_failed": 0,
@@ -226,7 +604,7 @@
     {
       "name": "new asset IDs unique",
       "passed": true,
-      "detail": 864
+      "detail": 1243
     },
     {
       "name": "all physical connection endpoints exist",
@@ -241,25 +619,33 @@
         "120VAC-BRANCH",
         "208Y120V-FEEDER",
         "24VDC-CLASS2",
+        "ALARM-BUS-22-4",
+        "ALARM-SIREN-18-2",
+        "ALARM-ZONE-22-4",
         "BACNET-MSTP-STP",
         "CAT6A-HORIZONTAL",
         "CAT6A-PATCH",
         "CAT6A-WAP-SPARE",
         "DISPLAYPORT",
+        "DOOR-CONTACT-22-2",
         "FIRE-ALARM-NAC",
         "FIRE-ALARM-SLC",
         "HDMI",
         "IEC-POWER",
+        "LOCK-POWER-18-2",
         "NEMA5-15-POWER-CORD",
         "OS2-SM-DUPLEX",
         "OSDP-RS485-STP",
-        "SPEAKER-PAIR"
+        "RESCUE-ASSIST-LISTED",
+        "SPEAKER-PAIR",
+        "USB-C-CHARGE",
+        "VOICE-CAT3-2PR"
       ]
     },
     {
       "name": "all modeled physical connections have deterministic route geometry",
       "passed": true,
-      "detail": "1330/1330"
+      "detail": "1788/1788"
     },
     {
       "name": "all non-root physical connection endpoints resolve deterministic positions",
@@ -269,7 +655,7 @@
     {
       "name": "all modeled physical connections have endpoint port identifiers",
       "passed": true,
-      "detail": "1330/1330"
+      "detail": "1788/1788"
     },
     {
       "name": "all modeled routes expose pathway and length metadata",
@@ -324,7 +710,7 @@
     {
       "name": "every generated receptacle serves a physical load with power cord",
       "passed": true,
-      "detail": "187 outlets"
+      "detail": "223 outlets"
     },
     {
       "name": "floor panelboards receive riser feeders",
@@ -359,7 +745,7 @@
     {
       "name": "all security cameras use Step 4C component assemblies",
       "passed": true,
-      "detail": "18/18"
+      "detail": "52/52"
     },
     {
       "name": "camera assemblies expose functional components",
@@ -434,7 +820,7 @@
     {
       "name": "all Cat6A data jacks use Step 4C component assemblies",
       "passed": true,
-      "detail": "190/190"
+      "detail": "245/245"
     },
     {
       "name": "data jack assemblies expose faceplate, keystone, label, and rear termination",
@@ -444,7 +830,7 @@
     {
       "name": "all receptacles use Step 4C component assemblies",
       "passed": true,
-      "detail": "187/187"
+      "detail": "223/223"
     },
     {
       "name": "receptacle assemblies expose faceplate, duplex body, ground contacts, and rear branch termination",
@@ -494,7 +880,7 @@
     {
       "name": "all IP phones use Step 4C component assemblies",
       "passed": true,
-      "detail": "16/16"
+      "detail": "34/34"
     },
     {
       "name": "IP phone assemblies expose base, handset, keypad, display, status, LAN, and PC ports",
@@ -514,7 +900,7 @@
     {
       "name": "all access readers use Step 4C component assemblies",
       "passed": true,
-      "detail": "10/10"
+      "detail": "15/15"
     },
     {
       "name": "access reader assemblies expose faceplate, reader zone, status, beeper, OSDP terminal, and mount",

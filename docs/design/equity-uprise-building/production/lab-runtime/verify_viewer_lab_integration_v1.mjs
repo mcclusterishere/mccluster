@@ -74,7 +74,9 @@ for (const connection of datasets.connections.connections || []) {
 assert.equal(deviceArchetypes.status, "step4c-device-archetype-authority");
 assert.equal(deviceComponents.status, "step4c-device-components");
 const cameraRecords = (deviceComponents.devices || []).filter((record) => record.archetype === "camera");
-assert.equal(cameraRecords.length, 18, "Step 4C must publish all 18 modeled security-camera assemblies");
+const registryCameras = (datasets.registry.assets || []).filter((a) => a.classification?.asset_type === "camera").length;
+assert.ok(registryCameras >= 18, "the building keeps at least its 18 Step 4A security cameras");
+assert.equal(cameraRecords.length, registryCameras, "Step 4C must publish every modeled security-camera assembly (Step 4A fabric plus Step 4D coverage cameras)");
 for (const camera of cameraRecords) {
   const componentIds = new Set((camera.components || []).map((part) => part.component_id));
   for (const required of ["MOUNT_PLATE","BRACKET_ARM","HOUSING","LENS_BARREL","LENS_GLASS","IR_LED_RING","STATUS_LED","RJ45_POE_PORT","CABLE_ENTRY"]) {
@@ -265,8 +267,9 @@ for (const required of [
   assert.ok(viewer.includes(required), "canonical viewer lost required feature/Step 8 hook: " + required);
 }
 assert.ok(viewer.includes("/equity-uprise-preview/equity-uprise-electronics-fabric-v1.glb"));
+assert.ok(viewer.includes("/equity-uprise-preview/equity-uprise-electronics-census-v2.glb"), "viewer must load the Step 4D census layer beside the fabric");
 assert.equal(ELECTRONICS_TO_METERS, 0.3048, "electronics source units must convert feet to meters");
-assert.equal(ELECTRONICS_SPATIAL_BINDING_VERSION, "1.1.0");
+assert.equal(ELECTRONICS_SPATIAL_BINDING_VERSION, "1.2.0");
 for (const [id,level] of [
   ["B1-NET-CORE-SW-01-I001",0],
   ["F1-NET-WAP-01",1],
@@ -491,6 +494,7 @@ assert.ok(assessmentRuntime.includes("TextEncoder"), "portable SHA-256 implement
 const deploy = text("../../../../../.github/workflows/deploy-pages.yml");
 for (const required of [
   "equity-uprise-electronics-fabric-v1.glb",
+  "equity-uprise-electronics-census-v2.glb",
   "equity-uprise-electronics-spatial-bindings-v1.mjs",
   "equity-uprise-viewer-lab-integration.mjs",
   "difficulty-progression-policy-v1.json",

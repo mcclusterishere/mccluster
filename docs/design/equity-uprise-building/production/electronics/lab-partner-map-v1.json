@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.0.0",
+  "status": "step4d-lab-partner-map-design-intent",
+  "not_for_construction": true,
+  "approved": "owner 2026-11-28: eight technology labs, one workstation partner per level (already placed), several partners per level from other sectors, chipmakers as a building-wide platform layer",
+  "levels": [
+    {
+      "level": "B1",
+      "theme": "Data centre and networking lab (MDF, server lab, crew hub)",
+      "floor_program": "Technical Operations + Infrastructure",
+      "workstation_partner_candidate": {
+        "model_id": "lenovo-thinkstation-px",
+        "source": "manufacturer-model-references-v1.json (proposed exterior; unconfirmed)"
+      },
+      "sector_partner_slots": [
+        {
+          "archetype": "virtualization_host",
+          "candidates_from": "device-variant-registry-v1.json#/variants/virtualization_host"
+        },
+        {
+          "archetype": "access_switch",
+          "candidates_from": "device-variant-registry-v1.json#/variants/access_switch"
+        },
+        {
+          "archetype": "collapsed_core_switch",
+          "candidates_from": "device-variant-registry-v1.json#/variants/collapsed_core_switch"
+        },
+        {
+          "archetype": "firewall",
+          "candidates_from": "device-variant-registry-v1.json#/variants/firewall"
+        },
+        {
+          "archetype": "nas_storage",
+          "candidates_from": "device-variant-registry-v1.json#/variants/nas_storage"
+        },
+        {
+          "archetype": "rack_ups",
+          "candidates_from": "device-variant-registry-v1.json#/variants/rack_ups"
+        },
+        {
+          "archetype": "voice_gateway",
+          "candidates_from": "device-variant-registry-v1.json#/variants/voice_gateway"
+        },
+        {
+          "archetype": "intrusion_panel",
+          "candidates_from": "device-variant-registry-v1.json#/variants/intrusion_panel"
+        }
+      ],
+      "try_it_mode": {
+        "now": "simulation from published specifications, labelled as a simulation; no invented benchmark figures",
+        "after_hardware_arrives": "real unit racked in the building, streamed to the visitor's phone, isolated and wiped between sessions, benchmarks measured by us"
+      },
+      "status": "candidates only"
+    },
+    {
+      "level": "F1",
+      "theme": "Device intake, repair and security lab (A+ phone and laptop bench)",
+      "floor_program": "Arrival + Intake + Access",
+      "workstation_partner_candidate": {
+        "model_id": "dell-pro-precision-9-t6-pw9t6260",
+        "source": "manufacturer-model-references-v1.json (proposed exterior; unconfirmed)"
+      },
+      "sector_partner_slots": [
+        {
+          "archetype": "smartphone",
+          "candidates_from": "device-variant-registry-v1.json#/variants/smartphone"
+        },
+        {
+          "archetype": "laptop",
+          "candidates_from": "device-variant-registry-v1.json#/variants/laptop"
+        },
+        {
+          "archetype": "docking_station",
+          "candidates_from": "device-variant-registry-v1.json#/variants/docking_station"
+        },
+        {
+          "archetype": "access_reader",
+          "candidates_from": "device-variant-registry-v1.json#/variants/access_reader"
+        },
+        {
+          "archetype": "electrified_lock",
+          "candidates_from": "device-variant-registry-v1.json#/variants/electrified_lock"
+        },
+        {
+          "archetype": "mfp",
+          "candidates_from": "device-variant-registry-v1.json#/variants/mfp"
+        },
+        {
+          "archetype": "camera",
+          "candidates_from": "device-variant-registry-v1.json#/variants/camera"
+        }
+      ],
+      "try_it_mode": {
+        "now": "simulation from published specifications, labelled as a simulation; no invented benchmark figures",
+        "after_hardware_arrives": "real unit racked in the building, streamed to the visitor's phone, isolated and wiped between sessions, benchmarks measured by us"
+      },
+      "status": "candidates only"
+    },
+    {
+      "level": "F2",
+      "theme": "Collaboration, AV and displays lab",
+      "floor_program": "Public Forum + Cohort Community",
+      "workstation_partner_candidate": {
+        "model_id": "framework-desktop-ryzen-ai-max-plus-pro-495-192gb",
+        "source": "manufacturer-model-references-v1.json (proposed exterior; unconfirmed)"
+      },
+      "sector_partner_slots": [
+        {
+          "archetype": "display_surface",
+          "candidates_from": "device-variant-registry-v1.json#/variants/display_surface"
+        },
+        {
+          "archetype": "av_camera",
+          "candidates_from": "device-variant-registry-v1.json#/variants/av_camera"
+        },
+        {
+          "archetype": "av_microphone",
+          "candidates_from": "device-variant-registry-v1.json#/variants/av_microphone"
+        },
+        {
+          "archetype": "av_dsp",
+          "candidates_from": "device-variant-registry-v1.json#/variants/av_dsp"
+        },
+        {
+          "archetype": "network_display_decoder",
+          "candidates_from": "device-variant-registry-v1.json#/variants/network_display_decoder"
+        },
+        {
+          "archetype": "speaker",
+          "candidates_from": "device-variant-registry-v1.json#/variants/speaker"
+        }
+      ],
+      "try_it_mode": {
+        "now": "simulation from published specifications, labelled as a simulation; no invented benchmark figures",
+        "after_hardware_arrives": "real unit racked in the building, streamed to the visitor's phone, isolated and wiped between sessions, benchmarks measured by us"
+      },
+      "status": "candidates only"
+    },
+    {
+      "level": "F3",
+      "theme": "Field tech, Linux and open hardware lab",
+      "floor_program": "Fellowship + Field Operations",
+      "workstation_partner_candidate": {
+        "model_id": "system76-thelio-major-r5-n4",
+        "source": "manufacturer-model-references-v1.json (proposed exterior; unconfirmed)"
+      },
+      "sector_partner_slots": [
+        {
+          "archetype": "laptop",
+          "candidates_from": "device-variant-registry-v1.json#/variants/laptop"
+        },
+        {
+          "archetype": "smartphone",
+          "candidates_from": "device-variant-registry-v1.json#/variants/smartphone"
+        },
+        {
+          "archetype": "environment_sensor",
+          "candidates_from": "device-variant-registry-v1.json#/variants/environment_sensor"
+        },
+        {
+          "archetype": "wireless_ap",
+          "candidates_from": "device-variant-registry-v1.json#/variants/wireless_ap"
+        },
+        {
+          "archetype": "ip_phone",
+          "candidates_from": "device-variant-registry-v1.json#/variants/ip_phone"
+        }
+      ],
+      "try_it_mode": {
+        "now": "simulation from published specifications, labelled as a simulation; no invented benchmark figures",
+        "after_hardware_arrives": "real unit racked in the building, streamed to the visitor's phone, isolated and wiped between sessions, benchmarks measured by us"
+      },
+      "status": "candidates only"
+    },
+    {
+      "level": "F4",
+      "theme": "Creator and media production lab",
+      "floor_program": "Media + Culture",
+      "workstation_partner_candidate": {
+        "model_id": "apple-mac-studio-m5-ultra",
+        "source": "manufacturer-model-references-v1.json (proposed exterior; unconfirmed)"
+      },
+      "sector_partner_slots": [
+        {
+          "archetype": "workstation",
+          "candidates_from": "device-variant-registry-v1.json#/variants/workstation"
+        },
+        {
+          "archetype": "monitor",
+          "candidates_from": "device-variant-registry-v1.json#/variants/monitor"
+        },
+        {
+          "archetype": "av_camera",
+          "candidates_from": "device-variant-registry-v1.json#/variants/av_camera"
+        },
+        {
+          "archetype": "av_microphone",
+          "candidates_from": "device-variant-registry-v1.json#/variants/av_microphone"
+        },
+        {
+          "archetype": "nas_storage",
+          "candidates_from": "device-variant-registry-v1.json#/variants/nas_storage"
+        }
+      ],
+      "try_it_mode": {
+        "now": "simulation from published specifications, labelled as a simulation; no invented benchmark figures",
+        "after_hardware_arrives": "real unit racked in the building, streamed to the visitor's phone, isolated and wiped between sessions, benchmarks measured by us"
+      },
+      "status": "candidates only"
+    },
+    {
+      "level": "F5",
+      "theme": "Data, research and AI compute lab",
+      "floor_program": "Policy + Proof",
+      "workstation_partner_candidate": {
+        "model_id": "hp-z8-fury-g6i-standard-panel",
+        "source": "manufacturer-model-references-v1.json (proposed exterior; unconfirmed)"
+      },
+      "sector_partner_slots": [
+        {
+          "archetype": "workstation",
+          "candidates_from": "device-variant-registry-v1.json#/variants/workstation"
+        },
+        {
+          "archetype": "monitor",
+          "candidates_from": "device-variant-registry-v1.json#/variants/monitor"
+        },
+        {
+          "archetype": "nas_storage",
+          "candidates_from": "device-variant-registry-v1.json#/variants/nas_storage"
+        },
+        {
+          "archetype": "backup_appliance",
+          "candidates_from": "device-variant-registry-v1.json#/variants/backup_appliance"
+        },
+        {
+          "archetype": "firewall",
+          "candidates_from": "device-variant-registry-v1.json#/variants/firewall"
+        }
+      ],
+      "try_it_mode": {
+        "now": "simulation from published specifications, labelled as a simulation; no invented benchmark figures",
+        "after_hardware_arrives": "real unit racked in the building, streamed to the visitor's phone, isolated and wiped between sessions, benchmarks measured by us"
+      },
+      "status": "candidates only"
+    },
+    {
+      "level": "F6",
+      "theme": "Command centre and AI workstation lab",
+      "floor_program": "Executive Command",
+      "workstation_partner_candidate": {
+        "model_id": "asus-expertcenter-pro-et900n-g3",
+        "source": "manufacturer-model-references-v1.json (proposed exterior; unconfirmed)"
+      },
+      "sector_partner_slots": [
+        {
+          "archetype": "workstation",
+          "candidates_from": "device-variant-registry-v1.json#/variants/workstation"
+        },
+        {
+          "archetype": "display_surface",
+          "candidates_from": "device-variant-registry-v1.json#/variants/display_surface"
+        },
+        {
+          "archetype": "av_camera",
+          "candidates_from": "device-variant-registry-v1.json#/variants/av_camera"
+        },
+        {
+          "archetype": "av_controller",
+          "candidates_from": "device-variant-registry-v1.json#/variants/av_controller"
+        },
+        {
+          "archetype": "network_display_decoder",
+          "candidates_from": "device-variant-registry-v1.json#/variants/network_display_decoder"
+        }
+      ],
+      "try_it_mode": {
+        "now": "simulation from published specifications, labelled as a simulation; no invented benchmark figures",
+        "after_hardware_arrives": "real unit racked in the building, streamed to the visitor's phone, isolated and wiped between sessions, benchmarks measured by us"
+      },
+      "status": "candidates only"
+    },
+    {
+      "level": "L7",
+      "theme": "Mobility and connectivity lab (roof)",
+      "floor_program": "Roof + Mobility",
+      "workstation_partner_candidate": {
+        "model_id": "asus-proart-p16-h7606wx-rtx5090-closed",
+        "source": "manufacturer-model-references-v1.json (proposed exterior; unconfirmed)"
+      },
+      "sector_partner_slots": [
+        {
+          "archetype": "wireless_ap",
+          "candidates_from": "device-variant-registry-v1.json#/variants/wireless_ap"
+        },
+        {
+          "archetype": "camera",
+          "candidates_from": "device-variant-registry-v1.json#/variants/camera"
+        },
+        {
+          "archetype": "environment_sensor",
+          "candidates_from": "device-variant-registry-v1.json#/variants/environment_sensor"
+        },
+        {
+          "archetype": "smartphone",
+          "candidates_from": "device-variant-registry-v1.json#/variants/smartphone"
+        },
+        {
+          "archetype": "tablet",
+          "candidates_from": "device-variant-registry-v1.json#/variants/tablet"
+        }
+      ],
+      "try_it_mode": {
+        "now": "simulation from published specifications, labelled as a simulation; no invented benchmark figures",
+        "after_hardware_arrives": "real unit racked in the building, streamed to the visitor's phone, isolated and wiped between sessions, benchmarks measured by us"
+      },
+      "status": "candidates only"
+    }
+  ],
+  "platform_layer": "device-variant-registry-v1.json#/chip_platform_layer",
+  "commerce": {
+    "status": "not built",
+    "rules": [
+      "purchase and affiliate links are clearly disclosed on every partner surface (endorsement and affiliate disclosure)",
+      "loaned or donated hardware is disclosed",
+      "attribution and funds run through the McCluster platform (Worker mccluster + Supabase), owned by McCluster Corp; no second backend"
+    ]
+  },
+  "brand_mark_policy": "device-variant-registry-v1.json#/brand_mark_policy"
+}

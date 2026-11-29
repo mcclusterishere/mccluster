@@ -1,4 +1,4 @@
-export const ELECTRONICS_SPATIAL_BINDING_VERSION = "1.1.0";
+export const ELECTRONICS_SPATIAL_BINDING_VERSION = "1.2.0";
 export const ELECTRONICS_SOURCE_UNITS = "feet";
 export const ELECTRONICS_TO_METERS = 0.3048;
 
@@ -86,6 +86,10 @@ function classOf(id){
   if(/FIRE-(?:DET|STROBE)/.test(id)) return "fire";
   if(/NET-WAP|BAS-ENV/.test(id)) return "ceiling";
   if(/SEC-(?:CAM|READER|INTERCOM)/.test(id)) return "security";
+  // Step 4D census (device-census-v2.json): door hardware, intrusion, rescue assistance, voice, mobile
+  if(/SEC-ALARM-(?:PANEL|COMM|ZEX)|VOICE-FXS-GW/.test(id)) return "support";
+  if(/SEC-ALARM-|::(?:LOCK|DPS|REX)(?:$|::)|LS-RESCUE-/.test(id)) return "security";
+  if(/VOICE-(?:DESK|ANALOG|ELEV)|MOBILE-|APLUS-/.test(id)) return "work";
   if(/AV-(?:CAM|MIC|SPKR)|::AV-DECODER/.test(id)) return "av";
   if(/USER-(?:WS|MON)|VOICE-PHONE|PRINT-MFP/.test(id)) return "work";
   if(/(?:NET-(?:ACCESS-SW|PATCH-PANEL|FIBER-PANEL|EDGE-RTR|CORE-SW|FW)|ICT-|ELEC-PANEL|BAS-CTRL|SEC-ACCESS-CTRL|AV-(?:CTRL|DSP)|WAN-|SRV-|SEC-NVR)/.test(id)) return "support";

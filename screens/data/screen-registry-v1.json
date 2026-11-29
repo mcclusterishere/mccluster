@@ -521,6 +521,24 @@
           "target_selectors": [
             "B1-SEC-CAM-04"
           ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "B1-SEC-CAM-05"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "B1-SEC-CAM-06"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "B1-SEC-CAM-07"
+          ]
         }
       ]
     },
@@ -538,6 +556,42 @@
           "fault_id": "poe_disabled",
           "target_selectors": [
             "F1-SEC-CAM-02"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F1-SEC-CAM-03"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F1-SEC-CAM-04"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F1-SEC-CAM-05"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F1-SEC-CAM-06"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F1-SEC-CAM-07"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F1-SEC-CAM-08"
           ]
         }
       ]
@@ -557,6 +611,24 @@
           "target_selectors": [
             "F2-SEC-CAM-02"
           ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F2-SEC-CAM-03"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F2-SEC-CAM-04"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F2-SEC-CAM-05"
+          ]
         }
       ]
     },
@@ -574,6 +646,36 @@
           "fault_id": "poe_disabled",
           "target_selectors": [
             "F3-SEC-CAM-02"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F3-SEC-CAM-03"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F3-SEC-CAM-04"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F3-SEC-CAM-05"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F3-SEC-CAM-06"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F3-SEC-CAM-07"
           ]
         }
       ]
@@ -593,6 +695,36 @@
           "target_selectors": [
             "F4-SEC-CAM-02"
           ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F4-SEC-CAM-03"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F4-SEC-CAM-04"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F4-SEC-CAM-05"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F4-SEC-CAM-06"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F4-SEC-CAM-07"
+          ]
         }
       ]
     },
@@ -610,6 +742,36 @@
           "fault_id": "poe_disabled",
           "target_selectors": [
             "F5-SEC-CAM-02"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F5-SEC-CAM-03"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F5-SEC-CAM-04"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F5-SEC-CAM-05"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F5-SEC-CAM-06"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F5-SEC-CAM-07"
           ]
         }
       ]
@@ -629,6 +791,36 @@
           "target_selectors": [
             "F6-SEC-CAM-02"
           ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F6-SEC-CAM-03"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F6-SEC-CAM-04"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F6-SEC-CAM-05"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F6-SEC-CAM-06"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "F6-SEC-CAM-07"
+          ]
         }
       ]
     },
@@ -646,6 +838,18 @@
           "fault_id": "poe_disabled",
           "target_selectors": [
             "L7-SEC-CAM-02"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "L7-SEC-CAM-03"
+          ]
+        },
+        {
+          "fault_id": "poe_disabled",
+          "target_selectors": [
+            "L7-SEC-CAM-04"
           ]
         }
       ]

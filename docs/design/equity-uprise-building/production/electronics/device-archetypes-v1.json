@@ -3285,6 +3285,621 @@
         "inspect_display_state"
       ],
       "october_demo_required": true
+    },
+    "electrified_lock": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "wireless_security",
+      "display_name": "Electrified Lock / Strike",
+      "expected_components": [
+        "LOCK_BODY",
+        "STRIKE_OR_TRIM",
+        "SOLENOID",
+        "LATCH_MONITOR",
+        "WIRE_HARNESS"
+      ],
+      "expected_ports": [
+        "LOCK_POWER_IN"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "inspect_lock_state",
+        "trace_lock_power",
+        "test_fail_mode"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "door_position_switch": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "wireless_security",
+      "display_name": "Door Position Switch",
+      "expected_components": [
+        "SWITCH_BODY",
+        "MAGNET",
+        "WIRE_LEADS"
+      ],
+      "expected_ports": [
+        "CONTACT_LOOP"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "inspect_door_state",
+        "trace_input_loop",
+        "test_forced_and_held"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "request_to_exit": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "wireless_security",
+      "display_name": "Request-to-Exit Sensor",
+      "expected_components": [
+        "PIR_HOUSING",
+        "LENS",
+        "RELAY",
+        "WIRE_TERMINALS"
+      ],
+      "expected_ports": [
+        "CONTACT_OUT",
+        "POWER_IN"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "inspect_rex_state",
+        "trace_input_loop",
+        "trace_power"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "intrusion_panel": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "wireless_security",
+      "display_name": "Intrusion Alarm Control Panel",
+      "expected_components": [
+        "ENCLOSURE",
+        "MAIN_BOARD",
+        "STANDBY_BATTERY",
+        "TRANSFORMER_OR_PSU",
+        "BUS_TERMINALS",
+        "ETHERNET_MODULE",
+        "TAMPER_SWITCH"
+      ],
+      "expected_ports": [
+        "AC_IN",
+        "KEYPAD_BUS",
+        "ETHERNET",
+        "BELL_OUT"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "inspect_partitions_and_zones",
+        "arm_disarm_sandbox",
+        "trace_bus",
+        "trace_network",
+        "inspect_event_log"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "alarm_communicator": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "wireless_security",
+      "display_name": "Alarm Cellular Communicator",
+      "expected_components": [
+        "ENCLOSURE",
+        "CELL_RADIO",
+        "ANTENNA",
+        "BUS_TERMINALS"
+      ],
+      "expected_ports": [
+        "KEYPAD_BUS",
+        "CELLULAR_RF"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "inspect_signal_path",
+        "test_dual_path_reporting"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "alarm_zone_expander": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "wireless_security",
+      "display_name": "Intrusion Zone Expander",
+      "expected_components": [
+        "ENCLOSURE",
+        "ZONE_TERMINALS",
+        "BUS_TERMINALS",
+        "AUX_POWER",
+        "BELL_OUTPUT"
+      ],
+      "expected_ports": [
+        "KEYPAD_BUS",
+        "ZONE_INPUTS",
+        "BELL_OUT"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "inspect_zone_states",
+        "trace_zone_loops",
+        "measure_eol_resistance_sandbox"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "alarm_keypad": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "wireless_security",
+      "display_name": "Intrusion Alarm Keypad",
+      "expected_components": [
+        "HOUSING",
+        "DISPLAY",
+        "KEYS",
+        "PROXIMITY_READER",
+        "BUS_TERMINALS"
+      ],
+      "expected_ports": [
+        "KEYPAD_BUS"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "arm_disarm_sandbox",
+        "inspect_trouble_conditions"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "motion_detector": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "wireless_security",
+      "display_name": "Motion Detector (PIR / dual-tech)",
+      "expected_components": [
+        "HOUSING",
+        "LENS",
+        "SENSOR",
+        "TAMPER_SWITCH",
+        "TERMINALS"
+      ],
+      "expected_ports": [
+        "ZONE_LOOP_AND_AUX"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "walk_test_sandbox",
+        "inspect_coverage",
+        "trace_zone_loop"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "glass_break_detector": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "wireless_security",
+      "display_name": "Glass-Break Detector",
+      "expected_components": [
+        "HOUSING",
+        "MICROPHONE",
+        "LED",
+        "TERMINALS"
+      ],
+      "expected_ports": [
+        "ZONE_LOOP_AND_AUX"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "test_with_simulator_sandbox",
+        "trace_zone_loop"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "alarm_siren": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "wireless_security",
+      "display_name": "Siren / Strobe",
+      "expected_components": [
+        "HOUSING",
+        "SOUNDER",
+        "STROBE",
+        "TERMINALS"
+      ],
+      "expected_ports": [
+        "BELL_IN"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "test_output_sandbox",
+        "trace_bell_circuit"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "voice_gateway": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "network_compute",
+      "display_name": "Analog Voice Gateway (FXS)",
+      "expected_components": [
+        "RACK_CHASSIS",
+        "FXS_PORTS",
+        "ETHERNET_PORT",
+        "POWER_INPUT",
+        "STATUS_LEDS"
+      ],
+      "expected_ports": [
+        "FXS_PORTS",
+        "ETHERNET",
+        "AC_IN"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "inspect_line_state",
+        "trace_analog_lines",
+        "inspect_sip_registration_sandbox"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "analog_phone": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "user_endpoints",
+      "display_name": "Analog Telephone",
+      "expected_components": [
+        "BASE",
+        "HANDSET",
+        "KEYPAD",
+        "RJ11_LINE"
+      ],
+      "expected_ports": [
+        "RJ11_LINE"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "inspect_line_state",
+        "trace_analog_line",
+        "place_test_call_sandbox"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "rescue_assistance_master": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "building_ot_life_safety",
+      "display_name": "Rescue Assistance Master Station",
+      "expected_components": [
+        "HOUSING",
+        "HANDSET_OR_SPEAKER",
+        "STATION_INDICATORS",
+        "TERMINALS"
+      ],
+      "expected_ports": [
+        "STATION_LINES",
+        "AC_IN"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "inspect_call_states",
+        "trace_station_lines"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "rescue_assistance_callbox": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "building_ot_life_safety",
+      "display_name": "Area of Rescue Assistance Call Box",
+      "expected_components": [
+        "HOUSING",
+        "CALL_BUTTON",
+        "SPEAKER_MIC",
+        "SIGNAGE_PLATE",
+        "TERMINALS"
+      ],
+      "expected_ports": [
+        "STATION_LINE"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "place_test_call_sandbox",
+        "trace_station_line"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "smartphone": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "user_endpoints",
+      "display_name": "Smartphone",
+      "expected_components": [
+        "CHASSIS",
+        "DISPLAY",
+        "BATTERY",
+        "USB_C_PORT",
+        "CAMERAS",
+        "SIM_TRAY",
+        "BUTTONS",
+        "RADIOS"
+      ],
+      "expected_ports": [
+        "USB_C",
+        "WIFI_RF",
+        "CELLULAR_RF"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "inspect_device_state",
+        "trace_wireless_association",
+        "inspect_battery_health",
+        "open_device_interface"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "tablet": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "user_endpoints",
+      "display_name": "Tablet",
+      "expected_components": [
+        "CHASSIS",
+        "DISPLAY",
+        "BATTERY",
+        "USB_C_PORT",
+        "CAMERAS",
+        "BUTTONS",
+        "RADIOS"
+      ],
+      "expected_ports": [
+        "USB_C",
+        "WIFI_RF"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "inspect_device_state",
+        "trace_wireless_association",
+        "inspect_battery_health",
+        "open_device_interface"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "laptop": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "user_endpoints",
+      "display_name": "Laptop",
+      "expected_components": [
+        "CHASSIS",
+        "DISPLAY",
+        "KEYBOARD",
+        "TOUCHPAD",
+        "BATTERY",
+        "MEMORY",
+        "STORAGE",
+        "WIRELESS_CARD",
+        "USB_C_PORTS"
+      ],
+      "expected_ports": [
+        "USB_C",
+        "WIFI_RF"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "inspect_device_state",
+        "open_service_panel_sandbox",
+        "replace_component_sandbox",
+        "trace_wireless_association"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "usb_charger": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "physical_terminations",
+      "display_name": "USB-C Charger",
+      "expected_components": [
+        "HOUSING",
+        "AC_PRONGS",
+        "USB_C_PORT"
+      ],
+      "expected_ports": [
+        "AC_IN",
+        "USB_C"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "inspect_power_delivery",
+        "trace_power"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "charging_cart": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "physical_terminations",
+      "display_name": "Device Charging Cart",
+      "expected_components": [
+        "CABINET",
+        "CHARGING_BAYS",
+        "POWER_SUPPLY",
+        "CORD"
+      ],
+      "expected_ports": [
+        "AC_IN",
+        "USB_C_BAYS"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "inspect_charging_states",
+        "trace_power"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
+    },
+    "docking_station": {
+      "maturity": "placeholder",
+      "minimum_ci_maturity": "placeholder",
+      "target_maturity": "lab_complete",
+      "family": "user_endpoints",
+      "display_name": "USB-C / Thunderbolt Dock",
+      "expected_components": [
+        "HOUSING",
+        "USB_C_UPSTREAM",
+        "DOWNSTREAM_PORTS",
+        "ETHERNET_PORT",
+        "POWER_INPUT"
+      ],
+      "expected_ports": [
+        "USB_C",
+        "ETHERNET",
+        "AC_IN"
+      ],
+      "expected_state_behaviors": [
+        "normal",
+        "degraded",
+        "faulted",
+        "unavailable"
+      ],
+      "expected_interactions": [
+        "inspect_link_and_power",
+        "trace_network",
+        "trace_power"
+      ],
+      "october_demo_required": false,
+      "step4d_census": true
     }
   },
   "coverage_contract": {

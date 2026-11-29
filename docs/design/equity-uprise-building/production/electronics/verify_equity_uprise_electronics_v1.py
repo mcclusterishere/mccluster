@@ -11,6 +11,7 @@ CONN=HERE/"generated/equity-uprise-electronics-connections-v1.json"
 LABS=HERE/"generated/equity-uprise-it-lab-catalog-v1.json"
 REP=HERE/"generated/equity-uprise-electronics-step4a-report.json"  # compatibility path; report status is Step 4B
 GLB=HERE/"generated/equity-uprise-electronics-fabric-v1.glb"
+CENSUS_GLB=HERE/"generated/equity-uprise-electronics-census-v2.glb"
 DEV=HERE/"generated/equity-uprise-device-components-v1.json"
 ARCH=HERE/"device-archetypes-v1.json"
 POL=HERE/"electronics-population-policy-v1.json"
@@ -24,16 +25,20 @@ if rep.get("status")!="step4b-physical-installation-fabric" or rep.get("passed")
 if m.get("status")!="step4b-physical-installation-fabric":fail("manifest is not Step 4B")
 if c.get("status")!="step4b-physical-installation-connections":fail("connection graph is not Step 4B")
 if not GLB.exists() or GLB.stat().st_size!=rep.get("overlay_glb_bytes"):fail("overlay GLB missing/stale")
+if not CENSUS_GLB.exists() or CENSUS_GLB.stat().st_size!=rep.get("census_glb_bytes"):fail("Step 4D census GLB missing/stale")
+for _g in (GLB,CENSUS_GLB):
+    if 4*((_g.stat().st_size+2)//3) > 16*1024*1024-200_000: fail(f"{_g.name} exceeds the 16 MiB base64 publishing ceiling")
 if dev.get("status")!="step4c-device-components":fail("device component catalog is not Step 4C")
 if arch.get("status")!="step4c-device-archetype-authority":fail("device archetype authority is not Step 4C")
 if m.get("device_component_catalog")!="docs/design/equity-uprise-building/production/electronics/generated/equity-uprise-device-components-v1.json":fail("manifest missing Step 4C device catalog authority")
 if m.get("device_archetype_authority")!="docs/design/equity-uprise-building/production/electronics/device-archetypes-v1.json":fail("manifest missing Step 4C archetype authority")
 
 assets={a["asset_id"]:a for a in r["assets"]}
+FABRIC_SOURCES={"electronics_step4a_policy","electronics_step4d_census"}
 conns=c.get("connections",[])
 if len(conns)!=rep.get("physical_connections_total"):fail("connection count mismatch")
 if any(x["from_asset_id"] not in assets or x["to_asset_id"] not in assets for x in conns):fail("connection endpoint missing")
-if not set(x["cable_type"] for x in conns).issubset(p["cable_types"]):fail("unknown cable type")
+if not set(x["cable_type"] for x in conns).issubset(m["cable_type_catalog"]):fail("unknown cable type")
 if any(a["security"].get("live_control_allowed") for a in assets.values()):fail("LIVE control enabled")
 
 # Physical plant must be traceable rather than an abstract graph.
@@ -91,12 +96,12 @@ for a in switches:
 for x in conns:
     if x["cable_type"]=="120VAC-BRANCH" and assets[x["to_asset_id"]]["classification"].get("asset_type") not in {"receptacle","electrical_panel"}:
         fail(f"{x['connection_id']} bypasses outlet/panel termination")
-outlets=[a for a in assets.values() if a["classification"].get("asset_type")=="receptacle" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
+outlets=[a for a in assets.values() if a["classification"].get("asset_type")=="receptacle" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
 for a in outlets:
     if not any(x["from_asset_id"]==a["asset_id"] and x["cable_type"]=="NEMA5-15-POWER-CORD" for x in conns):
         fail(f"{a['asset_id']} does not serve a plug-connected load")
 
-panels=[a for a in assets.values() if a["classification"].get("asset_type")=="electrical_panel" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
+panels=[a for a in assets.values() if a["classification"].get("asset_type")=="electrical_panel" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
 if len(panels)<14:fail("expected normal/emergency panelboards for B1-F6")
 for a in panels:
     if not any(x["to_asset_id"]==a["asset_id"] and x["cable_type"]=="208Y120V-FEEDER" for x in conns):
@@ -119,7 +124,7 @@ for a in assets.values():
 
 component_records=dev.get("devices",[])
 camera_records=[x for x in component_records if x.get("archetype")=="camera"]
-modeled_cameras=[a for a in assets.values() if a["classification"].get("asset_type")=="camera" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
+modeled_cameras=[a for a in assets.values() if a["classification"].get("asset_type")=="camera" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
 if len(camera_records)!=len(modeled_cameras):fail(f"Step 4C camera coverage mismatch {len(camera_records)}/{len(modeled_cameras)}")
 required_camera_parts={"MOUNT_PLATE","BRACKET_ARM","HOUSING","LENS_BARREL","LENS_GLASS","IR_LED_RING","STATUS_LED","RJ45_POE_PORT","CABLE_ENTRY"}
 for record in camera_records:
@@ -133,8 +138,8 @@ for record in camera_records:
         fail(f"{record.get('asset_id')} missing visible state rules")
 access_switch_records=[x for x in component_records if x.get("archetype")=="access_switch"]
 patch_panel_records=[x for x in component_records if x.get("archetype")=="patch_panel"]
-modeled_access_switches=[a for a in assets.values() if a["classification"].get("asset_type")=="access_switch" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_patch_panels=[a for a in assets.values() if a["classification"].get("asset_type")=="patch_panel" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
+modeled_access_switches=[a for a in assets.values() if a["classification"].get("asset_type")=="access_switch" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_patch_panels=[a for a in assets.values() if a["classification"].get("asset_type")=="patch_panel" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
 
 if len(access_switch_records)!=len(modeled_access_switches):fail(f"Step 4C access-switch coverage mismatch {len(access_switch_records)}/{len(modeled_access_switches)}")
 required_switch_parts={"RACK_CHASSIS","RJ45_PORT_BANK","UPLINK_CAGES","POWER_INPUT","FAN_BANK","STATUS_LEDS","PORT_LABELS"}
@@ -162,9 +167,9 @@ if rep.get("step4c_componentized_patch_panel_total")!=len(patch_panel_records):f
 rack_ups_records=[x for x in component_records if x.get("archetype")=="rack_ups"]
 pdu_records=[x for x in component_records if x.get("archetype")=="pdu"]
 fiber_panel_records=[x for x in component_records if x.get("archetype")=="fiber_panel"]
-modeled_rack_ups=[a for a in assets.values() if a["classification"].get("asset_type")=="rack_ups" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_pdus=[a for a in assets.values() if a["classification"].get("asset_type")=="pdu" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_fiber_panels=[a for a in assets.values() if a["classification"].get("asset_type")=="fiber_panel" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
+modeled_rack_ups=[a for a in assets.values() if a["classification"].get("asset_type")=="rack_ups" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_pdus=[a for a in assets.values() if a["classification"].get("asset_type")=="pdu" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_fiber_panels=[a for a in assets.values() if a["classification"].get("asset_type")=="fiber_panel" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
 
 if len(rack_ups_records)!=len(modeled_rack_ups):fail(f"Step 4C rack-UPS coverage mismatch {len(rack_ups_records)}/{len(modeled_rack_ups)}")
 required_ups_parts={"RACK_CHASSIS","DISPLAY","BATTERY_MODULE","AC_INPUT","OUTPUT_BANK","STATUS_LEDS"}
@@ -197,9 +202,9 @@ if rep.get("step4c_componentized_fiber_panel_total")!=len(fiber_panel_records):f
 data_jack_records=[x for x in component_records if x.get("archetype")=="data_jack"]
 receptacle_records=[x for x in component_records if x.get("archetype")=="receptacle"]
 wap_spare_jack_records=[x for x in component_records if x.get("archetype")=="wap_spare_jack"]
-modeled_data_jacks=[a for a in assets.values() if a["classification"].get("asset_type")=="data_jack" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_receptacles=[a for a in assets.values() if a["classification"].get("asset_type")=="receptacle" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_wap_spare_jacks=[a for a in assets.values() if a["classification"].get("asset_type")=="wap_spare_jack" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
+modeled_data_jacks=[a for a in assets.values() if a["classification"].get("asset_type")=="data_jack" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_receptacles=[a for a in assets.values() if a["classification"].get("asset_type")=="receptacle" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_wap_spare_jacks=[a for a in assets.values() if a["classification"].get("asset_type")=="wap_spare_jack" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
 
 if len(data_jack_records)!=len(modeled_data_jacks):fail(f"Step 4C data-jack coverage mismatch {len(data_jack_records)}/{len(modeled_data_jacks)}")
 required_data_jack_parts={"FACEPLATE","KEYSTONE_JACK","LABEL","REAR_TERMINATION"}
@@ -234,11 +239,11 @@ workstation_records=[x for x in component_records if x.get("archetype")=="workst
 monitor_records=[x for x in component_records if x.get("archetype")=="monitor"]
 ip_phone_records=[x for x in component_records if x.get("archetype")=="ip_phone"]
 mfp_records=[x for x in component_records if x.get("archetype")=="mfp"]
-modeled_wireless_aps=[a for a in assets.values() if a["classification"].get("asset_type")=="wireless_ap" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_workstations=[a for a in assets.values() if a["classification"].get("asset_type")=="workstation" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_monitors=[a for a in assets.values() if a["classification"].get("asset_type")=="monitor" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_ip_phones=[a for a in assets.values() if a["classification"].get("asset_type")=="ip_phone" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_mfps=[a for a in assets.values() if a["classification"].get("asset_type")=="mfp" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
+modeled_wireless_aps=[a for a in assets.values() if a["classification"].get("asset_type")=="wireless_ap" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_workstations=[a for a in assets.values() if a["classification"].get("asset_type")=="workstation" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_monitors=[a for a in assets.values() if a["classification"].get("asset_type")=="monitor" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_ip_phones=[a for a in assets.values() if a["classification"].get("asset_type")=="ip_phone" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_mfps=[a for a in assets.values() if a["classification"].get("asset_type")=="mfp" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
 
 if len(wireless_ap_records)!=len(modeled_wireless_aps):fail(f"Step 4C wireless-AP coverage mismatch {len(wireless_ap_records)}/{len(modeled_wireless_aps)}")
 for record in wireless_ap_records:
@@ -296,9 +301,9 @@ if rep.get("step4c_componentized_mfp_total")!=len(mfp_records):fail("Step 4C MFP
 access_reader_records=[x for x in component_records if x.get("archetype")=="access_reader"]
 intercom_records=[x for x in component_records if x.get("archetype")=="intercom"]
 access_controller_records=[x for x in component_records if x.get("archetype")=="access_controller"]
-modeled_access_readers=[a for a in assets.values() if a["classification"].get("asset_type")=="access_reader" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_intercoms=[a for a in assets.values() if a["classification"].get("asset_type")=="intercom" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_access_controllers=[a for a in assets.values() if a["classification"].get("asset_type")=="access_controller" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
+modeled_access_readers=[a for a in assets.values() if a["classification"].get("asset_type")=="access_reader" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_intercoms=[a for a in assets.values() if a["classification"].get("asset_type")=="intercom" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_access_controllers=[a for a in assets.values() if a["classification"].get("asset_type")=="access_controller" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
 
 if len(access_reader_records)!=len(modeled_access_readers):fail(f"Step 4C access-reader coverage mismatch {len(access_reader_records)}/{len(modeled_access_readers)}")
 for record in access_reader_records:
@@ -331,9 +336,9 @@ if rep.get("step4c_componentized_access_controller_total")!=len(access_controlle
 electrical_panel_records=[x for x in component_records if x.get("archetype")=="electrical_panel"]
 bas_controller_records=[x for x in component_records if x.get("archetype")=="bas_controller"]
 environment_sensor_records=[x for x in component_records if x.get("archetype")=="environment_sensor"]
-modeled_electrical_panels=[a for a in assets.values() if a["classification"].get("asset_type")=="electrical_panel" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_bas_controllers=[a for a in assets.values() if a["classification"].get("asset_type")=="bas_controller" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_environment_sensors=[a for a in assets.values() if a["classification"].get("asset_type")=="environment_sensor" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
+modeled_electrical_panels=[a for a in assets.values() if a["classification"].get("asset_type")=="electrical_panel" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_bas_controllers=[a for a in assets.values() if a["classification"].get("asset_type")=="bas_controller" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_environment_sensors=[a for a in assets.values() if a["classification"].get("asset_type")=="environment_sensor" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
 
 if len(electrical_panel_records)!=len(modeled_electrical_panels):fail(f"Step 4C electrical-panel coverage mismatch {len(electrical_panel_records)}/{len(modeled_electrical_panels)}")
 for record in electrical_panel_records:
@@ -369,12 +374,12 @@ av_camera_records=[x for x in component_records if x.get("archetype")=="av_camer
 av_microphone_records=[x for x in component_records if x.get("archetype")=="av_microphone"]
 display_decoder_records=[x for x in component_records if x.get("archetype")=="network_display_decoder"]
 speaker_records=[x for x in component_records if x.get("archetype")=="speaker"]
-modeled_av_controllers=[a for a in assets.values() if a["classification"].get("asset_type")=="av_controller" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_av_dsps=[a for a in assets.values() if a["classification"].get("asset_type")=="av_dsp" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_av_cameras=[a for a in assets.values() if a["classification"].get("asset_type")=="av_camera" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_av_microphones=[a for a in assets.values() if a["classification"].get("asset_type")=="av_microphone" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_display_decoders=[a for a in assets.values() if a["classification"].get("asset_type")=="network_display_decoder" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_speakers=[a for a in assets.values() if a["classification"].get("asset_type")=="speaker" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
+modeled_av_controllers=[a for a in assets.values() if a["classification"].get("asset_type")=="av_controller" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_av_dsps=[a for a in assets.values() if a["classification"].get("asset_type")=="av_dsp" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_av_cameras=[a for a in assets.values() if a["classification"].get("asset_type")=="av_camera" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_av_microphones=[a for a in assets.values() if a["classification"].get("asset_type")=="av_microphone" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_display_decoders=[a for a in assets.values() if a["classification"].get("asset_type")=="network_display_decoder" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_speakers=[a for a in assets.values() if a["classification"].get("asset_type")=="speaker" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
 
 for records,modeled,label,required,ports in [
     (av_controller_records,modeled_av_controllers,"AV controller",{"RACK_CHASSIS","FRONT_STATUS","NETWORK_PORT","POWER_INPUT","CONTROL_IO"},{"AC_IN","RJ45_ETH","CONTROL_IO"}),
@@ -402,10 +407,10 @@ fire_detector_records=[x for x in component_records if x.get("archetype")=="fire
 fire_notification_records=[x for x in component_records if x.get("archetype")=="fire_notification"]
 facp_records=[x for x in component_records if x.get("archetype")=="fire_alarm_control_panel"]
 fire_gateway_records=[x for x in component_records if x.get("archetype")=="fire_alarm_read_only_gateway"]
-modeled_fire_detectors=[a for a in assets.values() if a["classification"].get("asset_type")=="fire_detector" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_fire_notifications=[a for a in assets.values() if a["classification"].get("asset_type")=="fire_notification" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_facps=[a for a in assets.values() if a["classification"].get("asset_type")=="fire_alarm_control_panel" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
-modeled_fire_gateways=[a for a in assets.values() if a["classification"].get("asset_type")=="fire_alarm_read_only_gateway" and a["source_snapshot"].get("source")=="electronics_step4a_policy"]
+modeled_fire_detectors=[a for a in assets.values() if a["classification"].get("asset_type")=="fire_detector" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_fire_notifications=[a for a in assets.values() if a["classification"].get("asset_type")=="fire_notification" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_facps=[a for a in assets.values() if a["classification"].get("asset_type")=="fire_alarm_control_panel" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
+modeled_fire_gateways=[a for a in assets.values() if a["classification"].get("asset_type")=="fire_alarm_read_only_gateway" and a["source_snapshot"].get("source") in FABRIC_SOURCES]
 
 for records,modeled,label,required,ports in [
     (fire_detector_records,modeled_fire_detectors,"fire detector",{"BASE","SENSING_CHAMBER","STATUS_LED","SLC_TERMINALS"},{"FIRE_ALARM_SLC"}),
@@ -435,7 +440,7 @@ if rep.get("step4c_componentized_fire_alarm_read_only_gateway_total")!=len(fire_
 # Prove the component catalog is not metadata-only: every componentized
 # reference family must have its named assembly parts in the generated GLB.
 scene=trimesh.load(GLB,force="scene",process=False)
-node_names=set(scene.graph.nodes_geometry)
+node_names=set(scene.graph.nodes_geometry)|set(trimesh.load(CENSUS_GLB,force="scene",process=False).graph.nodes_geometry)
 for record in camera_records+access_switch_records+patch_panel_records+rack_ups_records+pdu_records+fiber_panel_records+data_jack_records+receptacle_records+wap_spare_jack_records+wireless_ap_records+workstation_records+monitor_records+ip_phone_records+mfp_records+access_reader_records+intercom_records+access_controller_records+electrical_panel_records+bas_controller_records+environment_sensor_records+av_controller_records+av_dsp_records+av_camera_records+av_microphone_records+display_decoder_records+speaker_records+fire_detector_records+fire_notification_records+facp_records+fire_gateway_records:
     for part in record.get("components",[]):
         mesh_name=part.get("mesh_name")
@@ -461,3 +466,11 @@ print(" Step 4C componentized cameras:",rep["step4c_componentized_camera_total"]
 print(" wireless links:",rep["wireless_links_total"])
 print(" labs:",rep["lab_scenarios_total"])
 print(" overlay bytes:",rep["overlay_glb_bytes"])
+
+# Step 4D: whole-building physical wiring, door hardware, alarm, voice, mobile, power tracing and device variants.
+import subprocess, sys
+_wiring=subprocess.run([sys.executable,str(HERE/"verify_device_wiring_v1.py")],capture_output=True,text=True)
+print(_wiring.stdout.strip().splitlines()[-1] if _wiring.stdout.strip() else "DEVICE WIRING: no output")
+if _wiring.returncode!=0:
+    print(_wiring.stdout[-3000:]); print(_wiring.stderr[-2000:])
+    fail("Step 4D device wiring verification failed")

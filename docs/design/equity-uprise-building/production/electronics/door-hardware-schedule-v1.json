@@ -1,0 +1,544 @@
+{
+  "schema_version": "1.0.0",
+  "status": "step4d-door-hardware-schedule-design-intent",
+  "not_for_construction": true,
+  "geometry_authority": "Official floor builders (doors as modelled in generated/equity-uprise-*-core-v2.glb; L7 door positions from floor-07-object-inventory.json). Door hardware never moves or adds a door.",
+  "hardware_sets": {
+    "HW-ACCESS": {
+      "purpose": "card-access room or airlock door",
+      "devices": [
+        "access_reader",
+        "electrified_lock",
+        "door_position_switch",
+        "request_to_exit"
+      ],
+      "rules": [
+        "reader on the unprotected side at 3.5 ft AFF beside the latch edge",
+        "electrified lock fail-secure on room doors with free mechanical egress",
+        "door position switch at the head, latch side",
+        "request-to-exit motion sensor above the door on the protected side"
+      ]
+    },
+    "HW-ACCESS-EXTERIOR": {
+      "purpose": "perimeter door with card access",
+      "devices": [
+        "access_reader",
+        "electrified_lock",
+        "door_position_switch",
+        "request_to_exit"
+      ],
+      "rules": [
+        "exit device with electrified trim and integral request-to-exit switch",
+        "fail-secure on the outside, free egress always",
+        "reader weather-rated where outdoors"
+      ]
+    },
+    "HW-MONITORED-EGRESS": {
+      "purpose": "exit stair or stair discharge door: monitored, never locked against egress",
+      "devices": [
+        "door_position_switch"
+      ],
+      "rules": [
+        "door position switch wired as an alarm zone (door held / forced)",
+        "no reader or electrified lock in this schedule: stair re-entry and fail-safe unlocking are life-safety design decisions for a licensed engineer"
+      ]
+    },
+    "HW-MONITORED": {
+      "purpose": "vestibule door held by the entry pair",
+      "devices": [
+        "door_position_switch"
+      ],
+      "rules": [
+        "monitored only"
+      ]
+    },
+    "HW-NONE-ELEVATOR": {
+      "purpose": "elevator hoistway door",
+      "devices": [],
+      "rules": [
+        "hoistway doors belong to the elevator system; no access hardware"
+      ]
+    }
+  },
+  "doors": [
+    {
+      "door_id": "B1-LOCK-INNER-DOOR-01",
+      "level": 0,
+      "door_class": "airlock_inner",
+      "hardware_set": "HW-ACCESS",
+      "center_ft": [
+        34.0,
+        64.06
+      ],
+      "width_ft": 7.6,
+      "height_ft": 8.0,
+      "wall_axis": "x",
+      "protected_side": "-y"
+    },
+    {
+      "door_id": "B1-LOCK-OUTER-DOOR-01",
+      "level": 0,
+      "door_class": "airlock_outer",
+      "hardware_set": "HW-ACCESS",
+      "center_ft": [
+        34.0,
+        71.91
+      ],
+      "width_ft": 7.6,
+      "height_ft": 8.0,
+      "wall_axis": "x",
+      "protected_side": "-y"
+    },
+    {
+      "door_id": "F1-DOOR-SERVICE-WEST",
+      "level": 1,
+      "door_class": "exterior_service",
+      "hardware_set": "HW-ACCESS-EXTERIOR",
+      "center_ft": [
+        0.43,
+        58.5
+      ],
+      "width_ft": 2.7,
+      "height_ft": 7.4,
+      "wall_axis": "y",
+      "protected_side": "+x"
+    },
+    {
+      "door_id": "F1-DOOR-STAIR-A-DISCHARGE",
+      "level": 1,
+      "door_class": "stair_discharge",
+      "hardware_set": "HW-MONITORED-EGRESS",
+      "center_ft": [
+        71.31,
+        56.6
+      ],
+      "width_ft": 3.1,
+      "height_ft": 7.4,
+      "wall_axis": "y",
+      "protected_side": "-x"
+    },
+    {
+      "door_id": "F1-DOOR-STAIR-B-DISCHARGE",
+      "level": 1,
+      "door_class": "stair_discharge",
+      "hardware_set": "HW-MONITORED-EGRESS",
+      "center_ft": [
+        0.43,
+        55.7
+      ],
+      "width_ft": 2.7,
+      "height_ft": 7.4,
+      "wall_axis": "y",
+      "protected_side": "+x"
+    },
+    {
+      "door_id": "F1-ENTRY-DOOR-INNER",
+      "level": 1,
+      "door_class": "vestibule_inner",
+      "hardware_set": "HW-MONITORED",
+      "center_ft": [
+        36.0,
+        8.92
+      ],
+      "width_ft": 10.12,
+      "height_ft": 8.8,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F1-ENTRY-DOOR-OUTER",
+      "level": 1,
+      "door_class": "exterior_entry",
+      "hardware_set": "HW-ACCESS-EXTERIOR",
+      "center_ft": [
+        36.0,
+        0.36
+      ],
+      "width_ft": 10.12,
+      "height_ft": 8.8,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F1-FREIGHT-DOOR-01",
+      "level": 1,
+      "door_class": "freight_hoistway",
+      "hardware_set": "HW-NONE-ELEVATOR",
+      "center_ft": [
+        4.0,
+        59.96
+      ],
+      "width_ft": 5.0,
+      "height_ft": 9.0,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F2-FREIGHT-DOOR-01",
+      "level": 2,
+      "door_class": "freight_hoistway",
+      "hardware_set": "HW-NONE-ELEVATOR",
+      "center_ft": [
+        4.0,
+        59.96
+      ],
+      "width_ft": 5.0,
+      "height_ft": 9.0,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F2-STAIR-A-DOOR-01",
+      "level": 2,
+      "door_class": "stair",
+      "hardware_set": "HW-MONITORED-EGRESS",
+      "center_ft": [
+        63.0,
+        53.96
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F2-STAIR-B-DOOR-01",
+      "level": 2,
+      "door_class": "stair",
+      "hardware_set": "HW-MONITORED-EGRESS",
+      "center_ft": [
+        15.5,
+        53.96
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F3-FREIGHT-DOOR-01",
+      "level": 3,
+      "door_class": "freight_hoistway",
+      "hardware_set": "HW-NONE-ELEVATOR",
+      "center_ft": [
+        4.0,
+        59.96
+      ],
+      "width_ft": 5.0,
+      "height_ft": 9.0,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F3-INTERVIEW-A-DOOR-01",
+      "level": 3,
+      "door_class": "secured_room",
+      "hardware_set": "HW-ACCESS",
+      "center_ft": [
+        10.5,
+        15.95
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "-y"
+    },
+    {
+      "door_id": "F3-INTERVIEW-B-DOOR-01",
+      "level": 3,
+      "door_class": "secured_room",
+      "hardware_set": "HW-ACCESS",
+      "center_ft": [
+        24.5,
+        15.95
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "-y"
+    },
+    {
+      "door_id": "F3-STAIR-A-DOOR-01",
+      "level": 3,
+      "door_class": "stair",
+      "hardware_set": "HW-MONITORED-EGRESS",
+      "center_ft": [
+        63.0,
+        53.96
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F3-STAIR-B-DOOR-01",
+      "level": 3,
+      "door_class": "stair",
+      "hardware_set": "HW-MONITORED-EGRESS",
+      "center_ft": [
+        15.5,
+        53.96
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F4-EDIT-DOOR-01",
+      "level": 4,
+      "door_class": "secured_room",
+      "hardware_set": "HW-ACCESS",
+      "center_ft": [
+        28.0,
+        15.95
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "-y"
+    },
+    {
+      "door_id": "F4-FREIGHT-DOOR-01",
+      "level": 4,
+      "door_class": "freight_hoistway",
+      "hardware_set": "HW-NONE-ELEVATOR",
+      "center_ft": [
+        4.0,
+        59.96
+      ],
+      "width_ft": 5.0,
+      "height_ft": 9.0,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F4-RECORDING-DOOR-01",
+      "level": 4,
+      "door_class": "secured_room",
+      "hardware_set": "HW-ACCESS",
+      "center_ft": [
+        12.0,
+        15.95
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "-y"
+    },
+    {
+      "door_id": "F4-STAIR-A-DOOR-01",
+      "level": 4,
+      "door_class": "stair",
+      "hardware_set": "HW-MONITORED-EGRESS",
+      "center_ft": [
+        63.0,
+        53.96
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F4-STAIR-B-DOOR-01",
+      "level": 4,
+      "door_class": "stair",
+      "hardware_set": "HW-MONITORED-EGRESS",
+      "center_ft": [
+        15.5,
+        53.96
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F5-FREIGHT-DOOR-01",
+      "level": 5,
+      "door_class": "freight_hoistway",
+      "hardware_set": "HW-NONE-ELEVATOR",
+      "center_ft": [
+        4.0,
+        59.96
+      ],
+      "width_ft": 5.0,
+      "height_ft": 9.0,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F5-PUB-DOOR-01",
+      "level": 5,
+      "door_class": "secured_room",
+      "hardware_set": "HW-ACCESS",
+      "center_ft": [
+        29.0,
+        15.95
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "-y"
+    },
+    {
+      "door_id": "F5-SOURCE-DOOR-01",
+      "level": 5,
+      "door_class": "secured_room",
+      "hardware_set": "HW-ACCESS",
+      "center_ft": [
+        12.0,
+        15.95
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "-y"
+    },
+    {
+      "door_id": "F5-STAIR-A-DOOR-01",
+      "level": 5,
+      "door_class": "stair",
+      "hardware_set": "HW-MONITORED-EGRESS",
+      "center_ft": [
+        63.0,
+        53.96
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F5-STAIR-B-DOOR-01",
+      "level": 5,
+      "door_class": "stair",
+      "hardware_set": "HW-MONITORED-EGRESS",
+      "center_ft": [
+        15.5,
+        53.96
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F6-BRIEFING-DOOR-01",
+      "level": 6,
+      "door_class": "secured_room",
+      "hardware_set": "HW-ACCESS",
+      "center_ft": [
+        29.0,
+        15.95
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "-y"
+    },
+    {
+      "door_id": "F6-FREIGHT-DOOR-01",
+      "level": 6,
+      "door_class": "freight_hoistway",
+      "hardware_set": "HW-NONE-ELEVATOR",
+      "center_ft": [
+        4.0,
+        59.96
+      ],
+      "width_ft": 5.0,
+      "height_ft": 9.0,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F6-STAIR-A-DOOR-01",
+      "level": 6,
+      "door_class": "stair",
+      "hardware_set": "HW-MONITORED-EGRESS",
+      "center_ft": [
+        63.0,
+        53.96
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F6-STAIR-B-DOOR-01",
+      "level": 6,
+      "door_class": "stair",
+      "hardware_set": "HW-MONITORED-EGRESS",
+      "center_ft": [
+        15.5,
+        53.96
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F6-STRATEGY-DOOR-01",
+      "level": 6,
+      "door_class": "secured_room",
+      "hardware_set": "HW-ACCESS",
+      "center_ft": [
+        12.0,
+        15.95
+      ],
+      "width_ft": 3.0,
+      "height_ft": 8.5,
+      "wall_axis": "x",
+      "protected_side": "-y"
+    },
+    {
+      "door_id": "F7-STAIR-A-DOOR-01",
+      "level": 7,
+      "door_class": "roof_headhouse",
+      "hardware_set": "HW-ACCESS-EXTERIOR",
+      "center_ft": [
+        63.0,
+        53.96
+      ],
+      "width_ft": 3.0,
+      "height_ft": 7.5,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    },
+    {
+      "door_id": "F7-STAIR-B-DOOR-01",
+      "level": 7,
+      "door_class": "roof_headhouse",
+      "hardware_set": "HW-ACCESS-EXTERIOR",
+      "center_ft": [
+        15.5,
+        53.96
+      ],
+      "width_ft": 3.0,
+      "height_ft": 7.5,
+      "wall_axis": "x",
+      "protected_side": "+y"
+    }
+  ],
+  "recorded_gaps": [
+    {
+      "gap": "IDF / electrical / telecom closet doors are not modelled as door objects on any floor",
+      "effect": "no card reader is placed on the closets although they are restricted rooms; the existing per-floor readers beyond the door schedule stay as unassigned closet readers (door not modelled)",
+      "owner": "floor builders"
+    },
+    {
+      "gap": "restroom and janitor doors are not modelled",
+      "effect": "no hardware placed",
+      "owner": "floor builders"
+    },
+    {
+      "gap": "F1 interior stair doors and all B1 stair doors are not modelled (F1 has only the exterior discharge doors)",
+      "effect": "those stair doors are not monitored in this schedule",
+      "owner": "floor builders"
+    }
+  ]
+}
