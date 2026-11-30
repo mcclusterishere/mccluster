@@ -117,8 +117,8 @@ public struct OwnerRootView: View {
                             ("Approvals & objectives", "checklist", AnyView(CommandView(store: store))),
                             ("Projects", "folder", AnyView(ProjectsView(store: store))),
                         ])
+                        section("Insights", [("Analytics", "chart.xyaxis.line", AnyView(StagingRoutesView.analytics(store: store)))])
                         section("System", [("Status", "waveform.path.ecg", AnyView(SystemStatusView(store: store))), ("Settings", "gearshape", AnyView(OwnerSettingsView(store: store)))])
-                        Text("Analytics stays on the web Control Room.").font(MC.body(11)).foregroundStyle(MC.muted)
                     }.padding(16)
                 }
                 .refreshable { await store.refreshAll() }
@@ -192,55 +192,120 @@ struct AttentionCard: View {
     }
 }
 
-/// Probes the routes a web Control Room surface reads and shows what staging actually answers, plus the exact
-/// missing input. Inbox, Sell and Create read production data the isolated staging deliberately does not connect.
+/// One Control surface backed by routes the web Control Room reads. For each route it shows, separately:
+/// what real isolated staging answered, and the labeled fixture data from the isolated staging companion.
 struct StagingRoutesView: View {
     @ObservedObject var store: OwnerStore
     let title: String, purpose: String, routes: [(String, String)], needs: String
-    @State private var answers: [String: (Int, String)] = [:]
+    @State private var real: [String: (Int, String)] = [:]
+    @State private var fixture: [String: (Int, JSONValue?, String)] = [:]
 
     static func inbox(store: OwnerStore) -> StagingRoutesView {
-        .init(store: store, title: "Inbox", purpose: "Conversations awaiting a reply, AI replies and contacts (web: Work › Inbox).",
-              routes: [("Conversations", "v1/comms/threads?limit=20"), ("Workspace", "v1/workspaces/me")],
-              needs: "GET /v1/comms/threads and /v1/comms/threads/:id/messages connected in staging (owner-workspace-staging.mjs answers 503 for /v1/* outside Core), with seeded conversations.")
+        .init(store: store, title: "Inbox", purpose: "Conversations awaiting a reply (web: Work › Inbox).",
+              routes: [("Conversations", "v1/comms/threads")],
+              needs: "GET /v1/comms/threads and /v1/comms/threads/:id/messages in isolated staging (owner-workspace-staging.mjs answers 503 for /v1/* outside Core).")
     }
     static func sell(store: OwnerStore) -> StagingRoutesView {
         .init(store: store, title: "Sell", purpose: "One list of orders: shop leads, work orders and bookings, music orders (web: Sell › Orders).",
-              routes: [("Platform catalog", "v1/platform/catalog"), ("Compute balance", "v1/compute/balance")],
-              needs: "The order datasets on the staging REST allowlist (today only ops_ai_threads, ops_ai_messages, ops_agent_jobs) and the /v1 order routes, with fixture orders.")
+              routes: [("Orders", "v1/sell/orders")],
+              needs: "The order datasets on the staging REST allowlist (today only ops_ai_threads, ops_ai_messages, ops_agent_jobs) or one GET /v1/sell/orders route.")
     }
     static func create(store: OwnerStore) -> StagingRoutesView {
-        .init(store: store, title: "Create", purpose: "Projects, library, channels and campaigns (web: Create).",
-              routes: [("Social accounts", "v1/social/accounts"), ("Campaigns", "v1/social/campaigns"), ("Apps", "v1/apps")],
-              needs: "GET /v1/social/accounts, /v1/social/campaigns and /v1/apps connected in staging, plus the create.* datasets.")
+        .init(store: store, title: "Create", purpose: "Channels, campaigns and apps (web: Create).",
+              routes: [("Channels", "v1/social/accounts"), ("Campaigns", "v1/social/campaigns"), ("Apps", "v1/apps")],
+              needs: "GET /v1/social/accounts, /v1/social/campaigns and /v1/apps in isolated staging.")
+    }
+    static func analytics(store: OwnerStore) -> StagingRoutesView {
+        .init(store: store, title: "Analytics", purpose: "Traffic, audience, journeys, content and site health (web: Analytics deck).",
+              routes: [("Overview", "v1/analytics/visitors"), ("Audience", "v1/analytics/regions"), ("Journeys", "v1/analytics/flows"),
+                       ("Identity", "v1/analytics/identity"), ("Experience", "v1/analytics/experience"), ("Site health", "v1/analytics/errors"),
+                       ("Coverage", "v1/analytics/coverage"), ("Events", "v1/analytics/event-inventory"), ("World intelligence", "v1/intel/geo")],
+              needs: "GET /v1/analytics/{visitors,regions,flows,identity,experience,errors,coverage,event-inventory} and /v1/intel/geo in isolated staging, plus the analytics_daily and analytics_content_events tables.")
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 MCHero(eyebrow: "Control", title, subtitle: purpose)
-                MCCard {
+                ForEach(routes, id: \.1) { name, path in
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("WHAT STAGING ANSWERS").font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(MC.gold)
-                        ForEach(routes, id: \.1) { name, path in
-                            HStack(alignment: .top) {
-                                Text(name).font(MC.body(14, weight: .bold)).frame(width: 120, alignment: .leading)
-                                if let answer = answers[path] {
-                                    Text(answer.0 == 200 ? "Connected" : "\(answer.0 == 0 ? "No answer" : "HTTP \(answer.0)") · \(answer.1)")
-                                        .font(MC.body(12)).foregroundStyle(answer.0 == 200 ? MC.green : MC.muted)
-                                } else { ProgressView().controlSize(.small) }
-                            }
-                            .accessibilityElement(children: .combine).accessibilityIdentifier("route-answer")
-                        }
+                        Text(name.uppercased()).font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(MC.gold).accessibilityAddTraits(.isHeader)
+                        realLine(path)
+                        fixtureBlock(path)
                     }
+                    .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+                    .background(MC.surface, in: RoundedRectangle(cornerRadius: MC.radius, style: .continuous))
                 }
-                MCUnavailable("\(title) is not connected in staging", reason: "This screen shows real data once these routes answer.", dependency: needs)
+                Text("Real staging needs: \(needs)").font(MC.body(12)).foregroundStyle(MC.muted).accessibilityIdentifier("route-needs")
             }.padding(16)
         }
+        .refreshable { await load() }
         .mcPage().navigationTitle(title).navigationBarTitleDisplayMode(.inline)
-        .task {
-            guard let client = store.console.client else { return }
-            for (_, path) in routes { answers[path] = await client.probe(path) }
+        .task { await load() }
+    }
+
+    private func realLine(_ path: String) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Text("REAL STAGING").font(MC.body(10, weight: .bold)).padding(.horizontal, 6).padding(.vertical, 2).background(MC.surface2, in: Capsule())
+            if let r = real[path] {
+                Text(r.0 == 200 ? "Connected" : "\(r.0 == 0 ? "No answer" : "HTTP \(r.0)") · \(r.1)").font(MC.body(12)).foregroundStyle(r.0 == 200 ? MC.green : MC.muted)
+            } else { ProgressView().controlSize(.small) }
+        }
+        .accessibilityElement(children: .combine).accessibilityIdentifier("route-answer")
+    }
+
+    @ViewBuilder private func fixtureBlock(_ path: String) -> some View {
+        if let f = fixture[path] {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("ISOLATED STAGING FIXTURE").font(MC.body(10, weight: .bold)).padding(.horizontal, 6).padding(.vertical, 2)
+                    .background(MC.gold.opacity(0.2), in: Capsule()).foregroundStyle(MC.gold)
+                if f.0 == 200, let json = f.1 { JSONItemsView(json: json) }
+                else { Text(f.0 == 0 ? f.2 : "HTTP \(f.0) · \(f.2)").font(MC.body(12)).foregroundStyle(MC.muted) }
+            }
+            .accessibilityElement(children: .contain).accessibilityIdentifier("fixture-data")
+        } else { MCSkeleton(rows: 1) }
+    }
+
+    private func load() async {
+        guard let client = store.console.client else { return }
+        for (_, path) in routes {
+            real[path] = await client.probe(path)
+            fixture[path] = await client.companion(path)
+        }
+    }
+}
+
+/// Renders a companion answer: a list of items (title + status/amount/time) or a set of numbers as tiles.
+struct JSONItemsView: View {
+    let json: JSONValue
+    var body: some View {
+        if let items = json["items"]?.arrayValue {
+            VStack(alignment: .leading, spacing: 8) {
+                if items.isEmpty { Text("Nothing here yet.").font(MC.body(13)).foregroundStyle(MC.muted) }
+                ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                    HStack(alignment: .top) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(item["title"]?.stringValue ?? item["text"]?.stringValue ?? "Item").font(MC.body(15, weight: .medium))
+                            let sub = [item["status"]?.stringValue, item["source"]?.stringValue, item["last_message"]?.stringValue, item["author"]?.stringValue, item["reward"]?.stringValue].compactMap { $0 }
+                            if !sub.isEmpty { Text(sub.joined(separator: " · ")).font(MC.body(12)).foregroundStyle(MC.muted) }
+                        }
+                        Spacer()
+                        if let v = item["amount"]?.stringValue ?? item["value"]?.numberValue.map({ String(Int($0)) }) ?? item["listeners"]?.numberValue.map({ "\(Int($0)) listening" }) {
+                            Text(v).font(MC.body(14, weight: .bold)).foregroundStyle(MC.gold)
+                        }
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+        } else if let object = json.objectValue {
+            let numbers = object.compactMap { key, value in value.numberValue.map { (key, $0) } }.sorted { $0.0 < $1.0 }
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible(), spacing: 8)], spacing: 8) {
+                ForEach(numbers, id: \.0) { key, value in
+                    MCStatTile(key.replacingOccurrences(of: "_", with: " ").capitalized,
+                               value: value < 1 && value > 0 ? "\(Int(value * 100))%" : value >= 1000 ? String(format: "%.1fk", value / 1000) : String(Int(value)),
+                               systemImage: "chart.bar.fill")
+                }
+            }
         }
     }
 }
@@ -545,16 +610,47 @@ struct CommandView: View {
 struct ApprovalsProbe: View {
     @ObservedObject var store: OwnerStore
     @State private var answer: (Int, String)?
+    @State private var items: [JSONValue] = []
+    @State private var note: String?
     var body: some View {
         MCCard {
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 10) {
                 Text("PENDING APPROVALS").font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(MC.gold)
-                if let answer { Text(answer.0 == 200 ? "Connected" : "HTTP \(answer.0) · \(answer.1)").font(MC.body(13)).foregroundStyle(answer.0 == 200 ? MC.green : MC.muted).accessibilityIdentifier("approvals-answer") }
+                if let answer { Text("Real staging: " + (answer.0 == 200 ? "Connected" : "HTTP \(answer.0) · \(answer.1)")).font(MC.body(12)).foregroundStyle(answer.0 == 200 ? MC.green : MC.muted).accessibilityIdentifier("approvals-answer") }
                 else { ProgressView().controlSize(.small) }
-                Text("Route the web Control Room uses: GET /v1/ai/approvals, POST /v1/ai/approvals/:id/decision.").font(MC.body(11)).foregroundStyle(MC.muted)
+                Text("ISOLATED STAGING FIXTURE").font(MC.body(10, weight: .bold)).padding(.horizontal, 6).padding(.vertical, 2).background(MC.gold.opacity(0.2), in: Capsule()).foregroundStyle(MC.gold)
+                ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+                    let id = item["id"]?.stringValue ?? ""
+                    let status = item["status"]?.stringValue ?? ""
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(item["title"]?.stringValue ?? id).font(MC.body(15, weight: .medium))
+                        Text("\(item["requested_by"]?.stringValue ?? "") · \(status)").font(MC.body(12)).foregroundStyle(status == "approved" ? MC.green : status == "declined" ? MC.ruby : MC.muted)
+                        if status == "pending" {
+                            HStack {
+                                Button("Approve") { Task { await decide(id, "approve") } }.buttonStyle(.borderedProminent).tint(MC.green).accessibilityIdentifier("approve-\(id)")
+                                Button("Decline") { Task { await decide(id, "decline") } }.buttonStyle(.bordered).tint(MC.ruby)
+                            }
+                        }
+                    }
+                    .padding(10).frame(maxWidth: .infinity, alignment: .leading).background(MC.surface2, in: RoundedRectangle(cornerRadius: MC.smallRadius))
+                }
+                if let note { Text(note).font(MC.body(12)).foregroundStyle(MC.muted) }
+                Text("Production route: GET /v1/ai/approvals, POST /v1/ai/approvals/:id/decision.").font(MC.body(11)).foregroundStyle(MC.muted)
             }
         }
-        .task { answer = await store.console.client?.probe("v1/ai/approvals") }
+        .task { await load() }
+    }
+    private func load() async {
+        guard let client = store.console.client else { return }
+        answer = await client.probe("v1/ai/approvals")
+        let f = await client.companion("v1/ai/approvals")
+        if f.0 == 200 { items = f.1?["items"]?.arrayValue ?? [] } else { note = f.2 }
+    }
+    private func decide(_ id: String, _ decision: String) async {
+        guard let client = store.console.client else { return }
+        let r = await client.companion("v1/ai/approvals/\(id)/decision", method: "POST", body: ["decision": decision])
+        note = r.0 == 200 ? "Recorded in the isolated staging fixture only." : "HTTP \(r.0) · \(r.2)"
+        await load()
     }
 }
 

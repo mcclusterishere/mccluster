@@ -16,6 +16,8 @@ public enum PublicAPI {
     public static let site = URL(string: "https://mccluster.org/")!
     public static let api = URL(string: "https://api.mccluster.org/")!
     static func get<T: Decodable>(_ url: URL, as type: T.Type) async throws -> T {
+        // UI tests only: --simulate-offline makes every public read fail as if the phone had no connection.
+        if CommandLine.arguments.contains("--simulate-offline") { throw URLError(.notConnectedToInternet) }
         var request = URLRequest(url: url); request.timeoutInterval = 20
         request.setValue("application/json", forHTTPHeaderField: "accept")
         let (data, response) = try await URLSession.shared.data(for: request)
@@ -23,6 +25,15 @@ public enum PublicAPI {
             throw URLError(.badServerResponse, userInfo: [NSLocalizedDescriptionKey: "The site answered \((response as? HTTPURLResponse)?.statusCode ?? 0)."])
         }
         return try JSONDecoder().decode(T.self, from: data)
+    }
+    /// Plain-language reason for a failed read (offline, timeout, server) instead of the raw system error.
+    static func friendly(_ error: Error) -> String {
+        switch (error as? URLError)?.code {
+        case .notConnectedToInternet?, .networkConnectionLost?, .dataNotAllowed?: return "You're offline. Check Wi-Fi or cellular data, then try again."
+        case .timedOut?: return "mccluster.org took too long to answer. Try again in a moment."
+        case .cannotFindHost?, .cannotConnectToHost?, .dnsLookupFailed?: return "mccluster.org can't be reached right now."
+        default: return error.localizedDescription
+        }
     }
     static func asset(_ path: String?) -> URL? {
         guard let path, !path.isEmpty else { return nil }
@@ -63,7 +74,7 @@ struct NewsPage: Decodable { let items: [NewsItem]; let attribution: Attribution
                 cursor = next
             }
             var seen = Set<String>(); items = all.filter { seen.insert($0.id).inserted }; error = nil
-        } catch { self.error = error.localizedDescription }
+        } catch { self.error = PublicAPI.friendly(error) }
     }
 }
 
@@ -122,6 +133,7 @@ public struct WorldView: View {
 /// what the backend answers for each member route (production needs a member session from the released auth client).
 struct MemberFeedCard: View {
     @State private var results: [(String, Int, String)] = []
+    @State private var fixtureItems: [(String, [String])] = []
     @State private var running = false
     @State private var note: String?
     private let routes = [("Feed", "v1/mnet/feed"), ("Live rooms", "v1/mnet/live"), ("Missions", "v1/mnet/missions")]
@@ -136,6 +148,17 @@ struct MemberFeedCard: View {
                         Text(status == 200 ? "Connected" : "\(status == 0 ? "No answer" : "HTTP \(status)") · \(message)").font(MC.body(12)).foregroundStyle(status == 200 ? MC.green : MC.muted)
                     }
                     .accessibilityElement(children: .combine)
+                }
+                if !fixtureItems.isEmpty {
+                    Text("ISOLATED STAGING FIXTURE").font(MC.body(10, weight: .bold)).padding(.horizontal, 6).padding(.vertical, 2)
+                        .background(MC.gold.opacity(0.2), in: Capsule()).foregroundStyle(MC.gold)
+                    ForEach(fixtureItems, id: \.0) { name, titles in
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(name.uppercased()).font(MC.body(11, weight: .bold)).foregroundStyle(MC.gold)
+                            ForEach(titles, id: \.self) { Text("• \($0)").font(MC.body(13)) }
+                        }
+                        .accessibilityElement(children: .combine).accessibilityIdentifier("member-fixture")
+                    }
                 }
                 if let note { Text(note).font(MC.body(12)).foregroundStyle(MC.muted) }
                 Button(running ? "Checking…" : results.isEmpty ? "Sign in as staging member" : "Check again") { Task { await check() } }
@@ -152,9 +175,14 @@ struct MemberFeedCard: View {
         let member = StagingClient(environment: environment)
         do { _ = try await member.signIn(email: "member@staging.invalid") } catch { note = "Member sign-in failed: \(error.localizedDescription)"; return }
         var out: [(String, Int, String)] = []
-        for (name, path) in routes { let r = await member.probe(path); out.append((name, r.status, r.message)) }
-        results = out
-        note = "Signed in as the staging member. Production member routes need a member session from the released native auth client (PR #821)."
+        var fixture: [(String, [String])] = []
+        for (name, path) in routes {
+            let r = await member.probe(path); out.append((name, r.status, r.message))
+            let f = await member.companion(path)
+            if f.status == 200 { fixture.append((name, (f.json?["items"]?.arrayValue ?? []).compactMap { $0["title"]?.stringValue })) }
+        }
+        results = out; fixtureItems = fixture
+        note = "Signed in as the real staging member. REAL STAGING lines are what isolated staging answers; fixture items come from the labeled companion. Production needs a member session from the released native auth client (PR #821)."
     }
 }
 
@@ -403,7 +431,7 @@ func timeText(_ seconds: Double) -> String { let s = max(0, Int(seconds.isFinite
     func load() async {
         loading = true; defer { loading = false }
         do { albums = try await PublicAPI.get(URL(string: "data/albums.json", relativeTo: PublicAPI.site)!.absoluteURL, as: Catalog.self).albums.filter { !$0.tracks.isEmpty }; error = nil }
-        catch { self.error = error.localizedDescription }
+        catch { self.error = PublicAPI.friendly(error) }
     }
 }
 

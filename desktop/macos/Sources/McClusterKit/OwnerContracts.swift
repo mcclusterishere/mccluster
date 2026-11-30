@@ -119,6 +119,21 @@ public extension StagingClient {
         } catch { return (0, error.localizedDescription) }
     }
 
+    /// Calls the labeled isolated-staging companion (fixture data for routes real staging answers 503) with this
+    /// same staging session. The companion re-checks the session against staging Core before answering.
+    func companion(_ path: String, method: String = "GET", body: [String: Any]? = nil,
+                   origin: URL = URL(string: "http://127.0.0.1:57673/")!) async -> (status: Int, json: JSONValue?, message: String) {
+        do {
+            var request = try authorized(path)
+            request.url = URL(string: path, relativeTo: origin)?.absoluteURL
+            request.setValue(nil, forHTTPHeaderField: "cookie")
+            request.httpMethod = method
+            if let body { request.setValue("application/json", forHTTPHeaderField: "content-type"); request.httpBody = try JSONSerialization.data(withJSONObject: body) }
+            let (data, response) = try await send(request)
+            return (response.statusCode, try? JSONDecoder().decode(JSONValue.self, from: data), Self.message(data))
+        } catch { return (0, nil, "The isolated staging companion is not running on 127.0.0.1:57673.") }
+    }
+
     func pairs() async throws -> JSONValue {
         try await json(callTool("core.compute.pairs.list", ["org_id": environment.orgId]))
     }
