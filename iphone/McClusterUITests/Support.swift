@@ -40,7 +40,7 @@ extension XCUIElement {
 /// Base class that keeps a screenshot of the screen whenever a test fails.
 class MCTestCase: XCTestCase {
     override func tearDown() {
-        if let run = testRun, !run.hasSucceeded { shot("FAIL-\(name.components(separatedBy: " ").last?.dropLast() ?? "")") }
+        if let run = testRun, run.totalFailureCount > 0 { shot("FAIL-\(name.components(separatedBy: " ").last?.dropLast() ?? "")") }
         super.tearDown()
     }
 }

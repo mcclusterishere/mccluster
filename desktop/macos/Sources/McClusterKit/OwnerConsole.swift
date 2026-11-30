@@ -132,6 +132,16 @@ public final class OwnerConsole: ObservableObject {
         }
     }
 
+    /// Asks Core for a pinned test even when this app thinks the device is not eligible, so the owner sees
+    /// Core's own answer. Core keeps its memory and readiness guards; nothing here bypasses them.
+    public func requestTest(on device: Device) async {
+        guard let client else { return }
+        await perform("Asking Core to queue a test pinned to \(device.displayName)…") {
+            let job = try await client.runDeviceTest(nodeId: device.nodeId)
+            self.receipt = try await client.receipt(taskId: job.taskId)
+        }
+    }
+
     public func loadReceipt(_ taskId: String) async {
         guard let client else { return }
         do { receipt = try await client.receipt(taskId: taskId) } catch { lastError = error.localizedDescription }

@@ -29,7 +29,7 @@ public enum MC {
     public static let surface = Color(hex: tokens.colors.surface)
     public static let surface2 = Color(hex: tokens.colors.surface2)
     public static let text = Color(hex: tokens.colors.text)
-    public static let muted = Color(hex: tokens.colors.text).opacity(0.66)
+    public static let muted = Color(hex: tokens.colors.text).opacity(0.78)   // ≥4.5:1 on surfaces
     public static let gold = Color(hex: tokens.colors.accent)       // the brand accent (McCluster gold by default)
     public static let accent = gold
     public static let ruby = Color(hex: tokens.colors.danger)
@@ -45,7 +45,9 @@ public enum MC {
     public static func body(_ size: CGFloat = 16, weight: Font.Weight = .regular) -> Font {
         // PostScript names inside the repo's Archivo files (native/assets/fonts) are the SemiBold family's.
         let name = weight == .bold || weight == .semibold || weight == .heavy ? tokens.fonts.bodyBold : weight == .medium ? tokens.fonts.bodyMedium : tokens.fonts.body
-        return .custom(name, size: size, relativeTo: .body)
+        // Scale with the closest text style so small labels grow as much as body text does under Dynamic Type.
+        let style: Font.TextStyle = size <= 11 ? .caption2 : size <= 12 ? .caption : size <= 13 ? .footnote : size <= 15 ? .subheadline : size <= 17 ? .body : size <= 22 ? .title3 : .title2
+        return .custom(name, size: size, relativeTo: style)
     }
 
     /// Registers the bundled fonts once (no Info.plist entry needed).
@@ -88,7 +90,7 @@ public struct MCPill: View {
     let text: String, color: Color
     public init(_ text: String, color: Color = MC.gold) { self.text = text; self.color = color }
     public var body: some View {
-        Text(text.uppercased()).font(MC.body(11, weight: .bold)).tracking(0.6)
+        Text(text.uppercased()).font(MC.body(11, weight: .bold)).kerning(0.6)
             .padding(.horizontal, 8).padding(.vertical, 3)
             .foregroundStyle(color).background(color.opacity(0.14), in: Capsule())
     }
@@ -145,7 +147,7 @@ public struct MCHero<Accessory: View>: View {
     }
     public var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            if let eyebrow { Text(eyebrow.uppercased()).font(MC.body(12, weight: .bold)).tracking(1.2).foregroundStyle(MC.gold) }
+            if let eyebrow { Text(eyebrow.uppercased()).font(MC.body(12, weight: .bold)).kerning(1.2).foregroundStyle(MC.gold) }
             Text(title.uppercased()).font(MC.display(40)).foregroundStyle(MC.text).minimumScaleFactor(0.6).lineLimit(2)
                 .accessibilityAddTraits(.isHeader)
             if let subtitle { Text(subtitle).font(MC.body(15)).foregroundStyle(MC.muted) }

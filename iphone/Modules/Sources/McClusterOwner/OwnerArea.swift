@@ -97,21 +97,27 @@ public struct OwnerRootView: View {
             if console.session == nil { OwnerSignInView(console: console) }
             else {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 14) {
-                        MCSectionTitle("Control", subtitle: "Owner area · isolated staging")
-                        TodayCard(store: store)
-                        section("Home", [("Ask McCluster", "bubble.left.and.bubble.right", AnyView(ChatListView(store: store)))])
+                    VStack(alignment: .leading, spacing: 18) {
+                        MCHero(eyebrow: "Owner · isolated staging", "Control", subtitle: console.session.map { "Signed in as \($0.email)" })
+                        FleetTiles(store: store)
+                        AttentionCard(store: store)
+                        NavigationLink { ChatListView(store: store) } label: { Label("Ask McCluster", systemImage: "bubble.left.and.bubble.right.fill") }
+                            .buttonStyle(MCPrimaryButtonStyle()).accessibilityIdentifier("control-ask")
+                        section("Work", [
+                            ("Inbox", "tray.full", AnyView(StagingRoutesView.inbox(store: store))),
+                            ("Sell", "bag", AnyView(StagingRoutesView.sell(store: store))),
+                            ("Create", "sparkles", AnyView(StagingRoutesView.create(store: store))),
+                        ])
                         section("Compute", [
                             ("Devices & models", "desktopcomputer", AnyView(DevicesView(store: store))),
                             ("Clusters & pairs", "point.3.connected.trianglepath.dotted", AnyView(ClustersView(store: store))),
                             ("Jobs & receipts", "checkmark.seal", AnyView(JobsView(store: store))),
                         ])
-                        section("System", [("Status", "waveform.path.ecg", AnyView(SystemStatusView(store: store)))])
                         section("Command", [
                             ("Approvals & objectives", "checklist", AnyView(CommandView(store: store))),
                             ("Projects", "folder", AnyView(ProjectsView(store: store))),
                         ])
-                        section("Account", [("Settings", "gearshape", AnyView(OwnerSettingsView(store: store)))])
+                        section("System", [("Status", "waveform.path.ecg", AnyView(SystemStatusView(store: store))), ("Settings", "gearshape", AnyView(OwnerSettingsView(store: store)))])
                         Text("Analytics stays on the web Control Room.").font(MC.body(11)).foregroundStyle(MC.muted)
                     }.padding(16)
                 }
@@ -124,37 +130,118 @@ public struct OwnerRootView: View {
 
     private func section(_ title: String, _ rows: [(String, String, AnyView)]) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title.uppercased()).font(MC.body(12, weight: .bold)).tracking(1).foregroundStyle(MC.gold)
+            Text(title.uppercased()).font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(MC.gold)
             ForEach(rows, id: \.0) { row in
                 NavigationLink { row.2 } label: {
-                    MCCard { HStack { Image(systemName: row.1).frame(width: 26).foregroundStyle(MC.gold); Text(row.0).font(MC.body(16, weight: .medium)); Spacer(); Image(systemName: "chevron.right").foregroundStyle(MC.muted) } }
-                }.buttonStyle(.plain)
+                    MCCard { HStack { Image(systemName: row.1).frame(width: 26).foregroundStyle(MC.gold).accessibilityHidden(true); Text(row.0).font(MC.body(16, weight: .medium)); Spacer(); Image(systemName: "chevron.right").foregroundStyle(MC.muted).accessibilityHidden(true) } }
+                }.buttonStyle(.plain).accessibilityIdentifier("control-\(row.0.lowercased().components(separatedBy: " ").first ?? row.0)")
             }
         }
     }
 }
 
-struct TodayCard: View {
+/// Fleet health at a glance.
+struct FleetTiles: View {
     @ObservedObject var store: OwnerStore
     var body: some View {
         let devices = store.console.devices
-        MCCard {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack { MCPill("Staging"); MCPill(store.console.session?.email ?? "", color: MC.muted) }
-                HStack(spacing: 18) {
-                    stat("\(devices.filter(\.isFresh).count)/\(devices.count)", "online")
-                    stat("\(devices.filter(\.eligible).count)", "can take jobs")
-                    stat("\(store.console.clusters.count)", "clusters")
-                    stat("\(store.tools.count)", "Core tools")
-                }
-                if devices.allSatisfy({ !$0.eligible }) && !devices.isEmpty {
-                    Text("No device advertises a ready model right now, so Core will not run new chat turns or jobs until one does.").font(MC.body(12)).foregroundStyle(MC.muted)
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+            MCStatTile("Devices online", value: "\(devices.filter(\.isFresh).count)/\(devices.count)", tint: devices.contains(where: \.isFresh) ? MC.green : MC.amber, systemImage: "dot.radiowaves.left.and.right")
+            MCStatTile("Can take jobs", value: "\(devices.filter(\.eligible).count)", tint: devices.contains(where: \.eligible) ? MC.green : MC.ruby, systemImage: "checkmark.circle")
+            MCStatTile("Clusters", value: "\(store.console.clusters.count)", systemImage: "point.3.connected.trianglepath.dotted")
+            MCStatTile("Saved chats", value: "\(store.threads.count)", systemImage: "bubble.left.and.bubble.right")
+        }
+        .accessibilityIdentifier("fleet-tiles")
+    }
+}
+
+/// What needs the owner: devices that cannot take jobs (with Core's reason) and blocked approvals.
+struct AttentionCard: View {
+    @ObservedObject var store: OwnerStore
+    var body: some View {
+        let blocked = store.console.devices.filter { !$0.eligible }
+        let approvals = store.tools.contains { $0.hasPrefix("core.resume") || $0.contains("approval") }
+        VStack(alignment: .leading, spacing: 10) {
+            Text("NEEDS ATTENTION").font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(MC.gold)
+            if blocked.isEmpty && approvals { Label("All clear", systemImage: "checkmark.seal.fill").foregroundStyle(MC.green) }
+            ForEach(blocked) { device in
+                NavigationLink { DeviceDetailView(store: store, device: device) } label: {
+                    HStack(alignment: .top, spacing: 10) {
+                        Image(systemName: device.isFresh ? "exclamationmark.triangle.fill" : "moon.zzz.fill").foregroundStyle(device.isFresh ? MC.amber : MC.muted)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("\(device.displayName) can't take jobs").font(MC.body(15, weight: .bold)).foregroundStyle(MC.text)
+                            Text(device.recovery).font(MC.body(12)).foregroundStyle(MC.muted).multilineTextAlignment(.leading)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right").foregroundStyle(MC.muted).accessibilityHidden(true)
+                    }
+                }.buttonStyle(.plain).accessibilityIdentifier("attention-device")
+            }
+            if !approvals {
+                HStack(alignment: .top, spacing: 10) {
+                    Image(systemName: "checklist").foregroundStyle(MC.muted)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Approvals queue not connected").font(MC.body(15, weight: .bold))
+                        Text("Staging Core does not allow core.resume or /v1/ai/approvals yet.").font(MC.body(12)).foregroundStyle(MC.muted)
+                    }
                 }
             }
         }
+        .padding(14).frame(maxWidth: .infinity, alignment: .leading)
+        .background(MC.surface, in: RoundedRectangle(cornerRadius: MC.radius, style: .continuous))
     }
-    private func stat(_ value: String, _ label: String) -> some View {
-        VStack(alignment: .leading) { Text(value).font(MC.display(24)); Text(label).font(MC.body(11)).foregroundStyle(MC.muted) }
+}
+
+/// Probes the routes a web Control Room surface reads and shows what staging actually answers, plus the exact
+/// missing input. Inbox, Sell and Create read production data the isolated staging deliberately does not connect.
+struct StagingRoutesView: View {
+    @ObservedObject var store: OwnerStore
+    let title: String, purpose: String, routes: [(String, String)], needs: String
+    @State private var answers: [String: (Int, String)] = [:]
+
+    static func inbox(store: OwnerStore) -> StagingRoutesView {
+        .init(store: store, title: "Inbox", purpose: "Conversations awaiting a reply, AI replies and contacts (web: Work › Inbox).",
+              routes: [("Conversations", "v1/comms/threads?limit=20"), ("Workspace", "v1/workspaces/me")],
+              needs: "GET /v1/comms/threads and /v1/comms/threads/:id/messages connected in staging (owner-workspace-staging.mjs answers 503 for /v1/* outside Core), with seeded conversations.")
+    }
+    static func sell(store: OwnerStore) -> StagingRoutesView {
+        .init(store: store, title: "Sell", purpose: "One list of orders: shop leads, work orders and bookings, music orders (web: Sell › Orders).",
+              routes: [("Platform catalog", "v1/platform/catalog"), ("Compute balance", "v1/compute/balance")],
+              needs: "The order datasets on the staging REST allowlist (today only ops_ai_threads, ops_ai_messages, ops_agent_jobs) and the /v1 order routes, with fixture orders.")
+    }
+    static func create(store: OwnerStore) -> StagingRoutesView {
+        .init(store: store, title: "Create", purpose: "Projects, library, channels and campaigns (web: Create).",
+              routes: [("Social accounts", "v1/social/accounts"), ("Campaigns", "v1/social/campaigns"), ("Apps", "v1/apps")],
+              needs: "GET /v1/social/accounts, /v1/social/campaigns and /v1/apps connected in staging, plus the create.* datasets.")
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                MCHero(eyebrow: "Control", title, subtitle: purpose)
+                MCCard {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("WHAT STAGING ANSWERS").font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(MC.gold)
+                        ForEach(routes, id: \.1) { name, path in
+                            HStack(alignment: .top) {
+                                Text(name).font(MC.body(14, weight: .bold)).frame(width: 120, alignment: .leading)
+                                if let answer = answers[path] {
+                                    Text(answer.0 == 200 ? "Connected" : "\(answer.0 == 0 ? "No answer" : "HTTP \(answer.0)") · \(answer.1)")
+                                        .font(MC.body(12)).foregroundStyle(answer.0 == 200 ? MC.green : MC.muted)
+                                } else { ProgressView().controlSize(.small) }
+                            }
+                            .accessibilityElement(children: .combine).accessibilityIdentifier("route-answer")
+                        }
+                    }
+                }
+                MCUnavailable("\(title) is not connected in staging", reason: "This screen shows real data once these routes answer.", dependency: needs)
+            }.padding(16)
+        }
+        .mcPage().navigationTitle(title).navigationBarTitleDisplayMode(.inline)
+        .task {
+            guard let client = store.console.client else { return }
+            for (_, path) in routes { answers[path] = await client.probe(path) }
+        }
     }
 }
 
@@ -260,14 +347,14 @@ struct ChatThreadView: View {
                     ForEach(store.eligibleDevices) { Text($0.displayName).tag($0.nodeId) }
                 }.pickerStyle(.segmented)
                 HStack {
-                    TextField("Message McCluster", text: $draft, axis: .vertical).lineLimit(1...4)
+                    TextField("Message McCluster", text: $draft, axis: .vertical).lineLimit(1...4).accessibilityIdentifier("chat-input")
                         .padding(10).background(MC.surface2, in: RoundedRectangle(cornerRadius: 14))
                     Button {
                         let text = draft; draft = ""
                         Task { await store.send(text, in: thread.id, nodeId: route == "auto" ? nil : route) }
                     } label: { Image(systemName: "arrow.up.circle.fill").font(.system(size: 32)) }
                         .disabled(draft.trimmingCharacters(in: .whitespaces).isEmpty || (turn.map { !$0.isFinished } ?? false))
-                        .accessibilityLabel("Send")
+                        .accessibilityLabel("Send").accessibilityIdentifier("chat-send")
                 }
             }.padding(12).background(MC.surface)
         }
@@ -285,8 +372,20 @@ struct MessageBubble: View {
             if mine { Spacer(minLength: 40) }
             VStack(alignment: .leading, spacing: 4) {
                 Text(message.content ?? "").font(MC.body(15)).textSelection(.enabled)
-                if !mine, let receipt = [message.model, message.deviceName].compactMap({ $0 }).joined(separator: " · ") as String?, !receipt.isEmpty {
-                    Text(receipt).font(MC.body(11)).foregroundStyle(MC.muted)
+                if !mine {
+                    // Core's own local runner reports node "core-local"; only a named enrolled device is a worker.
+                    let worker = message.deviceName.flatMap { $0.lowercased().contains("core-local") || $0.isEmpty ? nil : $0 }
+                    HStack(spacing: 6) {
+                        Text(worker != nil ? "WORKER" : "CORE-LOCAL").font(MC.body(10, weight: .bold)).kerning(0.6)
+                            .padding(.horizontal, 6).padding(.vertical, 2)
+                            .background((worker != nil ? MC.green : MC.amber).opacity(0.18), in: Capsule())
+                            .foregroundStyle(worker != nil ? MC.green : MC.amber)
+                        Text([message.model, message.deviceName].compactMap { $0 }.joined(separator: " · ")).font(MC.body(11)).foregroundStyle(MC.muted)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel(worker != nil ? "Answered on worker \(worker!)" : "Answered by Core locally, not a signed worker receipt")
+                    .accessibilityIdentifier(worker != nil ? "route-worker" : "route-core-local")
+                    if worker == nil { Text("Core-local answer, not a signed worker receipt.").font(MC.body(10)).foregroundStyle(MC.muted) }
                 }
                 if mine, let status = message.taskStatus { Text(status).font(MC.body(11)).foregroundStyle(MC.muted) }
             }
@@ -313,6 +412,7 @@ struct DevicesView: View {
                 }.listRowBackground(MC.surface)
             }
         }
+        .overlay { if store.console.devices.isEmpty { MCEmptyState(systemImage: "desktopcomputer", "No devices yet", message: "Add a Mac or PC from Settings with a one-time code.").padding() } }
         .scrollContentBackground(.hidden).mcPage().navigationTitle("Devices & models")
         .refreshable { await store.console.refresh() }
     }
@@ -320,7 +420,9 @@ struct DevicesView: View {
 
 struct DeviceDetailView: View {
     @ObservedObject var store: OwnerStore
+    @ObservedObject var console: OwnerConsole
     let device: Device
+    init(store: OwnerStore, device: Device) { self.store = store; self.console = store.console; self.device = device }
     var body: some View {
         let current = store.console.devices.first { $0.nodeId == device.nodeId } ?? device
         List {
@@ -336,7 +438,17 @@ struct DeviceDetailView: View {
                 ForEach(current.models, id: \.implementation) { LabeledContent($0.model ?? $0.implementation, value: $0.ready ? "ready" : "not ready") }
             }.listRowBackground(MC.surface)
             Section("Controls") {
-                Button { Task { await store.console.runTest(on: current) } } label: { Label("Run test job", systemImage: "play.circle") }.disabled(!current.eligible)
+                if current.eligible {
+                    Button { Task { await store.console.runTest(on: current) } } label: { Label("Run test job", systemImage: "play.circle") }.accessibilityIdentifier("device-run-test")
+                } else {
+                    Button { Task { await store.console.requestTest(on: current) } } label: { Label("Ask Core to run a test anyway", systemImage: "questionmark.circle") }
+                        .accessibilityIdentifier("device-request-test")
+                }
+                if let busy = store.console.busy { HStack { ProgressView().controlSize(.small); Text(busy).font(MC.body(12)) } }
+                if let error = store.console.lastError {
+                    Text("Core answered: \(error)").font(MC.body(12)).foregroundStyle(MC.ruby).accessibilityIdentifier("device-core-answer")
+                }
+                if let receipt = store.console.receipt { NavigationLink("Open latest receipt (\(receipt.task.status))") { JobsView(store: store) } }
                 if current.state == "paused" { Button("Resume") { Task { await store.control(current, action: "resume") } } }
                 else { Button("Pause new jobs") { Task { await store.control(current, action: "pause") } }.disabled(!store.has("core.compute.device.update")) }
                 if !current.eligible { Text("Core only queues a job for a device that advertises a ready model.").font(MC.body(12)).foregroundStyle(MC.muted) }
@@ -378,6 +490,8 @@ struct ClustersView: View {
 
 struct JobsView: View {
     @ObservedObject var store: OwnerStore
+    @ObservedObject var console: OwnerConsole
+    init(store: OwnerStore) { self.store = store; self.console = store.console }
     var body: some View {
         let tested = store.console.devices.compactMap { device in device.test.map { (device, $0) } }
         List {
@@ -416,6 +530,7 @@ struct CommandView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 let approvalTools = store.tools.filter { $0.contains("approval") || $0.hasPrefix("core.resume") || $0.contains("objective") }
+                ApprovalsProbe(store: store)
                 if approvalTools.isEmpty {
                     MCUnavailable("Approvals and objectives", reason: "This staging Core does not expose approvals or objectives. The production Control Room shows them under System › Command.",
                                   dependency: "core.resume (pending approvals) and objective tools on an authorized staging Core; the isolated staging gateway allowlist omits them")
@@ -424,6 +539,22 @@ struct CommandView: View {
                 }
             }.padding(16)
         }.mcPage().navigationTitle("Approvals & objectives")
+    }
+}
+
+struct ApprovalsProbe: View {
+    @ObservedObject var store: OwnerStore
+    @State private var answer: (Int, String)?
+    var body: some View {
+        MCCard {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("PENDING APPROVALS").font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(MC.gold)
+                if let answer { Text(answer.0 == 200 ? "Connected" : "HTTP \(answer.0) · \(answer.1)").font(MC.body(13)).foregroundStyle(answer.0 == 200 ? MC.green : MC.muted).accessibilityIdentifier("approvals-answer") }
+                else { ProgressView().controlSize(.small) }
+                Text("Route the web Control Room uses: GET /v1/ai/approvals, POST /v1/ai/approvals/:id/decision.").font(MC.body(11)).foregroundStyle(MC.muted)
+            }
+        }
+        .task { answer = await store.console.client?.probe("v1/ai/approvals") }
     }
 }
 
