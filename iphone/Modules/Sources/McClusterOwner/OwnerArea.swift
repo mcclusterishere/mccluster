@@ -106,6 +106,7 @@ public struct OwnerRootView: View {
                             ("Clusters & pairs", "point.3.connected.trianglepath.dotted", AnyView(ClustersView(store: store))),
                             ("Jobs & receipts", "checkmark.seal", AnyView(JobsView(store: store))),
                         ])
+                        section("System", [("Status", "waveform.path.ecg", AnyView(SystemStatusView(store: store)))])
                         section("Command", [
                             ("Approvals & objectives", "checklist", AnyView(CommandView(store: store))),
                             ("Projects", "folder", AnyView(ProjectsView(store: store))),
@@ -485,6 +486,7 @@ public enum OwnerScreens {
         case "command": CommandView(store: store)
         case "projects": ProjectsView(store: store)
         case "settings": OwnerSettingsView(store: store)
+        case "system": SystemStatusView(store: store)
         default: OwnerRootView(store: store)
         }
     }
@@ -499,5 +501,56 @@ public enum OwnerScreens {
         await store.send(text, in: thread.id, nodeId: nil)
         let state = store.activeTurn[thread.id]
         return "thread \(thread.id) turn \(state?.turnId ?? "-") status \(state?.status ?? "-") error \(store.chatError ?? "-")"
+    }
+}
+
+
+// MARK: - System status
+
+/// Production's public health (read-only, anonymous) beside the staging Core's owner-only status.
+struct SystemStatusView: View {
+    @ObservedObject var store: OwnerStore
+    @State private var production: JSONValue?
+    @State private var productionError: String?
+    @State private var staging: JSONValue?
+    @State private var stagingError: String?
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                MCCard {
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack { Text("Production Core").font(MC.body(16, weight: .bold)); Spacer(); MCPill(production?["ok"] == .bool(true) ? "Healthy" : production == nil ? "Checking" : "Unhealthy", color: production?["ok"] == .bool(true) ? MC.green : MC.gold) }
+                        Text("Public health from api.mccluster.org · read-only").font(MC.body(12)).foregroundStyle(MC.muted)
+                        if let sha = production?["deployment_sha"]?.stringValue { LabeledContent("Deployed", value: String(sha.prefix(12))).font(MC.body(13)) }
+                        if case .object(let caps)? = production?["capabilities"] {
+                            Text(caps.filter { $0.value == .bool(true) }.keys.sorted().map { $0.replacingOccurrences(of: "_", with: " ") }.joined(separator: " · ")).font(MC.body(11)).foregroundStyle(MC.muted)
+                        }
+                        if let productionError { Text(productionError).font(MC.body(12)).foregroundStyle(MC.ruby) }
+                    }
+                }
+                MCCard {
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack { Text("Staging Core").font(MC.body(16, weight: .bold)); Spacer(); MCPill(staging?["ok"] == .bool(true) ? "Connected" : staging == nil ? "Checking" : "Unavailable", color: staging?["ok"] == .bool(true) ? MC.green : MC.gold) }
+                        Text("Owner-only /v1/status on the isolated staging Core").font(MC.body(12)).foregroundStyle(MC.muted)
+                        if let summary = staging?["summary"]?.stringValue { Text(summary).font(MC.body(13)) }
+                        if let deployment = staging?["deployment"]?.stringValue { LabeledContent("Deployment", value: deployment).font(MC.body(13)) }
+                        if let stagingError { Text(stagingError).font(MC.body(12)).foregroundStyle(MC.ruby) }
+                    }
+                }
+                Text("Analytics, logs and resource spend stay on the web Control Room.").font(MC.body(11)).foregroundStyle(MC.muted)
+            }.padding(16)
+        }
+        .mcPage().navigationTitle("Status")
+        .task { await load() }
+        .refreshable { await load() }
+    }
+    private func load() async {
+        do {
+            var request = URLRequest(url: URL(string: "https://api.mccluster.org/v1/health")!); request.timeoutInterval = 15
+            let (data, _) = try await URLSession.shared.data(for: request)
+            production = try JSONDecoder().decode(JSONValue.self, from: data); productionError = nil
+        } catch { productionError = error.localizedDescription }
+        guard let client = store.console.client else { stagingError = "Sign in first."; return }
+        do { staging = try await client.coreStatus(); stagingError = nil } catch { stagingError = error.localizedDescription }
     }
 }

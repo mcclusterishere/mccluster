@@ -103,6 +103,13 @@ public extension StagingClient {
         _ = try await callTool("core.compute.device.update", args)
     }
 
+    /// Staging Core's owner-only status (`GET /v1/status`); a member session gets 403.
+    func coreStatus() async throws -> JSONValue {
+        let (data, response) = try await send(try authorized("v1/status"))
+        guard response.statusCode == 200 else { throw McClusterError.http(response.statusCode, Self.message(data)) }
+        return try JSONDecoder().decode(JSONValue.self, from: data)
+    }
+
     func pairs() async throws -> JSONValue {
         try await json(callTool("core.compute.pairs.list", ["org_id": environment.orgId]))
     }
