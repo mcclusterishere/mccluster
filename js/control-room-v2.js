@@ -182,6 +182,11 @@
   }
   function aiRouteSupported() { return aiDeclared(aiToolSchema(state.coreTools, "core.ai.turn.submit"), "route"); }
   function selectedAiRoute() { return OWNER_AI.route(state.aiRouteSelection, state.aiImplementation, state.aiRouteTarget); }
+  function aiPrim2Supported() {
+    var tool = aiToolSchema(state.coreTools, "core.ai.turn.submit"), route = tool && tool.properties && tool.properties.route;
+    var modes = route && route.properties && route.properties.mode;
+    return Boolean(modes && Array.isArray(modes.enum) && modes.enum.indexOf("prim2") !== -1);
+  }
   function aiTargetSupported(target) {
     var tool = aiToolSchema(state.coreTools, "core.ai.turn.submit");
     var schema = tool && tool.properties && tool.properties.route;
@@ -219,6 +224,11 @@
   function aiRouteProblem() {
     if (!aiRouteSupported()) return state.aiRouteSelection !== "auto" ? "This Core does not support choosing a worker yet." : "";
     var route = selectedAiRoute();
+    if (route.mode === "prim2") {
+      if (!aiPrim2Supported()) return "PRIM II Fast chat is not available on this Core. Choose a Core job or reconnect.";
+      if (state.aiReviewOf || state.aiAttachments.length) return "Fast chat is text-only. Remove attachments or choose a Core job.";
+      return "";
+    }
     if (state.aiRouteTarget && !aiTargetSupported(state.aiRouteTarget)) return "This Core cannot enforce the selected compute target.";
     if (route.mode === "unavailable") return "This target has no verified worker selection. Refresh Devices or choose an available worker.";
     if (state.aiReviewOf) {
@@ -866,7 +876,8 @@
           timeoutError.turn = turn;
           throw timeoutError;
         }
-        return sleep(payload.progress ? 750 : 2000).then(function () { return poll(left - 1); });
+        var route = payload.user_message && payload.user_message.metadata && payload.user_message.metadata.workspace_route;
+        return sleep(route && route.mode === "prim2" ? 700 : payload.progress ? 750 : 2000).then(function () { return poll(left - 1); });
       });
     }
     return poll(attempts);
@@ -930,7 +941,11 @@
     var inputMode = opts.inputMode === "voice" ? "voice" : "text";
     var attachments = state.aiAttachments.slice();
     var allowBrowser = state.aiAllowBrowser === true && support.turnBrowser;
-    if (requestedRoute && requestedRoute.target) allowBrowser = false;
+    if (requestedRoute && (requestedRoute.target || requestedRoute.mode === "prim2")) allowBrowser = false;
+    if (requestedRoute && requestedRoute.mode === "prim2" && content.length > 2800) {
+      state.aiChatError = "Fast chat accepts up to 2,800 characters. Shorten this message or choose a Core job.";
+      render(); return Promise.resolve();
+    }
     var threadPromise = state.selectedAiThreadId
       ? Promise.resolve(aiThreadById(state.selectedAiThreadId))
       : createAiThread(true);
@@ -1842,8 +1857,9 @@
     var ready = coreToolAvailable("core.ai.turn.submit") && coreToolAvailable("core.ai.turn.get");
     var support = aiCoreWord();
     var voiceCaps = aiVoiceCapabilities(), run = selectedAiRun(), problem = aiRouteProblem();
+    var fastSelected = selectedAiRoute().mode === "prim2";
     var runningCount = Object.keys(state.aiRuns).filter(function (id) { return state.aiRuns[id].pending; }).length;
-    var workspaceHead = '<header class="cr-ai-workspace__head"><div><span class="cr-ai-eyebrow">Equity Upreneurs · owner workspace</span><h1>McCluster AI</h1><p>Choose the worker and model for your next message.</p></div><div class="cr-ai-workspace__state"><span class="cr-ai-state' + (ready ? ' cr-ai-state--connected' : '') + '">' + (ready ? 'Core connected' : 'Core unavailable') + '</span>' + (runningCount ? '<span>' + runningCount + ' active run' + (runningCount === 1 ? '' : 's') + '</span>' : '') + '</div></header>';
+    var workspaceHead = '<header class="cr-ai-workspace__head"><div><span class="cr-ai-eyebrow">Equity Upreneurs · owner workspace</span><h1>McCluster AI</h1></div><div class="cr-ai-workspace__state"><span class="cr-ai-state' + (ready ? ' cr-ai-state--connected' : '') + '">' + (ready ? 'Core connected' : 'Core unavailable') + '</span>' + (runningCount ? '<span>' + runningCount + ' active run' + (runningCount === 1 ? '' : 's') + '</span>' : '') + '</div></header>';
     var tabs = '<div class="cr-ai-localnav" aria-label="AI workspace views">' + [["chat", "Chat"], ["devices", "Devices"], ["runs", "Run history"]].map(function (item) {
       return '<button class="cr-ai-localnav__tab' + (state.aiPanel === item[0] ? ' is-on' : '') + '" type="button" data-action="ai-panel" data-panel="' + item[0] + '" aria-pressed="' + (state.aiPanel === item[0]) + '">' + item[1] + '</button>';
     }).join("") + '</div>';
@@ -1862,7 +1878,7 @@
     else if (!messages.length) body = '<div class="cr-ai-chat__empty"><img class="cr-ai-empty-mark" src="assets/img/equity-uprise-mark-white.png" alt=""><span class="cr-ai-eyebrow">One workspace, wherever you are</span><strong>What are we working on?</strong><span>Choose a model and a worker, or let Auto find an available machine. Your accepted work continues when you close this window.</span><div class="cr-ai-starters"><button class="cr-btn" type="button" data-action="ai-starter" data-prompt="Help me plan the next steps for my project.">Plan a project</button><button class="cr-btn" type="button" data-action="ai-starter" data-prompt="Help me work through this problem step by step.">Work through a problem</button></div></div>';
     else body = messages.map(function (message) {
       var mine = message.role === "user", meta = message.metadata || {}, receipt = OWNER_AI.receipt(message);
-      var label = mine ? "You" : message.role === "assistant" ? "McCluster AI" : titleCase(message.role);
+      var label = mine ? "You" : meta.requested_route && meta.requested_route.mode === "prim2" ? "PRIM II" : message.role === "assistant" ? "McCluster AI" : titleCase(message.role);
       var status = mine && ["failed", "canceled"].indexOf(meta.task_status) >= 0 ? ' · ' + (meta.task_status === 'canceled' ? 'Stopped' : 'Failed') : '';
       var speak = !mine && voiceCaps.synthesis ? '<button class="cr-ai-textbtn" type="button" data-action="ai-speak-message" data-id="' + ae(message.id) + '" aria-label="Speak this McCluster AI reply">Speak</button>' : '';
       var controls = !mine ? '<div class="cr-ai-message__actions"><button class="cr-ai-textbtn" type="button" data-action="ai-copy-message" data-id="' + ae(message.id) + '">Copy</button>' + speak + '<button class="cr-ai-textbtn" type="button" data-action="ai-retry" data-id="' + ae(message.id) + '"' + (state.aiChatPending ? ' disabled' : '') + '>Retry with current selection</button>' + (receipt.turn_id && aiDeclared(aiToolSchema(state.coreTools, "core.ai.turn.submit"), "review_of_turn_id") ? '<button class="cr-ai-textbtn" type="button" data-action="ai-review" data-id="' + ae(message.id) + '"' + (state.aiChatPending ? ' disabled' : '') + '>Review on another worker</button>' : '') + '</div>' : (status ? '<button class="cr-ai-textbtn" type="button" data-action="ai-retry" data-id="' + ae(message.id) + '"' + (state.aiChatPending ? ' disabled' : '') + '>Retry with current selection</button>' : '');
@@ -1883,7 +1899,10 @@
       var progress = run && run.progress || {}, taskStatus = progress.status || state.aiChatTask && state.aiChatTask.status || "queued";
       var pendingCopy = taskStatus === "running" ? "Working on your request…" : taskStatus === "leased" ? "Worker reserved. Loading the model…" : taskStatus === "submitting" ? "Saving your message…" : "Queued. Your message is saved.";
       var lastUser = messages.filter(function (m) { return m.role === "user"; }).pop();
-      body += '<article class="cr-ai-message cr-ai-message--assistant cr-ai-message--pending"><div class="cr-ai-message__meta" role="status"><span>McCluster AI</span><span>' + ae(taskStatus) + '</span>' + (progress.node ? '<span class="cr-ai-node">' + ae(OWNER_AI.nodeLabel(progress.node)) + '</span>' : '') + '</div><div class="cr-ai-message__body cr-ai-markdown" id="crAiProgress">' + (progress.content ? OWNER_AI.markdown(progress.content) : '<span class="cr-spin"></span> ' + ae(pendingCopy)) + '</div>' + (progress.fallback_reason ? '<p class="cr-ai-fallback">Fallback: ' + ae(progress.fallback_reason) + '</p>' : '') + aiReceiptStepsHtml(lastUser) + '</article>';
+      var pendingRoute = lastUser && lastUser.metadata && (lastUser.metadata.workspace_route || lastUser.metadata.route) || selectedAiRoute();
+      var pendingFast = pendingRoute.mode === "prim2";
+      var pendingId = state.aiChatTask && state.aiChatTask.id;
+      body += '<article class="cr-ai-message cr-ai-message--assistant cr-ai-message--pending"><div class="cr-ai-message__meta" role="status"><span>' + (pendingFast ? 'PRIM II' : 'Core job') + '</span><span>' + ae(taskStatus) + '</span>' + (progress.node ? '<span class="cr-ai-node">' + ae(OWNER_AI.nodeLabel(progress.node)) + '</span>' : '') + '</div><div class="cr-ai-message__body cr-ai-markdown" id="crAiProgress">' + (progress.content ? OWNER_AI.markdown(progress.content) : '<span class="cr-spin"></span> ' + ae(pendingCopy)) + '</div>' + (!pendingFast && pendingId && taskStatus !== 'submitting' ? '<details class="cr-ai-receipt"><summary>Saved job details</summary><span>Run ' + ae(pendingId) + '</span><span>Selected: ' + ae(OWNER_AI.requestedTarget(pendingRoute)) + '</span></details>' : '') + (progress.fallback_reason ? '<p class="cr-ai-fallback">Fallback: ' + ae(progress.fallback_reason) + '</p>' : '') + aiReceiptStepsHtml(lastUser) + '</article>';
     }
     var modelOptions = [{ implementation: "qwen3.8b.local", model: "qwen3:8b" }];
     state.aiDevices.forEach(function (device) { (device.models || []).forEach(function (model) { if (model.implementation && !modelOptions.some(function (x) { return x.implementation === model.implementation; })) modelOptions.push(model); }); });
@@ -1898,6 +1917,7 @@
       return aiTargetSupported(family.key) ? family : Object.assign({}, family, { status: "Not confirmed" });
     });
     var options = [{ value: "auto", label: "Auto · healthy worker" }];
+    if (aiPrim2Supported() || fastSelected) options.unshift({ value: "prim2", label: aiPrim2Supported() ? "PRIM II · Fast chat" : "PRIM II · Unavailable" });
     families.forEach(function (family) {
       var members = state.aiDevices.filter(function (d) { return OWNER_AI.targetRole(d) === family.key; });
       if (!members.length || !aiTargetSupported(family.key)) {
@@ -1932,17 +1952,19 @@
     var attachRow = (support.turnImages ? '<div class="cr-ai-attach"><button class="cr-btn cr-ai-attach__btn" type="button" data-action="ai-attach"' + (!ready || state.aiChatPending || state.aiAttachments.length >= AI_IMAGE_MAX ? ' disabled' : '') + '>Attach image</button><input id="crAiAttach" type="file" accept="image/*" multiple class="cr-ai-attach__input" aria-label="Attach up to two images" tabindex="-1"><span class="cr-ai-attach__hint" id="crAiAttachHint">' + state.aiAttachments.length + '/2 images · resized on this device</span></div>' : aiCapabilityLine('images', support)) +
       (state.aiAttachments.length ? '<div class="cr-ai-thumbs">' + state.aiAttachments.map(function (a, i) { return '<div class="cr-ai-thumb"><img src="' + ae(a.preview) + '" alt="' + ae(a.name || 'Attached image') + '"><button class="cr-ai-thumb__remove" type="button" data-action="ai-remove-attachment" data-index="' + i + '" aria-label="Remove image">×</button><span class="cr-ai-thumb__meta">' + ae((a.width && a.height ? a.width + '×' + a.height + ' · ' : '') + aiKb(a.bytes)) + '</span></div>'; }).join('') + '</div>' : '');
     var browserSwitch = '';
-    if (state.aiRouteTarget) {
+    if (fastSelected) {
+      browserSwitch = '<p class="cr-ai-capability">Fast chat uses a short private reply. Images, browser access and job execution are off.</p>';
+    } else if (state.aiRouteTarget) {
       browserSwitch = '<p class="cr-ai-capability">This target answers directly with the selected model. Browser and agent tools are off.</p>';
     } else if (aiBrowserSwitchVisible(state, support)) {
       var readiness = aiBrowserReadiness(messages);
       browserSwitch = '<div class="cr-ai-browser-switch"><span class="cr-ai-browser-switch__text"><b>Use the browser</b><span>' + (state.aiAllowBrowser ? 'Enabled for this turn on an allowed device.' : 'Off for this turn.') + '</span><span class="cr-ai-browser-switch__ready" data-ai-browser-ready="' + ae(readiness.state) + '">' + ae(readiness.text) + '</span></span><button class="cr-switch' + (state.aiAllowBrowser ? ' is-on' : '') + '" type="button" role="switch" aria-checked="' + state.aiAllowBrowser + '" aria-label="Use the browser for this turn" data-action="ai-browser-toggle"' + (!ready || state.aiChatPending ? ' disabled' : '') + '></button></div>';
     } else browserSwitch = aiCapabilityLine('browser', support);
-    return '<div class="cr-ai-workspace">' + workspaceHead + tabs + banners + '<div class="cr-ai-chat"><details class="cr-ai-chat__sidebar" id="crAiHistory"' + (state.aiHistoryOpen ? ' open' : '') + '><summary>Conversations <span>' + state.aiThreads.length + '</span></summary><div class="cr-ai-chat__sidehead"><button class="cr-btn cr-btn--primary" type="button" data-action="ai-new-thread"' + (state.pending.aiThreadCreate ? ' disabled' : '') + '>+ New chat</button><label class="sr-only" for="crAiHistorySearch">Search loaded conversations</label><input id="crAiHistorySearch" class="cr-input" type="search" placeholder="Search loaded chats" value="' + ae(state.aiHistorySearch) + '"></div><div class="cr-ai-chat__threads">' + threads + '</div>' + (state.aiThreadHasMore ? '<button class="cr-ai-textbtn" type="button" data-action="ai-more-threads"' + (state.pending.aiMoreThreads ? ' disabled' : '') + '>Load earlier conversations</button>' : '') + '<div class="cr-ai-history__foot"><span>Search covers loaded titles and messages in opened chats.</span><a href="#create:projects" data-nav-route="#create:projects">Open projects</a><span>Linking projects to chats needs implementation.</span></div></details><section class="cr-ai-chat__main"><header class="cr-ai-chat__head"><div><b>' + ae(selected ? selected.title : 'New conversation') + '</b><p>' + (state.aiChatPending ? 'You can start another conversation while this job runs.' : 'Saved across devices through your owner account.') + '</p></div><button class="cr-ai-textbtn" type="button" data-action="ai-refresh-thread">Reconnect</button></header><div class="cr-ai-chat__messages" id="crAiMessages">' + (messageError ? sourceBanner(messageError, 'Conversation') : '') + body + '</div><footer class="cr-ai-chat__composer">' +
+    return '<div class="cr-ai-workspace">' + workspaceHead + tabs + banners + '<div class="cr-ai-chat"><details class="cr-ai-chat__sidebar" id="crAiHistory"' + (state.aiHistoryOpen ? ' open' : '') + '><summary>Conversations <span>' + state.aiThreads.length + '</span></summary><div class="cr-ai-chat__sidehead"><button class="cr-btn cr-btn--primary" type="button" data-action="ai-new-thread"' + (state.pending.aiThreadCreate ? ' disabled' : '') + '>+ New chat</button><label class="sr-only" for="crAiHistorySearch">Search loaded conversations</label><input id="crAiHistorySearch" class="cr-input" type="search" placeholder="Search chats" value="' + ae(state.aiHistorySearch) + '"></div><div class="cr-ai-chat__threads">' + threads + '</div>' + (state.aiThreadHasMore ? '<button class="cr-ai-textbtn" type="button" data-action="ai-more-threads"' + (state.pending.aiMoreThreads ? ' disabled' : '') + '>Load earlier conversations</button>' : '') + '<div class="cr-ai-history__foot"><span>Search covers loaded titles and messages in opened chats.</span><a href="#create:projects" data-nav-route="#create:projects">Open projects</a><span>Linking projects to chats needs implementation.</span></div></details><section class="cr-ai-chat__main"><header class="cr-ai-chat__head"><div><b>' + ae(selected ? selected.title : 'New conversation') + '</b><p>' + (state.aiChatPending ? 'You can start another conversation while this job runs.' : 'Saved across devices through your owner account.') + '</p></div><button class="cr-ai-textbtn" type="button" data-action="ai-refresh-thread">Reconnect</button></header><div class="cr-ai-chat__messages" id="crAiMessages">' + (messageError ? sourceBanner(messageError, 'Conversation') : '') + body + '</div><footer class="cr-ai-chat__composer">' +
       (state.aiChatError ? '<p class="cr-fail" role="alert">' + ae(state.aiChatError) + '</p>' : '') + (state.aiVoiceError ? '<p class="cr-fail cr-ai-voice-error">' + ae(state.aiVoiceError) + '</p>' : '') +
       (state.aiReviewOf ? '<div class="cr-ai-notice">Reviewing a saved result. Choose a different worker below.<button class="cr-ai-textbtn" type="button" data-action="ai-cancel-review">Cancel review</button></div>' : '') +
-      '<div class="cr-ai-routing">' + modelSelect + deviceSelect + '</div>' + familyStatus + (problem ? '<p class="cr-ai-route-error" role="status">' + ae(problem) + '</p>' : '') + (!aiRouteSupported() ? '<p class="cr-ai-capability">This Core supports automatic routing only.</p>' : '') +
-      '<div class="cr-ai-chat__composerbox"><textarea class="cr-textarea" id="crAiComposer" rows="3" placeholder="Message McCluster…" aria-label="Message McCluster AI"' + (!ready || state.aiChatPending || state.aiVoiceListening ? ' disabled' : '') + '></textarea><div class="cr-ai-composer__actions"><details class="cr-ai-compose-tools" id="crAiComposeTools"><summary>Attachments &amp; tools</summary><div>' + attachRow + browserSwitch + '<p class="cr-muted">Document uploads and project knowledge need implementation. Images use a compatible vision model.</p></div></details><button class="cr-btn cr-btn--voice' + (state.aiVoiceListening ? ' is-listening' : '') + '" type="button" data-action="ai-voice-toggle"' + (!ready || state.aiChatPending || !voiceCaps.recognition ? ' disabled' : '') + ' aria-pressed="' + state.aiVoiceListening + '">' + (state.aiVoiceListening ? 'Stop mic' : 'Talk') + '</button>' +
+      '<div class="cr-ai-routing">' + deviceSelect + (fastSelected ? '' : modelSelect) + '</div>' + (fastSelected ? '<p class="cr-ai-mode-note">Quick private reply. Choose a Core worker above to run a job.</p>' : '<details class="cr-ai-compute-note"><summary>Worker readiness</summary>' + familyStatus + '</details>') + (problem ? '<p class="cr-ai-route-error" role="status">' + ae(problem) + '</p>' : '') + (!aiRouteSupported() ? '<p class="cr-ai-capability">This Core supports automatic routing only.</p>' : '') +
+      '<div class="cr-ai-chat__composerbox"><textarea class="cr-textarea" id="crAiComposer" rows="2" placeholder="Message McCluster…" aria-label="Message McCluster AI"' + (!ready || state.aiChatPending || state.aiVoiceListening ? ' disabled' : '') + '></textarea><div class="cr-ai-composer__actions"><details class="cr-ai-compose-tools" id="crAiComposeTools"><summary>Attachments &amp; tools</summary><div>' + attachRow + browserSwitch + '<p class="cr-muted">Document uploads and project knowledge need implementation. Images use a compatible vision model.</p></div></details><button class="cr-btn cr-btn--voice' + (state.aiVoiceListening ? ' is-listening' : '') + '" type="button" data-action="ai-voice-toggle"' + (!ready || state.aiChatPending || !voiceCaps.recognition ? ' disabled' : '') + ' aria-pressed="' + state.aiVoiceListening + '">' + (state.aiVoiceListening ? 'Stop mic' : 'Talk') + '</button>' +
       (state.aiChatPending ? '<button class="cr-btn cr-btn--danger" type="button" data-action="ai-stop"' + (!coreToolAvailable('core.ai.turn.stop') || !state.aiChatTask || state.aiChatTask.status === 'submitting' || run && run.stopRequested ? ' disabled' : '') + '>' + (run && run.stopRequested ? 'Stopping…' : 'Stop') + '</button>' : '<button class="cr-btn cr-btn--primary" type="button" data-action="ai-send"' + (!ready || state.aiVoiceListening || problem ? ' disabled' : '') + '>Send</button>') + '</div></div>' +
       (state.aiVoiceListening || state.aiVoiceSpeaking || state.aiVoiceTranscript ? '<div class="cr-ai-voice-status" role="status"><span>' + (state.aiVoiceListening ? 'Listening…' : state.aiVoiceSpeaking ? 'Speaking reply' : '') + '</span>' + (state.aiVoiceTranscript ? '<span>' + ae(state.aiVoiceTranscript) + '</span>' : '') + (state.aiVoiceSpeaking ? '<button class="cr-ai-textbtn" type="button" data-action="ai-stop-speaking">Stop voice</button>' : '') + '</div>' : '') +
       '<p class="cr-ai-chat__hint">Enter to send · Shift+Enter for a new line. Talk uses your browser’s speech service. Closing this page leaves accepted work running.</p></footer></section></div></div>';
@@ -3631,6 +3653,25 @@
       (n.reload || authority.reloading ? '<button class="cr-btn cr-btn--primary cr-btn--sm" type="button" data-action="reload-control">Reload Admin Home</button>' : "");
     return '<div class="cr-gap" role="status" data-cr-notice><b>' + esc(n.text) + '</b>' + (buttons ? '<span>' + buttons + '</span>' : "") + '</div>';
   }
+  function fitAiChat() {
+    var messages = $("crAiMessages");
+    var panel = messages && messages.parentElement;
+    if (!panel || !panel.getBoundingClientRect || !panel.style || !panel.style.setProperty) return;
+    var bounds = panel.getBoundingClientRect();
+    var pageOffset = window.scrollY || 0;
+    var bottom = window.innerHeight;
+    if (window.getComputedStyle) [".appbar", ".cr-sections"].forEach(function (selector) {
+      var nav = document.querySelector(selector);
+      if (!nav || !nav.getBoundingClientRect) return;
+      var style = window.getComputedStyle(nav), navBox = nav.getBoundingClientRect();
+      if (style.position === "fixed" && style.visibility !== "hidden" && navBox.height && navBox.top > window.innerHeight / 2) {
+        bottom = Math.min(bottom, navBox.top);
+      }
+    });
+    if (Number.isFinite(bottom)) panel.style.setProperty("--cr-ai-chat-height", Math.floor(bottom - bounds.top - pageOffset - 12) + "px");
+  }
+  window.addEventListener("resize", fitAiChat);
+
   function render() {
     renderNav(); renderTopStatus();
     var root = $("crSurface"); if (!root) return;
@@ -3671,6 +3712,7 @@
     }
     var messagesMount = $("crAiMessages");
     if (messagesMount) {
+      fitAiChat();
       messagesMount.setAttribute("data-thread-id", state.selectedAiThreadId || "");
       messagesMount.scrollTop = !aiScroll || aiScroll.thread !== String(state.selectedAiThreadId || "") || aiScroll.atEnd ? messagesMount.scrollHeight : aiScroll.top;
     }
@@ -4850,7 +4892,7 @@
       state.aiRouteSelection = aiDevice.value;
       var device = state.aiDevices.find(function (item) { return "node:" + OWNER_AI.deviceId(item) === aiDevice.value; });
       state.aiRouteTarget = device ? OWNER_AI.targetRole(device) : aiDevice.value.indexOf("missing:") === 0 ? aiDevice.value.slice(8) : "";
-      if (state.aiRouteTarget) state.aiAllowBrowser = false;
+      if (state.aiRouteTarget || aiDevice.value === "prim2") state.aiAllowBrowser = false;
       state.aiChatError = null; rememberAiRoute(); render();
     });
     var aiComposerInput = $("crAiComposer");
@@ -4858,7 +4900,7 @@
       aiComposerInput.value = state.aiChatDraft || "";
       aiComposerInput.addEventListener("input", function () { state.aiChatDraft = aiComposerInput.value; if (state.selectedAiThreadId) state.aiDrafts[state.selectedAiThreadId] = aiComposerInput.value; });
       aiComposerInput.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" && !e.shiftKey) {
+        if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
           e.preventDefault();
           var send = document.querySelector('[data-action="ai-send"]');
           if (send && !send.disabled) send.click();

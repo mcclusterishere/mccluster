@@ -1,6 +1,7 @@
 import { rest } from '../supabase.mjs';
 import { computeTaskById, listNodes } from './store.mjs';
 import { validateNodeId } from './protocol.mjs';
+import { PRIM2_IMPLEMENTATION } from './prim2-chat.mjs';
 
 export const OWNER_MODELS = Object.freeze({
   'qwen3.8b.local': 'qwen3:8b',
@@ -41,6 +42,11 @@ export function requireWorkspaceOwner(orgId, actor, env = process.env) {
 export function normalizeOwnerRoute(value = {}) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw workspaceError('AI_ROUTE_INVALID', 'Choose Auto or an enrolled worker.', 400);
   const mode = value.mode || 'auto';
+  if (mode === 'prim2') {
+    if (Object.keys(value).some(key => !['mode', 'implementation'].includes(key)) ||
+        (value.implementation && value.implementation !== PRIM2_IMPLEMENTATION)) throw workspaceError('AI_ROUTE_INVALID', 'PRIM II Fast chat uses its private reply path only.', 400);
+    return { mode, implementation: PRIM2_IMPLEMENTATION };
+  }
   if (!['auto', 'node', 'pair'].includes(mode)) throw workspaceError('AI_ROUTE_INVALID', 'Unknown route.', 400);
   const implementation = value.implementation || 'qwen3.8b.local';
   if (Object.hasOwn(value, 'target') && (mode !== 'node' || !OWNER_TARGETS.includes(value.target) || typeof value.implementation !== 'string' || !value.implementation)) throw workspaceError('AI_ROUTE_INVALID', 'Choose an explicit compute target and its enrolled worker.', 400);

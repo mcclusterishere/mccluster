@@ -124,6 +124,37 @@ async function until(check, timeout = 3000) {
 }
 const calls = (f, name) => f.calls.filter(x => x.name === name);
 
+test('legacy #ai and Ask McCluster keep the same durable composer, with opt-in PRIM II fast chat', async t => {
+  const f = fixture();
+  f.tools = structuredClone(CONTROL_TOOLS);
+  f.tools.find(tool => tool.name === 'core.ai.turn.submit').inputSchema.properties.route.properties.mode.enum.push('prim2');
+  const legacy = await openOwner(f, t, { hash: '#ai' });
+  assert.match(legacy.surface(), /PRIM II · Fast chat/);
+  legacy.select('crAiDevice', 'prim2');
+  assert.match(legacy.surface(), /Quick private reply/);
+  assert.doesNotMatch(legacy.surface(), /id="crAiModel"/);
+  legacy.type('crAiComposer', 'What should I do next?');
+  await legacy.click('ai-send'); await legacy.settle();
+  const fast = calls(f, 'core.ai.turn.submit').at(-1).args;
+  assert.deepEqual(fast.route, { mode: 'prim2', implementation: 'ollama.prim2-fast' });
+  assert.equal(fast.allow_browser, undefined);
+  assert.match(legacy.surface(), /First measured tokens/);
+  f.finish(fast.message_id);
+  await until(() => !legacy.state().aiChatPending);
+  assert.match(legacy.surface(), /Selected: PRIM II Fast chat/);
+  const canonical = await openOwner(f, t);
+  assert.match(canonical.surface(), /What should I do next/);
+  canonical.select('crAiDevice', 'node:mac-a');
+  canonical.type('crAiComposer', 'Run the Core fixture.');
+  await canonical.click('ai-send'); await canonical.settle();
+  assert.match(canonical.surface(), /Saved job details/);
+  const job = calls(f, 'core.ai.turn.submit').at(-1).args;
+  assert.equal(job.route.node_id, 'mac-a');
+  assert.ok(canonical.surface().includes(job.message_id));
+  f.finish(job.message_id);
+  await until(() => !canonical.state().aiChatPending);
+});
+
 test('named worker actions submit exact signed-dispatch intent and recover historical receipts', async t => {
   const f = fixture();
   const targets = [['ovh', 'OVH CPU'], ['prime', 'Prime GPU'], ['connected', 'Connected inference']];

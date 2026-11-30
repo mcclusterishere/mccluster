@@ -58,6 +58,9 @@ const SCHEMAS = {
     'core.ai.turn.get': { type: 'object', required: ['org_id', 'turn_id'], properties: { org_id: { type: 'string' }, turn_id: { type: 'string' } }, additionalProperties: false }
   }
 };
+/* This case isolates the client capability and layout; model streaming is tested at the Core boundary. */
+SCHEMAS.prim2 = structuredClone(SCHEMAS.current);
+SCHEMAS.prim2['core.ai.turn.submit'].properties.route = { type: 'object', properties: { mode: { enum: ['prim2'] } } };
 const results = [];
 function check(scope, name, ok, detail) { results.push({ scope, name, pass: !!ok }); console.log((ok ? 'PASS ' : 'FAIL ') + '[' + scope + '] ' + name + (ok ? '' : ' ' + JSON.stringify(detail ?? null))); }
 const json = (route, body, status = 200, headers = {}) => route.fulfill({ status, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-expose-headers': 'content-range', ...headers }, body: JSON.stringify(body) }).catch(() => {});
@@ -328,6 +331,54 @@ try {
     check(S, 'nothing was submitted', submits.length === 0);
     check(S, 'no horizontal overflow', (await overflow(page)) === 0, await overflow(page));
     await page.screenshot({ path: join(OUT, 'ask-member-390.png') });
+    await app.ctx.close();
+  }
+  for (const width of [390, 1280]) {
+    const S = width + 'px owner, PRIM II capability';
+    const app = await setup({ width, height: 844 }, { core: 'prim2' }); const { page, submits } = app;
+    await page.locator('#crAiDevice option[value="prim2"]').waitFor({ state: 'attached' });
+    const composerAtRest = () => page.evaluate(() => {
+      const docks = [...document.querySelectorAll('.appbar,.cr-sections')].map(el => {
+        const style = getComputedStyle(el), rect = el.getBoundingClientRect();
+        return { name: el.className, top: rect.top, bottom: rect.bottom, height: rect.height,
+          fixed: style.position === 'fixed' && style.display !== 'none' && style.visibility !== 'hidden' };
+      }).filter(d => d.fixed && d.height && d.top > innerHeight / 2);
+      const limit = Math.min(innerHeight, ...docks.map(d => d.top));
+      const controls = Object.fromEntries(Object.entries({
+        input: '#crAiComposer', talk: '[data-action="ai-voice-toggle"]', send: '[data-action="ai-send"]',
+      }).map(([key, selector]) => {
+        const el = document.querySelector(selector), rect = el?.getBoundingClientRect();
+        if (!rect?.width || !rect?.height) return [key, null];
+        const x = (rect.left + rect.right) / 2, y = (rect.top + rect.bottom) / 2;
+        const hit = document.elementFromPoint(x, y);
+        return [key, { x, y, top: rect.top, bottom: rect.bottom, hit: el.contains(hit), edgeHit: key !== 'send' || el.contains(document.elementFromPoint(rect.right - 5, y)), target: hit?.className }];
+      }));
+      return { fit: docks.some(d => String(d.name).includes('appbar')) &&
+        Object.values(controls).every(c => c && c.hit && c.edgeHit && c.top >= 0 && c.bottom <= limit),
+        docks, limit, controls, pageScroll: scrollY };
+    });
+    const initialComposer = await composerAtRest();
+    check(S, 'input, Talk and Send are full and unobstructed above the actual fixed dock on load', initialComposer.fit && initialComposer.pageScroll === 0, initialComposer);
+    check(S, 'Fast chat is opt-in', await page.locator('#crAiDevice').inputValue() !== 'prim2');
+    await page.locator('#crAiDevice').selectOption('prim2');
+    await page.getByText('Quick private reply', { exact: false }).waitFor();
+    check(S, 'Fast omits the job model picker and browser switch', await page.locator('#crAiModel,[data-action="ai-browser-toggle"]').count() === 0);
+    const fastComposer = await composerAtRest();
+    check(S, 'input, Talk and Send remain clear of the dock and the Send button right edge is reachable in Fast chat', fastComposer.fit && fastComposer.pageScroll === 0, fastComposer);
+    check(S, 'no horizontal overflow in Fast chat', (await overflow(page)) === 0, await overflow(page));
+    await page.screenshot({ path: join(OUT, `ask-prim2-${width}.png`) });
+    check(S, 'choosing Fast alone dispatches no job', submits.length === 0);
+    if (fastComposer.fit) {
+      await page.locator('#crAiComposer').fill('Send this fixture through Fast chat.');
+      const center = fastComposer.controls.send;
+      if (width < 1000) await page.touchscreen.tap(center.x, center.y);
+      else await page.mouse.click(center.x, center.y);
+      await page.waitForRequest(req => req.url().endsWith('/v1/core/mcp') && req.method() === 'POST' &&
+        req.postDataJSON()?.params?.name === 'core.ai.turn.get', { timeout: 5000 });
+      check(S, 'a real pointer or touch at the visible Send center submits the typed Fast route exactly once',
+        submits.length === 1 && submits[0].content === 'Send this fixture through Fast chat.' && submits[0].route?.mode === 'prim2',
+        submits.map(s => ({ mode: s.route?.mode })));
+    }
     await app.ctx.close();
   }
 } catch (error) {

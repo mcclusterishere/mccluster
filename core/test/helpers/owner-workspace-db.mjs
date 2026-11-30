@@ -12,7 +12,8 @@ export const WORKSPACE_FIXTURE_ORG = '00000000-0000-4000-8000-000000000001';
 export const WORKSPACE_FIXTURE_OWNER = '00000000-0000-4000-8000-000000000003';
 export const WORKSPACE_FIXTURE_MEMBER = '00000000-0000-4000-8000-000000000004';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-const read = (name) => fs.readFileSync(path.join(ROOT, name), 'utf8');
+// Windows Git checkout conversion is not a different reviewed SQL body.
+const read = (name) => fs.readFileSync(path.join(ROOT, name), 'utf8').replace(/\r\n/g, '\n');
 
 export async function createOwnerWorkspaceDatabase({ modulePath = process.env.PGLITE_MODULE_PATH } = {}) {
   if (!modulePath || !path.isAbsolute(modulePath)) throw new Error('Set an absolute pinned PGLITE_MODULE_PATH for the disposable database.');

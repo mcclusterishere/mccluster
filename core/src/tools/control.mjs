@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { prim2ChatConfigured } from '../compute/prim2-chat.mjs';
 import { repoHealth } from '../executors/repo-health.mjs';
 import { enqueueJob } from '../supabase.mjs';
 import { researchWeb } from './research.mjs';
@@ -130,7 +131,7 @@ if (OWNER_WORKSPACE_ENABLED) {
   BASE_TOOLS.push(...DEVICE_TOOLS, ...PAIR_TOOLS);
   const submit = BASE_TOOLS.find(tool => tool.name === 'core.ai.turn.submit');
   Object.assign(submit.inputSchema.properties, {
-    route: { type: 'object', properties: { mode: { type: 'string', enum: ['auto', 'node', 'pair'] }, target: { type: 'string', enum: OWNER_TARGETS, description: 'An explicit inference-only target pinned to node_id.' }, node_id: { type: 'string' }, pair_id: { type: 'string' }, implementation: { type: 'string' } }, additionalProperties: false },
+    route: { type: 'object', properties: { mode: { type: 'string', enum: ['auto', 'node', 'pair', ...(prim2ChatConfigured() ? ['prim2'] : [])] }, target: { type: 'string', enum: OWNER_TARGETS, description: 'An explicit inference-only target pinned to node_id.' }, node_id: { type: 'string' }, pair_id: { type: 'string' }, implementation: { type: 'string' } }, additionalProperties: false },
     review_of_turn_id: { type: 'string' },
   });
   BASE_TOOLS.push({ name: 'core.ai.turn.stop', title: 'Stop a saved conversation run', description: 'Stop an owner conversation run, cancel its outstanding compute leases and fence late results.', inputSchema: { type: 'object', required: ['org_id', 'turn_id'], properties: { org_id: { type: 'string' }, turn_id: { type: 'string' } }, additionalProperties: false } });

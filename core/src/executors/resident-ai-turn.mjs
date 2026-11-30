@@ -7,6 +7,7 @@ import { visionImplementations } from '../compute/local-ai-client.mjs';
 import { emitCoreEvent, jobTraceId } from '../observability.mjs';
 import { stopIfLeaseLost } from '../lease.mjs';
 import { normalizeOwnerRoute, requireWorkspaceOwner } from '../compute/owner-routing.mjs';
+import { streamPrim2Chat } from '../compute/prim2-chat.mjs';
 
 // One ops_ai_messages row must stay loadable in the Control Room (select=*
 // over 200 messages), so the assistant metadata is bounded before the insert:
@@ -187,6 +188,7 @@ export function isRefusalCode(code) {
 }
 
 export function refusalAnswer(code, { images = 0, allowBrowser = false } = {}) {
+  if (String(code).startsWith('AI_ROUTE_PRIM2_')) return 'PRIM II Fast chat could not complete. No other route was used. Retry Fast chat or explicitly choose a Core job.';
   if (code === 'LOCAL_AI_NO_VISION_NODE') {
     const subject = images ? `look at the attached image${images > 1 ? 's' : ''}` : 'run this browser turn';
     return `No vision-capable node is live right now, so I could not ${subject}. ${images ? 'The images were not sent to a text model. ' : ''}Try again when the owner's node is online.`;
@@ -281,6 +283,7 @@ export async function residentAiTurnWith(job, { signal, agentDependencies } = {}
       user_message_id: userMessageId,
       assistant_message_id: assistantMessageId,
       model: existingAssistant.model || 'unknown',
+      ...(existingAssistant.metadata?.inference === 'refused' ? { inference: 'refused', error_code: existingAssistant.metadata.error_code } : {}),
       implementation: existingAssistant.implementation || 'mccluster-owned',
       replayed: true,
       summary: 'Recovered already-persisted McCluster reply without re-running inference.',
@@ -313,7 +316,8 @@ export async function residentAiTurnWith(job, { signal, agentDependencies } = {}
   const actorKind = typeof userMessage.metadata?.actor_kind === 'string' ? clean(userMessage.metadata.actor_kind, 40) || null : null;
   const ownerRoute = userMessage.metadata?.workspace_route ? normalizeOwnerRoute(userMessage.metadata.workspace_route) : null;
   if (ownerRoute) requireWorkspaceOwner(orgId, { kind: actorKind, user_id: actorUserId });
-  const inferenceOnly = Boolean(ownerRoute?.target);
+  const fast = ownerRoute?.mode === 'prim2';
+  const inferenceOnly = Boolean(ownerRoute?.target || fast);
   const multimodal = images.length > 0 || allowBrowser;
   const bounds = allowBrowser ? BROWSER_TURN : TEXT_TURN;
   const context = { orgId, turnId: job.id, before: userMessage.created_at, allowBrowser, actorKind, actorUserId };
@@ -332,7 +336,7 @@ export async function residentAiTurnWith(job, { signal, agentDependencies } = {}
   const researchStarted = Date.now();
   const [research, memory] = await Promise.all([
     objective ? fetchCurrentResearch(objective) : null,
-    relevantMemory({ orgId, content: userMessage.content, before: userMessage.created_at }),
+    fast ? { available: false, memories: [], messages: [] } : relevantMemory({ orgId, content: userMessage.content, before: userMessage.created_at }),
   ]);
   if (research) {
     const found = research.ok && research.result_count > 0;
@@ -420,7 +424,18 @@ export async function residentAiTurnWith(job, { signal, agentDependencies } = {}
   const inferenceStarted = Date.now();
   try {
     const unavailable = !inferenceOnly && memoryUnavailableAnswer(userMessage.content, memory);
-    response = unavailable ? { model: 'mccluster-context-status', message: { content: unavailable }, tool_receipts: [], inference_rounds: [], duration_ms: 0 } : await runResidentAgent({
+    if (fast) {
+      if (images.length || allowBrowser || userMessage.metadata?.review_source) return persistRefusal('AI_ROUTE_PRIM2_REJECTED', 'Fast chat is text-only.');
+      if (userMessage.metadata?.prim2_dispatch_started) return persistRefusal('AI_ROUTE_PRIM2_INTERRUPTED', 'A previous Fast chat attempt started. It will not be run again automatically.');
+      userMessage.metadata = { ...(userMessage.metadata || {}), prim2_dispatch_started: true };
+      await updateUserState({ orgId, userMessage, job, status: 'running' });
+      stopIfLeaseLost(job, signal, 'streaming PRIM II');
+      const fastChat = agentDependencies?.fastChat || streamPrim2Chat;
+      response = await fastChat({ messages: history, signal, onProgress: async progress => {
+        userMessage.metadata = { ...userMessage.metadata, workspace_progress: progress };
+        await updateUserState({ orgId, userMessage, job, status: 'running' });
+      } });
+    } else response = unavailable ? { model: 'mccluster-context-status', message: { content: unavailable }, tool_receipts: [], inference_rounds: [], duration_ms: 0 } : await runResidentAgent({
       messages: history,
       context,
       checkpoint: async (receipts) => {

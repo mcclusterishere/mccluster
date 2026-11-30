@@ -95,6 +95,7 @@
   function recovery(device) { return String(device && device.recovery || STATES[deviceState(device)][1]); }
   function route(selection, implementation, target) {
     var value = String(selection || "auto"), result = { mode: "auto", implementation: implementation || "qwen3.8b.local" };
+    if (value === "prim2") return { mode: "prim2", implementation: "ollama.prim2-fast" };
     if (value.indexOf("node:") === 0) { result.mode = "node"; result.node_id = value.slice(5); if (target) result.target = target; }
     else if (value.indexOf("pair:") === 0) { result.mode = "pair"; result.pair_id = value.slice(5); result.implementation = "qwen3.5.27b.pair"; }
     else if (value !== "auto") result.mode = "unavailable";
@@ -131,6 +132,7 @@
     if (!requested || typeof requested !== "object") return "Not recorded";
     if (requested.mode === "node") return TARGET_LABELS[targetRole(requested)] || requested.node_id || "Not recorded";
     if (requested.mode === "pair") return "Deep Reasoning (two-Mac pair)";
+    if (requested.mode === "prim2") return "PRIM II Fast chat";
     return requested.mode === "auto" ? "Auto" : "Not recorded";
   }
   function receipt(message) {

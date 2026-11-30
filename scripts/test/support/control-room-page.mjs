@@ -23,8 +23,9 @@
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-export const ROOT = process.env.AUTH_TEST_SOURCE_ROOT || new URL('../../../', import.meta.url).pathname;
+export const ROOT = process.env.AUTH_TEST_SOURCE_ROOT || fileURLToPath(new URL('../../../', import.meta.url));
 const read = path => readFileSync(join(ROOT, path), 'utf8');
 
 export const PRINCIPALS = {

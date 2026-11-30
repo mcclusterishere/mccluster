@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { rest } from './supabase.mjs';
 import { validateChatImages } from './compute/ai-chat-images.mjs';
+import { prim2ChatConfigured } from './compute/prim2-chat.mjs';
 import { assertWorkspaceSchema, normalizeOwnerRoute, requireWorkspaceOwner, workspaceError } from './compute/owner-routing.mjs';
 
 // Images per chat turn (ai.chat itself takes four; a turn carries at most two).
@@ -169,6 +170,11 @@ async function submitWorkspaceTurn({ orgId, threadId, messageId, assistantMessag
   requireWorkspaceOwner(orgId, actor);
   await assertWorkspaceSchema(restImpl);
   const requestedRoute = normalizeOwnerRoute(route);
+  if (requestedRoute.mode === 'prim2') {
+    if (!prim2ChatConfigured()) throw workspaceError('AI_ROUTE_PRIM2_UNAVAILABLE', 'The private PRIM II reply path is not configured.', 503);
+    if (allowBrowser || images?.length || reviewOfTurnId) throw workspaceError('AI_ROUTE_PRIM2_REJECTED', 'PRIM II Fast chat accepts text only and does not execute tools or review worker results.', 400);
+    if (content.length > 2800) throw workspaceError('AI_ROUTE_PRIM2_REJECTED', 'Keep Fast chat under 2800 characters, or select a Core job.', 400);
+  }
   if (requestedRoute.target && allowBrowser === true) {
     throw workspaceError('AI_ROUTE_TOOLS_DISABLED', 'This compute selection runs inference only. Turn off browser access to send this message.', 400);
   }

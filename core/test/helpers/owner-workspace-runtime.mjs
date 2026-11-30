@@ -10,7 +10,7 @@ import https from 'node:https';
 import { once } from 'node:events';
 import { spawn, execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createOwnerWorkspaceDatabase, startOwnerWorkspaceRestFixture, WORKSPACE_FIXTURE_ORG as ORG, WORKSPACE_FIXTURE_OWNER as OWNER, WORKSPACE_FIXTURE_MEMBER as MEMBER } from './owner-workspace-db.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -36,7 +36,8 @@ export async function startOwnerWorkspaceRuntime({ modulePath = process.env.PGLI
   delete env.CORE_COMPUTE_ENROLL_TOKEN; delete env.CORE_COMPUTE_ALLOW_LEGACY_ENROLL;
   Object.assign(process.env, env);
   const spawnService = (file, extra = {}, input) => {
-    const child = spawn(process.execPath, ['--import', path.join(ROOT, 'core/test/helpers/loopback-only.mjs'), path.join(ROOT, file)], { env: { ...env, ...extra }, stdio: ['pipe', 'pipe', 'pipe'] });
+    const guard = pathToFileURL(path.join(ROOT, 'core/test/helpers/loopback-only.mjs')).href;
+    const child = spawn(process.execPath, ['--import', guard, path.join(ROOT, file)], { env: { ...env, ...extra }, stdio: ['pipe', 'pipe', 'pipe'] });
     child.fixtureLog = '';
     const record = chunk => { child.fixtureLog = (child.fixtureLog + String(chunk)).slice(-160_000); logs.push(String(chunk)); };
     child.stdout.on('data', record); child.stderr.on('data', record);
