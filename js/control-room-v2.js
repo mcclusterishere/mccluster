@@ -3755,12 +3755,11 @@
       }
     });
     if (!Number.isFinite(bottom)) return;
-    /* The room left under the page chrome. On a phone that is too little for a conversation, so
-       the chat takes the usable viewport instead (capped) and the chrome scrolls away above it;
-       either way the composer ends above the dock. */
-    var room = Math.floor(bottom - bounds.top - pageOffset - 12);
-    var usable = Math.min(Math.floor(bottom - 16), 600);
-    panel.style.setProperty("--cr-ai-chat-height", (room >= 420 ? room : Math.max(room, usable)) + "px");
+    /* Desktop: the pane takes the room left under the page chrome, so its composer ends above
+       the dock. Phone: the page scrolls and the composer is pinned above the dock instead, at
+       the clearance published here (the stylesheet decides which of the two applies). */
+    panel.style.setProperty("--cr-ai-chat-height", Math.floor(bottom - bounds.top - pageOffset - 12) + "px");
+    panel.style.setProperty("--cr-ai-dock-clear", Math.max(8, Math.ceil(window.innerHeight - bottom + 8)) + "px");
   }
   window.addEventListener("resize", fitAiChat);
   /* The first measurement can run before fonts, banners and the restored scroll position have
@@ -3819,6 +3818,12 @@
       fitAiChatSoon();
       messagesMount.setAttribute("data-thread-id", state.selectedAiThreadId || "");
       messagesMount.scrollTop = !aiScroll || aiScroll.thread !== String(state.selectedAiThreadId || "") || aiScroll.atEnd ? messagesMount.scrollHeight : aiScroll.top;
+      /* On a phone the page is the scroller. While a reply is arriving, follow it, but only when
+         the owner is already near the end (or has just sent), never when they scrolled up to read. */
+      if (state.aiChatPending && window.scrollTo && window.matchMedia && !window.matchMedia("(min-width:960px)").matches) {
+        var pageDoc = document.documentElement, pageGap = pageDoc.scrollHeight - (window.scrollY || 0) - window.innerHeight;
+        if (pageGap < 320 || state.aiChatTask && state.aiChatTask.status === "submitting") window.scrollTo(0, pageDoc.scrollHeight);
+      }
     }
     if (state.surface === "analytics" && window.CR.analytics) {
       var analyticsHost = $("crAnalyticsMount");
@@ -4989,17 +4994,12 @@
       searchAiHistory();
     });
     if (aiSearch && state.aiHistorySearch) applyAiHistoryFilter();
-    /* The composer grows with the message, and on a phone focusing it brings the whole
-       conversation panel into view above the dock. */
+    /* The composer grows with the message, up to a third of the screen. */
     var aiBox = $("crAiComposer");
     if (aiBox && aiBox.style) {
-      var growAiBox = function () { aiBox.style.height = "auto"; aiBox.style.height = Math.min(aiBox.scrollHeight || 0, Math.round((window.innerHeight || 800) * .4)) + "px"; };
+      var growAiBox = function () { aiBox.style.height = "auto"; aiBox.style.height = Math.min(aiBox.scrollHeight || 0, Math.round((window.innerHeight || 800) * .33)) + "px"; };
       aiBox.addEventListener("input", growAiBox);
       if (aiBox.value) growAiBox();
-      aiBox.addEventListener("focus", function () {
-        var panel = aiBox.closest && aiBox.closest(".cr-ai-chat__main");
-        if (panel && panel.scrollIntoView && window.matchMedia && !window.matchMedia("(min-width:960px)").matches) panel.scrollIntoView({ block: "end", behavior: "smooth" });
-      });
     }
     var aiModel = $("crAiModel");
     if (aiModel) aiModel.addEventListener("change", function () { state.aiImplementation = aiModel.value; rememberAiRoute(); render(); });
