@@ -1,0 +1,48 @@
+/* Control · R&D (js/control-room/rnd.js). Mobile first; breakpoints only add room. */
+.cr-rnd { display: grid; gap: 14px; min-width: 0; }
+.cr-rnd__lede { margin: 0; }
+.cr-rnd__bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.cr-rnd__bar .cr-input, .cr-rnd__form .cr-input, .cr-rnd__form .cr-select, .cr-rnd .cr-select { font-size: max(16px, 1rem); width: 100%; box-sizing: border-box; }
+.cr-rnd__filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.cr-rnd__filters .cr-chip.is-active { outline: 2px solid currentColor; outline-offset: 1px; font-weight: 700; }
+.cr-rnd__field { display: grid; gap: 6px; min-width: 0; }
+.cr-rnd__field > span { font-size: 13px; font-weight: 600; }
+.cr-rnd__field--inline { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.cr-rnd__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.cr-rnd__card { display: grid; gap: 8px; min-width: 0; border-left: 4px solid transparent; overflow-wrap: anywhere; }
+.cr-rnd__card--verified { border-left-color: #3fa86b; }
+.cr-rnd__card--failed { border-left-color: #d0453f; }
+.cr-rnd__card--pending, .cr-rnd__card--inconclusive { border-left-color: #d9a43a; }
+.cr-rnd__card--running, .cr-rnd__card--idea { border-left-color: #5b8bd6; }
+.cr-rnd__head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between; }
+.cr-rnd__head h3 { margin: 0; font-size: 17px; }
+.cr-rnd__badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.cr-rnd__result { font-weight: 700; }
+.cr-rnd__meta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 0; }
+.cr-rnd__meta dt { font-size: 12px; opacity: .75; }
+.cr-rnd__meta dd { margin: 0; }
+.cr-rnd__evidence { margin: 6px 0 0; padding-left: 18px; }
+.cr-rnd__evidence code { font-size: 12px; }
+.cr-rnd__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cr-rnd__actions .cr-btn { min-height: 44px; }
+.cr-rnd__form { display: grid; gap: 12px; min-width: 0; }
+.cr-rnd__group { display: grid; gap: 10px; border: 1px solid rgba(127, 127, 127, .35); border-radius: 12px; padding: 12px; min-width: 0; }
+@media (min-width: 720px) {
+  .cr-rnd__bar { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .cr-rnd__meta { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cr-rnd__group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cr-rnd__group legend { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .cr-rnd__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Result badges carry their own colour and icon so failed, pending and verified read apart at a glance,
+   whatever shell hosts the module. Colours pair with a text label and an icon (never colour alone). */
+.cr-rnd__result { display: inline-flex; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 13px; border: 1px solid transparent; }
+.cr-rnd__result[data-result="verified"] { background: #163d29; color: #a8f0c4; border-color: #2f7a52; }
+.cr-rnd__result[data-result="failed"] { background: #4a1714; color: #ffb4ad; border-color: #a33a33; }
+.cr-rnd__result[data-result="pending"], .cr-rnd__result[data-result="inconclusive"] { background: #43330f; color: #f7d58a; border-color: #94702a; }
+.cr-rnd__result[data-result="running"], .cr-rnd__result[data-result="idea"] { background: #16294a; color: #b5cdf7; border-color: #3a5f9e; }
+.cr-rnd__delivery { display: inline-flex; padding: 4px 10px; border-radius: 999px; font-size: 13px; border: 1px dashed rgba(127, 127, 127, .6); }
+.cr-rnd__head .cr-state--ai { padding: 2px 8px; border-radius: 999px; background: #e8c877; color: #111; font-size: 12px; font-weight: 700; }
+.cr-rnd__field--inline { max-width: 360px; }

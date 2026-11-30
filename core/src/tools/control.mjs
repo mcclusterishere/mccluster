@@ -13,6 +13,7 @@ import { DEVICE_TOOLS, callDeviceTool } from './devices.mjs';
 import { PAIR_TOOLS, callPairTool } from './pairs.mjs';
 import { requireWorkspaceOwner } from '../compute/owner-routing.mjs';
 import { WORKSTREAM_TOOLS, callWorkstreamTool } from './workstream.mjs';
+import { RND_TOOLS, callRndTool } from './rnd.mjs';
 import { PRODUCTION_TOOLS, callProductionTool } from './production.mjs';
 import { submitResidentAiTurn, getResidentAiTurn } from '../resident-ai.mjs';
 import { GAME_LORE_INPUT_SCHEMA, readGameLore } from '../game-lore.mjs';
@@ -139,7 +140,7 @@ if (OWNER_WORKSPACE_ENABLED) {
   BASE_TOOLS.push({ name: 'core.ai.turn.stop', title: 'Stop a saved conversation run', description: 'Stop an owner conversation run, cancel its outstanding compute leases and fence late results.', inputSchema: { type: 'object', required: ['org_id', 'turn_id'], properties: { org_id: { type: 'string' }, turn_id: { type: 'string' } }, additionalProperties: false } });
 }
 
-BASE_TOOLS.push(...ONTOLOGY_TOOLS, ...INGESTION_TOOLS, ...WORKSTREAM_TOOLS, ...DISPATCH_TOOLS, ...PRODUCTION_TOOLS);
+BASE_TOOLS.push(...ONTOLOGY_TOOLS, ...INGESTION_TOOLS, ...WORKSTREAM_TOOLS, ...RND_TOOLS, ...DISPATCH_TOOLS, ...PRODUCTION_TOOLS);
 
 BASE_TOOLS.push(...activeMeetingTools());
 
@@ -320,6 +321,7 @@ export async function callControlTool(name, args = {}, options = {}) {
   }
 
   if (name.startsWith('core.workstream.')) return callWorkstreamTool(name, args, options);
+  if (name.startsWith('core.rnd.')) return callRndTool(name, args, options);
   if (name.startsWith('core.production.')) return callProductionTool(name, args, options);
 
   // The dispatch front end routes into the tools above (never into
