@@ -890,10 +890,13 @@ try {
     await page.waitForFunction(() => { const d = document.getElementById('mccInstalledDock'); return d && /Reconnecting/.test((d.querySelector('[data-app-player="status"]') || {}).textContent || ''); }, null, { timeout: 5000 }).catch(() => {});
     const dock = () => page.evaluate(() => {
       const d = document.getElementById('mccInstalledDock'), q = s => d && d.querySelector(s);
+      /* the one Play/Pause the bar shows (the Release 1 dock fix): on this page the red Music tab, the dock's own hidden */
+      const shown = [...document.querySelectorAll('.appbar [data-appnav="music"], .appbar [data-app-player="play"]')]
+        .filter(n => n.getClientRects().length && /^(Pause|Play) music$/.test(n.getAttribute('aria-label') || '')).map(n => n.getAttribute('aria-label'));
       /* the words ride on the dock's own status line since the M3 follow-up (they were cut under the title) */
       return { active: document.documentElement.classList.contains('mcc-app-dock-active'), mini: getComputedStyle(document.getElementById('musicMini')).display,
         line: q('[data-app-player="status"]') ? q('[data-app-player="status"]').textContent : null,
-        play: q('[data-app-player="play"]') ? q('[data-app-player="play"]').getAttribute('aria-label') : null,
+        play: shown.join(' + ') || null,
         label: q('[data-app-player="open"]') ? q('[data-app-player="open"]').getAttribute('aria-label') : null };
     });
     const down = await dock();
@@ -1043,7 +1046,10 @@ try {
     await page.waitForFunction(() => document.querySelector('.appbar [data-appnav="music"]').classList.contains('is-sound'), null, { timeout: 3000 }).catch(() => {});
     check('listen, a song playing: the middle button shows Pause, as on the album', (await tab()).sound, await tab());
     check('listen, a song playing: the bar\'s Music tab is told as "Pause music", what a tap does (it was link "Music")', await told() === 'link "Pause music"', await told());
-    await page.evaluate(() => window.scrollTo(0, 300));
+    /* instant, as the next scenario does: the page's html{scroll-behavior:smooth} turned scrollTo(0, 300) into a glide of
+       about a third of a second from where the row's click left it (769 here), and CI read the place mid-glide (311), then
+       300 after the tap, as if the tap had moved the page */
+    await page.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }));
     await sleep(300);
     const before = await tab();
     await page.locator('.appbar [data-appnav="music"]').click();
@@ -1086,18 +1092,28 @@ try {
       focus: document.activeElement === document.querySelector('.appbar [data-appnav="music"]'), y: Math.round(scrollY) }));
     await listenPlay(page);
     await page.waitForFunction(() => !MCC_MUSIC.audio.paused && MCC_MUSIC.audio.currentTime > .3 && document.querySelector('.appbar [data-appnav="music"]').classList.contains('is-sound'), null, { timeout: 15000 });
-    await page.evaluate(() => window.scrollTo({ top: 300, behavior: 'instant' }));
+    // Search results can be shorter than 300 scrollable pixels. Use a reachable interior position
+    // so a jump to either the top or the bottom fails, even with a single matching song.
+    const position = await page.evaluate(() => {
+      const scroller = document.scrollingElement;
+      const target = Math.min(300, Math.floor((scroller.scrollHeight - scroller.clientHeight) / 2));
+      window.scrollTo({ top: target, behavior: 'instant' });
+      return target;
+    });
+    const beforeFocus = await state();
+    check('listen, before focusing the Music tab: the results have scrolled to an interior position',
+      position > 0 && beforeFocus.y === position, { position, beforeFocus });
     await page.locator('.appbar [data-appnav="music"]').focus();
     check('listen, keyboard on the Music tab while a song plays: it is told as "Pause music"', await told() === 'link "Pause music"', await told());
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => MCC_MUSIC.audio.paused && !document.querySelector('.appbar [data-appnav="music"]').classList.contains('is-sound'), null, { timeout: 5000 }).catch(() => {});
     const paused = await state();
     check('listen, Enter on the Music tab: the song pauses, the page stays where it was and the focus on the tab, now told as "Play music"',
-      paused.paused && paused.mini === 'Play' && paused.focus && paused.y === 300 && await told() === 'link "Play music"', { paused, told: await told() });
+      paused.paused && paused.mini === 'Play' && paused.focus && paused.y === position && await told() === 'link "Play music"', { paused, told: await told() });
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => !MCC_MUSIC.audio.paused && document.querySelector('.appbar [data-appnav="music"]').classList.contains('is-sound'), null, { timeout: 5000 }).catch(() => {});
     const playing = await state();
-    check('listen, Enter again: the song plays and the tab is told as "Pause music"', !playing.paused && playing.focus && await told() === 'link "Pause music"', { playing, told: await told() });
+    check('listen, Enter again: the song plays in place and the tab is told as "Pause music"', !playing.paused && playing.focus && playing.y === position && await told() === 'link "Pause music"', { playing, told: await told() });
     await page.waitForFunction(() => !!window.MCC_WORLD_AUDIO, null, { timeout: 15000 });
     await page.locator('.appbar [data-appnav="world"]').click();
     await page.waitForFunction(() => window.MCC_WORLD_AUDIO.active(), null, { timeout: 5000 }).catch(() => {});
@@ -1111,6 +1127,46 @@ try {
     check('listen, back from the World with the song still playing: the Music tab is the player\'s Pause again', !back.world && !back.paused && back.told === 'link "Pause music"', back);
     check('listen, the Music tab\'s name: the page fits the screen', await fits(page));
     check('listen, the Music tab\'s name: no script errors', errors.length === 0, errors);
+    await context.close();
+  });
+
+  /* PR #825's CI (a Release 1 follow-up to 3f12e039, which fixed the bar): the check above failed on a busy runner. The
+     second Enter reached the page before the first one's queued media events and the bar's look for an answer (a 0 ms
+     timer in js/tabbar.js's transport()); the first Enter's late timeupdate told the bar the song played again, and then
+     that look saw the value it started from, took it for no answer and said "nothing is playing". The song played on
+     under a tab that said "Play music", and a tap on it did nothing. Here the two taps reach the page in one task, and the
+     first tap's queued timeupdate is run in that task too, so the player has said the song plays again before either
+     look can run: CI's order, every time. */
+  await scenario('listen page: two taps on the Music tab before the page has run the first one\'s queued work leave the tab saying what the player does', async () => {
+    const { context, page, errors } = await setup({ width: 390 });
+    const state = () => page.evaluate(() => {
+      const t = document.querySelector('.appbar [data-appnav="music"]');
+      return { paused: MCC_MUSIC.audio.paused, mini: document.getElementById('musicMiniPlay').getAttribute('aria-label'),
+        sound: t.classList.contains('is-sound'), label: t.getAttribute('aria-label') };
+    });
+    await listenPlay(page);
+    await page.waitForFunction(() => !MCC_MUSIC.audio.paused && MCC_MUSIC.audio.currentTime > .3 && document.querySelector('.appbar [data-appnav="music"]').classList.contains('is-sound'), null, { timeout: 15000 });
+    await page.evaluate(() => {
+      const t = document.querySelector('.appbar [data-appnav="music"]');
+      t.click();                                                  // Pause: the player answers at once
+      t.click();                                                  // Play, before the first tap's queued work has run
+      MCC_MUSIC.audio.dispatchEvent(new Event('timeupdate'));     // the first tap's queued timeupdate, ahead of its look
+    });
+    await sleep(1000);
+    const now = await state();
+    check('listen, two taps on the Music tab in one moment: the song plays again and the tab shows and says "Pause music", as the mini player does',
+      !now.paused && now.mini === 'Pause' && now.sound && now.label === 'Pause music', now);
+    await sleep(2500);
+    const later = await state();
+    check('listen, two taps on the Music tab in one moment, 2.5 s later: still "Pause music" while the song plays',
+      !later.paused && later.mini === 'Pause' && later.sound && later.label === 'Pause music', later);
+    await page.locator('.appbar [data-appnav="music"]').click();
+    await page.waitForFunction(() => MCC_MUSIC.audio.paused, null, { timeout: 3000 }).catch(() => {});
+    await sleep(300);
+    const paused = await state();
+    check('listen, then one more tap on the Music tab pauses the song (it was a Play that did nothing over a playing song)',
+      paused.paused && paused.mini === 'Play' && !paused.sound && paused.label === 'Play music', paused);
+    check('listen, two taps on the Music tab in one moment: no script errors', errors.length === 0, errors);
     await context.close();
   });
 
@@ -1136,13 +1192,14 @@ try {
           const d = document.getElementById('mccInstalledDock'), s = d && d.querySelector('[data-app-player="status"]');
           if (!s || getComputedStyle(s).display === 'none') return null;
           const box = el => { const r = el.getBoundingClientRect(); return { l: Math.round(r.left), t: Math.round(r.top), r: Math.round(r.right), b: Math.round(r.bottom) }; };
-          const play = d.querySelector('[data-app-player="play"]'), prev = d.querySelector('[data-app-player="previous"]');
-          return { text: s.textContent, sw: s.scrollWidth, cw: s.clientWidth, line: box(s), dock: box(d), play: box(play), prev: box(prev),
+          /* Previous and Next: the dock's own Play/Pause is not shown on this page, where the Music tab is the one (the Release 1 dock fix) */
+          const next = d.querySelector('[data-app-player="next"]'), prev = d.querySelector('[data-app-player="previous"]');
+          return { text: s.textContent, sw: s.scrollWidth, cw: s.clientWidth, line: box(s), dock: box(d), next: box(next), prev: box(prev),
             artist: d.querySelector('[data-app-player="artist"]').textContent, vw: innerWidth };
         });
         /* whole words, inside the dock and the screen, above the controls (which keep the dock's bottom row) */
         const placed = !!m && m.line.l >= m.dock.l && m.line.r <= m.dock.r && m.line.r <= m.vw && m.line.t >= m.dock.t &&
-          m.line.b <= m.play.t && m.line.b <= m.prev.t && m.dock.b - m.play.b <= 2 && m.dock.b - m.prev.b <= 2;
+          m.line.b <= m.next.t && m.line.b <= m.prev.t && m.dock.b - m.next.b <= 2 && m.dock.b - m.prev.b <= 2;
         check(`installed app at ${w}: the dock says "${label}" in full, on its own line above its controls`,
           !!m && m.text === label && m.cw > 0 && m.sw <= m.cw && placed, m);
         check(`installed app at ${w} ("${label}"): the page fits the screen`, await fits(page));
@@ -1178,12 +1235,24 @@ try {
       await context.close();
     }
     {
+      /* Muted lasts, so it is no trouble line: the dock says it in the song line's second line and stays one row, 46 px
+         (the Release 1 dock fix; the M3 follow-up gave it the status row) */
       const { context, page } = await setup({ width: 390, standalone: true });
       await listenPlay(page);
       await page.waitForFunction(() => !MCC_MUSIC.audio.paused && MCC_MUSIC.audio.currentTime > .3, null, { timeout: 15000 });
       await page.evaluate(() => { MCC_MUSIC.audio.muted = true; });
-      await page.waitForFunction(() => /Muted/.test((document.querySelector('#mccInstalledDock [data-app-player="status"]') || {}).textContent || ''), null, { timeout: 5000 }).catch(() => {});
-      await said(page, 'Muted');
+      await page.waitForFunction(() => (document.querySelector('#mccInstalledDock [data-app-player="artist"]') || {}).textContent === 'Muted', null, { timeout: 5000 }).catch(() => {});
+      for (const w of [390, 320]) {
+        await page.setViewportSize({ width: w, height: 844 });
+        await sleep(300);
+        const m = await page.evaluate(() => {
+          const d = document.getElementById('mccInstalledDock'), s = d && d.querySelector('[data-app-player="status"]');
+          return { height: d ? Math.round(d.getBoundingClientRect().height) : null, artist: d && d.querySelector('[data-app-player="artist"]').textContent,
+            status: !!s && getComputedStyle(s).display !== 'none' };
+        });
+        check(`installed app at ${w}: muted, the dock says "Muted" in its song line and stays one row (46 px)`, m.height >= 45 && m.height <= 47 && m.artist === 'Muted' && !m.status, m);
+        check(`installed app at ${w} ("Muted"): the page fits the screen`, await fits(page));
+      }
       await context.close();
     }
   });

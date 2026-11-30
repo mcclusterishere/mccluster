@@ -164,6 +164,30 @@ function ledgerOf() {
   return L;
 }
 
+/* JRN-2 (the engine stage 0 review): the listen ledger can arrive after a song started. The music shell loads it into an
+   artist page when Listen first opens over it (SPEC-M5 3.3); the song playing when it says it is ready is counted from
+   then, as on Listen, where it is there before the engine */
+test('JRN-2 a ledger that arrives while a catalogue song plays starts that song\'s listen, once; one that arrives while it is paused starts none', async () => {
+  const e = engine();
+  await e.play('Full song');
+  assert.equal(e.music.audio.paused, false, 'the song plays, with no ledger on the page yet');
+  const L = ledgerOf();
+  e.win.MCC_LISTENS = L;
+  e.win.dispatchEvent(new Event('mcc:listens-ready'));
+  assert.deepEqual(L.starts, ['whole-song.mp3'], 'the song playing is counted from the ledger\'s arrival');
+  e.win.dispatchEvent(new Event('mcc:listens-ready'));
+  assert.equal(L.starts.length, 1, 'once');
+  const p = engine();
+  await p.play('Full song');
+  p.music.pause(); await settle();
+  const quiet = ledgerOf();
+  p.win.MCC_LISTENS = quiet;
+  p.win.dispatchEvent(new Event('mcc:listens-ready'));
+  assert.deepEqual(quiet.starts, [], 'paused: nothing starts; the next play counts as it always did');
+  await p.music.resume(); await settle();
+  assert.deepEqual(quiet.starts, ['whole-song.mp3'], 'and Play starts it');
+});
+
 test('a late access refresh cannot replace a newer song', async () => {
   const e = engine();
   await e.play('First preview');
@@ -1520,4 +1544,159 @@ test('away from the listen page the engine tells the bar nothing: there its midd
     assert.equal(told.length, 0, path);
     assert.equal(typeof e.win.MCC_NP_PLAY, 'undefined', path);
   }
+});
+
+/* ------------------------------------------------------------------------------------------------------
+   MUTED LASTS (the Release 1 dock fix, 2026-11-23). The installed app's dock gives the player's trouble words a row of
+   their own above its controls: they do not fit the song line, and they pass in seconds. Muted came the same way, in
+   status(), and grew the dock to two rows for as long as the song stayed muted. Each player now says it apart, as a
+   lasting note the dock puts in the song line's second line (js/now-playing.js snapshot().note); status() keeps the
+   passing trouble only. Each case below failed at the release head 22bfd37d.
+   ------------------------------------------------------------------------------------------------------ */
+test('the engine says Muted as a lasting note, never as a status: the dock stays one row', async () => {
+  const c = clockOf();
+  const e = engine({ clock: c });
+  await e.play('Full song');
+  const spec = e.np().spec;
+  assert.equal(typeof spec.note, 'function', 'a lasting word for the song line');
+  assert.deepEqual([spec.status(), spec.note()], ['', '']);
+  e.music.audio.muted = true;
+  assert.equal(spec.status(), '', 'Muted is no trouble: the dock adds no status row for it');
+  assert.equal(spec.note(), 'Muted', 'the engine\'s own word, for the song line');
+  e.music.audio.currentTime = 60;
+  e.music.audio.fail(2);
+  assert.equal(spec.status(), 'Reconnecting…', 'the trouble keeps its words and its row');
+  assert.equal(spec.note(), 'Muted', 'and the song is still muted');
+  e.music.audio.muted = false;
+  assert.equal(spec.note(), '');
+});
+
+test('the album says Muted as a lasting note, never as a status: the dock stays one row', () => {
+  const source = read('album.html');
+  const begin = source.indexOf('    function nowPlaying() {');
+  const end = source.indexOf('    function media() {', begin);
+  assert.ok(begin > 0 && end > begin, 'the deck\'s Now Playing binding');
+  let spec = null, line = '';
+  const deck = { muted: false };
+  const context = { deck, cur: -1, rows: [], ARTIST: 'Fixture artist', document: { getElementById: () => ({ textContent: '', getAttribute: () => '' }) },
+    window: { MCC_NOW_PLAYING: { bind: (media, s) => { spec = s; return {}; } } },
+    play() {}, pauseDeck() {}, prev() {}, next() {}, userSeek() {}, deckIntends: () => true, deckStatusLine: () => line };
+  vm.runInContext('var np = null;\n' + source.slice(begin, end) + '\nnowPlaying();', vm.createContext(context), { filename: 'album.html now playing' });
+  assert.equal(typeof spec.note, 'function', 'a lasting word for the song line');
+  assert.deepEqual([spec.status(), spec.note()], ['', '']);
+  deck.muted = true;
+  assert.equal(spec.status(), '', 'Muted is no trouble: the dock adds no status row for it');
+  assert.equal(spec.note(), 'Muted');
+  line = 'Reconnecting…';
+  assert.equal(spec.status(), 'Reconnecting…', 'the trouble keeps its words and its row');
+  assert.equal(spec.note(), 'Muted');
+  deck.muted = false; line = '';
+  assert.deepEqual([spec.status(), spec.note()], ['', '']);
+});
+
+/* The actual bar and discovery engine share an event loop. A delayed fallback from Pause
+   used to run after the next Play announcement, repainting the button as Play over playing audio. */
+function barFor(e, clock) {
+  const source = read('js/tabbar.js');
+  const start = source.indexOf('  /* THE TRANSPORT STATE.');
+  const end = source.indexOf('  /* the veil the departure rides behind */', start);
+  assert.ok(start >= 0 && end > start);
+  const attrs = new Map([['aria-label', 'Music']]);
+  const classes = new Set();
+  const classList = { contains: (k) => classes.has(k), remove: (k) => classes.delete(k),
+    toggle: (k, yes) => { if (yes) classes.add(k); else classes.delete(k); } };
+  const tab = { classList, hasAttribute: (k) => attrs.has(k), getAttribute: (k) => attrs.get(k) || null,
+    setAttribute: (k, v) => attrs.set(k, v), removeAttribute: (k) => attrs.delete(k) };
+  const sandbox = {
+    window: e.win, document: { documentElement: { classList }, querySelector: () => null },
+    dock: { querySelector: () => tab }, WINGS: { music: { home: 'listen.html' } }, onPage: () => true,
+    worldAudioPending: false, worldCancelTap: null, location: e.win.location, HOUSE: 'https://fixture.invalid/', setTimeout: clock.setTimeout,
+    emit: (name, detail) => e.win.dispatchEvent(new e.win.CustomEvent(name, { detail }))
+  };
+  vm.runInNewContext(source.slice(start, end), sandbox);
+  return { press: () => sandbox.transport(), name: () => tab.getAttribute('aria-label') };
+}
+
+test('a delayed Pause fallback cannot overwrite a later Play announcement on the Music tab', async () => {
+  const c = clockOf(), e = engine({ clock: c, path: '/listen.html' });
+  const bar = barFor(e, c);
+  await e.play('Full song');
+  assert.equal(bar.name(), 'Pause music');
+  bar.press();
+  assert.equal(e.music.audio.paused, true);
+  assert.equal(bar.name(), 'Play music');
+  bar.press();
+  await settle();
+  assert.equal(e.music.audio.paused, false);
+  await c.tick(0); // pending tasks from both taps finally get their turn
+  assert.equal(bar.name(), 'Pause music', 'the control agrees with the actual playing audio');
+  bar.press();
+  assert.equal(e.music.audio.paused, true, 'the next tap still pauses rather than replaying');
+});
+
+test('creator URL renewal keeps the full song and position through transient network failure', async () => {
+  const c = clockOf();
+  let online = true, signing = 0;
+  const e = engine({ clock: c, member: true, access: () => online
+    ? { url: 'creator-' + (++signing) + '.mp3', expires_in: 120 } : new Error('offline') });
+  e.music.registerCreatorTrack({ id: 'c1', title: 'Creator song', access_mode: 'purchase', previewUrl: 'creator-preview.mp3' });
+  await e.music.playCreator('c1');
+  online = false;
+  await c.tick(131000); // the early renewal failed and the original grant is now expired
+  e.music.audio.currentTime = 70;
+  e.music.audio.fail(4);
+  await c.tick(600); // the resolver's network fallback must not revoke the purchase
+  assert.equal(e.music.access(), 'full');
+  assert.equal(e.music.audio.src, 'creator-1.mp3');
+  assert.equal(e.music.audio.currentTime, 70);
+  assert.equal(e.music.delivery().state, 'reconnecting');
+  assert.doesNotMatch(e.text('musicMiniNote'), /not open to this account|preview/);
+  online = true;
+  await c.tick(1000);
+  assert.equal(e.music.audio.src, 'creator-2.mp3');
+  assert.equal(e.music.audio.currentTime, 70);
+  assert.equal(e.music.audio.paused, false);
+});
+
+/* PAUSE WINS OVER A LATE REFUSAL (the review of PR #825, CX-2, its last leg; a follow-up to 3f12e039, which keeps the full
+   song when the renewal never reached music-access). A member 70 s into an account release whose 120 s URL has lapsed (the
+   refresh a minute before the lapse failed too), and the next read fails: a try signs the URL again. When music-access
+   answers that try with the entitlement check's own no (402 "purchase", 401 or 403 "account") after the listener pressed
+   Pause, the preview must not start: the refusal is applied by the try only while the listener still asks for music, and
+   Play asks music-access again, whose answer then decides. */
+const CREATOR_SONG = { id: 'c1', title: 'Creator song', access_mode: 'account', previewUrl: 'creator-preview.mp3', preview_seconds: 30 };
+async function lapsedMidSong(c, answer) {
+  let n = 0;
+  const e = engine({ clock: c, member: true, access: (body) => (++n === 1 ? { url: 'creator-1.mp3', expires_in: 120 } : answer(n, body)) });
+  e.music.registerCreatorTrack(CREATOR_SONG);
+  await e.music.playCreator('c1');
+  await c.tick(61 * 1000);                         // the refresh a minute before the lapse: offline too, left to the next read
+  e.music.audio.currentTime = 70;
+  await c.tick(70 * 1000);                         // the 120 s URL has lapsed
+  e.music.audio.fail(2);                           // and the next read fails, at 1:10
+  return e;
+}
+test('entitled creator path: a refusal that comes after the listener pressed Pause starts nothing (Pause wins); Play asks again', async () => {
+  const c = clockOf(), late = deferred();
+  const e = await lapsedMidSong(c, (n) => (n === 2 ? new Error('offline') : n === 3 ? late.promise : { status: 402 }));
+  await c.tick(600);                               // the first try asks music-access; the answer is on its way
+  assert.equal(e.accessCalls(), 3);
+  e.music.pause();                                 // the listener pauses while the song is being picked up
+  const plays = e.music.audio.playCalls, loads = e.music.audio.loads.length;
+  late.resolve({ status: 402 });                   // then the entitlement check says no
+  await settle(); await settle(); await settle();
+  await c.tick(30000);
+  assert.equal(e.music.audio.paused, true, 'nothing plays behind the listener\'s Pause (the preview started)');
+  assert.equal(e.music.audio.playCalls, plays, 'no play()');
+  assert.equal(e.music.audio.loads.length, loads, 'nothing loaded');
+  assert.equal(e.attr('musicMiniPlay', 'aria-label'), 'Play');
+  assert.equal(e.music.delivery().playing, false);
+  assert.equal(e.text('musicMiniNote'), 'The connection dropped. Tap play to pick up at 1:10.', 'what the Pause left stands');
+  /* Play asks music-access again, and the answer it gets decides: the preview, labelled as one */
+  await e.music.resume(); await settle(); await settle(); await settle();
+  assert.equal(e.accessCalls(), 4, 'asked again on Play');
+  assert.equal(e.music.access(), 'preview');
+  assert.equal(e.music.audio.src, 'creator-preview.mp3');
+  assert.equal(e.music.audio.paused, false);
+  assert.equal(e.text('musicMiniNote'), 'The full song is not open to this account any more. Playing its preview.');
 });

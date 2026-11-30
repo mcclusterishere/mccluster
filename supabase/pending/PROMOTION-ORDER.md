@@ -1,5 +1,20 @@
 # Promotion order for `supabase/pending/`
 
+## Production update — 2026-11-24
+
+The audit applied `ai_context_workstreams_v1` (`20261124164529`),
+`commerce_stripe_reconciler_v3` (`20261124164724`),
+`equity_uprise_clipping_sources` (`20261124164851`), and
+`action_bounty_claim_existing_row_guard_v1` (`20261124164904`). Their exact files
+are now under `supabase/migrations/`. A concurrent session also applied
+`member_fronts_shared_revision_directory` (`20261124164026`); its actual stored SQL
+is recorded there. **Do not apply the older `member_fronts_v1.sql` over it.**
+The ledger is 389 at this checkpoint. The actual receipt and remaining release
+steps are `docs/control-plane/evidence/migration-audit-applied-2026-11-24.md`;
+the complete candidate audit is `docs/control-plane/evidence/migration-audit-2026-11-24.md`.
+This dated update supersedes the historical pending labels for those five changes below.
+
+
 Written 2026-10-27 from each file's header, the dependency it states, the
 objects it creates, and `live-callers.json` (which names shipped code calls
 today). Every file is applied with the steps in `README.md` ("To promote one")
@@ -493,9 +508,11 @@ visitor's `GET https://api.mccluster.org/v1/world/environment/events?limit=20` s
 1. **The USGS rule**: Matthew, in his signed-in Control session, System > E=Up > Environmental events > Sources, "Set the
    default rule" (the owner command of part 04, with its reason, the revision read and an idempotency key). The default
    admits magnitude 4.5 and up, automatic readings included, or significance over 600, a PAGER alert or a tsunami flag.
-2. **The ingest switch**: the Worker variable `EUP_ENVIRONMENT_USGS_INGEST_ENABLED`, committed `"false"` in
-   `workers/mccluster/wrangler.toml`. Turning it on is a pull request, its merge and a Worker deploy; the existing
-   five-minute cron then runs the ingest.
+2. **The ingest switch ships on in Release 1 of 2026-11-23.** Matthew: "Switching the module on for sure, alright?" and,
+   for that release, "ship it all baby". The release commits the Worker variable `EUP_ENVIRONMENT_USGS_INGEST_ENABLED` as
+   `"true"` in `workers/mccluster/wrangler.toml` (it was `"false"` until then), so its merge and Worker deploy turn it on and
+   the existing five-minute cron runs the ingest. With no rule (item 1) the ingest asks nothing: each run reads the store's
+   view once and stops, with no USGS request and nothing stored. The rule can come before or after the deploy.
 3. Verify a durable source-health row (Sources) and the owner preview (Preview) before the module.
 4. **The module**: System > E=Up > Overview > Modules > Environment, Install (it starts disabled), then Enable, each with a
    reason. Only then does the public timeline answer.
@@ -678,3 +695,92 @@ mutated copies each failing a named check; CI matrix entry `mission-sources-stor
 (87 checks: the same proof, one key from two sessions recorded once, a moved revision refused, the 5 s lock bound; passed on
 PostgreSQL 16.15 and 17.7 on 2026-11-19). The route over the real SQL: `scripts/test/mission-sources-owner.integration.mjs` (CI
 `mission-sources-owner`); the static checks: `node --test scripts/test/mission-catalog-sources-sql.test.mjs`.
+
+## 15. AI context workstream checkpoints (written 2026-11-23)
+
+**Applied 2026-11-24 as `20261124164529`.** Contract: `docs/control-plane/WORKSTREAM-CHECKPOINTS.md`. The procedure below documents the original pre-apply requirements; production must not replay it.
+
+| File (+ rollback) | Creates | Callers | Proof before apply |
+|---|---|---|---|
+| `ai_context_workstreams_v1.sql` (+ `ai_context_workstreams_v1.rollback.sql`) | `ai_context.workstreams` (where each line of work stands) and `ai_context.workstream_events` (append-only log; `UPDATE`, `DELETE`, `TRUNCATE` refused by trigger), RLS on with no policy and no privilege for any role but the owner; fourteen private `ai_context.workstream_*` helpers; four `SECURITY DEFINER`, `search_path = ''`, `service_role`-only functions: `public.ops_ai_workstream_upsert`, `_event_append`, `_checkpoint`, `_resume`. They verify an `owner` actor against `public.org_members`, hold a non-owner writer to the `internal` sensitivity ceiling, order events by the plane's own `seq` and bound volume per organization (500 workstreams, 5000 events and 200 proposed decisions per 24 hours). Changes no existing object. A decision event may insert one `proposed` row into the existing `ai_context.decisions`; it never approves one | Core only: `core/src/tools/workstream.mjs` (`core.workstream.checkpoint`, `core.workstream.list`) and `core/src/tools/resume.mjs` (the `workstreams` source of `core.resume`). Both tolerate its absence: on PostgREST PGRST202 the tools answer 503 `WORKSTREAMS_NOT_APPLIED` and `core.resume` reports `sources.workstreams: missing` with every other section unchanged. No Worker, page or Edge Function calls these names, so `live-callers.json` has no entry | `PGLITE_MODULE_PATH=<pinned PGlite>/dist/index.js node scripts/ai-context-workstreams-sql-check.mjs` (310 checks on PGlite, 313 on native PostgreSQL: the guard on a database without the context plane, apply twice, privileges and RLS, behaviour, the append-only trigger, idempotency on the operation key (a replay never rewinds the workstream; every field the caller said is content), every bound, credential and transcript refusal in every text column, proposed decisions, owner membership, the write-path sensitivity ceiling, append-order blockers, volume caps, resume order and caps, rollback refused with data then forced, re-apply, second behaviour pass); `node --test core/test/workstream-checkpoints.test.mjs` (37); `node --test scripts/test/workstream-sync.test.mjs` (12) |
+
+**Prerequisites, all already in production:** schema `ai_context` with `ai_context.decisions`, `public.orgs`, `public.org_members` (read to verify an owner actor),
+`public.ops_objectives`, `public.ops_agent_jobs`. The file's guard refuses (55000), changing nothing, without them.
+It adds a foreign key from `ai_context.workstreams.objective_id` to `public.ops_objectives(id)` (`on delete set null`),
+which takes a brief lock on `ops_objectives`; `lock_timeout` is 5 s, so a busy table fails the apply instead of
+waiting. Independent of every other file in this folder.
+
+**Apply** only on the owner's approval of this exact text, in one transaction, as postgres, under the name
+`ai_context_workstreams_v1`. The standalone proof passes 310 checks on PGlite and 313 on native PostgreSQL 17.6;
+the native pass includes three concurrent final-slot quota checks. Both standalone modes use minimal base fixtures.
+Before applying, require the exact PR head's Reconciliation CI database job to pass: it runs the native proof and
+`supabase/tests/ai_context_workstreams_v1.integration.sql` against the complete repository reset, twice applying the
+pending SQL and testing rollback/re-apply with the real ontology and decision triggers. PostgREST
+reloads its schema cache on DDL; if `core.resume` still reports `workstreams: missing` afterwards, run
+`notify pgrst, 'reload schema';`.
+
+**Verify** right after: `core.resume` reports `sources.workstreams: ok` with `workstreams.items: []`; anon and
+authenticated REST calls to the four functions are refused (neither role has execute); `ai_context` is still not an
+exposed schema; one `workstream.checkpoint` through the owner's MCP session returns `created: true`, and the same
+call again returns `replayed: true` for its event and `applied: false` for its workstream.
+
+**Roll back:** `ai_context_workstreams_v1.rollback.sql`, owner approval, as postgres. It refuses (55000), changing
+nothing, while either table holds a row: the log is a record, and dropping it is a data deletion. To delete it on
+purpose, export it, then run the rollback with `set local mccluster.workstreams_drop_data = 'on';` after `begin`.
+It leaves `ai_context.decisions` untouched. Core needs no rollback: without the functions it reports `missing`.
+
+**Records** after the apply: move the file to `supabase/migrations/` under its ledger version; the ledger, the drift
+contract, the schema manifest from the CI reset, a new production snapshot; this section and `README.md`.
+
+## 16. Tinderfessions catalog objects (written 2026-11-23; Rolling With Me added as the bonus opener the same day)
+
+| File (+ rollback) | Creates | Callers | Proof before apply |
+|---|---|---|---|
+| `20261123180000_tinderfessions_catalog_objects.sql` (+ `.rollback.sql`) | `public.music_catalog_objects` rows for every shelf song of Benji Chase's Tinderfessions (keys `tinderfessions:*`), upserted like the Whip Equipped and PRIM3 seeds | the shelf in `data/albums.json` (album `tinderfessions`); the live discovery and direct-sale lookups by catalog key | `scripts/test/action-network-live-governance.test.mjs` and `scripts/test/music-direct-sales.test.mjs` read it; apply with the release that ships the album. Rollback archives the rows. Never applied here. |
+
+## 17. In Hot Pursuit catalog objects (written 2026-11-23)
+
+| File (+ rollback) | Creates | Callers | Proof before apply |
+|---|---|---|---|
+| `20261123190000_in_hot_pursuit_catalog_objects.sql` (+ `.rollback.sql`) | `public.music_catalog_objects` rows for every shelf song of Benji Chase's In Hot Pursuit (keys `in-hot-pursuit:*`), upserted like section 16 | the shelf in `data/albums.json` (album `in-hot-pursuit`) | the same two catalog-key tests read it; apply with the release that ships the album. Rollback archives the rows. Never applied here. |
+
+## 18. Audio Engineer catalog objects (written 2026-11-24)
+
+**Pending. Never applied.**
+
+| File (+ rollback) | Creates | Callers | Proof before apply |
+|---|---|---|---|
+| `20261124120000_audio_engineer_catalog_objects.sql` (+ `.rollback.sql`) | `public.music_catalog_objects` rows for every shelf song of McCluster's Audio Engineer EP (keys `audio-engineer:*`), upserted like section 16 | the shelf in `data/albums.json` (album `audio-engineer`) | the same two catalog-key tests read it; apply with the release that ships the album. Rollback archives the rows. Never applied here. |
+
+## 19. Music catalog rows: the owner's credit rules of 2026-11-24 (written 2026-11-24)
+
+**Pending. Never applied.**
+
+| File (+ rollback) | Changes | Callers | Proof before apply |
+|---|---|---|---|
+| `20261124130000_music_catalog_owner_credits.sql` (+ `.rollback.sql`) | three `public.music_catalog_objects` rows seeded on 2026-10-03: `singles:upset` names its artists (Hitman Benji × Raheem × Rahndrx) instead of McCluster; the two Environmental Injustice rows' `credit_line` gains the producer the owner set. No row is added or removed, no schema changes. | every reader of `artist_name` / `credit_line` (`workers/mccluster/src/platform-api.js`, the Control Room's clipping and direct-sales desks, `supabase/functions/music-direct-access`) | `scripts/test/music-credits.test.mjs` holds the words equal to `data/albums.json`. Each update is guarded by the seeded words, so it is idempotent and leaves a hand-corrected row alone. Apply with the release that ships these credits, on the owner's approval. Rollback restores the seeded words. |
+
+Not changed, and the owner's to decide: the seeded rows whose `credit_line` is the album's tagline ("Have no fear.",
+"Scored by Dealer Plates.", "Between the albums.") rather than a credit; the Tinderfessions seed's
+"Hitman Records, 2020." (section 16, as its commit made it); and the artist column of the historical rows in
+`20261013180000_qt6kv_creator_isrc_ledger.sql`, which lists Upset and the Equity Uprise songs under McCluster.
+
+## 20. Pax Tha Collector stage name
+
+Pending owner approval for `20261124190000_music_pax_stage_name.sql`. The Docket catalogue
+row for Money or the Power and three artist/producer credits in two archive works use
+the current stage name. The public catalogue and archive readers consume these fields.
+The forward statement returns one JSON rollback receipt. Save the receipt from the
+approved application with its release evidence. Subsequent runs can return an empty
+receipt. The paired rollback takes the original receipt in the session setting
+`mccluster.pax_stage_name_receipt` and checks each current value before restoring it.
+
+## 21. Public bucket listing and foreign-key covering indexes (written 2026-11-28)
+
+**Pending. Never applied.** From the Supabase security and performance review of 2026-11-28
+(`docs/control-plane/SUPABASE-HARDENING-2026-11-28.md`). Independent of every other section and of each other.
+
+| File (+ rollback) | Changes | Callers | Proof before apply |
+|---|---|---|---|
+| `20261128090000_storage_public_bucket_listing_v1.sql` (+ `.rollback.sql`) | drops the four bucket-wide SELECT policies on `storage.objects` for `creator-artwork`, `creator-previews`, `cuts` and `mnet-avatars` (anyone could list every path), adds an owner-only SELECT for each with the predicate its DELETE policy already uses. Public URLs are unchanged. Defines no name. | readers use `/object/public/` URLs, which skip RLS; owner `remove()` (`js/music-creator-studio.js`) and avatar upsert (`js/mnet.js`) keep the SELECT they need | `bash scripts/test-storage-listing-db.sh` (scratch Postgres: finding reproduced, apply, behaviour, rollback, re-apply twice). After apply: anon `POST /storage/v1/object/list/cuts` answers `[]`, and a creator can still remove an unreleased upload. |
+| `supabase/ops/fk_cover_v1_idx.sql` (not a migration) | seven `CREATE INDEX CONCURRENTLY` on the foreign keys of the four tables over 25,000 rows | none | run each statement alone, outside a transaction; check `indisvalid` after each |

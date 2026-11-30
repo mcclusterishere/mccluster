@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import vm from 'node:vm';
+import { shippedSite } from './support/mcc-site.mjs';
 
 /* ONE PLAYER ACROSS MUSIC PAGES (music slice M5; docs/music/MUSIC-RELEASE-20261119.md, "M5").
 
@@ -21,6 +22,9 @@ import vm from 'node:vm';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const HOUSE = 'https://matthew.mccluster.org';
+/* every music page loads js/shell-boot.js first, which sets window.MCC_SITE (the one table of hosts); since P1
+   js/music-shell.js reads the World's hosts from it (SPEC-PLATFORM 4), so the stand-in browser carries the table that ships */
+const SITE = shippedSite();
 
 /* ---------- a small stand-in browser ---------- */
 function area() {
@@ -67,7 +71,7 @@ function browserWindow({ path = '/listen.html', search = '', marker = null, top 
     addEventListener: (t, f, o) => { (docListeners[t] = docListeners[t] || []).push(f); }, removeEventListener() {},
     createElement: () => anything('created'), createComment: () => anything('comment'), getElementById: () => null, querySelector: () => null, querySelectorAll: () => [] };
   const win = {
-    document, localStorage: area(), sessionStorage: area(), URL, URLSearchParams, Intl, Uint8Array, JSON, Math, Date, Promise, Object, Array, String, Number, Boolean, RegExp, Error, Map, Set, WeakMap, WeakSet, Symbol, console,
+    MCC_SITE: SITE, document, localStorage: area(), sessionStorage: area(), URL, URLSearchParams, Intl, Uint8Array, JSON, Math, Date, Promise, Object, Array, String, Number, Boolean, RegExp, Error, Map, Set, WeakMap, WeakSet, Symbol, console,
     navigator: { onLine: true, language: 'en-US', platform: 'test', userAgent: 'test', vendor: '', maxTouchPoints: 0 },
     screen: { width: 390, height: 844 }, innerWidth: 390, innerHeight: 844, devicePixelRatio: 1, scrollY: 0,
     matchMedia: () => ({ matches: false, addEventListener() {}, addListener() {} }),
@@ -99,13 +103,23 @@ function shell(opts = {}) {
 }
 
 /* ---------- the route table ---------- */
-test('the route table: stage 1 (Listen and the artist pages), stage 2 (the album as the retained document), stage 3 (sign-in)', () => {
+/* Release 2 ships M5 contained (SPEC-ENGINE 4.10; engine stage 0): the album is never the retained document and never a
+   view, so no view ever opens over its deck and two players never share the bar. Stage 2's own table (the album as the
+   retained document, Listen and the artist pages over it) changed on purpose to the contained one below; stage 1 of the
+   engine turns the album back on as a page of the one engine. */
+test('the route table: stage 1 (Listen and the artist pages), the album contained (a page load from every music page), stage 3 (sign-in over Listen and the artist pages)', () => {
   const { core } = shell();
   const R = core.ROUTES;
-  const listenTop = { kind: 'listen', url: '/listen.html' }, artistTop = { kind: 'artist', url: '/music-creator.html?handle=probe-artist' }, albumTop = { kind: 'album', url: '/album.html?album=here' };
+  const listenTop = { kind: 'listen', url: '/listen.html' }, artistTop = { kind: 'artist', url: '/music-creator.html?handle=probe-artist' };
   const d = (href, from, top, shown) => core.decide(href, from, top, R, HOUSE + (shown || top.url));
   /* stage 1 */
   assert.equal(d('music-creator.html?handle=probe-artist', 'top', listenTop).action, 'view', 'Listen -> an artist page opens as a view');
+  const catalogueTop = { kind: 'artist', url: '/artist.html?artist=pax' };
+  assert.equal(d('artist.html?artist=zakir-elhajoui#produced', 'top', listenTop).action, 'view', 'opening a producer keeps the playing document');
+  assert.equal(d('artist.html?artist=pax', 'listen', catalogueTop, '/listen.html').action, 'reveal', 'return to the retained catalogue artist');
+  assert.equal(new URL(d('artist.html?artist=pax#produced', 'listen', catalogueTop, '/listen.html').url).hash, '#produced', 'the producer link reveals the retained profile at its production credits');
+  assert.equal(d('music-creator.html?handle=pax', 'top', catalogueTop).action, 'view', 'the account and catalogue pages are distinct even when their names match');
+  assert.equal(d('artist.html', 'top', listenTop).action, 'load', 'a bare catalogue template is not a music view');
   assert.equal(d('listen.html', 'artist', listenTop, '/music-creator.html?handle=probe-artist').action, 'reveal', 'an artist view -> Listen reveals the retained Listen');
   assert.equal(d('listen.html', 'top', artistTop).action, 'view', 'an artist page -> Listen opens Listen as a view');
   assert.equal(d('music-creator.html?handle=probe-artist', 'listen', artistTop, '/listen.html').action, 'reveal', 'back to the retained artist page is a reveal');
@@ -123,23 +137,27 @@ test('the route table: stage 1 (Listen and the artist pages), stage 2 (the album
   assert.equal(d('mailto:?subject=Music', 'artist', listenTop, '/music-creator.html?handle=probe-artist').action, 'native', 'not a web address: the page\'s own');
   assert.equal(d('https://mccluster.org/?view=feed', 'artist', listenTop, '/music-creator.html?handle=probe-artist').action, 'world', 'the World keeps the Music-to-World path');
   assert.equal(d('mnet.html?join=1', 'listen', artistTop, '/listen.html').action, 'world', 'the house\'s World page too');
-  /* stage 2 */
-  assert.equal(d('listen.html', 'top', albumTop).action, 'view', 'album -> Listen opens as a view');
-  assert.equal(d('music-creator.html?handle=probe-artist', 'listen', albumTop, '/listen.html').action, 'view');
-  const asked = d('album.html?album=here&t=Lightroom', 'listen', albumTop, '/listen.html');
-  assert.equal(asked.action, 'reveal', 'the album shown, with another t=, reveals the album');
-  assert.equal(asked.t, 'Lightroom', 'and names the row to bring into view');
-  assert.equal(d('album.html?album=prim3', 'listen', albumTop, '/listen.html').action, 'load', 'another album is a page load');
-  assert.equal(d('album.html?album=here&playlist=late', 'listen', albumTop, '/listen.html').action, 'load', 'a playlist of it is another document');
-  /* stage 3 */
-  const acc = d('account.html', 'top', albumTop);
+  /* the album, contained (was stage 2: the album retained, Listen and the artist pages as views over it) */
+  assert.deepEqual({ ...R.album }, { top: false, view: false }, 'ROUTES.album: never retained, never a view (SPEC-ENGINE 4.10)');
+  assert.equal(core.retains('album', R), false, 'the album is never the retained document');
+  for (const [href, from, top, shown] of [
+    ['album.html?album=here', 'top', listenTop],
+    ['album.html?album=here&t=Lightroom', 'top', listenTop],
+    ['album.html?album=here&t=Lightroom', 'listen', artistTop, '/listen.html'],
+    ['album.html?album=prim3', 'top', artistTop],
+    ['album.html?album=here&playlist=late', 'artist', listenTop, '/music-creator.html?handle=probe-artist']
+  ]) assert.equal(d(href, from, top, shown).action, 'load', `${href} from ${from === 'top' ? top.kind + ' at the top' : 'a ' + from + ' view'}: a page load (no album view, no reveal of an album)`);
+  /* stage 3: the account page as a sign-in view over Listen and the artist pages (the album's sign-in is a page load) */
+  const acc = d('account.html', 'top', listenTop);
   assert.equal(acc.action, 'view', 'account.html opens as a sign-in view');
-  assert.equal(new URL(acc.url, HOUSE).searchParams.get('next'), '/album.html?album=here', 'a sign-in link without next comes back to the music page shown (the default for Matthew to confirm)');
-  assert.equal(new URL(d('account.html?next=%2Fcreator.html', 'listen', albumTop, '/listen.html').url, HOUSE).searchParams.get('next'), '/creator.html', 'a next already there is kept');
-  assert.equal(new URL(d('account.html?stay=1', 'top', albumTop).url, HOUSE).searchParams.get('next'), null, 'settings (stay=1) are not sent anywhere after');
-  assert.equal(d('mnet.html?join=1&next=%2Falbum.html', 'account', albumTop, '/account.html?next=%2Falbum.html').action, 'load', 'Create account leaves by a page load of the top');
-  assert.equal(d('forgot-password.html', 'account', albumTop, '/account.html').action, 'load', 'Forgot password too');
-  assert.equal(d('/album.html?album=here', 'account', albumTop, '/account.html').action, 'reveal', 'the sign-in\'s way back reveals the album');
+  assert.equal(new URL(acc.url, HOUSE).searchParams.get('next'), '/listen.html', 'a sign-in link without next comes back to the music page shown (the default for Matthew to confirm)');
+  assert.equal(new URL(d('account.html', 'top', artistTop).url, HOUSE).searchParams.get('next'), '/music-creator.html?handle=probe-artist', 'from an artist page too');
+  assert.equal(new URL(d('account.html?next=%2Fcreator.html', 'listen', artistTop, '/listen.html').url, HOUSE).searchParams.get('next'), '/creator.html', 'a next already there is kept');
+  assert.equal(new URL(d('account.html?stay=1', 'top', listenTop).url, HOUSE).searchParams.get('next'), null, 'settings (stay=1) are not sent anywhere after');
+  assert.equal(d('mnet.html?join=1&next=%2Flisten.html', 'account', listenTop, '/account.html?next=%2Flisten.html').action, 'load', 'Create account leaves by a page load of the top');
+  assert.equal(d('forgot-password.html', 'account', listenTop, '/account.html').action, 'load', 'Forgot password too');
+  assert.equal(d('/listen.html', 'account', listenTop, '/account.html').action, 'reveal', 'the sign-in\'s way back reveals Listen');
+  assert.equal(d('/album.html?album=here', 'account', listenTop, '/account.html').action, 'load', 'a sign-in that goes on to the album is a page load of the top (the album is not retained)');
 });
 
 test('one switch: with every route off nothing opens as a view and nothing is retained (the behaviour at dc0185aa)', () => {
@@ -151,9 +169,135 @@ test('one switch: with every route off nothing opens as a view and nothing is re
   assert.equal(core.retains('listen', off), false);
   assert.equal(core.retains('listen', core.ROUTES), true);
   assert.equal(core.retains('artist', core.ROUTES), true);
-  assert.equal(core.retains('album', core.ROUTES), true);
+  /* Release 2 ships M5 contained (SPEC-ENGINE 4.10): changed on purpose from true (stage 2 retained the album) */
+  assert.equal(core.retains('album', core.ROUTES), false, 'the album is never the retained document in Release 2');
   assert.equal(core.retains('account', core.ROUTES), false, 'the account page is never the retained document');
-  assert.equal(core.ROUTES.album.view, false, 'the album as a view is a later route');
+  assert.equal(core.ROUTES.album.view, false, 'the album as a view waits for stage 1 of the engine');
+});
+
+/* ---------- the album, contained (SPEC-ENGINE 4.10) ---------- */
+test('the album contained: on album.html the shell retains nothing, takes no link and no bar tap, and writes no history', () => {
+  const writes = [];
+  const win = browserWindow({ path: '/album.html', search: '?album=here', marker: 'album' });
+  win.history.pushState = (s, t, u) => writes.push(['push', u]);
+  win.history.replaceState = (s, t, u) => writes.push(['replace', u]);
+  win.history.state = { mccMusicView: { href: HOUSE + '/listen.html', from: '', scroll: 0 } };   /* even an entry that names a view */
+  run('js/music-shell.js', win);
+  const S = win.MCC_MUSIC_SHELL;
+  assert.ok(S && S.core, 'the shell still loads on the album (its marker stays for stage 1)');
+  assert.equal(S.active(), false, 'but the album is not the retained document');
+  assert.equal((win.__docListeners.click || []).length, 0, 'no link of the album page is taken: every one is the page\'s own, as at Release 1');
+  assert.equal((win.__listeners.popstate || []).length + (win.__listeners.pageshow || []).length, 0, 'Back and Forward are the browser\'s');
+  for (const href of ['listen.html', 'music-creator.html?handle=probe-artist', 'account.html', 'account.html?next=%2Falbum.html%3Falbum%3Dhere'])
+    assert.equal(S.navigate(href), false, `the bar's tap to ${href} is the bar's own page load, never a view over the album`);
+  assert.equal(S.view(), null, 'no view');
+  assert.equal(S.owner(), '', 'no second player beside the deck (no guest engine, no owner flag)');
+  assert.equal(win.document.documentElement.getAttribute('data-music-owner'), null);
+  assert.equal(win.MCC_MUSIC_GUEST, undefined, 'the engine is never loaded beside the deck');
+  assert.deepEqual(writes, [], 'no history entry is written or rewritten (no album view entry, no retained-page entry)');
+  assert.equal(win.document.head.appended.length + win.__appended.length, 0, 'nothing added to the page: no view layer, no shell style');
+});
+
+/* ---------- a card's play button inside its link (SPEC-ENGINE 10, row A0.4) ---------- */
+/* Listen's cards wrap their play button in the card's link: a song card in its album's link (js/listen.js card(), shown
+   while the song rails are on), a creator's card in the artist page's link (js/music-community.js). The top handler and
+   the view agent asked a.closest("[data-music-play]"), which walks UP from the link and never finds the button inside
+   it, so a tap on the button was routed as a tap on the link: in a view the agent took it first (window, capture) and
+   the song never played; the view moved on, closed or the top loaded the album. Both now ask the click's own target.
+   A small element tree: closest() walks up from the element itself, as the DOM's does. */
+function cardTree(href, playAttrs) {
+  const el = (tag, attrs = {}, parent = null) => ({ tagName: tag.toUpperCase(), attrs: new Map(Object.entries(attrs)), parentNode: parent, target: '',
+    getAttribute(a) { return this.attrs.has(a) ? this.attrs.get(a) : null; }, hasAttribute(a) { return this.attrs.has(a); },
+    matches(sel) {
+      if (sel === 'a[href]') return this.tagName === 'A' && this.attrs.has('href');
+      const at = /^\[([a-z-]+)\]$/.exec(sel);
+      if (at) return this.attrs.has(at[1]);
+      const cls = /^\.([a-z-]+)$/.exec(sel);
+      if (cls) return String(this.attrs.get('class') || '').split(/\s+/).includes(cls[1]);
+      return false;
+    },
+    closest(sel) { for (let n = this; n; n = n.parentNode) if (n.matches(sel)) return n; return null; } });
+  const main = el('main');
+  const a = el('a', { href, class: 'feat__card' }, main);
+  a.href = new URL(href, HOUSE + '/').href;   /* the browser's own resolution of a link's address */
+  const play = el('span', { class: 'feat__play', role: 'button', 'data-music-play': '', ...playAttrs }, a);
+  const icon = el('svg', {}, play);
+  const title = el('b', {}, a);
+  return { a, play, icon, title };
+}
+function tap(target) {
+  return { target, button: 0, defaultPrevented: false, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, prevented: 0, stopped: 0,
+    preventDefault() { this.defaultPrevented = true; this.prevented++; }, stopPropagation() { this.stopped++; } };
+}
+const OBSERVER = { MutationObserver: class { observe() {} disconnect() {} } };
+test('A0.4: the top handler leaves a tap on a card\'s play button inside its link to the player: no view opens, no history is written', () => {
+  const writes = [];
+  const top = browserWindow({ path: '/listen.html', marker: 'listen', extra: OBSERVER });
+  top.history.pushState = (s, t, u) => writes.push(['push', u]);
+  top.history.replaceState = (s, t, u) => writes.push(['replace', u]);
+  run('js/music-shell.js', top);
+  const onTop = (top.__docListeners.click || [])[0];
+  assert.ok(onTop, 'the retained Listen listens for its links');
+  /* Listen's creator card: a link to the artist's page (a view route) with its play button inside */
+  const card = cardTree('music-creator.html?handle=probe-artist', { 'data-creator-track': 'c1' });
+  for (const [what, target] of [['the play button', card.play], ['the icon inside it', card.icon]]) {
+    const e = tap(target);
+    onTop(e);
+    assert.equal(e.prevented + e.stopped, 0, `a tap on ${what} is the player's (js/music-engine.js plays it), never the link's`);
+  }
+  /* and a song card in its album's link (a page-load route): the same */
+  const song = cardTree('album.html?album=here&t=Runway%20Walk', { 'data-album': 'here', 'data-track': 'Runway Walk' });
+  const s = tap(song.play);
+  onTop(s);
+  assert.equal(s.prevented + s.stopped, 0, 'a song card\'s play button is the player\'s too');
+  assert.deepEqual(writes, [], 'no history entry written');
+  assert.equal(top.__appended.length, 0, 'no view opened');
+  assert.equal(top.location.href, HOUSE + '/listen.html', 'and no page load');
+  /* the guard is real: the card itself, away from its play button, still opens the artist's page as a view */
+  const e = tap(card.title);
+  onTop(e);
+  assert.equal(e.prevented, 1, 'a tap on the card\'s title is the link\'s');
+  assert.ok(writes.some(([k, u]) => k === 'push' && /\/music-creator\.html\?handle=probe-artist$/.test(u)), 'and opens the artist page as a view');
+  assert.equal(top.__appended.length, 1, 'one view layer');
+});
+test('A0.4: the view agent leaves a tap on a card\'s play button inside its link to the player: the view stays, nothing is revealed, opened or loaded', () => {
+  /* an artist page retained; Listen opened over it as a view and painted */
+  const writes = [];
+  const top = browserWindow({ path: '/music-creator.html', search: '?handle=probe-artist', marker: 'artist', extra: OBSERVER });
+  top.history.pushState = (s, t, u) => writes.push(['push', u]);
+  top.history.replaceState = (s, t, u) => writes.push(['replace', u]);
+  run('js/music-shell.js', top);
+  const S = top.MCC_MUSIC_SHELL;
+  assert.equal(S.navigate('listen.html'), true, 'the artist page opens Listen as a view');
+  const layer = top.__appended[0];
+  const frame = layer.children.find((c) => typeof c.src === 'string' && /\/listen\.html$/.test(c.src));
+  assert.ok(frame, 'the view\'s frame');
+  const view = browserWindow({ path: '/listen.html', marker: 'listen', top: false, parent: top, frameElement: frame,
+    extra: { requestAnimationFrame: (fn) => { fn(); return 1; } } });
+  const api = S.adopt(view);
+  assert.ok(api && api.kind === 'listen', 'the shell adopts its own frame at the address it asked for');
+  assert.equal(S.view(), HOUSE + '/listen.html', 'and the view has painted: it is shown');
+  const agent = (view.__listeners.click || [])[0];
+  assert.ok(agent, 'the view agent listens for the view\'s links');
+  const before = { writes: writes.length, href: top.location.href, state: layer.getAttribute('data-view-state'), frames: layer.children.length };
+  const cards = [
+    ['the retained artist\'s creator card (a reveal of the artist page)', cardTree('music-creator.html?handle=probe-artist', { 'data-creator-track': 'c1' })],
+    ['another artist\'s creator card (a view of that page)', cardTree('music-creator.html?handle=second-artist', { 'data-creator-track': 'c2' })],
+    ['a song card in its album\'s link (a page load of the top)', cardTree('album.html?album=here&t=Runway%20Walk', { 'data-album': 'here', 'data-track': 'Runway Walk' })]
+  ];
+  for (const [what, card] of cards) for (const target of [card.play, card.icon]) {
+    const e = tap(target);
+    agent(e);
+    assert.equal(e.prevented + e.stopped, 0, `${what}: the tap goes on to the view's player (js/music-engine.js view mode), not to the link`);
+    assert.equal(S.view(), HOUSE + '/listen.html', `${what}: the Listen view stays`);
+    assert.deepEqual({ writes: writes.length, href: top.location.href, state: layer.getAttribute('data-view-state'), frames: layer.children.length }, before,
+      `${what}: no history written, no page load, no view opened or closed`);
+  }
+  /* the guard is real: the song card itself, away from its play button, is still routed (the album: a page load of the top) */
+  const e = tap(cards[2][1].title);
+  agent(e);
+  assert.equal(e.prevented, 1, 'a tap on the card\'s title is the link\'s');
+  assert.equal(top.location.href, HOUSE + '/album.html?album=here&t=Runway%20Walk', 'and the album is a page load of the top');
 });
 
 /* ---------- history ---------- */
@@ -507,7 +651,8 @@ test('the concealment allow-list keeps every fixed transport, chrome and status 
   /* page content (concealed with the page): the room's canvas and its premiere, the label's sheet, the masthead's page
      action, the licence desk, the CRM form, the pocket (never on a music page), and a sign-in link's error banner on arrival */
   const CONTENT = { 'js/chamber.js': 2, 'js/label.js': 1, 'js/masthead.js': 1, 'js/licensedesk.js': 1, 'js/crm.js': 1, 'js/pip.js': 1, 'js/backend.js': 1 };
-  const KEPT = { 'js/tabbar.js': 5, 'js/music-engine.js': 2, 'js/world-audio-continuity.js': 2, 'js/site-navigation.js': 2, 'js/label.js': 1, 'js/masthead.js': 1, 'js/intuition.js': 1, 'js/control-palette.js': 2, 'js/gated-audio.js': 1 };
+  /* js/tabbar.js's sixth: the installed app's move card (P1, Matthew's host in standalone mode), the bar's own .dk-peek */
+  const KEPT = { 'js/tabbar.js': 6, 'js/music-engine.js': 2, 'js/world-audio-continuity.js': 2, 'js/site-navigation.js': 2, 'js/label.js': 1, 'js/masthead.js': 1, 'js/intuition.js': 1, 'js/control-palette.js': 2, 'js/gated-audio.js': 1 };
   const pages = ['listen.html', 'music-creator.html', 'album.html'];
   const scripts = new Set(['js/tabbar.js', 'js/music-engine.js', 'js/world-audio-continuity.js', 'js/site-navigation.js', 'js/live-content.js']);
   for (const p of pages) for (const m of read(p).matchAll(/<script\b[^>]*\bsrc="(js\/[^"?]+)/g)) scripts.add(m[1]);
@@ -537,4 +682,254 @@ test('each stage page carries its view marker on <html> only, with js/shell-boot
     assert.match(src, /<head><script src="js\/shell-boot\.js\?v=__STAMP__"><\/script>/, `${page}: js/shell-boot.js is the first thing in its head`);
   }
   assert.doesNotMatch(read('index.html'), /data-music-view/, 'the front page is never a view (hard rule 3)');
+});
+
+/* ---------- ENGINE STAGE 0, THE REVIEW'S FINDINGS (2026-11-24) ---------- */
+/* What the stage 0 review found in M5's history, views and sign-in, held here in Node; the browser half is in
+   scripts/e2e/music-shell.e2e.mjs (the scenarios named after the same findings). Three small stand-ins: a session
+   history (entries with their address and state, Back and Forward that move the address and fire popstate, every
+   page load asked for recorded and never made), a clock moved by hand, and a view's window. */
+function session(win, entries, at) {
+  const h = { entries: entries.map((e) => ({ url: new URL(e.url, HOUSE).href, state: e.state ?? null })), at, loads: [], reloads: 0 };
+  const loc = { protocol: 'https:', hostname: 'matthew.mccluster.org', origin: HOUSE, now: '' };
+  Object.defineProperties(loc, {
+    href: { get() { return loc.now; }, set(v) { h.loads.push(['push', new URL(v, loc.now).href]); }, enumerable: true },
+    pathname: { get() { return new URL(loc.now).pathname; }, enumerable: true },
+    search: { get() { return new URL(loc.now).search; }, enumerable: true },
+    hash: { get() { return new URL(loc.now).hash; }, enumerable: true }
+  });
+  loc.replace = (v) => { h.loads.push(['replace', new URL(v, loc.now).href]); };
+  loc.assign = (v) => { h.loads.push(['push', new URL(v, loc.now).href]); };
+  loc.reload = () => { h.reloads++; };
+  win.location = loc;
+  const copy = (s) => (s == null ? null : JSON.parse(JSON.stringify(s)));
+  const sync = () => { loc.now = h.entries[h.at].url; win.history.state = copy(h.entries[h.at].state); };
+  const to = (u) => new URL(u == null || u === '' ? loc.now : u, loc.now).href;
+  win.history.pushState = (s, t, u) => { h.entries.splice(h.at + 1); h.entries.push({ url: to(u), state: copy(s) }); h.at++; sync(); };
+  win.history.replaceState = (s, t, u) => { h.entries[h.at] = { url: to(u), state: copy(s) }; sync(); };
+  Object.defineProperty(win.history, 'length', { get: () => h.entries.length, configurable: true });
+  h.go = (d) => { h.at += d; sync(); (win.__listeners.popstate || []).forEach((f) => f({ state: win.history.state })); };
+  h.back = () => h.go(-1);
+  h.forward = () => h.go(1);
+  h.here = () => loc.now.replace(HOUSE, '');
+  /* a navigation inside the view's frame that adds an entry of its own (the joint session history: the top keeps its
+     address and state, the entry is the frame's) */
+  h.frameEntry = () => { h.entries.splice(h.at + 1); h.entries.push({ ...h.entries[h.at], state: copy(h.entries[h.at].state) }); h.at++; };
+  sync();
+  return h;
+}
+function clock(win) {
+  let now = 0, seq = 0;
+  const due = [];
+  win.setTimeout = (fn, ms) => { const id = ++seq; due.push({ id, fn, at: now + (Number(ms) || 0) }); return id; };
+  win.clearTimeout = (id) => { const i = due.findIndex((t) => t.id === id); if (i >= 0) due.splice(i, 1); };
+  return {
+    advance(ms) {
+      const end = now + ms;
+      for (;;) {
+        due.sort((a, b) => a.at - b.at || a.id - b.id);
+        if (!due.length || due[0].at > end) break;
+        const t = due.shift(); now = t.at; t.fn();
+      }
+      now = end;
+    }
+  };
+}
+/* a retained page with its session history and clock; frames() lists every view frame the shell has made */
+function retained({ path, search = '', marker, entries, at, extra = {} }) {
+  const win = browserWindow({ path, search, marker, extra: { ...OBSERVER, scrollTo: (x, y) => { win.__scrolled = y; }, ...extra } });
+  const t = clock(win);
+  const h = session(win, entries || [{ url: path + search, state: null }], at == null ? (entries ? entries.length - 1 : 0) : at);
+  run('js/music-shell.js', win);
+  const frames = () => (win.__appended[0] ? win.__appended[0].children.filter((c) => typeof c.src === 'string') : []);
+  return { win, S: win.MCC_MUSIC_SHELL, t, h, frames };
+}
+/* the view document in a frame the shell made, adopted and painted (its own window: scroll, history, listeners) */
+function adoptIn(top, frame, path, search, marker) {
+  const view = browserWindow({ path, search, marker, top: false, parent: top, frameElement: frame,
+    extra: { requestAnimationFrame: (fn) => { fn(); return 1; }, scrollTo: (x, y) => { view.__scrolledTo = y; view.scrollY = y; } } });
+  const api = top.MCC_MUSIC_SHELL.adopt(view);
+  return { view, api };
+}
+const ART = HOUSE + '/music-creator.html?handle=probe-artist', LISTEN = HOUSE + '/listen.html';
+
+/* JRN-1 (blocker): the entries one retained document pushed share its document state. A reload at a view's address, or
+   a return to it from a page out of music, makes a new retained document that inherits them, so Back to the first
+   document's own entry is a pop inside the new one. That entry names no view, nothing is shown, and the shell stayed:
+   the artist page on screen at Listen's address, its head and its bar. Release 1 showed Listen there. */
+test('JRN-1: Back onto an entry another document wrote shows the page at that address (a view), never the retained page under it', () => {
+  /* Listen, then an artist card (a view), then a reload there: the artist page is the retained document */
+  const r = retained({ path: '/music-creator.html', search: '?handle=probe-artist', marker: 'artist', entries: [
+    { url: '/listen.html', state: { mccMusicShell: { top: true, scroll: 268 } } },
+    { url: '/music-creator.html?handle=probe-artist', state: { mccMusicView: { href: ART, from: LISTEN, scroll: 0 } } }] });
+  assert.ok(r.S.active(), 'the artist page is the retained document');
+  assert.ok(r.h.entries[1].state.mccMusicShell && !r.h.entries[1].state.mccMusicView, 'its own entry names no view any more (as before)');
+  r.h.back();
+  assert.equal(r.h.here(), '/listen.html');
+  assert.deepEqual(r.frames().map((f) => f.src), [LISTEN], 'Back to Listen\'s address shows Listen: a view of it over the artist page');
+  assert.equal(r.h.entries.length, 2, 'Back writes no entry of its own');
+  assert.deepEqual(r.h.entries[0].state, { mccMusicView: { href: LISTEN, from: ART, scroll: 268 } },
+    'the entry now names the view it shows, from the page shown before, at Listen\'s own scroll');
+  assert.equal(r.h.reloads + r.h.loads.length, 0, 'and no page load');
+  const listen = adoptIn(r.win, r.frames()[0], '/listen.html', '', 'listen');
+  assert.ok(listen.api, 'the view at that address is adopted');
+  assert.equal(r.S.view(), LISTEN, 'Listen is shown');
+  assert.equal(listen.api.referrer, ART, 'its referrer is the page shown before the Back');
+  /* Forward: the artist page's own entry reveals it */
+  r.h.forward();
+  assert.equal(r.S.view(), null, 'Forward to the artist page\'s own entry reveals it');
+  /* and Back again: the entry now names Listen's view, which is built again */
+  r.h.back();
+  assert.equal(r.frames().filter((f) => f.src === LISTEN).length, 2, 'Back again builds Listen\'s view from its entry');
+});
+test('JRN-1: an entry another document wrote at an address this document cannot show is a page load of that address', () => {
+  /* a stand-in for an entry no music view can show (a page out of music): the browser would have loaded it */
+  const r = retained({ path: '/listen.html', marker: 'listen', entries: [
+    { url: '/creator.html', state: { mccMusicShell: { top: true, scroll: 0 } } },
+    { url: '/listen.html', state: null }] });
+  r.h.back();
+  assert.equal(r.h.reloads, 1, 'the page at that address is loaded (location.reload())');
+  assert.equal(r.frames().length, 0, 'never a view of it');
+});
+test('JRN-1: an entry naming a view of the retained page itself reveals the retained page (never the page in a frame over itself)', () => {
+  /* written by an artist page that showed Listen as a view; Listen, reloaded later, is the retained document now */
+  const r = retained({ path: '/listen.html', marker: 'listen', entries: [
+    { url: '/listen.html', state: { mccMusicView: { href: LISTEN, from: ART, scroll: 0 } } },
+    { url: '/music-creator.html?handle=probe-artist', state: { mccMusicShell: { top: true, scroll: 0 } } },
+    { url: '/listen.html', state: null }] });
+  r.h.back();
+  assert.deepEqual(r.frames().map((f) => f.src), [ART], 'Back to the artist page\'s address shows it as a view over Listen');
+  adoptIn(r.win, r.frames()[0], '/music-creator.html', '?handle=probe-artist', 'artist');
+  assert.equal(r.S.view(), ART);
+  r.h.back();
+  assert.equal(r.frames().filter((f) => f.src === LISTEN).length, 0, 'no Listen view over the retained Listen');
+  assert.equal(r.S.view(), null, 'the retained Listen is revealed');
+});
+
+/* JRN-2 (blocker): music-creator.html loads neither js/listen-ledger.js nor js/pip.js, and the engine counts and banks
+   through the retained window's MCC_LISTENS and MCC_POCKET, so a catalogue song chosen in Listen over an artist page was
+   never counted and never banked. SPEC-M5 3.3: the shell loads both into an artist-page retained document. */
+test('JRN-2: the first Listen view over an artist page loads the listen ledger and the pocket into it, once, after its own load', () => {
+  const r = retained({ path: '/music-creator.html', search: '?handle=probe-artist', marker: 'artist' });
+  const scripts = () => r.win.document.head.appended.filter((n) => /(^|\/)js\//.test(String(n.src || ''))).map((n) => String(n.src).replace(/^.*?(?=js\/)/, ''));
+  assert.equal(r.S.navigate('listen.html'), true, 'the artist page opens Listen as a view');
+  r.t.advance(0);
+  assert.deepEqual(scripts(), ['js/listen-ledger.js?v=__STAMP__', 'js/pip.js?v=__STAMP__'], 'the ledger, then the pocket, the same files Listen loads');
+  r.S.navigate('music-creator.html?handle=probe-artist');   /* back to the artist page (a reveal) */
+  r.S.navigate('listen.html'); r.t.advance(0);
+  assert.equal(scripts().length, 2, 'once per document');
+  /* only a Listen view needs them: an artist view over an artist page plays the artists\' own releases */
+  const a = retained({ path: '/music-creator.html', search: '?handle=probe-artist', marker: 'artist' });
+  a.S.navigate('music-creator.html?handle=second-artist'); a.t.advance(0);
+  assert.equal(a.win.document.head.appended.filter((n) => /listen-ledger|pip\.js/.test(String(n.src || ''))).length, 0, 'not for an artist view');
+  /* Listen carries both itself */
+  const l = retained({ path: '/listen.html', marker: 'listen' });
+  l.S.navigate('music-creator.html?handle=probe-artist'); l.t.advance(0);
+  assert.equal(l.win.document.head.appended.filter((n) => /listen-ledger|pip\.js/.test(String(n.src || ''))).length, 0, 'never on Listen');
+  /* still loading: they wait for the page's own DOMContentLoaded work (the engine's restore() runs there, so the
+     pocket arriving holds nothing the artist page did not hold before) */
+  const early = retained({ path: '/music-creator.html', search: '?handle=probe-artist', marker: 'artist' });
+  early.win.document.readyState = 'loading';
+  early.S.navigate('listen.html'); early.t.advance(10);
+  assert.equal(early.win.document.head.appended.filter((n) => /listen-ledger|pip\.js/.test(String(n.src || ''))).length, 0, 'not before the page has loaded');
+  early.win.document.readyState = 'interactive';
+  (early.win.__docListeners.DOMContentLoaded || []).forEach((f) => f());
+  early.t.advance(0);
+  assert.equal(early.win.document.head.appended.filter((n) => /listen-ledger|pip\.js/.test(String(n.src || ''))).length, 2, 'then both');
+});
+
+/* JRN-4 (major): the chip stays on screen over the account view; a second tap made an account view whose next was the
+   account page itself, which account.html refuses, so the password sign-in went on to the World as a page load */
+test('JRN-4: the Sign in chip tapped again over the sign-in view keeps that view; its way back stays the page under it', () => {
+  const { core } = shell();
+  const top = { kind: 'listen', url: '/listen.html' };
+  const over = core.decide('account.html', 'top', top, core.ROUTES, HOUSE + '/account.html?next=%2Flisten.html');
+  assert.equal(over.action, 'scroll', 'the sign-in view is the page shown: it goes to its top, no second account view');
+  assert.equal(new URL(over.url).searchParams.get('next'), '/listen.html', 'and never names the account page as the way back');
+  const settings = core.decide('account.html', 'top', top, core.ROUTES, HOUSE + '/account.html?stay=1');
+  assert.equal(settings.action, 'view');
+  assert.equal(new URL(settings.url).searchParams.get('next'), '/listen.html', 'over the settings view, the way back is the retained page');
+  /* the chip itself, on the retained Listen with the sign-in view shown */
+  const r = retained({ path: '/listen.html', marker: 'listen' });
+  r.S.navigate('account.html');
+  assert.equal(r.h.here(), '/account.html?next=%2Flisten.html');
+  adoptIn(r.win, r.frames()[0], '/account.html', '?next=%2Flisten.html', 'account');
+  const chip = { href: HOUSE + '/account.html', target: '', hasAttribute: () => false, closest(sel) { return sel === 'a[href]' ? this : null; } };
+  const e = tap(chip);
+  (r.win.__docListeners.click || [])[0](e);
+  assert.equal(e.prevented, 1, 'the shell takes the tap');
+  assert.equal(r.h.entries.length, 2, 'no entry written');
+  assert.equal(r.frames().length, 1, 'no second account view');
+  assert.equal(r.h.here(), '/account.html?next=%2Flisten.html', 'the address keeps the way back to Listen');
+});
+
+/* MSL-1 (major): a second open before the first view painted (a double tap; another link while one is opening) pushed a
+   second entry and made a second frame (a second page_view) */
+test('MSL-1: a view asked for again while it opens is the same view: one frame, one entry, one Back to Listen', () => {
+  const r = retained({ path: '/listen.html', marker: 'listen' });
+  r.S.navigate('music-creator.html?handle=probe-artist');
+  r.S.navigate('music-creator.html?handle=probe-artist');   /* a double tap, 60 ms later */
+  assert.equal(r.frames().length, 1, 'one frame (one document, one page_view)');
+  assert.deepEqual(r.h.entries.map((e) => e.url.replace(HOUSE, '')), ['/listen.html', '/music-creator.html?handle=probe-artist'], 'one entry for it');
+  assert.deepEqual(r.h.entries[0].state, { mccMusicShell: { top: true, scroll: 0 } }, 'Listen\'s entry keeps its own scroll');
+  r.h.back();
+  assert.equal(r.h.here(), '/listen.html', 'one Back is Listen');
+});
+test('MSL-1: another view asked for while one still opens takes its entry: Back is the page the person saw, never the one they skipped', () => {
+  const r = retained({ path: '/listen.html', marker: 'listen' });
+  r.S.navigate('music-creator.html?handle=probe-artist');
+  r.S.navigate('music-creator.html?handle=second-artist');
+  assert.deepEqual(r.h.entries.map((e) => e.url.replace(HOUSE, '')), ['/listen.html', '/music-creator.html?handle=second-artist'],
+    'the second artist\'s entry replaced the first\'s, which never showed');
+  assert.equal(r.h.entries[1].state.mccMusicView.from, LISTEN, 'its referrer is the page shown, Listen');
+  assert.deepEqual(r.h.entries[0].state, { mccMusicShell: { top: true, scroll: 0 } }, 'Listen\'s entry untouched by the second open');
+  adoptIn(r.win, r.frames()[1], '/music-creator.html', '?handle=second-artist', 'artist');
+  r.h.back();
+  assert.equal(r.h.here(), '/listen.html');
+  assert.equal(r.S.view(), null, 'one Back reveals Listen');
+});
+
+/* JRN-5 (minor): a view's scroll reached its entry only when another entry was written, so a view left by Back came back
+   at the top on Forward */
+test('JRN-5: a view\'s scroll is kept on its own entry as it changes, so Forward after Back finds it; and the retained page\'s too', () => {
+  const r = retained({ path: '/listen.html', marker: 'listen' });
+  r.S.navigate('music-creator.html?handle=probe-artist');
+  const a = adoptIn(r.win, r.frames()[0], '/music-creator.html', '?handle=probe-artist', 'artist');
+  a.view.scrollY = 305;
+  (a.view.__listeners.scroll || []).forEach((f) => f({}));
+  r.t.advance(1000);
+  assert.equal(r.h.entries[1].state.mccMusicView.scroll, 305, 'the view\'s entry holds where it was scrolled to');
+  r.h.back();
+  assert.equal(r.S.view(), null, 'Back reveals Listen');
+  r.win.scrollY = 480;
+  (r.win.__listeners.scroll || []).forEach((f) => f({}));
+  r.t.advance(1000);
+  assert.equal(r.h.entries[0].state.mccMusicShell.scroll, 480, 'Listen\'s entry holds its scroll too, once a view has been shown over it');
+  r.h.forward();
+  const again = adoptIn(r.win, r.frames()[1], '/music-creator.html', '?handle=probe-artist', 'artist');
+  assert.equal(again.view.__scrolledTo, 305, 'Forward builds the view again at its scroll');
+  r.h.back();
+  assert.equal(r.win.__scrolled, 480, 'and Back reveals Listen at its own');
+});
+
+/* JRN-6 (minor): a script navigation inside a view (Listen's search Enter: location.href in the frame) adds the frame's
+   own entry before the shell stops it; routed as a page load of the top it pushed one more, so one Back did nothing */
+test('JRN-6: a script navigation in a view that added the frame\'s own entry, routed to a page load of the top, replaces that entry', () => {
+  const r = retained({ path: '/music-creator.html', search: '?handle=probe-artist', marker: 'artist' });
+  r.S.navigate('listen.html'); r.t.advance(0);
+  const l = adoptIn(r.win, r.frames()[0], '/listen.html', '', 'listen');
+  assert.ok(l.api);
+  r.h.frameEntry();   /* the frame's location.href = album.html?... */
+  const stray = browserWindow({ path: '/album.html', search: '?album=here&t=Lightroom', top: false, parent: r.win, frameElement: r.frames()[0] });
+  r.S.unexpected(stray);
+  r.t.advance(0);
+  assert.deepEqual(r.h.loads, [['replace', HOUSE + '/album.html?album=here&t=Lightroom']], 'the album loads in the frame entry\'s place: one navigation, one entry');
+  /* a frame that replaced its own entry (account.html's way on, location.replace) adds none: the top's load is pushed, as before */
+  const p = retained({ path: '/listen.html', marker: 'listen' });
+  p.S.navigate('music-creator.html?handle=probe-artist');
+  adoptIn(p.win, p.frames()[0], '/music-creator.html', '?handle=probe-artist', 'artist');
+  const out = browserWindow({ path: '/index.html', top: false, parent: p.win, frameElement: p.frames()[0] });
+  p.S.unexpected(out);
+  p.t.advance(0);
+  assert.deepEqual(p.h.loads, [['push', HOUSE + '/index.html']], 'a navigation that added no entry is pushed (Back is the page the person was on)');
 });

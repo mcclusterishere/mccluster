@@ -152,7 +152,9 @@ function communityRail(profiles) {
     body: { classList: { contains: (c) => c === 'music-room--listen' } },
     querySelector: (s) => s === '.ls' ? ls : null,
     getElementById: (id) => {
-      if (id === 'artistsRow' && els.has('artistsWrap')) { if (!els.has('artistsRow')) els.set('artistsRow', { id: 'artistsRow', innerHTML: '' }); return els.get('artistsRow'); }
+      if ((id === 'artistsRow' && els.has('artistsWrap')) || (id === 'producersRow' && els.has('producersWrap'))) {
+        if (!els.has(id)) els.set(id, { id, innerHTML: '' });
+      }
       return el(id);
     },
     createElement: (t) => {
@@ -183,13 +185,13 @@ test('Q1 the Artists rail shows McCluster once, as the artist, first; no house c
   const r = communityRail([OTHER, MCC_PROFILE]);
   const before = cards(r.rail());
   assert.ok(before.length >= 1, 'McCluster is painted before the directory answers');
-  assert.equal(before[0].href, 'music-creator.html?handle=mccluster', 'before the answer: McCluster opens his artist page');
+  assert.equal(before[0].href, 'artist.html?artist=mccluster', 'before the answer: McCluster opens his artist page');
   await r.answered; await settle(); await settle();
   const after = cards(r.rail());
-  assert.equal(after[0].href, 'music-creator.html?handle=mccluster', 'McCluster is first, and opens his artist page: ' + JSON.stringify(after));
+  assert.equal(after[0].href, 'artist.html?artist=mccluster', 'McCluster is first, and opens his artist page: ' + JSON.stringify(after));
   assert.match(after[0].text, /McCluster/);
-  assert.match(after[0].text, /\bArtist\b/, 'his card says what he is: an artist');
-  assert.equal(after.filter((c) => /handle=mccluster\b/.test(c.href)).length, 1, 'one McCluster, not two: ' + JSON.stringify(after));
+  assert.match(after[0].text, /@mccluster\b/, 'the catalogue card identifies his handle');
+  assert.equal(after.filter((c) => /[?&](?:artist|handle)=mccluster(?:[&#]|$)/.test(c.href)).length, 1, 'one McCluster, not two: ' + JSON.stringify(after));
   assert.equal(after.filter((c) => /McCluster/.test(c.text)).length, 1, 'one card names McCluster');
   assert.ok(!after.some((c) => c.href === 'index.html'), 'no card opens the house as if it were an artist');
   assert.doesNotMatch(r.rail() + (r.wrap() ? r.wrap().innerHTML : ''), /the house/i, 'nothing on the rail calls McCluster "the house"');
@@ -245,11 +247,14 @@ test('Q2 an old playlist link lands somewhere sensible, never a dead end', () =>
   assert.match(album, /if \(PL\) \{ location\.replace\(playlistDoor\(PL\)\); return; \}/, 'the page goes there before it paints anything');
 });
 
-test('Q2 the listen page shows Artists and Albums; the song rails rest until there is more music, and a search still finds songs', () => {
+test('Q2 the listen page keeps Artists and Albums and exposes All tracks; recommendation rails remain parked', () => {
   const html = read('listen.html'), js = read('js/listen.js');
-  assert.doesNotMatch(html, /<div class="chips" id="chips"/, 'no filter row: there are two things to list');
+  assert.doesNotMatch(html, /<div class="chips" id="chips"/, 'the playlist filter row stays retired');
   assert.match(js, /var SONG_RAILS = false;/, 'one switch rests the song rails (owner, 2026-11-23: "just list albums and artists right now")');
-  assert.match(js, /el\("allWrap"\)\.hidden = !searching;/, 'the song list is a search result, not a shelf');
+  // Owner, 2026-11-24: every track must also be visible and browsable.
+  // The full-script behavior is exercised in listening-room.test.mjs.
+  assert.doesNotMatch(html, /<section\b[^>]*\bid="allWrap"[^>]*\bhidden(?:\s|>)/, 'the track browser is visible on entry');
+  assert.match(html, /id="allK"[^>]*>All tracks<\//);
   assert.match(html, /<p class="lib__k">Albums<\/p>/);
   assert.match(read('js/music-community.js'), /'<p class="lib__k">Artists<\/p>'/);
   assert.doesNotMatch(html, /the songs people are actually reaching for/, 'the page does not promise rails it does not show');
@@ -591,6 +596,28 @@ test('Q6 listen engine: a creator\'s songs listed by Listen and again by their a
   assert.equal(e.music.audio.paused, true);
 });
 
+test('Q6 listen engine: the artist page\'s album order is the record\'s order, whatever order Listen\'s rail listed the songs in', async () => {
+  /* Listen's rail lists a creator's songs newest first (published_at.desc); their artist page then lists the same songs
+     in album order. The queue kept the rail's order, so on the album's first song Next found nothing after it and
+     stopped the record instead of playing track 2 (review of the release branch) */
+  const e = engine({ who: 'guest' });
+  const base = { m_uid: 'creator-1', artist: 'Fixture creator', poster_url: '', genre: '', access_mode: 'public' };
+  const one = { ...base, id: 'c-one', title: 'Track one', previewUrl: 'creator-one.mp3', published_at: '2026-11-01T00:00:00Z' };
+  const two = { ...base, id: 'c-two', title: 'Track two', previewUrl: 'creator-two.mp3', published_at: '2026-11-02T00:00:00Z' };
+  const three = { ...base, id: 'c-three', title: 'Track three', previewUrl: 'creator-three.mp3', published_at: '2026-11-03T00:00:00Z' };
+  [three, two, one].forEach((t) => e.music.registerCreatorTrack(t));                                  // Listen's rail, newest first
+  [one, two, three].forEach((t) => e.music.registerCreatorTrack({ ...t, release_name: 'The album' }));   // the artist page, album order
+  await e.music.playCreator('c-one'); await settle(); await settle();
+  await e.music.next(); await settle(); await settle();
+  assert.equal(e.music.current().creatorTrackId, 'c-two', 'Next on track 1 plays track 2');
+  assert.equal(e.music.audio.paused, false);
+  e.music.audio.end(); await settle(); await settle();
+  assert.equal(e.music.current().creatorTrackId, 'c-three', 'and the end of track 2 plays track 3');
+  assert.equal(e.music.audio.paused, false);
+  await e.music.previous(); await settle(); await settle();
+  assert.equal(e.music.current().creatorTrackId, 'c-two', 'Previous goes back one in album order');
+});
+
 test('Q6 album: the last row ends and the album stops; Next on the last row stops it at the end', async () => {
   const a = album({ signedIn: false });
   a.rows.pop();                                   // an album with no held song
@@ -631,13 +658,14 @@ function sender() {
   return { track: (n, p) => context.MCC_TRACK(n, p), async flush() { document.visibilityState = 'hidden'; (listeners.visibilitychange || []).forEach((fn) => fn()); await settle(); },
     names: () => sent.flatMap((b) => b.events.map((e) => e.name)) };
 }
-test('Q7 approved: the dropped connection and the song that would not load are sent, and nothing is held back', async () => {
+test('Q7 approved: the approved dropped connection and failed song are sent', async () => {
   const s = sender();
   s.track('music_interrupted', { reason: 'error', at_s: 42, attempt: 0, path: 'public' });
   s.track('music_error', { code: 4 });
+  s.track('music_artist_view', { artist: 'pax', tracks: 1 });
   await s.flush();
   assert.deepEqual(s.names().filter((n) => /^music_/.test(n)).sort(), ['music_error', 'music_interrupted']);
-  assert.doesNotMatch(read('js/analytics.js'), /AWAITING_APPROVAL/, 'the hold is gone');
+  assert.equal(s.names().filter((n) => n === 'music_artist_view').length, 0, 'the catalogue view still awaits approval');
 });
 
 test('Q7 both are in the measurement dictionary, with what they mean and who sends them', async () => {
@@ -842,7 +870,7 @@ function holdDialog() {
       addEventListener(t, fn) { (this.listeners[t] = this.listeners[t] || []).push(fn); },
       fire(t, e) { (this.listeners[t] || []).forEach((fn) => fn(e)); },
       querySelector(sel) { return this.kids[sel] || (this.kids[sel] = make(sel)); },
-      showModal() { this.open = true; }, close() { this.open = false; }, focus() {},
+      showModal() { this.open = true; }, close() { this.open = false; }, focus() {}, contains(x) { return x === this; },
       /* where the pop-up sits on a 390 px screen (measured in Chromium): 358 x 244 */
       getBoundingClientRect: () => ({ left: 16, top: 300, right: 374, bottom: 544, width: 358, height: 244 }) };
     n.innerHTML = '';
@@ -851,11 +879,12 @@ function holdDialog() {
   let dialog = null;
   const document = { readyState: 'complete', addEventListener() {}, createElement: make,
     body: { appendChild(n) { dialog = n; return n; } }, getElementById: (id) => (dialog && dialog.id === id ? dialog : null) };
+  const listeners = [];
   const window = { console, Promise, document, location: { pathname: '/album.html', search: '?album=cia-mind-control' }, MCC: { session: () => null },
-    addEventListener() {}, dispatchEvent() {}, CustomEvent: class { constructor(t) { this.type = t; } } };
+    addEventListener(type, fn, options) { listeners.push({ type, fn, options }); }, dispatchEvent() {}, CustomEvent: class { constructor(t) { this.type = t; } } };
   window.window = window;
   vm.runInContext(read('js/gated-audio.js'), vm.createContext(window), { filename: 'js/gated-audio.js' });
-  return { G: window.MCC_GATED, dialog: () => dialog };
+  return { G: window.MCC_GATED, dialog: () => dialog, windowListeners: () => listeners.slice() };
 }
 
 /* QW-R5: a click on the dialog's own padding has the dialog itself as its target, as a click on the backdrop does, so
@@ -871,6 +900,30 @@ test('QW-R5 a tap inside the pop-up, on its own padding, leaves it open; a tap o
   }
   d.fire('click', { target: d, clientX: 8, clientY: 200 });
   assert.equal(d.open, false, 'a tap on the backdrop closes it');
+});
+
+/* JRN-3 (the engine stage 0 review): the pop-up's way forward (Sign in for a guest, Complete your profile for a member) is a
+   link the music shell (an account view over Listen) and the World (its profile page) take in the document's capture
+   phase and stop there, so the modal pop-up stayed open over the account form, or under the World. It hears its own link
+   on the window, which comes before every document listener, and closes; nothing else changes. */
+test('JRN-3 following the pop-up\'s way forward closes it first, whoever takes the link; a tap with a modifier, or elsewhere, leaves it', () => {
+  const h = holdDialog();
+  h.G.holdNotice({ signedIn: false });
+  const d = h.dialog(), go = d.querySelector('.mcc-hold__go');
+  const early = () => h.windowListeners().filter((l) => l.type === 'click' && (l.options === true || !!(l.options && l.options.capture)));
+  assert.equal(early().length, 1, 'one click listener on the window, in the capture phase (before the shell\'s and the World\'s)');
+  const click = (target, extra = {}) => early().forEach((l) => l.fn({ target, button: 0, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, ...extra }));
+  click(go, { metaKey: true });
+  assert.equal(d.open, true, 'its link opened elsewhere with a modifier (a new tab): the pop-up stays');
+  click({ tagName: 'P' });
+  assert.equal(d.open, true, 'a tap that is not its way forward leaves it to its own rules (Close, Escape, the backdrop)');
+  click(go);
+  assert.equal(d.open, false, 'its Sign in closes it');
+  h.G.holdNotice({ signedIn: true });
+  assert.equal(d.open, true, 'shown again, for a member');
+  click(go);
+  assert.equal(d.open, false, 'its Complete your profile closes it too');
+  assert.equal(early().length, 1, 'one listener however often it shows');
 });
 
 /* QW-R6: a link to the closing song (album.html?album=...&t=, from the catalogue's registry and Listen's search), a

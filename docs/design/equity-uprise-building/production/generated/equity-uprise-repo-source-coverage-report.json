@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 780,
-  "capability_source_count": 104,
-  "support_only_count": 676,
-  "checks_total": 3018,
-  "checks_passed": 3018,
+  "candidate_count": 807,
+  "capability_source_count": 107,
+  "support_only_count": 700,
+  "checks_total": 3123,
+  "checks_passed": 3123,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -71,6 +71,7 @@
     "action/league.html",
     "album.html",
     "analytics.html",
+    "artist.html",
     "assets/img/equity-uprise-logo.webp",
     "assets/img/equity-uprise-mark-white.png",
     "assets/img/equity-uprise-mark.png",
@@ -82,6 +83,10 @@
     "core/data/characters/cast.v1.json",
     "core/data/fictional-city/district.v1.json",
     "core/data/fictional-city/places.v1.json",
+    "core/ontology/graph-v2.json",
+    "core/production-executor.prime.example.json",
+    "core/test/helpers/production-fixtures.mjs",
+    "core/test/production-blend-render.test.mjs",
     "create.html",
     "css/daylight.css",
     "css/equity-uprise-app.css",
@@ -166,8 +171,10 @@
     "docs/control-plane/LIVE-MISSIONS.md",
     "docs/control-plane/MEMBER-DESK-AND-PROFILE-EDIT-GATE.md",
     "docs/control-plane/MISSION-ADMIN-APPROVAL.md",
+    "docs/control-plane/ONTOLOGY-GRAPH-V2.md",
     "docs/control-plane/OVH-510-CONTRACT-AND-AUTH-RUNBOOK.md",
     "docs/control-plane/POLICY-FELLOWSHIP-LADDER.md",
+    "docs/control-plane/PRODUCTION-PIPELINE.md",
     "docs/control-plane/PRODUCTION-SCHEMA-RECONCILIATION-2026-10-28.md",
     "docs/control-plane/PROGRAM-LEDGER.md",
     "docs/control-plane/REPOSITORY-GOVERNANCE.md",
@@ -175,6 +182,7 @@
     "docs/control-plane/SECURITY-POSTURE.md",
     "docs/control-plane/SPATIAL-INTELLIGENCE.md",
     "docs/control-plane/STRIPE-RECONCILER-CLAUDE-HANDOFF.md",
+    "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md",
     "docs/control-plane/WORLD-ENVIRONMENT.md",
     "docs/control-plane/WORLD-FEED-AND-MISSIONS-20261117.md",
     "docs/control-plane/WORLD-GLOBE-FEED-AND-ANALYTICS.md",
@@ -204,6 +212,8 @@
     "docs/control-plane/deep-audit-20261109/patches/pr-787-w5/evidence/prim3-topology-learning.serve-root.e2e.mjs",
     "docs/control-plane/deep-audit-20261109/patches/pr-787-w5/evidence/union_source_map.py",
     "docs/control-plane/deploy-gate.json",
+    "docs/control-plane/evidence/migration-audit-2026-11-24.md",
+    "docs/control-plane/evidence/migration-audit-applied-2026-11-24.md",
     "docs/control-plane/evidence/production-advisors-2026-10-28.json",
     "docs/control-plane/evidence/production-schema-snapshot-2026-10-28.json",
     "docs/control-plane/evidence/production-schema-snapshot-2026-10-29.json",
@@ -215,6 +225,7 @@
     "docs/control-plane/evidence/production-schema-snapshot-2026-11-18.json",
     "docs/control-plane/evidence/production-schema-snapshot-2026-11-20.json",
     "docs/control-plane/evidence/production-schema-snapshot-2026-11-23.json",
+    "docs/control-plane/evidence/production-schema-snapshot-2026-11-24.json",
     "docs/control-plane/evidence/releases-2026-11-18/LEDGER-376-APPLIED-VERIFICATION.md",
     "docs/control-plane/handoff-20261123/CODEX-HANDOFF.md",
     "docs/control-plane/handoff-20261123/specs/BAR-RESTORE.md",
@@ -222,6 +233,7 @@
     "docs/control-plane/handoff-20261123/specs/SPEC-M5.md",
     "docs/control-plane/handoff-20261123/specs/SPEC-PLATFORM.md",
     "docs/control-plane/registry.json",
+    "docs/creator/GET-IT-BACK-60S-PRIME-HANDOFF.md",
     "docs/design/HERE-BRAND-LIBRARY.md",
     "docs/design/HERE-CURRENT-STATE-AUDIT.md",
     "docs/design/WORLD-SIGN-IN-DOOR.md",
@@ -256,6 +268,9 @@
     "docs/inbox.md",
     "docs/legal/EXPOSURE-AUDIT.md",
     "docs/music-platform.md",
+    "docs/music/ARTIST-PAGES.md",
+    "docs/music/screenshots/artists-20261124/album-equity-uprise-390.png",
+    "docs/music/screenshots/artists-20261124/artist-equity-uprise-390.png",
     "docs/pay-now.md",
     "docs/prim3/EQUITY-UPRISE-BUILDING-IN-PRIM3.md",
     "docs/prim3/EQUITY-UPRISE-HQ-REVIEW.md",
@@ -346,7 +361,9 @@
     "js/mnet-live.js",
     "js/mnet-tour.js",
     "js/mnet.js",
+    "js/music-community.js",
     "js/music-creator-profile.js",
+    "js/music-credits.js",
     "js/now-playing.js",
     "js/offers.js",
     "js/onboard.js",
@@ -383,6 +400,7 @@
     "mccluster-corp.html",
     "mccluster-platform.html",
     "mnet.html",
+    "music-creator.html",
     "music-videos.html",
     "native/app/(tabs)/_layout.tsx",
     "native/app/(tabs)/create.tsx",
@@ -439,6 +457,7 @@
     "scripts/e2e/fixtures/eu-building-visual.mjs",
     "scripts/e2e/fixtures/platform-hosts-20261123.json",
     "scripts/e2e/globe-games.e2e.mjs",
+    "scripts/e2e/music-accounts.e2e.mjs",
     "scripts/e2e/prim3-artist.e2e.mjs",
     "scripts/e2e/prim3-direct-landings.e2e.mjs",
     "scripts/e2e/prim3-hq-stairs.e2e.mjs",
@@ -500,6 +519,7 @@
     "scripts/test/homelessness-action.test.mjs",
     "scripts/test/human-uprise-door.test.mjs",
     "scripts/test/identity-verification-levels.test.mjs",
+    "scripts/test/listening-room.test.mjs",
     "scripts/test/logo-css-backgrounds.test.mjs",
     "scripts/test/member-desk.test.mjs",
     "scripts/test/mission-catalog-sources-sql.test.mjs",
@@ -508,6 +528,7 @@
     "scripts/test/mission-pins-arcs-business.test.mjs",
     "scripts/test/mnet-real-network.test.mjs",
     "scripts/test/mobile-rule.test.mjs",
+    "scripts/test/music-credits.test.mjs",
     "scripts/test/music-direct-sales.test.mjs",
     "scripts/test/music-label.test.mjs",
     "scripts/test/native-action-network.test.mjs",
@@ -635,6 +656,8 @@
     "supabase/migrations/20261114060150_equity_uprise_music_workspace.sql",
     "supabase/migrations/20261117144103_eup_module_policy_v1.sql",
     "supabase/migrations/20261118021521_action_mission_details.sql",
+    "supabase/migrations/20261124164851_equity_uprise_clipping_sources.sql",
+    "supabase/migrations/20261124164904_action_bounty_claim_existing_row_guard_v1.sql",
     "supabase/pending/20261013180000_qt6kv_creator_isrc_ledger.sql",
     "supabase/pending/20261014170000_action_mission_curated_catalog_resources.sql",
     "supabase/pending/20261015230000_action_mission_pins_arcs_black_business.sql",
@@ -642,12 +665,14 @@
     "supabase/pending/20261029100000_privilege_hygiene_v1.rollback.sql",
     "supabase/pending/20261029100200_rls_initplan_select_wrap_v1.rollback.sql",
     "supabase/pending/20261029100300_eu_runtime_and_media_rollup_v1.rollback.sql",
+    "supabase/pending/20261124130000_music_catalog_owner_credits.rollback.sql",
+    "supabase/pending/20261124130000_music_catalog_owner_credits.sql",
+    "supabase/pending/20261124190000_music_pax_stage_name.rollback.sql",
+    "supabase/pending/20261124190000_music_pax_stage_name.sql",
+    "supabase/pending/20261125010000_ops_ontology_graph_v2.sql",
     "supabase/pending/PROMOTION-ORDER.md",
     "supabase/pending/README.md",
-    "supabase/pending/action_bounty_claim_existing_row_guard_v1.sql",
-    "supabase/pending/equity_uprise_clipping_sources.sql",
     "supabase/pending/eup_module_policy_v1.provenance.json",
-    "supabase/pending/live-callers.json",
     "supabase/pending/live_missions_v1.sql",
     "supabase/pending/mission_admin_approval_v1.sql",
     "supabase/pending/music_label_artists_v1.sql",
@@ -710,6 +735,8 @@
     "supabase/tests/mission_admin_approval.behaviour.sql",
     "supabase/tests/mission_catalog_sources.stub.sql",
     "supabase/tests/music_label_artists.behaviour.sql",
+    "supabase/tests/ops_ontology_graph_v2.behaviour.sql",
+    "supabase/tests/ops_ontology_graph_v2.stub.sql",
     "supabase/tests/policy_fellowship_ladder.behaviour.sql",
     "supabase/tests/privilege_hygiene_v1.behaviour.sql",
     "supabase/tests/privilege_hygiene_v1.stub.sql",
@@ -794,7 +821,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "780 entries"
+      "detail": "807 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -1972,6 +1999,21 @@
       "detail": ""
     },
     {
+      "name": "artist.html capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "artist.html classified",
+      "passed": true,
+      "detail": "classification='capability_source'"
+    },
+    {
+      "name": "artist.html support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
       "name": "assets/img/equity-uprise-logo.webp capability ids known",
       "passed": true,
       "detail": ""
@@ -2178,6 +2220,86 @@
     },
     {
       "name": "core/data/fictional-city/places.v1.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/ontology/graph-v2.json capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/ontology/graph-v2.json classified",
+      "passed": true,
+      "detail": "classification='data_graph_support'"
+    },
+    {
+      "name": "core/ontology/graph-v2.json support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "core/ontology/graph-v2.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/production-executor.prime.example.json capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/production-executor.prime.example.json classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "core/production-executor.prime.example.json support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "core/production-executor.prime.example.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/helpers/production-fixtures.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/helpers/production-fixtures.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "core/test/helpers/production-fixtures.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "core/test/helpers/production-fixtures.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/production-blend-render.test.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/production-blend-render.test.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "core/test/production-blend-render.test.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "core/test/production-blend-render.test.mjs support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -3767,6 +3889,26 @@
       "detail": ""
     },
     {
+      "name": "docs/control-plane/ONTOLOGY-GRAPH-V2.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/ONTOLOGY-GRAPH-V2.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/control-plane/ONTOLOGY-GRAPH-V2.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/control-plane/ONTOLOGY-GRAPH-V2.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "docs/control-plane/OVH-510-CONTRACT-AND-AUTH-RUNBOOK.md capability ids known",
       "passed": true,
       "detail": ""
@@ -3803,6 +3945,26 @@
     },
     {
       "name": "docs/control-plane/POLICY-FELLOWSHIP-LADDER.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/PRODUCTION-PIPELINE.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/PRODUCTION-PIPELINE.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/control-plane/PRODUCTION-PIPELINE.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/control-plane/PRODUCTION-PIPELINE.md support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -3938,6 +4100,26 @@
     },
     {
       "name": "docs/control-plane/STRIPE-RECONCILER-CLAUDE-HANDOFF.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -4522,6 +4704,46 @@
       "detail": ""
     },
     {
+      "name": "docs/control-plane/evidence/migration-audit-2026-11-24.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/evidence/migration-audit-2026-11-24.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/control-plane/evidence/migration-audit-2026-11-24.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/control-plane/evidence/migration-audit-2026-11-24.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/evidence/migration-audit-applied-2026-11-24.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/evidence/migration-audit-applied-2026-11-24.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/control-plane/evidence/migration-audit-applied-2026-11-24.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/control-plane/evidence/migration-audit-applied-2026-11-24.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "docs/control-plane/evidence/production-advisors-2026-10-28.json capability ids known",
       "passed": true,
       "detail": ""
@@ -4742,6 +4964,26 @@
       "detail": ""
     },
     {
+      "name": "docs/control-plane/evidence/production-schema-snapshot-2026-11-24.json capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/evidence/production-schema-snapshot-2026-11-24.json classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/control-plane/evidence/production-schema-snapshot-2026-11-24.json support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/control-plane/evidence/production-schema-snapshot-2026-11-24.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "docs/control-plane/evidence/releases-2026-11-18/LEDGER-376-APPLIED-VERIFICATION.md capability ids known",
       "passed": true,
       "detail": ""
@@ -4878,6 +5120,26 @@
     },
     {
       "name": "docs/control-plane/registry.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/creator/GET-IT-BACK-60S-PRIME-HANDOFF.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/creator/GET-IT-BACK-60S-PRIME-HANDOFF.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/creator/GET-IT-BACK-60S-PRIME-HANDOFF.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/creator/GET-IT-BACK-60S-PRIME-HANDOFF.md support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -5550,6 +5812,66 @@
       "name": "docs/music-platform.md support-only semantics coherent",
       "passed": true,
       "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/music/ARTIST-PAGES.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/music/ARTIST-PAGES.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/music/ARTIST-PAGES.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/music/ARTIST-PAGES.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/music/screenshots/artists-20261124/album-equity-uprise-390.png capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/music/screenshots/artists-20261124/album-equity-uprise-390.png classified",
+      "passed": true,
+      "detail": "classification='presentation_support'"
+    },
+    {
+      "name": "docs/music/screenshots/artists-20261124/album-equity-uprise-390.png support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/music/screenshots/artists-20261124/album-equity-uprise-390.png support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/music/screenshots/artists-20261124/artist-equity-uprise-390.png capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/music/screenshots/artists-20261124/artist-equity-uprise-390.png classified",
+      "passed": true,
+      "detail": "classification='presentation_support'"
+    },
+    {
+      "name": "docs/music/screenshots/artists-20261124/artist-equity-uprise-390.png support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/music/screenshots/artists-20261124/artist-equity-uprise-390.png support rationale present",
+      "passed": true,
+      "detail": ""
     },
     {
       "name": "docs/pay-now.md capability ids known",
@@ -7297,6 +7619,21 @@
       "detail": ""
     },
     {
+      "name": "js/music-community.js capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "js/music-community.js classified",
+      "passed": true,
+      "detail": "classification='capability_source'"
+    },
+    {
+      "name": "js/music-community.js support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
       "name": "js/music-creator-profile.js capability ids known",
       "passed": true,
       "detail": ""
@@ -7315,6 +7652,21 @@
       "name": "js/music-creator-profile.js support rationale present",
       "passed": true,
       "detail": ""
+    },
+    {
+      "name": "js/music-credits.js capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "js/music-credits.js classified",
+      "passed": true,
+      "detail": "classification='capability_source'"
+    },
+    {
+      "name": "js/music-credits.js support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
     },
     {
       "name": "js/now-playing.js capability ids known",
@@ -8008,6 +8360,26 @@
     },
     {
       "name": "mnet.html support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "music-creator.html capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "music-creator.html classified",
+      "passed": true,
+      "detail": "classification='shared_frontend_support'"
+    },
+    {
+      "name": "music-creator.html support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "music-creator.html support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -9098,6 +9470,26 @@
     },
     {
       "name": "scripts/e2e/globe-games.e2e.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/e2e/music-accounts.e2e.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/e2e/music-accounts.e2e.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/e2e/music-accounts.e2e.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/e2e/music-accounts.e2e.mjs support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -10317,6 +10709,26 @@
       "detail": ""
     },
     {
+      "name": "scripts/test/listening-room.test.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/test/listening-room.test.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/test/listening-room.test.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/test/listening-room.test.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "scripts/test/logo-css-backgrounds.test.mjs capability ids known",
       "passed": true,
       "detail": ""
@@ -10473,6 +10885,26 @@
     },
     {
       "name": "scripts/test/mobile-rule.test.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/test/music-credits.test.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/test/music-credits.test.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/test/music-credits.test.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/test/music-credits.test.mjs support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -12917,6 +13349,46 @@
       "detail": ""
     },
     {
+      "name": "supabase/migrations/20261124164851_equity_uprise_clipping_sources.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/migrations/20261124164851_equity_uprise_clipping_sources.sql classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "supabase/migrations/20261124164851_equity_uprise_clipping_sources.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/migrations/20261124164851_equity_uprise_clipping_sources.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/migrations/20261124164904_action_bounty_claim_existing_row_guard_v1.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/migrations/20261124164904_action_bounty_claim_existing_row_guard_v1.sql classified",
+      "passed": true,
+      "detail": "classification='runtime_security_support'"
+    },
+    {
+      "name": "supabase/migrations/20261124164904_action_bounty_claim_existing_row_guard_v1.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/migrations/20261124164904_action_bounty_claim_existing_row_guard_v1.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "supabase/pending/20261013180000_qt6kv_creator_isrc_ledger.sql capability ids known",
       "passed": true,
       "detail": ""
@@ -13057,6 +13529,106 @@
       "detail": ""
     },
     {
+      "name": "supabase/pending/20261124130000_music_catalog_owner_credits.rollback.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/20261124130000_music_catalog_owner_credits.rollback.sql classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "supabase/pending/20261124130000_music_catalog_owner_credits.rollback.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/20261124130000_music_catalog_owner_credits.rollback.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/20261124130000_music_catalog_owner_credits.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/20261124130000_music_catalog_owner_credits.sql classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "supabase/pending/20261124130000_music_catalog_owner_credits.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/20261124130000_music_catalog_owner_credits.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/20261124190000_music_pax_stage_name.rollback.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/20261124190000_music_pax_stage_name.rollback.sql classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "supabase/pending/20261124190000_music_pax_stage_name.rollback.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/20261124190000_music_pax_stage_name.rollback.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/20261124190000_music_pax_stage_name.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/20261124190000_music_pax_stage_name.sql classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "supabase/pending/20261124190000_music_pax_stage_name.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/20261124190000_music_pax_stage_name.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/20261125010000_ops_ontology_graph_v2.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/20261125010000_ops_ontology_graph_v2.sql classified",
+      "passed": true,
+      "detail": "classification='data_graph_support'"
+    },
+    {
+      "name": "supabase/pending/20261125010000_ops_ontology_graph_v2.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/20261125010000_ops_ontology_graph_v2.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "supabase/pending/PROMOTION-ORDER.md capability ids known",
       "passed": true,
       "detail": ""
@@ -13097,46 +13669,6 @@
       "detail": ""
     },
     {
-      "name": "supabase/pending/action_bounty_claim_existing_row_guard_v1.sql capability ids known",
-      "passed": true,
-      "detail": ""
-    },
-    {
-      "name": "supabase/pending/action_bounty_claim_existing_row_guard_v1.sql classified",
-      "passed": true,
-      "detail": "classification='runtime_security_support'"
-    },
-    {
-      "name": "supabase/pending/action_bounty_claim_existing_row_guard_v1.sql support-only semantics coherent",
-      "passed": true,
-      "detail": "support-only sources must not also claim capability ownership"
-    },
-    {
-      "name": "supabase/pending/action_bounty_claim_existing_row_guard_v1.sql support rationale present",
-      "passed": true,
-      "detail": ""
-    },
-    {
-      "name": "supabase/pending/equity_uprise_clipping_sources.sql capability ids known",
-      "passed": true,
-      "detail": ""
-    },
-    {
-      "name": "supabase/pending/equity_uprise_clipping_sources.sql classified",
-      "passed": true,
-      "detail": "classification='shared_backend_support'"
-    },
-    {
-      "name": "supabase/pending/equity_uprise_clipping_sources.sql support-only semantics coherent",
-      "passed": true,
-      "detail": "support-only sources must not also claim capability ownership"
-    },
-    {
-      "name": "supabase/pending/equity_uprise_clipping_sources.sql support rationale present",
-      "passed": true,
-      "detail": ""
-    },
-    {
       "name": "supabase/pending/eup_module_policy_v1.provenance.json capability ids known",
       "passed": true,
       "detail": ""
@@ -13153,26 +13685,6 @@
     },
     {
       "name": "supabase/pending/eup_module_policy_v1.provenance.json support rationale present",
-      "passed": true,
-      "detail": ""
-    },
-    {
-      "name": "supabase/pending/live-callers.json capability ids known",
-      "passed": true,
-      "detail": ""
-    },
-    {
-      "name": "supabase/pending/live-callers.json classified",
-      "passed": true,
-      "detail": "classification='test_support'"
-    },
-    {
-      "name": "supabase/pending/live-callers.json support-only semantics coherent",
-      "passed": true,
-      "detail": "support-only sources must not also claim capability ownership"
-    },
-    {
-      "name": "supabase/pending/live-callers.json support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -14318,6 +14830,46 @@
     },
     {
       "name": "supabase/tests/music_label_artists.behaviour.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/tests/ops_ontology_graph_v2.behaviour.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/tests/ops_ontology_graph_v2.behaviour.sql classified",
+      "passed": true,
+      "detail": "classification='data_graph_support'"
+    },
+    {
+      "name": "supabase/tests/ops_ontology_graph_v2.behaviour.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/tests/ops_ontology_graph_v2.behaviour.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/tests/ops_ontology_graph_v2.stub.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/tests/ops_ontology_graph_v2.stub.sql classified",
+      "passed": true,
+      "detail": "classification='data_graph_support'"
+    },
+    {
+      "name": "supabase/tests/ops_ontology_graph_v2.stub.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/tests/ops_ontology_graph_v2.stub.sql support rationale present",
       "passed": true,
       "detail": ""
     },

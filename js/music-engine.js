@@ -546,8 +546,8 @@
             var item = Object.assign({}, t, {
               albumSlug: a.slug,
               albumName: a.name,
-              /* the album's billed artist; `by` is its tagline ("Have no fear."), never a name */
-              artist: a.artist || "McCluster",
+              /* Prefer the song’s own billing on a mixed release, then the album artist. */
+              artist: t.artist || a.artist || "McCluster",
               art: a.art
             });
             by[key(a.slug, t.title)] = item;
@@ -672,7 +672,10 @@
       title: t.title || "Untitled"
     });
     var item = CREATOR_TRACKS[String(t.id)];
-    if (!queue.some(function (q) { return sameItem(q, item); })) queue.push(item);
+    /* each page that lists a song registers it in that page's order (Listen's rail newest first, the artist page in
+       album order): the latest listing is the queue's order too, so Next follows the page that is shown */
+    queue = queue.filter(function (q) { return !sameItem(q, item); });
+    queue.push(item);
   }
 
   function openCreatorTrack(id, force, from) {
@@ -746,10 +749,10 @@
       /* a song being picked up again is quiet while the listener still wants it: the lock screen offers Pause, which
          stops the tries; and the installed app's dock, which hides this mini player, says why it is quiet */
       playing: intendsPlay,
-      status: function () {
-        var l = statusLine();
-        return l || ((currentAccess === "full" || currentAccess === "preview") && audio.muted ? "Muted" : "");
-      }
+      status: function () { return statusLine(); },
+      /* Muted lasts: the dock says it in the song line, in one row, never in the row the trouble words take for the
+         seconds they last (the Release 1 dock fix) */
+      note: function () { return (currentAccess === "full" || currentAccess === "preview") && audio.muted ? "Muted" : ""; }
     });
     return nowPlaying;
   }
@@ -900,6 +903,10 @@
     if (listen && root.MCC_LISTENS) root.MCC_LISTENS.release(listen.handle);
     listen = null;
   }
+  /* a ledger that arrives after the song started (the music shell loads it into an artist page the first time Listen
+     opens over it, SPEC-M5 3.3; review JRN-2): the song playing then is counted from then. Listen loads the ledger
+     before the engine, so there this never runs. */
+  if (root.addEventListener) root.addEventListener("mcc:listens-ready", function () { if (!audio.paused) countStart(); });
   function granted() { return current && current.gated && currentAccess === "full"; }
   audio.addEventListener("play", function () { countStart(); paint(); syncNowFilm(false); });
   audio.addEventListener("seeking", function () {
@@ -1191,7 +1198,11 @@
     Promise.resolve(sourceAgain(item)).then(function (got) {
       if (!trouble || trouble.seq !== seq || request !== playbackRequest || current !== item || !wantPlay) return;
       if (got && got.failed) { deliveryFailed("resolve"); return; }
-      if (!got || !got.url) return;                           // already said and settled (an ended play, a preview)
+      /* the entitlement check said no to this try, and the listener still asks for music: the preview, labelled. An
+         answer that comes after Pause, or after a newer try, changes nothing (the guard above): Play asks again, and
+         that answer decides (a Release 1 follow-up: the review of PR #825, CX-2) */
+      if (got && got.refused) { accessEnded(item, got.refused); return; }
+      if (!got || !got.url) return;                           // already said and settled (an ended play)
       audio.src = got.url;
       try { audio.currentTime = trouble.at; } catch (e) {}    // a ranged read from the second it stopped
       audioSession();
@@ -1231,7 +1242,15 @@
         if (g.expiresAt) scheduleRefresh(g);
         return { url: g.url };
       }
-      if (out && out.state === "preview" && out.url) { accessEnded(item, out); return null; }
+      /* A failed renewal may offer the public preview as a network fallback. It says nothing about
+         entitlement: keep the full song, its position and the bounded recovery attempts. */
+      if (out && out.reason === "network") return { failed: true };
+      /* ONLY THE ENTITLEMENT CHECK'S OWN NO ENDS THE FULL SONG: music-access answering 402 ("purchase") or 401/403
+         ("account"), or no session at all (signed out in another tab, the session cleared: creatorSourceFor() answers
+         "account" without asking; review MSL-2). It is handed to the try (retry() above), which applies it only while
+         the listener still asks for music, so a refusal that arrives after Pause starts no preview. Anything else is a
+         failed try. */
+      if (out && out.state === "preview" && out.url && (out.reason === "purchase" || out.reason === "account")) return { refused: out };
       return { failed: true };
     }, function () { return { failed: true }; });
   }

@@ -1,0 +1,458 @@
+{
+  "schema_version": "1.1.1",
+  "status": "vendor_selection_register_complete_for_set (owner visual approval open)",
+  "owner_direction": [
+    "2026-11-28: upfit all the electronics to exact replicas, inside and out, of the lines of machines they are supposed to be: the flagships.",
+    "2026-11-28: if a computer's company makes no monitors, use a specific monitor company. Make other electronics vendor-specific too (the cameras, the sensors on the doors and more), to spec and 1:1 to real life in wiring, functional use and physical form inside and out."
+  ],
+  "boundaries": [
+    "Trademarks: no logo, wordmark or product lettering is modelled (root AGENTS.md; third-party marks). Everything else on the exterior follows the datasheet.",
+    "Internals: modelled only as far as published (datasheet, service guide, teardown); anything else is marked representative, never invented.",
+    "Wired and functional: each device binds to its existing entry in production/electronics/generated/equity-uprise-electronics-connections-v1.json (port, medium, PoE, VLAN, wireless link). It is a sandbox simulation; nothing connects to a live building or network system, and B1 stays simulation-only and unchanged.",
+    "No vendor CAD, mesh or product image is imported, even where the vendor publishes STEP/DWG drawings; dimensions are read from datasheets.",
+    "Devices the canonical registry does not contain (for example door position switches) are added in the Blender set only, marked proposed_not_registered."
+  ],
+  "physical_fit_rule": "22 of the 32 F1-F6 monitor stations hold two monitors 2.0 ft (610 mm) apart. A monitor wider than about 610 mm would collide with its neighbour, so dual stations take the line's flagship 27-inch-class display; single stations may take the line's largest flagship. Pairs whose width exceeds 610 mm are nudged outward by (W - 610)/2 + 0.5 mm each (recorded per device).",
+  "selections": {
+    "monitor": {
+      "F1_dell": {
+        "single": "Dell UltraSharp 52 U5226KW (with stand: 1223 W x 255 D x 577-667 H mm)",
+        "sources": [
+          "https://www.shi.com/product/51091864/Dell-UltraSharp-U5226KW",
+          "https://www.zoro.com/dell-ultrasharp-52-dell-u5226kw/i/G022806977/"
+        ],
+        "dual": "not needed (F1 stations are single); intake credenza takes the U2725QE by the fit rule",
+        "note": "F1 stations are single-monitor; confirm desk depth (PCWorld advises 30 in).",
+        "resolved": true
+      },
+      "F2_F3_monitor_company": {
+        "single": "EIZO ColorEdge CG3100X (landscape 721 W x 290 D x 428-583 H mm; with hood 731 x 389.3 x 433.1-588.1 mm; 12.3 kg)",
+        "sources": [
+          "https://digitalproduction.com/2025/08/21/eizo-cg3100x-the-new-gold-standard-for-colour-critical-work/"
+        ],
+        "reason": "Framework and System76 make no monitors; EIZO is a dedicated monitor maker and the ColorEdge CG line is its flagship.",
+        "resolved": true
+      },
+      "F4_apple": {
+        "dual": "Apple Studio Display XDR (2026), 27-inch 5K: stand 622 W x 213 D x 478-584 H mm (24.5 x 8.4 x 18.8-23.0 in)",
+        "sources": [
+          "https://support.apple.com/en-ca/126323"
+        ],
+        "fit": "622 mm on 610 mm centres: each monitor of a pair nudged 6 mm outward (recorded per device).",
+        "resolved": true
+      },
+      "F5_hp": {
+        "single": "HP Z32k G3 (with stand 713.5 W x 217 D x 604.9 H mm, 9 kg)",
+        "sources": [
+          "https://media.distrelec.com/Web/Downloads/_t/ds/50U19AA_eng_tds.pdf",
+          "https://hp.com/hk-en/products/monitors/product-details/product-specifications/2101244035"
+        ],
+        "dual": "HP Z27k G3 (see monitor_models)",
+        "resolved": true
+      },
+      "F6_asus": {
+        "single": "ASUS ProArt PA32KCX 8K (with stand 727 W x 245 D x 601 H mm, est.)",
+        "sources": [
+          "https://www.asus.com/nz/displays-desktops/monitors/proart/proart-display-8k-pa32kcx/techspec/"
+        ],
+        "dual": "ASUS ProArt PA27UCX-K, the line's 27-inch mini-LED HDR flagship (see monitor_models)",
+        "resolved": true
+      }
+    },
+    "camera": {
+      "pick": "Axis P3268-LV indoor dome (H 107 x dia 149 mm, 800 g; IEEE 802.3af/at Type 1 Class 3)",
+      "sources": [
+        "https://axis.com/dam/public/80/92/33/datasheet-axis-p3268-lv-dome-camera-en-US-463539.pdf"
+      ]
+    },
+    "wireless_ap": {
+      "pick": "Cisco Wireless CW9178I Wi-Fi 7 (251 x 251 x 51 mm, 1.87 kg; two PoE-in 10G mGig; 802.3bt Class 6 for full radios)",
+      "sources": [
+        "https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/cw9178i-dg.html"
+      ]
+    },
+    "access_reader": {
+      "pick": "HID Signo 40 wall-switch reader (121.4 x 80.0 x 19.6 mm; 12 VDC; OSDP RS-485 pigtail or terminal; single-gang mount)",
+      "sources": [
+        "https://www.bhphotovideo.com/c/product/1891018-REG/hid_40nks_03_018efq_signo_40_contactless_smartcard.html",
+        "https://lsc.com.au/Documents/HID Signo Reader Datasheet.pdf"
+      ],
+      "note": "Not PoE: wired back to its access controller."
+    },
+    "door_position_switch": {
+      "pick": "Interlogix/Sentrol 1078 recessed steel-door contact (contact dia 25 x 29 mm, magnet dia 25 x 40 mm, 13 mm gap)",
+      "sources": [
+        "https://lsc.com.au/Documents/1078-N_datasheet.pdf"
+      ],
+      "registry": "proposed_not_registered: one per access-reader door"
+    },
+    "pending_types": [
+      "fire_alarm_read_only_gateway (B1 only; B1 stays unchanged)",
+      "keyboard_and_mouse_per_line (not in the device registry)"
+    ],
+    "monitor_models": {
+      "dell-ultrasharp-52-u5226kw": {
+        "model": "Dell UltraSharp 52 Thunderbolt Hub Monitor U5226KW",
+        "envelope_mm": "1223.3 W x 255.0 D x 576.8-666.8 H with stand (48.16 x 10.04 x 22.71-26.25 in); panel without stand 528.3 H x 111.8 D",
+        "io": "2 DP 1.4, 2 HDMI 2.1, Thunderbolt 4, 5 USB-C, 10 USB total, 1 RJ-45 GbE, KVM",
+        "use": "F1 reception desk and both passport tables (single)",
+        "sources": [
+          "https://www.zoro.com/dell-ultrasharp-52-dell-u5226kw/i/G022806977/",
+          "https://www.shi.com/product/51091864/Dell-UltraSharp-U5226KW"
+        ]
+      },
+      "dell-ultrasharp-27-u2725qe": {
+        "model": "Dell UltraSharp 27 4K Thunderbolt Hub Monitor U2725QE",
+        "envelope_mm": "612.44 W x 189 D x 385.68-535.68 H with stand; panel 353.51 H x 55.6 D; 7.06 kg",
+        "io": "DP 1.4 in, DP 1.4 out, HDMI, TB4 up, TB4 down, USB-C up, 4 USB-A 10Gbps, RJ-45 2.5GbE, audio out; quick access USB-A + 2 USB-C",
+        "use": "F1 intake credenza only (fit rule: the 52-inch cannot sit beside the T6 tower on a 48 in credenza)",
+        "sources": [
+          "https://www.pbtech.com/product/MONDEL42735/Dell-UltraSharp-U2725QE-27-4K-UHD-Thunderbolt-Busi",
+          "https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/89ae9826990b4ac7a32f725cbbfffa2a/dell-ultrasharp-27-4k-u2725qe-monitor-datablad-1"
+        ],
+        "unsourced": "values agree across Dell-derived data sheets (Bechtle datasheet); Dell's own page not reachable from this session"
+      },
+      "eizo-coloredge-cg3100x": {
+        "model": "EIZO ColorEdge CG3100X",
+        "envelope_mm": "721 W x 290 D x 428.1-583.1 H (landscape); panel 413.9 H x 87.2 D; 12.3 kg",
+        "io": "USB-C (DP Alt, 94 W), DisplayPort, HDMI; USB-C and USB-B upstream; 2 USB-A 5Gbps + 2 USB 2.0; USB LAN RJ-45 1000BASE-T; headphone",
+        "use": "F2 and F3 (Framework and System76 make no monitors; owner rule)",
+        "sources": [
+          "https://digitalproduction.com/2025/08/21/eizo-cg3100x-the-new-gold-standard-for-colour-critical-work/"
+        ]
+      },
+      "apple-studio-display-xdr-2026": {
+        "model": "Apple Studio Display XDR (2026), tilt- and height-adjustable stand",
+        "envelope_mm": "623 W x 214 D x 478-583 H; VESA version panel 362 H x 33 D; 8.5 kg",
+        "io": "2 Thunderbolt 5 (one upstream, 140 W host charging), 2 USB-C 10Gb/s",
+        "use": "F4 dual stations; each of a pair nudged 7.0 mm outward on the 610 mm centres",
+        "sources": [
+          "https://support.apple.com/en-ca/126323"
+        ]
+      },
+      "hp-z27k-g3": {
+        "model": "HP Z27k G3 4K USB-C Display",
+        "envelope_mm": "612.3 W x 205 D x 530.4 H with stand (position not stated; 150 mm adjustment); panel 356.1 H x 63.5 D; 6.2 kg",
+        "io": "HDMI 2.0, DP 1.4 in, DP 1.4 out, USB-C (100 W PD), 4 USB-A 5Gbps, RJ-45 GbE",
+        "use": "F5 dual stations; each of a pair nudged 1.7 mm outward",
+        "sources": [
+          "https://www.hp.com/emea_africa-en/products/monitors/product-details/product-specifications/2100184933"
+        ]
+      },
+      "asus-proart-pa27ucx-k": {
+        "model": "ASUS ProArt Display PA27UCX-K",
+        "envelope_mm": "625.2 W x 228.8 D x 544.5 H with stand (position not stated; 0-120 mm adjustment); panel 367.2 H x 91.3 D; 11.5 kg",
+        "io": "USB-C (DP Alt, 90 W), DP 1.2, 2 HDMI 2.0, 4 USB-A 5Gbps hub, earphone",
+        "use": "F6 dual stations; each of a pair nudged 8.1 mm outward",
+        "sources": [
+          "https://www.asus.com/us/displays-desktops/monitors/proart/proart-display-pa27ucx-k/techspec/"
+        ]
+      }
+    },
+    "devices": {
+      "axis-p3268-lv": {
+        "model": "Axis P3268-LV indoor dome",
+        "envelope_mm": "H 107 x dia 149 mm; 800 g",
+        "io": "RJ45 PoE",
+        "power": "IEEE 802.3af/at Type 1 Class 3",
+        "mount": "ceiling (surface dome); registry bracket-arm archetype not used",
+        "sources": [
+          "https://axis.com/dam/public/80/92/33/datasheet-axis-p3268-lv-dome-camera-en-US-463539.pdf"
+        ]
+      },
+      "cisco-cw9178i": {
+        "model": "Cisco Wireless CW9178I (Wi-Fi 7)",
+        "envelope_mm": "251 x 251 x 51 mm; 1.87 kg",
+        "io": "2 x 10G mGig PoE-in",
+        "power": "802.3bt Class 6 for full radios",
+        "mount": "ceiling",
+        "sources": [
+          "https://www.cisco.com/c/en/us/td/docs/wireless/access_point/technical-reference/cw9178i-dg.html"
+        ],
+        "unsourced": "the connection register still says WIFI-6E-RF for the wireless medium; the AP is Wi-Fi 7 (6 GHz capable), recorded as-is"
+      },
+      "shure-mxa920-s": {
+        "model": "Shure MXA920-S ceiling array (square)",
+        "envelope_mm": "603.8 edge to edge x 54.69 mm; 5.4 kg",
+        "io": "1 RJ45 (Dante/PoE)",
+        "power": "PoE Class 0, 10.1 W max",
+        "mount": "ceiling surface (registry gives 4.6 ft AFF on the AV wall stack; a ceiling array mounts at the ceiling above that point)",
+        "sources": [
+          "https://goknight.com/content/documentation/MXA920_Spec_Sheet_EN (1).pdf"
+        ]
+      },
+      "qsys-ad-c6t": {
+        "model": "Q-SYS AcousticDesign AD-C6T ceiling loudspeaker",
+        "envelope_mm": "dia 280 x 237 mm; cutout dia 245; 4.3 kg",
+        "io": "4-pole Euro-block",
+        "power": "70/100 V, 60 W transformer, 16 ohm bypass",
+        "mount": "ceiling flush (dog-ear)",
+        "sources": [
+          "https://in.qsc.com/resource-files/productresources/spk/ad/ad-c6t/q_spk_adc_6t_specsheet.pdf"
+        ]
+      },
+      "notifier-fsp-951-b300-6": {
+        "model": "Notifier FSP-951 photoelectric detector in B300-6 base",
+        "envelope_mm": "base dia 156 mm (6.1 in); detector 51 mm (2.0 in) high",
+        "io": "2-wire SLC on base screws",
+        "power": "SLC 15-32 VDC",
+        "mount": "ceiling (backbox >= 1.5 in)",
+        "sources": [
+          "https://www.foxvalleyfire.com/wp-content/uploads/2021/08/Data-Sheet-NOTIFIER-FSP-951-Series-Intelligent-Plug-In-Photoelectric-Smoke-Detectors.pdf",
+          "https://www.securityandfire.honeywell.com:443/-/media/Files/Notifier/Data-Sheets/DN-62046.pdf"
+        ],
+        "unsourced": "resolved: 2.0 in (51 mm) high installed, 6.1-6.2 in (156 mm) diameter in B300-6"
+      },
+      "qsys-ptz-12x72": {
+        "model": "Q-SYS PTZ-12x72 conference camera",
+        "envelope_mm": "142 W x 164 D x 169 H mm; 1.35 kg",
+        "io": "RJ45, HDMI out, 3G-SDI out",
+        "power": "802.3af PoE or 12 VDC; 12 W max",
+        "mount": "included wall bracket (bracket geometry representative)",
+        "sources": [
+          "https://in.qsc.com/resource-files/productresources/dn/av_to_usb_bridging/ptz-ip_cameras/q_dn_qsys_ptz_ip_cameras_specs.pdf",
+          "https://www.qsys.com/resource-files/productresources/dn/av_to_usb_bridging/ptz-ip_cameras/q_dn_qsys_ptz_ip_12x72camera_archengspecs.txt"
+        ]
+      },
+      "qsys-nv-32-h": {
+        "model": "Q-SYS NV-32-H network video endpoint",
+        "envelope_mm": "220 x 286.6 x 43.6 mm; 1.81 kg",
+        "io": "LAN A RJ45 (PoE++), LAN B, HDMI in/out, 2 USB-A, USB-B, audio in/out, GPIO, RS-232",
+        "power": "802.3bt Type 4 Class 8 or 48 VDC",
+        "mount": "wall (behind the display)",
+        "sources": [
+          "https://help.qsys.com/q-sys_9.5/Content/Hardware/Video/NV-32-H.htm"
+        ]
+      },
+      "axis-a8207-ve-mk2": {
+        "model": "Axis A8207-VE Mk II network video door station",
+        "envelope_mm": "248 H x 106 W x 51 D mm; 1.3 kg",
+        "io": "RJ45 PoE, 6-pin I/O, 2 relays, line in/out, microHDMI, RS485/Wiegand",
+        "power": "802.3at Type 1 Class 3 / Type 2 Class 4 or 8-28 VDC",
+        "mount": "wall surface",
+        "sources": [
+          "https://www.axis.com/dam/public/7c/b9/e0/datasheet-axis-a8207-ve-mk-ii-network-video-door-station-en-US-522552.pdf"
+        ]
+      },
+      "hid-signo-40": {
+        "model": "HID Signo 40 wall-switch reader",
+        "envelope_mm": "121.4 x 80.0 x 19.6 mm",
+        "io": "OSDP RS-485 pigtail or terminal",
+        "power": "12 VDC (not PoE)",
+        "mount": "single-gang wall",
+        "sources": [
+          "https://www.bhphotovideo.com/c/product/1891018-REG/hid_40nks_03_018efq_signo_40_contactless_smartcard.html",
+          "https://lsc.com.au/Documents/HID Signo Reader Datasheet.pdf"
+        ]
+      },
+      "sentrol-1078": {
+        "model": "Interlogix/Sentrol 1078 recessed steel-door contact",
+        "envelope_mm": "contact dia 25 x 29 mm; magnet dia 25 x 40 mm; 13 mm gap",
+        "io": "2 leads",
+        "power": "passive (dry contact)",
+        "mount": "recessed: contact in the head jamb, magnet in the door top, latch side",
+        "sources": [
+          "https://lsc.com.au/Documents/1078-N_datasheet.pdf"
+        ],
+        "unsourced": "flange diameter representative"
+      },
+      "system-sensor-l-series-sps-wall": {
+        "model": "System Sensor L-Series wall speaker strobe (SPS)",
+        "envelope_mm": "165 L x 127 W x 58 D mm (6.5 x 5.0 x 2.3 in)",
+        "io": "NAC terminals on the universal mounting plate",
+        "power": "strobe 24 VDC regulated; speaker 25/70.7 V",
+        "mount": "wall, 4 x 4 x 2-1/8 in back box",
+        "sources": [
+          "https://prod-edam.honeywell.com/content/dam/honeywell-edam/hbt/en-us/documents/literature-and-specs/datasheets/hon-ba-fire-l-series-ecs-mns-datasheet-avds871-03.pdf"
+        ]
+      },
+      "siemens-qmx3-p74": {
+        "model": "Siemens QMX3.P74 room operator unit",
+        "envelope_mm": "88 W x 133 H x 18 D mm (QMX3 family datasheet)",
+        "io": "KNX PL-Link / BACnet MS/TP per register",
+        "power": "24 V class 2",
+        "mount": "2 x 4 in electrical box",
+        "sources": [
+          "https://uk.rs-online.com/web/p/multi-function-sensors/2878875",
+          "https://docs.rs-online.com/f299/A700000015311047.pdf",
+          "https://assets.new.siemens.com/siemens/assets/api/uuid:5eef96e3-80e8-469a-b49f-f75a04ca9230/siemens_knx_zadajnikpomieszczeniowyqmx3.pdf"
+        ],
+        "unsourced": "family figure; no P74-specific drawing retrieved"
+      },
+      "hid-mercury-mp4502-in-enclosure": {
+        "model": "HID Mercury MP4502 intelligent controller in an Altronix TM400 enclosure",
+        "envelope_mm": "board 203 x 152 x 25 mm (302 g); Altronix TM400 enclosure 15.5 H x 12.0 W x 4.5 D in (393.7 x 304.8 x 114.3 mm)",
+        "io": "Ethernet, OSDP RS-485 reader ports, inputs, relays",
+        "power": "12-24 VDC",
+        "mount": "wall enclosure",
+        "sources": [
+          "https://www.securityinformed.com/hid-mercury-lp4502-access-control-controller-technical-details.html",
+          "https://www.altronix.com/library/pdf/data_sheets/DS_TM400.pdf"
+        ],
+        "unsourced": "HID's current part is MP4502 (the earlier register name LP4502 is the previous generation, same footprint)"
+      },
+      "siemens-pxc5-e003-in-enclosure": {
+        "model": "Siemens Desigo PXC5.E003 system controller in a control enclosure",
+        "envelope_mm": "PXC5.E003 144 W x 124 H x 71 D mm (third-party listing; Siemens figure not extracted); enclosure 406.4 x 406.4 x 152.4 representative",
+        "io": "2 x RJ45 with switch, KNX PL-Link, COM1 EIA-485, COM2/MBUS, DI",
+        "power": "AC/DC 24 V class 2",
+        "mount": "DIN rail in a control enclosure",
+        "sources": [
+          "https://sid.siemens.com/r/A6V12027150/13176582411___en-US_13176426635",
+          "https://www.archiexpo.com/prod/siemens-building-technology/product-728-2245386.html"
+        ],
+        "unsourced": "controller size from a third-party listing; control-enclosure size representative"
+      },
+      "square-d-nq-mh62": {
+        "model": "Square D NQ panelboard in MH62 enclosure",
+        "envelope_mm": "20 W x 62 H x 5.75 D in (508 x 1574.8 x 146.05 mm)",
+        "io": "feeder lugs, branch breakers",
+        "power": "208Y/120 V",
+        "mount": "surface wall",
+        "sources": [
+          "https://zoro.com/square-d-nqnf-enclosure-box-type-1-blank-end-walls-20-x-62-x-575-in-mh62be/i/G0854896",
+          "https://www.crescentelectric.com/product/87836/panelboard-enclosure-box-nqnf-type-1-20in-w-x-32in-h-x-575in-d"
+        ],
+        "unsourced": "box 20 x 62 x 5.75 in confirmed for the NQ/NF MH family; interior, trim and door representative"
+      },
+      "notifier-nfs2-3030-cab4-b": {
+        "model": "Notifier NFS2-3030 in CAB-4 series B cabinet",
+        "envelope_mm": "trim opening 24.062 W x 28.562 H in; depth representative",
+        "io": "SLC loops, NACs",
+        "power": "120 VAC + batteries",
+        "mount": "surface wall",
+        "sources": [
+          "https://parcelsfolder.portlandmaine.gov/Files/020/020%20%20E009/Fire/BP.2013-00735.Fire%20Alarm%20System/2%20%20Documents/Notifier%20CAB-4%20Series%20Cabinets.pdf"
+        ],
+        "unsourced": "external cabinet size and depth exist only as drawings in DN-6857 (not extractable); trim opening sourced"
+      },
+      "hubbell-hbl5362-plate": {
+        "model": "Hubbell HBL5362 duplex receptacle on a standard plate",
+        "envelope_mm": "device 3.28 x 1.65 x 1.19 in; plate 2.75 x 4.50 in (NEMA WD 6)",
+        "io": "NEMA 5-20R x2; back/side-wired screw terminals",
+        "power": "125 V 20 A",
+        "mount": "single-gang wall box",
+        "sources": [
+          "https://hubbellcdn.com/specsheet/WDK_CA-HBL5362-SPEC-EN.pdf"
+        ]
+      },
+      "panduit-minicom-cat6a-2port": {
+        "model": "Panduit Mini-Com Cat6A jack in a 2-port faceplate",
+        "envelope_mm": "plate 2.75 x 4.50 in (NEMA WD 6 single-gang)",
+        "io": "RJ45 front, Cat6A rear termination",
+        "power": "-",
+        "mount": "single-gang wall/ceiling box",
+        "sources": [
+          "https://www.gexpro.com/p/320453/panduit/mini-com-patch-panel-48-port-2-ru-black/074983036424/cp48bly",
+          "https://cdn11.bigcommerce.com/s-hltjsp5jm3/content/pdfs/CJ6X88.pdf"
+        ],
+        "unsourced": "jack module 15.9 W x 18.1 H x 38.2 D mm (Panduit TX6A sheet), sits in the box behind the plate"
+      },
+      "cisco-desk-phone-9871": {
+        "model": "Cisco Desk Phone 9871",
+        "envelope_mm": "226.0 H x 214.0 W x 49.4 D mm; 1055 g",
+        "io": "2-port GbE switch (RJ-45), USB-A, USB-C, RJ-9 handset",
+        "power": "PoE Class 3 or Power Adapter 3",
+        "mount": "desk, on its footstand (40 deg pose representative)",
+        "sources": [
+          "https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/ip-phones/desk-phone-9800-series-ds.html"
+        ]
+      },
+      "hp-clj-enterprise-flow-mfp-5800zf": {
+        "model": "HP Color LaserJet Enterprise Flow MFP 5800zf",
+        "envelope_mm": "547 W x 460 D x 583 H mm (minimum); 39.1 kg",
+        "io": "GbE, fax, USB 2.0 host, USB 3.0 host/device, HIP2",
+        "power": "100-127 V 12 A",
+        "mount": "floor / stand",
+        "sources": [
+          "https://hp.com/ng-en/products/printers/product-details/product-specifications/2101542972"
+        ]
+      },
+      "cisco-c9300x-48hx": {
+        "model": "Cisco Catalyst 9300X-48HX",
+        "envelope_mm": "1 RU; chassis 445 W x 483 D x 44 H mm (1.73 x 17.5 x 19 in); 560 D with default PSU",
+        "io": "48 RJ45 mGig, modular uplinks",
+        "power": "AC, PWR-C1-1100WAC-P (590 W PoE)",
+        "mount": "19-in rack",
+        "sources": [
+          "https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9300-series-switches/nb-06-cat9300-ser-data-sheet-cte-en.html",
+          "https://www.layer23-switch.com/wp-content/uploads/product-pdfs/c9300x-48hx-a-datasheet.pdf"
+        ],
+        "unsourced": "dimensions from a Cisco datasheet copy hosted by a reseller"
+      },
+      "panduit-cp48bly": {
+        "model": "Panduit Mini-Com CP48BLY 48-port flat patch panel",
+        "envelope_mm": "2 RU: 482.6 W x 88.1 H x 17.8 D mm (19.00 x 3.47 x 0.70 in)",
+        "io": "48 Mini-Com Cat6A jacks",
+        "power": "-",
+        "mount": "19-in rack",
+        "sources": [
+          "https://www.gexpro.com/p/320453/panduit/mini-com-patch-panel-48-port-2-ru-black/074983036424/cp48bly",
+          "https://www.heilind.com/pancp48bly.html"
+        ],
+        "unsourced": "resolved (Panduit drawing)"
+      },
+      "corning-edge8-01u": {
+        "model": "Corning EDGE8-01U housing",
+        "envelope_mm": "44 H x 561 D mm, 1 RU (width per EIA-310)",
+        "io": "12 EDGE8 module slots, 96 fibers",
+        "power": "-",
+        "mount": "19-in rack",
+        "sources": [
+          "https://ecatalog.corning.com/optical-communications/US/en/p/EDGE8-01U"
+        ]
+      },
+      "apc-srt3000rmxla": {
+        "model": "APC Smart-UPS On-Line SRT3000RMXLA",
+        "envelope_mm": "85 H x 432 W x 635 D mm, 2U; 31.3 kg",
+        "io": "8 NEMA 5-20R + 1 L5-30R, RJ-45 network (AP9631), RJ-45 serial, USB, EPO",
+        "power": "L5-30P 120 V",
+        "mount": "19-in rack",
+        "sources": [
+          "https://www.markertek.com/Attachments/Specifications/APC/SRT3000RMXLA-NC-Specifications.pdf"
+        ]
+      },
+      "crestron-cp4n": {
+        "model": "Crestron CP4N 4-Series control system",
+        "envelope_mm": "44 H x 439 W (483 with ears) x 167 D mm; 1.42 kg",
+        "io": "LAN, control subnet, USB, relays, Versiport, IR/serial, COM, Cresnet",
+        "power": "24 VDC power pack",
+        "mount": "19-in rack, 1 RU",
+        "sources": [
+          "https://resources.creationnetworks.net/hubfs/data%20sheets/Spec%20Sheet_%20CP4N.pdf"
+        ]
+      },
+      "qsys-core-110f": {
+        "model": "Q-SYS Core 110f",
+        "envelope_mm": "44 H x 483 W x 282.5 D mm, 1 RU; 5.0 kg",
+        "io": "2 GbE, USB, POTS, 8 in / 8 out / 8 flex analog",
+        "power": "internal universal PSU, 60 W typ",
+        "mount": "19-in rack",
+        "sources": [
+          "https://in.qsc.com/resource-files/productresources/dn/dsp_cores/core_110f/q_dn_core_110f_specs_v2.pdf"
+        ]
+      },
+      "apc-ap8841": {
+        "model": "APC AP8841 rack PDU 2G (metered, zero U)",
+        "envelope_mm": "1791 H x 56 W x 44 D mm; 6.84 kg",
+        "io": "36 C13 + 6 C19",
+        "power": "L6-30P 200-240 V",
+        "mount": "rack rear vertical channel",
+        "sources": [
+          "https://fullcompass.com/prod/267861-american-power-conversion-ap8841-metered-rack-power-distribution-unit-with-36-c13-outlets-and-6-c19-outlets"
+        ]
+      },
+      "apc-netshelter-sx-ar3100": {
+        "model": "APC NetShelter SX 42U AR3100",
+        "envelope_mm": "1991 H x 600 W x 1070 D mm",
+        "io": "-",
+        "power": "-",
+        "mount": "floor; front door shown removed",
+        "sources": [
+          "https://www.se.com/ca/en/product/AR3100/apc-netshelter-sx-server-rack-enclosure-42u-black-1991h-x-600w-x-1070d-mm"
+        ],
+        "unsourced": "proposed_not_registered: realises the builders' IT rack at the floor's IDF; internal rail setback representative"
+      }
+    }
+  }
+}

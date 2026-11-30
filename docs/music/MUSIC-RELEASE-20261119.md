@@ -6,8 +6,66 @@ Studio, collaboration and album upload fall short ("better than Apple"). The wor
 M10 from the 2026-11-19 music maps (gaps, playback, delivery, external, accounts, studio, collaboration, law).
 
 Each slice appends its own section below: what changed and why, the tests (failing at the base, passing after),
-what is Inferred, and what waits for Matthew. Nothing here is merged, deployed or applied. Every iPhone, iPad,
-AirPods and lock-screen statement stays Inferred until Matthew's own devices run the checklist rows a section names.
+what is Inferred, and what waits for Matthew. Each section says what was merged, deployed or applied when it was
+written; "Shipped 2026-11-23" says what has gone out since. Every iPhone, iPad, AirPods and lock-screen statement stays
+Inferred until Matthew's own devices run the checklist rows a section names.
+
+## Shipped 2026-11-23
+
+Release 1 of 2026-11-23 (Matthew: "ship it all baby"; `docs/control-plane/WORLD-RELEASE-20261118.md`, "Release 1,
+2026-11-23") carries **M3** and **the M3 follow-up** below, as verified at `dc0185aa`, and **the installed app's dock fix**
+(one Play/Pause in the Home Screen app's bar, Muted in one row; `4e2d4352` and `eca8c401`, verified at `eca8c401`, merged at
+`4b6d58cc`; RL-6, item 10 and "Also his call" below). M1, M4, M2 and the recovery
+continuation reached `main` before it, with PR #818 (2026-11-19), and the installed app's dock with PR #820 (2026-11-20).
+
+**What ships, in plain words.** Songs play to the end. When the connection drops, the song says Reconnecting…, offers
+Pause and picks up at the second it stopped; if the network stays away it says Connection lost, and Play picks it up
+there. A song that never started says it could not load. A locked preview no longer stops the album: one line says what
+it was, and the album moves on. The World's mute stays the World's, and a muted Music song has its own Unmute. A finished
+song is counted before the next one starts. The B-side plays as the M4A it is, four songs start sooner with their audio
+unchanged, and the Worker answers a read past a song's end with 416. On the listen page the bar's Music button pauses and
+plays the song and says which; the installed app's dock says what is happening in full, shows one Play/Pause on every page
+and stays one row when muted; Heal the 3's door sits clear of
+the account chip. `music_interrupted` waits for Matthew's approval and is not sent.
+
+**Fixed on the pull request, 2026-11-24 (`3f12e039`, the last commit before it merged, so Release 1 carries it).** Four
+faults the pull request's own checks and an automated review found: a song skipped while its count was still waiting to
+start can no longer open later and close the song actually playing (a start still waiting for the last finish is sent
+only for the song still chosen); a creator's full song whose link cannot be renewed for want of a network keeps the full
+song, its second and its retries (the preview offered as a network fallback no longer ends it); the bar's Music button
+follows the player after a Pause and a Play in quick succession (an older check could set it back to "Play music" over a
+playing song); and the sign-in suite reads the Resend countdown as it starts, so a slow test machine no longer fails a
+valid one (a test change only). Two narrower cases the review also named, and a browser test of the Music button's two
+taps, came after it: "Engine stage 0 (2026-11-24)" below.
+
+**What does not ship.** **M5**, one player across the music pages: not reviewed yet, and it breaks a Worker test the
+deploy gate runs (`workers/mccluster/test/analytics-creator-attribution.test.mjs`). **The quick wins**: built and in
+review on `claude/new-session-83ken5`. Both are the next release. The decisions under each "What waits for Matthew" below stay his.
+
+**On his phone, in five plain steps** (the device rows of M3 and its follow-up). For each, note the page, a Safari tab or
+the Home Screen icon, signed in or not, and the iOS version.
+
+1. **Two songs in a row, phone locked.** On the Listen page and on the I AM HERE album, start a song near its end, lock the
+   phone and wait: the next song starts by itself. Note the gap and the next song's title, once with Reduce Motion on.
+   Then Heal the 3, Whip Equipped and CIA Mind Control: each song plays to its end and the next follows, with no click at
+   the joins. On CIA Mind Control, signed in as the owner, the last song starts by itself once Pull Up is counted; signed
+   out, it plays its short preview, one line says the full song opens later, and the album goes on.
+2. **The lock screen.** Next, then Pause, then Play: each does what it says, the title changes with Next, and back on the
+   page the same song shows.
+3. **A dropped connection.** Mid-song, phone locked, airplane mode on for 5 seconds, then off: the song plays on or picks
+   up at the second it stopped. Then for 15 seconds: it says Connection lost, and Play picks it up there. Pause during
+   Reconnecting… keeps it paused when the network comes back. From the Home Screen icon the dock says Reconnecting…, then
+   Connection lost · tap play, in full. With VoiceOver on the Listen page, the line is read out.
+4. **Mute and the Music button.** Mute the World's own song, then play a Music song: it has sound. Mute a Music song: the
+   page says Muted and shows its own Unmute. On the Listen page in a Safari tab, the bar's Music button (the red play and
+   pause circle left of the M) shows Pause while a song plays, and a tap pauses it; VoiceOver reads it as "Pause music". From
+   the Home Screen icon, the bar shows one Pause while a song plays, and a muted song keeps the dock one row that says Muted.
+5. **The small things.** Dealer Plates (B-Side) on Whip Equipped plays; on a phone that kept Whip Equipped before, in
+   airplane mode, it still plays and the album says In your pocket. On the narrowest phone (an iPhone SE), scroll Heal the
+   3's door up under the Sign in chip: they never overlap.
+
+Nothing here is labelled gapless, and the closer's full play inside its 300 s allowance still needs the master's real
+length and an authorized play.
 
 ## M1: the album keeps playing with the screen locked
 
@@ -845,7 +903,7 @@ answered under "Verification of M3" below.
 | RL-3 | The album sheet's Unmute sat in the transport row: with the AirPlay beam showing (Chromium shows its Remote Playback beam, as WebKit does with a device in range) every chip was 33 px wide at 320 before muting and 23 muted, 34 muted at 390 | Unmute is its own 44 px chip under the transport, in words; the transport's chips keep at least 44 px (the play 56) and stay round at 320 and 390, the space between them taken from the row |
 | RL-4 | Unmute hid itself and the keyboard focus fell to the page | Unmute from the keyboard leaves the focus on the same player's Play/Pause (listen and album) |
 | RL-5 | The listen page's only live region sat inside a button, whose children a screen reader is not given (WebKit builds none) | The same line is spoken from a visually hidden live region beside the mini player's row, once per change; the visible line stays where it was |
-| RL-6 | In the installed app the dock hid the mini player and said nothing of the delivery (its second line kept the artist, its button said Play music) | The dock's second line and label say why the music is quiet (Reconnecting…, Connection lost · tap play, Loading…, Could not load · tap play, Muted; `spec.status` in `js/now-playing.js`), and it offers Pause while a song is picked up (since the M3 follow-up the words take a line of their own across the top of the dock, and the second line keeps the artist) |
+| RL-6 | In the installed app the dock hid the mini player and said nothing of the delivery (its second line kept the artist, its button said Play music) | The dock's second line and label say why the music is quiet (Reconnecting…, Connection lost · tap play, Loading…, Could not load · tap play, Muted; `spec.status` in `js/now-playing.js`), and it offers Pause while a song is picked up (since the M3 follow-up the trouble words take a line of their own across the top of the dock, and the second line keeps the artist; since the Release 1 dock fix Muted, which lasts, is the second line itself, `spec.note`, and the dock stays one row) |
 
 Four more defects came up in this round's own runs and renders and were fixed before anything was committed, each
 with a test:
@@ -1152,9 +1210,10 @@ was built for them.
    last ten seconds ends it at once: Play ended, the right line, Play (never Pause), the lock screen not told music
    is wanted, no read and no second claim.
 10. **The installed app's dock says why the music is quiet on a line of its own** (`js/installed-app-dock.js`,
-    `css/installed-app-dock.css`): while there is something to say (Reconnecting…, Connection lost · tap play,
-    Loading…, Could not load · tap play, Muted) the words run across the top of the dock, whole, and the controls
-    keep their row at the bottom; the second line keeps the artist; the open button's label still carries the words.
+    `css/installed-app-dock.css`): while there is trouble to say (Reconnecting…, Connection lost · tap play,
+    Loading…, Could not load · tap play) the words run across the top of the dock, whole, and the controls keep their
+    row at the bottom; the second line keeps the artist; the open button's label still carries the words. Muted lasts,
+    so since the Release 1 dock fix it is the second line instead (`spec.note`), and the dock stays one row.
 11. **CI.** `music-platform-ci.yml` watches `sw.js`, `js/analytics.js`, the measurement dictionary and the two new
     tests; `music-contract` runs them. No new workflow and no new trigger.
 
@@ -1379,8 +1438,14 @@ with this check's own probes; nothing above was taken on trust. Nothing was merg
   meet, and the dock's title and artist cut short.
 * **Also his call:** on the album the same bar button opens the shelf and the album's song ends, as before this slice
   (review RF-5); whether it should pause the album's song there may belong with M5. In the installed app on the listen
-  page the dock now holds two Pause buttons side by side, the bar's Music button and the dock's own (both named "Pause
-  music", both pause the song); whether the Music button should stay the way to the shelf there is a design call.
+  page the dock held two Pause buttons side by side, the bar's Music button and the dock's own (both named "Pause
+  music", both pause the song); since the Release 1 dock fix it holds one, the Music button, and the dock shows its own
+  Play/Pause only where the Music button is the way to the music (the album, where it opens the shelf; the World open
+  over the music; the listen page while a World song carried back from the Globe plays there and the page holds a
+  record of its own, which the Music button would take up instead). In the house owner's strip, which scrolls, the
+  Music button is pinned at the strip's start while it is the Play/Pause. On the album, in the installed app, the
+  Music button wears its play triangle while the album plays (the dock's own is the Pause) and a tap still opens the
+  shelf and ends the album's song: whether it should be the album's Pause there is the same call.
 
 ## M5: one player across music pages (2026-11-23)
 
@@ -1390,6 +1455,22 @@ builds the music map's recommended default on its working branch only, behind on
 Nothing was merged, deployed, enabled or applied; no Worker, SQL, `supabase/`, auth or session code changed, and no
 second backend, database, session store or player engine was added. Base `dc0185aa` (main `b51ede03` with M3 and the
 M3 follow-up). This is item 2 of "Bounded finish order after this recovery" above.
+
+**Release 2 ships M5 with the album not retained** (engine stage 0, 2026-11-24;
+`docs/control-plane/handoff-20261123/specs/SPEC-ENGINE.md` 4.10). `ROUTES.album` is `{ top: false, view: false }`: the
+album is never the retained document and never a view, so nothing opens over its deck and two players never share the
+bar. Why: stage 2 below kept the album's own player, its deck, and a song chosen in a view over the album put the engine
+beside it, two players behind one bar, which Matthew has ruled out (one engine, one player at all times; SPEC-ENGINE
+section 2). So the album is the page Release 1 shipped, with the quick wins: a link to it from Listen or an artist page
+is a page load, and so is every link on it (the bar's Music tab and the album's Music link to Listen, the chip's and the
+comment box's Sign in to the account page), and its song ends there, as at Release 1. Listen, the artist pages and the
+account view over them keep everything this section describes. Stage 1 of the one engine turns the album back on, as
+the retained document and as a view (`{ top: true, view: true }`), once the album plays through the engine with its
+deck removed, and takes out what stage 2 added for the deck and leaves unused meanwhile (`guestEngine`, `setOwner`,
+`ownerWatch`, `MCC_MUSIC_GUEST`, `html[data-music-owner]` and the album's entries in the shell's allow-list). Where
+the text below has the album retained (the stage table's row 2; "What changed" 2, 5 and 9; some limits and decisions),
+it describes stage 2 as built, not Release 2. The tests and device rows that changed with it are in "Engine stage 0
+(2026-11-24)" at the end.
 
 ### Why
 
@@ -1446,6 +1527,11 @@ Limits, as built:
   they were looking at; the record says so because it is not the album's own address.
 * **The back-forward cache** is not measured: this Chromium never restored a page from it. A restored retained
   document is handled as a Back (`pageshow` with `persisted`); that is Inferred.
+* **The bar on each host, from the platform's stage P1** (the P1 amendment of 2026-11-24, `SPEC-PLATFORM.md` section
+  4): on `mccluster.org` the Music tab, the account chip and an artist's page are the platform's own pages, opened
+  over the one player there as views, and on `matthew.mccluster.org` they stay on his host until P3, so a song
+  playing on his album or artist page keeps playing (a door to another origin is a page load), while the Globe opens
+  the platform's World over Music there as before.
 
 ### What changed
 
@@ -2157,3 +2243,271 @@ Control's wide cover whole in the hero, in the deck bar and in Listen's mini pla
 focused), and
 `verify-listen-390-creator-account-menu` and `verify-listen-390-creator-studio-box` (a creator: the account menu offers
 no way to join, and Listen's box is Creator Studio).
+
+## Engine stage 0 (2026-11-24)
+
+Stage 0 of the one engine (`docs/control-plane/handoff-20261123/specs/SPEC-ENGINE.md`, section 10, "Stage 0: repairs"):
+the repairs Release 2 can carry before stage 1. Built on the stage 0 branch from `d1375242` (`main` after Release 1, with
+the verified quick wins merged in). Nothing was merged to `main`, deployed, enabled or applied; no Worker source, SQL,
+`supabase/`, auth or session code changed.
+
+### What changed
+
+1. **A play button inside a link plays its song** (SPEC-ENGINE rows A0.3 and A0.4). Listen's cards wrap their play
+   button in the card's link: a creator's card in the artist page's link (`js/music-community.js`, "From creators"), a
+   song card in its album's (`js/listen.js`, while the song rails are on). The shell's top click handler and its view
+   agent asked whether the link sat inside a play button, which it never does, so a tap on the button was taken for a
+   tap on the link. In a view the agent hears the tap first, so nothing played: at the base, in Listen shown over an
+   artist page, another artist's card opened that artist's page, and a song card in an artist page shown over Listen
+   loaded the album (Measured; the test puts Listen's song card on the artist page, which draws none today). At the top
+   the engine hears the tap before the shell, so in Chromium the top pages already played. Both handlers now ask from
+   the tap's own target (`js/music-shell.js`); the rest of the card is still its link. On the live site a person meets
+   it only once "From creators" shows, which needs a creator's published song (the quick wins' verification found none),
+   or if the song rails come back.
+2. **The album is contained** (SPEC-ENGINE 4.10): `ROUTES.album = { top: false, view: false }`, for the reason the M5
+   section gives above. On the album the shell loads and retains nothing: it takes no link and no tap of the bar, and
+   writes no history. What M5's stage 2 added for the deck stays in place, unused, for stage 1 to remove.
+   `docs/music/MUSIC-WORLD-CONTINUITY.md` and the step names in `music-platform-ci.yml` say so (no new job, step or
+   trigger).
+3. **Analytics, the view case** (SPEC-ENGINE section 9). The Worker's attribution test now files an event from a music
+   view too: under the view's own path, with the page it was opened from as the referrer (also when Back or Forward
+   rebuilt the view, whose frame then names its own address), and with a creator handle only on `music-creator.html`
+   with a valid one. `js/analytics.js` did not change: since `1580bde5` the test finds the page identity block by its own
+   text, so no markers were needed.
+4. **Release 1 follow-ups**, what `3f12e039` ("Shipped 2026-11-23" above) did not cover, with the review's tests:
+   * **Pause wins over a late refusal** (the review's CX-2). A creator's full song renewing its link: when the
+     entitlement check said no after the listener pressed Pause, the engine still started the preview. The refusal now
+     goes back to the try that asked for it, which applies it only while the listener still asks for music; Play asks
+     again, and that answer decides. Only the check's own no (402, or 401 and 403), or no session at all (signed out in
+     another tab, the session cleared: the engine then ends the full song without asking), ends the full song; any other
+     answer is a failed try (`js/music-engine.js`).
+   * **A finished song sends no start** (CX-1). A start still waiting for the last finish was sent even when the page
+     had finished that song meanwhile (the pocket player rolling on at the end of its queue), so a listen was opened
+     and closed for a song that was left at once. It is no longer sent, and a song that sent no start sends no finish
+     (`js/listen-ledger.js`).
+   * **The two taps, in the browser.** `scripts/e2e/music-background.e2e.mjs` plays the order CI met on PR #825: two
+     taps on Listen's Music button in one moment, the first tap's queued update run before either look, then a third
+     tap pauses. `3f12e039` fixed the button; this holds it in Chromium.
+
+### Tests: failing at the base, passing after
+
+Every new or changed test was run at `d1375242` with only the tests changed (its sources untouched), in a worktree of
+its own:
+
+| Test | At `d1375242` | After |
+| --- | --- | --- |
+| `scripts/test/music-shell.test.mjs` (2 new A0.4 tests, 1 new containment test, 2 changed) | 15 of 20 pass: both A0.4 tests fail (the top handler and the agent take the button's tap for the link's) and the three containment tests fail (the album retained) | 20 of 20 |
+| `scripts/e2e/music-shell.e2e.mjs` (5 new scenarios, 12 changed) | 152 of 173 checks pass: A0.3 fails in both views, every containment check fails, and three scenarios stop early (the base opens or closes a view where they wait for a page); A0.3 at the top passes (the engine hears the tap first) | 181 of 181 |
+| `workers/mccluster/test/analytics-creator-attribution.test.mjs` (1 new) | 3 of 3: the view case holds what `1580bde5` fixed | 3 of 3 |
+| `scripts/test/music-playback-races.test.mjs` (1 new) | 63 of 64: Pause wins fails | 64 of 64 |
+| `scripts/test/listen-ledger.test.mjs` (1 new) | 11 of 12: the finished song's start is sent | 12 of 12 |
+| `scripts/e2e/music-background.e2e.mjs` (1 new scenario) | 4 of 4: the base has `3f12e039`'s fix | 4 of 4 |
+
+**The M5 tests changed on purpose** (each says so where it changed), because the album is no longer retained:
+* `music-shell.test.mjs`: the route table (the album is a page load from every music page; the sign-in rows are over
+  Listen and an artist page) and one switch (`retains('album')` is false).
+* `music-shell.e2e.mjs`, by test number: 7 (the album's Music tab is a page load of Listen with Listen's own head, and
+  Back brings the album's head back whole), 18 and 9 (the album's Music tab is a page load of Listen, nothing plays
+  after it, Back is the browser's; the checks of the bar over a view and of the heading's focus now run over an artist
+  page), 19 and 20 (the album holds one player, its deck, and its controls work with no view), 21 (the album's Music
+  link and a Listen row of the album are page loads; the row is seated, paused), 15 (the album fits as a page of its
+  own; Listen, an artist page and the account view over Listen fit), 22 (the comment box's Sign in is a page load of the
+  account page, which goes on to the album after sign-in), and 23 to 26 (the account view's sign-in, its calls, its
+  provider and its sign-out, over Listen and an artist page instead of the album). The render mode shows the account
+  view over Listen and a card's play in Listen over an artist page instead of the album's views.
+
+**Revert and fail.** In a separate worktree, each change taken out alone with the tests kept, its file put back by its
+hash after:
+* card play (both handlers asking the link again): 2 of 20 unit tests fail (both A0.4); in Chromium 9 of the 15 checks
+  of the four A0.3 journeys pass: the two at the top, while both views fail;
+* containment (the album retained again): 3 of 20 unit tests fail; in Chromium 36 of the 51 checks of the album's
+  scenarios pass;
+* analytics: ignoring a view's referrer, dropping the handle's two page guards, or dropping its validation each fails
+  the view case, and the last two the old test too; dropping only the identity's page guard fails nothing, because the
+  tracker checks the page again where it files the handle;
+* the finished song's leg: its ledger test fails; the engine at the base: Pause wins fails;
+* `3f12e039`'s change to `js/tabbar.js` undone alone: 1 of the two-tap scenario's 4 checks passes (the tab says "Play
+  music" over the playing song).
+
+### Suites at the final code
+
+At the final code, each once unless said; the browser suites one at a time, in Chromium (CI's Playwright 1.57.0,
+Chromium 1200), under the shared browser lock:
+
+| Suite | Result |
+| --- | --- |
+| Root, `npm test` | 3224 tests: 3217 pass, 7 skipped, none fail; the Python checks 7 of 7 |
+| Worker, `workers/mccluster` (network off) | 2061 tests: 2052 pass, 9 skipped, none fail |
+| The music job's contract steps (`music-platform-ci.yml`, 18 steps) | every step passes; 289 of 289 tests |
+| Source map validator | 3018 checks, none failed |
+| M5 shell (and its render mode), background playback, Now Playing | 181 of 181; 297 of 297; 120 of 120 |
+| Accounts, installed app, quick wins | 128 of 128; 360 of 360; 232 of 232 |
+| Site navigation, the bar's sign-in refresh, the game hub capsule (with axe) | 429 of 429; passes; passes |
+| Direct checkout, Music to World, the house door | 40 of 40; 140 of 140; 122 of 122 |
+| Lyrics sync, sign-in network recovery, creator onboarding | 328 of 328; passes; 85 of 85 |
+| Analytics globe, cohort claim, PRIM3's artist page and album | 116 of 116; 28 of 28; 49 of 49 |
+| Member front | 66 of 67 the first time, then 67 of 67 twice; 67 of 67 twice at `d1375242` |
+
+The one miss in the member front was a script error on the Studio page at 390 ("Transition was skipped. Navigation
+aborted": a cross-document view transition cut short by a navigation). That page loads none of the files this stage
+changed (the shell loads only on a top document marked `data-music-view`), and the next two runs passed. No test file
+was added, so no CI wiring changed: the changed tests already run in `music-platform-ci.yml`, and the Worker test in
+the Worker's `npm test`.
+
+**No sideways scroll at 320 and 390 px** (`scrollWidth === clientWidth`, `music-shell.e2e.mjs` test 15): Listen and an
+artist page at the top, an artist page as a view over Listen, Listen as a view over an artist page, the account view
+over Listen, and the album as a page of its own; also at 820 and 1280 with the artist view open.
+
+### Device rows that change
+
+The M5 rows above that start with the album playing now describe page loads. For each, note the page, a Safari tab or
+the Home Screen icon, signed in or not, and the iOS version:
+* **Row 4 becomes:** the album (I AM HERE) playing, tap Music in the bar: Listen loads as a page of its own and the song
+  stops there, as at Release 1; Back brings the album page back.
+* **Row 5 becomes:** a song playing on Listen, scroll a long artist page opened from it for a minute: nothing reloads by
+  itself.
+* **Row 6 becomes:** on the album, Sign in from the comment box: the account page loads and the song stops; after a
+  password sign-in the album is back.
+* **Row 7 becomes:** a song playing on Listen, the chip's Sign in with your password (Keychain AutoFill if you use it):
+  the song keeps playing while you sign in and after, and the keyboard and AutoFill behave as on the account page
+  itself.
+* **Rows 9 and 10** (the Home Screen icon, and an iPad): rows 1, 4 and 7 as they now read.
+
+New rows:
+14. When Listen shows "From creators" (only once a creator has published a song; the quick wins' verification found
+    none): open an artist page, then Music in the bar, so Listen opens over it. Tap the round play button on another
+    artist's card: that song plays and Listen stays. Tap the card's name: that artist's page opens.
+15. On Listen in a Safari tab, a song playing: tap the bar's Music button twice quickly. The song ends up playing, the
+    button shows Pause and VoiceOver reads "Pause music"; one more tap pauses it.
+
+### Review and fixes (2026-11-24)
+
+Two reviews of `2bb82abf` (the journeys, played in Chromium against the plane's fixtures; and measurement, security and
+law) found six defects and one sentence that said more than the code. None of the six was in stage 0's own changes:
+each is M5 code that stage 0 left as it was (the same at `d1375242`), and Release 2 would have shipped it. Each is fixed
+here with a test that fails at `2bb82abf` and passes after. Nothing was merged, deployed, enabled or applied.
+
+1. **Back showed the wrong page** (review JRN-1). The history entries one retained document writes belong to that
+   document. A reload at a view's address (Listen, an artist card, then a reload there), or a return to it from a page
+   out of music, makes a new retained document over the same entries, so Back to Listen's own entry was a step inside
+   the artist page: the address said `/listen.html` while the artist page, its head and its bar stayed on screen.
+   Release 1 showed Listen there. Now an entry that names no view belongs to the retained page only at the retained
+   page's own address; at any other, the shell shows the page at that address: a music page it can show opens as a
+   view (the entry then names that view, with the scroll it had), and any other page is loaded. An entry naming a view
+   of the retained page itself shows the retained page (`js/music-shell.js`).
+2. **Songs chosen in Listen over an artist page were never counted or banked** (JRN-2). The artist page loads neither
+   the listen ledger nor the pocket, and the engine counts and banks through the page it plays in. As SPEC-M5 3.3 asked,
+   the first Listen view over an artist page now loads both into that page, after the page's own start-up has run, so
+   the pocket arriving holds nothing the page did not hold before (`js/music-shell.js`); a song already playing when the
+   ledger arrives is counted from then (`js/music-engine.js`). An artist page loaded on its own is unchanged.
+3. **The closing song's pop-up stayed open over the next page** (JRN-3). On Listen, the pop-up's way forward (Sign in for
+   a guest, Complete your profile for a member) is a link the shell turns into the sign-in view and the World into its
+   profile page, both before the pop-up could hear it: the pop-up stayed over the sign-in form, which could not be
+   reached until the pop-up was closed, or under the World. The pop-up now hears its own link first and closes; the
+   link goes where it went (`js/gated-audio.js`).
+4. **A second tap on the Sign in chip sent the sign-in to the World** (JRN-4). The chip stays on screen over the
+   sign-in view. A second tap opened a sign-in view whose way back was the sign-in page itself, which `account.html`
+   refuses, so a password sign-in went on to the World as a page load and the song stopped. Over the sign-in view the
+   way back is now that view's own, or the retained page's: a second tap is the page already shown and changes nothing
+   (`js/music-shell.js`).
+5. **A double tap opened a page twice** (MSL-1). A second tap before a view had painted (a double tap, or the bar and a
+   link at once) made a second frame and a second history entry, and could file a second `page_view`, which the
+   creator report counts; another link tapped while a view still opened left that view's entry behind, so Back went to
+   a page the person never saw. Now a view asked for again while it opens is the same view, and a view that takes the
+   place of one still opening takes its entry too, as a browser leaves no entry for a page load it cancelled
+   (`js/music-shell.js`).
+6. **Two smaller ones** (JRN-5, JRN-6). A view left by Back came back on Forward at its top: its scroll is now kept on
+   its entry half a second after the person stops scrolling (well inside Safari's limit of 100 history writes in 30
+   seconds), and the retained page's own scroll too, once a view has been shown over it. Listen's search Enter inside
+   a view, the frame's own navigation, left an entry of its own before the album's page load added another, so one
+   Back did nothing: the page load now takes the frame's entry. A frame that replaces its own entry (the account page
+   after a sign-in, which goes on with `location.replace()`) leaves none, so its page load keeps its entry, as before
+   (`js/music-shell.js`).
+7. **The sentence** (MSL-2): "only the check's own no ends the full song" (item 4 of "What changed" above, and the
+   comment in `js/music-engine.js`) now names the other case the code already had: no session at all.
+
+What stays as it was: a view whose own analytics has already run when another link takes its place (a second, different
+link in the moment between that page's scripts running and its first paint) still files its `page_view`; holding a
+view's `page_view` until it shows would change `js/analytics.js`, which stage 0 leaves alone. The page under a view
+still opening stays tappable and shows nothing while it waits; a tap there now opens the page tapped, never a second
+copy.
+
+| Test | At `2bb82abf` (only the tests changed) | After |
+| --- | --- | --- |
+| `scripts/test/music-shell.test.mjs` (9 new) | 20 of 29: all nine fail | 29 of 29 |
+| `scripts/test/music-quick-wins.test.mjs` (1 new: the pop-up's way forward) | 45 of 46 | 46 of 46 |
+| `scripts/test/music-playback-races.test.mjs` (1 new: a ledger that arrives while a song plays) | 64 of 65 | 65 of 65 |
+| `scripts/e2e/music-shell.e2e.mjs` (7 new scenarios, 29 checks) | 13 of 29: every check of a finding fails where the reviews saw it; the guards pass | 29 of 29 |
+
+The e2e fixture's listen start now answers a listen id, so a song's finish can be counted (JRN-2); no other check reads
+it. **Revert and fail**, each fix taken out alone, its file put back by its hash after: the route of an entry another
+document wrote (3 of the JRN-1 tests fail), the view of the retained page itself (1), the ledger and pocket loaded into
+the artist page (the JRN-2 shell test), the engine hearing a late ledger (the JRN-2 engine test), the pop-up closing (the
+JRN-3 test), the sign-in view's own way back (the JRN-4 test), the same view while it opens and the entry taken over
+(one MSL-1 test each), the view's and the retained page's scroll (the JRN-5 test, each), and the frame's entry replaced
+(the JRN-6 test).
+
+**Suites at the fixed code** (the files of `e9a0eba7`), each once unless said; the browser suites one at a time, in
+Chromium (CI's Playwright 1.57.0, Chromium 1200), under the shared browser lock:
+
+| Suite | Result |
+| --- | --- |
+| Root, `npm test` | 3235 tests: 3228 pass, 7 skipped, none fail; the Python checks 7 of 7 |
+| Worker, `workers/mccluster` (network off) | 2061 tests: 2052 pass, 9 skipped, none fail |
+| The music job's contract steps (`music-platform-ci.yml`, 18 steps) | every step passes; 300 of 300 tests |
+| Source map validator | 3018 checks, none failed |
+| M5 shell, background playback, Now Playing | 210 of 210; 297 of 297; 120 of 120 |
+| Accounts, installed app, quick wins | 128 of 128; 360 of 360; 232 of 232 |
+| Music to World, site navigation, the game hub capsule (with axe) | 140 of 140; 429 of 429; passes |
+| Direct checkout, lyrics sync, creator onboarding | 40 of 40; 328 of 328; 85 of 85 |
+| PRIM3's artist page and album, analytics globe, the house door | 49 of 49; 116 of 116; 122 of 122 |
+| Member front | stopped after 12 checks the first time, then 67 of 67 |
+
+The member front's first run stopped on the Studio page at 390 px: after a film upload, its preview did not report
+ready within 90 seconds, on a shared machine (load 4). That page loads none of the files this round changed (the shell
+loads only on a page marked `data-music-view`); stage 0's own first run of this suite also missed once on that page,
+with another symptom, and the next run passed. No CSS changed: the shell suite's test 15 still finds no sideways scroll
+at 320 and 390 px (and 820 and 1280). No test file was added, so no CI wiring and no source map row changed: the new
+tests are in files `music-platform-ci.yml` already runs.
+
+Device rows that change: none of rows 1 to 15. New rows, each in a Safari tab and from the Home Screen icon:
+16. On Listen, tap an artist card, then reload the page, then Back: Listen is on screen (not the artist page) and the
+    address says Listen.
+17. Signed out, on Listen, search CIA Mind Control and tap the play button of its closing song: the pop-up says why it
+    will not play. Tap its Sign in: the pop-up closes and the sign-in form takes your typing at once.
+18. On Listen with a song playing, tap Sign in, then Sign in again, then sign in with your password: you are back on
+    Listen with the song still playing.
+19. On Listen, double-tap an artist card quickly: one artist page opens, and one Back returns to Listen.
+
+### Release 2 review (2026-11-24)
+
+An automated review of the release branch (`8bef0fd9`) left three findings. Two are fixed here, each with a test that
+fails before and passes after; nothing was merged, deployed, enabled or applied.
+
+1. **An artist page's album played out of order.** Listen's rail lists a creator's songs newest first and the artist
+   page then lists them in album order, but the queue kept the rail's order, so Next on track 1 (or its end) stopped the
+   record instead of playing track 2. A page that lists a song again now also places it in that page's order
+   (`js/music-engine.js`, `registerCreatorTrack`); `scripts/test/music-quick-wins.test.mjs`, "the artist page's album
+   order is the record's order".
+2. **The pocket said stopped while the song played on.** The lock screen's Next on a record's last song, or toward a
+   gated or held one, marked the pocket held and cleared Now Playing without pausing, and the next save wrote
+   `playing:true` back. The pocket now pauses its sound and film and saves the stop at once (`js/pip.js`);
+   `scripts/e2e/now-playing.e2e.mjs`, "pocket at the end of the record" (4 of 8 checks before, 8 of 8 after).
+3. **The analytics device id does not carry (open, no code changed).** The finding is real: `js/analytics.js` runs
+   before `js/tabbar.js` loads the carry and mints the platform's own `mcc_device` as it starts, so the carry's "only
+   where this origin has none" is never true on a page that counts, and one listener becomes two devices across the
+   move (SPEC-PLATFORM 2.7, risk 15). Measured in Chromium with both hosts agreed: his host's id never arrives. A small
+   fix (analytics takes the carried id up on the page load that minted its own, before that id was given to anything)
+   was built and measured, and does not work: the experience plane's first decision request
+   (`js/mcc-model-adapter.js`, `POST /v1/experience/decide`) sends the fresh id about 170 ms into the page, before the
+   carry frame can answer. A correct fix is a decision for Matthew: hold the first decision and the first batch until
+   the carry answers on a first platform visit, take the old id up anyway and leave one orphan decision, or record the
+   pair of ids once and join them in the reports.
+
+Also in this round, three browser suites that answer one host only were given the other (`world-travel-guest`,
+`control-room-nav`, `owner-halo-globe`: from P1 the platform frames his host's carry page, and Control and the product
+doors on his host go to the platform), and the shell suite's offline scenario takes its server down instead of relying
+on Chromium's page-level offline emulation, which CI's Chromium 1200 does not apply to the service worker's fetch. While
+there, measured in both Chromiums: after Listen and `index.html` were fetched through `sw.js`, its cache held fonts and
+images only, so the offline fallback to `index.html` had nothing to answer with. Inferred cause: its page branch
+clones the response after handing it to the page. `sw.js` is as on `main` and was not changed here.
