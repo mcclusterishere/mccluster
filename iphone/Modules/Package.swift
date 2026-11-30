@@ -1,0 +1,20 @@
+// swift-tools-version: 6.0
+// McCluster iPhone app modules. The Owner area is its own library so it can become a separate app later.
+import PackageDescription
+
+let package = Package(
+    name: "McClusterModules",
+    platforms: [.iOS(.v17), .macOS(.v14)],
+    products: [
+        .library(name: "McClusterDesign", targets: ["McClusterDesign"]),
+        .library(name: "McClusterPublic", targets: ["McClusterPublic"]),
+        .library(name: "McClusterOwner", targets: ["McClusterOwner"]),
+    ],
+    dependencies: [.package(name: "McClusterMac", path: "../../desktop/macos")],
+    targets: [
+        .target(name: "McClusterDesign", resources: [.process("Resources")]),
+        .target(name: "McClusterPublic", dependencies: ["McClusterDesign"]),
+        .target(name: "McClusterOwner", dependencies: ["McClusterDesign", .product(name: "McClusterKit", package: "McClusterMac")]),
+    ],
+    swiftLanguageModes: [.v5]
+)

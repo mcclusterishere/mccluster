@@ -30,7 +30,8 @@ public final class OwnerConsole: ObservableObject {
 
     private let stateFile: URL
     private let keychain: KeychainStore
-    private var client: StagingClient?
+    /// The signed-in staging client, shared with owner features built on top (chat, pairs).
+    public private(set) var client: StagingClient?
     private var timer: Timer?
 
     public init(stateFile: URL = StagingEnvironment.defaultStateFile, keychain: KeychainStore = KeychainStore()) {
