@@ -911,7 +911,7 @@ try {
     await page.waitForFunction(() => MCC_MUSIC.delivery().state === 'lost', null, { timeout: 20000 }).catch(() => {});
     await sleep(200);
     const lost = await dock();
-    check('installed app: once the tries give up, the dock says so and offers Play', lost.line === 'Connection lost · tap play' && lost.play === 'Play music', lost);
+    check('installed app: once the tries give up, the dock says so and offers Play', lost.line === 'Tap play' && /Connection lost · tap play/.test(lost.label || '') && lost.play === 'Play music', lost);
     check('installed app: no script errors', errors.length === 0, errors);
     await context.close();
   });
@@ -1184,7 +1184,7 @@ try {
 
   /* the fix round's leftover: at 390 px the installed app's dock cut its second line to "Reconnectin…" */
   await scenario('installed app: the dock says why the music is quiet in full words, at 320 and 390', async () => {
-    const said = async (page, label) => {
+    const said = async (page, label, tag = label) => {
       for (const w of [390, 320]) {
         await page.setViewportSize({ width: w, height: 844 });
         await sleep(300);
@@ -1197,11 +1197,12 @@ try {
           return { text: s.textContent, sw: s.scrollWidth, cw: s.clientWidth, line: box(s), dock: box(d), next: box(next), prev: box(prev),
             artist: d.querySelector('[data-app-player="artist"]').textContent, vw: innerWidth };
         });
-        /* whole words, inside the dock and the screen, above the controls (which keep the dock's bottom row) */
-        const placed = !!m && m.line.l >= m.dock.l && m.line.r <= m.dock.r && m.line.r <= m.vw && m.line.t >= m.dock.t &&
-          m.line.b <= m.next.t && m.line.b <= m.prev.t && m.dock.b - m.next.b <= 2 && m.dock.b - m.prev.b <= 2;
-        check(`installed app at ${w}: the dock says "${label}" in full, on its own line above its controls`,
-          !!m && m.text === label && m.cw > 0 && m.sw <= m.cw && placed, m);
+        /* one or two words in a small tag floating just above the bar, whole, inside the screen; the bar stays one row,
+           46 px, its controls where they were (AGENTS.md hard rule 16; owner, 2026-11-30) */
+        const placed = !!m && m.line.l >= m.dock.l && m.line.r <= m.dock.r && m.line.r <= m.vw && m.line.b <= m.dock.t &&
+          m.line.b - m.line.t < 30 && Math.abs(m.dock.b - m.dock.t - 46) <= 1 && m.dock.b - m.next.b <= 2 && m.dock.b - m.prev.b <= 2;
+        check(`installed app at ${w}: "${label}" shows as "${tag}" in a small tag above the bar, and the bar stays 46 px`,
+          !!m && m.text === tag && m.cw > 0 && m.sw <= m.cw && placed, m);
         check(`installed app at ${w} ("${label}"): the page fits the screen`, await fits(page));
         if (w === 390 && label === 'Reconnecting…') await page.screenshot({ path: join(OUT, 'installed-listen-390-reconnecting-words.png') });
       }
@@ -1217,7 +1218,7 @@ try {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.waitForFunction(() => MCC_MUSIC.delivery().state === 'lost', null, { timeout: 20000 }).catch(() => {});
       await sleep(200);
-      await said(page, 'Connection lost · tap play');
+      await said(page, 'Connection lost · tap play', 'Tap play');
       check('installed app, a drop: no script errors', errors.length === 0, errors);
       await context.close();
     }
@@ -1231,7 +1232,7 @@ try {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.waitForFunction(() => MCC_MUSIC.delivery().state === 'lost', null, { timeout: 20000 }).catch(() => {});
       await sleep(200);
-      await said(page, 'Could not load · tap play');
+      await said(page, 'Could not load · tap play', 'Tap play');
       await context.close();
     }
     {
