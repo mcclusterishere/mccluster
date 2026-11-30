@@ -104,7 +104,7 @@ public struct WorldView: View {
             VStack(alignment: .leading, spacing: 14) {
                 Color.clear.frame(height: 44)
                 MemberFeedCard()
-                Text("WORLD NEWS").font(MC.body(12, weight: .bold)).tracking(1).foregroundStyle(MC.gold).padding(.top, 6)
+                Text("WORLD NEWS").font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(MC.gold).padding(.top, 6)
                 if let error = model.error {
                     MCEmptyState(systemImage: "wifi.slash", "World news is offline", message: error) { Task { await model.load() } }
                 } else if model.loading && model.items.isEmpty { MCSkeleton(rows: 4) }
@@ -437,7 +437,7 @@ public struct MusicView: View {
                         HStack(spacing: 14) {
                             AlbumArt(album: featured, radius: 12).frame(width: 120)
                             VStack(alignment: .leading, spacing: 6) {
-                                Text("FEATURED").font(MC.body(11, weight: .bold)).tracking(1).foregroundStyle(MC.gold)
+                                Text("FEATURED").font(MC.body(11, weight: .bold)).kerning(1).foregroundStyle(MC.gold)
                                 Text(featured.name ?? featured.slug).font(MC.display(26)).foregroundStyle(MC.text).lineLimit(2).minimumScaleFactor(0.7)
                                 Text(featured.tag ?? "\(featured.tracks.count) tracks").font(MC.body(13)).foregroundStyle(MC.muted).lineLimit(2)
                                 Button { if let t = featured.tracks.first(where: { $0.src != nil }) { nowPlaying.play(t, in: featured) } } label: {
@@ -450,7 +450,7 @@ public struct MusicView: View {
                         .padding(12).background(MC.surface, in: RoundedRectangle(cornerRadius: MC.radius, style: .continuous))
                     }.buttonStyle(.plain)
                 }
-                if !model.albums.isEmpty { Text("ALL RELEASES").font(MC.body(12, weight: .bold)).tracking(1).foregroundStyle(MC.gold) }
+                if !model.albums.isEmpty { Text("ALL RELEASES").font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(MC.gold) }
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: typeSize.isAccessibilitySize ? 1 : 2), spacing: 16) {
                     ForEach(model.albums) { album in
                         NavigationLink(value: album) {
@@ -638,7 +638,7 @@ public struct MHomeView: View {
                             .padding(14).background(MC.surface2, in: RoundedRectangle(cornerRadius: MC.radius))
                     }.buttonStyle(.plain)
                 }
-                Text("MORE FROM MCCLUSTER").font(MC.body(12, weight: .bold)).tracking(1).foregroundStyle(MC.gold)
+                Text("MORE FROM MCCLUSTER").font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(MC.gold)
                 ForEach(doors, id: \.0) { door in
                     Button { opened = URL(string: door.2, relativeTo: PublicAPI.site)?.absoluteURL } label: {
                         HStack(spacing: 12) {

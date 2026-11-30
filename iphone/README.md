@@ -19,7 +19,7 @@ reports as deployed.
 | Path | What |
 | --- | --- |
 | `McCluster.xcodeproj` | One iPhone app target, minimum iOS 26.1. The `McCluster/` folder is synchronized; local packages below. |
-| `McCluster/McClusterApp.swift` | App shell: bottom bar (Play · M · World · Uprise · Control), account button top-right, Now Playing in the tab-bar accessory. |
+| `McCluster/McClusterApp.swift` | App shell: bottom bar (Play · M · World · Uprise · Control); `McClusterUITests/` drives it with real taps, account button top-right, Now Playing in the tab-bar accessory. |
 | `Modules/Sources/McClusterDesign` | Site tokens (ink `#0a0807`, text `#f4efe6`, gold `#e8c877`, surfaces, ruby, 18 pt radius), Anton/Archivo fonts (OFL, from `native/assets/fonts`), cards, pills, honest unavailable state. |
 | `Modules/Sources/McClusterPublic` | World news, music catalog and player, M home and product doors (Safari view for pages without a native screen). |
 | `Modules/Sources/McClusterOwner` | Owner area: `OwnerStore`, sign-in, Ask McCluster, devices, clusters, jobs, command, projects, settings. |
@@ -56,36 +56,51 @@ node --test scripts/test/eu-invite-fixture.test.mjs
 
 Synthetic accounts only (`*.fixture.invalid`); the password is supplied at run time (simulator checks pass `SIMCTL_CHILD_EU_FIXTURE_PASSWORD`), never built into the app. Launch flags for checks: `--eu-open-url`, `--eu-sign-in <email>`, `--eu-join`, `--eu-open-workspace <slug>`, `--eu-save`, `--eu-discovery-on`.
 
-## Route-by-route coverage (site at 251dde77 → app)
+## Route-by-route verification (site at 251dde77 → app, Hitman simulator, 2026-11-30)
 
-| Site route / contract | App | Status |
-| --- | --- | --- |
-| Shared bottom bar (Play, M, Globe/World, Control for the owner; account top-right) | Tab bar + account button | Native. Analytics excluded by request. |
-| Installed-app compact music dock | Tab-bar bottom accessory with title, Play/Pause, Next | Native |
-| `listen.html`, `album.html` · `GET /data/albums.json` | Play → album grid → album → track playback (AVPlayer, streams from `mccluster.org/assets/audio`) | Native, live data |
-| World globe (`index.html` / `action-globe.html`) · `GET /v1/world/news` places | World → **Globe**: interactive 3D satellite globe (MapKit), live news pins, tap for the story | Native, live data |
-| World feed · `GET /v1/world/news` | World → Feed: news with GDELT attribution, opens articles | Native, live data |
-| Member feed, live rooms, missions · `/v1/mnet/feed`, `/v1/mnet/live/*`, Supabase `action_missions` | World → unavailable card | **Unavailable:** 401 without a member session; the site reads missions through its database client, which the app does not embed. Needs member sign-in or a public missions endpoint. |
-| Product doors (Equity Uprise, Hitman's Halo, PRIM3, Game Hub, Whip, WE Manufacture, Corp, Privacy) | M → doors | Live site in a Safari view |
-| `account.html` / owner sign-in | Account button → Owner sign-in | Staging owner only. Production native sign-in unavailable (needs #821's owner-workspace release and an approved native auth client). |
-| Control › Home › Today | Control → Today card (online, eligible, clusters, Core tools) | Native, staging |
-| Control › Home › Ask McCluster · `ops_ai_threads`, `ops_ai_messages`, `core.ai.turn.submit/get/stop` | Ask McCluster → saved chats → thread (Auto or an eligible device route, Stop) | Native, staging; verified end to end |
-| Devices (#821) · `core.compute.devices.list`, `device.update`, `device.test` | Devices & models → detail (models, heartbeat, role, Pause/Resume, Run test) | Native, staging. Test enabled only for eligible devices; Core also refuses. |
-| Clusters (roles/locality) · `devices.list.clusters`, `core.compute.pairs.list` | Clusters & pairs | Native, staging |
-| Run history / receipts · device tests + `/__staging/receipts/:id` | Jobs & receipts | Native, staging (receipt view verified earlier on the Mac with the same McClusterKit code) |
-| Control › System › Command (approvals, objectives) | Approvals & objectives | **Unavailable here:** the isolated staging gateway allowlist omits `core.resume` and objective tools. |
-| Project / workstream controls (System › Command, Create › Build) | Projects | **Unavailable here:** same staging allowlist. Lists the tools the session can see. |
-| Add device (enrollment) · `core.compute.enrollment.create` | Settings → one-time code for a Mac or PC (shown once; local-only pasteboard, 90 s) | Native, staging |
-| Control › System › Overview (health) · public `GET /v1/health`, owner `GET /v1/status` | Control → System → Status | Native: production read-only health beside staging owner status |
-| Control › Inbox, Sell, Create (other), System resources/observability | — | Not in this build (see remaining gaps). |
-| Control › Analytics | — | Out of scope by request |
-| Equity Uprise invite link · web preview `/w/:slug?invite=CODE` | Safari preview (install offer, Reopen this invite) → app opens `mcclusterstaging://invite/CODE` → sign-in → member-only join → creator workspace | **Staging fixture** (`scripts/staging/eu-invite-fixture.mjs`, 127.0.0.1:57670). Production needs: invite links with expiry and single use (today `org_invitations` is email-only), a public preview route, universal links (associated domain + signing team), and Equity Uprise sign-in on the real auth client. |
-| Equity Uprise workspace · `/v1/workspaces/me` shape, `org_members` role `viewer` | Uprise → creator workspace (brand colors scoped to the screen, members-only posts, Save artist) | Staging fixture. Private posts return 403 to anyone not a member, creators included. |
-| Equity Uprise visitor home | Uprise → saved artists, your workspaces, Discover artists (off by default; only creators who opted in) | Staging fixture; no production API for saved artists or discovery yet. |
+Verified means a UI test drove the installed build with real taps and typing (`McClusterUITests`, run with
+`xcodebuild test`), not launch flags. ✅ verified · ⚠️ verified up to the named blocker · ⛔ blocked.
 
-The Ask McCluster ZIP handoff was not on this Mac. Chat follows the repo's Ask McCluster design
-(`docs/control-plane/OWNER-AI-WORKSPACE.md`, PR #821): saved threads, durable Core-owned turns, Stop, and device
-routing with receipts.
+| Route / contract | App | Status | Evidence / exact missing input |
+| --- | --- | --- | --- |
+| M home, product doors | M: launch tiles to Listen / World / Uprise; other doors open the live site | ✅ | `PublicTests.testHomeLaunchTiles` |
+| `listen.html`, `album.html` · `/data/albums.json` | Play: featured release → album (Play/Shuffle) → full player (scrubber, prev/next) → dock reopens player | ✅ | `PublicTests.testAlbumToPlayer` (audio streamed, pause verified) |
+| World globe · `/v1/world/news` (2×50, `before`) | Full-bleed globe, country heat (site `heat-scale.js` rule), country drilldown, one story pin + card | ✅ | `PublicTests.testGlobeHeatDrilldownAndStory` (chip and map-marker taps) |
+| World feed | Feed with GDELT attribution, offline state with retry | ✅ | `world-4-feed` |
+| Member feed · live · missions (`/v1/mnet/feed`, `/v1/mnet/live`, `/v1/mnet/missions`) | World › Feed › Members: signs in as the staging member and shows each answer | ⚠️ | Staging answers HTTP 503 "not connected in isolated staging". Needs those routes in staging, or production member sign-in (PR #821 release + approved native auth client). |
+| Account / owner sign-in | Account button → staging owner | ✅ | `ControlTests` (staging sign-in) |
+| Control › Home · dashboard | Fleet tiles, Needs attention (Core's reason per device), Ask McCluster | ✅ | `control-1-dashboard` |
+| Ask McCluster · `ops_ai_threads/messages`, `core.ai.turn.*` | New chat → typed message → answer, labeled CORE-LOCAL or WORKER | ✅ | `ControlTests.testAskMcClusterRealTurn`; answer came from `core-local` (qwen3:4b), labeled “not a signed worker receipt”. |
+| Devices · eligibility · `core.compute.device.test` | Device detail; ineligible device can ask Core anyway and shows Core's own refusal | ⚠️ | `ControlTests.testIneligibleDeviceShowsCoreRejection`. No worker qualifies: Mac mini connected without a ready model; iMac offline. Needs Ollama + model on a worker with ≥4 GiB headroom (memory guard kept in Core). |
+| Jobs & signed receipts · `/__staging/receipts/:id` | Jobs & receipts | ⚠️ | Receipt view ready; no pinned worker job can run until a worker is eligible (above). |
+| Clusters & pairs | Clusters & pairs | ✅ | 1 cluster listed |
+| Approvals & objectives · `/v1/ai/approvals`, `core.resume`, objective tools | Command: live probe of the approvals route | ⛔ | Staging answers 503; `core.resume`/objective tools are not in the staging allowlist (`scripts/owner-workspace-staging.mjs` `allowedTools`). |
+| Projects · workstream/build tools | Projects | ⛔ | Same allowlist. |
+| Inbox · `/v1/comms/threads`, `/messages` | Control › Inbox: live probe | ⛔ | Staging answers 503 for `/v1/*` outside Core; needs the comms routes + seeded conversations. |
+| Sell · orders (shop leads, work orders/bookings, music orders) | Control › Sell: live probe | ⛔ | Order datasets are not on the staging REST allowlist (only `ops_ai_threads`, `ops_ai_messages`, `ops_agent_jobs`). |
+| Create · `/v1/social/accounts`, `/v1/social/campaigns`, `/v1/apps` | Control › Create: live probe | ⛔ | Staging answers 503; needs those routes + fixtures. |
+| System status · `/v1/health`, `/v1/status` | System › Status | ✅ | production read-only health beside staging status |
+| Equity Uprise invite link + hosted preview | Safari preview → “Reopen this invite” → iOS asks → Open → invite in app | ✅ (fixture) | `UpriseTests.testWebPreviewReopensInstalledApp`; not-installed page verified by uninstalling. |
+| Invite redemption, member-only join | Progress steps → typed sign-in → join → lands in the creator's space | ✅ (fixture) | `UpriseTests.testFanJoinsSavesAndReturns` |
+| Expired / reused invites, cross-workspace denial | Expired message; reused link refused (409); creator A denied creator B's private posts | ✅ (fixture) | `UpriseTests.testExpiredReusedAndCrossWorkspaceDenied` + node tests |
+| Saved artists, member home, opt-in discovery | Home: creator space, saved, joined, Discover toggle | ✅ (fixture) | `testFanJoinsSavesAndReturns`, `testDiscoveryIsOptIn` |
+| Creator studio: configure, preview, publish, share | Studio: name, tagline, palette/custom accent, announcement, discovery; live preview; Save draft; Publish; invite link + share sheet | ✅ (fixture) | `UpriseTests.testCreatorStudioPublishAndShare` (public page changes only after publish) |
+| Equity Uprise on real staging | Same screens, private-staging mode (coordinated contract `dbaefc5c`) | ⛔ | Needs a private staging Supabase project, approval to apply `supabase/pending/eu_creator_invite_staging_v1.sql`, and the Worker deployed there with `EU_CREATOR_INVITE_STAGE=private-staging`. Studio/saved/discovery have no backend contract yet. |
+| Universal links / physical iPhone | — | ⛔ | Apple signing team, associated domain + `apple-app-site-association`, and a staging address the phone can reach. |
+| Separate “Billboard” issue | — | ⛔ | No reference on the site, repo or earlier sessions; needs the page and steps to reproduce. |
+| Analytics | — | Out of scope | |
+
+**Quality checks.** Apple accessibility audit on M, Music, World, Uprise and Control (`AccessibilityTests`): contrast,
+Dynamic Type scaling, hit targets and clipping fixed in the design system; remaining notes are MapKit's own
+“Legal” link and contrast readings over translucent bars. Largest accessibility text size, iPhone SE (3rd gen) and
+iPhone 18 Pro Max pass the smoke, Globe and Music tests. Loading (skeletons), empty and offline states (Uprise
+offline verified by test) are in every list screen.
+
+**Brand tokens.** Edit `Modules/Sources/McClusterDesign/Resources/Brand.json` (colors, fonts, radius, spacing, motion)
+to restyle the app; every screen reads them through `MC`.
+
+**Running the UI tests.** Start the Equity Uprise fixture, copy the staging state into the simulator app's Documents,
+then: `TEST_RUNNER_EU_FIXTURE_PASSWORD=… TEST_RUNNER_SHOT_DIR=… xcodebuild test -scheme McCluster -destination 'id=…'`.
 
 ## Creator-first invite against private staging (review candidate)
 

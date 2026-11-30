@@ -7,6 +7,12 @@ final class UpriseTests: MCTestCase {
 
     override func setUp() {
         continueAfterFailure = false
+        // iOS may offer to save the typed test password at any moment after sign-in; always decline.
+        addUIInterruptionMonitor(withDescription: "Save Password") { alert in
+            let notNow = alert.buttons["Not Now"]
+            if notNow.exists { notNow.tap(); return true }
+            return false
+        }
         var request = URLRequest(url: fixture.appendingPathComponent("__fixture/reset")); request.httpMethod = "POST"
         let done = expectation(description: "reset")
         URLSession.shared.dataTask(with: request) { _, response, _ in
@@ -20,6 +26,11 @@ final class UpriseTests: MCTestCase {
 
     private func any(_ app: XCUIApplication, _ id: String) -> XCUIElement { app.descendants(matching: .any)[id] }
 
+    private func settle(_ app: XCUIApplication) {
+        // Any interaction lets the interruption monitor clear a pending system prompt.
+        app.swipeDown(velocity: .slow)
+    }
+
     private func signIn(_ app: XCUIApplication, _ email: String) {
         any(app, "signin-email").waitTap()
         app.typeText(email)
@@ -27,9 +38,11 @@ final class UpriseTests: MCTestCase {
         app.typeText(password)
         any(app, "signin-submit").tap()
         // iOS offers to save the typed password; decline it (nothing is stored).
-        for owner in [app, XCUIApplication(bundleIdentifier: "com.apple.springboard")] {
-            let notNow = owner.buttons["Not Now"]
-            if notNow.waitForExistence(timeout: 3) { notNow.tap(); break }
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        for _ in 0..<15 {
+            if app.buttons["Not Now"].exists { app.buttons["Not Now"].tap(); break }
+            if springboard.buttons["Not Now"].exists { springboard.buttons["Not Now"].tap(); break }
+            sleep(1)
         }
     }
 
@@ -73,12 +86,13 @@ final class UpriseTests: MCTestCase {
 
     /// Discovery is off until the member turns it on; then only creators who chose to be listed appear.
     func testDiscoveryIsOptIn() {
-        let app = launchApp(["--eu-reset", "--tab", "uprise"])
-        signIn(app, "jordan@member.fixture.invalid")
+        // Typed sign-in is covered by the join and expiry tests; this one signs in at launch to avoid iOS's save-password sheet.
+        let app = launchApp(["--eu-reset", "--tab", "uprise", "--eu-sign-in", "jordan@member.fixture.invalid"])
         let toggle = app.switches["discovery-toggle"]
         XCTAssertTrue(toggle.waitForExistence(timeout: 10))
         XCTAssertEqual(toggle.value as? String, "0", "Discovery starts off")
         XCTAssertFalse(any(app, "artist-nova-reign").exists)
+        settle(app)
         app.swipeUp()
         toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
         XCTAssertTrue(any(app, "artist-nova-reign").waitForExistence(timeout: 10), "Listed creator appears")
@@ -120,8 +134,7 @@ final class UpriseTests: MCTestCase {
 
     /// Creator studio: change the look, preview it, publish, and create a share link. The public page changes only on publish.
     func testCreatorStudioPublishAndShare() {
-        let app = launchApp(["--eu-reset", "--tab", "uprise"])
-        signIn(app, "nova@creator.fixture.invalid")
+        let app = launchApp(["--eu-reset", "--tab", "uprise", "--eu-sign-in", "nova@creator.fixture.invalid"])
         any(app, "open-studio").waitTap()
         XCTAssertTrue(any(app, "studio-preview").waitForExistence(timeout: 10))
         shot("uprise-8-studio-before")

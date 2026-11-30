@@ -9,7 +9,7 @@ struct FixtureBadge: View {
     let fixture: Bool
     var body: some View {
         Label(fixture ? "STAGING FIXTURE · not production" : "PRIVATE STAGING · verified account", systemImage: "testtube.2")
-            .font(MC.body(11, weight: .bold)).tracking(0.5)
+            .font(MC.body(11, weight: .bold)).kerning(0.5)
             .padding(.horizontal, 9).padding(.vertical, 4)
             .foregroundStyle(.black).background(MC.gold, in: Capsule())
             .accessibilityIdentifier("fixture-badge")
@@ -109,7 +109,7 @@ struct InviteCard: View {
         if let info = invite.info, let workspace = info.workspace {
             let brand = workspace.brand
             VStack(alignment: .leading, spacing: 10) {
-                Text("INVITATION").font(MC.body(11, weight: .bold)).tracking(1).foregroundStyle(Color(hex: brand.accent))
+                Text("INVITATION").font(MC.body(11, weight: .bold)).kerning(1).foregroundStyle(Color(hex: brand.accent))
                 Text(workspace.name.uppercased()).font(MC.display(38)).foregroundStyle(Color(hex: brand.accent)).minimumScaleFactor(0.6)
                 if let tagline = workspace.tagline { Text(tagline).font(MC.body(14)).foregroundStyle(MC.muted) }
                 switch info.state {
@@ -152,7 +152,7 @@ struct SignInCard: View {
     var body: some View {
         MCCard {
             VStack(alignment: .leading, spacing: 10) {
-                Text("SIGN IN").font(MC.body(12, weight: .bold)).tracking(1).foregroundStyle(MC.gold)
+                Text("SIGN IN").font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(MC.gold)
                 Text(reason).font(MC.body(14)).foregroundStyle(MC.muted)
                 TextField("Email", text: $email).textContentType(.username).keyboardType(.emailAddress).textInputAutocapitalization(.never).autocorrectionDisabled()
                     .padding(12).background(MC.surface2, in: RoundedRectangle(cornerRadius: MC.smallRadius)).accessibilityIdentifier("signin-email")
@@ -176,7 +176,7 @@ struct HomeSections: View {
                subtitle: "Your artists and the spaces you belong to.")
         if let owned = home?.owned, !owned.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                Text("YOUR CREATOR SPACE").font(MC.body(12, weight: .bold)).tracking(1).foregroundStyle(MC.gold)
+                Text("YOUR CREATOR SPACE").font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(MC.gold)
                 ForEach(owned) { space in
                     VStack(alignment: .leading, spacing: 10) {
                         artistRow(space)
@@ -202,13 +202,13 @@ struct HomeSections: View {
                 ForEach(store.discover) { artist in artistRow(artist) }
             }
         } }
-        Button("Sign out") { store.signOut() }.font(MC.body(13)).foregroundStyle(MC.muted).accessibilityIdentifier("uprise-sign-out")
+        Button("Sign out") { store.signOut() }.font(MC.body(14)).foregroundStyle(MC.muted).frame(minHeight: 44).contentShape(Rectangle()).accessibilityIdentifier("uprise-sign-out")
     }
 
     @ViewBuilder
     private func section(_ title: String, empty: String, items: [UpriseWorkspace], id: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title.uppercased()).font(MC.body(12, weight: .bold)).tracking(1).foregroundStyle(MC.gold)
+            Text(title.uppercased()).font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(MC.gold)
             if items.isEmpty { Text(empty).font(MC.body(14)).foregroundStyle(MC.muted) }
             ForEach(items) { artist in artistRow(artist) }
         }
@@ -220,11 +220,11 @@ struct HomeSections: View {
         NavigationLink(value: artist.slug) {
             HStack(spacing: 12) {
                 Circle().fill(Color(hex: artist.brand.accent)).frame(width: 40, height: 40)
-                    .overlay(Text(String(artist.name.prefix(1))).font(MC.display(20)).foregroundStyle(Color(hex: artist.brand.ink)))
+                    .overlay(Text(String(artist.name.prefix(1))).font(.custom(MC.tokens.fonts.display, fixedSize: 20)).foregroundStyle(Color(hex: artist.brand.ink)).accessibilityHidden(true))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(artist.name).font(MC.body(16, weight: .bold)).foregroundStyle(MC.text)
-                    if let tagline = artist.tagline { Text(tagline).font(MC.body(12)).foregroundStyle(MC.muted).lineLimit(2) }
+                    if let tagline = artist.tagline { Text(tagline).font(MC.body(12)).foregroundStyle(MC.muted).fixedSize(horizontal: false, vertical: true) }
                 }
                 Spacer()
                 Image(systemName: "chevron.right").foregroundStyle(MC.muted).accessibilityHidden(true)
@@ -254,7 +254,7 @@ struct WorkspaceView: View {
             VStack(alignment: .leading, spacing: 14) {
                 FixtureBadge(fixture: store.fixtureMode)
                 if let workspace {
-                    Text("EQUITY UPRISE").font(MC.body(11, weight: .bold)).tracking(1).foregroundStyle(MC.muted)
+                    Text("EQUITY UPRISE").font(MC.body(11, weight: .bold)).kerning(1).foregroundStyle(MC.muted)
                     Text(workspace.name.uppercased()).font(MC.display(46)).foregroundStyle(accent).minimumScaleFactor(0.5)
                         .accessibilityAddTraits(.isHeader).accessibilityIdentifier("workspace-title")
                     if let tagline = workspace.tagline { Text(tagline).font(MC.body(15)).foregroundStyle(MC.muted) }
@@ -297,7 +297,7 @@ struct WorkspaceView: View {
                         Label("You joined \(workspace.name) from their invite.", systemImage: "checkmark.seal.fill").font(MC.body(13, weight: .medium)).foregroundStyle(accent)
                             .accessibilityIdentifier("joined-banner")
                     }
-                    Text("MEMBERS").font(MC.body(12, weight: .bold)).tracking(1).foregroundStyle(accent).padding(.top, 6)
+                    Text("MEMBERS").font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(accent).padding(.top, 6)
                     if let membership {
                         if membership.privatePosts.isEmpty { Text("No members-only posts yet.").font(MC.body(14)).foregroundStyle(MC.muted) }
                         ForEach(membership.privatePosts) { post($0, surface: surface, locked: true) }
@@ -309,7 +309,7 @@ struct WorkspaceView: View {
                         .padding(14).frame(maxWidth: .infinity, alignment: .leading)
                         .background(surface, in: RoundedRectangle(cornerRadius: MC.radius)).accessibilityElement(children: .combine).accessibilityIdentifier("private-denied")
                     }
-                    Text("PUBLIC").font(MC.body(12, weight: .bold)).tracking(1).foregroundStyle(accent).padding(.top, 6)
+                    Text("PUBLIC").font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(accent).padding(.top, 6)
                     ForEach(workspace.publicPosts) { post($0, surface: surface, locked: false) }
                 } else if let failure {
                     MCEmptyState(systemImage: "wifi.slash", "Space unavailable", message: failure) { Task { await load() } }
@@ -452,7 +452,7 @@ struct CreatorStudioView: View {
     /// Live preview of the public page in the draft's brand.
     private func preview(_ d: UpriseStudioDraft) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack { Text("PREVIEW").font(MC.body(11, weight: .bold)).tracking(1).foregroundStyle(Color(hex: d.brand.accent)); Spacer(); MCPill(hasChanges ? "Draft" : "Live", color: Color(hex: d.brand.accent)) }
+            HStack { Text("PREVIEW").font(MC.body(11, weight: .bold)).kerning(1).foregroundStyle(Color(hex: d.brand.accent)); Spacer(); MCPill(hasChanges ? "Draft" : "Live", color: Color(hex: d.brand.accent)) }
             Text(d.name.isEmpty ? "YOUR NAME" : d.name.uppercased()).font(MC.display(34)).foregroundStyle(Color(hex: d.brand.accent)).lineLimit(2).minimumScaleFactor(0.6)
             if !d.tagline.isEmpty { Text(d.tagline).font(MC.body(14)).foregroundStyle(MC.text.opacity(0.8)) }
             if let a = d.announcement, !a.title.isEmpty {
@@ -471,7 +471,7 @@ struct CreatorStudioView: View {
 
     private func group<Content: View>(_ title: String, @ViewBuilder _ content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(title.uppercased()).font(MC.body(12, weight: .bold)).tracking(1).foregroundStyle(MC.gold)
+            Text(title.uppercased()).font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(MC.gold)
             content()
         }
         .padding(14).background(MC.surface, in: RoundedRectangle(cornerRadius: MC.radius, style: .continuous))
