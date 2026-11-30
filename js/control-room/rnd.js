@@ -44,6 +44,43 @@
       ' · Release: ' + esc(label(RELEASE, record.release_status)) + '</span>';
   }
 
+  function benchmarkDraft(input) {
+    var fail = function () { throw new Error("This isn’t a supported pipeline benchmark summary."); };
+    var hash = /^[0-9a-f]{64}$/;
+    var stages = { encode: ["crf23", "crf28"], "x5-stitch": ["seam-off", "seam-on"] };
+    var expected = input && stages[input.stage];
+    function keys(obj, allowed) { return obj && !Array.isArray(obj) && Object.keys(obj).every(function (k) { return allowed.indexOf(k) !== -1; }); }
+    if (!keys(input, ["schema", "run_id", "device", "stage", "input_sha256", "fixture", "arms"]) ||
+        input.schema !== "mccluster.pipeline-benchmark/1" || !/^[0-9a-f]{12}$/.test(input.run_id) ||
+        ["Hitman", "Ink"].indexOf(input.device) === -1 || !Array.isArray(expected) || !hash.test(input.input_sha256) ||
+        typeof input.fixture !== "boolean" || !Array.isArray(input.arms) || input.arms.length !== expected.length) fail();
+    var seen = [];
+    var lines = input.arms.map(function (a) {
+      if (!keys(a, ["arm", "status", "elapsed_ms", "rss_bytes", "output_bytes", "output_sha256", "ssim"]) ||
+          expected.indexOf(a.arm) === -1 || seen.indexOf(a.arm) !== -1 ||
+          ["passed", "failed"].indexOf(a.status) === -1 || !Number.isInteger(a.elapsed_ms) || a.elapsed_ms < 0 || a.elapsed_ms > 120000) fail();
+      if (a.rss_bytes != null && (!Number.isSafeInteger(a.rss_bytes) || a.rss_bytes <= 0)) fail();
+      if (a.ssim != null && (!Number.isFinite(a.ssim) || a.ssim < 0 || a.ssim > 1 || input.stage !== "encode")) fail();
+      if (a.status === "passed" && (!Number.isSafeInteger(a.output_bytes) || a.output_bytes <= 0 || !hash.test(a.output_sha256))) fail();
+      seen.push(a.arm);
+      return a.arm + ": " + a.status + ", " + a.elapsed_ms + " ms" +
+        (a.rss_bytes ? ", " + (a.rss_bytes / 1048576).toFixed(1) + " MiB direct-process peak RSS" : "") +
+        (a.status === "passed" ? ", " + a.output_bytes + " bytes" : "") +
+        (a.ssim == null ? "" : ", SSIM " + a.ssim.toFixed(5));
+    });
+    var passed = input.arms.every(function (a) { return a.status === "passed"; });
+    return { _benchmarkId: "pipeline-" + input.run_id, fixture: input.fixture,
+      title: "Pipeline A/B: " + input.stage + " on " + input.device,
+      hypothesis: "Run two named presets on identical input to compare output and cost.",
+      owner_device: input.device,
+      test_procedure: "Local benchmark with identical input and an output decode check for each preset.",
+      expected_result: "Both presets complete and produce decodable output.",
+      observed_result: lines.join("\n"), result_status: passed ? "verified" : "failed",
+      evidence: [{ label: "Local benchmark summary", ref: "receipt:pipeline-" + input.run_id }],
+      decision: "No preset is promoted automatically.",
+      implementation_status: "prototype", release_status: "not_released" };
+  }
+
   function viewList() {
     var f = S.filter;
     var chips = [["", "All", S.total_all]].concat(RESULTS.map(function (r) { return [r[0], r[1], S.counts[r[0]] || 0]; })).map(function (c) {
@@ -72,6 +109,7 @@
       '</article>';
     }).join("");
     return '<div class="cr-rnd__bar"><button type="button" class="cr-btn cr-btn--primary" data-rnd-new>New record</button>' +
+      '<label class="cr-rnd__field cr-rnd__field--inline"><span>Import benchmark summary</span><input type="file" accept="application/json,.json" data-rnd-benchmark></label>' +
       '<input class="cr-input" type="search" placeholder="Search title or hypothesis" aria-label="Search R&D records" value="' + esc(f.q) + '" data-rnd-q></div>' +
       '<div class="cr-chips cr-rnd__filters" role="group" aria-label="Filter by result">' + chips + '</div>' + release +
       (S.status ? '<p class="cr-state cr-state--ok" role="status">' + esc(S.status) + '</p>' : '') +
@@ -96,7 +134,7 @@
     var evidence = (r.evidence || []).map(function (e) { return e.label + " | " + e.ref; }).join("\n");
     return '<form class="cr-rnd__form" data-rnd-form novalidate>' +
       '<h3>' + (isNew ? "New R&amp;D record" : "Edit " + esc(r.title)) + '</h3>' +
-      (isNew ? '<label class="cr-rnd__field"><span>ID (lowercase, dashes) *</span><input class="cr-input" name="id" required pattern="[a-z0-9][a-z0-9-]{1,62}"></label>' : '<input type="hidden" name="id" value="' + esc(r.id) + '">') +
+      (isNew ? '<label class="cr-rnd__field"><span>ID (lowercase, dashes) *</span><input class="cr-input" name="id" value="' + esc(r._benchmarkId || "") + '" required pattern="[a-z0-9][a-z0-9-]{1,62}"></label>' : '<input type="hidden" name="id" value="' + esc(r.id) + '">') +
       inputs +
       '<fieldset class="cr-rnd__group"><legend>Experiment result</legend><label class="cr-rnd__field"><span>Result</span>' + select("result_status", RESULTS, r.result_status || "pending") + '</label></fieldset>' +
       '<fieldset class="cr-rnd__group"><legend>Feature delivery (separate from the result)</legend>' +
@@ -158,6 +196,19 @@
     else if (t.hasAttribute("data-rnd-cancel")) { S.editing = null; S.error = ""; paint(); }
   }
   function onChange(ev) {
+    if (ev.target.matches && ev.target.matches("[data-rnd-benchmark]") && !S.denied && S.host && S.host.owner) {
+      var file = ev.target.files && ev.target.files[0], host = S.host;
+      if (!file) return;
+      if (file.size > 16384) { S.error = "Benchmark summary must be under 16 KB."; paint(); return; }
+      file.text().then(function (value) {
+        if (S.host !== host || S.denied) return;
+        S.editing = benchmarkDraft(JSON.parse(value)); S.error = ""; S.status = ""; paint();
+      }).catch(function () {
+        if (S.host !== host || S.denied) return;
+        S.error = "Could not import that file. Choose a pipeline benchmark summary, not a private log or media file."; paint();
+      });
+      return;
+    }
     if (ev.target.matches && ev.target.matches("[data-rnd-release]")) { S.filter.release_status = ev.target.value; load(); }
   }
   var searchTimer = null;
@@ -171,6 +222,7 @@
     if (!(ev.target.matches && ev.target.matches("[data-rnd-form]"))) return;
     ev.preventDefault();
     var record = fromForm(ev.target);
+    if (S.editing && S.editing._benchmarkId) record.fixture = S.editing.fixture;
     var wasNew = !S.editing || !S.editing.id;
     S.error = "";
     S.host.callCoreTool("core.rnd.upsert", { org_id: S.host.orgId, record: record }).then(function () {
@@ -205,5 +257,5 @@
     load();
   }
 
-  window.CR.rnd = { render: render, bind: bind, _state: S };
+  window.CR.rnd = { render: render, bind: bind, _state: S, _benchmarkDraft: benchmarkDraft };
 })();

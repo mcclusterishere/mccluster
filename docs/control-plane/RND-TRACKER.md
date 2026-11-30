@@ -56,3 +56,11 @@ read or write records. No table grant exists for `anon`, `authenticated` or `ser
 4. Load the documented records with `core.rnd.upsert` as the owner (the preview does this from the seed file).
 
 Until applied, `core.rnd.*` answers 503 `RND_NOT_APPLIED`, never an empty list.
+
+## Local media pipeline benchmarks
+
+`scripts/production/pipeline_bench.py` takes one named, bounded test stage: `encode` (H.264 CRF 23 vs 28) or `x5-stitch` (seam optical flow off vs on). No arbitrary shell commands or recursive imports. On either Mac run the local launcher with no arguments for the deterministic synthetic encode check, or pass `encode --reverse` to invert the run order. For actual media provide the exact local `--source` and `--approved-root`; source reads are capped at 128 MiB and 12 seconds (1 second for this stitch pilot). X5 requires the pinned local stitch and ffprobe executables.
+
+Each arm checks that video can be decoded and records elapsed milliseconds, direct process peak memory, output bytes and SHA-256. Encodes also measure SSIM against the same input. For the stitch, successful decode and timing do not prove seam quality; that's a separate visual A/B gate. No preset is promoted automatically. The synthetic input key is a decoded-pixel hash so both Macs can compare the same clip.
+
+The owner can choose **Import benchmark summary** in System › Research & Development. Select only `benchmark-summary.json` (not a log, output video, or a source file); the browser validates and populates a local draft. Review it and press **Create** to save through the existing owner-only action. It never saves on file selection, does not include source/output checksums or raw logs in the saved record, and preserves the synthetic fixture flag. This is not automatic central dispatch, background uploads, or a new authority. The R&D branch and its pending migration must be reviewed and released before this path appears in the production app.
