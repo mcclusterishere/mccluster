@@ -40,18 +40,28 @@ struct NewsItem: Decodable, Identifiable, Hashable {
         return CLLocationCoordinate2D(latitude: lat, longitude: lon)
     }
 }
-struct NewsPage: Decodable { let items: [NewsItem]; let attribution: Attribution? ; struct Attribution: Decodable, Hashable { let name: String; let url: String } }
+struct NewsPage: Decodable { let items: [NewsItem]; let attribution: Attribution?; let next_before: String?; struct Attribution: Decodable, Hashable { let name: String; let url: String } }
 
 @MainActor final class WorldModel: ObservableObject {
     @Published var items: [NewsItem] = []
     @Published var attribution: NewsPage.Attribution?
     @Published var error: String?
     @Published var loading = false
+    /// The API serves at most 50 stories per page (`limit must be 1 to 50`); like the site, follow
+    /// `next_before` for one more page so the heat map counts up to 100 stories.
     func load() async {
         loading = true; defer { loading = false }
         do {
-            let page = try await PublicAPI.get(URL(string: "v1/world/news?limit=30", relativeTo: PublicAPI.api)!.absoluteURL, as: NewsPage.self)
-            items = page.items; attribution = page.attribution; error = nil
+            var all: [NewsItem] = [], cursor: String? = nil
+            for _ in 0..<2 {
+                var components = URLComponents(url: PublicAPI.api.appendingPathComponent("v1/world/news"), resolvingAgainstBaseURL: false)!
+                components.queryItems = [URLQueryItem(name: "limit", value: "50")] + (cursor.map { [URLQueryItem(name: "before", value: $0)] } ?? [])
+                let page = try await PublicAPI.get(components.url!, as: NewsPage.self)
+                all += page.items; attribution = page.attribution ?? attribution
+                guard let next = page.next_before, !next.isEmpty, !page.items.isEmpty else { break }
+                cursor = next
+            }
+            var seen = Set<String>(); items = all.filter { seen.insert($0.id).inserted }; error = nil
         } catch { self.error = error.localizedDescription }
     }
 }
@@ -64,6 +74,8 @@ public struct WorldView: View {
     public init() {}
     public var body: some View {
         VStack(spacing: 0) {
+            MCSectionTitle("World", subtitle: mode == .globe ? "News heat by country. Tap a country, then a story." : nil)
+                .padding(.horizontal, 16).padding(.top, 4)
             Picker("World view", selection: $mode) { ForEach(Mode.allCases, id: \.self) { Text($0.rawValue) } }
                 .pickerStyle(.segmented).padding(.horizontal, 16).padding(.vertical, 8)
             switch mode {
@@ -73,14 +85,13 @@ public struct WorldView: View {
         }
         .task { if model.items.isEmpty { await model.load() } }
         .mcPage()
-        .navigationTitle("World")
+        .toolbarTitleDisplayMode(.inline)
         .sheet(item: $opened) { url in SafariSheet(url: url) }
     }
 
     private var feed: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                MCSectionTitle("World", subtitle: "One feed for what is happening, with missions in it.")
                 MCUnavailable("Member feed and missions", reason: "Posts, live rooms and open missions are shown to signed-in members. The public API answers 401 without a member session.",
                               dependency: "member sign-in for /v1/mnet/feed, or a public missions endpoint on api.mccluster.org")
                 Text("WORLD NEWS").font(MC.body(12, weight: .bold)).tracking(1).foregroundStyle(MC.gold).padding(.top, 6)
@@ -111,31 +122,79 @@ struct NewsCard: View {
     }
 }
 
-/// The interactive Globe: Apple's 3D satellite globe with the live news locations as tappable pins
-/// (the site's World globe draws the same /v1/world/news places). Drag to spin, pinch to zoom, tap a pin.
+/// One country's heat on the Globe (the site's js/heat-scale.js rule): level = half rank, half log size.
+struct CountryHeat: Identifiable, Hashable {
+    let id: String            // country code as the news API reports it
+    let label: String
+    let coordinate: CLLocationCoordinate2D
+    let stories: [NewsItem]
+    let level: Double         // 0.15...1
+    static func == (a: CountryHeat, b: CountryHeat) -> Bool { a.id == b.id }
+    func hash(into h: inout Hasher) { h.combine(id) }
+
+    /// Deep red through orange to pale yellow, lightness rising with heat (site: World news ramp).
+    var color: Color {
+        let stops: [(Double, Double, Double)] = [(0.48, 0.05, 0.05), (0.80, 0.20, 0.08), (0.95, 0.50, 0.12), (0.99, 0.78, 0.36), (1.0, 0.95, 0.72)]
+        let x = min(max(level, 0), 1) * Double(stops.count - 1)
+        let i = min(Int(x), stops.count - 2), t = x - Double(i)
+        let a = stops[i], b = stops[i + 1]
+        return Color(red: a.0 + (b.0 - a.0) * t, green: a.1 + (b.1 - a.1) * t, blue: a.2 + (b.2 - a.2) * t)
+    }
+
+    static func build(_ items: [NewsItem]) -> [CountryHeat] {
+        let groups = Dictionary(grouping: items.filter { $0.coordinate != nil }) { $0.country ?? "??" }
+        let counts = groups.mapValues(\.count)
+        let ranked = Set(counts.values).sorted()
+        let maxLog = log(Double(counts.values.max() ?? 1) + 1)
+        return groups.map { code, stories in
+            let n = Double(stories.count)
+            let rank = ranked.count > 1 ? Double(ranked.firstIndex(of: stories.count) ?? 0) / Double(ranked.count - 1) : 1
+            let size = maxLog > 0 ? log(n + 1) / maxLog : 1
+            let lat = stories.compactMap(\.lat).reduce(0, +) / n, lon = stories.compactMap(\.lon).reduce(0, +) / n
+            let label = stories.first?.place?.split(separator: ",").last.map { $0.trimmingCharacters(in: .whitespaces) } ?? code
+            return CountryHeat(id: code, label: label, coordinate: CLLocationCoordinate2D(latitude: lat, longitude: lon),
+                               stories: stories, level: max(0.15, 0.5 * rank + 0.5 * size))
+        }.sorted { $0.stories.count > $1.stories.count }
+    }
+}
+
+/// The interactive Globe, matching the website's World: news is shown as country heat (not a pin per story);
+/// tapping a country drills into its stories; choosing a story places the one story pin and opens its card.
+/// Drag to spin, pinch to zoom.
 struct GlobeView: View {
     @ObservedObject var model: WorldModel
     @Binding var opened: URL?
-    @State private var selection: String?
+    @State private var drill: CountryHeat?
+    @State private var story: NewsItem?
     @State private var position: MapCameraPosition = .camera(MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: 25, longitude: -40), distance: 26_000_000))
 
     var body: some View {
-        let placed = model.items.filter { $0.coordinate != nil }
+        let heat = CountryHeat.build(model.items)
         ZStack(alignment: .bottom) {
-            Map(position: $position, selection: $selection) {
-                ForEach(placed) { item in
-                    Marker(item.place ?? item.country ?? "News", systemImage: "newspaper.fill", coordinate: item.coordinate!)
-                        .tint(MC.gold).tag(item.id)
+            Map(position: $position) {
+                ForEach(heat) { country in
+                    MapCircle(center: country.coordinate, radius: 180_000 + 650_000 * country.level)
+                        .foregroundStyle(country.color.opacity(0.55)).stroke(country.color, lineWidth: 1)
+                    Annotation(country.label, coordinate: country.coordinate, anchor: .center) {
+                        Button { drill = country; story = nil } label: {
+                            Text("\(country.stories.count)").font(MC.body(12, weight: .bold)).foregroundStyle(MC.ink)
+                                .frame(minWidth: 26, minHeight: 26).background(country.color, in: Circle())
+                        }.accessibilityLabel("\(country.label), \(country.stories.count) stories")
+                    }
+                }
+                if let story, let coordinate = story.coordinate {
+                    Marker(story.place ?? "Story", systemImage: "newspaper.fill", coordinate: coordinate).tint(MC.gold)
                 }
             }
             .mapStyle(.imagery(elevation: .realistic))
             .mapControls { MapCompass(); MapPitchToggle() }
-            .accessibilityLabel("World globe with \(placed.count) news locations")
             VStack(spacing: 8) {
-                if let item = placed.first(where: { $0.id == selection }) {
-                    Button { opened = item.url.flatMap(URL.init(string:)) } label: { NewsCard(item: item) }.buttonStyle(.plain)
+                if let story {
+                    Button { opened = story.url.flatMap(URL.init(string:)) } label: { NewsCard(item: story) }.buttonStyle(.plain)
+                } else if let error = model.error {
+                    MCUnavailable("World news unavailable", reason: error, dependency: "GET api.mccluster.org/v1/world/news")
                 } else {
-                    Text(model.loading && model.items.isEmpty ? "Loading world news…" : "\(placed.count) live news locations · tap a pin")
+                    Text(model.loading && model.items.isEmpty ? "Loading world news…" : "\(heat.count) countries · \(model.items.count) stories · tap a country")
                         .font(MC.body(12, weight: .medium)).padding(.horizontal, 12).padding(.vertical, 6)
                         .background(MC.ink.opacity(0.75), in: Capsule()).foregroundStyle(MC.text)
                 }
@@ -143,9 +202,42 @@ struct GlobeView: View {
             }
             .padding(.horizontal, 16).padding(.bottom, 96)
         }
-        .onAppear { if CommandLine.arguments.contains("--globe-select-first") { selection = placed.first?.id } }
-        .onChange(of: model.items) { _, items in
-            if CommandLine.arguments.contains("--globe-select-first"), selection == nil { selection = items.first(where: { $0.coordinate != nil })?.id }
+        .sheet(item: $drill) { country in
+            CountryStories(country: country) { picked in
+                story = picked; drill = nil
+                if let c = picked.coordinate { withAnimation { position = .camera(MapCamera(centerCoordinate: c, distance: 6_000_000)) } }
+            }
+            .presentationDetents([.medium, .large])
+        }
+        .onChange(of: model.items) { _, items in automate(CountryHeat.build(items)) }
+        .onAppear { automate(heat) }
+    }
+
+    /// Automated screenshots only: --globe-drill-top opens the hottest country; --globe-select-first also picks its first story.
+    private func automate(_ heat: [CountryHeat]) {
+        let args = CommandLine.arguments
+        guard let top = heat.first, drill == nil, story == nil else { return }
+        if args.contains("--globe-select-first"), let first = top.stories.first {
+            story = first; if let c = first.coordinate { position = .camera(MapCamera(centerCoordinate: c, distance: 6_000_000)) }
+        } else if args.contains("--globe-drill-top") { drill = top }
+    }
+}
+
+struct CountryStories: View {
+    let country: CountryHeat
+    let select: (NewsItem) -> Void
+    var body: some View {
+        NavigationStack {
+            List(country.stories) { item in
+                Button { select(item) } label: {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(item.title).font(MC.body(15, weight: .medium)).foregroundStyle(MC.text)
+                        Text([item.place, item.domain].compactMap { $0 }.joined(separator: " · ")).font(MC.body(12)).foregroundStyle(MC.muted)
+                    }
+                }.listRowBackground(MC.surface)
+            }
+            .scrollContentBackground(.hidden).mcPage()
+            .navigationTitle("\(country.label) · \(country.stories.count)").navigationBarTitleDisplayMode(.inline)
         }
     }
 }
