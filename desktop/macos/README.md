@@ -96,6 +96,29 @@ scripts/staging/persistent-staging.sh status
 - Hosting staging uses about 0.7 GB, so Hitman (16 GB) stays paired and online but does not pass the
   4 GiB headroom rule for model jobs while it hosts. Other devices take the jobs.
 
+## iPhone owner console (staging)
+
+`Sources/McClusterPhone` is the iPhone app. `Sources/McClusterKit/OwnerConsole.swift` is the shared,
+platform-neutral owner logic it uses, for iPad, Watch and Vision targets later. It signs in as the staging
+owner (session in the Keychain), lists devices with their signed heartbeat age, role and Thunderbolt or LAN
+neighbors, shows clusters, issues a one-time code for a Mac or PC (shown once, hidden until revealed; copying
+puts it on the local-only pasteboard for 90 s), and runs Core's test job pinned to an *eligible* device with
+the receipt. An iPhone never runs the worker itself.
+
+```sh
+XCODE=~/Downloads/Xcode-beta.app SIM=<iOS 27.3 simulator UDID> ./scripts/build-iphone-sim.sh
+```
+
+- The script uses an explicit Xcode (it must match the installed simulator runtime) and a separate DerivedData
+  folder. It never changes `xcode-select`.
+- Place the staging state file in the app's own container:
+  `xcrun simctl get_app_container <UDID> org.mccluster.phone.staging data` + `/Documents/staging-state.json`,
+  mode 0600. It stays on the Mac's disk and is never bundled.
+- `--staging-sign-in` and `--tab devices|clusters|jobs|account` are launch options for automated screenshots
+  only.
+- A physical iPhone needs signing with a development team and a reachable staging origin; neither is
+  configured here.
+
 ## Not covered here
 
 No iOS build (the iPhone SDK needs Xcode), no notarized or distributable app, no production
