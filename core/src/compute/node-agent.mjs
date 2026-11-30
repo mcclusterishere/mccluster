@@ -1,3 +1,4 @@
+import { readFleetGitEvidence } from './fleet-git-evidence.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -220,10 +221,12 @@ function currentLocality() {
   return value;
 }
 
-function inventory(hardware, engineHealth = [], manifest = { publicCapabilities: [] }) {
+function inventory(hardware, engineHealth = [], manifest = { publicCapabilities: [] }, signedHeartbeat = false) {
   const value = structuredClone(hardware);
+  const fleetGit = signedHeartbeat ? readFleetGitEvidence() : null;
   value.runtime = {
     ...(value.runtime || {}),
+    ...(fleetGit ? { fleet_git_evidence: fleetGit } : {}),
     agent_version: AGENT_VERSION,
     engine_health: engineHealth,
     hardware_mode: observed.hardwareMode,
@@ -407,7 +410,7 @@ async function run() {
   // revoked, or authentication failures never count as a completed install.
   if (identityExisted && ENROLL_ONLY) {
     try {
-      const reply = await signedRequest(identity, '/v1/compute/heartbeat', { inventory: inventory(hardware, healthSummary, manifest), capabilities: advertised, labels: labelsFor(manifest), max_leases: manifest.maxLeases, load: { running_leases: 0 }, agent_version: AGENT_VERSION });
+      const reply = await signedRequest(identity, '/v1/compute/heartbeat', { inventory: inventory(hardware, healthSummary, manifest, true), capabilities: advertised, labels: labelsFor(manifest), max_leases: manifest.maxLeases, load: { running_leases: 0 }, agent_version: AGENT_VERSION });
       reconnected = reply?.ok === true;
       if (!reconnected) throw new Error('Core did not acknowledge this device identity');
     } catch (error) {
@@ -446,7 +449,7 @@ async function run() {
       if (Date.now() - lastHeartbeat >= HEARTBEAT_MS) {
         const reply = await signedRequest(identity, '/v1/compute/heartbeat', {
           agent_version: AGENT_VERSION,
-          inventory: inventory(hardware, healthSummary, manifest),
+          inventory: inventory(hardware, healthSummary, manifest, true),
           capabilities: advertised,
           labels: labelsFor(manifest),
           max_leases: manifest.maxLeases,

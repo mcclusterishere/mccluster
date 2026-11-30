@@ -145,7 +145,7 @@ async function mcpToolList() {
   ]);
   const stableNames = new Set(stable.map((tool) => tool.name));
   const rawTools = raw.tools
-    .filter((tool) => !stableNames.has(tool.name))
+    .filter((tool) => !stableNames.has(tool.name) && (edgeVerifier || tool.name !== "core.compute.devices.evidence"))
     .map(({ name, title, description, inputSchema, outputSchema }) => ({
       name,
       title,
@@ -187,6 +187,9 @@ async function handleMcp(req, res, rpc) {
     const name = rpc?.params?.name;
     const args = rpc?.params?.arguments || {};
     try {
+      if (name === 'core.compute.devices.evidence' && !edgeVerifier) {
+        throw Object.assign(new Error('Fleet evidence requires the signed owner edge.'), { status: 403, code: 'FLEET_EVIDENCE_FORBIDDEN' });
+      }
       const actor = rpc?.params?._meta?.['mccluster/actor'];
       const options = actor && typeof actor === 'object'
         ? { actor: { user_id: actor.user_id, kind: actor.kind || 'owner', source: actor.source || 'signed-edge' } }
