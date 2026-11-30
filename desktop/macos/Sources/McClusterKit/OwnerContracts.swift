@@ -110,6 +110,15 @@ public extension StagingClient {
         return try JSONDecoder().decode(JSONValue.self, from: data)
     }
 
+    /// Reads one route with this session and reports exactly what staging answered (status and message),
+    /// so a screen can show the real rejection instead of a guess.
+    func probe(_ path: String) async -> (status: Int, message: String) {
+        do {
+            let (data, response) = try await send(try authorized(path))
+            return (response.statusCode, Self.message(data))
+        } catch { return (0, error.localizedDescription) }
+    }
+
     func pairs() async throws -> JSONValue {
         try await json(callTool("core.compute.pairs.list", ["org_id": environment.orgId]))
     }

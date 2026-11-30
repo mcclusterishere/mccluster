@@ -54,7 +54,7 @@ struct AppShell: View {
     var body: some View {
         TabView(selection: $tab) {
             Tab("Play", systemImage: "play.circle", value: AppTab.music) { stack { MusicView() } }
-            Tab("M", systemImage: "m.circle.fill", value: AppTab.m) { stack { MHomeView() } }
+            Tab("M", systemImage: "m.circle.fill", value: AppTab.m) { stack { MHomeView { tab = AppTab(rawValue: $0) ?? .m } } }
             Tab("World", systemImage: "globe.americas", value: AppTab.world) { stack { WorldView() } }
             Tab("Uprise", systemImage: "person.2.crop.square.stack", value: AppTab.uprise) { UpriseRootView(store: uprise) }
             if console.session != nil {
@@ -67,6 +67,7 @@ struct AppShell: View {
         }
         .tint(MC.gold)
         .tabViewBottomAccessory(isEnabled: nowPlaying.track != nil) { NowPlayingDock() }
+        .sheet(isPresented: $nowPlaying.showPlayer) { PlayerView().presentationDragIndicator(.hidden) }
         .sheet(isPresented: $showAccount) {
             NavigationStack { OwnerRootView(store: store).toolbar { Button("Done") { showAccount = false } } }.presentationDetents([.large])
         }
@@ -91,6 +92,7 @@ struct AppShell: View {
     }
 
     private func upriseAutomation() async {
+        if launch.arguments.contains("--eu-reset") { uprise.signOut(); uprise.clearInvite() }
         await uprise.bootstrap()
         if uprise.invite != nil, launch.tab == nil { tab = .uprise }   // an invite kept from a link opens where it left off
         if let url = launch.upriseURL, uprise.handle(url) { tab = .uprise }

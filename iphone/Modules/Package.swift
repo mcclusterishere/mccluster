@@ -14,7 +14,7 @@ let package = Package(
     dependencies: [.package(name: "McClusterMac", path: "../../desktop/macos")],
     targets: [
         .target(name: "McClusterDesign", resources: [.process("Resources")]),
-        .target(name: "McClusterPublic", dependencies: ["McClusterDesign"]),
+        .target(name: "McClusterPublic", dependencies: ["McClusterDesign", .product(name: "McClusterKit", package: "McClusterMac")]),
         .target(name: "McClusterOwner", dependencies: ["McClusterDesign", .product(name: "McClusterKit", package: "McClusterMac")]),
         // Equity Uprise: creator workspaces, invite links and the visitor home (staging fixture contracts for now).
         .target(name: "McClusterUprise", dependencies: ["McClusterDesign", .product(name: "McClusterKit", package: "McClusterMac")]),

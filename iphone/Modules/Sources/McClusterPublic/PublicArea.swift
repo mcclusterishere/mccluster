@@ -2,6 +2,7 @@ import SwiftUI
 import AVFoundation
 import MapKit
 import McClusterDesign
+import McClusterKit
 #if canImport(SafariServices)
 import SafariServices
 #endif
@@ -73,30 +74,40 @@ public struct WorldView: View {
     @State private var opened: URL?
     public init() {}
     public var body: some View {
-        VStack(spacing: 0) {
-            MCSectionTitle("World", subtitle: mode == .globe ? "News heat by country. Tap a country, then a story." : nil)
-                .padding(.horizontal, 16).padding(.top, 4)
-            Picker("World view", selection: $mode) { ForEach(Mode.allCases, id: \.self) { Text($0.rawValue) } }
-                .pickerStyle(.segmented).padding(.horizontal, 16).padding(.vertical, 8)
+        ZStack(alignment: .top) {
             switch mode {
-            case .globe: GlobeView(model: model, opened: $opened)
+            case .globe: GlobeView(model: model, opened: $opened).ignoresSafeArea(edges: .top)
             case .feed: feed
             }
+            header
         }
         .task { if model.items.isEmpty { await model.load() } }
         .mcPage()
-        .toolbarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .navigationBar)
         .sheet(item: $opened) { url in SafariSheet(url: url) }
+    }
+
+    /// Floating title and Globe/Feed switch over the full-bleed globe.
+    private var header: some View {
+        HStack(alignment: .center) {
+            Text("WORLD").font(MC.display(30)).foregroundStyle(MC.text).accessibilityAddTraits(.isHeader)
+            Spacer()
+            Picker("World view", selection: $mode.animation(MC.spring)) { ForEach(Mode.allCases, id: \.self) { Text($0.rawValue) } }
+                .pickerStyle(.segmented).frame(maxWidth: 180)
+        }
+        .padding(.horizontal, 16).padding(.vertical, 8)
+        .background { if mode == .globe { LinearGradient(colors: [MC.page.opacity(0.85), .clear], startPoint: .top, endPoint: .bottom).ignoresSafeArea() } }
     }
 
     private var feed: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                MCUnavailable("Member feed and missions", reason: "Posts, live rooms and open missions are shown to signed-in members. The public API answers 401 without a member session.",
-                              dependency: "member sign-in for /v1/mnet/feed, or a public missions endpoint on api.mccluster.org")
+                Color.clear.frame(height: 44)
+                MemberFeedCard()
                 Text("WORLD NEWS").font(MC.body(12, weight: .bold)).tracking(1).foregroundStyle(MC.gold).padding(.top, 6)
-                if let error = model.error { MCUnavailable("World news unavailable", reason: error, dependency: "GET api.mccluster.org/v1/world/news") }
-                if model.loading && model.items.isEmpty { ProgressView().frame(maxWidth: .infinity) }
+                if let error = model.error {
+                    MCEmptyState(systemImage: "wifi.slash", "World news is offline", message: error) { Task { await model.load() } }
+                } else if model.loading && model.items.isEmpty { MCSkeleton(rows: 4) }
                 ForEach(model.items) { item in
                     Button { opened = item.url.flatMap(URL.init(string:)) } label: { NewsCard(item: item) }.buttonStyle(.plain)
                 }
@@ -104,6 +115,46 @@ public struct WorldView: View {
             }.padding(16)
         }
         .refreshable { await model.load() }
+    }
+}
+
+/// Members-only feed, live rooms and missions. Signs in with the staging member identity and shows exactly
+/// what the backend answers for each member route (production needs a member session from the released auth client).
+struct MemberFeedCard: View {
+    @State private var results: [(String, Int, String)] = []
+    @State private var running = false
+    @State private var note: String?
+    private let routes = [("Feed", "v1/mnet/feed"), ("Live rooms", "v1/mnet/live"), ("Missions", "v1/mnet/missions")]
+    var body: some View {
+        MCCard {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack { Image(systemName: "person.2.fill").foregroundStyle(MC.gold); Text("Members").font(MC.body(16, weight: .bold)) }
+                Text("Posts, live rooms and missions are for signed-in members.").font(MC.body(14)).foregroundStyle(MC.muted)
+                ForEach(results, id: \.0) { name, status, message in
+                    HStack(alignment: .top) {
+                        Text(name).font(MC.body(13, weight: .bold)).frame(width: 82, alignment: .leading)
+                        Text(status == 200 ? "Connected" : "\(status == 0 ? "No answer" : "HTTP \(status)") · \(message)").font(MC.body(12)).foregroundStyle(status == 200 ? MC.green : MC.muted)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+                if let note { Text(note).font(MC.body(12)).foregroundStyle(MC.muted) }
+                Button(running ? "Checking…" : results.isEmpty ? "Sign in as staging member" : "Check again") { Task { await check() } }
+                    .buttonStyle(.bordered).tint(MC.gold).disabled(running).accessibilityIdentifier("member-check")
+            }
+        }
+        .task { if CommandLine.arguments.contains("--member-feed-check") { await check() } }
+    }
+
+    @MainActor private func check() async {
+        running = true; defer { running = false }
+        let console = OwnerConsole(); console.loadEnvironment()
+        guard let environment = console.environment else { note = "No staging environment on this device. Needs: the staging state file from Hitman."; return }
+        let member = StagingClient(environment: environment)
+        do { _ = try await member.signIn(email: "member@staging.invalid") } catch { note = "Member sign-in failed: \(error.localizedDescription)"; return }
+        var out: [(String, Int, String)] = []
+        for (name, path) in routes { let r = await member.probe(path); out.append((name, r.status, r.message)) }
+        results = out
+        note = "Signed in as the staging member. Production member routes need a member session from the released native auth client (PR #821)."
     }
 }
 
@@ -160,7 +211,7 @@ struct CountryHeat: Identifiable, Hashable {
 
 /// The interactive Globe, matching the website's World: news is shown as country heat (not a pin per story);
 /// tapping a country drills into its stories; choosing a story places the one story pin and opens its card.
-/// Drag to spin, pinch to zoom.
+/// Drag to spin, pinch to zoom. A bottom panel carries the same steps for VoiceOver and one-handed use.
 struct GlobeView: View {
     @ObservedObject var model: WorldModel
     @Binding var opened: URL?
@@ -174,12 +225,14 @@ struct GlobeView: View {
             Map(position: $position) {
                 ForEach(heat) { country in
                     MapCircle(center: country.coordinate, radius: 180_000 + 650_000 * country.level)
-                        .foregroundStyle(country.color.opacity(0.55)).stroke(country.color, lineWidth: 1)
+                        .foregroundStyle(country.color.opacity(drill == nil || drill == country ? 0.55 : 0.2)).stroke(country.color, lineWidth: 1)
                     Annotation(country.label, coordinate: country.coordinate, anchor: .center) {
-                        Button { drill = country; story = nil } label: {
+                        Button { select(country) } label: {
                             Text("\(country.stories.count)").font(MC.body(12, weight: .bold)).foregroundStyle(MC.ink)
-                                .frame(minWidth: 26, minHeight: 26).background(country.color, in: Circle())
-                        }.accessibilityLabel("\(country.label), \(country.stories.count) stories")
+                                .frame(minWidth: 28, minHeight: 28).background(country.color, in: Circle())
+                                .overlay(Circle().stroke(drill == country ? MC.text : .clear, lineWidth: 2))
+                        }
+                        .accessibilityLabel("\(country.label), \(country.stories.count) stories").accessibilityIdentifier("heat-\(country.id)")
                     }
                 }
                 if let story, let coordinate = story.coordinate {
@@ -187,58 +240,103 @@ struct GlobeView: View {
                 }
             }
             .mapStyle(.imagery(elevation: .realistic))
-            .mapControls { MapCompass(); MapPitchToggle() }
-            VStack(spacing: 8) {
-                if let story {
-                    Button { opened = story.url.flatMap(URL.init(string:)) } label: { NewsCard(item: story) }.buttonStyle(.plain)
-                } else if let error = model.error {
-                    MCUnavailable("World news unavailable", reason: error, dependency: "GET api.mccluster.org/v1/world/news")
-                } else {
-                    Text(model.loading && model.items.isEmpty ? "Loading world news…" : "\(heat.count) countries · \(model.items.count) stories · tap a country")
-                        .font(MC.body(12, weight: .medium)).padding(.horizontal, 12).padding(.vertical, 6)
-                        .background(MC.ink.opacity(0.75), in: Capsule()).foregroundStyle(MC.text)
-                }
-                if let attribution = model.attribution { Text("News locations from \(attribution.name)").font(MC.body(10)).foregroundStyle(MC.muted) }
-            }
-            .padding(.horizontal, 16).padding(.bottom, 96)
-        }
-        .sheet(item: $drill) { country in
-            CountryStories(country: country) { picked in
-                story = picked; drill = nil
-                if let c = picked.coordinate { withAnimation { position = .camera(MapCamera(centerCoordinate: c, distance: 6_000_000)) } }
-            }
-            .presentationDetents([.medium, .large])
+            .mapControls { }   // the floating header owns the top edge; pinch, two-finger tilt and rotate still work
+            panel(heat)
+                .padding(.horizontal, 10).padding(.bottom, 8)
+                .animation(MC.spring, value: drill?.id)
+                .animation(MC.spring, value: story?.id)
         }
         .onChange(of: model.items) { _, items in automate(CountryHeat.build(items)) }
         .onAppear { automate(heat) }
+    }
+
+    private func select(_ country: CountryHeat) {
+        drill = country; story = nil
+        withAnimation(.easeInOut(duration: 0.8)) { position = .camera(MapCamera(centerCoordinate: country.coordinate, distance: 9_000_000)) }
+    }
+    private func pick(_ item: NewsItem) {
+        story = item
+        if let c = item.coordinate { withAnimation(.easeInOut(duration: 0.8)) { position = .camera(MapCamera(centerCoordinate: c, distance: 5_000_000)) } }
+    }
+    private func back() {
+        if story != nil { story = nil } else {
+            drill = nil
+            withAnimation(.easeInOut(duration: 0.8)) { position = .camera(MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: 25, longitude: -40), distance: 26_000_000)) }
+        }
+    }
+
+    /// Overview (hottest countries) → country (its stories) → story (the card), one step at a time.
+    @ViewBuilder private func panel(_ heat: [CountryHeat]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Capsule().fill(MC.muted.opacity(0.5)).frame(width: 36, height: 4).frame(maxWidth: .infinity).accessibilityHidden(true)
+            if let story {
+                HStack { backButton("Stories"); Spacer(); if let place = story.place { MCPill(place) } }
+                Text(story.title).font(MC.body(18, weight: .bold)).foregroundStyle(MC.text).fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("story-title")
+                Text([story.domain, story.seen_at.map { String($0.prefix(10)) }].compactMap { $0 }.joined(separator: " · ")).font(MC.body(12)).foregroundStyle(MC.muted)
+                if let url = story.url.flatMap(URL.init(string:)) {
+                    Button("Read the story") { opened = url }.buttonStyle(MCPrimaryButtonStyle()).accessibilityIdentifier("read-story")
+                }
+            } else if let drill {
+                HStack { backButton("World"); Spacer() }
+                Text("\(drill.label.uppercased()) · \(drill.stories.count)").font(MC.display(24)).accessibilityAddTraits(.isHeader)
+                ScrollView {
+                    VStack(spacing: 6) {
+                        ForEach(drill.stories) { item in
+                            Button { pick(item) } label: {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(item.title).font(MC.body(15, weight: .medium)).foregroundStyle(MC.text).multilineTextAlignment(.leading).lineLimit(3)
+                                    Text([item.place, item.domain].compactMap { $0 }.joined(separator: " · ")).font(MC.body(12)).foregroundStyle(MC.muted).lineLimit(1)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading).padding(10)
+                                .background(MC.surface2, in: RoundedRectangle(cornerRadius: MC.smallRadius))
+                            }
+                            .buttonStyle(.plain).accessibilityIdentifier("country-story")
+                        }
+                    }
+                }
+                .frame(maxHeight: 260)
+            } else if let error = model.error {
+                MCEmptyState(systemImage: "wifi.slash", "World news is offline", message: error) { Task { await model.load() } }
+            } else if model.loading && model.items.isEmpty {
+                Text("Loading world news…").font(MC.body(14, weight: .medium)); MCSkeleton(rows: 1)
+            } else {
+                Text("\(heat.count) countries · \(model.items.count) stories").font(MC.body(13, weight: .medium)).foregroundStyle(MC.muted)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(heat.prefix(12)) { country in
+                            Button { select(country) } label: {
+                                HStack(spacing: 6) {
+                                    Circle().fill(country.color).frame(width: 10, height: 10)
+                                    Text(country.label).font(MC.body(14, weight: .bold)).lineLimit(1)
+                                    Text("\(country.stories.count)").font(MC.body(13)).foregroundStyle(MC.muted)
+                                }
+                                .padding(.horizontal, 12).padding(.vertical, 9).background(MC.surface2, in: Capsule())
+                            }
+                            .buttonStyle(.plain).accessibilityLabel("\(country.label), \(country.stories.count) stories").accessibilityIdentifier("country-chip")
+                        }
+                    }
+                }
+                if let attribution = model.attribution { Text("Heat by country, like the website. News locations from \(attribution.name).").font(MC.body(10)).foregroundStyle(MC.muted) }
+            }
+        }
+        .padding(14)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(MC.line))
+        .accessibilityElement(children: .contain)
+    }
+
+    private func backButton(_ title: String) -> some View {
+        Button { back() } label: { Label(title, systemImage: "chevron.left").font(MC.body(14, weight: .bold)) }
+            .foregroundStyle(MC.gold).accessibilityIdentifier("globe-back")
     }
 
     /// Automated screenshots only: --globe-drill-top opens the hottest country; --globe-select-first also picks its first story.
     private func automate(_ heat: [CountryHeat]) {
         let args = CommandLine.arguments
         guard let top = heat.first, drill == nil, story == nil else { return }
-        if args.contains("--globe-select-first"), let first = top.stories.first {
-            story = first; if let c = first.coordinate { position = .camera(MapCamera(centerCoordinate: c, distance: 6_000_000)) }
-        } else if args.contains("--globe-drill-top") { drill = top }
-    }
-}
-
-struct CountryStories: View {
-    let country: CountryHeat
-    let select: (NewsItem) -> Void
-    var body: some View {
-        NavigationStack {
-            List(country.stories) { item in
-                Button { select(item) } label: {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(item.title).font(MC.body(15, weight: .medium)).foregroundStyle(MC.text)
-                        Text([item.place, item.domain].compactMap { $0 }.joined(separator: " · ")).font(MC.body(12)).foregroundStyle(MC.muted)
-                    }
-                }.listRowBackground(MC.surface)
-            }
-            .scrollContentBackground(.hidden).mcPage()
-            .navigationTitle("\(country.label) · \(country.stories.count)").navigationBarTitleDisplayMode(.inline)
-        }
+        if args.contains("--globe-drill-top") || args.contains("--globe-select-first") { select(top) }
+        if args.contains("--globe-select-first"), let first = top.stories.first { pick(first) }
     }
 }
 
@@ -254,69 +352,136 @@ struct Catalog: Decodable { let albums: [Album] }
     @Published public private(set) var track: Track?
     @Published public private(set) var album: Album?
     @Published public private(set) var isPlaying = false
+    @Published public private(set) var elapsed: Double = 0
+    @Published public private(set) var duration: Double = 0
+    @Published public var showPlayer = false
     private let player = AVPlayer()
     private var queue: [Track] = []
+    private var observer: Any?
+    private var endObserver: NSObjectProtocol?
+
+    init() {
+        observer = player.addPeriodicTimeObserver(forInterval: CMTime(seconds: 0.5, preferredTimescale: 600), queue: .main) { [weak self] time in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.elapsed = time.seconds.isFinite ? time.seconds : 0
+                if let d = self.player.currentItem?.duration.seconds, d.isFinite, d > 0 { self.duration = d }
+            }
+        }
+    }
+
     public func play(_ track: Track, in album: Album) {
         guard let url = PublicAPI.asset(track.src) else { return }
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
         try? AVAudioSession.sharedInstance().setActive(true)
-        self.track = track; self.album = album; queue = album.tracks
-        player.replaceCurrentItem(with: AVPlayerItem(url: url)); player.play(); isPlaying = true
+        self.track = track; self.album = album; queue = album.tracks.filter { $0.src != nil }
+        elapsed = 0; duration = track.seconds ?? 0
+        let item = AVPlayerItem(url: url)
+        player.replaceCurrentItem(with: item); player.play(); isPlaying = true
+        if let endObserver { NotificationCenter.default.removeObserver(endObserver) }
+        endObserver = NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime, object: item, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.next() }
+        }
     }
     public func toggle() { if isPlaying { player.pause() } else { player.play() }; isPlaying.toggle() }
-    public func next() {
-        guard let track, let album, let index = queue.firstIndex(of: track), queue.indices.contains(index + 1) else { return }
-        play(queue[index + 1], in: album)
+    public func next() { step(1) }
+    public func previous() { if elapsed > 3 { seek(to: 0) } else { step(-1) } }
+    public func seek(to seconds: Double) { player.seek(to: CMTime(seconds: seconds, preferredTimescale: 600)); elapsed = seconds }
+    public var hasNext: Bool { track.flatMap { queue.firstIndex(of: $0) }.map { $0 + 1 < queue.count } ?? false }
+    private func step(_ delta: Int) {
+        guard let track, let album, let index = queue.firstIndex(of: track), queue.indices.contains(index + delta) else { return }
+        play(queue[index + delta], in: album)
     }
 }
+
+func timeText(_ seconds: Double) -> String { let s = max(0, Int(seconds.isFinite ? seconds : 0)); return String(format: "%d:%02d", s / 60, s % 60) }
 
 @MainActor final class MusicModel: ObservableObject {
     @Published var albums: [Album] = []
     @Published var error: String?
+    @Published var loading = false
     func load() async {
+        loading = true; defer { loading = false }
         do { albums = try await PublicAPI.get(URL(string: "data/albums.json", relativeTo: PublicAPI.site)!.absoluteURL, as: Catalog.self).albums.filter { !$0.tracks.isEmpty }; error = nil }
         catch { self.error = error.localizedDescription }
     }
 }
 
+struct AlbumArt: View {
+    let album: Album
+    var radius: CGFloat = 14
+    var body: some View {
+        Color.clear.aspectRatio(1, contentMode: .fit)
+            .overlay { AsyncImage(url: PublicAPI.asset(album.art)) { $0.resizable().scaledToFill() } placeholder: {
+                ZStack { MC.surface2; Image(systemName: "music.note").font(.largeTitle).foregroundStyle(MC.muted) } } }
+            .clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .accessibilityHidden(true)
+    }
+}
+
 public struct MusicView: View {
     @StateObject private var model = MusicModel()
+    @ObservedObject private var nowPlaying = NowPlaying.shared
     @State private var autoOpen: Album?
+    @Environment(\.dynamicTypeSize) private var typeSize
     public init() {}
     public var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                MCSectionTitle("Music", subtitle: "Albums and singles from the McCluster catalog.")
-                if let error = model.error { MCUnavailable("Catalog unavailable", reason: error, dependency: "GET mccluster.org/data/albums.json") }
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+            VStack(alignment: .leading, spacing: 18) {
+                MCHero(eyebrow: "Listen", "Music", subtitle: "Albums and singles from the McCluster catalog.")
+                if let error = model.error {
+                    MCEmptyState(systemImage: "wifi.slash", "The catalog is offline", message: error) { Task { await model.load() } }
+                } else if model.loading && model.albums.isEmpty { MCSkeleton(rows: 3) }
+                if let featured = model.albums.first {
+                    NavigationLink(value: featured) {
+                        HStack(spacing: 14) {
+                            AlbumArt(album: featured, radius: 12).frame(width: 120)
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text("FEATURED").font(MC.body(11, weight: .bold)).tracking(1).foregroundStyle(MC.gold)
+                                Text(featured.name ?? featured.slug).font(MC.display(26)).foregroundStyle(MC.text).lineLimit(2).minimumScaleFactor(0.7)
+                                Text(featured.tag ?? "\(featured.tracks.count) tracks").font(MC.body(13)).foregroundStyle(MC.muted).lineLimit(2)
+                                Button { if let t = featured.tracks.first(where: { $0.src != nil }) { nowPlaying.play(t, in: featured) } } label: {
+                                    Label("Play", systemImage: "play.fill").font(MC.body(14, weight: .bold)).padding(.horizontal, 14).padding(.vertical, 8)
+                                        .background(MC.gold, in: Capsule()).foregroundStyle(.black)
+                                }.buttonStyle(.plain).accessibilityIdentifier("featured-play")
+                            }
+                            Spacer(minLength: 0)
+                        }
+                        .padding(12).background(MC.surface, in: RoundedRectangle(cornerRadius: MC.radius, style: .continuous))
+                    }.buttonStyle(.plain)
+                }
+                if !model.albums.isEmpty { Text("ALL RELEASES").font(MC.body(12, weight: .bold)).tracking(1).foregroundStyle(MC.gold) }
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: typeSize.isAccessibilitySize ? 1 : 2), spacing: 16) {
                     ForEach(model.albums) { album in
                         NavigationLink(value: album) {
                             VStack(alignment: .leading, spacing: 6) {
-                                // Fill a fixed square cell; the image never sizes the grid column.
-                                Color.clear.aspectRatio(1, contentMode: .fit)
-                                    .overlay { AsyncImage(url: PublicAPI.asset(album.art)) { $0.resizable().scaledToFill() } placeholder: { MC.surface2 } }
-                                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                                Text(album.name ?? album.slug).font(MC.body(15, weight: .bold)).foregroundStyle(MC.text).lineLimit(1)
+                                AlbumArt(album: album)
+                                Text(album.name ?? album.slug).font(MC.body(15, weight: .bold)).foregroundStyle(MC.text).lineLimit(2)
                                 Text(album.tag ?? "\(album.tracks.count) tracks").font(MC.body(12)).foregroundStyle(MC.muted).lineLimit(1)
                             }
-                        }.buttonStyle(.plain)
+                            .accessibilityElement(children: .combine)
+                        }
+                        .buttonStyle(.plain).accessibilityIdentifier("album-\(album.slug)")
                     }
                 }
             }.padding(16)
         }
+        .refreshable { await model.load() }
         .navigationDestination(for: Album.self) { AlbumView(album: $0) }
         .navigationDestination(item: $autoOpen) { AlbumView(album: $0) }
         .task {
             if model.albums.isEmpty { await model.load() }
-            // Automated checks only: --open-album <slug> [--play-first].
+            // Automated checks only: --open-album <slug> [--play-first] [--open-player].
             let args = CommandLine.arguments
             if let i = args.firstIndex(of: "--open-album"), args.indices.contains(i + 1), autoOpen == nil,
                let album = model.albums.first(where: { $0.slug == args[i + 1] }) {
                 autoOpen = album
                 if args.contains("--play-first"), let track = album.tracks.first(where: { $0.src != nil }) { NowPlaying.shared.play(track, in: album) }
+                if args.contains("--open-player") { NowPlaying.shared.showPlayer = true }
             }
         }
         .mcPage()
+        .toolbarTitleDisplayMode(.inline)
     }
 }
 
@@ -324,53 +489,121 @@ struct AlbumView: View {
     let album: Album
     @ObservedObject private var nowPlaying = NowPlaying.shared
     var body: some View {
-        List {
-            Section {
-                AsyncImage(url: PublicAPI.asset(album.art)) { $0.resizable().scaledToFit() } placeholder: { MC.surface2.frame(height: 220) }
-                    .clipShape(RoundedRectangle(cornerRadius: MC.radius, style: .continuous)).listRowBackground(Color.clear)
-            }
-            Section(album.by ?? "Tracks") {
-                ForEach(album.tracks) { track in
-                    Button { nowPlaying.play(track, in: album) } label: {
-                        HStack {
-                            Image(systemName: nowPlaying.track == track && nowPlaying.isPlaying ? "speaker.wave.2.fill" : "play.fill").foregroundStyle(MC.gold)
-                            VStack(alignment: .leading) {
-                                Text(track.title).font(MC.body(15, weight: .medium)).foregroundStyle(MC.text)
-                                if let credit = track.credit { Text(credit).font(MC.body(12)).foregroundStyle(MC.muted) }
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                AlbumArt(album: album, radius: MC.radius).padding(.horizontal, 28).shadow(color: .black.opacity(0.5), radius: 24, y: 10)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text((album.name ?? album.slug).uppercased()).font(MC.display(34)).foregroundStyle(MC.text).accessibilityAddTraits(.isHeader)
+                    if let tag = album.tag { Text(tag).font(MC.body(14)).foregroundStyle(MC.gold) }
+                    if let by = album.by { Text(by).font(MC.body(14)).foregroundStyle(MC.muted) }
+                }
+                HStack(spacing: 10) {
+                    Button { if let t = album.tracks.first(where: { $0.src != nil }) { nowPlaying.play(t, in: album); nowPlaying.showPlayer = true } } label: {
+                        Label("Play", systemImage: "play.fill")
+                    }.buttonStyle(MCPrimaryButtonStyle()).accessibilityIdentifier("album-play")
+                    Button { if let t = album.tracks.filter({ $0.src != nil }).randomElement() { nowPlaying.play(t, in: album); nowPlaying.showPlayer = true } } label: {
+                        Label("Shuffle", systemImage: "shuffle").font(MC.body(16, weight: .bold)).frame(maxWidth: .infinity, minHeight: 50)
+                            .background(MC.surface2, in: Capsule()).foregroundStyle(MC.text)
+                    }.buttonStyle(.plain)
+                }
+                VStack(spacing: 0) {
+                    ForEach(Array(album.tracks.enumerated()), id: \.element.id) { index, track in
+                        let current = nowPlaying.track == track
+                        Button { nowPlaying.play(track, in: album) } label: {
+                            HStack(spacing: 12) {
+                                Group {
+                                    if current && nowPlaying.isPlaying { Image(systemName: "waveform").symbolEffect(.variableColor.iterative) }
+                                    else { Text("\(index + 1)").font(MC.body(14, weight: .medium)) }
+                                }.frame(width: 26).foregroundStyle(current ? MC.gold : MC.muted)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(track.title).font(MC.body(15, weight: .medium)).foregroundStyle(current ? MC.gold : MC.text).multilineTextAlignment(.leading)
+                                    if let credit = track.credit { Text(credit).font(MC.body(12)).foregroundStyle(MC.muted).lineLimit(1) }
+                                }
+                                Spacer()
+                                if let s = track.seconds { Text(timeText(s)).font(MC.body(12)).foregroundStyle(MC.muted) }
                             }
-                            Spacer()
-                            if let s = track.seconds { Text(String(format: "%d:%02d", Int(s) / 60, Int(s) % 60)).font(MC.body(12)).foregroundStyle(MC.muted) }
+                            .padding(.vertical, 12).contentShape(Rectangle())
                         }
-                    }.disabled(track.src == nil).listRowBackground(MC.surface)
+                        .buttonStyle(.plain).disabled(track.src == nil).accessibilityIdentifier("track-\(index)")
+                        .accessibilityLabel("\(track.title)\(current && nowPlaying.isPlaying ? ", playing" : "")")
+                        Divider().overlay(MC.line)
+                    }
                 }
             }
+            .padding(16)
         }
-        .scrollContentBackground(.hidden).mcPage()
+        .mcPage()
         .navigationTitle(album.name ?? album.slug).navigationBarTitleDisplayMode(.inline)
     }
 }
 
-/// The compact Now Playing dock that sits above the bottom bar (site: installed-app music bar).
+/// The compact Now Playing dock that sits above the bottom bar (site: installed-app music bar). Tap to open the player.
 public struct NowPlayingDock: View {
     @ObservedObject private var nowPlaying = NowPlaying.shared
     public init() {}
     public var body: some View {
         if let track = nowPlaying.track {
             HStack(spacing: 10) {
-                Image(systemName: "music.note").foregroundStyle(MC.gold)
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(track.title).font(MC.body(13, weight: .bold)).lineLimit(1)
-                    Text(nowPlaying.album?.name ?? "").font(MC.body(11)).foregroundStyle(MC.muted).lineLimit(1)
+                Button { nowPlaying.showPlayer = true } label: {
+                    HStack(spacing: 10) {
+                        if let album = nowPlaying.album { AlbumArt(album: album, radius: 6).frame(width: 34) } else { Image(systemName: "music.note").foregroundStyle(MC.gold) }
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(track.title).font(MC.body(13, weight: .bold)).lineLimit(1)
+                            Text(nowPlaying.album?.name ?? "").font(MC.body(11)).foregroundStyle(MC.muted).lineLimit(1)
+                        }
+                        Spacer(minLength: 0)
+                    }.contentShape(Rectangle())
                 }
-                Spacer()
+                .buttonStyle(.plain).accessibilityLabel("Now playing: \(track.title). Open player").accessibilityIdentifier("dock-open-player")
                 Button { nowPlaying.toggle() } label: { Image(systemName: nowPlaying.isPlaying ? "pause.fill" : "play.fill") }
                     .frame(width: 44, height: 44).accessibilityLabel(nowPlaying.isPlaying ? "Pause" : "Play")
                 Button { nowPlaying.next() } label: { Image(systemName: "forward.fill") }.frame(width: 44, height: 44).accessibilityLabel("Next")
             }
-            .padding(.horizontal, 14).padding(.vertical, 4)
-            .background(MC.surface2, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .padding(.horizontal, 10).foregroundStyle(MC.text)
+            .padding(.horizontal, 12).foregroundStyle(MC.text)
         }
+    }
+}
+
+/// Full-screen player: artwork, scrubber, previous / play / next.
+public struct PlayerView: View {
+    @ObservedObject private var nowPlaying = NowPlaying.shared
+    @Environment(\.dismiss) private var dismiss
+    @State private var scrub: Double?
+    public init() {}
+    public var body: some View {
+        VStack(spacing: 22) {
+            Capsule().fill(MC.muted.opacity(0.5)).frame(width: 40, height: 5).padding(.top, 8).accessibilityHidden(true)
+            if let album = nowPlaying.album {
+                AlbumArt(album: album, radius: 22).padding(.horizontal, 28)
+                    .scaleEffect(nowPlaying.isPlaying ? 1 : 0.9).animation(MC.spring, value: nowPlaying.isPlaying)
+                    .shadow(color: .black.opacity(0.6), radius: 30, y: 14)
+            }
+            VStack(spacing: 4) {
+                Text(nowPlaying.track?.title ?? "Nothing playing").font(MC.body(22, weight: .bold)).multilineTextAlignment(.center).accessibilityIdentifier("player-title")
+                Text(nowPlaying.album?.name ?? "").font(MC.body(15)).foregroundStyle(MC.gold)
+            }
+            VStack(spacing: 4) {
+                Slider(value: Binding(get: { scrub ?? nowPlaying.elapsed }, set: { scrub = $0 }), in: 0...max(nowPlaying.duration, 1)) { editing in
+                    if !editing, let scrub { nowPlaying.seek(to: scrub); self.scrub = nil }
+                }
+                .tint(MC.gold).accessibilityLabel("Position")
+                HStack { Text(timeText(scrub ?? nowPlaying.elapsed)); Spacer(); Text("-" + timeText(max(0, nowPlaying.duration - (scrub ?? nowPlaying.elapsed)))) }
+                    .font(MC.body(12)).foregroundStyle(MC.muted).monospacedDigit()
+            }.padding(.horizontal, 24)
+            HStack(spacing: 44) {
+                Button { nowPlaying.previous() } label: { Image(systemName: "backward.fill").font(.title) }.accessibilityLabel("Previous")
+                Button { nowPlaying.toggle() } label: {
+                    Image(systemName: nowPlaying.isPlaying ? "pause.circle.fill" : "play.circle.fill").font(.system(size: 72)).foregroundStyle(MC.gold)
+                        .contentTransition(.symbolEffect(.replace))
+                }.accessibilityLabel(nowPlaying.isPlaying ? "Pause" : "Play").accessibilityIdentifier("player-toggle")
+                Button { nowPlaying.next() } label: { Image(systemName: "forward.fill").font(.title) }.accessibilityLabel("Next").disabled(!nowPlaying.hasNext)
+            }
+            .foregroundStyle(MC.text)
+            Spacer()
+        }
+        .frame(maxWidth: .infinity)
+        .background(LinearGradient(colors: [MC.surface2, MC.page], startPoint: .top, endPoint: .bottom).ignoresSafeArea())
+        .foregroundStyle(MC.text)
     }
 }
 
@@ -378,44 +611,71 @@ public struct NowPlayingDock: View {
 
 public struct MHomeView: View {
     @State private var opened: URL?
-    public init() {}
-    private let doors: [(String, String, String)] = [
-        ("Equity Uprise", "World, globe and the public feed", "index.html"),
-        ("Hitman’s Halo", "World · Missions · People · Intelligence", "action-globe.html?explore=1&halo=1"),
-        ("Music", "Listen on the web player", "listen.html"),
-        ("PRIM3", "Learning", "prim3.html"),
-        ("Game Hub", "Course mini games", "game-hub.html"),
-        ("Whip", "Mobility", "whip.html"),
-        ("WE Manufacture", "Manufacturing", "we-manufacture.html"),
-        ("McCluster Corp", "About the company", "mccluster-corp.html"),
-        ("Privacy", "How McCluster handles your data", "privacy.html"),
+    let openTab: (String) -> Void
+    @ObservedObject private var nowPlaying = NowPlaying.shared
+    public init(openTab: @escaping (String) -> Void = { _ in }) { self.openTab = openTab }
+    private let doors: [(String, String, String, String)] = [
+        ("Hitman’s Halo", "World · Missions · People · Intelligence", "action-globe.html?explore=1&halo=1", "scope"),
+        ("PRIM3", "Learning", "prim3.html", "graduationcap.fill"),
+        ("Game Hub", "Course mini games", "game-hub.html", "gamecontroller.fill"),
+        ("Whip", "Mobility", "whip.html", "car.fill"),
+        ("WE Manufacture", "Manufacturing", "we-manufacture.html", "hammer.fill"),
+        ("McCluster Corp", "About the company", "mccluster-corp.html", "building.2.fill"),
+        ("Privacy", "How McCluster handles your data", "privacy.html", "hand.raised.fill"),
     ]
     public var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("MCCLUSTER").font(MC.display(44)).foregroundStyle(MC.text)
-                    Text("Equity Uprise. Music, missions and the world, in one place.").font(MC.body(16)).foregroundStyle(MC.muted)
-                }.padding(.top, 8)
-                Text("EXPLORE").font(MC.body(12, weight: .bold)).tracking(1).foregroundStyle(MC.gold)
-                ForEach(doors, id: \.0) { door in
-                    Button { opened = URL(string: door.2, relativeTo: PublicAPI.site)?.absoluteURL } label: {
-                        MCCard {
-                            HStack {
-                                VStack(alignment: .leading, spacing: 3) {
-                                    Text(door.0).font(MC.body(16, weight: .bold)).foregroundStyle(MC.text)
-                                    Text(door.1).font(MC.body(13)).foregroundStyle(MC.muted)
-                                }
-                                Spacer(); Image(systemName: "arrow.up.right").foregroundStyle(MC.gold)
-                            }
-                        }
+            VStack(alignment: .leading, spacing: 18) {
+                MCHero(eyebrow: "Equity Uprise", "McCluster", subtitle: "Music, creators and the world, in one place.").padding(.top, 8)
+                VStack(spacing: 10) {
+                    launch("Listen", "Albums, singles and the player", "play.circle.fill", "music")
+                    launch("World", "Live news heat on the globe", "globe.americas.fill", "world")
+                    launch("Equity Uprise", "Your artists, invites and creator space", "person.2.crop.square.stack.fill", "uprise")
+                }
+                if let track = nowPlaying.track {
+                    Button { nowPlaying.showPlayer = true } label: {
+                        HStack { Image(systemName: "waveform").foregroundStyle(MC.gold); Text("Continue: \(track.title)").font(MC.body(14, weight: .bold)).lineLimit(1); Spacer(); Image(systemName: "chevron.right") }
+                            .padding(14).background(MC.surface2, in: RoundedRectangle(cornerRadius: MC.radius))
                     }.buttonStyle(.plain)
                 }
-                Text("Pages without a native screen yet open the live site.").font(MC.body(11)).foregroundStyle(MC.muted)
+                Text("MORE FROM MCCLUSTER").font(MC.body(12, weight: .bold)).tracking(1).foregroundStyle(MC.gold)
+                ForEach(doors, id: \.0) { door in
+                    Button { opened = URL(string: door.2, relativeTo: PublicAPI.site)?.absoluteURL } label: {
+                        HStack(spacing: 12) {
+                            Image(systemName: door.3).frame(width: 28).foregroundStyle(MC.gold).accessibilityHidden(true)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(door.0).font(MC.body(16, weight: .bold)).foregroundStyle(MC.text)
+                                Text(door.1).font(MC.body(13)).foregroundStyle(MC.muted)
+                            }
+                            Spacer(); Image(systemName: "arrow.up.right").foregroundStyle(MC.muted).accessibilityHidden(true)
+                        }
+                        .padding(14).background(MC.surface, in: RoundedRectangle(cornerRadius: MC.radius, style: .continuous))
+                    }
+                    .buttonStyle(.plain).accessibilityHint("Opens the website")
+                }
+                Text("These open the live website until they have a native screen.").font(MC.body(11)).foregroundStyle(MC.muted)
             }.padding(16)
         }
         .mcPage()
+        .toolbarTitleDisplayMode(.inline)
         .sheet(item: $opened) { SafariSheet(url: $0) }
+    }
+
+    private func launch(_ title: String, _ subtitle: String, _ icon: String, _ tab: String) -> some View {
+        Button { openTab(tab) } label: {
+            HStack(spacing: 14) {
+                Image(systemName: icon).font(.system(size: 28)).foregroundStyle(MC.gold).frame(width: 40).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title.uppercased()).font(MC.display(22)).foregroundStyle(MC.text)
+                    Text(subtitle).font(MC.body(13)).foregroundStyle(MC.muted)
+                }
+                Spacer(); Image(systemName: "chevron.right").foregroundStyle(MC.gold).accessibilityHidden(true)
+            }
+            .padding(16)
+            .background(LinearGradient(colors: [MC.surface2, MC.surface], startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: MC.radius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: MC.radius, style: .continuous).stroke(MC.gold.opacity(0.18)))
+        }
+        .buttonStyle(.plain).accessibilityIdentifier("launch-\(tab)")
     }
 }
 

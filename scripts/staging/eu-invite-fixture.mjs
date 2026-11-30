@@ -32,10 +32,12 @@ export function seed(now = Date.now()) {
     'nova-reign': { org_id: id('org-nova'), slug: 'nova-reign', name: 'Nova Reign', owner: users.nova.id, discoverable: true,
       tagline: 'Late-night soul from the 203.', brand: { accent: '#ff6f61', ink: '#12060a', surface: '#2a1016' },
       public_posts: [{ id: 'np1', title: 'New single “Satellite Heart” out Friday', body: 'Preview the hook and pre-save.' }],
+      published_at: new Date(now - 3 * DAY).toISOString(),
       private_posts: [{ id: 'nv1', title: 'Members: demo of “Satellite Heart” (rough mix)', body: 'Thanks for being here first. Tell me what you hear.' }] },
     'dex-atlas': { org_id: id('org-dex'), slug: 'dex-atlas', name: 'Dex Atlas', owner: users.dex.id, discoverable: false,
       tagline: 'Maps, drums and cold weather.', brand: { accent: '#3fb6ff', ink: '#04101a', surface: '#0d2435' },
       public_posts: [{ id: 'dp1', title: 'Studio diary #4', body: 'Field recordings from Lake Erie.' }],
+      published_at: new Date(now - 3 * DAY).toISOString(),
       private_posts: [{ id: 'dv1', title: 'Members only: unreleased “North Line” stems', body: 'Private to Dex Atlas members.' }] },
   };
   const members = [
@@ -99,6 +101,8 @@ ${inviteBlock}${w.public_posts.map(p => `<div class="card"><b>${html(p.title)}</
       let m;
 
       if (p === '/health') return send(res, 200, { ok: true, service: 'equity-uprise-invite-fixture' });
+      // Test hook: restore the seed (loopback fixture only, used by the UI tests between cases).
+      if (p === '/__fixture/reset' && req.method === 'POST') { db = seed(now()); save(); return send(res, 200, { reset: true }); }
       if (p === '/auth/v1/token' && req.method === 'POST') {
         const input = await body(req);
         const u = Object.values(db.users).find(x => x.email === String(input.email || '').toLowerCase());
@@ -147,10 +151,39 @@ ${inviteBlock}${w.public_posts.map(p => `<div class="card"><b>${html(p.title)}</
         save();
         return send(res, 200, { joined: true, role: role(w.slug, u.id) === 'owner' ? 'owner' : 'member', workspace: publicView(w) });
       }
+      // Creator studio: the owner edits a draft of the branded mini app, previews it, then publishes it.
+      if ((m = p.match(/^\/v1\/eu\/workspaces\/([a-z0-9-]+)\/studio(\/publish)?$/))) {
+        const u = need(), w = db.workspaces[m[1]]; if (!w) return send(res, 404, { error: 'Workspace not found.' });
+        if (role(w.slug, u.id) !== 'owner') return send(res, 403, { error: 'Only the creator can edit this workspace.' });
+        const live = () => ({ name: w.name, tagline: w.tagline, brand: w.brand, discoverable: w.discoverable, announcement: w.public_posts[0] || null });
+        if (!m[2] && req.method === 'GET') return send(res, 200, { draft: w.draft || live(), published: live(), published_at: w.published_at, has_unpublished_changes: Boolean(w.draft) });
+        if (!m[2] && req.method === 'PUT') {
+          const input = await body(req), hexOK = v => typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v), text = (v, n) => typeof v === 'string' && v.trim().length > 0 && v.length <= n;
+          const b = input.brand || {};
+          if (!text(input.name, 60) || (input.tagline != null && typeof input.tagline !== 'string') || String(input.tagline || '').length > 140 || ![b.accent, b.ink, b.surface].every(hexOK))
+            return send(res, 400, { error: 'Check the name (up to 60 characters), tagline (up to 140) and the three colors (#RRGGBB).' });
+          const a = input.announcement;
+          if (a && (!text(a.title, 120) || String(a.body || '').length > 500)) return send(res, 400, { error: 'The announcement needs a title (up to 120 characters).' });
+          w.draft = { name: input.name.trim(), tagline: String(input.tagline || '').trim(), brand: { accent: b.accent, ink: b.ink, surface: b.surface },
+            discoverable: Boolean(input.discoverable), announcement: a ? { id: 'ann', title: a.title.trim(), body: String(a.body || '').trim() } : null };
+          save(); return send(res, 200, { draft: w.draft, has_unpublished_changes: true });
+        }
+        if (m[2] && req.method === 'POST') {
+          if (w.draft) {
+            Object.assign(w, { name: w.draft.name, tagline: w.draft.tagline, brand: w.draft.brand, discoverable: w.draft.discoverable });
+            if (w.draft.announcement) w.public_posts = [w.draft.announcement, ...w.public_posts.filter(x => x.id !== 'ann')].slice(0, 5);
+            delete w.draft;
+          }
+          w.published_at = new Date(now()).toISOString(); save();
+          return send(res, 200, { published: live(), published_at: w.published_at, preview_url: `${publicOrigin}/w/${w.slug}` });
+        }
+        return send(res, 405, { error: 'Method not allowed.' });
+      }
       if (p === '/v1/eu/me/home') {
         const u = need();
         const joined = db.members.filter(x => x.profile_id === u.id && x.role === 'viewer').map(x => publicView(Object.values(db.workspaces).find(w => w.org_id === x.org_id)));
-        return send(res, 200, { saved_artists: (db.saved[u.id] || []).map(s => publicView(db.workspaces[s])), joined, discovery_opt_in: Boolean(db.discovery[u.id]) });
+        const owned = db.members.filter(x => x.profile_id === u.id && x.role === 'owner').map(x => publicView(Object.values(db.workspaces).find(w => w.org_id === x.org_id)));
+        return send(res, 200, { saved_artists: (db.saved[u.id] || []).map(s => publicView(db.workspaces[s])), joined, owned, discovery_opt_in: Boolean(db.discovery[u.id]) });
       }
       if ((m = p.match(/^\/v1\/eu\/me\/saved\/([a-z0-9-]+)$/)) && (req.method === 'PUT' || req.method === 'DELETE')) {
         const u = need(); if (!db.workspaces[m[1]]) return send(res, 404, { error: 'Workspace not found.' });
