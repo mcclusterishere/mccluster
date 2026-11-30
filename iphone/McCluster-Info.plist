@@ -3,4 +3,9 @@
 <plist version="1.0"><dict>
 <!-- Staging owner API listens on loopback only; production APIs are HTTPS. No credentials live in this file. -->
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
+<!-- Equity Uprise invite links (staging build): mcclusterstaging://invite/CODE opens the inviting creator's workspace. -->
+<key>CFBundleURLTypes</key><array><dict>
+<key>CFBundleURLName</key><string>org.mccluster.app.ios.staging.invite</string>
+<key>CFBundleURLSchemes</key><array><string>mcclusterstaging</string></array>
+</dict></array>
 </dict></plist>

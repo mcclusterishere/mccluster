@@ -3,13 +3,15 @@ import McClusterDesign
 import McClusterPublic
 import McClusterOwner
 import McClusterKit
+import McClusterUprise
 
 @main
 struct McClusterApp: App {
     @StateObject private var store = OwnerStore(console: OwnerConsole())
+    @StateObject private var uprise = UpriseStore()
     init() { MC.registerFonts(); MC.applyNavigationAppearance() }
     var body: some Scene {
-        WindowGroup { AppShell(store: store).preferredColorScheme(.dark) }
+        WindowGroup { AppShell(store: store, uprise: uprise).preferredColorScheme(.dark) }
     }
 }
 
@@ -23,21 +25,29 @@ struct LaunchOptions {
     var memberCheck: Bool { arguments.contains("--staging-member-check") }
     var chatMessage: String? { value("--chat-send") }
     var album: String? { value("--open-album") }
+    // Equity Uprise checks. The fixture password comes from the EU_FIXTURE_PASSWORD environment (SIMCTL_CHILD_…), never the build.
+    var upriseURL: URL? { value("--eu-open-url").flatMap(URL.init(string:)) }
+    var upriseSignIn: String? { value("--eu-sign-in") }
+    var upriseWorkspace: String? { value("--eu-open-workspace") }
+    var upriseSave: Bool { arguments.contains("--eu-save") }
+    var upriseJoin: Bool { arguments.contains("--eu-join") }
+    var upriseDiscovery: Bool { arguments.contains("--eu-discovery-on") }
 }
 
-enum AppTab: String { case music, m, world, control }
+enum AppTab: String { case music, m, world, uprise, control }
 
 struct AppShell: View {
     @ObservedObject var store: OwnerStore
     @ObservedObject var console: OwnerConsole
+    @ObservedObject var uprise: UpriseStore
     @ObservedObject private var nowPlaying = NowPlaying.shared
     @State private var tab: AppTab
     @State private var showAccount = false
     @State private var automationNote: String?
     private let launch = LaunchOptions()
 
-    init(store: OwnerStore) {
-        self.store = store; self.console = store.console
+    init(store: OwnerStore, uprise: UpriseStore) {
+        self.store = store; self.console = store.console; self.uprise = uprise
         _tab = State(initialValue: LaunchOptions().tab ?? .m)
     }
 
@@ -46,6 +56,7 @@ struct AppShell: View {
             Tab("Play", systemImage: "play.circle", value: AppTab.music) { stack { MusicView() } }
             Tab("M", systemImage: "m.circle.fill", value: AppTab.m) { stack { MHomeView() } }
             Tab("World", systemImage: "globe.americas", value: AppTab.world) { stack { WorldView() } }
+            Tab("Uprise", systemImage: "person.2.crop.square.stack", value: AppTab.uprise) { UpriseRootView(store: uprise) }
             if console.session != nil {
                 Tab("Control", systemImage: "square.grid.2x2", value: AppTab.control) {
                     stack {
@@ -61,6 +72,7 @@ struct AppShell: View {
         }
         .onChange(of: console.session) { _, session in if session != nil { showAccount = false; if launch.tab == .control { tab = .control } } }
         .task { await automation() }
+        .onOpenURL { url in if uprise.handle(url) { tab = .uprise } }
         .overlay(alignment: .bottom) {
             if let note = automationNote { Text(note).font(MC.body(10)).padding(6).background(.black.opacity(0.7)).foregroundStyle(MC.gold).padding(.bottom, 90).accessibilityIdentifier("automation-note") }
         }
@@ -78,7 +90,24 @@ struct AppShell: View {
         }
     }
 
+    private func upriseAutomation() async {
+        await uprise.bootstrap()
+        if uprise.invite != nil, launch.tab == nil { tab = .uprise }   // an invite kept from a link opens where it left off
+        if let url = launch.upriseURL, uprise.handle(url) { tab = .uprise }
+        if let email = launch.upriseSignIn {
+            let password = ProcessInfo.processInfo.environment["EU_FIXTURE_PASSWORD"] ?? ""
+            try? await Task.sleep(for: .milliseconds(600))   // let the invite load so sign-in can finish joining
+            await uprise.signIn(email: email, password: password)
+        }
+        if launch.upriseJoin { await uprise.accept() }
+        if launch.upriseDiscovery { await uprise.setDiscovery(true) }
+        if let slug = launch.upriseWorkspace { tab = .uprise; uprise.path = [slug] }
+        if launch.upriseSave, let slug = uprise.path.last { await uprise.setSaved(slug, true) }
+        print("MCCLUSTER_AUTOMATION uprise:", uprise.user?.email ?? "signed out", uprise.path, uprise.home?.savedArtists.map(\.slug) ?? [], uprise.error ?? "")
+    }
+
     private func automation() async {
+        await upriseAutomation()
         store.console.loadEnvironment()
         if launch.memberCheck, let environment = console.environment {
             let member = StagingClient(environment: environment)
