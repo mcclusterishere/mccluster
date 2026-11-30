@@ -1,0 +1,73 @@
+# McCluster for iPhone (staging build)
+
+One native SwiftUI app with two areas:
+
+- **Public McCluster experience:** Play (music), M (home and product doors) and World (news), with the
+  site's bottom bar.
+- **Owner area (Control):** chat, devices and models, clusters, jobs and receipts, approvals, projects and
+  settings. It is the separate `McClusterOwner` module so it can become its own app later.
+
+Built against the live site and owner backend at `main` **251dde77**, the revision `api.mccluster.org/v1/health`
+reports as deployed.
+
+- **Credentials:** none are compiled in. The Owner area signs in only to the **isolated staging** Core, whose
+  private state file is placed in the app's own container on the device that runs it.
+- **Permissions:** Core enforces owner permissions on the server. A staging member is refused with 403.
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `McCluster.xcodeproj` | One iPhone app target, minimum iOS 26.1. The `McCluster/` folder is synchronized; local packages below. |
+| `McCluster/McClusterApp.swift` | App shell: bottom bar (Play · M · World · Control), account button top-right, Now Playing in the tab-bar accessory. |
+| `Modules/Sources/McClusterDesign` | Site tokens (ink `#0a0807`, text `#f4efe6`, gold `#e8c877`, surfaces, ruby, 18 pt radius), Anton/Archivo fonts (OFL, from `native/assets/fonts`), cards, pills, honest unavailable state. |
+| `Modules/Sources/McClusterPublic` | World news, music catalog and player, M home and product doors (Safari view for pages without a native screen). |
+| `Modules/Sources/McClusterOwner` | Owner area: `OwnerStore`, sign-in, Ask McCluster, devices, clusters, jobs, command, projects, settings. |
+| `../desktop/macos/Sources/McClusterKit` | Shared Swift client: staging environment, owner sign-in (Keychain), devices, receipts, `OwnerContracts.swift` (threads, messages, turns, device controls, pairs). |
+
+## Build and run (Hitman)
+
+```sh
+export DEVELOPER_DIR=~/Downloads/Xcode-beta.app/Contents/Developer   # matches the iOS 27.3 simulator runtime
+xcodebuild -project iphone/McCluster.xcodeproj -scheme McCluster \
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -derivedDataPath ~/Developer/.mccluster-iphone-app-derived build
+xcrun simctl install booted ~/Developer/.mccluster-iphone-app-derived/Build/Products/Debug-iphonesimulator/McCluster.app
+# Owner area (staging): place the staging state file in the app's container, mode 0600
+install -m 600 "$HOME/Library/Application Support/McCluster Staging/staging-state.json" \
+  "$(xcrun simctl get_app_container booted org.mccluster.app.ios.staging data)/Documents/staging-state.json"
+xcrun simctl launch booted org.mccluster.app.ios.staging
+```
+
+These launch options exist only for automated screenshots. A person uses the buttons.
+- `--tab music|m|world|control`
+- `--staging-sign-in`
+- `--owner-screen chat|devices|clusters|jobs|command|projects|settings`
+- `--open-latest-thread`
+- `--chat-send "<text>"`
+- `--staging-member-check`
+
+## Route-by-route coverage (site at 251dde77 → app)
+
+| Site route / contract | App | Status |
+| --- | --- | --- |
+| Shared bottom bar (Play, M, Globe/World, Control for the owner; account top-right) | Tab bar + account button | Native. Analytics excluded by request. |
+| Installed-app compact music dock | Tab-bar bottom accessory with title, Play/Pause, Next | Native |
+| `listen.html`, `album.html` · `GET /data/albums.json` | Play → album grid → album → track playback (AVPlayer, streams from `mccluster.org/assets/audio`) | Native, live data |
+| World feed (`index.html` / `mnet.html`) · `GET /v1/world/news` | World → news with GDELT attribution, opens articles | Native, live data |
+| Member feed, live rooms, missions · `/v1/mnet/feed`, `/v1/mnet/live/*`, Supabase `action_missions` | World → unavailable card | **Unavailable:** 401 without a member session; the site reads missions through its database client, which the app does not embed. Needs member sign-in or a public missions endpoint. |
+| Product doors (Equity Uprise, Hitman's Halo, PRIM3, Game Hub, Whip, WE Manufacture, Corp, Privacy) | M → doors | Live site in a Safari view |
+| `account.html` / owner sign-in | Account button → Owner sign-in | Staging owner only. Production native sign-in unavailable (needs #821's owner-workspace release and an approved native auth client). |
+| Control › Home › Today | Control → Today card (online, eligible, clusters, Core tools) | Native, staging |
+| Control › Home › Ask McCluster · `ops_ai_threads`, `ops_ai_messages`, `core.ai.turn.submit/get/stop` | Ask McCluster → saved chats → thread (Auto or an eligible device route, Stop) | Native, staging; verified end to end |
+| Devices (#821) · `core.compute.devices.list`, `device.update`, `device.test` | Devices & models → detail (models, heartbeat, role, Pause/Resume, Run test) | Native, staging. Test enabled only for eligible devices; Core also refuses. |
+| Clusters (roles/locality) · `devices.list.clusters`, `core.compute.pairs.list` | Clusters & pairs | Native, staging |
+| Run history / receipts · device tests + `/__staging/receipts/:id` | Jobs & receipts | Native, staging (receipt view verified earlier on the Mac with the same McClusterKit code) |
+| Control › System › Command (approvals, objectives) | Approvals & objectives | **Unavailable here:** the isolated staging gateway allowlist omits `core.resume` and objective tools. |
+| Project / workstream controls (System › Command, Create › Build) | Projects | **Unavailable here:** same staging allowlist. Lists the tools the session can see. |
+| Add device (enrollment) · `core.compute.enrollment.create` | Settings → one-time code for a Mac or PC (shown once; local-only pasteboard, 90 s) | Native, staging |
+| Control › Inbox, Sell, Create (other), System overview/resources | — | Not in this build. Web Control Room. |
+| Control › Analytics | — | Out of scope by request |
+
+The Ask McCluster ZIP handoff was not on this Mac. Chat follows the repo's Ask McCluster design
+(`docs/control-plane/OWNER-AI-WORKSPACE.md`, PR #821): saved threads, durable Core-owned turns, Stop, and device
+routing with receipts.

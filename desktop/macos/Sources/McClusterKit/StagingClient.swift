@@ -141,7 +141,7 @@ public actor StagingClient {
         return value
     }
 
-    private func authorized(_ path: String) throws -> URLRequest {
+    func authorized(_ path: String) throws -> URLRequest {
         guard let owner else { throw McClusterError.refused("Sign in as the owner first.") }
         var request = URLRequest(url: environment.baseURL.appendingPathComponent(path))
         request.setValue(owner.cookie, forHTTPHeaderField: "Cookie")
@@ -153,12 +153,12 @@ public actor StagingClient {
         try JSONDecoder().decode(type, from: try JSONSerialization.data(withJSONObject: value))
     }
 
-    private static func message(_ data: Data) -> String {
+    static func message(_ data: Data) -> String {
         if let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let error = object["error"] as? String { return redactCredentials(error) }
         return "No details."
     }
 
-    private func send(_ request: URLRequest, followRedirects: Bool = true) async throws -> (Data, HTTPURLResponse) {
+    func send(_ request: URLRequest, followRedirects: Bool = true) async throws -> (Data, HTTPURLResponse) {
         guard request.url?.host == "127.0.0.1" else { throw McClusterError.unexpected("The staging owner API must be on this Mac's loopback interface.") }
         let (data, response) = try await session.data(for: request, delegate: followRedirects ? nil : NoRedirects())
         guard let http = response as? HTTPURLResponse else { throw McClusterError.unexpected("Core sent a non-HTTP reply.") }
