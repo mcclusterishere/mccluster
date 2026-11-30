@@ -237,6 +237,44 @@ presented a self-signed certificate that is itself the pinned one; the leaf and 
 tested at the callback level), and the panel's "Core (staging)" option (compiled, not driven or
 screenshotted).
 
+### Staging mode (developer builds only)
+
+`McCluster.exe --staging-origin http://127.0.0.1:<port>` opens the window on that one origin instead of
+`mccluster.org`. It exists to test the signed-in owner chat against the isolated staging server
+(`scripts/owner-workspace-staging.mjs`) without touching production. The rules, in `src/StagingMode.cs`:
+
+- **Not in a release.** The mode is compiled only with `EQUITYNET_STAGING`, which `build-inbox.ps1`
+  defines unless `-Release` is passed (and the SDK project defines outside the Release configuration).
+  A release binary answers the switch with a refusal.
+- **Opt-in per launch.** One switch with one value; anything else on the line, or an origin it does not
+  accept, shows why and exits 2. It never falls through to the production window.
+- **One exact origin.** `http` only for `127.0.0.1` or `[::1]` on a named port of 1024 or higher;
+  `https` only on the default port for a name that carries a test label (`staging`, `stage`, `dev`,
+  `test`, `qa`, `sandbox`, `preview`) and is not under `mccluster.org`, `humanuprise.com` or
+  `supabase.co`. Every navigation, new window and permission request must match scheme, host and port
+  exactly. Production hosts and provider sign-in hosts are blocked in staging, and "Open in browser" is
+  hidden.
+- **No fallback.** If the origin does not answer, the window says so and stays put.
+- **Separate state.** `%LOCALAPPDATA%\EquityNetStaging` holds the staging WebView2 profile, jobs,
+  drafts, keys and log. `%LOCALAPPDATA%\McClusterDesktop` is not opened, so no production cookie or
+  sign-in is present.
+- **Labelled.** The title reads `EquityNet STAGING (<host:port>) - not production`, the toolbar shows
+  the origin, and an amber banner stays on screen.
+
+The owner workspace page installs its desktop bridge on a non-production origin only when it carries
+the staging server's own marker and is served from loopback http.
+
+Verified on Prime (2026-11-30, installed 0.4.2 in a throwaway root, staging on loopback): bad origins
+(production, a privileged port, a path, an extra argument) each refused with exit 2; the staging launch
+used only the `EquityNetStaging` profile (no WebView2 process on the production profile); in the app's
+own window the synthetic owner sent chats through every worker the picker offered, opened a job
+receipt, cancelled a queued job, closed and reopened the app and reopened both conversations from
+history; a navigation to `https://mccluster.org/` from inside the window was blocked and logged; the
+member identity was refused by the page, by Core (403) and by the desktop bridge (`OWNER_REQUIRED`).
+The window was driven through WebView2's loopback debugging port, not by hand, and the native Chat
+window (`PrimeChatForm`) was not clicked through: its transport call (`discover`) was made directly
+and returned both staging workers. Replies were synthetic (fixture workers and a labelled stub).
+
 Verified for 0.4.2 on Prime (2026-11-29, in-box compiler, unsigned developer build): 0.4.2 is current
 main's EquityNet with the owner chat transport, plus the receipt-signature work that had only existed as
 the uncommitted 0.4.1 build installed on this device. `build-inbox.ps1 -Tests -Installer -AllowDirty`:

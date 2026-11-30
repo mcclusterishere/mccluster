@@ -19,12 +19,52 @@ namespace McClusterDesktop
             "humanuprise.com"
         };
 
+        // Production unless this launch chose staging (StagingMode). It is set at most once, before
+        // any window exists, and never cleared: a process is in one environment for its whole life.
+        private static StagingMode staging;
+        internal static StagingMode Staging { get { return staging; } }
+
+        internal static void EnterStaging(StagingMode mode)
+        {
+            if (mode == null) throw new ArgumentNullException("mode");
+            if (staging != null) throw new InvalidOperationException("The environment is chosen once per launch.");
+            staging = mode;
+        }
+
+        // The three pages native controls may open, in the environment this launch runs in.
+        internal static string HomeUrl { get { return staging == null ? Home : staging.Home; } }
+        internal static string OwnerChatUrl { get { return staging == null ? OwnerChat : staging.OwnerChat; } }
+        internal static string OwnerProjectsUrl { get { return staging == null ? OwnerProjects : staging.OwnerProjects; } }
+
         // Native panel actions select a page. All account and turn data stays
         // inside that page's first-party session.
         internal static bool IsPanelDestination(string url)
         {
-            return url == Home || url == OwnerChat || url == OwnerProjects;
+            return url == HomeUrl || url == OwnerChatUrl || url == OwnerProjectsUrl;
         }
+
+        // What a navigation or new-window request is asking for. Production accepts only standard
+        // https targets; staging also has to read its own loopback http origin.
+        internal static Uri WindowTarget(string text)
+        {
+            return staging == null ? HttpsTarget(text) : staging.Target(text);
+        }
+
+        // Whether the window itself may load it. In staging that is the one exact origin and
+        // nothing else: not production, not a provider sign-in page.
+        internal static bool AllowedInWindow(Uri value)
+        {
+            if (value == null) return false;
+            return staging == null ? (IsFirstParty(value) || IsProviderLogin(value)) : staging.Allows(value);
+        }
+
+        internal static bool MayRequestPermissions(Uri value)
+        {
+            return staging == null ? IsFirstParty(value) : staging.Allows(value);
+        }
+
+        // Staging never hands a page to the default browser, where production sessions live.
+        internal static bool MayOfferExternalBrowser { get { return staging == null; } }
 
         internal static Uri HttpsTarget(string text)
         {
@@ -62,6 +102,11 @@ namespace McClusterDesktop
 
         internal static Uri BrowserPage(string current)
         {
+            if (staging != null)
+            {
+                Uri page = staging.Target(current);
+                return new Uri(staging.Allows(page) ? page.GetLeftPart(UriPartial.Path) : staging.Home);
+            }
             Uri value = HttpsTarget(current);
             if (!IsFirstParty(value)) return new Uri(Home);
             return new Uri(value.GetLeftPart(UriPartial.Path));

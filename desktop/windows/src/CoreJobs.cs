@@ -54,6 +54,8 @@ namespace McClusterDesktop
 
         internal static string DefaultPath()
         {
+            // A staging launch reads its Core profile from its own data folder too.
+            if (NavigationPolicy.Staging != null) return Path.Combine(StagingMode.DataRoot(), "staging", "profile.json");
             return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "McClusterDesktop", "staging", "profile.json");
         }
 

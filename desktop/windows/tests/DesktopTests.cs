@@ -69,6 +69,50 @@ internal static class DesktopTests
         Assert(!NavigationPolicy.IsProviderLogin(NavigationPolicy.HttpsTarget("https://accounts.google.com.evil.tld/")), "OAuth spoof blocked");
         Assert(NavigationPolicy.BrowserPage("https://matthew.mccluster.org/auth/?code=not-for-transfer#state").AbsoluteUri == "https://matthew.mccluster.org/auth/", "browser fallback strips query and fragment");
         Assert(NavigationPolicy.BrowserPage("https://foo.tld/auth/?code=not-for-transfer#state").AbsoluteUri == NavigationPolicy.Home, "browser fallback cannot pivot origin");
+        StagingModeChecks();
+    }
+
+    // Staging is opt-in, one exact origin, never production. These checks never enter staging
+    // (that is once per process); they test the parser and the origin match it is built on.
+    private static void StagingModeChecks()
+    {
+        Assert(NavigationPolicy.Staging == null, "a process is in production unless a launch chose staging");
+        Assert(NavigationPolicy.HomeUrl == NavigationPolicy.Home && NavigationPolicy.OwnerChatUrl == NavigationPolicy.OwnerChat && NavigationPolicy.OwnerProjectsUrl == NavigationPolicy.OwnerProjects, "without staging every native destination is the production constant");
+        Assert(!NavigationPolicy.AllowedInWindow(new Uri("http://127.0.0.1:59875/control.html")), "production never loads a loopback page");
+        Assert(NavigationPolicy.WindowTarget("http://127.0.0.1:59875/") == null, "production reads https targets only");
+        Assert(StagingMode.Compiled, "the test build carries staging so it can be tested; a release build does not");
+        string why;
+        StagingMode local = StagingMode.Parse("http://127.0.0.1:59875", out why);
+        Assert(local != null && local.Loopback && local.Origin == "http://127.0.0.1:59875", "loopback staging origin accepted: " + why);
+        Assert(local.Home == "http://127.0.0.1:59875/" && local.OwnerChat == "http://127.0.0.1:59875/control.html#home:ask" && local.OwnerProjects == "http://127.0.0.1:59875/control.html#create:projects", "staging destinations are built from the one origin");
+        Assert(StagingMode.Parse("http://127.0.0.1:59875/", out why) != null && StagingMode.Parse("http://[::1]:59875", out why) != null, "trailing slash and IPv6 loopback accepted");
+        foreach (string url in new[] { "http://127.0.0.1:59875/", "http://127.0.0.1:59875/control.html#home:ask", "http://127.0.0.1:59875/rest/v1/x?y=1" })
+            Assert(local.Allows(local.Target(url)), "the staging origin itself is allowed: " + url);
+        // Exact origin: another port, scheme or host is a different site, however similar.
+        foreach (string url in new[] { "http://127.0.0.1:59876/", "http://127.0.0.1/", "https://127.0.0.1:59875/", "http://localhost:59875/", "http://127.0.0.1.example.net:59875/", "http://[::1]:59875/", "http://127.0.0.2:59875/",
+            "https://mccluster.org/", "https://mccluster.org/control.html#home:ask", "https://matthew.mccluster.org/", "https://api.mccluster.org/", "https://accounts.google.com/o/oauth2/v2/auth", "https://zmnhbrjyhxzhkxmhkexs.supabase.co/auth/v1/authorize", "https://example.com/" })
+            Assert(!local.Allows(local.Target(url)), "in staging everything but the exact origin is blocked, production included: " + url);
+        Assert(local.Target("http://user@127.0.0.1:59875/") == null && local.Target("javascript:alert(1)") == null && local.Target("file:///c:/windows/") == null && local.Target("http://127.0.0.1:59875/\\x") == null && local.Target(null) == null, "credentials, other schemes and malformed text are not targets");
+        // Not an origin, or not somewhere staging may point.
+        foreach (string text in new[] { null, "", "127.0.0.1:59875", "http://127.0.0.1", "http://127.0.0.1:80", "http://127.0.0.1:443", "http://127.0.0.1:59875/control.html", "http://127.0.0.1:59875/?next=https://mccluster.org", "http://127.0.0.1:59875/#x",
+            "http://user:pw@127.0.0.1:59875", "http://localhost:59875", "http://192.168.1.20:59875", "http://10.0.0.5:59875", "http://example.test:59875", "http://staging.example.test", "ftp://127.0.0.1:59875", "file:///c:/x", "javascript:alert(1)",
+            "https://mccluster.org", "https://staging.mccluster.org", "https://dev.matthew.mccluster.org", "https://staging.humanuprise.com", "https://test.zmnhbrjyhxzhkxmhkexs.supabase.co", "https://example.com", "https://notstaging.example.test", "https://staging.example.test:8443", "https://staging.example.test/path", "https://127.0.0.1", "http://127.0.0.1:59875 https://mccluster.org", "http://127.0.0.1:59875\\@mccluster.org" })
+        {
+            StagingMode refused = StagingMode.Parse(text, out why);
+            Assert(refused == null && !string.IsNullOrEmpty(why), "refused as a staging origin, with a reason: " + text);
+        }
+        StagingMode hosted = StagingMode.Parse("https://staging.example.test", out why);
+        Assert(hosted != null && !hosted.Loopback && hosted.Origin == "https://staging.example.test", "a hosted https origin with a test label and no production domain is accepted: " + why);
+        Assert(hosted.Allows(hosted.Target("https://staging.example.test/control.html")) && !hosted.Allows(hosted.Target("https://staging.example.test.evil.net/")) && !hosted.Allows(hosted.Target("http://staging.example.test/")) && !hosted.Allows(hosted.Target("https://staging.example.test:8443/")) && !hosted.Allows(hosted.Target("https://mccluster.org/")), "hosted staging is the same exact-origin rule");
+        Assert(StagingMode.IsProductionHost("mccluster.org") && StagingMode.IsProductionHost("anything.MCCLUSTER.org.") && StagingMode.IsProductionHost("humanuprise.com") && !StagingMode.IsProductionHost("mccluster.org.example.test") && !StagingMode.IsProductionHost("127.0.0.1"), "production is a domain-suffix rule");
+        string stagingRoot = StagingMode.DataRoot();
+        string productionRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "McClusterDesktop");
+        Assert(stagingRoot.EndsWith("\\EquityNetStaging", StringComparison.Ordinal) && !stagingRoot.StartsWith(productionRoot, StringComparison.OrdinalIgnoreCase), "staging data lives outside the production McClusterDesktop folder");
+        string program = File.ReadAllText(FindSource("Program.cs"));
+        Assert(program.Contains("args[0] == StagingMode.Switch") && program.Contains("args.Length == 2") && program.Contains("return 2;"), "staging is one switch with one value, and a bad value ends the launch");
+        Assert(program.Contains("NavigationPolicy.AllowedInWindow(dest)") && !program.Contains("NavigationPolicy.IsFirstParty(dest) || NavigationPolicy.IsProviderLogin(dest))) return;"), "the window asks the policy for the environment's rule, not the production rule directly");
+        string jobs = File.ReadAllText(FindSource("LocalJobs.cs"));
+        Assert(jobs.Contains("if (NavigationPolicy.Staging != null) return new JobStore(StagingMode.DataRoot());"), "a staging launch opens the staging store, never the production one");
     }
 
     private static void JobStoreChecks()

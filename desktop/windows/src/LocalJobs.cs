@@ -129,6 +129,9 @@ namespace McClusterDesktop
 
         public static JobStore Default()
         {
+            // A staging launch keeps its jobs, drafts, keys, log and WebView2 profile in its own
+            // folder and never opens the production one.
+            if (NavigationPolicy.Staging != null) return new JobStore(StagingMode.DataRoot());
             return new JobStore(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "McClusterDesktop"));
         }
 

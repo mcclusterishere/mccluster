@@ -41,7 +41,11 @@ namespace McClusterDesktop
             string call = begin
                 ? "api.begin('" + requestId + "','" + operation + "',JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('" + payload + "'),function(c){return c.charCodeAt(0)}))))"
                 : "api.take('" + requestId + "')";
-            return "(function(){try{if(window!==window.top||location.href!=='https://mccluster.org/control.html#home:ask')return {status:'error',code:'CHANGED'};" +
+            // The room is a fixed string: the production constant, or the staging origin StagingMode
+            // validated character by character. No quote or backslash can be in it.
+            string room = NavigationPolicy.OwnerChatUrl;
+            if (room.IndexOf('\'') >= 0 || room.IndexOf('\\') >= 0) throw Unavailable();
+            return "(function(){try{if(window!==window.top||location.href!=='" + room + "')return {status:'error',code:'CHANGED'};" +
                 "var api=window.McClusterOwnerChatV1;if(!api||typeof api.begin!=='function'||typeof api.take!=='function')return {status:'error',code:'UNSUPPORTED'};" +
                 "return " + call + ";}catch(e){return {status:'error',code:'UNAVAILABLE'};}})()";
         }
@@ -49,7 +53,7 @@ namespace McClusterDesktop
         public async Task<Dictionary<string, object>> RequestAsync(OwnerChatOperation operation, Dictionary<string, object> arguments)
         {
             CoreWebView2 engine = view.IsDisposed ? null : view.CoreWebView2;
-            if (engine == null || engine.Source != NavigationPolicy.OwnerChat || engine.Settings.AreHostObjectsAllowed || engine.Settings.IsWebMessageEnabled) throw Unavailable();
+            if (engine == null || engine.Source != NavigationPolicy.OwnerChatUrl || engine.Settings.AreHostObjectsAllowed || engine.Settings.IsWebMessageEnabled) throw Unavailable();
             string name;
             switch (operation)
             {
@@ -72,7 +76,7 @@ namespace McClusterDesktop
                 var timer = Stopwatch.StartNew();
                 while (timer.ElapsedMilliseconds < 35000)
                 {
-                    if (changed || view.IsDisposed || engine != view.CoreWebView2 || engine.Source != NavigationPolicy.OwnerChat) throw Unavailable();
+                    if (changed || view.IsDisposed || engine != view.CoreWebView2 || engine.Source != NavigationPolicy.OwnerChatUrl) throw Unavailable();
                     string text;
                     try
                     {
@@ -82,7 +86,7 @@ namespace McClusterDesktop
                     }
                     catch (TimeoutException) { throw new InvalidOperationException("The owner workspace has not confirmed the operation. Reconnect to check the same turn."); }
                     catch (Exception) { throw Unavailable(); }
-                    if (changed || view.IsDisposed || engine.Source != NavigationPolicy.OwnerChat || text == null || text.Length > 1000000) throw Unavailable();
+                    if (changed || view.IsDisposed || engine.Source != NavigationPolicy.OwnerChatUrl || text == null || text.Length > 1000000) throw Unavailable();
                     Dictionary<string, object> envelope;
                     try { envelope = Json.Obj(Json.Parse(text)); } catch (Exception) { throw Unavailable(); }
                     string status = Json.Get(envelope, "status") as string;

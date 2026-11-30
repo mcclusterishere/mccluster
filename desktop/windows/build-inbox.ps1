@@ -98,6 +98,9 @@ $exe = Join-Path $OutDir 'McCluster.exe'
 # The in-box compiler predates /deterministic; the SDK project keeps <Deterministic>true</Deterministic>.
 $cscArgs = @('/nologo','/noconfig','/nostdlib+','/warnaserror+','/optimize+','/target:winexe','/platform:x64','/langversion:5',
   "/win32manifest:$(Join-Path $src 'app.manifest')", "/out:$exe") + $refs + @("/r:$wvCore","/r:$wvForms") + $sources
+# Staging mode (src\StagingMode.cs) exists only in developer builds. A -Release build is compiled
+# without the symbol, so the shipped binary opens mccluster.org and refuses --staging-origin.
+if (-not $Release) { $cscArgs = @('/define:EQUITYNET_STAGING') + $cscArgs }
 Write-Host "csc $(Split-Path $csc -Leaf) $((Get-Item $csc).VersionInfo.FileVersion) -> $exe"
 & $csc @cscArgs
 if ($LASTEXITCODE -ne 0) { throw "csc failed with exit $LASTEXITCODE" }
@@ -117,10 +120,15 @@ if ($Tests -or $Installer) {
   $testOut = Join-Path $dist 'tests'
   New-Item -ItemType Directory -Force $testOut | Out-Null
   $testExe = Join-Path $testOut 'McClusterTests.exe'
-  $testSources = @('NavigationPolicy.cs','Json.cs','Ed25519.cs','LocalJobs.cs','DeviceInventory.cs','LocalRuntime.cs','Proof.cs','ExoProbe.cs','Contribution.cs','CoreJobs.cs','PanelRuns.cs','OwnerChatTransport.cs') | ForEach-Object { Join-Path $src $_ }
+  $testSources = @('NavigationPolicy.cs','StagingMode.cs','Json.cs','Ed25519.cs','LocalJobs.cs','DeviceInventory.cs','LocalRuntime.cs','Proof.cs','ExoProbe.cs','Contribution.cs','CoreJobs.cs','PanelRuns.cs','OwnerChatTransport.cs') | ForEach-Object { Join-Path $src $_ }
   $testSources += $fighterRuntime
   $testSources += (Get-ChildItem (Join-Path $here 'tests\*.cs') | ForEach-Object { $_.FullName })
-  $testArgs = @('/nologo','/noconfig','/nostdlib+','/warnaserror+','/target:exe','/platform:x64','/langversion:5',"/out:$testExe") + $refs + $testSources
+  $testArgs = @('/define:EQUITYNET_STAGING','/nologo','/noconfig','/nostdlib+','/warnaserror+','/target:exe','/platform:x64','/langversion:5',"/out:$testExe") + $refs + $testSources
+  # The release shape of the same source must compile too: with the symbol absent, staging is gone.
+  $releaseShape = Join-Path $testOut 'ReleaseShape.dll'
+  & $csc @(@('/nologo','/noconfig','/nostdlib+','/warnaserror+','/target:library','/platform:x64','/langversion:5',"/out:$releaseShape") + $refs + @((Join-Path $src 'StagingMode.cs')))
+  if ($LASTEXITCODE -ne 0) { throw "StagingMode.cs does not compile without EQUITYNET_STAGING (the release shape)" }
+  Remove-Item $releaseShape -Force -ErrorAction SilentlyContinue
   & $csc @testArgs
   if ($LASTEXITCODE -ne 0) { throw "test build failed with exit $LASTEXITCODE" }
   & $testExe

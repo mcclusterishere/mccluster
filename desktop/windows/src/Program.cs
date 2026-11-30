@@ -20,7 +20,20 @@ namespace McClusterDesktop
         {
             // Headless modes write files and exit; they exist so a build can be verified
             // without driving the window. The window is the product.
-            if (args.Length > 0 && args[0].StartsWith("--", StringComparison.Ordinal))
+            // Staging is chosen here or not at all: one switch, one origin, nothing else on the line.
+            // Any problem ends the launch. It never falls through to the production window.
+            if (args.Length > 0 && args[0] == StagingMode.Switch)
+            {
+                string problem = args.Length == 2 ? null : "Use exactly: McCluster.exe " + StagingMode.Switch + " <origin>";
+                StagingMode mode = problem == null ? StagingMode.Parse(args[1], out problem) : null;
+                if (mode == null)
+                {
+                    MessageBox.Show(problem + "\n\nEquityNet did not start.", "EquityNet staging", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return 2;
+                }
+                NavigationPolicy.EnterStaging(mode);
+            }
+            else if (args.Length > 0 && args[0].StartsWith("--", StringComparison.Ordinal))
                 return Headless.Run(args);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
@@ -259,7 +272,7 @@ namespace McClusterDesktop
         private readonly JobStore store;
         private readonly StatusPanel panel;
         private bool noticePending;
-        private string startupPage = NavigationPolicy.Home;
+        private string startupPage = NavigationPolicy.HomeUrl;
         private bool webViewUnavailable;
         private bool navigationReady;
 
@@ -284,18 +297,37 @@ namespace McClusterDesktop
             Controls.Add(view);
             Controls.Add(panel);
             Controls.Add(bar);
+            StagingMode staging = NavigationPolicy.Staging;
+            if (staging != null)
+            {
+                // Said three ways so it cannot be mistaken for the real thing: the title, the
+                // origin in the toolbar and a banner that stays on screen.
+                Text = "EquityNet STAGING (" + staging.Label + ") - not production";
+                origin.Text = "  STAGING " + staging.Label;
+                origin.ForeColor = Color.FromArgb(150, 70, 0);
+                var banner = new Label();
+                banner.Dock = DockStyle.Top;
+                banner.Height = 26;
+                banner.TextAlign = ContentAlignment.MiddleCenter;
+                banner.BackColor = Color.FromArgb(217, 164, 65);
+                banner.ForeColor = Color.Black;
+                banner.Font = new Font(Font, FontStyle.Bold);
+                banner.Text = "STAGING: " + staging.Origin + " only. Test accounts and test data. Separate profile and jobs in %LOCALAPPDATA%\\" + StagingMode.DataFolderName + ".";
+                Controls.Add(banner);
+                browser.Visible = false;
+            }
             back.Click += delegate { if (view.CanGoBack) view.GoBack(); };
             forward.Click += delegate { if (view.CanGoForward) view.GoForward(); };
             reload.Click += delegate { if (view.CoreWebView2 != null) view.Reload(); else Close(); };
-            home.Click += delegate { Navigate(NavigationPolicy.Home); };
+            home.Click += delegate { Navigate(NavigationPolicy.HomeUrl); };
             browser.Click += delegate { OpenBrowser(NavigationPolicy.BrowserPage(view.Source == null ? null : view.Source.AbsoluteUri)); };
             compute.CheckedChanged += delegate { panel.Visible = compute.Checked; };
             chat.Click += delegate
             {
                 if (chatWindow != null && !chatWindow.IsDisposed) { chatWindow.Show(); chatWindow.Activate(); return; }
                 chatWindow = new PrimeChatForm(store,
-                    delegate { compute.Checked = false; Navigate(NavigationPolicy.OwnerChat); },
-                    delegate { compute.Checked = false; Navigate(NavigationPolicy.OwnerProjects); },
+                    delegate { compute.Checked = false; Navigate(NavigationPolicy.OwnerChatUrl); },
+                    delegate { compute.Checked = false; Navigate(NavigationPolicy.OwnerProjectsUrl); },
                     new OwnerChatTransport(view));
                 chatWindow.Show(this);
             };
@@ -341,34 +373,38 @@ namespace McClusterDesktop
                 view.AllowExternalDrop = false;
                 engine.NavigationStarting += delegate(object s, CoreWebView2NavigationStartingEventArgs evt)
                 {
-                    Uri dest = NavigationPolicy.HttpsTarget(evt.Uri);
+                    Uri dest = NavigationPolicy.WindowTarget(evt.Uri);
                     // Provider login stays in this window so the site session sticks. Host objects stay off.
-                    if (dest != null && (NavigationPolicy.IsFirstParty(dest) || NavigationPolicy.IsProviderLogin(dest))) return;
+                    // In staging the only destination is the one staging origin.
+                    if (NavigationPolicy.AllowedInWindow(dest)) return;
                     evt.Cancel = true;
                     store.Log("navigation_blocked", "host", dest == null ? "(invalid)" : dest.IdnHost);
-                    if (dest != null && evt.IsUserInitiated)
+                    if (dest != null && evt.IsUserInitiated && NavigationPolicy.MayOfferExternalBrowser)
                         AskAboutExternal(dest);
                 };
                 engine.NewWindowRequested += delegate(object s, CoreWebView2NewWindowRequestedEventArgs evt)
                 {
                     evt.Handled = true;
-                    Uri dest = NavigationPolicy.HttpsTarget(evt.Uri);
+                    Uri dest = NavigationPolicy.WindowTarget(evt.Uri);
                     if (dest == null || !evt.IsUserInitiated) return;
-                    if (NavigationPolicy.IsFirstParty(dest) || NavigationPolicy.IsProviderLogin(dest))
+                    if (NavigationPolicy.AllowedInWindow(dest))
                         BeginInvoke((Action)delegate { if (!IsDisposed) engine.Navigate(dest.AbsoluteUri); });
-                    else
+                    else if (NavigationPolicy.MayOfferExternalBrowser)
                         AskAboutExternal(dest);
                 };
                 engine.PermissionRequested += delegate(object s, CoreWebView2PermissionRequestedEventArgs evt)
                 {
-                    if (!NavigationPolicy.IsFirstParty(NavigationPolicy.HttpsTarget(evt.Uri)))
+                    if (!NavigationPolicy.MayRequestPermissions(NavigationPolicy.WindowTarget(evt.Uri)))
                         evt.State = CoreWebView2PermissionState.Deny;
                 };
                 engine.SourceChanged += delegate
                 {
                     Uri dest = view.Source;
-                    bool showHost = dest != null && (NavigationPolicy.IsFirstParty(dest) || NavigationPolicy.IsProviderLogin(dest));
-                    origin.Text = "  " + (showHost ? dest.IdnHost : "mccluster.org");
+                    if (NavigationPolicy.Staging == null)
+                    {
+                        bool showHost = dest != null && (NavigationPolicy.IsFirstParty(dest) || NavigationPolicy.IsProviderLogin(dest));
+                        origin.Text = "  " + (showHost ? dest.IdnHost : "mccluster.org");
+                    }
                     SetNavigationButtons();
                 };
                 engine.HistoryChanged += delegate { SetNavigationButtons(); };
@@ -378,7 +414,9 @@ namespace McClusterDesktop
                     Uri current = view.Source;
                     store.Log("navigation_completed", new Dictionary<string, object> { { "ok", evt.IsSuccess }, { "status", evt.WebErrorStatus.ToString() }, { "host", current == null ? null : current.IdnHost }, { "path", current == null ? null : current.AbsolutePath } });
                     if (!evt.IsSuccess && evt.WebErrorStatus != CoreWebView2WebErrorStatus.OperationCanceled)
-                        ShowNotice("Could not load the site (" + evt.WebErrorStatus + "). The Compute panel shows what still runs on this device.");
+                        ShowNotice(NavigationPolicy.Staging == null
+                            ? "Could not load the site (" + evt.WebErrorStatus + "). The Compute panel shows what still runs on this device."
+                            : "The staging origin " + NavigationPolicy.Staging.Origin + " did not answer (" + evt.WebErrorStatus + "). Nothing else was opened: staging never falls back to production. Start the staging server, then Reload.");
                 };
                 navigationReady = true;
                 engine.Navigate(startupPage);

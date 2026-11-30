@@ -21,6 +21,11 @@
          (build-inbox.ps1) and this SDK project build the same files. -->
     <LangVersion>5</LangVersion>
   </PropertyGroup>
+  <!-- Staging mode (StagingMode.cs) is compiled into developer builds only. Release has no symbol,
+       so the shipped binary opens mccluster.org and refuses the staging switch (as build-inbox.ps1 -Release). -->
+  <PropertyGroup Condition="'$(Configuration)' != 'Release'">
+    <DefineConstants>$(DefineConstants);EQUITYNET_STAGING</DefineConstants>
+  </PropertyGroup>
   <ItemGroup>
     <Compile Include="..\..\..\packages\equity-fighter\windows\LocalConversation.cs" Link="EquityFighter\LocalConversation.cs" />
     <Compile Include="..\..\..\packages\equity-fighter\windows\PrimeChat*.cs" Link="EquityFighter\%(Filename)%(Extension)" />

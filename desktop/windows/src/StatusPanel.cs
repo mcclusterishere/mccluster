@@ -191,7 +191,7 @@ namespace McClusterDesktop
             runButton.Click += async delegate { await RunSelected(); };
             openChatButton.Text = "Open Ask McCluster (site)";
             openChatButton.AutoSize = true;
-            openChatButton.Click += delegate { navigate(NavigationPolicy.OwnerChat); };
+            openChatButton.Click += delegate { navigate(NavigationPolicy.OwnerChatUrl); };
             refreshButton.Text = "Refresh";
             refreshButton.AutoSize = true;
             refreshButton.Click += async delegate { await Probe(); };
@@ -683,7 +683,7 @@ namespace McClusterDesktop
                 // owner's authenticated site session (core.ai.turn.submit). The native
                 // shell deliberately has no token bridge, so it opens that surface.
                 store.Log("owner_workspace_open_requested", "target", targetRemote.Checked ? JobTarget.RemoteWorker : JobTarget.VerifiedGroup);
-                navigate(NavigationPolicy.OwnerChat);
+                navigate(NavigationPolicy.OwnerChatUrl);
                 MessageBox.Show(this, "Sign in to the owner workspace, choose an available target, and send your message there. Your draft stays in the Compute panel.", "Open owner workspace", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
