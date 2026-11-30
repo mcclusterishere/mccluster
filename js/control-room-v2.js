@@ -5504,12 +5504,20 @@
     }
   });
 
+  /* The native desktop bridge exists on one origin. That is production, except on the isolated
+     staging page: that page carries the marker the staging server renders into it (production
+     control.html has none), and only a loopback http origin is accepted, so the bridge can be
+     exercised by a staging build of the desktop app without touching production. */
+  var ownerDesktopOrigin = "https://mccluster.org";
+  var ownerStagingMarker = document.querySelector && document.querySelector('meta[name="mccluster-staging"]');
+  if (ownerStagingMarker && ownerStagingMarker.content === "owner-ai-isolated-runtime" && location.protocol === "http:" && /^(127\.0\.0\.1|\[::1\])$/.test(location.hostname) && location.port) ownerDesktopOrigin = location.origin;
+  var ownerDesktopRoom = ownerDesktopOrigin + "/control.html#home:ask";
   var ownerDesktop = null;
-  if (window.CR.ownerDesktop && location.origin === "https://mccluster.org" && location.pathname === "/control.html") {
+  if (window.CR.ownerDesktop && location.origin === ownerDesktopOrigin && location.pathname === "/control.html") {
     ownerDesktop = window.CR.ownerDesktop.install({
       uuid: newAiTurnId,
       access: function () {
-        if (location.href !== "https://mccluster.org/control.html#home:ask" || window.top !== window ||
+        if (location.href !== ownerDesktopRoom || window.top !== window ||
             state.surface !== "ai" || authority.reloading || authority.spent || !aiBrowserOwner(state) ||
             !state.workspace.enabled || state.workspace.org_id !== state.org.id || !state.sources.workspace?.ok ||
             !authority.principal || authority.principal === "opaque" || storedPrincipal() !== authority.principal) return null;

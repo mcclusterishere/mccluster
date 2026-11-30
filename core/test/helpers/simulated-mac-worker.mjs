@@ -56,7 +56,13 @@ function identityFor(stateDir) {
   noSymlinks(filename);
   if (fs.existsSync(filename)) {
     const stat = fs.lstatSync(filename);
-    if (!stat.isFile() || stat.size > 16384 || (stat.mode & 0o077) !== 0 || (process.getuid && stat.uid !== process.getuid())) throw fail('FIXTURE_IDENTITY_PERMISSIONS', 'The saved identity must be a private regular file belonging to this account.');
+    // Windows has no POSIX mode bits: Node reports 0o666 for every writable file there, so the
+    // group/other test below cannot be evaluated and made this fixture exit right after enrolling
+    // (it then sat in the device list, offline, with jobs queued behind it). The assertion is
+    // unchanged wherever mode bits exist; on Windows the private per-run temp directory is the
+    // boundary, as it is for the uid test that process.getuid already scopes to POSIX.
+    const openToOthers = process.platform !== 'win32' && (stat.mode & 0o077) !== 0;
+    if (!stat.isFile() || stat.size > 16384 || openToOthers || (process.getuid && stat.uid !== process.getuid())) throw fail('FIXTURE_IDENTITY_PERMISSIONS', 'The saved identity must be a private regular file belonging to this account.');
     try {
       const identity = JSON.parse(fs.readFileSync(filename, 'utf8'));
       const privateKey = createPrivateKey(identity.privateKeyPem);

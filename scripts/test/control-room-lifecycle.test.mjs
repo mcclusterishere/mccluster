@@ -16,7 +16,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = process.env.AUTH_TEST_SOURCE_ROOT || fileURLToPath(new URL('../../', import.meta.url));
-const control = readFileSync(join(ROOT, 'js/control-room-v2.js'), 'utf8');
+/* Line endings are normalised: a Windows checkout with core.autocrlf has CRLF in the working
+   tree, and the '\n  }\n' search below then runs to the end of the file. */
+const control = readFileSync(join(ROOT, 'js/control-room-v2.js'), 'utf8').replace(/\r\n/g, '\n');
 const start = control.indexOf('  /* CONTROL AUTHORITY GENERATION');
 const block = control.slice(start >= 0 ? start : control.indexOf('  function load(force)'), control.indexOf('  function boot()', control.indexOf('  function load(force)')));
 /* The page's own initial `state` literal, so the harness starts where the page does. */
@@ -51,6 +53,8 @@ function harness({ principal = 'owner-a' } = {}) {
     preferredOrgId: () => storage.get('mcc.control.org') || null,
     /* The shell helpers the block calls; the page defines them outside it. */
     STATE_TEMPLATE: JSON.stringify(freshState()), leadSearchTimer: null, transcriptInflight: {},
+    /* The desktop bridge handle the page declares after this block; absent outside the desktop room. */
+    ownerDesktop: null,
     stopAiVoiceListening() {}, stopAiVoiceSpeech() {}, closeInspector() {}, closeMore() {}, note() {}
   };
   vm.createContext(c); vm.runInContext(block, c);
