@@ -624,19 +624,3 @@ body.cr.has-appbar .cr-more__box{padding-bottom:calc(var(--appbar-h,64px) + 2.2r
   .cr-ai-browser figure img{max-width:640px}
   .cr-ai-attach__hint{flex-basis:auto}
 }
-
-@media (max-width:599px){
-  .cr-ai-workspace__head h1{font-size:22px;margin:2px 0}
-  .cr-ai-chat{gap:8px}
-  .cr-ai-chat__sidebar>summary{min-height:42px;padding:11px 12px}
-  .cr-ai-chat__head{padding:4px 10px}
-  .cr-ai-chat__head p{display:none}
-  .cr-ai-chat__messages{padding:10px}
-  .cr-ai-chat__composer{padding:8px}
-  .cr-ai-chat__hint{display:none}
-  .cr-ai-routing{gap:4px;margin-bottom:4px}
-  .cr-ai-chat__composerbox{gap:4px}
-  .cr-ai-composer__actions{padding-inline-end:40px}
-  .cr-ai-mode-note{margin-bottom:4px}
-  .cr-ai-chat__composer textarea{min-height:46px;padding:8px 10px}
-}

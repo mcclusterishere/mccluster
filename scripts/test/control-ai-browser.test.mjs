@@ -31,9 +31,9 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-const ROOT = new URL("../../", import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const control = readFileSync(join(ROOT, "js/control-room-v2.js"), "utf8");
 const css = readFileSync(join(ROOT, "css/control-room-v2.css"), "utf8");
 const START = "  /* AI ATTACHMENTS, VISION AND BROWSER TURNS";

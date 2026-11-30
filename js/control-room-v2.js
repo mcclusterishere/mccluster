@@ -50,6 +50,8 @@
     aiRuns: {},
     aiDrafts: {},
     aiHistorySearch: "",
+    aiHistoryHits: {},
+    aiHistorySearchError: false,
     aiHistoryOpen: false,
     aiToolsOpen: false,
     aiPanel: "chat",
@@ -1845,6 +1847,80 @@
     }).join("") : '<div class="cr-ai-blank"><h3>Your work will appear here</h3><p>Each accepted message is saved with its durable run. Returning to a conversation reconnects to its progress.</p></div>') + '</section>';
   }
 
+  /* One Core job, drawn the same way while it runs and after it is saved. `facts` is
+     [label, value, isId]; empty values are left out rather than shown as blanks. */
+  function aiJobCardHtml(status, facts, inner, showSteps) {
+    var ae = OWNER_AI.esc, key = String(status || "queued").toLowerCase();
+    var word = key === "canceled" ? "Stopped" : key === "leased" ? "Worker reserved" : key === "submitting" ? "Saving" : titleCase(key);
+    var order = ["submitting", "queued", "leased", "running"], at = order.indexOf(key);
+    var steps = showSteps && at >= 0 ? '<ol class="cr-ai-job__steps" aria-label="Job progress">' + [["Saved", 0], ["Queued", 1], ["Worker", 2], ["Running", 3]].map(function (step) {
+      return '<li class="' + (step[1] < at ? 'is-done' : step[1] === at ? 'is-now' : '') + '"' + (step[1] === at ? ' aria-current="step"' : '') + '>' + step[0] + '</li>';
+    }).join("") + '</ol>' : '';
+    var rows = facts.filter(function (fact) { return fact[1]; }).map(function (fact) {
+      return '<div><dt>' + ae(fact[0]) + '</dt><dd>' + (fact[2] ? '<code>' + ae(fact[1]) + '</code>' : ae(fact[1])) + '</dd></div>';
+    }).join("");
+    return '<section class="cr-ai-job" data-status="' + ae(key) + '" aria-label="Core job"><div class="cr-ai-job__head"><span class="cr-ai-job__title">Core job</span><span class="cr-ai-job__status">' + ae(word) + '</span></div>' + steps + (rows ? '<dl class="cr-ai-job__facts">' + rows + '</dl>' : '') + (inner || '') + '</section>';
+  }
+
+  /* History search. Typing filters what is already loaded at once; the saved messages are then
+     searched on the server (owner-scoped by RLS) so a conversation that was never opened in this
+     session is still found. Results are applied in place, so the field keeps its focus. */
+  var aiHistorySearchTimer = 0, aiHistorySearchSeq = 0;
+  function aiHistorySnippet(content, query) {
+    var text = String(content || "").replace(/\s+/g, " "), at = text.toLowerCase().indexOf(query);
+    if (at < 0) return text.slice(0, 90);
+    var from = Math.max(0, at - 30);
+    return (from ? "…" : "") + text.slice(from, at + query.length + 50) + (at + query.length + 50 < text.length ? "…" : "");
+  }
+  function applyAiHistoryFilter() {
+    var query = String(state.aiHistorySearch || "").trim().toLowerCase(), shown = 0, total = 0;
+    document.querySelectorAll("[data-ai-history-search]").forEach(function (item) {
+      var id = item.getAttribute("data-id"), hit = query && state.aiHistoryHits[id];
+      var local = !query || item.getAttribute("data-ai-history-search").indexOf(query) >= 0;
+      item.hidden = !(local || hit); total += 1; if (!item.hidden) shown += 1;
+      var line = item.querySelector(".cr-ai-thread__hit");
+      if (line) { line.hidden = !hit; line.textContent = hit ? hit : ""; }
+    });
+    var none = $("crAiHistoryNone");
+    if (none) {
+      none.hidden = !query || shown > 0 || !total;
+      none.textContent = state.pending.aiHistorySearch ? "Searching saved messages…" : state.aiHistorySearchError ? "Saved messages could not be searched. Loaded conversations were checked." : "No conversation matches “" + state.aiHistorySearch.trim() + "”.";
+    }
+  }
+  function searchAiHistory() {
+    var query = String(state.aiHistorySearch || "").trim().toLowerCase(), seq = ++aiHistorySearchSeq;
+    state.aiHistoryHits = {}; state.aiHistorySearchError = false; delete state.pending.aiHistorySearch;
+    clearTimeout(aiHistorySearchTimer);
+    applyAiHistoryFilter();
+    if (query.length < 2 || !aiBrowserOwner(state)) return;
+    state.pending.aiHistorySearch = true; applyAiHistoryFilter();
+    aiHistorySearchTimer = setTimeout(function () {
+      var term = query.replace(/[*%_\\(),]/g, " ").replace(/\s+/g, " ").trim();
+      if (!term) { delete state.pending.aiHistorySearch; applyAiHistoryFilter(); return; }
+      supa("ops_ai_messages?select=thread_id,content,created_at&content=ilike." + encodeURIComponent("*" + term + "*") + "&order=created_at.desc&limit=60").then(function (rows) {
+        if (seq !== aiHistorySearchSeq) return;
+        var missing = [];
+        (Array.isArray(rows) ? rows : []).forEach(function (row) {
+          if (!row || !row.thread_id || state.aiHistoryHits[row.thread_id]) return;
+          state.aiHistoryHits[row.thread_id] = aiHistorySnippet(row.content, term);
+          if (!aiThreadById(row.thread_id)) missing.push(row.thread_id);
+        });
+        if (!missing.length) return;
+        return supa("ops_ai_threads?select=*&id=in.(" + missing.map(encodeURIComponent).join(",") + ")&status=eq.active").then(function (threads) {
+          if (seq !== aiHistorySearchSeq) return;
+          (Array.isArray(threads) ? threads : []).forEach(function (thread) { if (!aiThreadById(thread.id)) state.aiThreads.push(thread); });
+          delete state.pending.aiHistorySearch;
+          render();
+          var field = $("crAiHistorySearch");
+          if (field) { field.focus(); try { field.setSelectionRange(field.value.length, field.value.length); } catch (e) {} }
+        });
+      }).catch(function () { if (seq === aiHistorySearchSeq) state.aiHistorySearchError = true; }).then(function () {
+        if (seq !== aiHistorySearchSeq) return;
+        delete state.pending.aiHistorySearch; applyAiHistoryFilter();
+      });
+    }, 320);
+  }
+
   function renderAi() {
     if (!OWNER_AI) return empty("AI workspace unavailable", "Reload the page to load the workspace controls.");
     if (!aiBrowserOwner(state)) return '<section class="cr-ai-owner-gate"><h2>Owner AI workspace</h2><p>Sign in as the McCluster house owner to chat with your models and manage your devices.</p><p>The server verifies this access on every request.</p></section>';
@@ -1870,8 +1946,9 @@
     var threads = state.aiThreads.length ? state.aiThreads.map(function (thread) {
       var active = state.aiRuns[thread.id] && state.aiRuns[thread.id].pending;
       var search = [thread.title || "", (state.aiMessages[thread.id] || []).map(function (m) { return m.content || ""; }).join(" ")].join(" ").toLowerCase();
-      var hidden = state.aiHistorySearch && search.indexOf(state.aiHistorySearch.toLowerCase()) < 0;
-      return '<button class="cr-ai-thread' + (selected && String(selected.id) === String(thread.id) ? " is-on" : "") + '" type="button" data-action="ai-select-thread" data-id="' + ae(thread.id) + '" data-ai-history-search="' + ae(search.slice(0, 6000)) + '"' + (hidden ? ' hidden' : '') + '><b>' + ae(thread.title || "New chat") + '</b><small>' + (active ? '<span class="cr-ai-running-dot"></span> Working · ' : '') + ae(ago(thread.last_message_at || thread.updated_at || thread.created_at)) + '</small></button>';
+      var historyQuery = String(state.aiHistorySearch || "").trim().toLowerCase(), historyHit = historyQuery && state.aiHistoryHits[thread.id];
+      var hidden = historyQuery && search.indexOf(historyQuery) < 0 && !historyHit;
+      return '<button class="cr-ai-thread' + (selected && String(selected.id) === String(thread.id) ? " is-on" : "") + '" type="button" data-action="ai-select-thread" data-id="' + ae(thread.id) + '" data-ai-history-search="' + ae(search.slice(0, 6000)) + '"' + (hidden ? ' hidden' : '') + '><b>' + ae(thread.title || "New chat") + '</b><small>' + (active ? '<span class="cr-ai-running-dot"></span> Working · ' : '') + ae(ago(thread.last_message_at || thread.updated_at || thread.created_at)) + '</small><span class="cr-ai-thread__hit"' + (historyHit ? '' : ' hidden') + '>' + ae(historyHit || "") + '</span></button>';
     }).join("") : '<p class="cr-muted">No conversations yet.</p>';
     var body;
     if (selected && state.pending["aiMessages:" + selected.id] && !messages.length) body = '<div class="cr-ai-chat__empty"><strong>Opening your conversation…</strong><span>Restoring saved messages and run status.</span></div>';
@@ -1892,6 +1969,13 @@
         (receipt.task_id ? '<span>Compute task ' + ae(receipt.task_id) + '</span>' : '') +
         (receipt.node_ids.length ? '<span>Workers ' + ae(receipt.node_ids.join(", ")) + '</span>' : receipt.node_id ? '<span>Worker ' + ae(receipt.node_id) + '</span>' : '') + '</details>' +
         (receipt.fallback ? '<p class="cr-ai-fallback">Fallback: ' + ae(receipt.fallback) + '</p>' : '') : '';
+      /* A reply that came back from a Core job shows the job as a card: what ran, where, and its
+         durable run id. The receipt details stay inside it, unchanged. */
+      if (!mine && label !== "PRIM II" && (receipt.turn_id || receipt.task_id)) {
+        runReceipt = aiJobCardHtml(meta.task_status || (meta.error ? "failed" : "done"), [
+          ["Worker", receipt.served], ["Model", receipt.model], ["Run", receipt.turn_id || receipt.task_id, true]
+        ], runReceipt, false);
+      }
       return '<article class="cr-ai-message cr-ai-message--' + (mine ? "user" : "assistant") + '" data-ai-message="' + ae(message.id) + '"><div class="cr-ai-message__meta"><span>' + ae(label) + '</span><span>' + ae(ago(message.created_at) + status) + '</span>' + (mine ? '' : aiNodeBadgeHtml(message)) + '</div>' + (mine ? aiUserImagesHtml(message) : '') + '<div class="cr-ai-message__body' + (mine ? '' : ' cr-ai-markdown') + '">' + (mine ? ae(message.content || "") : OWNER_AI.markdown(message.content || "")) + '</div>' + (mine ? '' : aiErrorHtml(message) + aiResearchHtml(message) + aiBrowserHtml(message)) + runReceipt + controls + '</article>';
     }).join("");
     if (selected && state.aiMessagesHasMore[selected.id]) body = '<div class="cr-ai-earlier"><button class="cr-btn" type="button" data-action="ai-earlier-messages"' + (state.pending['aiEarlier:' + selected.id] || state.aiChatPending ? ' disabled' : '') + '>Load earlier messages</button></div>' + body;
@@ -1902,7 +1986,7 @@
       var pendingRoute = lastUser && lastUser.metadata && (lastUser.metadata.workspace_route || lastUser.metadata.route) || selectedAiRoute();
       var pendingFast = pendingRoute.mode === "prim2";
       var pendingId = state.aiChatTask && state.aiChatTask.id;
-      body += '<article class="cr-ai-message cr-ai-message--assistant cr-ai-message--pending"><div class="cr-ai-message__meta" role="status"><span>' + (pendingFast ? 'PRIM II' : 'Core job') + '</span><span>' + ae(taskStatus) + '</span>' + (progress.node ? '<span class="cr-ai-node">' + ae(OWNER_AI.nodeLabel(progress.node)) + '</span>' : '') + '</div><div class="cr-ai-message__body cr-ai-markdown" id="crAiProgress">' + (progress.content ? OWNER_AI.markdown(progress.content) : '<span class="cr-spin"></span> ' + ae(pendingCopy)) + '</div>' + (!pendingFast && pendingId && taskStatus !== 'submitting' ? '<details class="cr-ai-receipt"><summary>Saved job details</summary><span>Run ' + ae(pendingId) + '</span><span>Selected: ' + ae(OWNER_AI.requestedTarget(pendingRoute)) + '</span></details>' : '') + (progress.fallback_reason ? '<p class="cr-ai-fallback">Fallback: ' + ae(progress.fallback_reason) + '</p>' : '') + aiReceiptStepsHtml(lastUser) + '</article>';
+      body += '<article class="cr-ai-message cr-ai-message--assistant cr-ai-message--pending"><div class="cr-ai-message__meta" role="status"><span>' + (pendingFast ? 'PRIM II' : 'Core job') + '</span><span>' + ae(taskStatus) + '</span>' + (progress.node ? '<span class="cr-ai-node">' + ae(OWNER_AI.nodeLabel(progress.node)) + '</span>' : '') + '</div><div class="cr-ai-message__body cr-ai-markdown' + (progress.content ? ' is-streaming' : '') + '" id="crAiProgress" aria-live="polite">' + (progress.content ? OWNER_AI.markdown(progress.content) : '<span class="cr-spin"></span> ' + ae(pendingCopy)) + '</div>' + (!pendingFast ? aiJobCardHtml(taskStatus, [["Selected", OWNER_AI.requestedTarget(pendingRoute)], ["Worker", progress.node ? OWNER_AI.nodeLabel(progress.node) : ""], ["Run", taskStatus !== 'submitting' ? pendingId : "", true]], pendingId && taskStatus !== 'submitting' ? '<details class="cr-ai-receipt"><summary>Saved job details</summary><span>Run ' + ae(pendingId) + '</span><span>Selected: ' + ae(OWNER_AI.requestedTarget(pendingRoute)) + '</span></details>' : '', true) : '') + (progress.fallback_reason ? '<p class="cr-ai-fallback">Fallback: ' + ae(progress.fallback_reason) + '</p>' : '') + aiReceiptStepsHtml(lastUser) + '</article>';
     }
     var modelOptions = [{ implementation: "qwen3.8b.local", model: "qwen3:8b" }];
     state.aiDevices.forEach(function (device) { (device.models || []).forEach(function (model) { if (model.implementation && !modelOptions.some(function (x) { return x.implementation === model.implementation; })) modelOptions.push(model); }); });
@@ -1960,14 +2044,16 @@
       var readiness = aiBrowserReadiness(messages);
       browserSwitch = '<div class="cr-ai-browser-switch"><span class="cr-ai-browser-switch__text"><b>Use the browser</b><span>' + (state.aiAllowBrowser ? 'Enabled for this turn on an allowed device.' : 'Off for this turn.') + '</span><span class="cr-ai-browser-switch__ready" data-ai-browser-ready="' + ae(readiness.state) + '">' + ae(readiness.text) + '</span></span><button class="cr-switch' + (state.aiAllowBrowser ? ' is-on' : '') + '" type="button" role="switch" aria-checked="' + state.aiAllowBrowser + '" aria-label="Use the browser for this turn" data-action="ai-browser-toggle"' + (!ready || state.aiChatPending ? ' disabled' : '') + '></button></div>';
     } else browserSwitch = aiCapabilityLine('browser', support);
-    return '<div class="cr-ai-workspace">' + workspaceHead + tabs + banners + '<div class="cr-ai-chat"><details class="cr-ai-chat__sidebar" id="crAiHistory"' + (state.aiHistoryOpen ? ' open' : '') + '><summary>Conversations <span>' + state.aiThreads.length + '</span></summary><div class="cr-ai-chat__sidehead"><button class="cr-btn cr-btn--primary" type="button" data-action="ai-new-thread"' + (state.pending.aiThreadCreate ? ' disabled' : '') + '>+ New chat</button><label class="sr-only" for="crAiHistorySearch">Search loaded conversations</label><input id="crAiHistorySearch" class="cr-input" type="search" placeholder="Search chats" value="' + ae(state.aiHistorySearch) + '"></div><div class="cr-ai-chat__threads">' + threads + '</div>' + (state.aiThreadHasMore ? '<button class="cr-ai-textbtn" type="button" data-action="ai-more-threads"' + (state.pending.aiMoreThreads ? ' disabled' : '') + '>Load earlier conversations</button>' : '') + '<div class="cr-ai-history__foot"><span>Search covers loaded titles and messages in opened chats.</span><a href="#create:projects" data-nav-route="#create:projects">Open projects</a><span>Linking projects to chats needs implementation.</span></div></details><section class="cr-ai-chat__main"><header class="cr-ai-chat__head"><div><b>' + ae(selected ? selected.title : 'New conversation') + '</b><p>' + (state.aiChatPending ? 'You can start another conversation while this job runs.' : 'Saved across devices through your owner account.') + '</p></div><button class="cr-ai-textbtn" type="button" data-action="ai-refresh-thread">Reconnect</button></header><div class="cr-ai-chat__messages" id="crAiMessages">' + (messageError ? sourceBanner(messageError, 'Conversation') : '') + body + '</div><footer class="cr-ai-chat__composer">' +
+    return '<div class="cr-ai-workspace">' + workspaceHead + tabs + banners + '<div class="cr-ai-chat"><details class="cr-ai-chat__sidebar" id="crAiHistory"' + (state.aiHistoryOpen ? ' open' : '') + '><summary>Conversations <span>' + state.aiThreads.length + '</span></summary><div class="cr-ai-chat__sidehead"><button class="cr-btn cr-btn--primary" type="button" data-action="ai-new-thread"' + (state.pending.aiThreadCreate ? ' disabled' : '') + '>+ New chat</button><label class="sr-only" for="crAiHistorySearch">Search loaded conversations</label><input id="crAiHistorySearch" class="cr-input" type="search" placeholder="Search chats" value="' + ae(state.aiHistorySearch) + '"></div><div class="cr-ai-chat__threads">' + threads + '</div><p class="cr-ai-history__none" id="crAiHistoryNone" role="status" hidden></p>' + (state.aiThreadHasMore ? '<button class="cr-ai-textbtn" type="button" data-action="ai-more-threads"' + (state.pending.aiMoreThreads ? ' disabled' : '') + '>Load earlier conversations</button>' : '') + '<div class="cr-ai-history__foot"><span>Search covers loaded titles and your saved messages.</span><a href="#create:projects" data-nav-route="#create:projects">Open projects</a><span>Linking projects to chats needs implementation.</span></div></details><section class="cr-ai-chat__main"><header class="cr-ai-chat__head"><div><b>' + ae(selected ? selected.title : 'New conversation') + '</b><p>' + (state.aiChatPending ? 'You can start another conversation while this job runs.' : 'Saved across devices through your owner account.') + '</p></div><button class="cr-ai-textbtn" type="button" data-action="ai-refresh-thread">Reconnect</button></header><div class="cr-ai-chat__messages" id="crAiMessages">' + (messageError ? sourceBanner(messageError, 'Conversation') : '') + body + '</div><footer class="cr-ai-chat__composer">' +
       (state.aiChatError ? '<p class="cr-fail" role="alert">' + ae(state.aiChatError) + '</p>' : '') + (state.aiVoiceError ? '<p class="cr-fail cr-ai-voice-error">' + ae(state.aiVoiceError) + '</p>' : '') +
       (state.aiReviewOf ? '<div class="cr-ai-notice">Reviewing a saved result. Choose a different worker below.<button class="cr-ai-textbtn" type="button" data-action="ai-cancel-review">Cancel review</button></div>' : '') +
-      '<div class="cr-ai-routing">' + deviceSelect + (fastSelected ? '' : modelSelect) + '</div>' + (fastSelected ? '<p class="cr-ai-mode-note">Quick private reply. Choose a Core worker above to run a job.</p>' : '<details class="cr-ai-compute-note"><summary>Worker readiness</summary>' + familyStatus + '</details>') + (problem ? '<p class="cr-ai-route-error" role="status">' + ae(problem) + '</p>' : '') + (!aiRouteSupported() ? '<p class="cr-ai-capability">This Core supports automatic routing only.</p>' : '') +
-      '<div class="cr-ai-chat__composerbox"><textarea class="cr-textarea" id="crAiComposer" rows="2" placeholder="Message McCluster…" aria-label="Message McCluster AI"' + (!ready || state.aiChatPending || state.aiVoiceListening ? ' disabled' : '') + '></textarea><div class="cr-ai-composer__actions"><details class="cr-ai-compose-tools" id="crAiComposeTools"><summary>Attachments &amp; tools</summary><div>' + attachRow + browserSwitch + '<p class="cr-muted">Document uploads and project knowledge need implementation. Images use a compatible vision model.</p></div></details><button class="cr-btn cr-btn--voice' + (state.aiVoiceListening ? ' is-listening' : '') + '" type="button" data-action="ai-voice-toggle"' + (!ready || state.aiChatPending || !voiceCaps.recognition ? ' disabled' : '') + ' aria-pressed="' + state.aiVoiceListening + '">' + (state.aiVoiceListening ? 'Stop mic' : 'Talk') + '</button>' +
+      /* The message and Send come first; where it runs sits underneath as secondary options. */
+      '<div class="cr-ai-chat__composerbox"><textarea class="cr-textarea" id="crAiComposer" rows="1" placeholder="Message McCluster…" aria-label="Message McCluster AI"' + (!ready || state.aiChatPending || state.aiVoiceListening ? ' disabled' : '') + '></textarea><div class="cr-ai-composer__actions cr-ai-composer__send"><button class="cr-btn cr-btn--voice' + (state.aiVoiceListening ? ' is-listening' : '') + '" type="button" data-action="ai-voice-toggle"' + (!ready || state.aiChatPending || !voiceCaps.recognition ? ' disabled' : '') + ' aria-pressed="' + state.aiVoiceListening + '">' + (state.aiVoiceListening ? 'Stop mic' : 'Talk') + '</button>' +
       (state.aiChatPending ? '<button class="cr-btn cr-btn--danger" type="button" data-action="ai-stop"' + (!coreToolAvailable('core.ai.turn.stop') || !state.aiChatTask || state.aiChatTask.status === 'submitting' || run && run.stopRequested ? ' disabled' : '') + '>' + (run && run.stopRequested ? 'Stopping…' : 'Stop') + '</button>' : '<button class="cr-btn cr-btn--primary" type="button" data-action="ai-send"' + (!ready || state.aiVoiceListening || problem ? ' disabled' : '') + '>Send</button>') + '</div></div>' +
+      '<div class="cr-ai-composer__options"><div class="cr-ai-routing">' + deviceSelect + (fastSelected ? '' : modelSelect) + '</div>' + (fastSelected ? '' : '<details class="cr-ai-compute-note"><summary>Worker readiness</summary>' + familyStatus + '</details>') + '<details class="cr-ai-compose-tools" id="crAiComposeTools"><summary>Attachments &amp; tools</summary><div>' + attachRow + browserSwitch + '<p class="cr-muted">Document uploads and project knowledge need implementation. Images use a compatible vision model.</p></div></details></div>' +
+      (fastSelected ? '<p class="cr-ai-mode-note">Quick private reply. Choose a Core worker in “Run on” to run a job.</p>' : '') + (problem ? '<p class="cr-ai-route-error" role="status">' + ae(problem) + '</p>' : '') + (!aiRouteSupported() ? '<p class="cr-ai-capability">This Core supports automatic routing only.</p>' : '') +
       (state.aiVoiceListening || state.aiVoiceSpeaking || state.aiVoiceTranscript ? '<div class="cr-ai-voice-status" role="status"><span>' + (state.aiVoiceListening ? 'Listening…' : state.aiVoiceSpeaking ? 'Speaking reply' : '') + '</span>' + (state.aiVoiceTranscript ? '<span>' + ae(state.aiVoiceTranscript) + '</span>' : '') + (state.aiVoiceSpeaking ? '<button class="cr-ai-textbtn" type="button" data-action="ai-stop-speaking">Stop voice</button>' : '') + '</div>' : '') +
-      '<p class="cr-ai-chat__hint">Enter to send · Shift+Enter for a new line. Talk uses your browser’s speech service. Closing this page leaves accepted work running.</p></footer></section></div></div>';
+      '<p class="cr-ai-chat__hint">Enter sends · Shift+Enter adds a line · Accepted work keeps running if you close this page.</p></footer></section></div></div>';
   }
 
   function publicRecordLink(title, subtitle, href, value, external) {
@@ -3668,9 +3754,26 @@
         bottom = Math.min(bottom, navBox.top);
       }
     });
-    if (Number.isFinite(bottom)) panel.style.setProperty("--cr-ai-chat-height", Math.floor(bottom - bounds.top - pageOffset - 12) + "px");
+    if (!Number.isFinite(bottom)) return;
+    /* The room left under the page chrome. On a phone that is too little for a conversation, so
+       the chat takes the usable viewport instead (capped) and the chrome scrolls away above it;
+       either way the composer ends above the dock. */
+    var room = Math.floor(bottom - bounds.top - pageOffset - 12);
+    var usable = Math.min(Math.floor(bottom - 16), 600);
+    panel.style.setProperty("--cr-ai-chat-height", (room >= 420 ? room : Math.max(room, usable)) + "px");
   }
   window.addEventListener("resize", fitAiChat);
+  /* The first measurement can run before fonts, banners and the restored scroll position have
+     settled, which left the panel short of the dock. Measure again once the frame has laid out. */
+  var fitAiChatQueued = false;
+  function fitAiChatSoon() {
+    if (fitAiChatQueued) return;
+    fitAiChatQueued = true;
+    var run = function () { fitAiChatQueued = false; fitAiChat(); };
+    if (window.requestAnimationFrame) window.requestAnimationFrame(function () { setTimeout(run, 60); }); else setTimeout(run, 80);
+  }
+  window.addEventListener("load", fitAiChatSoon);
+  window.addEventListener("scroll", fitAiChatSoon, { passive: true });
 
   function render() {
     renderNav(); renderTopStatus();
@@ -3713,6 +3816,7 @@
     var messagesMount = $("crAiMessages");
     if (messagesMount) {
       fitAiChat();
+      fitAiChatSoon();
       messagesMount.setAttribute("data-thread-id", state.selectedAiThreadId || "");
       messagesMount.scrollTop = !aiScroll || aiScroll.thread !== String(state.selectedAiThreadId || "") || aiScroll.atEnd ? messagesMount.scrollHeight : aiScroll.top;
     }
@@ -4882,9 +4986,21 @@
     var aiSearch = $("crAiHistorySearch");
     if (aiSearch) aiSearch.addEventListener("input", function () {
       state.aiHistorySearch = aiSearch.value;
-      var query = aiSearch.value.trim().toLowerCase();
-      document.querySelectorAll("[data-ai-history-search]").forEach(function (item) { item.hidden = query && item.getAttribute("data-ai-history-search").indexOf(query) < 0; });
+      searchAiHistory();
     });
+    if (aiSearch && state.aiHistorySearch) applyAiHistoryFilter();
+    /* The composer grows with the message, and on a phone focusing it brings the whole
+       conversation panel into view above the dock. */
+    var aiBox = $("crAiComposer");
+    if (aiBox && aiBox.style) {
+      var growAiBox = function () { aiBox.style.height = "auto"; aiBox.style.height = Math.min(aiBox.scrollHeight || 0, Math.round((window.innerHeight || 800) * .4)) + "px"; };
+      aiBox.addEventListener("input", growAiBox);
+      if (aiBox.value) growAiBox();
+      aiBox.addEventListener("focus", function () {
+        var panel = aiBox.closest && aiBox.closest(".cr-ai-chat__main");
+        if (panel && panel.scrollIntoView && window.matchMedia && !window.matchMedia("(min-width:960px)").matches) panel.scrollIntoView({ block: "end", behavior: "smooth" });
+      });
+    }
     var aiModel = $("crAiModel");
     if (aiModel) aiModel.addEventListener("change", function () { state.aiImplementation = aiModel.value; rememberAiRoute(); render(); });
     var aiDevice = $("crAiDevice");

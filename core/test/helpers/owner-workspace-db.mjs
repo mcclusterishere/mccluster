@@ -82,6 +82,8 @@ function whereClause(search, values) {
       continue;
     }
     const at = op.indexOf('.'); const name = op.slice(0,at); const value = op.slice(at+1);
+    // PostgREST ilike: `*` is the wildcard. Bound as a parameter like every other value.
+    if (name === 'ilike' && !negate) { values.push(value.replace(/\*/g, '%')); clauses.push(`${expr} ilike $${values.length}`); continue; }
     const sqlOp = { eq: '=', neq: '<>', gt: '>', gte: '>=', lt: '<', lte: '<=' }[name];
     if (!sqlOp || negate) throw new Error(`Unsupported fixture filter ${raw}`);
     values.push(value); clauses.push(`${expr} ${sqlOp} $${values.length}`);
