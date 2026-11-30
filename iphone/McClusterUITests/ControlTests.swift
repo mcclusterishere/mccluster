@@ -56,4 +56,21 @@ final class ControlTests: MCTestCase {
         XCTAssertTrue(labeled.waitForExistence(timeout: 180), "The answer arrives and names its route")
         shot("control-5-chat-turn")
     }
+
+    /// Analytics and approvals: real staging's answer and the labeled isolated-staging fixture data, side by side.
+    func testAnalyticsAndApprovalDecision() {
+        var reset = URLRequest(url: URL(string: "http://127.0.0.1:57673/__fixture/reset")!); reset.httpMethod = "POST"
+        let done = expectation(description: "reset"); URLSession.shared.dataTask(with: reset) { _, _, _ in done.fulfill() }.resume(); wait(for: [done], timeout: 10)
+        let app = openControl()
+        app.swipeUp()
+        any(app, "control-analytics").waitTap()
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "fixture-data").firstMatch.waitForExistence(timeout: 20))
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "route-answer").firstMatch.exists)
+        shot("control-6-analytics")
+        app.navigationBars.buttons.firstMatch.tap()
+        any(app, "control-approvals").waitTap()
+        any(app, "approve-ap-1").waitTap(20)
+        XCTAssertTrue(app.staticTexts.containing(NSPredicate(format: "label CONTAINS 'approved'")).firstMatch.waitForExistence(timeout: 10))
+        shot("control-7-approval-decided")
+    }
 }

@@ -69,6 +69,19 @@ final class PublicTests: XCTestCase {
         app.buttons["member-check"].waitTap(30)
         let answered = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'HTTP' OR label CONTAINS 'Connected' OR label CONTAINS 'staging'")).firstMatch
         XCTAssertTrue(answered.waitForExistence(timeout: 20))
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "member-fixture").firstMatch.waitForExistence(timeout: 10),
+                      "Labeled isolated-staging fixture items appear below the real answers")
         shot("world-5-member-routes")
+    }
+
+    /// No connection: Music and World show a clear offline state with Try again instead of a blank screen.
+    func testOfflineStates() {
+        let app = launchApp(["--tab", "music", "--simulate-offline"])
+        XCTAssertTrue(app.staticTexts["The catalog is offline"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["Try again"].exists)
+        shot("state-music-offline")
+        app.tabBars.buttons["World"].tap()
+        XCTAssertTrue(app.staticTexts["World news is offline"].waitForExistence(timeout: 15))
+        shot("state-world-offline")
     }
 }

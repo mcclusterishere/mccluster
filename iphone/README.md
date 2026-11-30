@@ -88,7 +88,7 @@ Verified means a UI test drove the installed build with real taps and typing (`M
 | Equity Uprise on real staging | Same screens, private-staging mode (coordinated contract `dbaefc5c`) | ⛔ | Needs a private staging Supabase project, approval to apply `supabase/pending/eu_creator_invite_staging_v1.sql`, and the Worker deployed there with `EU_CREATOR_INVITE_STAGE=private-staging`. Studio/saved/discovery have no backend contract yet. |
 | Universal links / physical iPhone | — | ⛔ | Apple signing team, associated domain + `apple-app-site-association`, and a staging address the phone can reach. |
 | Separate “Billboard” issue | — | ⛔ | No reference on the site, repo or earlier sessions; needs the page and steps to reproduce. |
-| Analytics | — | Out of scope | |
+
 
 **Quality checks.** Apple accessibility audit on M, Music, World, Uprise and Control (`AccessibilityTests`): contrast,
 Dynamic Type scaling, hit targets and clipping fixed in the design system; remaining notes are MapKit's own
@@ -101,6 +101,35 @@ to restyle the app; every screen reads them through `MC`.
 
 **Running the UI tests.** Start the Equity Uprise fixture, copy the staging state into the simulator app's Documents,
 then: `TEST_RUNNER_EU_FIXTURE_PASSWORD=… TEST_RUNNER_SHOT_DIR=… xcodebuild test -scheme McCluster -destination 'id=…'`.
+
+## Real Equity Uprise staging: coordination status
+
+The app speaks the coordinated invite contract from `dbaefc5c` (`workers/mccluster/src/eu-creator-invite.js`) whenever the
+`eu.stagingApiURL`, `eu.stagingAuthURL` and `eu.stagingPublishableKey` defaults point at a private staging origin; otherwise
+it uses the loopback fixture and labels every screen STAGING FIXTURE. Fixture results are never reported as real staging.
+
+| App call | Canonical Worker route (real staging) | Fixture route |
+| --- | --- | --- |
+| Read invite | `GET /v1/eu/invite` + `x-eu-invite`, `x-eu-workspace` headers | `GET /v1/eu/invites/:code` |
+| Redeem | `POST /v1/eu/invite/accept` (same headers) | `POST /v1/eu/invites/:code/accept` |
+| Issue link (owner) | `POST /v1/eu/workspaces/:slug/invites` → `/w/:slug#invite=…` (24 h) | same path → `?invite=…` (7 days) |
+| Public / member space | `GET /v1/eu/workspaces/:slug/public` · `/private` | same |
+| Visitor home | `GET /v1/eu/me/home` (joined only) | same + saved, owned, discovery |
+| Creator studio, saved artists, discovery | **no Worker route yet** | `/studio`, `/studio/publish`, `/me/saved/:slug`, `/me/discovery`, `/discover` |
+
+To run the same UI tests against real staging, the owner needs: (1) a private staging Supabase project (HTTPS, not the
+production project), (2) approval to apply `supabase/pending/eu_creator_invite_staging_v1.sql` after the org-membership and
+Equity Uprise registry migrations, (3) the Worker deployed to a private staging origin with
+`EU_CREATOR_INVITE_STAGE=private-staging`, `EU_CREATOR_STAGING_ORIGIN`, `SUPABASE_URL` and the server-only service key,
+and (4) one artist owner and one fan provisioned there. Proposed next contract additions (fixture-proven, tests in
+`scripts/test/eu-invite-fixture.test.mjs`): studio draft/publish, saved artists and opt-in discovery.
+
+## Isolated staging companion (routes real staging answers 503)
+
+`scripts/staging/owner-routes-companion.mjs` (127.0.0.1:57673) serves labeled fixture data for member feed/live/missions,
+Inbox, Sell, Create, approvals and Analytics. It accepts only real isolated-staging sessions (checked against staging
+Core's `/auth/v1/user` and `/v1/workspaces/me`; owner routes need the owner). The app shows **REAL STAGING** (what Core
+answered) and **ISOLATED STAGING FIXTURE** (companion data) separately on every such screen.
 
 ## Creator-first invite against private staging (review candidate)
 

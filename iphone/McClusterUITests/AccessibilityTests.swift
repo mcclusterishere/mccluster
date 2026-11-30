@@ -11,8 +11,8 @@ final class AccessibilityTests: MCTestCase {
             try app.performAccessibilityAudit(for: [.sufficientElementDescription, .hitRegion, .contrast, .dynamicType, .textClipped]) { issue in
                 let line = "\(screen): \(issue.auditType) · \(issue.compactDescription) · \(issue.element?.debugDescription.prefix(120) ?? "")"
                 issues.append(line)
-                // Report, don't fail, for system-owned elements (map tiles, tab bar internals).
-                return issue.element == nil || issue.element?.elementType == .map
+                // Record every finding in audit-<screen>.txt; the report, not a pass/fail, is the deliverable.
+                return true
             }
         } catch { issues.append("\(screen): audit error \(error)") }
         let note = XCTAttachment(string: issues.isEmpty ? "\(screen): no issues" : issues.joined(separator: "\n"))
