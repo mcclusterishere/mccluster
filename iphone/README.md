@@ -86,3 +86,43 @@ Synthetic accounts only (`*.fixture.invalid`); the password is supplied at run t
 The Ask McCluster ZIP handoff was not on this Mac. Chat follows the repo's Ask McCluster design
 (`docs/control-plane/OWNER-AI-WORKSPACE.md`, PR #821): saved threads, durable Core-owned turns, Stop, and device
 routing with receipts.
+
+## Creator-first invite against private staging (review candidate)
+
+The default loopback fixture and its four tests are unchanged. A separate opt-in runs the same native
+screens against the canonical Worker and a distinct staging Supabase project. It is not enabled or
+deployed by this checkout. No production account, signing change, or service credential belongs on
+the device.
+
+- **iPhone defaults:** register `eu.stagingApiURL` and `eu.stagingAuthURL` as exact HTTPS origins
+  (the latter a separate staging `*.supabase.co` project) and `eu.stagingPublishableKey` as that
+  project's public `sb_publishable_` key. Password and token verification use that staging Auth
+  directly, not the Worker. Token and pending real-stage invitation are in the device-only Keychain.
+  A session that expires signs in again; refresh tokens are not retained.
+- **Worker:** on a private staging origin only, set `EU_CREATOR_INVITE_STAGE=private-staging` and
+  `EU_CREATOR_STAGING_ORIGIN` to the verified HTTPS origin. Configure the existing staging
+  `SUPABASE_URL` and server-only `SUPABASE_SERVICE_ROLE_KEY`; code refuses the known production
+  project/origins. Confirm ingress/identity policy separately; do not enable on the public Worker.
+- **Database:** review and apply only with separate approval in disposable staging
+  `supabase/pending/eu_creator_invite_staging_v1.sql`. It expects the existing org membership and
+  Equity Uprise registry migrations. An enabled `artist` tenant and existing owner are prerequisites.
+  Existing real membership roles are preserved. Only an exact scoped invite may add `viewer`.
+  The RPC row lock and one transaction guard consume; a repeated request by the same still-member
+  can recover the response without another grant. Tokens expire after 24 hours. Only SHA-256 is
+  stored. Disable the route before rollback; rollback drops invitations, not member records.
+- **Privacy:** web preview at `/w/:slug` is generic, no-store, and receives no code (the code is a
+  browser fragment). The API gets the code by header, not URL. The public workspace JSON requires
+  the pre-existing `public_listing` opt-in. Member workspace requires existing membership for that
+  exact creator. This slice does not connect a private content source and intentionally returns no
+  private posts. Saved artists and discovery remain fixture-only; private staging does not offer
+  those controls. Preview uses the existing staging app scheme, not signed universal links.
+
+Proof: `node --test scripts/test/eu-creator-invite-staging.test.mjs scripts/test/eu-invite-fixture.test.mjs`
+exercises real Worker Request/Response routing with synthetic identity and mocked database replies.
+It does not run the SQL or prove interaction with a running Supabase, universal links, provisioning,
+or physical iPhone installation. On Hitman, the native project built for the generic iOS Simulator
+with Xcode 27.3 and signing disabled. Next staged verification after separate approval: create the
+owner and fan in private staging, issue a link, fail cross-workspace attempts, redeem once by the fan,
+verify only their intended workspace appears in `/v1/workspaces/me`, and open it from a signed iPhone
+test build. A pre-merge test must also exercise two different users redeeming concurrently against
+disposable PostgreSQL and observe exactly one viewer membership grant.
