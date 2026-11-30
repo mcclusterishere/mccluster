@@ -74,3 +74,24 @@ test('visitor home: saved artists persist; discovery is opt-in and lists only di
   await call('DELETE', '/v1/eu/me/saved/nova-reign', { token: fan });
   assert.deepEqual((await call('GET', '/v1/eu/me/home', { token: fan })).json.saved_artists, []);
 });
+
+test('creator studio: only the owner edits a draft; the public page changes only after publish', async t => {
+  const { call, signIn } = await start(t);
+  const nova = await signIn('nova@creator.fixture.invalid'), dex = await signIn('dex@creator.fixture.invalid'), fan = await signIn('jordan@member.fixture.invalid');
+  await call('POST', '/v1/eu/invites/nova-fan-invite/accept', { token: fan });
+  const draft = { name: 'Nova Reign', tagline: 'Satellite Heart tour, spring 2027.', brand: { accent: '#7cf2c8', ink: '#061512', surface: '#0f2a24' }, discoverable: false,
+    announcement: { title: 'Tour dates are live', body: 'Members get presale first.' } };
+  for (const token of [fan, dex]) assert.equal((await call('PUT', '/v1/eu/workspaces/nova-reign/studio', { token, body: draft })).status, 403, 'members and other creators cannot edit');
+  assert.equal((await call('PUT', '/v1/eu/workspaces/nova-reign/studio', { token: nova, body: { ...draft, brand: { accent: 'red' } } })).status, 400);
+  const saved = await call('PUT', '/v1/eu/workspaces/nova-reign/studio', { token: nova, body: draft });
+  assert.equal(saved.status, 200); assert.equal(saved.json.has_unpublished_changes, true);
+  assert.equal((await call('GET', '/v1/eu/workspaces/nova-reign/public')).json.workspace.brand.accent, '#ff6f61', 'draft is not public');
+  const pub = await call('POST', '/v1/eu/workspaces/nova-reign/studio/publish', { token: nova });
+  assert.equal(pub.status, 200);
+  const live = (await call('GET', '/v1/eu/workspaces/nova-reign/public')).json.workspace;
+  assert.equal(live.brand.accent, '#7cf2c8'); assert.equal(live.public_posts[0].title, 'Tour dates are live');
+  assert.match((await call('GET', '/w/nova-reign')).text, /#7cf2c8/, 'hosted preview uses the published brand');
+  await call('PUT', '/v1/eu/me/discovery', { token: fan, body: { opt_in: true } });
+  assert.deepEqual((await call('GET', '/v1/eu/discover', { token: fan })).json.artists, [], 'unlisting removes the creator from discovery');
+  assert.deepEqual((await call('GET', '/v1/eu/me/home', { token: nova })).json.owned.map(w => w.slug), ['nova-reign']);
+});

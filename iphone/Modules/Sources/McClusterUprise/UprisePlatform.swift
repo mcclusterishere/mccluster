@@ -7,12 +7,28 @@ import McClusterKit
 // workspace answers use the production shapes (/auth/v1/token, /v1/workspaces/me); invite links with expiry,
 // branding, saved artists and discovery are fixture-only until the backend has them. No credentials in the build.
 
-public struct UpriseBrand: Decodable, Equatable, Sendable {
-    public let accent: String, ink: String, surface: String
+public struct UpriseBrand: Codable, Equatable, Sendable {
+    public var accent: String, ink: String, surface: String
 }
 
-public struct UprisePost: Decodable, Equatable, Identifiable, Sendable {
-    public let id: String, title: String, body: String
+public struct UprisePost: Codable, Equatable, Identifiable, Sendable {
+    public var id: String, title: String, body: String
+}
+
+/// The creator's editable mini app (fixture contract: GET/PUT /v1/eu/workspaces/:slug/studio, POST …/studio/publish).
+public struct UpriseStudioDraft: Codable, Equatable, Sendable {
+    public var name: String
+    public var tagline: String
+    public var brand: UpriseBrand
+    public var discoverable: Bool
+    public var announcement: UprisePost?
+}
+
+public struct UpriseStudio: Decodable, Equatable, Sendable {
+    public let draft: UpriseStudioDraft
+    public let published: UpriseStudioDraft
+    public let publishedAt: String?
+    public let hasUnpublishedChanges: Bool
 }
 
 public struct UpriseWorkspace: Decodable, Equatable, Identifiable, Sendable {
@@ -42,6 +58,7 @@ public struct UpriseMembership: Decodable, Equatable, Sendable {
 public struct UpriseHome: Decodable, Equatable, Sendable {
     public let savedArtists: [UpriseWorkspace]
     public let joined: [UpriseWorkspace]
+    public let owned: [UpriseWorkspace]?
     public let discoveryOptIn: Bool
 }
 
@@ -279,18 +296,27 @@ public final class UpriseStore: ObservableObject {
         try await api.call(IssuedInvite.self, "POST", "v1/eu/workspaces/\(slug)/invites").url
     }
 
+    func studio(_ slug: String) async throws -> UpriseStudio {
+        try await api.call(UpriseStudio.self, "GET", "v1/eu/workspaces/\(slug)/studio")
+    }
+
+    func saveDraft(_ slug: String, _ draft: UpriseStudioDraft) async throws {
+        let body = try JSONSerialization.jsonObject(with: JSONEncoder().encode(draft)) as? [String: Any] ?? [:]
+        _ = try await api.call(Ignored.self, "PUT", "v1/eu/workspaces/\(slug)/studio", body: body)
+    }
+
+    func publish(_ slug: String) async throws -> URL? {
+        struct Published: Decodable { let previewUrl: String? }
+        let result = try await api.call(Published.self, "POST", "v1/eu/workspaces/\(slug)/studio/publish")
+        await refreshHome()
+        return result.previewUrl.flatMap(URL.init(string:))
+    }
+
     func publicWorkspace(_ slug: String) async throws -> UpriseWorkspace {
         try await api.call(PublicEnvelope.self, "GET", "v1/eu/workspaces/\(slug)/public").workspace
     }
 
     func membership(_ slug: String) async throws -> UpriseMembership {
         try await api.call(UpriseMembership.self, "GET", "v1/eu/workspaces/\(slug)/private")
-    }
-}
-
-extension Color {
-    init(hex: String) {
-        let value = UInt64(hex.trimmingCharacters(in: CharacterSet(charactersIn: "#")), radix: 16) ?? 0
-        self.init(red: Double((value >> 16) & 0xff) / 255, green: Double((value >> 8) & 0xff) / 255, blue: Double(value & 0xff) / 255)
     }
 }
