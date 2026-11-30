@@ -148,6 +148,10 @@
          doors) and a mount point: js/control-room/eup.js registers
          window.CR.eup; its five sections are local tabs, never six NAV tabs.
          The old-style "#products:eup" hash lands here too. */
+      /* Owner, 2026-11-30: Research & Development — experiments and features from idea to release, owner only.
+         A NAV leaf under System with the other owner doors (like E=Up), mounted by js/control-room/rnd.js
+         (window.CR.rnd); its result and release filters are local, never more NAV tabs. "#rnd" lands here. */
+      v("rnd", "Research & Development", "slot", ["#rnd", "R&D", "research and development", "experiments", "feature tracker", "hypothesis", "prototype"], { module: "rnd" }),
       v("eup", "E=Up", "slot", ["#products:eup", "Products · E=Up", "E=Up", "e up", "equity uprise admin", "environmental justice league", "civic league", "companies & finance", "sources & review", "offices", "legislation", "elections"], { module: "eup" })
     ] }
   ];

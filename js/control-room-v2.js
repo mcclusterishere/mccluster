@@ -4190,6 +4190,8 @@
   }
   function bindSurfaceControls() {
     if (window.CR.productReadiness) window.CR.productReadiness.bind($("crSurface"), { request: request, orgId: state.org && state.org.id });
+    /* R&D asks Core for nothing unless this account owns the house workspace; Core and the database decide again. */
+    if (window.CR.rnd) window.CR.rnd.bind($("crSurface"), { callCoreTool: callCoreTool, orgId: state.org && state.org.id, owner: aiBrowserOwner(state) });
     bindActions($("crSurface"));
     window.CR.media.bind($("crSurface"));
     if (window.CR.workTools) window.CR.workTools.bind($("crSurface"));

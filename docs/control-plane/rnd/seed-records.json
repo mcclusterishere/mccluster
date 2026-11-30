@@ -1,0 +1,71 @@
+{
+  "schema": "mccluster-rnd-seed/1",
+  "note": "Three R&D records written only from documented results (owner-kept receipts and handoff notes, read 2026-11-30). No photos, facial coordinates, voice samples, camera file names, credentials or private filesystem paths are copied here; evidence names the receipt, not where it lives. These are real records, not fixtures (fixture: false). Unknown values are left empty rather than guessed.",
+  "records": [
+    {
+      "id": "laire-blender-landmark-fit",
+      "title": "Laire: Blender likeness fit from photo landmarks",
+      "hypothesis": "An editable Blender head fitted to reviewed photo landmarks (pass 06B) can reach a verified likeness that supports a neutral facial rig.",
+      "owner_device": "Owner Mac · Blender 5.3",
+      "branch": null,
+      "commit": null,
+      "test_procedure": "Open the editable head in Blender 5.3, build the landmark review scene from the four linked reference views, inspect the front reference first, then use the other views to reject bad fits; record depth and tracking verification in the pass receipt.",
+      "expected_result": "Fitted geometry with depth and tracking verified against the references.",
+      "observed_result": "Pass 06B adjusted the geometry and packed the result, but depth and tracking were not verified. The source was an embedded camera JPEG, not a developed RAW. The handoff describes the base mesh as an editable likeness study, not a finished likeness, neutral facial rig or MetaHuman solve.",
+      "result_status": "inconclusive",
+      "evidence": [
+        { "label": "Pass 06B receipt (owner-kept, not in repo)", "ref": "receipt:Laire-PhotoFit-06/receipt-06B" },
+        { "label": "Blender handoff notes (owner-kept, not in repo)", "ref": "receipt:Laire-PhotoFit-06/Laire-Blender-Agent-Handoff/START-HERE" }
+      ],
+      "decision": "Do not treat 06B as a likeness or rig base yet.",
+      "next_step": "Fit from developed RAW references and record depth and tracking verification before rigging.",
+      "implementation_status": "prototype",
+      "release_status": "not_released",
+      "fixture": false,
+      "sensitivity": "confidential"
+    },
+    {
+      "id": "x5-face-voice-pilot",
+      "title": "X5 face-and-voice local review pilot",
+      "hypothesis": "A local pilot can index approved X5 clips for visible faces and voice activity on Hitman without modifying sources and without asserting identity or speakers.",
+      "owner_device": "Hitman",
+      "branch": null,
+      "commit": null,
+      "test_procedure": "Run the x5-v1 review script on known pilot media under an explicitly approved project root: first 12 seconds, up to 3 timestamps per lens. Output a JSON receipt and a local pending review queue; no frames or embeddings are kept.",
+      "expected_result": "Sources untouched; face and voice-activity observations recorded as unassigned; no identity or speaker clusters.",
+      "observed_result": "5 pilot sources in 0.63 s; 1 video decode; 4 visible faces, unassigned; 0 face clusters and 0 speaker clusters; sources untouched. Model weights were not installed, so face-landmark and voice-activity models were not exercised in this run. A face count is not an identity and voice activity is not speaker diarization.",
+      "result_status": "verified",
+      "evidence": [
+        { "label": "Local media index pilot receipt (owner-kept, not in repo)", "ref": "receipt:Meridian-Local-Media-Index-Pilot/receipt" },
+        { "label": "x5-v1 pilot instructions (owner-kept, not in repo)", "ref": "receipt:Meridian-Local-Media-Index-Pilot/x5-v1/START-HERE" }
+      ],
+      "decision": "Verified for its narrow claim only: safe local indexing without identity assertions.",
+      "next_step": "Install the pinned model weights and rerun to exercise face landmarks and voice activity.",
+      "implementation_status": "prototype",
+      "release_status": "not_released",
+      "fixture": false,
+      "sensitivity": "confidential"
+    },
+    {
+      "id": "blender-to-ltx-shot-workflow",
+      "title": "Blender-to-LTX shot workflow",
+      "hypothesis": "A rigged Blender action shot can be handed to LTX to produce a finished shot with dialogue and environment.",
+      "owner_device": null,
+      "branch": null,
+      "commit": null,
+      "test_procedure": "Render a short rigged action shot with existing wardrobe in Blender, record it in a shot receipt, then pass it through the LTX stage and review the result.",
+      "expected_result": "A finished shot: rigged action, scene dialogue, HQ environment and the LTX pass.",
+      "observed_result": "The Blender stage produced a 2.67 s shot at 12 fps with existing wardrobe and rigged action (hand displacement about 0.44 m) and a provisional face. The receipt states there was no scene dialogue, HQ environment or LTX pass.",
+      "result_status": "pending",
+      "evidence": [
+        { "label": "Wardrobe camera proof v2 shot receipt (owner-kept, not in repo)", "ref": "receipt:Laire-PhotoFit-06/wardrobe-camera-proof-v2/shot-receipt" }
+      ],
+      "decision": "The Blender half works; the LTX half has not run.",
+      "next_step": "Run the LTX stage on this shot and record the result.",
+      "implementation_status": "in_progress",
+      "release_status": "not_released",
+      "fixture": false,
+      "sensitivity": "confidential"
+    }
+  ]
+}
