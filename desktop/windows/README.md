@@ -1,4 +1,4 @@
-# EquityNet 0.4.0 (Windows): the McCluster compute network client — local compute panel, Proof Mode, Contribute, the live site in a desktop window
+# EquityNet 0.4.2 (Windows): the McCluster compute network client — local compute panel, Proof Mode, Contribute, the live site in a desktop window
 
 EquityNet is the compute/network layer of McCluster: devices as workers, local Qwen via Ollama on Prime,
 signed receipts per job, pause/revoke device controls. Published by McCluster Corp; formerly "McCluster for
@@ -100,7 +100,9 @@ through the Core) and the `receipt.metering` block in the contract's shape on bo
 `prime/contribution-ledger`; that file is not in this tree until that branch is merged. UI parity is kept by reusing the site's own routes: sign-in, the owner's
 Ask McCluster surface (`control.html#home:ask`) and every role check are the site's; the shell never bridges
 the WebView2 session into native code (`AreHostObjectsAllowed` and `IsWebMessageEnabled` stay off), never
-stores credentials and never calls a hosted inference API.
+stores credentials and never calls a hosted inference API. Provider sign-in (Google, Apple, X, Facebook,
+and this project's Supabase auth host) stays in the window. Any other site still asks, then opens in the
+system browser. The first-party host list is unchanged.
 
 Three things stay distinct, and the panel labels each one:
 
@@ -139,11 +141,12 @@ with a bound, and read the result and the receipt of #823's device-job contract.
 are refused outright; any other host that is not loopback needs `staging: true`, https and the profile's
 CA; TLS trusts only that CA for that host through a per-request callback (no global override, no installed
 certificate) and builds the chain from what the server presented, with no AIA download and no revocation
-lookup; the admin token is read from its file per request and never logged, stored or printed. The desktop
-does not verify the Core's Ed25519 receipt signature (.NET Framework 4.8 has none): it records
-`receipt_signature_checked: false`, the reason and the node command that does verify it, and checks what
-it can (receipt schema, job id, that a device is named, that the receipt says signed with a signature and
-a key id, that the Core published that key, and that the input and output hashes are present and match).
+lookup; the admin token is read from its file per request and never logged, stored or printed. The desktop verifies the Core's Ed25519 receipt signature in process (`Ed25519.cs`, RFC 8032; .NET
+Framework 4.8 and this PC's bcrypt have no Ed25519). It records `receipt_signature_checked: true` only
+when that signature matches the canonical receipt (signature null, signed flag omitted) under the
+published SPKI key, and it still records the node command for a second opinion. It also checks receipt
+schema, job id, that a device is named, that the receipt says signed with a signature and a key id, that
+the Core published that key, and that the input and output hashes are present and match.
 A job is `done` only when all of that holds, otherwise `done_unverified` with the reasons. Only the Core's
 named "no eligible device" codes are a refusal; a 401 or 403 is `auth_failed` and a 5xx or gateway error
 is `core_fault`, each with exit 1 even under `--expect-refusal`. The panel shows a
@@ -190,9 +193,9 @@ McCluster.exe --core-submit --prompt "<text>" --implementation <id> [--profile <
 - For a signed in-box release, use `build-inbox.ps1 -Installer -Release -Thumbprint <certificate thumbprint>` on the authorized Windows signing machine. The build signs the app before creating the payload manifest and signs the setup before running the install test. Use the approved thumbprint of a publicly issued code-signing certificate. Windows also trusts roots added by local administrators. The standalone `release-gate.ps1 -Thumbprint <certificate thumbprint>` verifies the outer signature, embedded archive, staged and extracted bytes, both artifact checksums and timestamped signatures. The app and setup must share the signer, and the embedded WebView2 binaries must carry Microsoft signatures.
 - The installer (`installer/Setup.cs`) mirrors `package/mccluster.nsi`: per-user, `%LOCALAPPDATA%\McClusterDesktop\App`,
   Start Menu shortcut, HKCU uninstall entry, no admin, no services. The same executable is the uninstaller.
-- Version: `src/Version.cs` (`AssemblyFileVersion` `0.4.0.0`) is what the in-box compiler stamps on
+- Version: `src/Version.cs` (`AssemblyFileVersion` `0.4.2.0`) is what the in-box compiler stamps on
   `McCluster.exe`. The csproj `<Version>` and `package/mccluster.nsi` `PRODUCT_VERSION` must use the
-  same three-part form `0.4.0` (they previously still said `0.3.0`). `check-version.ps1` checks the
+  same three-part form `0.4.2` (they previously still said `0.3.0`). `check-version.ps1` checks the
   sources and can be run off Windows. After `build-inbox.ps1 -Installer`, `release-gate.ps1` also
   checks that the setup filename and `McCluster.exe` FileVersion agree with that version.
 
@@ -233,6 +236,24 @@ included), TLS against an ingress that presents a leaf under an intermediate (th
 presented a self-signed certificate that is itself the pinned one; the leaf and intermediate cases are
 tested at the callback level), and the panel's "Core (staging)" option (compiled, not driven or
 screenshotted).
+
+Verified for 0.4.2 on Prime (2026-11-29, in-box compiler, unsigned developer build): 0.4.2 is current
+main's EquityNet with the owner chat transport, plus the receipt-signature work that had only existed as
+the uncommitted 0.4.1 build installed on this device. `build-inbox.ps1 -Tests -Installer -AllowDirty`:
+447 desktop checks and 83 installer checks pass. By hand, into a throwaway root, Start Menu folder and
+HKCU key: the 0.4.0 setup installed, the 0.4.2 setup upgraded it in place (file version, receipt and
+uninstall key all 0.4.2), the app opened its window and closed cleanly, and `Uninstall.exe` removed the
+files, shortcut and key while the stable 0.4.1 install, its key and the shared `McClusterDesktop` data
+stayed as they were. `tests\Test-OwnerChatWebView.ps1` passes against the owner workspace's
+`owner-desktop.js`. Fixed on the way: an uninstall that was not given `--start-menu` swept the default
+Programs folder for `EquityNet.lnk` / `McCluster Desktop.lnk` whatever they pointed at, so removing a
+test install deleted the stable install's shortcut (the installer tests did exactly that); a shortcut is
+now removed only when it points into the folder being installed or uninstalled, and the tests compare
+the real Start Menu before and after. `release-gate.ps1` lost its `-Dist` when it dot-sourced
+`check-version.ps1` and threw; it now reports the unsigned build properly. Not verified for 0.4.2: a
+signed release (no certificate), sign-in and owner chat against a live site (the window opens
+`mccluster.org` only, and that site does not serve the owner chat bridge until the owner workspace is
+deployed), a Core (staging) submit from the panel, and Microsoft Store packaging (none exists).
 
 Verified for 0.4.0 (the same day, later): the in-box build with `-Tests -AllowDirty`; the desktop checks
 below plus the new ones (the metering block's keys pinned to the contract on both paths, counters kept

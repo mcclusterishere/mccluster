@@ -482,13 +482,15 @@ namespace McClusterDesktop
         }
     }
 
-    // What the desktop can and cannot check about a Core receipt. .NET Framework 4.8 has no Ed25519, so
-    // the Core's signature is NOT checked here and the verdict says so, with the command that does check
-    // it. The checks below are the ones a holder can do with a hash function alone.
+    // What the desktop checks about a Core receipt. The signature is Ed25519 over the canonical receipt
+    // with signature set to null and the signed flag omitted (the same bytes verifyReceipt covers).
+    // .NET Framework 4.8 has no Ed25519, so the check is the in-process verifier in Ed25519.cs.
+    // The node command remains for a second opinion from the repository verifier.
     internal static class CoreVerification
     {
         internal const string ReceiptSchema = "mccluster-job-receipt/1";
-        internal const string SignatureReason = "not checked by the desktop: .NET Framework 4.8 has no Ed25519, and the Core signs its receipts with Ed25519. Until the command below is run, this receipt's origin and integrity rest on the TLS channel pinned to the profile's CA (or on loopback), not on a signature this app verified.";
+        internal const string SignatureSkipped = "not checked: the receipt is unsigned or the key is missing";
+        internal const string SignatureVerified = "verified by the desktop with Ed25519 over the canonical receipt (signature null, signed flag omitted)";
 
         // The repository's own verifier (verifyReceipt in core/src/compute/jobs.mjs, PR #823), run from the
         // root of a checkout that carries it, on the file --core-submit wrote. Exit 0 only when it verifies.
@@ -552,16 +554,43 @@ namespace McClusterDesktop
             bool signatureNamesKey = !string.IsNullOrWhiteSpace(signedKeyId);
             bool keyPresent = receiptKey != null && !string.IsNullOrWhiteSpace(publishedKeyId) && !string.IsNullOrWhiteSpace(publishedKeyPem);
             bool? keyIdEquals = string.IsNullOrWhiteSpace(publishedKeyId) || !signatureNamesKey ? (bool?)null : publishedKeyId == signedKeyId;
-            // Presence only: whether the signature is GOOD is not decided here (receipt_signature_checked).
             v["receipt_signature_present"] = signaturePresent;
             v["receipt_key_present"] = keyPresent;
             v["receipt_key_id_equals_published_key_id"] = keyIdEquals.HasValue ? (object)keyIdEquals.Value : null;
-            v["receipt_key_source"] = receiptKey == null ? null : "GET /v1/compute/receipt-key on the same Core over the same channel (a key id comparison, not a signature check; an independent verifier pins the key separately)";
+            v["receipt_key_source"] = receiptKey == null ? null : "GET /v1/compute/receipt-key on the same Core over the same channel; the desktop verifies the receipt with this key, and an independent verifier pins the key separately";
             object attestation = Json.Get(receipt, "node_attestation");
             v["node_attestation_as_reported_by_core"] = attestation == null ? null : new Dictionary<string, object> {
                 { "core_reports_verified", Json.Get(attestation, "verified") }, { "matches_output", Json.Get(attestation, "matches_output") }, { "node_id", Json.Get(attestation, "node_id") }, { "checked_by_desktop", false } };
-            v["receipt_signature_checked"] = false;
-            v["receipt_signature_reason"] = SignatureReason;
+            bool attemptSignature = claimsSigned && signaturePresent && signatureNamesKey && keyPresent;
+            bool signatureChecked = false;
+            string signatureReason = SignatureSkipped;
+            string signatureFailure = null;
+            if (attemptSignature)
+            {
+                byte[] publicKey;
+                if (!Ed25519.TryParsePem(publishedKeyPem, out publicKey))
+                {
+                    signatureReason = "the receipt public key is not an Ed25519 SPKI key";
+                    signatureFailure = signatureReason;
+                }
+                else
+                {
+                    byte[] sigBytes = Base64UrlDecode(signatureValue);
+                    byte[] message = Encoding.UTF8.GetBytes(UnsignedCanonical(receipt));
+                    if (sigBytes != null && Ed25519.Verify(publicKey, sigBytes, message))
+                    {
+                        signatureChecked = true;
+                        signatureReason = SignatureVerified;
+                    }
+                    else
+                    {
+                        signatureReason = "the Core signature does not verify";
+                        signatureFailure = signatureReason;
+                    }
+                }
+            }
+            v["receipt_signature_checked"] = signatureChecked;
+            v["receipt_signature_reason"] = signatureReason;
             v["receipt_signature_verify_command"] = VerifyCommand(outFile);
             // Every check must be made and must pass. One that could not be made (a hash, a signature, a
             // key that is not there) is a failed check with its reason, never a pass by absence.
@@ -578,6 +607,7 @@ namespace McClusterDesktop
                 if (!signatureNamesKey) failed.Add("the receipt signature names no key id");
                 if (!keyPresent) failed.Add("no receipt key (key id and public key) was read from the Core");
                 else if (signatureNamesKey && keyIdEquals != true) failed.Add("the receipt signature's key id is not the published receipt key's");
+                if (signatureFailure != null) failed.Add(signatureFailure);
                 if (string.IsNullOrWhiteSpace(receiptIn)) failed.Add("the receipt carries no input hash");
                 else if (submittedInput == null) failed.Add("no submitted input to compare with the receipt's input hash");
                 else if (inputMatches != true) failed.Add("the receipt's input hash is not the hash of what was submitted");
@@ -607,8 +637,19 @@ namespace McClusterDesktop
             sb.Append(", input hash ").Append(Verdict(v["input_hash_matches"], "matches what was submitted", "MISMATCH", "not checkable"));
             sb.Append(", device ").Append((bool)v["receipt_names_device"] ? "named" : "NOT NAMED");
             sb.Append(", signature ").Append((bool)v["receipt_signature_present"] ? "present" : "MISSING").Append(", receipt key ").Append((bool)v["receipt_key_present"] ? "present" : "MISSING").Append(". ");
-            sb.Append("Core signature (").Append(v["receipt_signature_alg"] ?? "none").Append((bool)v["receipt_claims_signed"] ? ", the receipt says signed" : ", the receipt says UNSIGNED").Append("): NOT checked here (no Ed25519 in .NET Framework 4.8); run the repository verifier. ");
-            if ((bool)v["desktop_checks_passed"]) sb.Append("Desktop checks passed; signature unverified.");
+            sb.Append("Core signature (").Append(v["receipt_signature_alg"] ?? "none").Append((bool)v["receipt_claims_signed"] ? ", the receipt says signed" : ", the receipt says UNSIGNED").Append("): ");
+            if ((bool)v["receipt_signature_checked"]) sb.Append("verified by the desktop with Ed25519 over the canonical receipt. ");
+            else
+            {
+                string reason = v["receipt_signature_reason"] as string ?? "";
+                if (reason.StartsWith("not checked", StringComparison.Ordinal)) sb.Append("NOT checked here. ");
+                else sb.Append(reason).Append(". ");
+            }
+            if ((bool)v["desktop_checks_passed"])
+            {
+                if ((bool)v["receipt_signature_checked"]) sb.Append("Desktop checks passed, including the Core signature.");
+                else sb.Append("Desktop checks passed; signature unverified.");
+            }
             else
             {
                 sb.Append("Desktop checks did NOT pass");
@@ -617,6 +658,33 @@ namespace McClusterDesktop
                 sb.Append(".");
             }
             return sb.ToString();
+        }
+
+        // The bytes the Core signs: top-level copy, signed flag omitted, signature null. Nested values are shared.
+        private static string UnsignedCanonical(object receipt)
+        {
+            IDictionary dict = receipt as IDictionary;
+            if (dict == null) return Canonical.Json(receipt);
+            var copy = new Dictionary<string, object>();
+            foreach (DictionaryEntry entry in dict)
+            {
+                string key = Convert.ToString(entry.Key, CultureInfo.InvariantCulture);
+                if (key == "signed" || key == "signature") continue;
+                copy[key] = entry.Value;
+            }
+            copy["signature"] = null;
+            return Canonical.Json(copy);
+        }
+
+        private static byte[] Base64UrlDecode(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return null;
+            string s = text.Replace('-', '+').Replace('_', '/');
+            int pad = s.Length % 4;
+            if (pad == 1) return null;
+            if (pad > 0) s = s + new string('=', 4 - pad);
+            try { return Convert.FromBase64String(s); }
+            catch (FormatException) { return null; }
         }
     }
 

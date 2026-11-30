@@ -45,6 +45,25 @@ internal static class InstallerTests
         }
     }
 
+    private static void MakeShortcut(string shortcutPath, string target)
+    {
+        Type shellType = Type.GetTypeFromProgID("WScript.Shell");
+        object shell = Activator.CreateInstance(shellType);
+        object link = shellType.InvokeMember("CreateShortcut", System.Reflection.BindingFlags.InvokeMethod, null, shell, new object[] { shortcutPath });
+        link.GetType().InvokeMember("TargetPath", System.Reflection.BindingFlags.SetProperty, null, link, new object[] { target });
+        link.GetType().InvokeMember("Save", System.Reflection.BindingFlags.InvokeMethod, null, link, null);
+    }
+
+    // Names only, read only: enough to notice a shortcut appearing or disappearing.
+    private static string ListShortcuts(string folder)
+    {
+        if (!Directory.Exists(folder)) return "";
+        string[] names = Directory.GetFiles(folder, "*.lnk");
+        for (int i = 0; i < names.Length; i++) names[i] = Path.GetFileName(names[i]).ToLowerInvariant();
+        Array.Sort(names, StringComparer.Ordinal);
+        return string.Join("|", names);
+    }
+
     private static bool WaitUntil(Func<bool> condition, int timeoutMs)
     {
         DateTime deadline = DateTime.UtcNow.AddMilliseconds(timeoutMs);
@@ -78,8 +97,14 @@ internal static class InstallerTests
             Assert(manifest.Product == "EquityNet", "manifest names the product EquityNet");
 
             // Upgrade from a pre-rename install: a leftover "McCluster Desktop.lnk" is replaced by "EquityNet.lnk".
+            // The leftover is a real shortcut into this install, which is the only kind the setup may remove.
             Directory.CreateDirectory(startMenu);
-            File.WriteAllText(Path.Combine(startMenu, "McCluster Desktop.lnk"), "legacy shortcut placeholder");
+            MakeShortcut(Path.Combine(startMenu, "McCluster Desktop.lnk"), Path.Combine(app, "McCluster.exe"));
+            // The user's real Start Menu is never part of this test. Its shortcuts are listed (read
+            // only) now and compared at the end: the uninstalls below run without --start-menu on
+            // purpose, the way Windows runs Uninstall.exe, and must not remove anything there.
+            string realPrograms = Environment.GetFolderPath(Environment.SpecialFolder.Programs);
+            string realBefore = ListShortcuts(realPrograms);
 
             // Silent install into the throwaway root.
             RunResult r = Run(setup, installArgs, 120000);
@@ -141,9 +166,16 @@ internal static class InstallerTests
             // A clean cycle without a foreign file leaves no folder behind.
             r = Run(setup, installArgs, 120000);
             Assert(r.ExitCode == 0, "second cycle install exits 0");
+            // Another install's shortcut with the pre-rename name sits in the same Start Menu folder.
+            // It points somewhere else, so removing this install must leave it.
+            string otherShortcut = Path.Combine(startMenu, "McCluster Desktop.lnk");
+            MakeShortcut(otherShortcut, Path.Combine(root, "OtherInstall", "McCluster.exe"));
             r = Run(Path.Combine(app, "Uninstall.exe"), "--silent --uninstall", 120000);
             Assert(r.ExitCode == 0, "second cycle uninstall exits 0");
             Assert(WaitUntil(() => !Directory.Exists(app), 15000), "empty app folder removed after uninstall");
+            Assert(!File.Exists(Path.Combine(startMenu, "EquityNet.lnk")), "this install's shortcut removed in the second cycle");
+            Assert(File.Exists(otherShortcut), "another install's shortcut is kept by this uninstall");
+            Assert(ListShortcuts(realPrograms) == realBefore, "the user's real Start Menu shortcuts are unchanged by install, upgrade and uninstall");
 
             // Refused unconditionally (exit 3): a root outside the user profile, for install and uninstall alike.
             string outside = @"C:\Windows\Temp\mccluster-refuse-" + Guid.NewGuid().ToString("N");

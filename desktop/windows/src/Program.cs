@@ -342,10 +342,11 @@ namespace McClusterDesktop
                 engine.NavigationStarting += delegate(object s, CoreWebView2NavigationStartingEventArgs evt)
                 {
                     Uri dest = NavigationPolicy.HttpsTarget(evt.Uri);
-                    if (NavigationPolicy.IsFirstParty(dest)) return;
+                    // Provider login stays in this window so the site session sticks. Host objects stay off.
+                    if (dest != null && (NavigationPolicy.IsFirstParty(dest) || NavigationPolicy.IsProviderLogin(dest))) return;
                     evt.Cancel = true;
                     store.Log("navigation_blocked", "host", dest == null ? "(invalid)" : dest.IdnHost);
-                    if (dest != null && (evt.IsUserInitiated || NavigationPolicy.IsProviderLogin(dest)))
+                    if (dest != null && evt.IsUserInitiated)
                         AskAboutExternal(dest);
                 };
                 engine.NewWindowRequested += delegate(object s, CoreWebView2NewWindowRequestedEventArgs evt)
@@ -353,7 +354,7 @@ namespace McClusterDesktop
                     evt.Handled = true;
                     Uri dest = NavigationPolicy.HttpsTarget(evt.Uri);
                     if (dest == null || !evt.IsUserInitiated) return;
-                    if (NavigationPolicy.IsFirstParty(dest))
+                    if (NavigationPolicy.IsFirstParty(dest) || NavigationPolicy.IsProviderLogin(dest))
                         BeginInvoke((Action)delegate { if (!IsDisposed) engine.Navigate(dest.AbsoluteUri); });
                     else
                         AskAboutExternal(dest);
@@ -366,7 +367,8 @@ namespace McClusterDesktop
                 engine.SourceChanged += delegate
                 {
                     Uri dest = view.Source;
-                    origin.Text = "  " + (NavigationPolicy.IsFirstParty(dest) ? dest.IdnHost : "mccluster.org");
+                    bool showHost = dest != null && (NavigationPolicy.IsFirstParty(dest) || NavigationPolicy.IsProviderLogin(dest));
+                    origin.Text = "  " + (showHost ? dest.IdnHost : "mccluster.org");
                     SetNavigationButtons();
                 };
                 engine.HistoryChanged += delegate { SetNavigationButtons(); };
@@ -418,15 +420,7 @@ namespace McClusterDesktop
                 try
                 {
                     if (IsDisposed) return;
-                    if (NavigationPolicy.IsProviderLogin(uri))
-                    {
-                        if (MessageBox.Show(this,
-                            "Social sign-in uses your regular browser. Open the McCluster sign-in page there? That browser session does not sign you into this desktop window.",
-                            "Open sign-in in browser", MessageBoxButtons.YesNo, MessageBoxIcon.Information,
-                            MessageBoxDefaultButton.Button2) == DialogResult.Yes)
-                            OpenBrowser(new Uri("https://mccluster.org/account.html"));
-                    }
-                    else if (MessageBox.Show(this, "Open " + uri.IdnHost + " in your default browser?", "External website",
+                    if (MessageBox.Show(this, "Open " + uri.IdnHost + " in your default browser?", "External website",
                         MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
                         OpenBrowser(uri);
                 }

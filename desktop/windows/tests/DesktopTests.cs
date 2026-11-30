@@ -22,6 +22,8 @@ internal static class DesktopTests
     {
         try
         {
+            string ed25519 = Ed25519.SelfTest();
+            Assert(ed25519 == null, "Ed25519 self-test: " + ed25519);
             NavigationPolicyChecks();
             OwnerChatTests.Run(Assert);
             CallSessionTests.Run();
@@ -63,7 +65,7 @@ internal static class DesktopTests
         foreach (string url in new[] { "http://mccluster.org/", "https://mccluster.org:8443/", "https://mccluster.org@example.net/", "https://evil@example.net/", "javascript:alert(1)", "file:///c:/windows/", "https://127.0.0.1/", "https://[::1]/", "https://mccluster.org/\\foo", "https://mccluster.org/\rfoo", "//mccluster.org/", "", null })
             Assert(NavigationPolicy.HttpsTarget(url) == null, "non-standard external target blocked: " + url);
         foreach (string url in new[] { "https://zmnhbrjyhxzhkxmhkexs.supabase.co/auth/v1/authorize?provider=google", "https://accounts.google.com/o/oauth2/v2/auth", "https://appleid.apple.com/auth/authorize", "https://www.facebook.com/v19.0/dialog/oauth", "https://x.com/oauth/authenticate" })
-            Assert(NavigationPolicy.IsProviderLogin(NavigationPolicy.HttpsTarget(url)), "social uses system browser: " + url);
+            Assert(NavigationPolicy.IsProviderLogin(NavigationPolicy.HttpsTarget(url)), "provider login host: " + url);
         Assert(!NavigationPolicy.IsProviderLogin(NavigationPolicy.HttpsTarget("https://accounts.google.com.evil.tld/")), "OAuth spoof blocked");
         Assert(NavigationPolicy.BrowserPage("https://matthew.mccluster.org/auth/?code=not-for-transfer#state").AbsoluteUri == "https://matthew.mccluster.org/auth/", "browser fallback strips query and fragment");
         Assert(NavigationPolicy.BrowserPage("https://foo.tld/auth/?code=not-for-transfer#state").AbsoluteUri == NavigationPolicy.Home, "browser fallback cannot pivot origin");
@@ -340,7 +342,9 @@ internal static class DesktopTests
                 byte[] bytes = System.Text.Encoding.UTF8.GetBytes(body);
                 ctx.Response.ContentType = "application/json";
                 ctx.Response.OutputStream.Write(bytes, 0, bytes.Length);
-                ctx.Response.Close();
+                // The client can finish reading and the finally below can stop the listener before
+                // this Close returns; that teardown race is not a probe failure.
+                try { ctx.Response.Close(); } catch (ObjectDisposedException) { } catch (System.Net.HttpListenerException) { }
             }
         });
         try
@@ -801,9 +805,18 @@ internal static class DesktopTests
         public readonly string Token;
         public readonly string JobId = Guid.NewGuid().ToString();
         public string Mode = "accept"; // accept | refuse | tamper | fail | stuck | force
-        // The receipt's signature block and the published key are labelled fixture text, not key material:
-        // the desktop only checks that they are present and name the same key id, never that they verify.
-        public const string KeyId = "fixture-key-0001";
+        // Signs only these in-process fixture receipts. It is not a Core key and never leaves the test.
+        internal static readonly byte[] ReceiptSeed = new byte[] {
+            0x01, 0x23, 0x45, 0x67, 0x89, 0xab, 0xcd, 0xef, 0x10, 0x32, 0x54, 0x76, 0x98, 0xba, 0xdc, 0xfe,
+            0x0f, 0x1e, 0x2d, 0x3c, 0x4b, 0x5a, 0x69, 0x78, 0x87, 0x96, 0xa5, 0xb4, 0xc3, 0xd2, 0xe1, 0xf0 };
+        public static readonly string KeyId;
+        public static readonly string PublicPem;
+        static CoreFixture()
+        {
+            byte[] pub = Ed25519.PublicKey(ReceiptSeed);
+            KeyId = Ed25519.KeyId(pub);
+            PublicPem = Ed25519.Pem(pub);
+        }
         public bool Signed = true;         // false: the receipt says signed=false and carries no signature
         public bool SignatureValue = true; // false: signed=true but the signature has no value
         public bool PublishKey = true;     // false: /receipt-key answers "not configured"
@@ -888,7 +901,7 @@ internal static class DesktopTests
             Authorized++;
             if (path == "/v1/compute/receipt-key" && method == "GET")
             {
-                Reply(context, 200, new Dictionary<string, object> { { "schema", "mccluster-receipt-key/1" }, { "configured", PublishKey }, { "alg", "ed25519" }, { "key_id", PublishKey ? KeyId : null }, { "public_key_pem", PublishKey ? "FIXTURE PUBLIC KEY TEXT (not a key; nothing here verifies with it)" : null } });
+                Reply(context, 200, new Dictionary<string, object> { { "schema", "mccluster-receipt-key/1" }, { "configured", PublishKey }, { "alg", "ed25519" }, { "key_id", PublishKey ? KeyId : null }, { "public_key_pem", PublishKey ? PublicPem : null } });
                 return;
             }
             if (path == "/v1/compute/jobs" && method == "POST")
@@ -946,15 +959,26 @@ internal static class DesktopTests
             if (view == "/receipt")
             {
                 bool done = final == "done";
-                Reply(context, 200, new Dictionary<string, object> {
+                var receiptDoc = new Dictionary<string, object> {
                     { "schema", "mccluster-job-receipt/1" }, { "issued_at", "2026-11-24T00:00:00.000Z" }, { "issuer", new Dictionary<string, object> { { "kind", "mccluster-core" }, { "instance", "desktop-test-fixture" } } },
                     { "job", new Dictionary<string, object> { { "id", JobId }, { "org_id", StagingOrg }, { "capability", "ai.chat" }, { "implementation", implementation }, { "status", final }, { "attempts", 1 }, { "max_attempts", 3 } } },
                     { "input_sha256", ReceiptInputHash ? Canonical.Sha256Hex(Canonical.Json(submittedInput)) : null }, { "output_sha256", done && ReceiptOutputHash ? genuineHash : null },
                     { "failure", done ? null : new Dictionary<string, object> { { "last_error", "fixture executor failure" }, { "attempts", 1 } } },
                     { "execution", new Dictionary<string, object> { { "lease_id", Guid.NewGuid().ToString() }, { "attempt", 1 }, { "status", final }, { "node_id", "node_fixture_0001" }, { "node_key_fingerprint", "fixture-fingerprint" }, { "node_display_name", "Fixture Node (no hardware)" }, { "hardware_mode", "cpu-only" }, { "platform", "fixture-os" }, { "started_at", "2026-11-24T00:00:00.000Z" }, { "completed_at", "2026-11-24T00:00:00.012Z" }, { "duration_ms", 12 } } },
                     { "inference", new Dictionary<string, object> { { "mode", "single-device" }, { "devices", new[] { "node_fixture_0001" } }, { "group", null } } },
-                    { "node_attestation", new Dictionary<string, object> { { "node_id", "node_fixture_0001" }, { "verified", true }, { "matches_output", done ? (object)true : null } } }, { "signed", Signed },
-                    { "signature", Signed ? new Dictionary<string, object> { { "alg", "ed25519" }, { "key_id", KeyId }, { "value", SignatureValue ? "fixture-signature-text-not-a-signature" : null }, { "covers", "nothing: fixture" } } : null } });
+                    { "node_attestation", new Dictionary<string, object> { { "node_id", "node_fixture_0001" }, { "verified", true }, { "matches_output", done ? (object)true : null } } } };
+                if (Signed && SignatureValue)
+                {
+                    object round = Json.Parse(Json.Compact(receiptDoc));
+                    receiptDoc = (Dictionary<string, object>)round;
+                    SealReceipt(receiptDoc);
+                }
+                else
+                {
+                    receiptDoc["signed"] = Signed;
+                    receiptDoc["signature"] = Signed ? new Dictionary<string, object> { { "alg", "ed25519" }, { "key_id", KeyId }, { "value", null }, { "covers", "nothing: fixture" } } : null;
+                }
+                Reply(context, 200, receiptDoc);
                 return;
             }
             Reply(context, 404, new Dictionary<string, object> { { "error", "not found" }, { "code", "JOB_NOT_FOUND" } });
@@ -965,6 +989,20 @@ internal static class DesktopTests
             try { listener.Stop(); listener.Close(); } catch (Exception) { }
             thread.Join(2000);
         }
+    }
+
+    // Sign the receipt the way the Core does: canonical JSON with signature null and the signed flag omitted.
+    private static void SealReceipt(Dictionary<string, object> receipt)
+    {
+        receipt.Remove("signed");
+        receipt.Remove("signature");
+        receipt["signature"] = null;
+        byte[] sig = Ed25519.Sign(System.Text.Encoding.UTF8.GetBytes(Canonical.Json(receipt)), CoreFixture.ReceiptSeed);
+        string b64 = Convert.ToBase64String(sig).TrimEnd('=').Replace('+', '-').Replace('/', '_');
+        receipt["signed"] = true;
+        receipt["signature"] = new Dictionary<string, object> {
+            { "alg", "ed25519" }, { "key_id", CoreFixture.KeyId }, { "value", b64 },
+            { "covers", "canonical JSON of this receipt with signature null and the signed flag omitted" } };
     }
 
     // The client and the headless document, against the fixture above over plain loopback HTTP (the
@@ -1001,13 +1039,13 @@ internal static class DesktopTests
                 Assert((bool)device["output_marked_fixture"], "a fixture executor's output is flagged, so it can never read as hardware proof");
                 var verification = (Dictionary<string, object>)done["verification"];
                 Assert((bool)verification["receipt_schema_ok"] && (bool)verification["job_id_matches"] && (bool?)verification["output_hash_matches"] == true && (bool?)verification["result_hash_field_matches"] == true && (bool?)verification["input_hash_matches"] == true && (bool)verification["receipt_names_device"] && (bool)verification["desktop_checks_passed"], "schema, job id, output hash, input hash and device are checked and pass");
-                Assert((bool)verification["receipt_signature_checked"] == false && ((string)verification["receipt_signature_reason"]).Contains("no Ed25519") && ((string)verification["receipt_signature_verify_command"]).StartsWith("node --input-type=module -e ") && ((string)verification["receipt_signature_verify_command"]).Contains("verifyReceipt") && ((string)verification["receipt_signature_verify_command"]).Contains("./core/src/compute/jobs.mjs") && ((string)verification["receipt_signature_verify_command"]).EndsWith(" \"<path to core-submit.json>\""), "the Core signature is recorded as NOT checked, with the reason and the exact node command, which names the output file and not where it is");
+                Assert((bool)verification["receipt_signature_checked"] && ((string)verification["receipt_signature_reason"]).Contains("verified by the desktop") && ((string)verification["receipt_signature_verify_command"]).StartsWith("node --input-type=module -e ") && ((string)verification["receipt_signature_verify_command"]).Contains("verifyReceipt") && ((string)verification["receipt_signature_verify_command"]).Contains("./core/src/compute/jobs.mjs") && ((string)verification["receipt_signature_verify_command"]).EndsWith(" \"<path to core-submit.json>\""), "the Core signature is verified by the desktop, and the node command is still recorded with the output file name");
                 Assert((bool)verification["receipt_signature_present"] && (bool)verification["receipt_key_present"] && (bool?)verification["receipt_key_id_equals_published_key_id"] == true && ((List<object>)verification["desktop_checks_failed"]).Count == 0, "done needs signed=true with a signature and key id, the receipt key, and both hashes present and matching; all are here");
                 object attestationCopy = verification["node_attestation_as_reported_by_core"];
                 Assert(Json.Get(attestationCopy, "core_reports_verified") is bool && (bool)Json.Get(attestationCopy, "core_reports_verified") && Json.Obj(attestationCopy) != null && !Json.Obj(attestationCopy).ContainsKey("verified") && (bool)Json.Get(attestationCopy, "checked_by_desktop") == false, "the Core's statement about the node attestation is copied as core_reports_verified; no field named verified exists");
                 string doneText = Json.Pretty(done);
                 Assert(!doneText.Contains(root) && !doneText.Contains(root.Replace("\\", "\\\\")) && !doneText.Contains(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile).Replace("\\", "\\\\")), "the document carries no absolute local path (the --out path was given as one)");
-                Assert((bool)verification["receipt_claims_signed"] && ((string)verification["sentence"]).Contains("NOT checked here") && ((string)verification["sentence"]).Contains("the receipt says signed") && ((string)verification["sentence"]).EndsWith("Desktop checks passed; signature unverified.") && !done.ContainsKey("verified") && !verification.ContainsKey("verified") && !Json.Compact(verification).Contains("\"verified\""), "no field claims the receipt verified; the sentence says what was not checked");
+                Assert((bool)verification["receipt_claims_signed"] && ((string)verification["sentence"]).Contains("verified by the desktop") && ((string)verification["sentence"]).Contains("the receipt says signed") && ((string)verification["sentence"]).EndsWith("Desktop checks passed, including the Core signature.") && !done.ContainsKey("verified") && !verification.ContainsKey("verified") && !Json.Compact(verification).Contains("\"verified\""), "no field is named verified; the sentence says the desktop checked the signature");
                 var attempts = (Dictionary<string, object>)done["attempts"];
                 var timings = (Dictionary<string, object>)done["timings"];
                 Assert((int)attempts["submit_requests"] == 1 && (int)attempts["status_polls"] == 2 && Convert.ToInt32(attempts["job_attempts"]) == 1 && Convert.ToInt32(attempts["lease_attempt"]) == 1 && Convert.ToInt32(attempts["max_attempts"]) == 3, "attempts: one submit request, two bounded polls, the Core's job and lease attempt");
@@ -1015,7 +1053,7 @@ internal static class DesktopTests
                 Assert(fixture.Submissions == 1 && fixture.IdempotencyKeys.Count == 1 && System.Text.RegularExpressions.Regex.IsMatch(fixture.IdempotencyKeys[0] ?? "", "^[!-~]{1,128}$") && fixture.IdempotencyKeys[0] == Json.Str(done["submitted"], "idempotency_key"), "the job was posted once with an Idempotency-Key in the contract's alphabet");
                 Assert(fixture.Authorized == 6 && fixture.Unauthorized == 0, "every request carried the token from the token file as a bearer header (" + fixture.Authorized + " authorized)");
                 string summary = CoreSubmit.Summary(done);
-                Assert(summary.Contains("Device: Fixture Node (no hardware) · node_fixture_0001 · fixture-os") && summary.Contains("Model: fixture-model:0 · digest sha256:fixture-digest") && summary.Contains("Compute mode (hardware_mode): cpu-only · FIXTURE EXECUTOR OUTPUT: not hardware proof") && summary.Contains("Attempts: job 1 of 3 · lease attempt 1") && summary.Contains("Timing: on the device 12 ms") && summary.Contains("Core signature (ed25519, the receipt says signed): NOT checked here"), "the panel's lines name device, model and digest, compute mode, attempts, timing and the honest verdict:\n" + summary);
+                Assert(summary.Contains("Device: Fixture Node (no hardware) · node_fixture_0001 · fixture-os") && summary.Contains("Model: fixture-model:0 · digest sha256:fixture-digest") && summary.Contains("Compute mode (hardware_mode): cpu-only · FIXTURE EXECUTOR OUTPUT: not hardware proof") && summary.Contains("Attempts: job 1 of 3 · lease attempt 1") && summary.Contains("Timing: on the device 12 ms") && summary.Contains("Core signature (ed25519, the receipt says signed): verified by the desktop"), "the panel's lines name device, model and digest, compute mode, attempts, timing and the honest verdict:\n" + summary);
 
                 // 2. A result that no longer hashes to what the receipt commits to.
                 fixture.Mode = "tamper"; fixture.StatusReads = 0;
@@ -1183,11 +1221,16 @@ internal static class DesktopTests
         var output = new Dictionary<string, object> { { "model", "m" }, { "content", "c" } };
         string outputHash = Canonical.Sha256Hex(Canonical.Json(output));
         var result = new Dictionary<string, object> { { "output", output }, { "output_sha256", outputHash } };
-        Func<string, string, string, string, Dictionary<string, object>> receiptOf = (schema, id, hash, node) => new Dictionary<string, object> {
-            { "schema", schema }, { "job", new Dictionary<string, object> { { "id", id }, { "status", "done" } } }, { "input_sha256", Canonical.Sha256Hex(Canonical.Json(input)) }, { "output_sha256", hash },
-            { "execution", new Dictionary<string, object> { { "node_id", node } } }, { "signed", true }, { "signature", new Dictionary<string, object> { { "alg", "ed25519" }, { "key_id", "k1" }, { "value", "v" } } } };
+        Func<string, string, string, string, Dictionary<string, object>> receiptOf = (schema, id, hash, node) =>
+        {
+            var receipt = new Dictionary<string, object> {
+                { "schema", schema }, { "job", new Dictionary<string, object> { { "id", id }, { "status", "done" } } }, { "input_sha256", Canonical.Sha256Hex(Canonical.Json(input)) }, { "output_sha256", hash },
+                { "execution", new Dictionary<string, object> { { "node_id", node } } } };
+            SealReceipt(receipt);
+            return receipt;
+        };
         string id1 = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee";
-        var publishedKey = new Dictionary<string, object> { { "key_id", "k1" }, { "public_key_pem", "test public key text" } };
+        var publishedKey = new Dictionary<string, object> { { "key_id", CoreFixture.KeyId }, { "public_key_pem", CoreFixture.PublicPem } };
         var good = CoreVerification.Check(id1, input, result, receiptOf("mccluster-job-receipt/1", id1, outputHash, "node_x"), publishedKey, null);
         // Each requirement on its own: the only failed check is the one named.
         Func<Dictionary<string, object>, object, string> onlyReason = delegate(Dictionary<string, object> receiptDoc, object keyDoc)
@@ -1205,24 +1248,30 @@ internal static class DesktopTests
         Assert(onlyReason(r, publishedKey) == "the receipt does not say signed=true", "a missing signed flag fails");
         r = goodReceipt(); r["signed"] = "true";
         Assert(onlyReason(r, publishedKey) == "the receipt does not say signed=true", "the string \"true\" is not signed=true");
-        r = goodReceipt(); r["signature"] = new Dictionary<string, object> { { "alg", "ed25519" }, { "key_id", "k1" }, { "value", " " } };
+        r = goodReceipt(); r["signature"] = new Dictionary<string, object> { { "alg", "ed25519" }, { "key_id", CoreFixture.KeyId }, { "value", " " } };
         Assert(onlyReason(r, publishedKey) == "the receipt carries no signature value", "an empty signature value fails: " + onlyReason(r, publishedKey));
         r = goodReceipt(); r["signature"] = new Dictionary<string, object> { { "alg", "ed25519" }, { "value", "v" } };
         Assert(onlyReason(r, publishedKey) == "the receipt signature names no key id", "a signature without a key id fails: " + onlyReason(r, publishedKey));
         r = goodReceipt(); r["signature"] = null;
         Assert(onlyReason(r, publishedKey) == "the receipt carries no signature value | the receipt signature names no key id", "signed=true with no signature block fails twice: " + onlyReason(r, publishedKey));
         Assert(onlyReason(goodReceipt(), null) == "no receipt key (key id and public key) was read from the Core" && onlyReason(goodReceipt(), new Dictionary<string, object> { { "key_id", "k1" }, { "public_key_pem", null } }) == "no receipt key (key id and public key) was read from the Core" && onlyReason(goodReceipt(), new Dictionary<string, object> { { "key_id", null }, { "public_key_pem", "text" } }) == "no receipt key (key id and public key) was read from the Core", "a missing receipt key, or one without its id or its public key, fails");
-        Assert(onlyReason(goodReceipt(), new Dictionary<string, object> { { "key_id", "k2" }, { "public_key_pem", "text" } }) == "the receipt signature's key id is not the published receipt key's", "a receipt signed under another key id than the published one fails");
-        r = goodReceipt(); r["input_sha256"] = null;
+        Assert(onlyReason(goodReceipt(), new Dictionary<string, object> { { "key_id", "k2" }, { "public_key_pem", CoreFixture.PublicPem } }) == "the receipt signature's key id is not the published receipt key's", "a receipt signed under another key id than the published one fails");
+        Assert(onlyReason(goodReceipt(), new Dictionary<string, object> { { "key_id", CoreFixture.KeyId }, { "public_key_pem", "not-a-key" } }) == "the receipt public key is not an Ed25519 SPKI key", "a published key that is not an Ed25519 SPKI key fails once");
+        r = goodReceipt(); r["input_sha256"] = null; SealReceipt(r);
         Assert(onlyReason(r, publishedKey) == "the receipt carries no input hash" && CoreVerification.Check(id1, input, result, r, publishedKey, null)["input_hash_matches"] == null, "a missing input hash is a failed check, not a pass");
-        r = goodReceipt(); r["output_sha256"] = "";
+        r = goodReceipt(); r["output_sha256"] = ""; SealReceipt(r);
         Assert(onlyReason(r, publishedKey) == "the receipt carries no output hash" && CoreVerification.Check(id1, input, result, r, publishedKey, null)["output_hash_matches"] == null, "a missing output hash is a failed check, not a pass");
         Assert(((List<object>)CoreVerification.Check(id1, null, result, goodReceipt(), publishedKey, null)["desktop_checks_failed"]).Contains("no submitted input to compare with the receipt's input hash"), "an input hash that could not be compared is a failed check");
         Assert(onlyReason(receiptOf("mccluster-job-receipt/1", id1, "00" + outputHash.Substring(2), "node_x"), publishedKey) == "the result's output does not hash to the receipt's output hash" && onlyReason(receiptOf("mccluster-desktop-receipt/2", id1, outputHash, "node_x"), publishedKey).StartsWith("the receipt schema is mccluster-desktop-receipt/2") && onlyReason(receiptOf("mccluster-job-receipt/1", id1, outputHash, " "), publishedKey) == "the receipt names no device (execution.node_id)", "with the key present, a wrong hash, schema or device is the one reason recorded");
-        var attested = goodReceipt(); attested["node_attestation"] = new Dictionary<string, object> { { "verified", true }, { "matches_output", true }, { "node_id", "node_x" } };
+        var attested = goodReceipt(); attested["node_attestation"] = new Dictionary<string, object> { { "verified", true }, { "matches_output", true }, { "node_id", "node_x" } }; SealReceipt(attested);
         var copied = (Dictionary<string, object>)CoreVerification.Check(id1, input, result, attested, publishedKey, null)["node_attestation_as_reported_by_core"];
         Assert(copied.ContainsKey("core_reports_verified") && (bool)copied["core_reports_verified"] && !copied.ContainsKey("verified") && (bool)copied["checked_by_desktop"] == false && !Json.Compact(CoreVerification.Check(id1, input, result, attested, publishedKey, null)).Contains("\"verified\""), "the Core's attestation verdict is copied as core_reports_verified; the verification block has no field named verified");
-        Assert((bool)good["desktop_checks_passed"] && (bool)good["receipt_signature_checked"] == false && (bool)good["receipt_claims_signed"] && (bool?)good["receipt_key_id_equals_published_key_id"] == true && ((string)good["receipt_signature_verify_command"]).Contains("<the file --core-submit wrote>") && ((string)good["sentence"]).EndsWith("Desktop checks passed; signature unverified."), "a signed receipt that passes every desktop check is still 'signature unverified'");
+        Assert((bool)good["desktop_checks_passed"] && (bool)good["receipt_signature_checked"] && (bool)good["receipt_claims_signed"] && (bool?)good["receipt_key_id_equals_published_key_id"] == true && ((string)good["receipt_signature_verify_command"]).Contains("<the file --core-submit wrote>") && ((string)good["sentence"]).EndsWith("Desktop checks passed, including the Core signature."), "a signed receipt that passes every desktop check includes the Core signature");
+        r = goodReceipt();
+        var flipped = (Dictionary<string, object>)r["signature"];
+        string sigValue = (string)flipped["value"];
+        flipped["value"] = sigValue.Substring(0, sigValue.Length - 1) + (sigValue[sigValue.Length - 1] == 'A' ? "B" : "A");
+        Assert(onlyReason(r, publishedKey) == "the Core signature does not verify", "a flipped signature byte is the one failure: " + onlyReason(r, publishedKey));
         Assert(!(bool)CoreVerification.Check(id1, input, result, receiptOf("mccluster-desktop-receipt/2", id1, outputHash, "node_x"), null, null)["desktop_checks_passed"], "a wrong receipt schema fails");
         Assert(!(bool)CoreVerification.Check(id1, input, result, receiptOf("mccluster-job-receipt/1", "ffffffff-bbbb-4ccc-8ddd-eeeeeeeeeeee", outputHash, "node_x"), null, null)["desktop_checks_passed"], "a receipt for another job fails");
         Assert(!(bool)CoreVerification.Check(id1, input, result, receiptOf("mccluster-job-receipt/1", id1, "00" + outputHash.Substring(2), "node_x"), null, null)["desktop_checks_passed"], "a wrong output hash fails");
