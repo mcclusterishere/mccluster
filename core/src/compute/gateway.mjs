@@ -1,3 +1,4 @@
+import { fleetEvidenceEnabled, fleetGitForSignedHeartbeat } from './fleet-evidence.mjs';
 import http from 'node:http';
 import { COMPUTE_PROTOCOL, DEFAULT_CLOCK_SKEW_MS, clampYieldSeconds, claimableManifest, countLiveGpuNodes, enrollmentLabels, heartbeatLabels, validateCapabilityManifest, validateEnrollment, validateInventory, validateLoad, validateNodeId } from './protocol.mjs';
 import { keyFingerprint, nodeIdFromPublicKey, SIGNATURE_HEADERS, verifySignedRequest } from './signature.mjs';
@@ -191,6 +192,11 @@ async function route(req, res) {
   if (url.pathname === '/v1/compute/heartbeat' && req.method === 'POST') {
     const capabilities = body.capabilities ? validateCapabilityManifest(body.capabilities) : undefined;
     const inventory = body.inventory ? validateInventory(body.inventory) : undefined;
+    // Unlike enrollment, this path has already checked the node key/signature and nonce.
+    if (inventory && fleetEvidenceEnabled(process.env) && node.labels?.enrolled_trust === 'owned') {
+      const git = fleetGitForSignedHeartbeat(body.inventory?.runtime?.fleet_git_evidence, Date.now());
+      if (git) inventory.runtime.fleet_git_evidence = git;
+    }
     const load = body.load ? validateLoad(body.load) : undefined;
     const scoped = constrainScopedHeartbeat(node, {
       capabilities, maxLeases: body.max_leases,

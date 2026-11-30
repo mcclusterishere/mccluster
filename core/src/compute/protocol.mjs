@@ -56,7 +56,7 @@ export function validateCapabilityManifest(input) {
 }
 
 function runtimeWithLocality(runtime) {
-  const { locality, cluster, ...rest } = runtime;
+  const { locality, cluster, fleet_git_evidence: _fleetGit, ...rest } = runtime;
   return { ...rest, ...(cluster !== undefined ? { cluster: normalizeCluster(cluster) } : {}),
     ...(locality !== undefined ? { locality: normalizeLocality(locality) } : {}) };
 }

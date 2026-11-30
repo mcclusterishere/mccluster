@@ -4,6 +4,7 @@
 import { clusterCandidates, localityGroups, nearbyDevices, roleOf } from './locality.mjs';
 import { createHash, createPublicKey, randomBytes, randomUUID } from 'node:crypto';
 import { rest } from '../supabase.mjs';
+import { fleetEvidenceEnabled, uniqueOwnedFleetNodes, projectFleetMachine } from './fleet-evidence.mjs';
 import { keyFingerprint, nodeIdFromPublicKey } from './signature.mjs';
 import { validateEnrollment, validateNodeId } from './protocol.mjs';
 import { OWNER_MODELS } from './owner-routing.mjs';
@@ -177,6 +178,35 @@ export function createDeviceService({ restImpl = rest, now = Date.now, secret = 
       ...(enrollmentResult.status === 'rejected' ? { enrollment_unavailable_reason: schemaError(enrollmentResult.reason).message } : {}),
       coordinator: 'McCluster Core on OVH', observed_at: new Date(time).toISOString() };
   }
+  async function evidence(input, { actor } = {}) {
+    if (!fleetEvidenceEnabled(env)) throw failure('Fleet evidence is disabled.', 'FLEET_EVIDENCE_DISABLED', 503);
+    if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).some(k => k !== 'org_id')) {
+      throw failure('Supply only the house organization.', 'FLEET_EVIDENCE_BAD_INPUT');
+    }
+    try {
+      const org = await requireOwner(input.org_id, actor);
+      const { body } = await readNodes({ org_id: `eq.${org}`, order: 'enrolled_at.asc', limit: '100' });
+      if (!Array.isArray(body)) throw new Error('No fleet response');
+      const time = now();
+      const nodes = uniqueOwnedFleetNodes(body, org);
+      const feeds = await Promise.all(nodes.map(async node => {
+        try {
+          const result = await restImpl(query('ops_compute_leases', {
+            select: 'id,task_id,node_id,status,completed_at,ops_compute_tasks!inner(id,org_id,status,capability)',
+            'ops_compute_tasks.org_id': `eq.${org}`, node_id: `eq.${node.id}`, status: 'eq.done',
+            order: 'completed_at.desc.nullslast', limit: '16',
+          }));
+          return Array.isArray(result.body) ? result.body : null;
+        } catch { return null; } // Unknown receipt feed, not no receipts.
+      }));
+      const observedReceipts = feeds.flatMap((rows, i) => (rows || []).filter(row => row?.node_id === nodes[i].id));
+      const devices = nodes.map((node, i) => projectFleetMachine(node, feeds[i] ? observedReceipts : null, org, time));
+      return { version: 1, observed_at: new Date(time).toISOString(), devices };
+    } catch (error) {
+      if (['DEVICE_OWNER_REQUIRED','DEVICE_ORG_DENIED','DEVICE_HOUSE_UNAVAILABLE','DEVICE_REQUEST_INVALID'].includes(error?.code)) throw error;
+      throw failure('Fleet evidence is temporarily unavailable.', 'FLEET_EVIDENCE_UNAVAILABLE', 503);
+    }
+  }
   async function createEnrollment(args, { actor } = {}) {
     const orgId = await requireOwner(args.org_id, actor);
     await assertDeviceWorkspaceSchema({ restImpl });
@@ -241,7 +271,7 @@ export function createDeviceService({ restImpl = rest, now = Date.now, secret = 
     if (!result?.task?.id) throw failure('Core did not accept the device test. Refresh and try again.', 'DEVICE_TEST_NOT_QUEUED', 503);
     return { task_id: result.task.id, status: result.task.status || 'queued', node_id: node.id };
   }
-  return { list, createEnrollment, update, test };
+  return { list, evidence, createEnrollment, update, test };
 }
 
 // Called by the existing gateway only. Consumption and node insertion are one
