@@ -39,7 +39,7 @@ xcrun simctl launch booted org.mccluster.app.ios.staging
 ```
 
 These launch options exist only for automated screenshots. A person uses the buttons.
-- `--tab music|m|world|control`
+- `--tab music|m|world|control`, `--world-feed`, `--globe-select-first`, `--open-album <slug>`, `--play-first`
 - `--staging-sign-in`
 - `--owner-screen chat|devices|clusters|jobs|command|projects|settings`
 - `--open-latest-thread`
@@ -53,7 +53,8 @@ These launch options exist only for automated screenshots. A person uses the but
 | Shared bottom bar (Play, M, Globe/World, Control for the owner; account top-right) | Tab bar + account button | Native. Analytics excluded by request. |
 | Installed-app compact music dock | Tab-bar bottom accessory with title, Play/Pause, Next | Native |
 | `listen.html`, `album.html` · `GET /data/albums.json` | Play → album grid → album → track playback (AVPlayer, streams from `mccluster.org/assets/audio`) | Native, live data |
-| World feed (`index.html` / `mnet.html`) · `GET /v1/world/news` | World → news with GDELT attribution, opens articles | Native, live data |
+| World globe (`index.html` / `action-globe.html`) · `GET /v1/world/news` places | World → **Globe**: interactive 3D satellite globe (MapKit), live news pins, tap for the story | Native, live data |
+| World feed · `GET /v1/world/news` | World → Feed: news with GDELT attribution, opens articles | Native, live data |
 | Member feed, live rooms, missions · `/v1/mnet/feed`, `/v1/mnet/live/*`, Supabase `action_missions` | World → unavailable card | **Unavailable:** 401 without a member session; the site reads missions through its database client, which the app does not embed. Needs member sign-in or a public missions endpoint. |
 | Product doors (Equity Uprise, Hitman's Halo, PRIM3, Game Hub, Whip, WE Manufacture, Corp, Privacy) | M → doors | Live site in a Safari view |
 | `account.html` / owner sign-in | Account button → Owner sign-in | Staging owner only. Production native sign-in unavailable (needs #821's owner-workspace release and an approved native auth client). |
@@ -65,7 +66,8 @@ These launch options exist only for automated screenshots. A person uses the but
 | Control › System › Command (approvals, objectives) | Approvals & objectives | **Unavailable here:** the isolated staging gateway allowlist omits `core.resume` and objective tools. |
 | Project / workstream controls (System › Command, Create › Build) | Projects | **Unavailable here:** same staging allowlist. Lists the tools the session can see. |
 | Add device (enrollment) · `core.compute.enrollment.create` | Settings → one-time code for a Mac or PC (shown once; local-only pasteboard, 90 s) | Native, staging |
-| Control › Inbox, Sell, Create (other), System overview/resources | — | Not in this build. Web Control Room. |
+| Control › System › Overview (health) · public `GET /v1/health`, owner `GET /v1/status` | Control → System → Status | Native: production read-only health beside staging owner status |
+| Control › Inbox, Sell, Create (other), System resources/observability | — | Not in this build (see remaining gaps). |
 | Control › Analytics | — | Out of scope by request |
 
 The Ask McCluster ZIP handoff was not on this Mac. Chat follows the repo's Ask McCluster design

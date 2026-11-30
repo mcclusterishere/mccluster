@@ -1,5 +1,6 @@
 import SwiftUI
 import AVFoundation
+import MapKit
 import McClusterDesign
 #if canImport(SafariServices)
 import SafariServices
@@ -31,7 +32,14 @@ public enum PublicAPI {
 
 // MARK: - World
 
-struct NewsItem: Decodable, Identifiable, Hashable { let id: String; let title: String; let url: String?; let domain: String?; let seen_at: String?; let place: String?; let country: String? }
+struct NewsItem: Decodable, Identifiable, Hashable {
+    let id: String; let title: String; let url: String?; let domain: String?; let seen_at: String?; let place: String?; let country: String?
+    let lat: Double?; let lon: Double?
+    var coordinate: CLLocationCoordinate2D? {
+        guard let lat, let lon, (-90...90).contains(lat), (-180...180).contains(lon) else { return nil }
+        return CLLocationCoordinate2D(latitude: lat, longitude: lon)
+    }
+}
 struct NewsPage: Decodable { let items: [NewsItem]; let attribution: Attribution? ; struct Attribution: Decodable, Hashable { let name: String; let url: String } }
 
 @MainActor final class WorldModel: ObservableObject {
@@ -49,10 +57,27 @@ struct NewsPage: Decodable { let items: [NewsItem]; let attribution: Attribution
 }
 
 public struct WorldView: View {
+    enum Mode: String, CaseIterable { case globe = "Globe", feed = "Feed" }
     @StateObject private var model = WorldModel()
+    @State private var mode: Mode = CommandLine.arguments.contains("--world-feed") ? .feed : .globe
     @State private var opened: URL?
     public init() {}
     public var body: some View {
+        VStack(spacing: 0) {
+            Picker("World view", selection: $mode) { ForEach(Mode.allCases, id: \.self) { Text($0.rawValue) } }
+                .pickerStyle(.segmented).padding(.horizontal, 16).padding(.vertical, 8)
+            switch mode {
+            case .globe: GlobeView(model: model, opened: $opened)
+            case .feed: feed
+            }
+        }
+        .task { if model.items.isEmpty { await model.load() } }
+        .mcPage()
+        .navigationTitle("World")
+        .sheet(item: $opened) { url in SafariSheet(url: url) }
+    }
+
+    private var feed: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 MCSectionTitle("World", subtitle: "One feed for what is happening, with missions in it.")
@@ -62,25 +87,66 @@ public struct WorldView: View {
                 if let error = model.error { MCUnavailable("World news unavailable", reason: error, dependency: "GET api.mccluster.org/v1/world/news") }
                 if model.loading && model.items.isEmpty { ProgressView().frame(maxWidth: .infinity) }
                 ForEach(model.items) { item in
-                    Button { opened = item.url.flatMap(URL.init(string:)) } label: {
-                        MCCard {
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text(item.title).font(MC.body(16, weight: .medium)).foregroundStyle(MC.text).multilineTextAlignment(.leading)
-                                HStack(spacing: 6) {
-                                    if let place = item.place ?? item.country { MCPill(place, color: MC.gold) }
-                                    Text(item.domain ?? "").font(MC.body(12)).foregroundStyle(MC.muted)
-                                }
-                            }
-                        }
-                    }.buttonStyle(.plain)
+                    Button { opened = item.url.flatMap(URL.init(string:)) } label: { NewsCard(item: item) }.buttonStyle(.plain)
                 }
                 if let attribution = model.attribution { Text("News locations from \(attribution.name).").font(MC.body(11)).foregroundStyle(MC.muted) }
             }.padding(16)
         }
         .refreshable { await model.load() }
-        .task { if model.items.isEmpty { await model.load() } }
-        .mcPage()
-        .sheet(item: $opened) { url in SafariSheet(url: url) }
+    }
+}
+
+struct NewsCard: View {
+    let item: NewsItem
+    var body: some View {
+        MCCard {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(item.title).font(MC.body(16, weight: .medium)).foregroundStyle(MC.text).multilineTextAlignment(.leading)
+                HStack(spacing: 6) {
+                    if let place = item.place ?? item.country { MCPill(place, color: MC.gold) }
+                    Text(item.domain ?? "").font(MC.body(12)).foregroundStyle(MC.muted)
+                }
+            }
+        }
+    }
+}
+
+/// The interactive Globe: Apple's 3D satellite globe with the live news locations as tappable pins
+/// (the site's World globe draws the same /v1/world/news places). Drag to spin, pinch to zoom, tap a pin.
+struct GlobeView: View {
+    @ObservedObject var model: WorldModel
+    @Binding var opened: URL?
+    @State private var selection: String?
+    @State private var position: MapCameraPosition = .camera(MapCamera(centerCoordinate: CLLocationCoordinate2D(latitude: 25, longitude: -40), distance: 26_000_000))
+
+    var body: some View {
+        let placed = model.items.filter { $0.coordinate != nil }
+        ZStack(alignment: .bottom) {
+            Map(position: $position, selection: $selection) {
+                ForEach(placed) { item in
+                    Marker(item.place ?? item.country ?? "News", systemImage: "newspaper.fill", coordinate: item.coordinate!)
+                        .tint(MC.gold).tag(item.id)
+                }
+            }
+            .mapStyle(.imagery(elevation: .realistic))
+            .mapControls { MapCompass(); MapPitchToggle() }
+            .accessibilityLabel("World globe with \(placed.count) news locations")
+            VStack(spacing: 8) {
+                if let item = placed.first(where: { $0.id == selection }) {
+                    Button { opened = item.url.flatMap(URL.init(string:)) } label: { NewsCard(item: item) }.buttonStyle(.plain)
+                } else {
+                    Text(model.loading && model.items.isEmpty ? "Loading world news…" : "\(placed.count) live news locations · tap a pin")
+                        .font(MC.body(12, weight: .medium)).padding(.horizontal, 12).padding(.vertical, 6)
+                        .background(MC.ink.opacity(0.75), in: Capsule()).foregroundStyle(MC.text)
+                }
+                if let attribution = model.attribution { Text("News locations from \(attribution.name)").font(MC.body(10)).foregroundStyle(MC.muted) }
+            }
+            .padding(.horizontal, 16).padding(.bottom, 96)
+        }
+        .onAppear { if CommandLine.arguments.contains("--globe-select-first") { selection = placed.first?.id } }
+        .onChange(of: model.items) { _, items in
+            if CommandLine.arguments.contains("--globe-select-first"), selection == nil { selection = items.first(where: { $0.coordinate != nil })?.id }
+        }
     }
 }
 
@@ -123,6 +189,7 @@ struct Catalog: Decodable { let albums: [Album] }
 
 public struct MusicView: View {
     @StateObject private var model = MusicModel()
+    @State private var autoOpen: Album?
     public init() {}
     public var body: some View {
         ScrollView {
@@ -138,7 +205,7 @@ public struct MusicView: View {
                                     .overlay { AsyncImage(url: PublicAPI.asset(album.art)) { $0.resizable().scaledToFill() } placeholder: { MC.surface2 } }
                                     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                                 Text(album.name ?? album.slug).font(MC.body(15, weight: .bold)).foregroundStyle(MC.text).lineLimit(1)
-                                Text("\(album.by ?? "McCluster") · \(album.tracks.count) tracks").font(MC.body(12)).foregroundStyle(MC.muted).lineLimit(1)
+                                Text(album.tag ?? "\(album.tracks.count) tracks").font(MC.body(12)).foregroundStyle(MC.muted).lineLimit(1)
                             }
                         }.buttonStyle(.plain)
                     }
@@ -146,7 +213,17 @@ public struct MusicView: View {
             }.padding(16)
         }
         .navigationDestination(for: Album.self) { AlbumView(album: $0) }
-        .task { if model.albums.isEmpty { await model.load() } }
+        .navigationDestination(item: $autoOpen) { AlbumView(album: $0) }
+        .task {
+            if model.albums.isEmpty { await model.load() }
+            // Automated checks only: --open-album <slug> [--play-first].
+            let args = CommandLine.arguments
+            if let i = args.firstIndex(of: "--open-album"), args.indices.contains(i + 1), autoOpen == nil,
+               let album = model.albums.first(where: { $0.slug == args[i + 1] }) {
+                autoOpen = album
+                if args.contains("--play-first"), let track = album.tracks.first(where: { $0.src != nil }) { NowPlaying.shared.play(track, in: album) }
+            }
+        }
         .mcPage()
     }
 }
@@ -191,7 +268,7 @@ public struct NowPlayingDock: View {
                 Image(systemName: "music.note").foregroundStyle(MC.gold)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(track.title).font(MC.body(13, weight: .bold)).lineLimit(1)
-                    Text(nowPlaying.album?.by ?? nowPlaying.album?.name ?? "").font(MC.body(11)).foregroundStyle(MC.muted).lineLimit(1)
+                    Text(nowPlaying.album?.name ?? "").font(MC.body(11)).foregroundStyle(MC.muted).lineLimit(1)
                 }
                 Spacer()
                 Button { nowPlaying.toggle() } label: { Image(systemName: nowPlaying.isPlaying ? "pause.fill" : "play.fill") }

@@ -1,5 +1,8 @@
 import SwiftUI
 import CoreText
+#if canImport(UIKit)
+import UIKit
+#endif
 
 /// The McCluster site's visual language (mccluster.org at main 251dde77): near-black ink, warm off-white text,
 /// McCluster gold, warm dark surfaces, ruby for errors, 18 pt radius, Archivo body and Anton display type.
@@ -18,7 +21,8 @@ public enum MC {
 
     public static func display(_ size: CGFloat) -> Font { .custom("Anton-Regular", size: size, relativeTo: .largeTitle) }
     public static func body(_ size: CGFloat = 16, weight: Font.Weight = .regular) -> Font {
-        let name = weight == .bold || weight == .semibold ? "Archivo-Bold" : weight == .medium ? "Archivo-Medium" : "Archivo-Regular"
+        // PostScript names inside the repo's Archivo files (native/assets/fonts) are the SemiBold family's.
+        let name = weight == .bold || weight == .semibold ? "ArchivoSemiBold-Bold" : weight == .medium ? "ArchivoSemiBold-Medium" : "ArchivoSemiBold-Regular"
         return .custom(name, size: size, relativeTo: .body)
     }
 
@@ -33,6 +37,16 @@ public enum MC {
         }
     }
     @MainActor private static var registered = false
+
+    /// Navigation titles in the site's type: Anton for large titles, Archivo for inline titles.
+    @MainActor public static func applyNavigationAppearance() {
+        #if canImport(UIKit)
+        let text = UIColor(red: 244/255, green: 239/255, blue: 230/255, alpha: 1)
+        let appearance = UINavigationBar.appearance()
+        if let anton = UIFont(name: "Anton-Regular", size: 34) { appearance.largeTitleTextAttributes = [.font: anton, .foregroundColor: text] }
+        if let archivo = UIFont(name: "ArchivoSemiBold-Bold", size: 17) { appearance.titleTextAttributes = [.font: archivo, .foregroundColor: text] }
+        #endif
+    }
 }
 
 /// A card in the site's style.

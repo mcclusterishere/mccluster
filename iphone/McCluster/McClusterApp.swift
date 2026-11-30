@@ -7,7 +7,7 @@ import McClusterKit
 @main
 struct McClusterApp: App {
     @StateObject private var store = OwnerStore(console: OwnerConsole())
-    init() { MC.registerFonts() }
+    init() { MC.registerFonts(); MC.applyNavigationAppearance() }
     var body: some Scene {
         WindowGroup { AppShell(store: store).preferredColorScheme(.dark) }
     }
