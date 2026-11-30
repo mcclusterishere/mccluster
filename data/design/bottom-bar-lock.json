@@ -1,0 +1,19 @@
+{
+  "law": "AGENTS.md -> Hard rules -> 16",
+  "record": "docs/control-plane/BOTTOM-BAR-LAW.md",
+  "files": {
+    "css/installed-app-dock.css": "562350825526f11f4373fef9ebc44b7c664bb145f9fada1b496c31c9c49cce3e",
+    "js/installed-app-dock.js": "33129bc0f831202bfd9a1748932f1f4bfaa700e58374bd2b07f65b6d0920b525"
+  },
+  "allowed_growth": [
+    "html.mcc-installed-app.mcc-app-dock-active .appbar.has-status"
+  ],
+  "changes": [
+    {
+      "date": "2026-11-30",
+      "authority": "owner",
+      "words": "we need that to be a forever thing. like the 10 commandments.",
+      "what": "The lock is created over the bar as it stands on main. No change to the bar."
+    }
+  ]
+}

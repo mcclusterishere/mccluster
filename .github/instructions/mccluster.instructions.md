@@ -24,5 +24,6 @@ Hard rules — headings only; the law is `AGENTS.md` → Hard rules:
 13. Canonical AI name: McCluster.
 14. Mobile first, responsive up.
 15. One platform, tenant properties, separate entities. Never collapse them.
+16. The bottom bar is the owner's design. Fix inside it; never redesign it.
 
 Local product gates (control repo only; satellites do not copy these): Equity Uprise building, floor, B1, roof, 3D, 360, plan, render or spatial-lore work reads `docs/design/equity-uprise-building/AGENTS.md` (run its context audit) and then `docs/design/equity-uprise-building/REFERENCE-AUTHORITY.md` and the files it orders, and generated images are never geometry authority; Uprise World / Living Sketch reads `AGENTS.md` → "Uprise World" and `docs/uprise-world/`; PRIM3 Site 0 reads `assets/3d/prim3-site0/AGENTS.md`; game worlds and portals read `docs/universe/UNIVERSE-SCHEMA.md`.

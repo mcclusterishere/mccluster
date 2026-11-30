@@ -26,6 +26,8 @@ Source: `workers/mccluster`.
 
 13. **Never collapse McCluster Corp and Matthew McCluster.** What the platform shows as its own carries McCluster Corp's metadata (today its root and `/company`; every platform page from P2; Organization `url` `https://mccluster.org/`); Matthew's profile pages are Matthew-first wherever they are shown, with their canonical on `matthew.mccluster.org` (the I AM HERE album is a front door there, not the identity). Whip Equipped LLC is Matthew's separate company, not a McCluster Corp brand; PRIM3 is McCluster Corp's learning product. Keep stable `@id`s; the Organization's `url` is `https://mccluster.org/`. Read `docs/control-plane/DOMAINS-AND-ENTITIES.md` and `data/seo/domain-architecture.json` before touching the platform's or a tenant's metadata, structured data or navigation.
 
+14. **The bottom bar is the owner's design, forever.** One small bar, one row, 46 px, one Play/Pause, the song at its sides, on every page. Fix a defect inside that design; never add a row, a second control or a bigger bar. It changes only on the owner's quoted words. Full rule: `AGENTS.md` → Hard rules → 16; record: `docs/control-plane/BOTTOM-BAR-LAW.md`.
+
 ## The plane
 
 | Piece | Canonical |
@@ -56,6 +58,7 @@ There is no Worker named `mccluster-core`. Do not create one.
 13. Canonical AI name: McCluster.
 14. Mobile first, responsive up.
 15. One platform, tenant properties, separate entities. Never collapse them.
+16. The bottom bar is the owner's design. Fix inside it; never redesign it.
 
 ## Local product gates (control repo only; satellites do not copy these)
 

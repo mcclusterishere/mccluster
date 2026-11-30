@@ -40,6 +40,7 @@ There is no Worker named `mccluster-core`. Do not create one. Do not scaffold a 
 13. Canonical AI name: McCluster.
 14. Mobile first, responsive up.
 15. One platform, tenant properties, separate entities. Never collapse them.
+16. The bottom bar is the owner's design. Fix inside it; never redesign it.
 
 ## Local product gates (control repo only; satellites do not copy these)
 

@@ -586,7 +586,7 @@ test("the adapters are thin pointers at AGENTS.md: every hard-rule heading, no c
   const agents = read("AGENTS.md");
   const hardRules = agents.split("## Hard rules")[1].split("\n## ")[0];
   const headings = [...hardRules.matchAll(/^(\d+)\. \*\*(.+?)\*\*/gm)].map((m) => [Number(m[1]), m[2]]);
-  assert.deepEqual(headings.map(([n]) => n), Array.from({ length: 15 }, (_, i) => i + 1), "AGENTS.md carries hard rules 1–15");
+  assert.deepEqual(headings.map(([n]) => n), Array.from({ length: 16 }, (_, i) => i + 1), "AGENTS.md carries hard rules 1–16");
   assert.equal(headings[14][1], HEADING_15, "hard rule 15 is the one-platform rule");
   assert.match(agents, /^## AI work: read the harness first$/m, "the AI-HARNESS read gate is law, not a vendor courtesy");
   assert.match(agents, /^## Autonomous operations contract$/m, "the unattended-agent contract applies to every agent");
