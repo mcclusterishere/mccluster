@@ -50,6 +50,7 @@ const REMOTE_CAPABILITIES = new Set([
   'core.ai.turn.get',
   'core.ai.turn.stop',
   'core.compute.devices.list',
+  'core.compute.devices.loadout',
   'core.compute.enrollment.create',
   'core.compute.device.update',
   'core.compute.device.test',
