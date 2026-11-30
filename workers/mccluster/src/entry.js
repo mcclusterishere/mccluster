@@ -1,3 +1,4 @@
+import { handleEuCreatorInvite } from './eu-creator-invite.js';
 import core from './index.js';
 import { applyCors, corsHeaders, fail, logEvent, reply } from './lib/http.js';
 import { handleClientRequest } from './client.js';
@@ -608,6 +609,8 @@ async function dispatchRequest(request, env, ctx) {
 
 export default {
   async fetch(request, env, ctx) {
+    const eu = await handleEuCreatorInvite(request, env, authUser);
+    if (eu) return eu; // do not send invite request metadata to generic observability
     return observeControlRequest(request, env, ctx, (tracedRequest) => dispatchRequest(tracedRequest, env, ctx));
   },
 

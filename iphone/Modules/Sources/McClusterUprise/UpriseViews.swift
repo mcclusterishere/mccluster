@@ -3,8 +3,9 @@ import McClusterDesign
 
 /// Clear label on every Equity Uprise screen while it runs against the staging fixture.
 struct FixtureBadge: View {
+    let fixture: Bool
     var body: some View {
-        Label("STAGING FIXTURE · not production", systemImage: "testtube.2")
+        Label(fixture ? "STAGING FIXTURE · not production" : "PRIVATE STAGING · verified account", systemImage: "testtube.2")
             .font(MC.body(11, weight: .bold)).tracking(0.5)
             .padding(.horizontal, 9).padding(.vertical, 4)
             .foregroundStyle(.black).background(MC.gold, in: Capsule())
@@ -21,7 +22,7 @@ public struct UpriseRootView: View {
         NavigationStack(path: $store.path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    FixtureBadge()
+                    FixtureBadge(fixture: store.fixtureMode)
                     MCSectionTitle("Equity Uprise", subtitle: store.user.map { "Signed in as \($0.name)" } ?? "Creator workspaces and invites")
                     if let error = store.error {
                         Text(error).font(MC.body(13)).foregroundStyle(MC.ruby).accessibilityIdentifier("uprise-error")
@@ -103,7 +104,7 @@ struct SignInCard: View {
                     Text(store.busy ? "Signing in…" : "Sign in").font(MC.body(16, weight: .bold)).frame(maxWidth: .infinity).padding(.vertical, 10)
                 }
                 .buttonStyle(.borderedProminent).tint(MC.gold).foregroundStyle(.black).disabled(email.isEmpty || password.isEmpty || store.busy)
-                Text("Staging fixture accounts only (*.fixture.invalid). Your McCluster account is not used here.").font(MC.body(11)).foregroundStyle(MC.muted)
+                Text(store.fixtureMode ? "Staging fixture accounts only (*.fixture.invalid)." : "Use an account provisioned in private staging, not a production account.").font(MC.body(11)).foregroundStyle(MC.muted)
             }
         }
     }
@@ -114,9 +115,9 @@ struct HomeSections: View {
 
     var body: some View {
         let home = store.home
-        section("Saved artists", empty: "Save an artist from their workspace to find them here.", items: home?.savedArtists ?? [], id: "saved")
+        if store.fixtureMode { section("Saved artists", empty: "Save an artist from their workspace to find them here.", items: home?.savedArtists ?? [], id: "saved") }
         section("Your workspaces", empty: "Open an invite link from an artist to join their workspace.", items: home?.joined ?? [], id: "joined")
-        MCCard {
+        if store.fixtureMode { MCCard {
             VStack(alignment: .leading, spacing: 10) {
                 Toggle(isOn: Binding(get: { home?.discoveryOptIn ?? false }, set: { on in Task { await store.setDiscovery(on) } })) {
                     VStack(alignment: .leading, spacing: 2) {
@@ -127,8 +128,8 @@ struct HomeSections: View {
                 .tint(MC.gold).accessibilityIdentifier("discovery-toggle")
                 ForEach(store.discover) { artist in artistRow(artist) }
             }
-        }
-        Button("Sign out of the fixture") { store.signOut() }.font(MC.body(13)).foregroundStyle(MC.muted)
+        } }
+        Button("Sign out") { store.signOut() }.font(MC.body(13)).foregroundStyle(MC.muted)
     }
 
     @ViewBuilder
@@ -166,6 +167,8 @@ struct WorkspaceView: View {
     @State private var membership: UpriseMembership?
     @State private var denied: String?
     @State private var failure: String?
+    @State private var shareURL: URL?
+    @State private var issueError: String?
 
     var body: some View {
         let brand = workspace?.brand
@@ -173,7 +176,7 @@ struct WorkspaceView: View {
         let surface = brand.map { Color(hex: $0.surface) } ?? MC.surface
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                FixtureBadge()
+                FixtureBadge(fixture: store.fixtureMode)
                 if let workspace {
                     Text("EQUITY UPRISE").font(MC.body(11, weight: .bold)).tracking(1).foregroundStyle(MC.muted)
                     Text(workspace.name.uppercased()).font(MC.display(46)).foregroundStyle(accent).accessibilityIdentifier("workspace-title")
@@ -183,13 +186,23 @@ struct WorkspaceView: View {
                             MCPill(membership.role == "owner" ? "Creator" : "Member · read only", color: accent)
                         } else { MCPill("Public preview", color: MC.muted) }
                         Spacer()
-                        if store.signedIn {
+                        if store.signedIn && store.fixtureMode {
                             let saved = store.isSaved(slug)
                             Button { Task { await store.setSaved(slug, !saved) } } label: {
                                 Label(saved ? "Saved" : "Save artist", systemImage: saved ? "bookmark.fill" : "bookmark").font(MC.body(14, weight: .bold))
                             }
                             .buttonStyle(.bordered).tint(accent).accessibilityIdentifier("save-artist")
                         }
+                    }
+                    if !store.fixtureMode, membership?.role == "owner" {
+                        if let shareURL { ShareLink(item: shareURL) { Label("Share one-use invite", systemImage: "square.and.arrow.up") } }
+                        Button(shareURL == nil ? "Create 24-hour invite" : "Create another invite") {
+                            Task {
+                                do { shareURL = try await store.issueInvite(slug); issueError = nil }
+                                catch { issueError = error.localizedDescription }
+                            }
+                        }.buttonStyle(.bordered)
+                        if let issueError { Text(issueError).foregroundStyle(MC.muted) }
                     }
                     if store.landedWorkspace == slug, membership?.role == "member" {
                         Text("You joined \(workspace.name) from their invite.").font(MC.body(13, weight: .medium)).foregroundStyle(accent)
@@ -208,7 +221,7 @@ struct WorkspaceView: View {
                     Text("PUBLIC").font(MC.body(12, weight: .bold)).tracking(1).foregroundStyle(accent).padding(.top, 6)
                     ForEach(workspace.publicPosts) { post($0, surface: surface, locked: false) }
                 } else if let failure {
-                    MCUnavailable("Workspace unavailable", reason: failure, dependency: "Equity Uprise staging fixture on 127.0.0.1:57670")
+                    MCUnavailable("Workspace unavailable", reason: failure, dependency: store.fixtureMode ? "Equity Uprise staging fixture" : "Equity Uprise private staging")
                 } else {
                     ProgressView().frame(maxWidth: .infinity)
                 }
@@ -231,6 +244,13 @@ struct WorkspaceView: View {
     }
 
     private func load() async {
+        if !store.fixtureMode && store.signedIn {
+            do {
+                let access = try await store.membership(slug)
+                workspace = access.workspace; membership = access; denied = nil
+                return
+            } catch { denied = error.localizedDescription }
+        }
         do { workspace = try await store.publicWorkspace(slug) } catch { failure = error.localizedDescription; return }
         guard store.signedIn else { denied = "Sign in and join to see members-only posts."; return }
         do { membership = try await store.membership(slug); denied = nil }
