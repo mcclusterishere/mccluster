@@ -19,10 +19,11 @@ reports as deployed.
 | Path | What |
 | --- | --- |
 | `McCluster.xcodeproj` | One iPhone app target, minimum iOS 26.1. The `McCluster/` folder is synchronized; local packages below. |
-| `McCluster/McClusterApp.swift` | App shell: bottom bar (Play · M · World · Control), account button top-right, Now Playing in the tab-bar accessory. |
+| `McCluster/McClusterApp.swift` | App shell: bottom bar (Play · M · World · Uprise · Control), account button top-right, Now Playing in the tab-bar accessory. |
 | `Modules/Sources/McClusterDesign` | Site tokens (ink `#0a0807`, text `#f4efe6`, gold `#e8c877`, surfaces, ruby, 18 pt radius), Anton/Archivo fonts (OFL, from `native/assets/fonts`), cards, pills, honest unavailable state. |
 | `Modules/Sources/McClusterPublic` | World news, music catalog and player, M home and product doors (Safari view for pages without a native screen). |
 | `Modules/Sources/McClusterOwner` | Owner area: `OwnerStore`, sign-in, Ask McCluster, devices, clusters, jobs, command, projects, settings. |
+| `Modules/Sources/McClusterUprise` | Equity Uprise hosted mini-app: invite links (`mcclusterstaging://invite/CODE`), branded creator workspace, visitor home (saved artists, joined workspaces, opt-in discovery). Talks to the labeled staging fixture. |
 | `../desktop/macos/Sources/McClusterKit` | Shared Swift client: staging environment, owner sign-in (Keychain), devices, receipts, `OwnerContracts.swift` (threads, messages, turns, device controls, pairs). |
 
 ## Build and run (Hitman)
@@ -45,6 +46,15 @@ These launch options exist only for automated screenshots. A person uses the but
 - `--open-latest-thread`
 - `--chat-send "<text>"`
 - `--staging-member-check`
+
+## Equity Uprise invite fixture
+
+```bash
+EU_FIXTURE_STATE="$HOME/Library/Application Support/McCluster Staging/eu-fixture/state.json" node scripts/staging/eu-invite-fixture.mjs --reset
+node --test scripts/test/eu-invite-fixture.test.mjs
+```
+
+Synthetic accounts only (`*.fixture.invalid`); the password is supplied at run time (simulator checks pass `SIMCTL_CHILD_EU_FIXTURE_PASSWORD`), never built into the app. Launch flags for checks: `--eu-open-url`, `--eu-sign-in <email>`, `--eu-join`, `--eu-open-workspace <slug>`, `--eu-save`, `--eu-discovery-on`.
 
 ## Route-by-route coverage (site at 251dde77 → app)
 
@@ -69,6 +79,9 @@ These launch options exist only for automated screenshots. A person uses the but
 | Control › System › Overview (health) · public `GET /v1/health`, owner `GET /v1/status` | Control → System → Status | Native: production read-only health beside staging owner status |
 | Control › Inbox, Sell, Create (other), System resources/observability | — | Not in this build (see remaining gaps). |
 | Control › Analytics | — | Out of scope by request |
+| Equity Uprise invite link · web preview `/w/:slug?invite=CODE` | Safari preview (install offer, Reopen this invite) → app opens `mcclusterstaging://invite/CODE` → sign-in → member-only join → creator workspace | **Staging fixture** (`scripts/staging/eu-invite-fixture.mjs`, 127.0.0.1:57670). Production needs: invite links with expiry and single use (today `org_invitations` is email-only), a public preview route, universal links (associated domain + signing team), and Equity Uprise sign-in on the real auth client. |
+| Equity Uprise workspace · `/v1/workspaces/me` shape, `org_members` role `viewer` | Uprise → creator workspace (brand colors scoped to the screen, members-only posts, Save artist) | Staging fixture. Private posts return 403 to anyone not a member, creators included. |
+| Equity Uprise visitor home | Uprise → saved artists, your workspaces, Discover artists (off by default; only creators who opted in) | Staging fixture; no production API for saved artists or discovery yet. |
 
 The Ask McCluster ZIP handoff was not on this Mac. Chat follows the repo's Ask McCluster design
 (`docs/control-plane/OWNER-AI-WORKSPACE.md`, PR #821): saved threads, durable Core-owned turns, Stop, and device

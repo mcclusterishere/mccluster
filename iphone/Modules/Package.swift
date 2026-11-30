@@ -9,12 +9,15 @@ let package = Package(
         .library(name: "McClusterDesign", targets: ["McClusterDesign"]),
         .library(name: "McClusterPublic", targets: ["McClusterPublic"]),
         .library(name: "McClusterOwner", targets: ["McClusterOwner"]),
+        .library(name: "McClusterUprise", targets: ["McClusterUprise"]),
     ],
     dependencies: [.package(name: "McClusterMac", path: "../../desktop/macos")],
     targets: [
         .target(name: "McClusterDesign", resources: [.process("Resources")]),
         .target(name: "McClusterPublic", dependencies: ["McClusterDesign"]),
         .target(name: "McClusterOwner", dependencies: ["McClusterDesign", .product(name: "McClusterKit", package: "McClusterMac")]),
+        // Equity Uprise: creator workspaces, invite links and the visitor home (staging fixture contracts for now).
+        .target(name: "McClusterUprise", dependencies: ["McClusterDesign", .product(name: "McClusterKit", package: "McClusterMac")]),
     ],
     swiftLanguageModes: [.v5]
 )
