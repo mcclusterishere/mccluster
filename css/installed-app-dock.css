@@ -56,17 +56,18 @@ html.mcc-installed-app .appbar button.appbar__music-info {
 html.mcc-installed-app .appbar__music-info span { display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
 html.mcc-installed-app .appbar__music-info [data-app-player="title"] { font:600 12px/15px system-ui,sans-serif; }
 html.mcc-installed-app .appbar__music-info [data-app-player="artist"] { font:400 10px/13px system-ui,sans-serif;opacity:.78; }
-/* Why the music is quiet, in its full words at every width: a line of its own across the top of the dock while it
-   applies; the controls stay where they were, on the row below. Under the title it was cut by the column's width,
-   "Reconnectin…" at 390 px and a few letters at 320 (music slice M3 follow-up). */
+/* Why the music is quiet: one or two words in a small tag that floats just above the bar, smaller than the bar
+   (owner, 2026-11-30). The bar itself stays one row, 46 px, with every control where it was. The tag takes no
+   taps; the open button's label keeps the player's full words. */
 html.mcc-installed-app .appbar__music-status { display:none; }
-html.mcc-installed-app.mcc-app-dock-active .appbar.has-status { height:auto;grid-template-rows:auto 44px; }
-html.mcc-installed-app.mcc-app-dock-active .appbar.has-status > .appbar__music-left,
-html.mcc-installed-app.mcc-app-dock-active .appbar.has-status > .appbar__tabs,
-html.mcc-installed-app.mcc-app-dock-active .appbar.has-status > .appbar__music-right { grid-row:2; }
 html.mcc-installed-app.mcc-app-dock-active .appbar.has-status > .appbar__music-status {
-  display:block;grid-column:1 / -1;grid-row:1;min-width:0;padding:5px 14px 0 45px;
-  font:600 11px/14px system-ui,sans-serif;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  display:block;position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);
+  max-width:calc(100% - 24px);box-sizing:border-box;padding:3px 10px;border-radius:11px;pointer-events:none;
+  font:600 11px/14px system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  color:inherit;background:rgba(22,18,15,.92);box-shadow:0 6px 18px -8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12);
+}
+html[data-theme="light"].mcc-installed-app.mcc-app-dock-active .appbar.has-status > .appbar__music-status {
+  background:rgba(250,247,240,.96);box-shadow:0 6px 18px -8px rgba(26,20,13,.35),inset 0 1px 0 rgba(255,255,255,.9);
 }
 /* ONE PLAY/PAUSE (the Release 1 dock fix). Where the red Music tab is the page's own Play/Pause (js/tabbar.js marks
    it: listen.html, the engine's song or held record, no World open or opening, and the dock showing that same player),

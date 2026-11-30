@@ -629,9 +629,9 @@ async function listenReconnecting(phone) {
     await page.waitForFunction(() => /Reconnecting/.test(document.querySelector('.appbar [data-app-player="status"]')?.textContent || ''), null, {timeout:5000});
     await painted(page);
     const s = await dockState(page);
-    check(scope + ': Reconnecting… keeps the status row (73349a06): its whole words across the top of the dock, the controls below it',
-      s.status === 'Reconnecting…' && s.statusWhole && s.height > 50 && s.statusBox.l >= s.dock.l - .5 && s.statusBox.r <= s.dock.r + .5 &&
-      s.statusBox.b <= s.previous.t + .5 && s.statusBox.b <= s.next.t + .5 && near(s.dock.b,s.next.b,2), s);
+    check(scope + ': Reconnecting… is a small tag floating above the bar, whole, smaller than the bar; the bar stays one row, 46 px (hard rule 16; owner, 2026-11-30)',
+      s.status === 'Reconnecting…' && s.statusWhole && near(s.height,46,1) && s.statusBox.b <= s.dock.t + .5 && s.statusBox.b - s.statusBox.t < 30 &&
+      s.statusBox.r - s.statusBox.l < s.dock.r - s.dock.l && s.statusBox.l >= s.dock.l - .5 && s.statusBox.r <= s.dock.r + .5 && near(s.dock.b,s.next.b,2), s);
     check(scope + ': the song line keeps the title and the artist', s.title === s.snapshot?.title && s.artist === s.snapshot?.artist, s);
     check(scope + ': the one Pause, which stops the tries, is the Music tab', await named(page,/^Pause/) === 1 && await musicTab(page) === 'link "Pause music"');
     check(scope + ': the page fits (scrollWidth === clientWidth)', s.scrollWidth === s.clientWidth, s);

@@ -20,6 +20,9 @@
     b.dataset.appPlayer = name; b.setAttribute("aria-label", label); b.innerHTML = drawing;
     return b;
   }
+  /* the tag's one or two words for each thing the player says; anything new keeps its words before the dot */
+  var BRIEF = {"Connection lost · tap play":"Tap play", "Could not load · tap play":"Tap play"};
+  function brief(words) { return !words ? "" : BRIEF[words] || String(words).split(" · ")[0]; }
   function closeDetails() {
     expanded = false; html.classList.remove("mcc-app-player-expanded");
     var info = dock.querySelector("[data-app-player='open']");
@@ -91,15 +94,13 @@
       html.setAttribute("data-app-player-surface", s.surface);
       dock.setAttribute("aria-label", "Sections and music controls");
       var title = dock.querySelector("[data-app-player='title']"), artist = dock.querySelector("[data-app-player='artist']");
-      /* the dock hides the player's own bar, so it says why the music is quiet in its place ("Reconnecting…",
-         "Connection lost · tap play", "Loading…", "Could not load · tap play"; music slice M3, review RL-6). In the
-         second line, under the title, those words were cut by its width ("Reconnectin…" at 390 px, a few letters at
-         320): they take a line of their own across the dock, above its controls, which keep their place, for the
-         seconds the trouble lasts (music slice M3 follow-up). "Muted" lasts, so it is the second line, in place of
-         the artist, and the dock stays one row (the Release 1 dock fix). The words are the player's, never the dock's. */
+      /* the dock hides the player's own bar, so it says why the music is quiet in its place. The bar never grows
+         (AGENTS.md, hard rule 16): the short troubles show as one or two words in a small tag floating just above
+         the bar (owner, 2026-11-30), and the open button's label keeps the player's full words. "Muted" lasts, so
+         it is the second line, in place of the artist. */
       var line = s.status || s.note || s.artist;
       title.textContent = s.title; artist.textContent = s.note || s.artist || "";
-      status.textContent = s.status || ""; status.hidden = !s.status;
+      status.textContent = brief(s.status); status.hidden = !s.status;
       dock.classList.toggle("has-status", !!s.status);
       var info = dock.querySelector("[data-app-player='open']"), full = s.title + (line ? " — " + line : "");
       info.title = full; info.setAttribute("aria-label", "Open player: " + full);

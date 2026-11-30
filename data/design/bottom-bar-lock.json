@@ -2,18 +2,22 @@
   "law": "AGENTS.md -> Hard rules -> 16",
   "record": "docs/control-plane/BOTTOM-BAR-LAW.md",
   "files": {
-    "css/installed-app-dock.css": "562350825526f11f4373fef9ebc44b7c664bb145f9fada1b496c31c9c49cce3e",
-    "js/installed-app-dock.js": "33129bc0f831202bfd9a1748932f1f4bfaa700e58374bd2b07f65b6d0920b525"
+    "css/installed-app-dock.css": "c66a97afe82729496065ada34d249df60c055419afa9cb8129153ec507b9de56",
+    "js/installed-app-dock.js": "4a61e5576dc803f44bbdaa9babb3e3a8a3ae264774cfb6cc97185c3f0726aa5c"
   },
-  "allowed_growth": [
-    "html.mcc-installed-app.mcc-app-dock-active .appbar.has-status"
-  ],
+  "allowed_growth": [],
   "changes": [
     {
       "date": "2026-11-30",
       "authority": "owner",
       "words": "we need that to be a forever thing. like the 10 commandments.",
       "what": "The lock is created over the bar as it stands on main. No change to the bar."
+    },
+    {
+      "date": "2026-11-30",
+      "authority": "owner",
+      "words": "try to have like 1 or two words or just have it hover over the bar make them smaller than the bar though",
+      "what": "The second row is gone. Why the music is quiet shows as one or two words in a small tag floating just above the bar; the bar stays one row, 46 px."
     }
   ]
 }
