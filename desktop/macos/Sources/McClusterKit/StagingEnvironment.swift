@@ -10,7 +10,12 @@ public enum McClusterError: LocalizedError, Equatable {
 
     public var errorDescription: String? {
         switch self {
-        case .environmentMissing(let path): return "No isolated staging Core is running. Start it, then reopen this screen. (Expected its private state file at \(path).)"
+        case .environmentMissing(let path):
+            #if os(macOS)
+            return "No isolated staging Core is running. Start it, then reopen this screen. (Expected its private state file at \(path).)"
+            #else
+            return "This device has no staging connection yet. The owner places the staging state file in this app's Documents folder (\((path as NSString).lastPathComponent))."
+            #endif
         case .environmentUnsafe(let reason): return "The staging state file is not private: \(reason)"
         case .environmentExpired: return "This isolated staging Core has expired. Start a new one."
         case .http(let status, let message): return "Core answered \(status): \(message)"
@@ -47,16 +52,26 @@ public struct StagingEnvironment: Decodable, Equatable, Sendable {
     public var baseURL: URL { URL(string: "http://127.0.0.1:\(port)")! }
     public var coordinatorIsLoopback: Bool { ["localhost", "127.0.0.1"].contains(computeURL.host ?? "") }
 
+    /// Where this device finds the staging Core's private state. On a Mac it is the file the staging
+    /// server writes. On iPhone, iPad, Watch and Vision it is a copy placed in the app's own Documents
+    /// container by the owner (simulator: `xcrun simctl get_app_container … data`), never bundled.
     public static var defaultStateFile: URL {
-        FileManager.default.homeDirectoryForCurrentUser
+        #if os(macOS)
+        return FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent("Library/Application Support/McCluster Staging/staging-state.json")
+        #else
+        return FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("staging-state.json")
+        #endif
     }
 
+    #if os(macOS)
     /// Worker state for staging is kept apart from a future production install.
     public static var workerStateRoot: URL {
         FileManager.default.homeDirectoryForCurrentUser
             .appendingPathComponent("Library/Application Support/McCluster Node Staging")
     }
+    #endif
 
     public static func decode(_ data: Data) throws -> StagingEnvironment {
         let decoder = JSONDecoder()
