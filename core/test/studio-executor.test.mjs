@@ -5,7 +5,7 @@
 // and the capability manifest entry the node agent merges.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { STUDIO_IMPLEMENTATION, createStudioExecutor, summarize } from '../src/compute/studio-executor.mjs';
@@ -124,4 +124,14 @@ test('summarize keeps the result small and the capability entry is valid for the
   const owner = JSON.parse(readFileSync(new URL('../node-manifests/owner-windows-gpu.json', import.meta.url), 'utf8'));
   const merged = validateCapabilityManifest([...(owner.capabilities || owner), ...fragment.capabilities]);
   assert.ok(merged.some((c) => c.implementation === STUDIO_IMPLEMENTATION));
+});
+
+test('the studio executor port is not used by any other node executor manifest', () => {
+  const dir = new URL('../node-manifests/', import.meta.url);
+  const ports = (text) => [...text.matchAll(/127\.0\.0\.1:(\d+)/g)].map((m) => m[1]);
+  const studio = new Set(ports(readFileSync(new URL('studio-capability.json', dir), 'utf8')));
+  assert.deepEqual([...studio], ['4793']);
+  for (const name of readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'studio-capability.json')) {
+    for (const port of ports(readFileSync(new URL(name, dir), 'utf8'))) assert.ok(!studio.has(port), `${name} also uses port ${port}`);
+  }
 });

@@ -52,7 +52,7 @@ $merged = Merge-StudioManifest -ManifestJson $template -FragmentJson $fragment
 $m = $merged | ConvertFrom-Json
 $before = @(($template | ConvertFrom-Json).capabilities).Count
 Assert-Equal ($before + 1) (@($m.capabilities).Count) 'studio entry added to the node manifest'
-Assert-Equal 'http://127.0.0.1:4792/execute' (@($m.capabilities | Where-Object { $_.implementation -eq 'studio.episode.local' })[0].executor.url) 'executor stays on loopback 4792'
+Assert-Equal 'http://127.0.0.1:4793/execute' (@($m.capabilities | Where-Object { $_.implementation -eq 'studio.episode.local' })[0].executor.url) 'executor stays on loopback 4793'
 $twice = Merge-StudioManifest -ManifestJson $merged -FragmentJson $fragment | ConvertFrom-Json
 Assert-Equal ($before + 1) (@($twice.capabilities).Count) 'merging twice adds nothing'
 $fresh = Merge-StudioManifest -ManifestJson '' -FragmentJson $fragment | ConvertFrom-Json
@@ -61,7 +61,7 @@ Assert-Equal 1 (@($fresh.capabilities).Count) 'no manifest yet gives a manifest 
 # Launchers refuse cmd metacharacters
 $launcher = Get-StudioLauncherText -Kind 'executor' -RepoPath 'C:\src\mccluster' -ConfigPath 'C:\ProgramData\mccluster-node\studio\studio.json' -LogPath 'C:\ProgramData\mccluster-node\logs\studio.log'
 Assert-Equal $true ($launcher -match 'node src\\compute\\studio-executor\.mjs') 'executor launcher runs the studio executor'
-Assert-Equal $true ($launcher -match 'set MCCLUSTER_STUDIO_EXECUTOR_PORT=4792') 'launcher pins the port'
+Assert-Equal $true ($launcher -match 'set MCCLUSTER_STUDIO_EXECUTOR_PORT=4793') 'launcher pins the port'
 $nightlyText = Get-StudioLauncherText -Kind 'nightly' -RepoPath 'C:\src\mccluster' -ConfigPath 'C:\x\studio.json' -LogPath 'C:\x\n.log' -Until '06:30'
 Assert-Equal $true ($nightlyText -match 'queue run --until 06:30') 'nightly launcher stops at -Until'
 Assert-Throws { Get-StudioLauncherText -Kind 'executor' -RepoPath 'C:\src & calc' -ConfigPath 'C:\x' -LogPath 'C:\y' } 'an & in a path is refused'

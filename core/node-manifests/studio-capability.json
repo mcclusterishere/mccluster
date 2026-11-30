@@ -36,8 +36,8 @@
       "min_vram_bytes": 0,
       "executor": {
         "type": "http",
-        "url": "http://127.0.0.1:4792/execute",
-        "health_url": "http://127.0.0.1:4792/ready",
+        "url": "http://127.0.0.1:4793/execute",
+        "health_url": "http://127.0.0.1:4793/ready",
         "health_method": "GET",
         "health_timeout_ms": 3000,
         "timeout_ms": 3600000

@@ -22,7 +22,7 @@ signs in anywhere or uses a cloud service.
   -Enable    Lets this machine take studio work from the McCluster network: adds the
              video.generate/studio.episode.local entry (core\node-manifests\studio-capability.json) to
              <StateRoot>\capabilities.json, writes the studio.cmd launcher and registers the scheduled
-             task "McCluster Node Studio" (loopback executor on 127.0.0.1:4792), then restarts the node
+             task "McCluster Node Studio" (loopback executor on 127.0.0.1:4793), then restarts the node
              agent so it publishes the new entry. Run it again after mccluster-node.ps1 -Install, which
              rewrites capabilities.json.
   -Nightly   Registers "McCluster Studio Nightly": every day at -At (default 01:00) it works through
@@ -64,7 +64,7 @@ $script:StudioPinned = @(
     Sha256 = 'BCA610B8308E8D99F32E6FE4197E7EC01679264EFED0CAC9140FE9C29F1FBF7D' }
 )
 $script:StudioPipPackages = @('kokoro-onnx==0.6.1', 'soundfile==0.14.0')
-$script:StudioPort = 4792
+$script:StudioPort = 4793
 $script:StudioTaskName = 'McCluster Node Studio'
 $script:StudioNightlyTaskName = 'McCluster Studio Nightly'
 $script:StudioAgentTaskName = 'McCluster Node Agent'

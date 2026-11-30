@@ -61,7 +61,7 @@ From the repository folder, in PowerShell:
    9. checks, then deletes the downloads
 4. `cd core` then `node src\studio\cli.mjs demo` renders the demo episode.
 5. Optional: `... mccluster-studio.ps1 -Enable` lets the McCluster network send this machine studio work
-   (`video.generate` / `studio.episode.local` on 127.0.0.1:4792). Run it again after any
+   (`video.generate` / `studio.episode.local` on 127.0.0.1:4793). Run it again after any
    `mccluster-node.ps1 -Install`, because that rewrites `capabilities.json`.
 6. Optional: `... mccluster-studio.ps1 -Nightly -At 01:00 -Until 07:00` works through the queue overnight.
 7. Optional: `... mccluster-studio.ps1 -Bench` times one shot and writes `measured-studio.json`.

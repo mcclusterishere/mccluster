@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "status": "representative_flagship_configuration_for_the_blender_set_not_manufacturer_cad",
+  "owner_direction": "Owner 2026-11-28: upfit all the electronics to exact replicas, inside and out, of the lines of machines they are supposed to be: the flagships.",
+  "boundary": [
+    "Exterior envelopes, identities and visible-port inventories come from production/electronics/manufacturer-model-references-v1.json (sources there). They are not re-derived here.",
+    "Internal component counts, types and capacities below come from the cited manufacturer pages or reviews. Internal POSITIONS, sizes of parts not published, cable runs and board layouts are representative and marked inferred. This is not a validated digital twin, service manual or teardown.",
+    "No logo, wordmark, product lettering, vendor mesh or product-image texture is modelled.",
+    "B1 (Lenovo ThinkStation PX) is out of scope: B1 is kept unchanged. The ASUS ProArt P16 is a portable L7 prospect only: no permanent roof computer is added.",
+    "Physical asset, sponsor and live-connection status are unchanged: not received, unconfirmed, not connected."
+  ],
+  "models": {
+    "dell-pro-precision-9-t6-pw9t6260": {
+      "level": 1,
+      "configuration": "1x Intel Xeon 600 (W890 platform, up to 86 cores), 2x NVIDIA RTX PRO 6000 Blackwell (600 W, dual-slot), DDR5 RDIMM, 2400 W PSU, six PCIe slots",
+      "components": {"cpu": 1, "gpu": 2, "gpu_class": "rtx_pro_6000_blackwell_workstation", "dimm_slots": 16, "psu": [{"watts": 2400}], "pcie_slots": 6, "cooler": "tower_air"},
+      "sources": [
+        {"url": "https://www.notebookcheck.net/Sleek-and-powerful-Dell-Pro-Precision-9-T4-and-Pro-Precision-9-T6-workstation-desktop-PCs-make-their-debut.1251733.0.html", "supports": ["Xeon up to 86 cores", "up to 2x 600 W GPUs", "4 TB memory"]},
+        {"url": "https://www.storagereview.com/news/dell-expands-professional-workstation-portfolio-with-new-precision-and-pro-max-systems", "supports": ["W890", "two 600 W RTX PRO 6000", "2400 W PSU"]},
+        {"url": "https://www.delltechnologies.com/asset/en-nz/products/workstations/briefs-summaries/dell-pro-max-and-precision-desktop-brochure.pdf", "supports": ["48 L chassis", "six PCIe slots", "4 TB DDR5"]}
+      ],
+      "inferred": ["16 DIMM slots (8-channel, 2 per channel) is inferred from 4 TB capacity; Dell's slot count was not found", "PSU position and board layout are representative"]
+    },
+    "framework-desktop-ryzen-ai-max-plus-pro-495-192gb": {
+      "level": 2,
+      "configuration": "Mini-ITX mainboard, AMD Ryzen AI Max+ PRO 495 with 192 GB soldered LPDDR5X, two PCIe 4.0 M.2, one PCIe x4 slot, 400 W FlexATX PSU with 40 mm Delta fan, 6-heatpipe heatsink with 120 mm Cooler Master Mobius 120 fan",
+      "components": {"apu": 1, "memory": "soldered LPDDR5X 192 GB (8 packages modelled)", "m2": 2, "pcie_x4": 1, "psu": [{"watts": 400, "form": "FlexATX"}], "cpu_fan_mm": 120, "psu_fan_mm": 40, "heatpipes": 6},
+      "sources": [
+        {"url": "https://frame.work/desktop?tab=specs", "supports": ["Mini-ITX", "FlexATX", "120 mm CPU fan", "Delta 40 mm PSU fan", "PRO 495 up to 192 GB"]},
+        {"url": "https://it.ifixit.com/Device/Framework_Desktop", "supports": ["6-heatpipe heatsink", "Cooler Master Mobius 120"]},
+        {"url": "https://www.pcworld.com/article/2866400/framework-desktop-review.html", "supports": ["400 W FlexATX"]}
+      ],
+      "inferred": ["Memory package count and board component positions are representative"]
+    },
+    "system76-thelio-major-r5-n4": {
+      "level": 3,
+      "configuration": "AMD Threadripper 9000 (Zen 5), NVIDIA RTX PRO 6000 Blackwell in the top PCIe 5.0 x16 slot, 4x 128 GB DDR5-5600 (512 GB), 2x PCIe 5.0 x16 + 1x PCIe 4.0 x16, four M.2, 2x 750 W PSU",
+      "components": {"cpu": 1, "gpu": 1, "gpu_class": "rtx_pro_6000_blackwell_workstation", "dimm_slots": 4, "psu": [{"watts": 750}, {"watts": 750}], "pcie_slots": 3, "m2": 4, "cooler": "tower_air"},
+      "sources": [
+        {"url": "https://system76.com/tech-docs/models/thelio-major-r5-n4/specs", "supports": ["Threadripper 9000", "RTX PRO 6000 Blackwell", "512 GB (4x128 GB)", "PCIe slots", "2x 750 W option"]},
+        {"url": "https://system76.com/tech-docs/models/thelio-major-r5-n4/repairs", "supports": ["GPU in top slot", "four M.2"]}
+      ],
+      "inferred": ["The 2x 750 W option is chosen for the 600 W GPU; System76 lists it as required for the RTX 5090/5080 and the pages disagree on PSU options", "Cooler type is representative"]
+    },
+    "apple-mac-studio-m5-ultra": {
+      "level": 4,
+      "configuration": "Apple M5 Ultra on the logic board, internal frame, internal power supply on a bus bar, copper heat sink with two blower fans, speaker",
+      "components": {"soc": 1, "fans": 2, "heatsink": "copper (Ultra)", "psu": [{"form": "internal, bus bar"}], "speaker": 1},
+      "sources": [
+        {"url": "https://support.apple.com/en-ca/127342", "supports": ["exploded view: bottom cover, power supply, internal frame"]},
+        {"url": "https://support.apple.com/en-ae/127345", "supports": ["power supply on internal frame with bus bar and signal cable"]},
+        {"url": "https://www.ifixit.com/News/57898/mac-studio-teardown", "supports": ["two fans and large heat sink; copper on Ultra (earlier generation)"]}
+      ],
+      "inferred": ["Two-fan copper heat sink is carried from the earlier generation's teardown; no M5 Ultra teardown was found", "All internal positions are representative"]
+    },
+    "hp-z8-fury-g6i-standard-panel": {
+      "level": 5,
+      "configuration": "1x Intel Xeon 600 (up to 86 cores), 4x NVIDIA RTX PRO 6000 Blackwell Max-Q (dual-slot, 96 GB each), 16 DIMM slots DDR5-6400 ECC (up to 2 TB), dual modular PSU aggregate 2700 W",
+      "components": {"cpu": 1, "gpu": 4, "gpu_class": "rtx_pro_6000_blackwell_max_q", "dimm_slots": 16, "psu": [{"watts": 1350}, {"watts": 1350}], "pcie_slots": 7, "cooler": "liquid_or_air_representative"},
+      "sources": [
+        {"url": "https://www.hp.com/us-en/workstations/z8-fury.html", "supports": ["up to 4x RTX PRO 6000 Blackwell Max-Q, 96 GB"]},
+        {"url": "https://www.storagereview.com/it/review/hp-z8-fury-g6i-review-one-xeon-up-to-four-blackwell-gpus", "supports": ["16 DIMM slots", "2 TB DDR5-6400"]},
+        {"url": "https://builders.intel.com/docs/networkbuilders/extraordinary-performance-exceptional-outcomes-1788861349.pdf", "supports": ["single Xeon 600 up to 86 cores"]}
+      ],
+      "inferred": ["Aggregate 2700 W is modelled as two modular supplies; exact module wattages are representative", "PCIe slot count and cooler are representative"]
+    },
+    "asus-expertcenter-pro-et900n-g3": {
+      "level": 6,
+      "configuration": "NVIDIA GB300 Grace Blackwell Ultra Desktop Superchip (up to 784 GB coherent memory: 252 GB GPU + 496 GB LPDDR5X), ConnectX-8 SuperNIC with two 400 Gb QSFP, three full-size PCIe slots beneath the superchip and two more via the ConnectX-8 switch, 80 PLUS Titanium PSU, C19 inlet",
+      "components": {"superchip": "GB300", "connectx8": 1, "pcie_slots": 5, "psu": [{"rating": "80 PLUS Titanium", "watts": null}], "inlet": "C19"},
+      "sources": [
+        {"url": "https://press.asus.com/news/press-releases/asus-expertcenter-pro-et900n-g3-nvidia-gb300-blackwell/", "supports": ["GB300 Desktop Superchip", "784 GB coherent memory"]},
+        {"url": "https://www.storagereview.com/review/asus-expertcenter-pro-et900n-g3-review", "supports": ["3 full-size PCIe beneath the superchip", "two more via ConnectX-8", "Titanium PSU", "C19"]},
+        {"url": "https://m.alza.cz/asus-expertcenter-pro-et900n-g3-4t-01-4tb-d13400853.htm", "supports": ["252 GB GPU memory + 496 GB LPDDR5X configuration"]}
+      ],
+      "inferred": ["PSU wattage is unpublished and not invented", "Superchip module, heat sink and fan layout are representative"]
+    }
+  }
+}

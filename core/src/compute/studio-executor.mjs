@@ -119,7 +119,7 @@ export function createStudioExecutor({ config = loadConfig(), render = renderEpi
 
 const isMain = Boolean(process.argv[1]) && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
 if (isMain) {
-  const port = Number(process.env.MCCLUSTER_STUDIO_EXECUTOR_PORT ?? 4792);
+  const port = Number(process.env.MCCLUSTER_STUDIO_EXECUTOR_PORT ?? 4793);
   const server = createStudioExecutor();
   server.listen(port, HOST, () => {
     // The ready event stays the first stdout line; tests read it to find the port.
