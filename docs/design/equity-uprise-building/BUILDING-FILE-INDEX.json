@@ -26,7 +26,7 @@
       "GEMINI.md"
     ]
   },
-  "tracked_count": 665,
+  "tracked_count": 664,
   "categories": {
     "active_references": [
       "docs/design/equity-uprise-building/references/basement-b1/README.md",
@@ -238,8 +238,6 @@
       "docs/design/equity-uprise-building/AGENTS.md",
       "docs/design/equity-uprise-building/BUILD-PIPELINE.md",
       "docs/design/equity-uprise-building/BUILDING-FILE-INDEX.json",
-      "docs/design/equity-uprise-building/BUILDING-FILE-INDEX.json",
-      "docs/design/equity-uprise-building/BUILDING-FILE-INDEX.json",
       "docs/design/equity-uprise-building/HISTORICAL-REFERENCE-BUILDS.md",
       "docs/design/equity-uprise-building/MASTER-INDEX.md",
       "docs/design/equity-uprise-building/PROJECT-STATE.md",
@@ -255,8 +253,6 @@
     ],
     "generated_artifacts": [
       "docs/design/equity-uprise-building/production/generated/.gitignore",
-      "docs/design/equity-uprise-building/production/generated/equity-uprise-authority-hygiene-report.json",
-      "docs/design/equity-uprise-building/production/generated/equity-uprise-authority-hygiene-report.json",
       "docs/design/equity-uprise-building/production/generated/equity-uprise-authority-hygiene-report.json",
       "docs/design/equity-uprise-building/production/generated/equity-uprise-basement-b1-core-v2-report.json",
       "docs/design/equity-uprise-building/production/generated/equity-uprise-basement-b1-core-v2.glb",
@@ -690,6 +686,9 @@
       "docs/design/equity-uprise-building/production/lab-runtime/verify_server_lab_v1.mjs",
       "docs/design/equity-uprise-building/production/lab-runtime/verify_viewer_lab_integration_v1.mjs",
       "docs/design/equity-uprise-building/production/playable-building-gap-ledger-v1.json",
+      "docs/design/equity-uprise-building/production/room-mode/build_room_mode_tour.py",
+      "docs/design/equity-uprise-building/production/room-mode/equity-uprise-room-mode-tour-v1.json",
+      "docs/design/equity-uprise-building/production/room-mode/verify_room_mode_tour.py",
       "docs/design/equity-uprise-building/production/screens/build_screen_registry_v1.mjs",
       "docs/design/equity-uprise-building/production/screens/equity-uprise-screen-registry-v1.json",
       "docs/design/equity-uprise-building/production/screens/roof-destination-registry-v1.json",

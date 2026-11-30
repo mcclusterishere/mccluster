@@ -181,7 +181,7 @@ test('real GLB per-instance transforms survive normal, standalone and game frame
 test('every viewer consumes the dedicated layer; game descriptor publishes it independently of architecture/Shared Fate',()=>{
   const stack=source('_unfinished/equity-uprise/equity-uprise-building-core-v2-3d.html');
   assert.match(stack,/ensureWorkstations\(\)\.catch/);assert.match(stack,/allowPlant=plantMode&&!roomMode/);
-  assert.match(stack,/intersectObjects\(\[f1,workstations\]/);assert.match(stack,/effectivelyVisible\(o\)/);
+  assert.match(stack,/intersectObjects\(\[loadedFloorRoot\(roomLevel\),workstations\]/);assert.match(stack,/effectivelyVisible\(o\)/);
   assert.match(stack,/currentFocus!=='facade'/);assert.match(stack,/Workstation models unavailable/);
   const demo=source('js/eu-screens/apps/building.mjs');assert.match(demo,/loadGlb\(q\(WORKSTATION_FILE\)\)/);assert.doesNotMatch(demo,/electronics-fabric-v1\.glb/);
   for(const [floor,stem,ffe] of [['B1','basement-b1',-13.5],...Array.from({length:6},(_,i)=>['F'+(i+1),'floor-0'+(i+1),i*13.5])]) {
