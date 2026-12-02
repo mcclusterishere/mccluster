@@ -3919,6 +3919,13 @@
       "rationale": "Regression test for company/product context and entity wiring; it references Equity Uprise but defines no building capability."
     },
     {
+      "path": "scripts/test/public-brand-name.test.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Guards public copy: the Equity Uprise name on visible pages, honest checkout confirmation lines and no retired runway checkout link; not a building capability."
+    },
+    {
       "path": "scripts/test/published-import-closure.test.mjs",
       "classification": "build_validation_support",
       "capability_ids": [],
