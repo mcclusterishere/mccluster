@@ -15,18 +15,18 @@
 
 ## Per-photo table
 
-The six files are in the order Matthew sent them. The notes on angle, lighting and likeness value need someone who can look at the photos (the agent that wrote this sheet could not open them). Fill the blank cells when you first view them.
+The six files are in the order Matthew sent them. Notes below were filled in by Prim3 after viewing all six photos (Dec 2, 2026).
 
 | File | Angle | Lighting | Hair | Likeness value (frontal and well lit is best; blurry or night is worst) |
 | --- | --- | --- | --- | --- |
-| renee-01.jpg | to fill | to fill | to fill | to fill |
-| renee-02.jpg | to fill | to fill | to fill | to fill |
-| renee-03.jpg | to fill | to fill | to fill | to fill |
-| renee-04.jpg | to fill | to fill | to fill | to fill |
-| renee-05.jpg | to fill | to fill | to fill | to fill |
-| renee-06.jpg | to fill | to fill | to fill | to fill |
+| renee-01.jpg | Three-quarter, slightly high selfie, hand behind head (on a bus) | Bright window daylight, some glare on the left | Shoulder-length curly natural hair, reddish-brown tint | Good. Clear eyes and face shape; periwinkle quarter-zip |
+| renee-02.jpg | Frontal, slightly high, chin resting on hand | Soft even indoor daylight | Dark straight hair swept up and to the side, burgundy tint | **Hero.** Sharp, frontal, even light; floral blouse |
+| renee-03.jpg | Frontal arm's-length selfie, big smile | Indoor daylight, slight motion blur | Black head wrap | Medium. Best smile reference; slightly soft focus; grey sleeveless graphic tee |
+| renee-04.jpg | Slightly low selfie, outdoors at a bus stop | Night, harsh flash and streetlight | Long wavy burgundy hair, pink over-ear headphones | Low. Night lighting distorts skin tone and features; use for hair and vibe only |
+| renee-05.jpg | Frontal, slightly low, serious stare | Even overhead indoor light (parking garage) | Curly natural hair with a grey headband | **Hero.** Sharp, frontal; grey tee with denim corset top, gold pendant |
+| renee-06.jpg | Frontal, eye level, neutral | Soft even indoor daylight | Straight-back cornrows, gold beaded earring | **Hero.** Best overall face reference; black pajama-style top, gold pendant |
 
-**Hero references for the face:** choose the two or three frontal, evenly lit, in-focus photos from the table above. Use the rest for hair and wardrobe variety only.
+**Hero references for the face:** renee-06.jpg, renee-02.jpg, renee-05.jpg (frontal, evenly lit, in focus). renee-01.jpg is a good secondary three-quarter view, renee-03.jpg is the smile reference, and renee-04.jpg is for hair and wardrobe only.
 
 ## Role and arc (from Matthew's Instagram pitch to her)
 
