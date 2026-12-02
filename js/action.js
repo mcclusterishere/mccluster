@@ -1020,7 +1020,7 @@
       g.textBaseline = "alphabetic";
       g.fillStyle = "#ff4d3d";
       g.font = "800 40px Manrope, system-ui, sans-serif";
-      g.fillText("HUMAN UPRISE", 96, 340);
+      g.fillText("EQUITY UPRISE", 96, 340);
       g.fillStyle = "#b3a89c";
       g.fillText("YOU ARE PARTICIPANT", 96, 620);
       g.fillStyle = "#f4efe6";

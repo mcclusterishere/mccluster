@@ -96,7 +96,7 @@
     <div class="pw__done" id="pwDone" hidden>
       <span class="pw__check"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="vertical-align:-2px;display:inline-block"><path d="M4 12.5l5.2 5.2L20 6.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <p class="pw__test" id="pwTest" hidden><b>TEST PAYMENT</b> · Stripe test mode. No money moved, and nothing was booked or shipped.</p>
-      <p id="pwDoneLead">Payment received. Thank you. A receipt is on its way to your email.</p>
+      <p id="pwDoneLead">Thank you. Checking your payment…</p>
       <div class="pw__next" id="pwNext" role="status" aria-live="polite" hidden></div>
       <p class="pw__note">Questions? <a href="mailto:matthew@mccluster.org">matthew@mccluster.org</a> · <a href="index.html">HERE →</a></p>
     </div>
@@ -137,13 +137,17 @@
     /* CONFIRMATION. Stripe sends the buyer back with its Checkout Session
        id; the API answers once the webhook has recorded the sale, with what
        was bought and what happens next (no personal details travel). A test
-       session says so first. Until the record lands, the page says Stripe
-       has the payment and the record is on its way. */
+       session says so first. Until the record lands, the page claims nothing:
+       it says the payment is not confirmed here yet. */
     function confirmSale(sid) {
       var box = el("pwNext");
       var test = /^cs_test_/.test(sid);
       if (test) el("pwTest").hidden = false;
-      if (!/^cs_(test|live)_[A-Za-z0-9]{8,200}$/.test(sid)) return;
+      var lead = el("pwDoneLead");
+      if (!/^cs_(test|live)_[A-Za-z0-9]{8,200}$/.test(sid)) {
+        lead.textContent = "This page could not find your payment. If you paid, Stripe emails your receipt; questions go to matthew@mccluster.org.";
+        return;
+      }
       var NEXT = {
         schedule: "Next: a time. You'll get an email from matthew@mccluster.org to agree the date.",
         ship: "Next: shipping. It goes to the address you gave at checkout.",
@@ -161,11 +165,12 @@
           .then(function (j) {
             if (!j || !j.recorded) {
               if (tries < 8) { setTimeout(ask, 2500); return; }
-              say("Stripe has your payment. Its record is still being written; this page can be refreshed in a minute.");
+              say("Your payment is not confirmed here yet. Refresh this page in a minute; if it still does not show, email matthew@mccluster.org with the time you paid.");
               track("checkout_confirmed", { offer: offer, test: test, recorded: false });
               return;
             }
             if (j.test) el("pwTest").hidden = false;
+            lead.textContent = "Payment received. Thank you. A receipt is on its way to your email.";
             var renews = j.next === "renews"
               ? "It renews every " + (j.billing_interval === "year" ? "year" : "month") + " on the card you used. To change or cancel it, email matthew@mccluster.org."
               : NEXT[j.next] || NEXT.follow_up;

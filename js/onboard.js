@@ -1019,10 +1019,13 @@
           esc(isRunway() ? "Builder" : isProject ? "Producer" : "Manager") + "</b></li>" +
         "</ul></div>" +
 
+      /* The runway price is chosen per plan and the desk confirms the domain
+         first, so there is no checkout to open from here: the console holds
+         the filing, and checkout follows the desk's confirmation. */
       (isRunway()
-        ? '<a class="ws__go" href="pay.html?offer=runway">Continue to checkout · $' +
-            window.MCC_OFFERS.money(o.pricing.start.total) + "</a>"
-        : '<a class="ws__go" href="console.html">Open your console</a>') +
+        ? '<p class="ob__note">Next: the desk confirms your domain is available, then sends your checkout link.</p>'
+        : "") +
+      '<a class="ws__go" href="console.html">Open your console</a>' +
       '<a class="ws__alt" href="console.html">Everything filed lives in your console &rarr;</a>' +
       (shape === "legacy" ? "" : "");
 
