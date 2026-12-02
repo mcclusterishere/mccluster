@@ -112,3 +112,8 @@ Line numbers refer to the full files. `changed` rows show the old and new line; 
 | changed | v1 L453 to v2 L463 | `•        Tanuj wipes the counter. Opens a laptop next to the register. SHOT: from behind, wide — and on the screen: something WRONG. Numbers moving. Nothing to do with a corner store. Hold two seconds too long. No sound but the fridge. Same hum as the office fridge.` | `•        Seth wipes the counter. Opens a laptop next to the register. SHOT: from behind, wide — and on the screen: something WRONG. Numbers moving. Nothing to do with a corner store. Hold two seconds too long. No sound but the fridge. Same hum as the office fridge.` |
 | changed | v1 L465 to v2 L475 | `- Tanuj is never scary. Sweetest man on screen. The scary part arrives after he's gone.` | `- Seth is never scary. Sweetest man on screen. The scary part arrives after he's gone.` |
 | changed | v1 L467 to v2 L477 | `- Things we never show or explain: the raccoon. The seven-fifty. Who bit the donut. The full clean bodega track. The screening screen. What's on Tanuj's laptop. **The itch is the product.**` | `- Things we never show or explain: the raccoon. The seven-fifty. Who bit the donut. The full clean bodega track. The screening screen. What's on Seth's laptop. **The itch is the product.**` |
+
+
+## Addendum, 2026-12-02: Seth's full name
+
+Matthew set Seth's full name as **Seth Seal**. Updated: CANON-REWRITE-v1.md (point 1 and the Seth character heading), CANON.md (superseded banner), CURRENT-EPISODE.md (cast entry now reads "SETH (SETH SEAL)"). Dialogue still uses "Seth". His immigration status stays out of the actor-read cast entry, per flag 12.

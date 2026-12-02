@@ -4,7 +4,7 @@
 
 ## The four canon points
 
-1. **Tanuj is replaced by SETH.** Seth is an African man from Ghana. He lives in the United States illegally, under someone else's Social Security number. **Only the close team knows. Andrey does not know.** Seth replaces Tanuj everywhere: role, bodega job, foundation site, every bit.
+1. **Tanuj is replaced by SETH SEAL.** His full name is Seth Seal (added 2026-12-02 by Matthew). Seth is an African man from Ghana. He lives in the United States illegally, under someone else's Social Security number. **Only the close team knows. Andrey does not know.** Seth replaces Tanuj everywhere: role, bodega job, foundation site, every bit.
 2. **Greg is renamed ANDREY.** Andrey is a Ukrainian man (from Odesa) with light skin and blue eyes, short brown swept hair and a light beard. Andrey is his real first name, taken from his Instagram, and it is his character name. Only the first name is canon; no surname has been established, so do not invent one.
 3. **RENEE NILES is the new assistant.** She is Matthew's assistant, played by her real name, with the dynamic from the pitch Matthew sent her (summarized below).
 4. **All other Episode 1 canon stands unless contradicted** by points 1 to 3 or by an item in the flags below.
@@ -17,8 +17,8 @@ Close team = **Matthew, Laire, Dre and Renee.** (Assumption: Matthew said "the c
 
 ## Characters
 
-### Seth (replaces Tanuj)
-From Ghana, Ghanaian accent. The most polite man in the state. Softest voice in the building; everybody leans in, so he runs every room without trying. He works at the bodega on lunch. He likes the register and the people. Everything he builds for the company is perfect, and every one has something extra in it that he never mentions. He is never scary; he is sweet; the scary part shows up after he leaves the room. All other Tanuj traits carry over unless a flag below says otherwise.
+### Seth Seal (replaces Tanuj)
+Full name: Seth Seal. From Ghana, Ghanaian accent. The most polite man in the state. Softest voice in the building; everybody leans in, so he runs every room without trying. He works at the bodega on lunch. He likes the register and the people. Everything he builds for the company is perfect, and every one has something extra in it that he never mentions. He is never scary; he is sweet; the scary part shows up after he leaves the room. All other Tanuj traits carry over unless a flag below says otherwise.
 
 ### Andrey (replaces Greg)
 Meridian sent him to watch the company this week. He is an auditor from a larger firm (Meridian), sent to learn how they do business and to find out why the profit margins are so high. He is one of the good guys. Good dude, wrong building. Look: Ukrainian, light skin, blue eyes, short brown swept hair, light beard. Physical comedy carries over from Greg: stress makes his hands climb the same ladder (click the pen, grip the notebook, fix the lanyard); fixing the lanyard twice means he is about to cry; his apology has five steps (sorry, tries to dap you, holds it too long, thumbs-up, fixes the lanyard). Vest, lanyard, notebook, donuts. Season arc: at the end he turns "evil" to save the assistant's life, because Matthew put her in danger for money. Matthew then makes Andrey look like the bad guy. The people in the show think Andrey is the villain. Only the viewers know the truth. Andrey does not know Seth's status.
