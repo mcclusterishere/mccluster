@@ -2,6 +2,10 @@
 
 > Editable copy of the native episode, source modified 2026-11-01 at 13:52:56.372 UTC. Imported without rewriting the story. Line endings, trailing spaces and the leading byte-order mark are normalized for editing. See [sources](SOURCES.md) and [current canon](CANON.md). This file does not sync to Drive.
 
+> **v2 rewrite, 2026-12-02 (Matthew's direction):** two cast names were replaced (Seth and Andrey are the current characters), and Renee Niles is added as Matthew's assistant. Every changed or added line is listed in [REWRITE-LOG-2026-12-02.md](REWRITE-LOG-2026-12-02.md); canon is in [CANON-REWRITE-v1.md](CANON-REWRITE-v1.md); the prior text is preserved as the v1 history file named in the log.
+
+> **Header note, 2026-12-02 (hierarchy; script text not changed):** Canon now says Equity Uprise, a shell owned by Prime's parent corporation [NEEDS INPUT: parent corporation name], bought the firm and sent Andrey as auditor. Dialogue below still says "Meridian" in places; those lines are verbatim and are flagged for Matthew (CANON-REWRITE-v1 flag 16). Andrey does not know the real reason for the purchase.
+
 MCCLUSTER CORP
 Episode 1 — "CLUSTER FUCKED"
 
@@ -31,13 +35,16 @@ LAIRE: Jamaican shottah trying to reform. Put the gun down, picked up the camera
 DRE: The most unapologetically hood nigga in the building and the best musician they got. You do not code-switch. Not in the meeting, not with legal, not with the client. Never. Everything you make is filthy and perfect. "Clean version" is fighting words and deeper than that, you genuinely don't accept the premise. Your finishing move when you're done talking: write HR's email down FOR them, slow, nice handwriting, eye contact, hand it over like a parking ticket and DARE them to call while clutching.
 
 
-TANUJ: From India, heavy accent, the most polite man in the state. Softest voice in the building everybody has to lean in to hear you, so you run every room without trying. You work at the bodega on lunch. You like the register. You like the people. Everything you build for the company is perfect, and every single one has something extra in it that you never mention. You are NEVER scary. You're sweet. The scary part shows up after you leave the room.
+SETH (SETH SEAL): Immigrant from Ghana, Ghanaian accent, the most polite man in the state. Softest voice in the building everybody has to lean in to hear you, so you run every room without trying. You work at the bodega on lunch. You like the register. You like the people. Everything you build for the company is perfect, and every single one has something extra in it that you never mention. You are NEVER scary. You're sweet. The scary part shows up after you leave the room.
 
 
-GREG: Corporate sent him to watch us this week. Good dude, wrong building. Stress makes his hands climb the same ladder every time: click the pen → grip the notebook → fix the lanyard. Fixing the lanyard twice means he's about to cry. His apology has five steps, same order every time: sorry → tries to dap you → holds it too long → turns it into a thumbs-up → fixes the lanyard.
+ANDREY: Corporate sent him to watch us this week. Good dude, wrong building. Stress makes his hands climb the same ladder every time: click the pen → grip the notebook → fix the lanyard. Fixing the lanyard twice means he's about to cry. His apology has five steps, same order every time: sorry → tries to dap you → holds it too long → turns it into a thumbs-up → fixes the lanyard.
 
 
-BRAD: Compliance. His whole department exists because of Tanuj and he knows it. Whiteboard in his office says **IF TANUJ** with arrows going everywhere. Year four. Tired.
+RENEE NILES: Matthew's assistant. Plays herself, real name. She's trying to learn to be ruthless the way Matthew is ruthless, and she's too good a person to pull it off. Every time she tries to do the right thing, it costs her more than she planned. She's always half a step behind Matthew with a tablet, writing down everything he does.
+
+
+BRAD: Compliance. His whole department exists because of Seth and he knows it. Whiteboard in his office says **IF SETH** with arrows going everywhere. Year four. Tired.
 
 
 KATHERINE: HR. Three open files on us. Won't touch any of them. Any time her name gets said anywhere in the building, cut to her at her desk freezing mid-sip like she felt it.
@@ -91,12 +98,13 @@ ACT 1: THE JOB
 
 MATTHEW: “Okay fellas we got a whale! Big client big money!”
  Nobody looks up.
+- Renee is already at Matthew's elbow with the Whitfield file open to the right page before he asks. He doesn't thank her. She doesn't expect it. She writes down how he said "whale."
 
 
 MATTHEW: “The client: BRYCE WHITFIELD. Old money. Says "namaste" at the end of voicemails. Been buying up the corner. Three jobs, one check:
   1. GUARANA FUCKIN’ TEA!  his new tea spot. THE SLOGAN? ‘We guarantee you'll love our tea. If not, fuck you, you're not getting your money back.’ Whitfield wrote it himself. His consultants have been trying to kill it for six weeks. We’re gonna breath life into it. Laire it’s right up your alley.
   2. THE BODEGA, across the street. He bought that too. Wants to flip it into an "artisanal market." The ad's already shot, needs music. Dre you got this one in the bag.
-  3. THE FAMILY FOUNDATION: full website, donations, payments, everything. Tanuj no Trojan horses this time okay!?
+  3. THE FAMILY FOUNDATION: full website, donations, payments, everything. Seth no Trojan horses this time okay!?
 
 
 - Room reacts one at a time:
@@ -110,7 +118,7 @@ LAIRE: “What kinda drinks they got in there?
 DRE: “Shit that’s the same spot the homies used to rob.”
 
 
-  -Tanuj starts taking notes carefully, like it matters and smiles saying nothing.
+  -Seth starts taking notes carefully, like it matters and smiles saying nothing.
 
 
   -Matthew quietly lines a pen up with the edge of the table and starts fixing the furniture nervously before he delivers the bad news.
@@ -119,11 +127,11 @@ DRE: “Shit that’s the same spot the homies used to rob.”
 MATTHEW: “Oh and I forgot, meridian sent us a guy who will be shadowing us for about a week. He’s just embedded with the team temporarily to observe our process.”
 
 
- **GREG enters.**
+ **ANDREY enters.**
 -Vest, lanyard, notebook, box of donuts held out like a burnt offering to the Gods.
 
 
-GREG:. “I’m just here to observe, don’t mind me I’m fly on the wall."
+ANDREY:. “I’m just here to observe, don’t mind me I’m fly on the wall."
 
 
 Laire hears "fly on the wall" and turns his head slowly with a look of disgust, like he heard an actual fly.
@@ -136,15 +144,16 @@ Reactions:
   - Dre: doesn't look up. One flat no. Done talking.
 
 
-  - Tanuj: “Nice laptop, Greg!  What’s the make and model?”
+  - Seth: “Nice laptop, Andrey!  What’s the make and model?”
 
 
 **CUT TO TALKING HEAD CONFESSION**
-LAIRE: On the record: he does NOT dislike Greg. He doesn't know Greg. But he's warning everybody now that Greg is about to ruin his creative process and not be surprised if he can’t do his job because of him.
+LAIRE: On the record: he does NOT dislike Andrey. He doesn't know Andrey. But he's warning everybody now that Andrey is about to ruin his creative process and not be surprised if he can’t do his job because of him.
 
 
 **CUT BACK TO ROOM:**
-Greg asks who he should shadow first. All three point at each other at the same time. Hold it two seconds. Then all three rotate together and point at Matthew. Matthew's mid-sip of coffee. Doesn't lower the cup.
+Andrey asks who he should shadow first. All three point at each other at the same time. Hold it two seconds. Then all three rotate together and point at Matthew. Matthew's mid-sip of coffee. Doesn't lower the cup.
+- Renee slides Andrey a key card for the borrowed desk and the Wi-Fi password on a sticky note. Only person in the room who looks at him like a person.
 
 
 
@@ -161,21 +170,21 @@ BARISTA: “Can I help you?”
 LAIRE: “Not yet.”
         •        He pulls out the blunt. Flicks the lighter. Remembers where he is mid-flick. Puts it behind his ear. (Blunt: 1)
 CUT TO TALKING HEAD:
-GREG: “My last placement had a wellness room. Bean bags. A water feature.” (beat) “I’ve been on this shoot forty minutes.”
+ANDREY: “My last placement had a wellness room. Bean bags. A water feature.” (beat) “I’ve been on this shoot forty minutes.”
 CUT BACK:
         •        Laire picks up a finished order off the bar — some customer’s tea — and drinks it while he scouts angles.
 BARISTA: “That’s nine dollars.”
 LAIRE: (finishes it, staring at her) “Nine dollars.”
         •        Takes a second one. Walks off. The customer whose tea it was says nothing. Chooses life.
-        •        The barista tells GREG — because you don’t tell Laire anything:
+        •        The barista tells ANDREY — because you don’t tell Laire anything:
 BARISTA: “You know one of those hits like three coffees, right?”
-        •        Greg starts a tally in his notebook.
+        •        Andrey starts a tally in his notebook.
         •        Cup 3: Laire has rearranged the entire seating area for the shot. Customers standing against the wall holding their own drinks.
 LAIRE (to a customer in his frame): “You. Out of frame. Forever.”
         •        Cup 6: he’s answering questions before you finish asking them.
-GREG: “Hey Laire, quick q—”
+ANDREY: “Hey Laire, quick q—”
 LAIRE: “Six o’clock. We wrap at six.”
-GREG: “How did you—”
+ANDREY: “How did you—”
 LAIRE: “You walk loud.”
         •        Cup 8: Laire is now BEHIND the counter making his own tea because the barista is “too slow with it.” While he’s back there, a customer walks up. Laire takes the order. Makes it. Slides it over.
 LAIRE: “Enjoy.”
@@ -197,15 +206,15 @@ LAIRE: “Mi know WHAT it is. Mi asking what it DOING.”
 CUT TO TALKING HEAD:
 CONSULTANT: “We spent six weeks developing brand-safe alternatives. ‘Love the tea, guaranteed.’ ‘The tea speaks for itself.’ ‘Satisfaction, steeped.’” (beat) “Six weeks.”
 CUT BACK:
-        •        Greg backs the consultants. And in the same breath, brings up Laire’s tea tab.
+        •        Andrey backs the consultants. And in the same breath, brings up Laire’s tea tab.
         •        THE BLOW-UP. Zero to a hundred. No build. Loud, hands everywhere, both languages. The subtitles keep up for one sentence. Then: [EXTREMELY JAMAICAN]. Then: [THE SUBTITLE GUY HAS STEPPED AWAY].
         •        Then it drops to quiet all at once. Soft. Wounded.
-LAIRE: “You count a Jamaican man’s cups, Greg. On camera. In 2026.” (beat) “Katherine gon’ hear about this.”
+LAIRE: “You count a Jamaican man’s cups, Andrey. On camera. In 2026.” (beat) “Katherine gon’ hear about this.”
         •        CUT TO: KATHERINE (#1). Mid-sip at her desk. Freezes. Sets the cup down. Puts her coat on. Walks out of the building.
 KATHERINE (to nobody): “Lunch.”
         •        It is 10:30 in the morning.
-        •        CUT BACK. Greg’s apology, all five steps: sorry → dap attempt → held too long → thumbs-up → lanyard.
-        •        Laire is INSTANTLY fine. Claps Greg on the shoulder hard enough to stagger him. Gets another cup.
+        •        CUT BACK. Andrey’s apology, all five steps: sorry → dap attempt → held too long → thumbs-up → lanyard.
+        •        Laire is INSTANTLY fine. Claps Andrey on the shoulder hard enough to stagger him. Gets another cup.
         •        The consultants quietly close the laptop and leave. Nobody stops them. Nobody says bye.
         •        Cup 11: hands shaking. Talking so fast the subtitles come back: [HE’S SPEAKING ENGLISH, WE JUST CAN’T TYPE THIS FAST]
         •        THE BARISTA. She’s doing the corporate smile for the camera. Laire stops the take.
@@ -227,7 +236,7 @@ LAIRE: “Raise it.”
 CUT TO TALKING HEAD:
 LAIRE: “Professional ting.” (long beat) “Mi off Tuesday.”
 CUT BACK:
-        •        Outside, alone, Laire finally lights the blunt in peace. (Blunt: 3 — first one to make it.) Greg watches through the window. Pen over the notebook. Doesn’t write it down.
+        •        Outside, alone, Laire finally lights the blunt in peace. (Blunt: 3 — first one to make it.) Andrey watches through the window. Pen over the notebook. Doesn’t write it down.
 
 
 ACT 2B — DRE: THE BODEGA
@@ -240,37 +249,37 @@ CUT TO TALKING HEAD:
 DRE: “Elegant. Aspirational. European.” (long pause) “The store sells loosies and church candles.”
 CUT BACK:
         •        Dre reviews the footage half-watching, building a bassline. Stops. Scrubs back. Leans in.
-        •        Behind the counter in the footage, in an apron, ringing up a customer, laughing: TANUJ.
+        •        Behind the counter in the footage, in an apron, ringing up a customer, laughing: SETH.
         •        Dre’s first reaction is not shock. It’s JOY.
 DRE: “NO. NOOOO. AYE. EVERYBODY COME HERE RIGHT NOW.”
         •        Loudest we’ve heard him all episode. Laire and Matthew come running.
         •        The three of them watch the same eight seconds on a loop.
 LAIRE: “Dat cyaan be him.”
 DRE: “The apron. Look at the apron—”
-        •        And behind them, in real life, Tanuj walks through the back of the room. Wearing the apron. Heading to lunch. All three heads turn at the same time — the exact head-turn the extras do.
+        •        And behind them, in real life, Seth walks through the back of the room. Wearing the apron. Heading to lunch. All three heads turn at the same time — the exact head-turn the extras do.
 CUT TO TALKING HEAD:
 MATTHEW: “I know everything about my guys. That’s the job. I know Laire’s blood type — I’ve DONATED for Laire’s blood type. I know Dre’s parole officer’s lunch order. Tuna, no celery — she’s allergic — and I know that because I call it in. Every Thursday. She thinks I’m her assistant.” (beat — all the jokes leave his face) “Four years. Same block. Every lunch. I didn’t know.” (beat) “What else is out there.”
 CUT BACK:
-        •        The three walk up on Tanuj’s desk together like a committee. He pulls out ONE earbud. They hold up the phone with the frame on it.
-TANUJ: “Oh! Yes.”
+        •        The three walk up on Seth’s desk together like a committee. He pulls out ONE earbud. They hold up the phone with the frame on it.
+SETH: “Oh! Yes.”
 MATTHEW: “You WORK there?”
-TANUJ: “Four years in June.”
+SETH: “Four years in June.”
 MATTHEW: “You work HERE.”
-TANUJ: “Also yes. Lunch is one hour, Matthew. The register is very calming.”
+SETH: “Also yes. Lunch is one hour, Matthew. The register is very calming.”
         •        Earbud goes back in. Conversation over. Not rude. Just over.
         •        The three stand there a second. Then walk away with nothing. There was nothing to walk away with.
 CUT TO TALKING HEAD:
-MATTHEW: “When Tanuj started, I ran his background check. It came back one page. Blank. Just his name.” (beat) “Mine is eleven pages.”
+MATTHEW: “When Seth started, I ran his background check. It came back one page. Blank. Just his name.” (beat) “Mine is eleven pages.”
 CUT TO TALKING HEAD:
 LAIRE: “Him work two jobs and sleep eight hours a night.” (beat) “Mi work ONE job and mi haven’t slept since di tea shop.”
 CUT TO TALKING HEAD:
-TANUJ: “Meridian pays me very, very well. The bodega pays eleven dollars an hour.” (beat) “Cash.” (smiles, says nothing else)
+SETH: “Meridian pays me very, very well. The bodega pays eleven dollars an hour.” (beat) “Cash.” (smiles, says nothing else)
 CUT TO TALKING HEAD:
-TANUJ: “It is a very safe store. We have not been robbed since 2019. The last gentlemen were very polite. They apologized on the way out.”
+SETH: “It is a very safe store. We have not been robbed since 2019. The last gentlemen were very polite. They apologized on the way out.”
         •        CUT TO: Dre at his desk. Freezes mid-beat. Looks directly into the camera. Holds it.
         •        Nobody ever brings this up again.
 CUT BACK:
-        •        THE SCORE. Now it’s personal. That’s TANUJ’s store, and vineyard-vest bought it and wants it to sound European.
+        •        THE SCORE. Now it’s personal. That’s SETH’s store, and vineyard-vest bought it and wants it to sound European.
         •        Whitfield’s “elegant” reference playlist is playing on a monitor. Dre doesn’t pause it. He turns the WHOLE monitor around to face the wall and lets it keep playing, muffled.
 MATTHEW: “You could just pause it.”
 DRE: “It need to think about what it did.”
@@ -307,7 +316,7 @@ THE CLIENT MEETING.
         •        Faces go: polite → confused → feeling something they did not budget for. One consultant’s foot starts moving on its own. He slaps his own knee to stop it.
         •        It ends. Silence. Too long. Then —
         •        THE SCARED CLAP. The youngest consultant breaks first — not because he loved it, because he’s scared to be the one not clapping. It spreads too fast. Then nobody knows how to stop. It dies out raggedy, patch by patch, down to ONE final clap, alone.
-        •        It’s Greg. He hears his own clap land solo and closes his eyes.
+        •        It’s Andrey. He hears his own clap land solo and closes his eyes.
         •        Long pause. Whitfield stares at the black screen.
 WHITFIELD: “…It’s not European.”
 DRE: “No.”
@@ -318,39 +327,39 @@ WHITFIELD: “My consultants told me the music was ‘a risk to the brand.’”
 CUT BACK:
         •        On the way out, Whitfield stops next to Dre. Quiet. One hand on his shoulder for a second: he’s rethinking the whole “artisanal market” thing. He means it. Dre takes it like it was never in question. One nod.
 CUT TO TALKING HEAD:
-TANUJ: “Mr. Whitfield is no longer changing the bodega.” (beat) “Good.”
+SETH: “Mr. Whitfield is no longer changing the bodega.” (beat) “Good.”
         •        That’s the whole talking head.
 
 
-ACT 2C — TANUJ: THE FOUNDATION SITE
+ACT 2C — SETH: THE FOUNDATION SITE
 The suite. Late afternoon. Nothing goes wrong in this act. That’s the scary part.
-        •        Tanuj builds the entire foundation website in one sitting. SHOT: shoot it like a heist. Hands. Keys. Screen glow.
+        •        Seth builds the entire foundation website in one sitting. SHOT: shoot it like a heist. Hands. Keys. Screen glow.
         •        He never hits backspace. Not once.
-GREG (whispering): “Do you ever make a mistake?”
-TANUJ: “One time. 2019.”
-        •        Greg writes in the notebook: “2019??”
-        •        Tanuj asks about Greg’s kids. By name.
-GREG: “…How do you know their names?”
-TANUJ: “You seem like a wonderful father.”
-        •        That’s not an answer. Greg notices it’s not an answer.
+ANDREY (whispering): “Do you ever make a mistake?”
+SETH: “One time. 2019.”
+        •        Andrey writes in the notebook: “2019??”
+        •        Seth asks about Andrey’s kids. By name.
+ANDREY: “…How do you know their names?”
+SETH: “You seem like a wonderful father.”
+        •        That’s not an answer. Andrey notices it’s not an answer.
 CUT TO TALKING HEAD:
-GREG: “I never told him their names.” (beat) “I called my wife. She never told him either.” (fixes his lanyard)
+ANDREY: “I never told him their names.” (beat) “I called my wife. She never told him either.” (fixes his lanyard)
 CUT BACK:
-        •        THE APRON. Tanuj doesn’t hide it anymore. Walks the entire corporate floor in the bodega apron on his way to his shift. One extra half-stands, then sits back down.
-        •        Later, passing Greg’s borrowed desk, Tanuj stops. Puts a hand on his shoulder.
-TANUJ: “You had a hard day, Greg. Tomorrow will be kinder to you.”
-        •        Keeps walking. Greg tears up at his desk. Fixes the lanyard at nobody.
+        •        THE APRON. Seth doesn’t hide it anymore. Walks the entire corporate floor in the bodega apron on his way to his shift. One extra half-stands, then sits back down.
+        •        Later, passing Andrey’s borrowed desk, Seth stops. Puts a hand on his shoulder.
+SETH: “You had a hard day, Andrey. Tomorrow will be kinder to you.”
+        •        Keeps walking. Andrey tears up at his desk. Fixes the lanyard at nobody.
 CUT TO TALKING HEAD:
-GREG: “That’s the nicest thing anyone has said to me since I got here.” (beat) “HR called me Craig.”
+ANDREY: “That’s the nicest thing anyone has said to me since I got here.” (beat) “HR called me Andrew.”
 CUT BACK:
-        •        BRAD. His office. The whiteboard: IF TANUJ, arrows everywhere. One branch just says TROJAN?
-        •        He runs his standing scan on the new site. He scans everything Tanuj ships. It’s company policy. He wrote the policy. About one man.
+        •        BRAD. His office. The whiteboard: IF SETH, arrows everywhere. One branch just says TROJAN?
+        •        He runs his standing scan on the new site. He scans everything Seth ships. It’s company policy. He wrote the policy. About one man.
         •        He finds it. He always finds it: the donation money leaves the website and touches NINE countries in four seconds before landing exactly where it’s supposed to.
 CUT TO TALKING HEAD:
 BRAD: “The money gets there. It just… travels first. Nine countries. Four seconds.” (beat) “Like a gap year.”
 CUT BACK:
         •        Brad closes the laptop softly. Puts his suit jacket ON to walk down the hall.
-        •        He goes to Matthew. Not Tanuj. Never Tanuj.
+        •        He goes to Matthew. Not Seth. Never Seth.
 BRAD: “Nine countries. Four seconds.”
 MATTHEW: “Which nine?”
 BRAD: “Does that matter?”
@@ -371,33 +380,35 @@ MATTHEW: “Brad found something real. Brad also accepted a complimentary mug.�
 CUT TO TALKING HEAD:
 BRAD: “I came here to build a compliance department. Instead I built a man. Eleven staff. A budget. A whiteboard. For one guy. Who has never raised his voice at me. Who remembers my birthday. Who brought me soup in February when I was sick.” (long beat) “The soup was incredible.”
 CUT BACK:
-        •        The site goes live. Tanuj presses Enter soft, with both hands. Gets up. Goes to his shift.
+        •        The site goes live. Seth presses Enter soft, with both hands. Gets up. Goes to his shift.
 
 
 ACT 3 — EVERYTHING AT ONCE
 Three problems land the same afternoon. One Matthew.
-        1.        Greg filed his report. Not out of hate — he’s drowning. The tab. The smoke. The blow-up.
+        1.        Andrey filed his report. Not out of hate — he’s drowning. The tab. The smoke. The blow-up.
         2.        Legal found out the bodega ad went to the client dirty. No clean version exists.
         3.        Brad requested formal review. He hates that he did. He did it anyway.
         •        THE LONG TAKE. SHOT: one continuous shot, 90+ seconds, following Matthew across the whole floor handling all three problems mid-walk. The camera guy struggles to keep up. You can hear him breathing. He clips a desk.
         •        Matthew switches personalities between steps. No transition.
         •        With Legal:
 MATTHEW: “Section 7-C. Delivered 4:52 PM. Ask Diane.”
+        •        Renee, half a step behind, tries the same move on a passing extra: “Delivered 4:52. Ask… Diane.” The extra doesn’t turn. She adds a detail. Then another.
+MATTHEW (without looking back): “You’re apologizing with a timestamp.”
         •        KATHERINE (#3). Matthew arrives at her desk in person. She grabs her phone and pretends to be on a call.
         •        Matthew waits. Looks down. The phone cord isn’t plugged in.
         •        He picks up the cord. Plugs it in for her. The phone immediately starts ringing in her hand.
         •        She has to answer it. For real. Matthew walks off satisfied.
-        •        With Greg — hand on the shoulder, proud-dad energy:
-GREG: “I already emailed the report—”
+        •        With Andrey — hand on the shoulder, proud-dad energy:
+ANDREY: “I already emailed the report—”
 MATTHEW: “Unsend it.”
-GREG: “You can’t just unsend an email—”
-MATTHEW: “Tanuj can.”
-GREG: (beat, quietly opens his laptop) “I’ll ask Tanuj.”
-        •        MEANWHILE, THE SUITE: while corporate decides their entire fate forty feet away behind soundproof glass — the three of them are playing cee-lo on a gear case for twenty dollars. Loud. Passionate. Zero awareness. Tanuj is up sixty.
-TANUJ: “Four-five-six. I am so sorry.”
+ANDREY: “You can’t just unsend an email—”
+MATTHEW: “Seth can.”
+ANDREY: (beat, quietly opens his laptop) “I’ll ask Seth.”
+        •        MEANWHILE, THE SUITE: while corporate decides their entire fate forty feet away behind soundproof glass — the three of them are playing cee-lo on a gear case for twenty dollars. Loud. Passionate. Zero awareness. Seth is up sixty.
+SETH: “Four-five-six. I am so sorry.”
 LAIRE: “Him cheatin’.”
 DRE: “He’s not cheating, he’s just—”
-TANUJ: “Four-five-six. Forgive me.”
+SETH: “Four-five-six. Forgive me.”
         •        THE PLAY. Matthew doesn’t defend a single incident. Defending incidents is losing. He calls a screening instead: all three deliverables, back to back, big room, executives, no introduction. Put the WORK in front of the jury.
         •        THE SCREENING. Dark room. Exec silhouettes. Matthew at the back wall.
         •        In the dark: a lighter FLICK. Laire’s face lit up in the back row. Blunt in his mouth. Unlit. (Blunt: 4)
@@ -412,7 +423,7 @@ EXEC: “…OURS?”
         •        The bodega spot plays. Somebody GASPS. A real one. Instantly embarrassed about it.
         •        The foundation site loads on the big screen in under one second. And THAT gets the biggest reaction of all three.
 EXEC: “What’s the load time on this?”
-TANUJ (from the back, soft): “Zero point four.”
+SETH (from the back, soft): “Zero point four.”
         •        The room applauds a number.
 CUT TO TALKING HEAD:
 EXEC: “Eleven years at Meridian. I have never seen work like this.” (beat) “I’ve also never met these men. I’m told that’s on purpose.”
@@ -427,30 +438,31 @@ MATTHEW: “You ever meet a man who owes somebody seven hundred and fifty dollar
 WHITFIELD: “…Who?”
 MATTHEW: “He knows.”
         •        Hangs up.
-        •        The reports just stop existing. Katherine slides a folder into a drawer — click. Brad sets the Guarana Tea mug down slow, like putting down a weapon. And in the doorway behind the celebration: Greg. Box already packed. He filed this morning. It’s evening.
+        •        The reports just stop existing. Katherine slides a folder into a drawer — click. Brad sets the Guarana Tea mug down slow, like putting down a weapon. And in the doorway behind the celebration: Andrey. Box already packed. He filed this morning. It’s evening.
 
 
 TAG
-        •        Greg and the box. On top: the donuts. Untouched all day. Going home with him — Greg doesn’t waste food. The lid gapes open: eleven perfect donuts. One missing exactly ONE bite. Somebody bit it and put it back.
+        •        Andrey and the box. On top: the donuts. Untouched all day. Going home with him — Andrey doesn’t waste food. The lid gapes open: eleven perfect donuts. One missing exactly ONE bite. Somebody bit it and put it back.
         •        He notices. Looks slowly at the suite — glass wall, four shapes, unreadable. He almost asks. Decides, one last time, not to.
         •        He fixes his lanyard… then takes it OFF. Leaves it on the desk.
-        •        The doorway: Laire, Dre, and Tanuj watch him go. No gloating. Laire gives him one slow nod. Greg takes the nod like a medal he’ll never be able to explain at his next job, and goes.
+        •        The doorway: Laire, Dre, and Seth watch him go. No gloating. Laire gives him one slow nod. Andrey takes the nod like a medal he’ll never be able to explain at his next job, and goes.
+        •        Behind them, Renee at her desk is the only one who says it out loud: “Bye, Andrey.” He almost turns.
 LAIRE: “Him survive.”
 DRE: “Barely.”
-TANUJ: “I liked Greg.”
+SETH: “I liked Andrey.”
 DRE: “…Why that sound like past tense?”
-TANUJ: “Hm?”
+SETH: “Hm?”
         •        Stairwell. Matthew. New crisis. Calm. Same figure-eight. We come in mid-sentence and learn nothing.
 MATTHEW: “…then tell the aquarium we never had an eel.”
         •        Through the little stairwell window, something catches him: down on the street, the bodega lights, on, in the dark. He drifts to the glass. Watches. Two seconds. Back to the phone, smooth, not one stitch dropped.
         •        THE BODEGA. CLOSING.
-        •        Last customer is a regular. Older man. Lottery tickets. Tanuj looks at the man’s numbers.
-TANUJ: “Not these. These numbers are having a bad week.”
-MAN: “Numbers don’t have weeks, Tanuj.”
-TANUJ: “Everyone is having a week, sir.”
+        •        Last customer is a regular. Older man. Lottery tickets. Seth looks at the man’s numbers.
+SETH: “Not these. These numbers are having a bad week.”
+MAN: “Numbers don’t have weeks, Seth.”
+SETH: “Everyone is having a week, sir.”
         •        The man laughs. Changes them. They laugh together. Realest moment in the whole episode.
         •        The man leaves. Store’s empty.
-        •        Tanuj wipes the counter. Opens a laptop next to the register. SHOT: from behind, wide — and on the screen: something WRONG. Numbers moving. Nothing to do with a corner store. Hold two seconds too long. No sound but the fridge. Same hum as the office fridge.
+        •        Seth wipes the counter. Opens a laptop next to the register. SHOT: from behind, wide — and on the screen: something WRONG. Numbers moving. Nothing to do with a corner store. Hold two seconds too long. No sound but the fridge. Same hum as the office fridge.
         •        He closes it. Kills the lights.
         •        The cut to black lands ON the deadbolt click. No music into the credits. Silence.
 END OF EPISODE
@@ -462,8 +474,8 @@ END OF EPISODE
 
 - The HR jokes aim at the COMPANY, not at the complaint. The company is too scared to ever check anything — that fear is the punchline, and it's what keeps all three employed. Laire half believes himself every time. Never play it as a full con. The show never rules on it.
 - Matthew is never dumb. Not one frame. Smartest man in the building, spending all of it on the wrong thing.
-- Tanuj is never scary. Sweetest man on screen. The scary part arrives after he's gone.
+- Seth is never scary. Sweetest man on screen. The scary part arrives after he's gone.
 - Blow-ups have no build. Instant. And after, Laire is fine and the ROOM is wrecked.
-- Things we never show or explain: the raccoon. The seven-fifty. Who bit the donut. The full clean bodega track. The screening screen. What's on Tanuj's laptop. **The itch is the product.**
+- Things we never show or explain: the raccoon. The seven-fifty. Who bit the donut. The full clean bodega track. The screening screen. What's on Seth's laptop. **The itch is the product.**
 - The wildest ideas — running off the replacement hires, all that — hold it for mid-season, after people trust the show. The pilot stays the most grounded episode so the crazy ones hit harder.
 - Every episode: one client, three departments, three disasters, one cover-up. And the work is always undeniable. That's the deal with the audience.
