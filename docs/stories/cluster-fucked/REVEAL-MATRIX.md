@@ -19,7 +19,8 @@ The older film includes acquisition-complete material, additional observer/HR ch
 
 | Fact | Character knowledge established | Audience timing | Status / conflict |
 | --- | --- | --- | --- |
-| Seth is from Ghana and lives in the US under someone else's SSN | Close team (Matthew, Laire, Dre, Renee) knows. Andrey does not. | Not stated on camera in Episode 1; later timing open | Canon; close-team list is an assumption |
+| Seth is an immigrant from Ghana | Everyone; actors play it openly | On the cast sheet and in his character | Canon |
+| Seth is undocumented, living under someone else's SSN | Close team only (Matthew, Laire, Dre, Renee). Andrey, outsiders and the rest of Cluster Corp do not know. | Never stated on camera in Episode 1; subtle viewer-only clues (background check, cash pay); later timing open | Canon; close-team list confirmed 2026-12-02 |
 | Matthew scams clients without their knowing | Matthew knows; others' awareness unspecified | Open | From Matthew's pitch; not reconciled with the "work is undeniable" rule |
 | Andrey turns "evil" to save Renee and Matthew frames him | In-story people believe Andrey is the villain | Only viewers know the truth | Season arc; Episode 1 tag has him leave, so his return is open |
 | Matthew chooses Renee over the money | Everyone is surprised | First time he does the right thing in the show | Season arc |

@@ -117,3 +117,7 @@ Line numbers refer to the full files. `changed` rows show the old and new line; 
 ## Addendum, 2026-12-02: Seth's full name
 
 Matthew set Seth's full name as **Seth Seal**. Updated: CANON-REWRITE-v1.md (point 1 and the Seth character heading), CANON.md (superseded banner), CURRENT-EPISODE.md (cast entry now reads "SETH (SETH SEAL)"). Dialogue still uses "Seth". His immigration status stays out of the actor-read cast entry, per flag 12.
+
+## Addendum, 2026-12-02: Seth's status visibility split
+
+Matthew corrected who sees what. Cast sheet now reads "Immigrant from Ghana" (CURRENT-EPISODE.md cast entry). The undocumented, borrowed SSN status is close team only (Matthew, Laire, Dre, Renee, confirmed), unknown to Andrey, outsiders and the rest of Cluster Corp, with viewer-only clues. Updated: CANON-REWRITE-v1.md (point 1, the "Who knows" section, Seth character, flags 1, 2 and 12), CANON.md banner, CURRENT-EPISODE.md cast entry, REVEAL-MATRIX.md rows. No scene text changed.

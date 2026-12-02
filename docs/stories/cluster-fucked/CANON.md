@@ -1,4 +1,4 @@
-> **Superseded in part, 2026-12-02:** cast, Seth Seal (full name), Andrey, Renee Niles and the season arc are now in [CANON-REWRITE-v1.md](CANON-REWRITE-v1.md) ("Cluster Fucked: Canon Rewrite v1"). Read that file first. Statements below that conflict with it are superseded; the rest of this file still stands.
+> **Superseded in part, 2026-12-02:** cast, Seth Seal (full name; immigrant from Ghana on the cast sheet, undocumented status known only to the close team), Andrey, Renee Niles and the season arc are now in [CANON-REWRITE-v1.md](CANON-REWRITE-v1.md) ("Cluster Fucked: Canon Rewrite v1"). Read that file first. Statements below that conflict with it are superseded; the rest of this file still stands.
 
 # Current intended canon
 
