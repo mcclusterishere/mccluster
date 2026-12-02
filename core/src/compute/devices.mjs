@@ -3,6 +3,7 @@
 // memory; the data plane stores a digest, never a usable enrollment credential.
 import { createHash, createPublicKey, randomBytes, randomUUID } from 'node:crypto';
 import { rest } from '../supabase.mjs';
+import { projectDeviceLoadout, LOADOUT_HEARTBEAT_TTL_MS } from './device-loadout.mjs';
 import { keyFingerprint, nodeIdFromPublicKey } from './signature.mjs';
 import { validateEnrollment, validateNodeId } from './protocol.mjs';
 import { OWNER_MODELS, ownerComputeTarget, ownerTargetReady } from './owner-routing.mjs';
@@ -168,6 +169,29 @@ export function createDeviceService({ restImpl = rest, now = Date.now, secret = 
       ...(enrollmentResult.status === 'rejected' ? { enrollment_unavailable_reason: schemaError(enrollmentResult.reason).message } : {}),
       coordinator: 'McCluster Core on OVH', observed_at: new Date(time).toISOString() };
   }
+  async function loadout(input, { actor } = {}) {
+    if (!input || typeof input !== 'object' || Array.isArray(input) || Object.keys(input).some(k => k !== 'org_id')) {
+      throw failure('Supply only the house organization.', 'LOADOUT_INVALID', 400);
+    }
+    let orgId;
+    try { orgId = await requireOwner(input.org_id, actor); }
+    catch (err) {
+      if (['DEVICE_OWNER_REQUIRED', 'DEVICE_REQUEST_INVALID', 'DEVICE_HOUSE_UNAVAILABLE', 'DEVICE_ORG_DENIED'].includes(err?.code)) throw err;
+      throw failure('Device loadouts are temporarily unavailable.', 'LOADOUT_UNAVAILABLE', 503);
+    }
+    const [nodes, tests] = await Promise.allSettled([
+      readNodes({ org_id: `eq.${orgId}`, order: 'enrolled_at.asc', limit: '500' }),
+      restImpl(query('ops_compute_tasks', { org_id: `eq.${orgId}`, 'metadata->>purpose': 'eq.owner-device-test',
+        select: 'org_id,' + TEST_SELECT, order: 'updated_at.desc', limit: '500' })),
+    ]);
+    if (nodes.status !== 'fulfilled' || !Array.isArray(nodes.value?.body)) {
+      throw failure('Device loadouts are temporarily unavailable.', 'LOADOUT_UNAVAILABLE', 503);
+    }
+    const time = now(), end = tests.status === 'fulfilled' && Array.isArray(tests.value?.body);
+    return { version: 1, observed_at: new Date(time).toISOString(), stale_after_seconds: LOADOUT_HEARTBEAT_TTL_MS / 1000,
+      verification_feed: end ? 'available' : 'unavailable',
+      devices: nodes.value.body.filter(row => row?.org_id === orgId).map(row => projectDeviceLoadout(row, end ? tests.value.body.filter(test => test?.org_id === orgId) : [], time)) };
+  }
   async function createEnrollment(args, { actor } = {}) {
     const orgId = await requireOwner(args.org_id, actor);
     await assertDeviceWorkspaceSchema({ restImpl });
@@ -231,7 +255,7 @@ export function createDeviceService({ restImpl = rest, now = Date.now, secret = 
     if (!result?.task?.id) throw failure('Core did not accept the device test. Refresh and try again.', 'DEVICE_TEST_NOT_QUEUED', 503);
     return { task_id: result.task.id, status: result.task.status || 'queued', node_id: node.id };
   }
-  return { list, createEnrollment, update, test };
+  return { list, loadout, createEnrollment, update, test };
 }
 
 // Called by the existing gateway only. Consumption and node insertion are one
