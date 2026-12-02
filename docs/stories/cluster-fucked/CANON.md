@@ -1,3 +1,5 @@
+> **Superseded in part, 2026-12-02:** cast, Seth, Andrey, Renee Niles and the season arc are now in [CANON-REWRITE-v1.md](CANON-REWRITE-v1.md) ("Cluster Fucked: Canon Rewrite v1"). Read that file first. Statements below that conflict with it are superseded; the rest of this file still stands.
+
 # Current intended canon
 
 Authority: owner-directed fictional revisions received 2026-11-01. These decisions are discoverable canon for future writing. They are not a claim that the entire current episode has already been revised to fit them, and they do not silently rewrite the historical sources.

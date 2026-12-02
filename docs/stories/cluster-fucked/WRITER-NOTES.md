@@ -21,3 +21,7 @@ This is a writing plan, not a silently applied rewrite. Read [current intended c
 | Show/video release records and soundtrack IDs | Reconcile course identities; never infer from title alone |
 
 The prepared Library ZIP could not be downloaded into this environment by the supported transfer helper. These notes record the supplied dated owner decisions; they do not claim byte-for-byte recovery of the ZIP's newer writer-note files.
+
+## Update 2026-12-02: Canon Rewrite v1
+
+Cast changes are canon now: see [CANON-REWRITE-v1.md](CANON-REWRITE-v1.md). The "Broader ensemble" row above is partly settled (Seth, Andrey and Renee Niles are in). Still to settle: the 13 flags at the bottom of that file, Andrey's exit in the Episode 1 tag versus his season arc, and how Meridian's ownership interacts with the acquisition proposal.
