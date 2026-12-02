@@ -1,0 +1,8 @@
+takes/
+renders/
+models/
+tools/
+.tls/
+.venv/
+__pycache__/
+*.pyc
