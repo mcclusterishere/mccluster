@@ -293,3 +293,20 @@ test('service: a sequence-mode s31 job — approved sequence, live progress whil
   assert.equal(failed.preview, null);
   assert.equal(compute.claim('node_prime', ['production.render.unreal']), null, 'nothing else was queued');
 });
+
+test('assets: an approved Unreal sequence shows its project, shots and range to a client, and no other metadata', async () => {
+  const seq = { asset_id: 's31-standin', version: 1, kind: 'unreal_sequence', path: 'unreal/gib-s31-proof/s31-standin', approved: true, editable: false, label: 's31 stand-in',
+    metadata: { unreal_project_id: 'gib-s31-proof', shot_ids: ['s31'], frame_start: 0, frame_end: 119, uproject: 'C:/secret/McCPreviz.uproject' } };
+  const p = project();
+  const blend = { asset_id: 'approved-blend', version: 1, kind: 'repo_blend', path: 'scene.blend', approved: true, metadata: { repository: 'mccluster' } };
+  const store = memoryProductionStore({ projects: [{ ...p, assets: [...(p.assets || []), seq, blend] }], orgOwners: [{ org_id: ORG, profile_id: OWNER.user_id }] });
+  const svc = createProductionService({ store, compute: memoryCompute() });
+  const { assets } = await svc.assetLookup({ orgId: ORG, projectId: 'get-it-back', actor: OWNER, kind: 'unreal_sequence' });
+  assert.deepEqual(assets.map((a) => a.sequence), [{ unreal_project_id: 'gib-s31-proof', shot_ids: ['s31'], frame_start: 0, frame_end: 119 }]);
+  assert.equal(JSON.stringify(assets).includes('secret'), false);
+  const got = await svc.projectGet({ orgId: ORG, projectId: 'get-it-back', actor: OWNER });
+  assert.equal(got.assets.find((a) => a.asset_id === 's31-standin').sequence.frame_end, 119);
+  assert.equal('metadata' in got.assets.find((a) => a.asset_id === 's31-standin'), false);
+  assert.deepEqual(got.assets.find((a) => a.asset_id === 'approved-blend').metadata, { repository: 'mccluster' });
+  assert.equal('sequence' in got.assets.find((a) => a.kind === 'master'), false);
+});

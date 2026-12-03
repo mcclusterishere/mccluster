@@ -1424,4 +1424,17 @@ Owner, 2026-11-03: every screen in the building opens a whole page on your phone
 
 ## HQ module and cohort integration pre-work
 
-A checked planning map now reuses canonical room, screen and sandbox-scenario references. No station or cohort has been activated. F4 consented recording is the proposed first end-to-end slice; permission enforcement, persistence and both user entry points remain to be implemented and verified.
+**2026-11-29, backlog rehearsal (branch only):** the stack includes the F4 listening wall, consent withdrawal,
+free diagnosis lab and cohort booking/owner/facilitator paths. The station browser rehearsal exposed a confirmation
+panel that ignored `hidden`; `.withdraw[hidden]` now keeps it hidden until opened and after cancellation. The
+rehearsal also corrects the stale four-wired-station expectation and nested owner-summary selector. The missing
+free-lab contract/content entries were added to the building file index. Ordered migration dependencies and reverse
+rollback notes are in `supabase/pending/PROMOTION-ORDER.md` sections 23–24. Payment proof uses a local Stripe test
+stand-in; real Stripe sandbox, owner decisions and production release remain separate gates. No station/cohort was
+activated in production and no floor geometry, render asset or furniture file changed.
+
+A checked planning map now reuses canonical room, screen and sandbox-scenario references. No station or cohort has been activated. F4 consented recording is the proposed first end-to-end slice.
+
+**2026-11-28, first slice wired on a branch (not deployed):** `f4-recording-room` opens a private Creator Studio project, and `f1-orientation` → `f5-source-review` → `f6-tabletop-briefing` run a synthetic cohort exercise on the existing learning record. Both entrances use `/hq/station.html?id=<station>`; the 3D viewer stays owner-only. Tables are in a pending migration (not applied). Register, verification and release blockers: [HQ-STATION-WIRING.md](HQ-STATION-WIRING.md). No floor geometry, render asset or furniture file was changed.
+
+**2026-11-29, stations placed in HQ Interior v2 (same branch, now on top of PR #874):** each station's map entry names its HQ Interior v2 anchor (tag and asset_id from `hq-interior-v2/source/asset-map.csv`; the pairings are inferred and wait on owner confirmation). The scroll view, the station page and the 3D station sheet show downscaled copies of the committed v2 renders from `/hq/interiors/` (provenance and hashes are in `manifest.json`). The `.blend`, the renders and the asset map are unchanged.
