@@ -13,7 +13,8 @@
     page: pageOf(l.section.id),
     label: l.view && l.view.label !== l.item.label ? l.item.label + ' · ' + l.view.label : l.item.label,
     group: l.section.label,
-    section: l.section.id
+    section: l.section.id,
+    tier: NAVI.tierOf(l)
   })).map(Object.freeze);
   const defaults = Object.freeze({intelligence:'#insights:overview',operations:'#home:today',studio:'#create:projects:projects'});
   /* Any hash, new or old (#work:inbox, #analytics, #ai…), resolves through

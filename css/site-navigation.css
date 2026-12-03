@@ -153,3 +153,5 @@ html.globe-editorial .mcc-dock-hints{display:none!important}
 .mcc-dock-hints button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @keyframes mcc-dock-cue{from{opacity:.6}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.mcc-dock-hints button{animation:none}}
+.mcc-destinations__more{align-self:flex-start;margin:4px 0 0;padding:6px 10px;border:1px solid #3a3a42;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.mcc-destinations__more[hidden]{display:none}

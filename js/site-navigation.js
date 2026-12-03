@@ -12,7 +12,7 @@
   const page = path => bar.navigation.page ? new URL(bar.navigation.page(path), location.href).href : new URL(path, house).href;
   const dock = document.querySelector('.appbar');
   const get = id => document.getElementById(id);
-  let coreReady, panel, profile, installed = false, group = 'All', opening = 0, lastControlTap = null;
+  let coreReady, panel, profile, installed = false, group = 'All', showAdvanced = false, opening = 0, lastControlTap = null;
   // The six Control sections come from NAV (js/control-room/nav.js); Products are the product doors.
   const groups = ['All', 'Home', 'Inbox', 'Sell', 'Create', 'Analytics', 'System', 'Products'];
   function element(tag, className, text) {
@@ -80,7 +80,7 @@
     const badges = window.CR.navBadges || {};
     host.replaceChildren();
     N.NAV.forEach(section => {
-      if (section.id === 'insights') return; // Analytics has its own bottom destination.
+      if (!section.phone) return; // Analytics and System live under More (the destination list below).
       const link = element('a', 'mcc-section'); link.href = controlHref(section.route);
       link.dataset.controlSection = section.id;
       link.innerHTML = N.icon(section.icon);
@@ -95,7 +95,11 @@
     if (!panel) return;
     renderSections();
     const query = get('mccDestinationSearch').value.trim().toLowerCase();
-    const items = entries().filter(item => (group === 'All' || item.group === group) &&
+    /* Everyday destinations first; Advanced, filters and not-yet-available views
+       appear when searching or after "Show advanced". */
+    const everyday = item => !item.tier || item.tier === 'primary' || item.tier === 'more';
+    const hiddenCount = entries().filter(item => !everyday(item) && item.tier !== 'hidden').length;
+    const items = entries().filter(item => (showAdvanced || query || everyday(item)) && (group === 'All' || item.group === group) &&
       query.split(/\s+/).every(word => `${item.label} ${item.group} ${item.context} ${item.hash || ''}`.toLowerCase().includes(word)));
     const list = get('mccDestinationList'); list.replaceChildren();
     groups.slice(1).forEach(name => {
@@ -113,6 +117,8 @@
       });
       section.appendChild(grid); list.appendChild(section);
     });
+    const more = get('mccDestinationMore');
+    if (more) { more.hidden = !!query || !hiddenCount; more.textContent = showAdvanced ? 'Hide advanced' : `Show advanced (${hiddenCount})`; more.setAttribute('aria-pressed', String(showAdvanced)); }
     get('mccDestinationCount').textContent = items.length ? `${items.length} destinations` : 'No destinations match. Try another search.';
     panel.querySelectorAll('[data-destination-group]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.destinationGroup === group)));
   }
@@ -125,13 +131,14 @@
       '<label class="mcc-destinations__search">Find a destination<input id="mccDestinationSearch" type="search" placeholder="Inbox, missions, publishing…" autocomplete="off"></label>' +
       '<nav class="mcc-sections" id="mccSections" aria-label="Home sections"></nav>' +
       '<div class="mcc-destinations__groups" role="group" aria-label="Destination groups"></div>' +
-      '<nav id="mccDestinationList" aria-label="Admin destinations"></nav><p id="mccDestinationCount" role="status" aria-live="polite"></p>';
+      '<nav id="mccDestinationList" aria-label="Admin destinations"></nav><button type="button" id="mccDestinationMore" class="mcc-destinations__more" aria-pressed="false"></button><p id="mccDestinationCount" role="status" aria-live="polite"></p>';
     groups.forEach(name => {
       const button = element('button', '', name); button.type = 'button'; button.dataset.destinationGroup = name;
       button.onclick = () => {group = name; render(); get('mccDestinationList').scrollTop = 0;};
       panel.querySelector('.mcc-destinations__groups').appendChild(button);
     });
     document.body.appendChild(panel);
+    get('mccDestinationMore').onclick = () => { showAdvanced = !showAdvanced; render(); };
     get('mccDestinationsClose').onclick = () => closePanel(true);
     get('mccDestinationSearch').oninput = render;
     panel.addEventListener('toggle', event => get('mccControlToggle')?.setAttribute('aria-expanded', String(event.newState === 'open')));
@@ -183,7 +190,7 @@
     const allowed = await bar.verifyAdmin();
     button.removeAttribute('aria-busy');
     if (attempt !== opening || !allowed || !bar.admin()) return;
-    createPanel(); group = 'All'; get('mccDestinationSearch').value = ''; render();
+    createPanel(); group = 'All'; showAdvanced = false; get('mccDestinationSearch').value = ''; render();
     // Keep the phone keyboard closed until the person chooses to search.
     panel.showPopover(); get('mccDestinationsClose').focus({preventScroll:true});
   }
@@ -222,7 +229,7 @@
   function syncDockSections() {
     const N = window.CR?.nav;
     if (!bar.admin() || !N) {updateDockHints();return;}
-    N.NAV.filter(section => !['home','people','insights'].includes(section.id)).forEach(section => {
+    N.NAV.filter(section => !['home','people'].includes(section.id) && section.phone).forEach(section => {
       let link = dock.querySelector('[data-dock-section="'+section.id+'"]');
       if (!link) {
         link = element('a', 'appbar__tab'); link.dataset.appnav = 'admin-'+section.id; link.dataset.dockSection = section.id;

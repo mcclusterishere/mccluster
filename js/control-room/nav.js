@@ -266,6 +266,15 @@
     var ORDER = ["insights", "sell:music", "system:uprise", "insights:halo", "system"];
     return out.sort(function (a, b) { return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); });
   }
+  /* Where an entry is offered: primary | more | facet | advanced | hidden. The shared
+     bar's destination panel lists primary and more by default; the rest on request. */
+  function tierOf(entry) {
+    if (!isShown(entry.leaf) || !isShown(entry.item)) return "hidden";
+    if (isAdvanced(entry)) return "advanced";
+    if (entry.item.facetOf || entry.leaf.facetOf) return "facet";
+    if (entry.item.more || !entry.section.phone) return "more";
+    return "primary";
+  }
   /* is the entry somewhere under More */
   function inMore(entry) { return !!(entry && ((entry.section && !entry.section.phone) || (entry.item && entry.item.more))); }
   /* what the section's Advanced disclosure lists */
@@ -402,6 +411,7 @@
     shownItems: shownItems,
     isAdvanced: isAdvanced,
     moreLinks: moreLinks,
+    tierOf: tierOf,
     inMore: inMore,
     facetGroup: facetGroup,
     advancedLeaves: advancedLeaves,
