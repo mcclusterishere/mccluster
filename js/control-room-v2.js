@@ -2773,7 +2773,7 @@
     if (host) {
       var items = NAV.map(function (s) {
         var on = s.id === sec, badge = sectionBadge(s.id);
-        var subs = '<ul class="cr-sections__subs">' + s.items.map(function (it) {
+        var subs = '<ul class="cr-sections__subs">' + NAVI.shownItems(s).map(function (it) {
           var here = on && current.item && current.item.id === it.id;
           return '<li><a href="' + esc(it.route) + '" data-nav-route="' + esc(it.route) + '"' + (here ? ' class="is-on" aria-current="page"' : "") + '>' + esc(it.label) + '</a></li>';
         }).join("") + '</ul>';
@@ -2832,9 +2832,9 @@
   }
   function sectionHead(entry, right) {
     var s = entry.section, it = entry.item;
-    var title = entry.view && it.views && it.views.length > 1 ? it.label : (entry.leaf.label || it.label);
+    var title = entry.view && NAVI.shownViews(it).length > 1 ? it.label : (entry.leaf.label || it.label);
     var counts = { inbox: state.threads.filter(function (t) { return threadInQueue(t, "inbound"); }).length, orders: openOrders().length };
-    var tabs = '<nav class="cr-tabs" aria-label="' + esc(s.label) + ' views">' + s.items.map(function (x) {
+    var tabs = '<nav class="cr-tabs" aria-label="' + esc(s.label) + ' views">' + NAVI.shownItems(s).map(function (x) {
       var on = x.id === it.id;
       return '<a class="cr-tab' + (on ? " is-on" : "") + '" href="' + esc(x.route) + '" data-nav-route="' + esc(x.route) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(x.label) + (counts[x.id] ? '<b>' + counts[x.id] + '</b>' : "") + '</a>';
     }).join("") + '</nav>';
@@ -2842,15 +2842,16 @@
       var groups = [["Messages", ["inbox"]], ["People", ["contacts", "companies", "clients"]], ["Follow-through", ["deals", "outreach"]]];
       var activeGroup = groups.filter(function (g) { return g[1].indexOf(it.id) >= 0; })[0];
       tabs = '<nav class="cr-inbox-categories" aria-label="Inbox categories">' + groups.map(function (g) {
-        var target = s.items.filter(function (x) { return x.id === g[1][0]; })[0];
+        var target = NAVI.shownItems(s).filter(function (x) { return x.id === g[1][0]; })[0];
         var on = g === activeGroup;
         return '<div class="cr-inbox-category"><a class="cr-tab' + (on ? ' is-on' : '') + '" href="' + esc(target.route) + '" data-nav-route="' + esc(target.route) + '"' + (on ? ' aria-current="true"' : '') + '>' + esc(g[0]) + '</a></div>';
       }).join('') + '</nav>';
-      if (activeGroup && activeGroup[1].length > 1) tabs += '<nav class="cr-tabs" aria-label="' + esc(activeGroup[0]) + ' views">' + s.items.filter(function (x) { return activeGroup[1].indexOf(x.id) >= 0; }).map(function (x) {
+      if (activeGroup && activeGroup[1].length > 1) tabs += '<nav class="cr-tabs" aria-label="' + esc(activeGroup[0]) + ' views">' + NAVI.shownItems(s).filter(function (x) { return activeGroup[1].indexOf(x.id) >= 0; }).map(function (x) {
         return '<a class="cr-tab' + (x.id === it.id ? ' is-on' : '') + '" href="' + esc(x.route) + '" data-nav-route="' + esc(x.route) + '"' + (x.id === it.id ? ' aria-current="page"' : '') + '>' + esc(x.label) + '</a>';
       }).join('') + '</nav>';
     }
-    var views = it.views && it.views.length > 1 ? '<nav class="cr-seg cr-seg--views" aria-label="' + esc(it.label) + '">' + it.views.map(function (vw) {
+    var shownVw = NAVI.shownViews(it);
+    var views = shownVw.length > 1 ? '<nav class="cr-seg cr-seg--views" aria-label="' + esc(it.label) + '">' + shownVw.map(function (vw) {
       var on = entry.view && vw.id === entry.view.id;
       return '<a href="' + esc(vw.route) + '" data-nav-route="' + esc(vw.route) + '"' + (on ? ' class="is-on" aria-current="page"' : "") + '>' + esc(vw.label) + '</a>';
     }).join("") + '</nav>' : "";
@@ -3099,7 +3100,7 @@
   function sectionTabsOnly() {
     var entry = state.leaf; if (!entry) return "";
     var s = entry.section;
-    return '<nav class="cr-tabs" aria-label="' + esc(s.label) + ' views">' + s.items.map(function (x) {
+    return '<nav class="cr-tabs" aria-label="' + esc(s.label) + ' views">' + NAVI.shownItems(s).map(function (x) {
       var on = x.id === entry.item.id;
       return '<a class="cr-tab' + (on ? " is-on" : "") + '" href="' + esc(x.route) + '" data-nav-route="' + esc(x.route) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(x.label) + '</a>';
     }).join("") + '</nav>';

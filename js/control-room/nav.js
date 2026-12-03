@@ -173,6 +173,19 @@
   }
   var LEAVES = leaves();
 
+  /* VISIBILITY. A mount point (a leaf with a `module`) is shown in the
+     sidebar, tabs and segmented controls only once its module has registered
+     on window.CR. Until then the leaf stays routable (a deep link, the old
+     names and the palette still land on it and say "not available yet"), it is
+     just not offered. Nothing is deleted. `hidden: true` does the same for a
+     leaf that should never be offered. */
+  function moduleReady(x) { return !x.module || !!(root.CR && root.CR[x.module]); }
+  function isShown(x) { return !!x && !x.hidden && moduleReady(x); }
+  function shownViews(item) { return (item.views || []).filter(isShown); }
+  function shownItems(sec) {
+    return sec.items.filter(function (it) { return it.views && it.views.length ? shownViews(it).length > 0 : isShown(it); });
+  }
+
   /* The old router's aliases (normalizeWorkView / normalizeCreateView /
      normalizeSystemView) and the bare surfaces, kept so every old link lands. */
   var LEGACY_ALIASES = {
@@ -297,6 +310,9 @@
     ICONS: ICONS,
     icon: icon,
     leaves: function () { return LEAVES.slice(); },
+    isShown: isShown,
+    shownViews: shownViews,
+    shownItems: shownItems,
     section: section,
     resolve: resolve,
     entries: entries,
