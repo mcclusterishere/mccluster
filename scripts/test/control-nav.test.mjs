@@ -148,3 +148,14 @@ test('unfinished mount points are not offered until their module registers; they
   assert.equal(N.shownViews(N.section('sell').items.find(i=>i.id==='store')).length,2,'a registered module appears');
   delete globalThis.CR.marketplace;
 });
+
+test('System: one Status page in the tabs; Command, Workload, Activity, Resources, Apps and Build sit under Advanced and still resolve',()=>{
+  const sys=N.section('system');
+  assert.deepEqual(N.shownItems(sys).map(i=>i.id),['overview','uprise'],'Status (+ Equity Uprise ops until it moves under More)');
+  assert.equal(sys.items[0].label,'Status');
+  assert.deepEqual(N.advancedLeaves(sys).map(l=>l.leaf.route),['#system:command','#system:workload','#system:observability','#system:resources','#system:apps','#system:build']);
+  for(const r of ['#system:workload','#system:build','#apps','#create:build','#system:command'])assert.equal(N.isAdvanced(N.resolve(r).entry),true,r);
+  assert.equal(N.resolve('#system:overview').entry.leaf.label,'Status');
+  assert.equal(N.isAdvanced(N.resolve('#system:overview').entry),false);
+  assert.equal(N.search('workload')[0].route,'#system:workload','the palette still finds an advanced view');
+});

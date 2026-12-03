@@ -537,3 +537,14 @@ body.cr.has-appbar .cr-more__box{padding-bottom:calc(var(--appbar-h,64px) + 2.2r
   .cr-ai-browser figure img{max-width:640px}
   .cr-ai-attach__hint{flex-basis:auto}
 }
+
+/* Advanced disclosure: views that stay reachable but are not part of the everyday set. */
+.cr-adv{margin:0 0 12px;font-size:13px}
+.cr-adv>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--cr-dim);list-style:none;padding:4px 0}
+.cr-adv>summary::-webkit-details-marker{display:none}
+.cr-adv>summary::after{content:"\203A";display:inline-block;transition:transform .15s}
+.cr-adv[open]>summary::after{transform:rotate(90deg)}
+.cr-adv__list{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:6px 0 0;padding:0}
+.cr-adv__list a{display:inline-block;padding:6px 10px;border:1px solid var(--cr-line);border-radius:8px;color:inherit;text-decoration:none}
+.cr-adv__list a.is-on{border-color:var(--cr-info)}
+@media (prefers-reduced-motion:reduce){.cr-adv>summary::after{transition:none}}
