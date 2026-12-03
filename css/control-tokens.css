@@ -1,0 +1,18 @@
+/* Control design tokens: one small set of colours, one font family, a 4/8px spacing scale.
+   Applied only to the navigation and shell chrome (sections bar, tabs, filter chips, Advanced,
+   More sheet). Content panels keep their own styles and can adopt the tokens one at a time.
+   Remove this file and its <link> in control.html to revert; nothing else depends on it. */
+:root{
+  --mc-bg:#100d0b; --mc-surface:#1b1713; --mc-line:rgba(255,255,255,.12);
+  --mc-text:#f4efe6; --mc-dim:#a89f92; --mc-accent:#e5383b;
+  --mc-font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mc-s1:4px; --mc-s2:8px; --mc-s3:12px; --mc-s4:16px; --mc-s5:24px;
+  --mc-radius:8px;
+}
+.cr-sections,.cr-tabs,.cr-seg,.cr-adv,.cr-more,.cr-more__box{font-family:var(--mc-font)}
+.cr-sections__list{gap:var(--mc-s1)}
+.cr-sections__item{gap:var(--mc-s1)}
+.cr-seg--facets{margin-block:var(--mc-s2)}
+.cr-adv{margin-block:var(--mc-s4);color:var(--mc-dim);border-color:var(--mc-line)}
+.cr-adv>summary{padding:var(--mc-s2) var(--mc-s3)}
+.cr-more__box{padding:var(--mc-s4);gap:var(--mc-s2);border-radius:var(--mc-radius);border-color:var(--mc-line);color:var(--mc-text)}
