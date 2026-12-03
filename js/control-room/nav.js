@@ -191,7 +191,7 @@
     /* Inbox is Messages and Contacts. The rest of the follow-through tools stay one click away. */
     "#people:inbox:ai-reply", "#people:deals", "#people:clients", "#people:outreach",
     /* Create is Projects and Publish; Sell is Orders and Payments. */
-    "#create:front-page", "#create:clipping", "#create:song-test", "#create:publish:instagram", "#sell:store"
+    "#create:front-page", "#create:clipping", "#create:song-test", "#create:publish:instagram", "#create:level-forge", "#sell:store", "#system:eup"
   ];
   /* MORE. Destinations that are not everyday work. They live behind the sidebar's
      single More entry (and the phone's More sheet), not in their section's tabs.
