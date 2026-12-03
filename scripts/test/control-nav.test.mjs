@@ -177,3 +177,15 @@ test('Analytics is one Overview (plus Halo until it moves under More); Audienceâ
   assert.equal(N.resolve('#insights:cameras').entry.leaf.renderer,'analytics.cameras');
   assert.equal(N.resolve('#analytics').entry.leaf.route,'#insights:overview');
 });
+
+test('Inbox: Messages and Contacts; Companies and Relationships are filters of Contacts; the follow-through tools are Advanced',()=>{
+  const P=N.section('people');
+  assert.deepEqual(N.shownItems(P).map(i=>i.id),['inbox','contacts']);
+  assert.deepEqual(N.shownViews(P.items.find(i=>i.id==='inbox')).map(v=>v.id),['conversations']);
+  const g=N.facetGroup(N.resolve('#people:contacts').entry);
+  assert.deepEqual(g.leaves.map(l=>l.leaf.route),['#people:contacts','#people:companies','#people:clients:relationships']);
+  assert.deepEqual(N.facetGroup(N.resolve('#people:companies').entry).leaves.map(l=>l.leaf.route),g.leaves.map(l=>l.leaf.route));
+  assert.deepEqual(N.advancedLeaves(P).map(l=>l.leaf.route),['#people:inbox:ai-reply','#people:deals:pipeline','#people:deals:tasks','#people:clients:clients','#people:clients:projects','#people:clients:deliverables','#people:outreach']);
+  for(const old of ['#work:companies','#work:relationships','#work:people'])assert.ok(N.resolve(old).entry.leaf.route.startsWith('#people:'),old);
+  assert.equal(N.resolve('#work:projects').entry.leaf.route,'#people:clients:projects');
+});
