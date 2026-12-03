@@ -168,3 +168,12 @@ test('Sell → Orders is one list (type filter inside it); the two raw record ta
   for(const r of ['#work:orders','#work:bookings'])assert.equal(N.isAdvanced(N.resolve(r).entry),true,r);
   assert.equal(N.search('all orders')[0].route,'#sell:orders:all');
 });
+
+test('Analytics is one Overview (plus Halo until it moves under More); Audience…Data explorer are Advanced and keep their routes',()=>{
+  const a=N.section('insights');
+  assert.deepEqual(N.shownItems(a).map(i=>i.id),['overview','halo']);
+  assert.deepEqual(N.advancedLeaves(a).map(l=>l.item.id),['audience','journeys','content','business','intelligence','cameras','adaptive','health','data']);
+  for(const q of ['cameras','adaptive','site health','data explorer'])assert.ok(N.search(q).some(x=>x.section==='insights'&&N.isAdvanced(N.resolve(x.route).entry)),q);
+  assert.equal(N.resolve('#insights:cameras').entry.leaf.renderer,'analytics.cameras');
+  assert.equal(N.resolve('#analytics').entry.leaf.route,'#insights:overview');
+});
