@@ -16,7 +16,7 @@ See ARCHITECTURE.md for the two-track design, measured HP specs and the tool/lic
 cd C:\Users\Mattm\ultimate-studio
 .\setup.ps1                       # Rhubarb into tools\, face model into models\, Python env
 .\run.ps1 -Video takes\take.webm -Script takes\script.txt -Preset poc-420 -Track commercial -Seconds 4
-python -m us.capture_server --script scripts\demo.txt --http   # reader page at http://localhost:8443/ (use HTTPS without --http for phones)
+python -m us.capture_server --script scripts\demo.txt --http   # reader page at http://localhost:8443/ (listens on 127.0.0.1 only; for phones add --lan, which opens it to your whole network, and drop --http for HTTPS)
 python -m unittest discover tests
 ```
 

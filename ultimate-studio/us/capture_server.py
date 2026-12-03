@@ -1,10 +1,11 @@
 """Script reader + face-box capture server (stdlib only, offline, LAN).
 
-    python -m us.capture_server --script scripts/demo.txt [--port 8443] [--http]
+    python -m us.capture_server --script scripts/demo.txt [--port 8443] [--http] [--lan]
 
 Phones need HTTPS for camera and microphone, so it serves HTTPS with a self-signed certificate made by Claude's
 tls_selfsigned.py (one-time browser warning). --http serves plain HTTP for this PC's own browser (localhost is a
-secure origin). Takes are saved to takes/<timestamp>.<webm|mp4> byte for byte; "Render" runs us.run on the take.
+secure origin). It listens on 127.0.0.1 only; pass --lan (or --bind 0.0.0.0) to let phones on the
+LAN reach it. Takes are saved to takes/<timestamp>.<webm|mp4> byte for byte; "Render" runs us.run on the take.
 """
 import argparse, json, os, socket, ssl, subprocess, sys, threading, time
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -106,10 +107,13 @@ def main():
     ap.add_argument("--script", required=True)
     ap.add_argument("--port", type=int, default=8443)
     ap.add_argument("--http", action="store_true", help="plain HTTP (only for this PC's own browser on localhost)")
-    ap.add_argument("--bind", default="0.0.0.0")
+    ap.add_argument("--lan", action="store_true", help="explicit opt-in: listen on all interfaces (0.0.0.0) so phones can reach it; default is 127.0.0.1 only")
+    ap.add_argument("--bind", default=None, help="address to listen on (default 127.0.0.1, or 0.0.0.0 with --lan)")
     ap.add_argument("--preset")
     ap.add_argument("--track")
     a = ap.parse_args()
+    if a.bind is None:
+        a.bind = "0.0.0.0" if a.lan else "127.0.0.1"
     H.script_lines = [l.strip() for l in open(a.script, encoding="utf-8") if l.strip()]
     H.script_path, H.preset, H.track = os.path.abspath(a.script), a.preset, a.track
     srv = ThreadingHTTPServer((a.bind, a.port), H)
@@ -123,7 +127,7 @@ def main():
         ctx.load_cert_chain(cert, key)
         srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
         scheme = "https"
-    for ad in lan_addresses():
+    for ad in (lan_addresses() if a.bind in ("0.0.0.0", "::") else ["localhost"]):
         print("reader: %s://%s:%d/" % (scheme, ad, a.port))
     srv.serve_forever()
 

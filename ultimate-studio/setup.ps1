@@ -19,6 +19,6 @@ if (-not (Test-Path "$root\models\face_landmarker.task")) {
 }
 $sp = "$env:LOCALAPPDATA\McCluster\StudioPython\Scripts\python.exe"
 if (-not (Test-Path $sp) -and -not (Test-Path "$root\.venv\Scripts\python.exe")) {
-  py -3 -m venv "$root\.venv"; & "$root\.venv\Scripts\python.exe" -m pip install mediapipe av numpy
+  py -3 -m venv "$root\.venv"; & "$root\.venv\Scripts\python.exe" -m pip install mediapipe==1.2.3 av==19.0.2 numpy==2.5.5
 }
 "setup ok: rhubarb=$(Test-Path "$root\tools\rhubarb\rhubarb.exe") model=$(Test-Path "$root\models\face_landmarker.task")"
