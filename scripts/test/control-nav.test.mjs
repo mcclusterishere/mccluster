@@ -100,8 +100,8 @@ test('the palette finds a view by its old name',()=>{
 
 test('every navigation surface reads NAV; none keeps its own list',async()=>{
   const [html,v2,reg,core,site,polish]=await Promise.all(['control.html','js/control-room-v2.js','js/control-registry.js','js/control-room/workspace-core.js','js/site-navigation.js','js/control-room-polish.js'].map(read));
-  assert.match(v2,/function renderNav\(\)[\s\S]*NAV\.map\(function \(s\)/,'sidebar and phone bar');
-  assert.match(v2,/NAVI\.moreSections\(\)/,'More sheet');
+  assert.match(v2,/function renderNav\(\)[\s\S]*NAVI\.phoneSections\(\)\.map\(function \(s\)/,'sidebar and phone bar');
+  assert.match(v2,/NAVI\.moreLinks\(\)/,'More sheet');
   assert.match(v2,/function paletteCommands\(q\)[\s\S]*NAVI\.search\(q\)/,'⌘K palette');
   assert.match(reg,/var SURFACES = N\.entries\(\)/,'registry');
   assert.match(core,/NAVI\.leaves\(\)\.map/,'owner workspace + shared bar routes');
@@ -140,18 +140,17 @@ test('unfinished mount points are not offered until their module registers; they
   }
   const offered=N.NAV.flatMap(s=>N.shownItems(s).flatMap(it=>it.views?N.shownViews(it):[it]));
   assert.ok(offered.every(x=>!x.module),'no slot is offered');
-  assert.equal(N.shownViews(N.section('sell').items.find(i=>i.id==='store')).length,1,'Store keeps only Shop & operations');
   assert.equal(N.shownViews(N.section('sell').items.find(i=>i.id==='music')).length,1,'Music keeps only Review & catalog');
   assert.equal(N.shownItems(N.section('create')).some(i=>i.id==='level-forge'),false);
   assert.equal(N.shownItems(N.section('system')).some(i=>i.id==='eup'),false);
   globalThis.CR.marketplace={};
-  assert.equal(N.shownViews(N.section('sell').items.find(i=>i.id==='store')).length,2,'a registered module appears');
+  assert.equal(N.isShown(N.resolve('#sell:store:marketplace').entry.leaf),true,'a registered module appears');
   delete globalThis.CR.marketplace;
 });
 
 test('System: one Status page in the tabs; Command, Workload, Activity, Resources, Apps and Build sit under Advanced and still resolve',()=>{
   const sys=N.section('system');
-  assert.deepEqual(N.shownItems(sys).map(i=>i.id),['overview','uprise'],'Status (+ Equity Uprise ops until it moves under More)');
+  assert.deepEqual(N.shownItems(sys).map(i=>i.id),['overview'],'one Status page');
   assert.equal(sys.items[0].label,'Status');
   assert.deepEqual(N.advancedLeaves(sys).map(l=>l.leaf.route),['#system:command','#system:workload','#system:observability','#system:resources','#system:apps','#system:build']);
   for(const r of ['#system:workload','#system:build','#apps','#create:build','#system:command'])assert.equal(N.isAdvanced(N.resolve(r).entry),true,r);
@@ -164,14 +163,14 @@ test('Sell → Orders is one list (type filter inside it); the two raw record ta
   const orders=N.section('sell').items.find(i=>i.id==='orders');
   assert.deepEqual(N.shownViews(orders).map(v=>v.route),['#sell:orders:all']);
   assert.equal(N.shownViews(orders)[0].label,'Orders');
-  assert.deepEqual(N.advancedLeaves(N.section('sell')).map(l=>l.leaf.route),['#sell:orders:order-records','#sell:orders:booking-records']);
+  assert.deepEqual(N.advancedLeaves(N.section('sell')).map(l=>l.leaf.route),['#sell:orders:order-records','#sell:orders:booking-records','#sell:store:operations']);
   for(const r of ['#work:orders','#work:bookings'])assert.equal(N.isAdvanced(N.resolve(r).entry),true,r);
   assert.equal(N.search('all orders')[0].route,'#sell:orders:all');
 });
 
-test('Analytics is one Overview (plus Halo until it moves under More); Audience…Data explorer are Advanced and keep their routes',()=>{
+test('Analytics is one Overview; Audience…Data explorer are Advanced and keep their routes',()=>{
   const a=N.section('insights');
-  assert.deepEqual(N.shownItems(a).map(i=>i.id),['overview','halo']);
+  assert.deepEqual(N.shownItems(a).map(i=>i.id),['overview']);
   assert.deepEqual(N.advancedLeaves(a).map(l=>l.item.id),['audience','journeys','content','business','intelligence','cameras','adaptive','health','data']);
   for(const q of ['cameras','adaptive','site health','data explorer'])assert.ok(N.search(q).some(x=>x.section==='insights'&&N.isAdvanced(N.resolve(x.route).entry)),q);
   assert.equal(N.resolve('#insights:cameras').entry.leaf.renderer,'analytics.cameras');
@@ -188,4 +187,20 @@ test('Inbox: Messages and Contacts; Companies and Relationships are filters of C
   assert.deepEqual(N.advancedLeaves(P).map(l=>l.leaf.route),['#people:inbox:ai-reply','#people:deals:pipeline','#people:deals:tasks','#people:clients:clients','#people:clients:projects','#people:clients:deliverables','#people:outreach']);
   for(const old of ['#work:companies','#work:relationships','#work:people'])assert.ok(N.resolve(old).entry.leaf.route.startsWith('#people:'),old);
   assert.equal(N.resolve('#work:projects').entry.leaf.route,'#people:clients:projects');
+});
+
+test('Sidebar: Today, Inbox, Sell, Create and one More; Analytics, System, Music review, Equity Uprise and Halo live under More',()=>{
+  assert.deepEqual(N.phoneSections().map(s=>s.id),['home','people','sell','create']);
+  assert.deepEqual(N.moreLinks().map(l=>l.label),['Analytics','Music review','Equity Uprise','Halo globe','System']);
+  assert.deepEqual(N.moreLinks().map(l=>l.route),['#insights:overview','#sell:music:catalog','#system:uprise:missions','#insights:halo','#system:overview']);
+  for(const l of N.moreLinks()){assert.ok(N.resolve(l.route).entry,l.route);assert.equal(N.inMore(N.resolve(l.route).entry),true,l.route);}
+  assert.equal(N.inMore(N.resolve('#sell:orders:all').entry),false);
+  assert.deepEqual(N.shownItems(N.section('sell')).map(i=>i.id),['orders','payments']);
+  assert.deepEqual(N.shownItems(N.section('create')).map(i=>i.id),['projects','publish']);
+  assert.deepEqual(N.shownViews(N.section('create').items.find(i=>i.id==='publish')).map(v=>v.id),['channels','schedule']);
+  /* the everyday destinations: primary tabs/views per primary section, plus More */
+  const primary=['home','people','sell','create'].flatMap(id=>N.shownItems(N.section(id)).flatMap(i=>i.views?N.shownViews(i):[i]));
+  assert.equal(primary.length,11,'eleven everyday views');
+  assert.equal(primary.length+N.moreLinks().length,16,'plus five More destinations');
+  const total=N.leaves().length;assert.equal(total,54,'nothing was removed');
 });

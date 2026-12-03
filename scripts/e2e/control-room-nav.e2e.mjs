@@ -117,14 +117,14 @@ try{
     const nav=await page.evaluate(()=>({
       sections:[...document.querySelectorAll('#crSections [data-section]')].map(a=>a.dataset.section),
       subs:[...document.querySelectorAll('#crSections .cr-sections__subs a')].map(a=>a.getAttribute('href')),
-      expected:CR.nav.NAV.map(s=>s.id),expectedSubs:CR.nav.NAV.flatMap(s=>s.items.map(i=>i.route)),
+      expected:CR.nav.phoneSections().map(s=>s.id),expectedSubs:CR.nav.phoneSections().flatMap(s=>CR.nav.shownItems(s).map(i=>i.route)),
       phone:[...document.querySelectorAll('#crSections li.is-phone [data-section]')].filter(a=>a.getBoundingClientRect().width>0).map(a=>a.dataset.section),
       more:!!document.getElementById('crMore')}));
     check(scope,'sidebar / bar sections come from NAV',JSON.stringify(nav.sections)===JSON.stringify(nav.expected),nav);
     check(scope,'sidebar items come from NAV',JSON.stringify(nav.subs)===JSON.stringify(nav.expectedSubs));
     if(await page.locator('body[data-admin-navigation]').count())check(scope,'shared navigator replaces duplicated section rail',!await page.locator('#crSections').isVisible());
     else if(vp.width<1024)check(scope,'phone bar: Home People Sell Create + More',JSON.stringify(nav.phone)===JSON.stringify(['home','people','sell','create'])&&nav.more,nav.phone);
-    else check(scope,'desktop sidebar is visible with all six sections',await page.evaluate(()=>{const n=document.getElementById('crSections');const r=n.getBoundingClientRect();return r.left===0&&r.width>200&&[...n.querySelectorAll('[data-section]')].every(a=>a.getBoundingClientRect().width>0);}));
+    else check(scope,'desktop sidebar is visible with Today, Inbox, Sell, Create and More',await page.evaluate(()=>{const n=document.getElementById('crSections');const r=n.getBoundingClientRect();return r.left===0&&r.width>200&&[...n.querySelectorAll('[data-section]')].every(a=>a.getBoundingClientRect().width>0);}));
 
     /* every section renders, without overflow, and is screenshotted */
     for(const s of SECTIONS){
@@ -134,13 +134,13 @@ try{
       if(s==='insights')await page.waitForTimeout(1500);
       check(scope,s+' has no horizontal overflow',await overflow(page)===0,await overflow(page));
       const active=await page.evaluate(()=>document.querySelector('#crSections .cr-sections__item.is-active')?.dataset.section||document.querySelector('#crSections #crMore.is-active')?.id);
-      check(scope,s+' is the active nav section',active===s||(vp.width<1024&&['insights','system'].includes(s)&&active==='crMore'),active);
+      check(scope,s+' is the active nav section',active===s||(['insights','system'].includes(s)&&active==='crMore'),active);
       if(vp.width===390||vp.width===1280)await page.screenshot({path:join(OUT,s+'-'+vp.width+'.png')});
     }
 
     /* views inside items: segmented control and item tabs */
     await goto(page,'#people:inbox:ai-reply');
-    check(scope,'People → Inbox → AI reply renders the desk-bot settings',await page.locator('[data-crd]').count()===1&&await page.locator('.cr-seg--views a.is-on').textContent()==='AI reply');
+    check(scope,'People → Inbox → AI reply renders the desk-bot settings',await page.locator('[data-crd]').count()===1&&/AI reply$/.test(await page.locator('.cr-adv[open] a.is-on').textContent()));
     await goto(page,'#people:inbox:conversations');
     await page.locator('.cr-thread').first().click();await page.waitForTimeout(400);
     check(scope,'the conversation carries an AI reply switch',await page.locator('.cr-aireply [role="switch"]').count()===1);
@@ -214,11 +214,11 @@ try{
     check(scope,'Enter opens it',await page.evaluate(()=>location.hash)==='#people:inbox:ai-reply');
 
     /* phone: More sheet lists Insights and System from NAV */
-    if(vp.width<1024&&await page.locator('#crMore').isVisible()){
+    if(await page.locator('#crMore').isVisible()){
       await page.locator('#crMore').click();await page.waitForTimeout(200);
       const more=await page.evaluate(()=>[...document.querySelectorAll('#crMoreSheet [data-nav-route]')].map(a=>a.dataset.navRoute));
-      check(scope,'More lists Insights and System',JSON.stringify(more)===JSON.stringify(['#insights','#system']),more);
-      if(vp.width===390)await page.screenshot({path:join(OUT,'more-390.png')});
+      check(scope,'More lists Analytics, Music review, Equity Uprise, Halo globe and System',JSON.stringify(more)===JSON.stringify(await page.evaluate(()=>CR.nav.moreLinks().map(l=>l.route))),more);
+      if([390,1280].includes(vp.width))await page.screenshot({path:join(OUT,'more-'+vp.width+'.png')});
       await page.keyboard.press('Escape');
       check(scope,'Escape closes More',await page.locator('#crMoreSheet').isHidden());
     }
