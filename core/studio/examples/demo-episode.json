@@ -1,0 +1,37 @@
+{
+  "schema": "mccluster-studio-episode/1",
+  "id": "demo-lost-key",
+  "title": "The Lost Key",
+  "fps": 24,
+  "render_fps": 12,
+  "style": { "look": "toon", "outline": true },
+  "set": { "preset": "room", "floor": "#6b5444", "wall": "#efe3cf", "sky": "#a8d0e6", "accent": "#d1495b" },
+  "cast": [
+    { "id": "juno", "name": "Juno", "color": "#e07a5f", "skin": "#c68642", "height": 1.65, "voice": "af_heart" },
+    { "id": "theo", "name": "Theo", "color": "#3d85c6", "skin": "#8d5524", "height": 1.8, "voice": "am_michael" }
+  ],
+  "shots": [
+    { "id": "sh01", "camera": "wide", "move": "push_in", "action": "Juno pats every pocket. Theo watches from the rug.",
+      "lines": [ { "who": "juno", "text": "Okay. Nobody panic. I just need to find the key before we leave." } ] },
+    { "id": "sh02", "camera": "close:theo",
+      "lines": [ { "who": "theo", "text": "Which key? The house key, or the one that opens the mystery box?" } ] },
+    { "id": "sh03", "camera": "over:theo>juno",
+      "lines": [ { "who": "juno", "text": "There is no mystery box, Theo. There is a regular box and you lost the regular key." } ] },
+    { "id": "sh04", "camera": "medium", "move": "orbit",
+      "lines": [
+        { "who": "theo", "text": "I did not lose it. I put it somewhere very safe." },
+        { "who": "juno", "text": "Where?" }
+      ] },
+    { "id": "sh05", "camera": "close:theo", "move": "push_in",
+      "lines": [ { "who": "theo", "text": "Somewhere so safe that even I can't get to it." } ] },
+    { "id": "sh06", "camera": "low",
+      "lines": [ { "who": "juno", "text": "That is not safe. That is gone." } ] },
+    { "id": "sh07", "camera": "over:juno>theo",
+      "lines": [ { "who": "theo", "text": "Wait. Check the plant. Plants are very trustworthy." } ] },
+    { "id": "sh08", "camera": "wide", "move": "pull_out", "hold_s": 1.6,
+      "lines": [
+        { "who": "juno", "text": "It's in the plant." },
+        { "who": "theo", "text": "Told you. Very safe." }
+      ] }
+  ]
+}

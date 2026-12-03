@@ -1,0 +1,47 @@
+{
+  "capabilities": [
+    {
+      "capability": "video.generate",
+      "implementation": "studio.episode.local",
+      "backend": "blender",
+      "model": null,
+      "version": "1",
+      "features": {
+        "self_hosted": true,
+        "episode_schema": "mccluster-studio-episode/1",
+        "script_from_prompt": true,
+        "captions": true,
+        "max_output": "1920x1080@24"
+      },
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "prompt": { "type": "string", "maxLength": 4000 },
+          "episode": { "type": "object" },
+          "shots": { "type": "array", "maxItems": 400, "items": { "type": "string", "maxLength": 64 } },
+          "minutes": { "type": "number", "minimum": 0.5, "maximum": 10 }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "complete": { "type": "boolean" },
+          "video_path": { "type": ["string", "null"] },
+          "captions_path": { "type": ["string", "null"] },
+          "duration_seconds": { "type": ["number", "null"] },
+          "shots": { "type": "array", "maxItems": 400 }
+        }
+      },
+      "max_concurrency": 1,
+      "min_vram_bytes": 0,
+      "executor": {
+        "type": "http",
+        "url": "http://127.0.0.1:4793/execute",
+        "health_url": "http://127.0.0.1:4793/ready",
+        "health_method": "GET",
+        "health_timeout_ms": 3000,
+        "timeout_ms": 3600000
+      }
+    }
+  ]
+}
