@@ -184,7 +184,10 @@
     "#system:command", "#system:workload", "#system:observability", "#system:resources", "#system:apps", "#system:build",
     /* Orders is one list with a type filter (sell.orders already carries print, merch, bookings,
        music and marketplace); the two record views are the raw tables behind it. */
-    "#sell:orders:order-records", "#sell:orders:booking-records"
+    "#sell:orders:order-records", "#sell:orders:booking-records",
+    /* Analytics is one Overview; the other chapters of the analytics deck are the same data in more depth. */
+    "#insights:audience", "#insights:journeys", "#insights:content", "#insights:business", "#insights:intelligence",
+    "#insights:cameras", "#insights:adaptive", "#insights:health", "#insights:data"
   ];
   function markTier(list, key) {
     NAV.forEach(function (sec) {
