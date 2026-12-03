@@ -2830,6 +2830,19 @@
     sheet.hidden = true; sheet.classList.remove("is-open"); sheet.innerHTML = "";
     var more = $("crMore"); if (more) { more.setAttribute("aria-expanded", "false"); }
   }
+  /* The section's "Advanced" disclosure: views that are not part of the
+     everyday set but stay one click away (and in the ⌘K palette). It opens by
+     itself when the operator is on one of them. */
+  function advancedHtml(entry) {
+    var list = NAVI.advancedLeaves(entry.section);
+    if (!list.length) return "";
+    var here = NAVI.isAdvanced(entry);
+    return '<details class="cr-adv"' + (here ? " open" : "") + '><summary>Advanced</summary><ul class="cr-adv__list">' + list.map(function (l) {
+      var on = l.leaf.route === entry.leaf.route;
+      var label = l.view && l.item.views.length > 1 ? l.item.label + " · " + l.leaf.label : l.leaf.label;
+      return '<li><a href="' + esc(l.leaf.route) + '" data-nav-route="' + esc(l.leaf.route) + '"' + (on ? ' class="is-on" aria-current="page"' : "") + '>' + esc(label) + '</a></li>';
+    }).join("") + '</ul></details>';
+  }
   function sectionHead(entry, right) {
     var s = entry.section, it = entry.item;
     var title = entry.view && NAVI.shownViews(it).length > 1 ? it.label : (entry.leaf.label || it.label);
@@ -2856,7 +2869,7 @@
       return '<a href="' + esc(vw.route) + '" data-nav-route="' + esc(vw.route) + '"' + (on ? ' class="is-on" aria-current="page"' : "") + '>' + esc(vw.label) + '</a>';
     }).join("") + '</nav>' : "";
     return '<header class="cr-head"><div class="cr-head__titles"><p class="cr-eyebrow">' + esc(s.label) + '</p><h1 class="cr-h1">' + esc(title) + '</h1></div>' +
-      '<div class="cr-head__tools">' + (right || "") + '<button class="cr-btn cr-btn--ghost cr-btn--sm" type="button" data-action="refresh">Refresh</button></div></header>' + tabs + views;
+      '<div class="cr-head__tools">' + (right || "") + '<button class="cr-btn cr-btn--ghost cr-btn--sm" type="button" data-action="refresh">Refresh</button></div></header>' + tabs + views + advancedHtml(entry);
   }
   function bindNavLinks(root) {
     (root || document).querySelectorAll("[data-nav-route]").forEach(function (a) {
@@ -3103,7 +3116,7 @@
     return '<nav class="cr-tabs" aria-label="' + esc(s.label) + ' views">' + NAVI.shownItems(s).map(function (x) {
       var on = x.id === entry.item.id;
       return '<a class="cr-tab' + (on ? " is-on" : "") + '" href="' + esc(x.route) + '" data-nav-route="' + esc(x.route) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(x.label) + '</a>';
-    }).join("") + '</nav>';
+    }).join("") + '</nav>' + advancedHtml(entry);
   }
 
   /* ---------------------------------------------------------------------

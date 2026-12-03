@@ -131,7 +131,7 @@
       v("halo", "Halo globe", "insights.halo", ["Hitman's Halo", "halo", "globe", "action globe"])
     ] },
     { id: "system", label: "System", icon: "system", phone: false, blurb: "Platform, jobs, apps, build and Equity Uprise operations.", items: [
-      v("overview", "Overview", "system.overview", ["#system:overview", "System · Overview", "health", "topology", "ovh", "cloudflare", "supabase", "infrastructure", "deployments"]),
+      v("overview", "Status", "system.overview", ["#system:overview", "System · Overview", "System status", "health", "topology", "ovh", "cloudflare", "supabase", "infrastructure", "deployments"]),
       v("command", "Command", "system.command", ["#system:command", "System · Command", "capability bus", "objective", "approvals"]),
       v("workload", "Workload", "system.workload", ["#system:workload", "System · Workload", "jobs", "agents", "runs", "queues", "failures", "core"]),
       v("observability", "Activity & errors", "system.observability", ["#system:observability", "System · Observability", "logs", "traces", "incidents"]),
@@ -173,17 +173,45 @@
   }
   var LEAVES = leaves();
 
-  /* VISIBILITY. A mount point (a leaf with a `module`) is shown in the
-     sidebar, tabs and segmented controls only once its module has registered
-     on window.CR. Until then the leaf stays routable (a deep link, the old
-     names and the palette still land on it and say "not available yet"), it is
-     just not offered. Nothing is deleted. `hidden: true` does the same for a
-     leaf that should never be offered. */
+  /* TIERS. Everything stays routable; the tier only says where a view is
+     offered. Default: primary (sidebar, tabs, segmented controls).
+       advanced  one "Advanced" disclosure inside the section's own page and the
+                 palette; never the sidebar. A deep link still lands on it and
+                 opens the disclosure.
+     The lists name routes (an item's "#section:item" or a view's
+     "#section:item:view") so each reduction is one reviewable line. */
+  var ADVANCED = [
+    "#system:command", "#system:workload", "#system:observability", "#system:resources", "#system:apps", "#system:build"
+  ];
+  function markTier(list, key) {
+    NAV.forEach(function (sec) {
+      sec.items.forEach(function (it) {
+        if (list.indexOf(it.route) >= 0) it[key] = true;
+        (it.views || []).forEach(function (vw) { if (list.indexOf(vw.route) >= 0) vw[key] = true; });
+      });
+    });
+  }
+  markTier(ADVANCED, "advanced");
+
+  /* VISIBILITY. A mount point (a leaf with a `module`) is shown only once its
+     module has registered on window.CR. Until then the leaf stays routable (a
+     deep link, the old names and the palette still land on it and say "not
+     available yet"), it is just not offered. Nothing is deleted. `hidden: true`
+     does the same for a leaf that should never be offered. */
   function moduleReady(x) { return !x.module || !!(root.CR && root.CR[x.module]); }
   function isShown(x) { return !!x && !x.hidden && moduleReady(x); }
-  function shownViews(item) { return (item.views || []).filter(isShown); }
+  function isAdvanced(entry) { return !!(entry && ((entry.item && entry.item.advanced) || (entry.leaf && entry.leaf.advanced))); }
+  /* primary views of an item, primary items of a section */
+  function shownViews(item) { return item.advanced ? [] : (item.views || []).filter(function (vw) { return isShown(vw) && !vw.advanced; }); }
   function shownItems(sec) {
-    return sec.items.filter(function (it) { return it.views && it.views.length ? shownViews(it).length > 0 : isShown(it); });
+    return sec.items.filter(function (it) {
+      if (!isShown(it) || it.advanced) return false;
+      return it.views && it.views.length ? shownViews(it).length > 0 : true;
+    });
+  }
+  /* what the section's Advanced disclosure lists */
+  function advancedLeaves(sec) {
+    return LEAVES.filter(function (l) { return l.section.id === sec.id && isShown(l.item) && isShown(l.leaf) && isAdvanced(l); });
   }
 
   /* The old router's aliases (normalizeWorkView / normalizeCreateView /
@@ -313,6 +341,8 @@
     isShown: isShown,
     shownViews: shownViews,
     shownItems: shownItems,
+    isAdvanced: isAdvanced,
+    advancedLeaves: advancedLeaves,
     section: section,
     resolve: resolve,
     entries: entries,
