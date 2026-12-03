@@ -189,8 +189,15 @@
     "#insights:audience", "#insights:journeys", "#insights:content", "#insights:business", "#insights:intelligence",
     "#insights:cameras", "#insights:adaptive", "#insights:health", "#insights:data",
     /* Inbox is Messages and Contacts. The rest of the follow-through tools stay one click away. */
-    "#people:inbox:ai-reply", "#people:deals", "#people:clients", "#people:outreach"
+    "#people:inbox:ai-reply", "#people:deals", "#people:clients", "#people:outreach",
+    /* Create is Projects and Publish; Sell is Orders and Payments. */
+    "#create:front-page", "#create:clipping", "#create:song-test", "#create:publish:instagram", "#sell:store"
   ];
+  /* MORE. Destinations that are not everyday work. They live behind the sidebar's
+     single More entry (and the phone's More sheet), not in their section's tabs.
+     Whole sections (Analytics, System) are `phone: false`; these items are the
+     ones that sit inside a primary section but belong to More. */
+  var MORE_ITEMS = ["#sell:music", "#system:uprise", "#insights:halo"];
   /* FACETS. A view that is a filter of another item rather than a place of its
      own: it is not offered in the tabs, it appears as a chip beside its host and
      keeps its route. Value = the host item id in the same section. */
@@ -207,6 +214,7 @@
     });
   }
   markTier(ADVANCED, "advanced");
+  markTier(MORE_ITEMS, "more");
   NAV.forEach(function (sec) {
     sec.items.forEach(function (it) {
       if (FACETS[it.route]) it.facetOf = FACETS[it.route];
@@ -228,7 +236,7 @@
   function shownViews(item) { return item.advanced ? [] : (item.views || []).filter(function (vw) { return isShown(vw) && !vw.advanced && !vw.facetOf; }); }
   function shownItems(sec) {
     return sec.items.filter(function (it) {
-      if (!isShown(it) || it.advanced || it.facetOf) return false;
+      if (!isShown(it) || it.advanced || it.facetOf || it.more) return false;
       return it.views && it.views.length ? shownViews(it).length > 0 : true;
     });
   }
@@ -240,6 +248,26 @@
     });
     return list.length > 1 ? { host: hostId, leaves: list } : null;
   }
+  /* The More list: whole sections flagged phone:false, then the individual More items. */
+  var MORE_COPY = { insights: "Traffic, audience and sales", system: "Health of the platform", "sell:music": "Review and catalog", "system:uprise": "Missions, fellows and funding", "insights:halo": "The Halo globe" };
+  function moreLinks() {
+    var out = NAV.filter(function (sec) { return !sec.phone; }).map(function (sec) {
+      var first = shownItems(sec)[0] || sec.items[0];
+      return { id: sec.id, label: sec.id === "insights" ? "Analytics" : sec.label, route: first.views && first.views.length ? (shownViews(first)[0] || first.views[0]).route : first.route, icon: sec.icon, blurb: MORE_COPY[sec.id] || sec.blurb };
+    });
+    NAV.forEach(function (sec) {
+      sec.items.forEach(function (it) {
+        if (!it.more || !isShown(it)) return;
+        var first = it.views && it.views.length ? (it.views.filter(isShown)[0] || it.views[0]) : it;
+        var label = it.id === "music" ? "Music review" : it.id === "uprise" ? "Equity Uprise" : it.label;
+        out.push({ id: sec.id + ":" + it.id, label: label, route: first.route, icon: it.id === "music" ? "note" : "globe", blurb: MORE_COPY[sec.id + ":" + it.id] || "" });
+      });
+    });
+    var ORDER = ["insights", "sell:music", "system:uprise", "insights:halo", "system"];
+    return out.sort(function (a, b) { return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); });
+  }
+  /* is the entry somewhere under More */
+  function inMore(entry) { return !!(entry && ((entry.section && !entry.section.phone) || (entry.item && entry.item.more))); }
   /* what the section's Advanced disclosure lists */
   function advancedLeaves(sec) {
     return LEAVES.filter(function (l) { return l.section.id === sec.id && isShown(l.item) && isShown(l.leaf) && isAdvanced(l) && !l.item.facetOf && !l.leaf.facetOf; });
@@ -373,6 +401,8 @@
     shownViews: shownViews,
     shownItems: shownItems,
     isAdvanced: isAdvanced,
+    moreLinks: moreLinks,
+    inMore: inMore,
     facetGroup: facetGroup,
     advancedLeaves: advancedLeaves,
     section: section,

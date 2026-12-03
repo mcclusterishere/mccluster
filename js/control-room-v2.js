@@ -2771,7 +2771,7 @@
     /* the shared bar's Control panel shows the same counts as the sections */
     window.CR.navBadges = { people: sectionBadge("people"), sell: sectionBadge("sell") };
     if (host) {
-      var items = NAV.map(function (s) {
+      var items = NAVI.phoneSections().map(function (s) {
         var on = s.id === sec, badge = sectionBadge(s.id);
         var subs = '<ul class="cr-sections__subs">' + NAVI.shownItems(s).map(function (it) {
           var here = on && current.item && current.item.id === it.id;
@@ -2781,7 +2781,7 @@
           navIcon(s.icon) + '<span class="cr-sections__label">' + esc(s.label) + '</span>' +
           (badge ? '<span class="cr-sections__badge" aria-label="' + badge + ' waiting">' + (badge > 99 ? "99+" : badge) + '</span>' : "") + '</a>' + subs + '</li>';
       }).join("");
-      var overflowOn = NAVI.moreSections().some(function (s) { return s.id === sec; });
+      var overflowOn = NAVI.inMore(current);
       var healthy = Boolean(state.health && state.health.ok);
       host.innerHTML =
         '<a class="cr-sections__brand" href="#home:today" data-nav-route="#home:today" aria-label="Control Room home"><img src="assets/img/hm-mark-wide.webp" alt=""><b>Home</b></a>' +
@@ -2814,8 +2814,8 @@
   function openMore() {
     var sheet = $("crMoreSheet"); if (!sheet) return;
     sheet.innerHTML = '<div class="cr-more__box" role="document"><p class="cr-eyebrow">More</p><ul class="cr-more__list">' +
-      NAVI.moreSections().map(function (s) {
-        return '<li><a class="cr-rowi cr-rowi--link" href="' + esc(s.route) + '" data-nav-route="' + esc(s.route) + '"><span class="cr-ico">' + navIcon(s.icon) + '</span><span class="cr-rowi__main"><span class="cr-rowi__title">' + esc(s.label) + '</span><span class="cr-rowi__sub">' + esc(s.items.map(function (x) { return x.label; }).join(" · ")) + '</span></span></a></li>';
+      NAVI.moreLinks().map(function (l) {
+        return '<li><a class="cr-rowi cr-rowi--link" href="' + esc(l.route) + '" data-nav-route="' + esc(l.route) + '"><span class="cr-ico">' + navIcon(l.icon) + '</span><span class="cr-rowi__main"><span class="cr-rowi__title">' + esc(l.label) + '</span>' + (l.blurb ? '<span class="cr-rowi__sub">' + esc(l.blurb) + '</span>' : "") + '</span></a></li>';
       }).join("") + '</ul><button class="cr-btn cr-btn--ghost" type="button" data-more-close>Close</button></div>';
     sheet.hidden = false; sheet.classList.add("is-open");
     var more = $("crMore"); if (more) more.setAttribute("aria-expanded", "true");
@@ -2858,7 +2858,8 @@
     var s = entry.section, it = entry.item;
     var title = entry.view && NAVI.shownViews(it).length > 1 ? it.label : (entry.leaf.label || it.label);
     var counts = { inbox: state.threads.filter(function (t) { return threadInQueue(t, "inbound"); }).length, orders: openOrders().length };
-    var tabs = '<nav class="cr-tabs" aria-label="' + esc(s.label) + ' views">' + NAVI.shownItems(s).map(function (x) {
+    var tabItems = NAVI.shownItems(s);
+    var tabs = tabItems.length < 2 ? "" : '<nav class="cr-tabs" aria-label="' + esc(s.label) + ' views">' + tabItems.map(function (x) {
       var on = x.id === it.id || x.id === it.facetOf || x.id === entry.leaf.facetOf;
       return '<a class="cr-tab' + (on ? " is-on" : "") + '" href="' + esc(x.route) + '" data-nav-route="' + esc(x.route) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(x.label) + (counts[x.id] ? '<b>' + counts[x.id] + '</b>' : "") + '</a>';
     }).join("") + '</nav>';
