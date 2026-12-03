@@ -200,7 +200,7 @@ test('Sidebar: Today, Inbox, Sell, Create and one More; Analytics, System, Music
   assert.deepEqual(N.shownViews(N.section('create').items.find(i=>i.id==='publish')).map(v=>v.id),['channels','schedule']);
   /* the everyday destinations: primary tabs/views per primary section, plus More */
   const primary=['home','people','sell','create'].flatMap(id=>N.shownItems(N.section(id)).flatMap(i=>i.views?N.shownViews(i):[i]));
-  assert.equal(primary.length,10,'ten everyday views');
-  assert.equal(primary.length+N.moreLinks().length,15,'plus five More destinations');
+  assert.equal(primary.length,11,'eleven everyday views');
+  assert.equal(primary.length+N.moreLinks().length,16,'plus five More destinations');
   const total=N.leaves().length;assert.equal(total,54,'nothing was removed');
 });
