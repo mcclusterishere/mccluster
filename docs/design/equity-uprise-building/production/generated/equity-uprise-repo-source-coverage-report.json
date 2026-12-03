@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 807,
+  "candidate_count": 813,
   "capability_source_count": 107,
-  "support_only_count": 700,
-  "checks_total": 3123,
-  "checks_passed": 3123,
+  "support_only_count": 706,
+  "checks_total": 3147,
+  "checks_passed": 3147,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -152,6 +152,12 @@
     "docs/admin/OWNER-NAV-CONSISTENCY.md",
     "docs/agent-web.md",
     "docs/analytics/application-schema-inventory.json",
+    "docs/claude-handoff/CLAUDE.md",
+    "docs/claude-handoff/HQ-PRIME-HANDOFF.md",
+    "docs/claude-handoff/PRIME-BUILD-REPORT-2026-11-22.md",
+    "docs/claude-handoff/RC-821-NATIVE-PG-CONCURRENCY-SPEC.md",
+    "docs/claude-handoff/README.md",
+    "docs/claude-handoff/RESUME-FROM-HERE.md",
     "docs/control-plane/API-RECOVERY-20261104.json",
     "docs/control-plane/BRANCH-RECONCILIATION-2026-09-26.md",
     "docs/control-plane/CANONICAL-ARCHITECTURE.md",
@@ -821,7 +827,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "807 entries"
+      "detail": "813 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -3505,6 +3511,126 @@
     },
     {
       "name": "docs/analytics/application-schema-inventory.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/claude-handoff/CLAUDE.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/claude-handoff/CLAUDE.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/claude-handoff/CLAUDE.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/claude-handoff/CLAUDE.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/claude-handoff/HQ-PRIME-HANDOFF.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/claude-handoff/HQ-PRIME-HANDOFF.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/claude-handoff/HQ-PRIME-HANDOFF.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/claude-handoff/HQ-PRIME-HANDOFF.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/claude-handoff/PRIME-BUILD-REPORT-2026-11-22.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/claude-handoff/PRIME-BUILD-REPORT-2026-11-22.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/claude-handoff/PRIME-BUILD-REPORT-2026-11-22.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/claude-handoff/PRIME-BUILD-REPORT-2026-11-22.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/claude-handoff/RC-821-NATIVE-PG-CONCURRENCY-SPEC.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/claude-handoff/RC-821-NATIVE-PG-CONCURRENCY-SPEC.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/claude-handoff/RC-821-NATIVE-PG-CONCURRENCY-SPEC.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/claude-handoff/RC-821-NATIVE-PG-CONCURRENCY-SPEC.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/claude-handoff/README.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/claude-handoff/README.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/claude-handoff/README.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/claude-handoff/README.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/claude-handoff/RESUME-FROM-HERE.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/claude-handoff/RESUME-FROM-HERE.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/claude-handoff/RESUME-FROM-HERE.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/claude-handoff/RESUME-FROM-HERE.md support rationale present",
       "passed": true,
       "detail": ""
     },

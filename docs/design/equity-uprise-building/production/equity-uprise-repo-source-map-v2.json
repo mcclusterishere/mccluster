@@ -14,9 +14,9 @@
       "Equity Uprise building CI/viewer artifacts"
     ]
   },
-  "candidate_count": 807,
+  "candidate_count": 813,
   "capability_source_count": 107,
-  "support_only_count": 700,
+  "support_only_count": 706,
   "entries": [
     {
       "path": ".cursorrules",
@@ -1115,6 +1115,48 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Read-only application schema metadata for the unified owner analytics field directory. Includes existing program relation names but defines no physical building capability or new program authority."
+    },
+    {
+      "path": "docs/claude-handoff/CLAUDE.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Archived handoff note from a prior agent session. It mentions Equity Uprise context but is not a rules file, a deployment, or a distinct program capability beyond canonical mapped sources."
+    },
+    {
+      "path": "docs/claude-handoff/HQ-PRIME-HANDOFF.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Archived handoff note from a prior agent session. It mentions Equity Uprise context but is not a rules file, a deployment, or a distinct program capability beyond canonical mapped sources."
+    },
+    {
+      "path": "docs/claude-handoff/PRIME-BUILD-REPORT-2026-11-22.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Archived handoff note from a prior agent session. It mentions Equity Uprise context but is not a rules file, a deployment, or a distinct program capability beyond canonical mapped sources."
+    },
+    {
+      "path": "docs/claude-handoff/RC-821-NATIVE-PG-CONCURRENCY-SPEC.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Archived handoff note from a prior agent session. It mentions Equity Uprise context but is not a rules file, a deployment, or a distinct program capability beyond canonical mapped sources."
+    },
+    {
+      "path": "docs/claude-handoff/README.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Archived handoff note from a prior agent session. It mentions Equity Uprise context but is not a rules file, a deployment, or a distinct program capability beyond canonical mapped sources."
+    },
+    {
+      "path": "docs/claude-handoff/RESUME-FROM-HERE.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Archived handoff note from a prior agent session. It mentions Equity Uprise context but is not a rules file, a deployment, or a distinct program capability beyond canonical mapped sources."
     },
     {
       "path": "docs/control-plane/API-RECOVERY-20261104.json",
