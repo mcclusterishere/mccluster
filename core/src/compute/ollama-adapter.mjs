@@ -2,6 +2,7 @@ import http from 'node:http';
 import { inferenceFetch, inferenceJson, inferenceError } from './inference-http.mjs';
 import { inferenceSettings, inferenceUsage } from './inference-settings.mjs';
 import { validateChatImages } from './ai-chat-images.mjs';
+import { collectOllamaStream, requireOllamaModel } from './ndjson.mjs';
 
 const HOST = '127.0.0.1';
 const PORT = Number(process.env.MCCLUSTER_OLLAMA_ADAPTER_PORT || 4790);
@@ -126,7 +127,23 @@ function callerAbortedError() {
   });
 }
 
-async function execute(body, queuedAt, callerSignal) {
+async function servedHardware(model, signal) {
+  // Run-scoped observation on the same daemon as /api/chat. A cached sample or
+  // a different resident model cannot identify where this answer was served.
+  const deadline = AbortSignal.any([signal, AbortSignal.timeout(3_000)]);
+  try {
+    const response = await inferenceFetch(`${OLLAMA}/api/ps`, { signal: deadline, maxBytes: 256_000 });
+    if (!response.ok) return null;
+    const data = await inferenceJson(response);
+    const matching = Array.isArray(data.models) ? data.models.filter(item => modelMatches(item, model)) : [];
+    if (matching.length !== 1) return null;
+    const { size, size_vram: vram } = matching[0];
+    if (!Number.isSafeInteger(size) || size <= 0 || !Number.isSafeInteger(vram) || vram < 0) return null;
+    return vram > 0 ? 'gpu-verified' : 'cpu-only';
+  } catch { signal.throwIfAborted(); return null; }
+}
+
+async function execute(body, queuedAt, callerSignal, onProgress) {
   const queueWaitMs = Math.max(0, Date.now() - queuedAt);
   if (body.capability !== 'ai.chat') {
     throw Object.assign(new Error(`unsupported capability: ${body.capability}`), { status: 400, code: 'UNSUPPORTED_CAPABILITY' });
@@ -147,6 +164,12 @@ async function execute(body, queuedAt, callerSignal) {
   // put in front of a model that cannot see.
   const { images: imagesIn } = validateChatImages(input);
   const { model: requestedModel, source: modelSource } = pickModel(body);
+  const requiredHardware = input.required_hardware;
+  if (requiredHardware !== undefined && !['cpu-only', 'gpu-verified'].includes(requiredHardware)) {
+    throw Object.assign(new Error('Unsupported hardware requirement.'), { status: 400, code: 'AI_ROUTE_INVALID' });
+  }
+  const strict = input.strict_model === true || requiredHardware !== undefined;
+  if (strict && input.model !== undefined) requireOllamaModel(requestedModel, input.model);
   if (imagesIn > 0 && !VISION_MODELS.has(requestedModel)) {
     throw Object.assign(new Error(`model ${requestedModel} does not take images`), { status: 400, code: 'AI_CHAT_IMAGE_MODEL_NOT_VISION' });
   }
@@ -155,12 +178,15 @@ async function execute(body, queuedAt, callerSignal) {
   const signal = callerSignal ? AbortSignal.any([callerSignal, timeout]) : timeout;
   const callOllama = async (model) => {
     try {
-      const response = await inferenceFetch(`${OLLAMA}/api/chat`, {
-        method: 'POST',
+      // Ollama can delay response headers while loading/prefilling. Start the
+      // monotonic TTFT clock before dispatch, not after fetch returns headers.
+      const requestStartedAt = performance.now();
+      const response = await (onProgress ? fetch : inferenceFetch)(`${OLLAMA}/api/chat`, {
+        method: 'POST', redirect: 'error',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           model,
-          stream: false,
+          stream: Boolean(onProgress),
           messages,
           // Only thinking models take the flag; instruct-only builds reject it.
           ...(THINK_MODELS.has(model) ? { think: settings.think } : {}),
@@ -173,13 +199,20 @@ async function execute(body, queuedAt, callerSignal) {
             temperature: settings.temperature,
             num_ctx: settings.num_ctx,
             num_predict: settings.num_predict,
+            ...(requiredHardware === 'cpu-only' ? { num_gpu: 0 } : {}),
             ...(settings.num_thread ? { num_thread: settings.num_thread } : {}),
           },
         }),
         signal,
       });
-      return { response, data: await inferenceJson(response) };
+      const data = response.ok && onProgress
+        ? await collectOllamaStream(response,
+          requiredHardware ? undefined : progress => onProgress({ ...progress, model, implementation: body.implementation || null }),
+          { startedAt: requestStartedAt, expectedModel: strict ? model : undefined })
+        : await inferenceJson(response);
+      return { response, data };
     } catch (error) {
+      if (error.code === 'AI_ROUTE_MODEL_MISMATCH') throw error;
       throw inferenceError(error, { signal, peer: 'ollama' });
     }
   };
@@ -189,7 +222,7 @@ async function execute(body, queuedAt, callerSignal) {
   let { response, data } = await callOllama(usedModel);
   // A missing mapped model falls back to the default model, except when the
   // request carries images and the default cannot see them.
-  if (!response.ok && usedModel !== MODEL && (imagesIn === 0 || VISION_MODELS.has(MODEL)) && (response.status === 404 || /not found|pull/i.test(String(data?.error || '')))) {
+  if (!strict && !response.ok && usedModel !== MODEL && (imagesIn === 0 || VISION_MODELS.has(MODEL)) && (response.status === 404 || /not found|pull/i.test(String(data?.error || '')))) {
     fallbackFrom = usedModel; usedModel = MODEL;
     ({ response, data } = await callOllama(usedModel));
   }
@@ -197,6 +230,18 @@ async function execute(body, queuedAt, callerSignal) {
     throw Object.assign(new Error(`Ollama returned HTTP ${response.status}`), {
       status: response.status,
       code: 'OLLAMA_UPSTREAM_ERROR'
+    });
+  }
+  if (strict) {
+    requireOllamaModel(data.model, usedModel);
+    if (data.done !== true) throw Object.assign(new Error('Ollama did not confirm completion.'), {
+      status: 502, code: 'INFERENCE_INVALID_RESPONSE', retryable: false,
+    });
+  }
+  const hardwareMode = requiredHardware ? await servedHardware(data.model, signal) : null;
+  if (requiredHardware && hardwareMode !== requiredHardware) {
+    throw Object.assign(new Error('Ollama did not confirm the selected model on the required hardware.'), {
+      status: 502, code: 'AI_ROUTE_HARDWARE_MISMATCH', retryable: false,
     });
   }
   // Metering (the contract is docs/control-plane/COMPUTE-CONTRIBUTION-LEDGER.md
@@ -211,7 +256,9 @@ async function execute(body, queuedAt, callerSignal) {
   const runtime = await runtimeEvidence(usedModel);
 
   return {
-    model: usedModel,
+    model: strict ? data.model : usedModel,
+    ...(strict ? { runtime_model: data.model } : {}),
+    ...(hardwareMode ? { hardware_mode: hardwareMode } : {}),
     model_source: modelSource,
     ...(fallbackFrom ? { fallback_from: fallbackFrom } : {}),
     implementation: body.implementation || null,
@@ -219,7 +266,8 @@ async function execute(body, queuedAt, callerSignal) {
     tool_calls: Array.isArray(data?.message?.tool_calls) ? data.message.tool_calls : [],
     done_reason: data?.done_reason || null,
     settings,
-    thinking_chars: String(data?.message?.thinking || '').length,
+    thinking_chars: data?.thinking_chars ?? String(data?.message?.thinking || '').length,
+    time_to_first_token_ms: data?.time_to_first_token_ms ?? null,
     images_in: imagesIn,
     queue_wait_ms: queueWaitMs,
     usage: { ...inferenceUsage(data), model_digest: runtime.model_digest, ollama_version: runtime.ollama_version },
@@ -256,7 +304,7 @@ function pump() {
     return;
   }
 
-  execute(item.body, item.queuedAt, item.signal)
+  execute(item.body, item.queuedAt, item.signal, item.onProgress)
     .then((result) => {
       lastError = null;
       lastCompletedAt = new Date().toISOString();
@@ -274,7 +322,7 @@ function pump() {
     });
 }
 
-function enqueueInference(body, signal) {
+function enqueueInference(body, signal, onProgress) {
   if (pending.length >= MAX_QUEUE) {
     throw Object.assign(new Error('Local AI queue is full'), { status: 503, code: 'AI_QUEUE_FULL' });
   }
@@ -287,6 +335,7 @@ function enqueueInference(body, signal) {
       sequence: ++sequence,
       queuedAt: Date.now(),
       signal,
+      onProgress,
       resolve,
       reject,
       cleanup: null,
@@ -595,8 +644,26 @@ const server = http.createServer(async (req, res) => {
       res.once('close', () => {
         if (!res.writableEnded) abortCaller();
       });
-      const result = await enqueueInference(body, caller.signal);
-      return send(res, 200, result);
+      const streaming = String(req.headers.accept || '').includes('application/x-ndjson');
+      if (!streaming) return send(res, 200, await enqueueInference(body, caller.signal));
+      res.writeHead(200, { 'content-type': 'application/x-ndjson', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' });
+      const publish = value => { if (!res.destroyed) res.write(JSON.stringify(value) + '\n'); };
+      let lastProgressAt = 0, sentContent = '';
+      try {
+        const result = await enqueueInference(body, caller.signal, progress => {
+          // Snapshots, not a growing log: at most four updates each second.
+          if (Date.now() - lastProgressAt < 250) return;
+          lastProgressAt = Date.now();
+          const delta = progress.content.slice(sentContent.length);
+          sentContent = progress.content;
+          const { content, ...receipt } = progress;
+          publish({ type: 'progress', progress: { ...receipt, delta } });
+        });
+        publish({ type: 'result', result });
+      } catch (error) {
+        publish({ type: 'error', code: error?.code || 'INFERENCE_STREAM_FAILED', retryable: error?.retryable === true });
+      }
+      return res.end();
     }
 
     return send(res, 404, { error: 'not found' });

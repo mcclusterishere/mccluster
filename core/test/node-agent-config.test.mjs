@@ -196,6 +196,9 @@ test('node-agent.mjs is wired to the 0.5.0 contract', () => {
   assert.match(agentSource, /Object\.assign\(labels, observed\.contribution\?\.labels \|\| \{\}\);/);
   assert.match(agentSource, /persistHeartbeat\(identity\.nodeId, labels, advertised\.length\)/);
   assert.match(agentSource, /deviceProbeCommand\(process\.platform\)/);
+  assert.match(agentSource, /const AGENT_VERSION = '0\.5\.0'/);
+  assert.match(agentSource, /MCCLUSTER_NODE_ENROLL_TOKEN_STDIN/);
+  assert.match(agentSource, /collectAdapterStream/);
   assert.match(agentSource, /measured-inference\.json/);
   assert.match(agentSource, /MCCLUSTER_NODE_ENROLL_ONLY/);
   assert.match(agentSource, /compute_node_enroll_only_done/);

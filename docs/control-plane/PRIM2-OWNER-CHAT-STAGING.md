@@ -1,0 +1,8 @@
+# PRIM II in the owner chat (staging)
+
+This builds on the existing owner workspace from PR #821, not a second app. Open Control Room, then Home → Ask McCluster (`control.html#home:ask`). The `#ai` shortcut reaches the same workspace.
+
+- **PRIM II · Fast chat** is opt-in through the route picker. It answers conversational text only with a small context, no references, no vision, no tools and no worker dispatch. It saves to the usual conversation through the existing Core owner job record. If it cannot answer, it reports an error without switching routes. Core's runner pickup delay is separate from model latency.
+- **Core jobs** still use the existing durable turn and approved worker routing. Explicit device/model choices, run IDs, statuses and receipts remain distinct from chat replies. The new choice does not alter existing defaults.
+- **Staging configuration:** only on the private Core already supporting the owner workspace, install and verify the exact local Ollama tag `qwen3:4b-instruct-2507-q4_K_M`. Set `MCCLUSTER_PRIM2_CHAT_ENABLED=staging`. `MCCLUSTER_PRIM2_CHAT_URL` may override the default `http://127.0.0.1:11434/api/chat` only with a literal loopback HTTP chat endpoint. No gateway bearer, browser secret, public Ollama port, or additional access is required. Disable by removing the flag and restarting the staging Core. A `MCCLUSTER_POLL_MS` near 2000 can reduce idle job pickup delay if appropriate for staging.
+- **Release limits:** the owner baseline remains a draft and subject to its existing promotion and schema approval rules. Local mocked model timing is not OVH inference evidence; validate the exact tag and measure chat-to-first-text and receipt on the actual private deployment separately.
