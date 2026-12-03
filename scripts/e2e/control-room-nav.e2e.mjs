@@ -232,7 +232,7 @@ try{
         await page.locator('#mccControlToggle').click();
         await page.locator('#mccDestinations:popover-open').waitFor();
         await page.waitForTimeout(400); /* past the double-tap gap */
-        const panel=await page.evaluate(()=>({ids:[...document.querySelectorAll('#mccSections [data-control-section]')].map(a=>a.dataset.controlSection),nav:CR.nav.NAV.filter(s=>s.id!=='insights').map(s=>s.id),
+        const panel=await page.evaluate(()=>({ids:[...document.querySelectorAll('#mccSections [data-control-section]')].map(a=>a.dataset.controlSection),nav:CR.nav.phoneSections().map(s=>s.id),
           small:[...document.querySelectorAll('#mccSections [data-control-section]')].filter(a=>{const r=a.getBoundingClientRect();return r.height<44||r.width<44;}).length,vib:window.__vib.slice(),
           badge:document.querySelector('#mccSections [data-control-section="people"] .mcc-section__badge')?.textContent||null}));
         check(scope+' '+where,'one tap: a haptic tick and the six NAV sections above the bar',JSON.stringify(panel.ids)===JSON.stringify(panel.nav)&&JSON.stringify(panel.vib)==='[10]',panel);
