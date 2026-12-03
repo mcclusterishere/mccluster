@@ -187,8 +187,17 @@
     "#sell:orders:order-records", "#sell:orders:booking-records",
     /* Analytics is one Overview; the other chapters of the analytics deck are the same data in more depth. */
     "#insights:audience", "#insights:journeys", "#insights:content", "#insights:business", "#insights:intelligence",
-    "#insights:cameras", "#insights:adaptive", "#insights:health", "#insights:data"
+    "#insights:cameras", "#insights:adaptive", "#insights:health", "#insights:data",
+    /* Inbox is Messages and Contacts. The rest of the follow-through tools stay one click away. */
+    "#people:inbox:ai-reply", "#people:deals", "#people:clients", "#people:outreach"
   ];
+  /* FACETS. A view that is a filter of another item rather than a place of its
+     own: it is not offered in the tabs, it appears as a chip beside its host and
+     keeps its route. Value = the host item id in the same section. */
+  var FACETS = {
+    "#people:companies": "contacts",
+    "#people:clients:relationships": "contacts"
+  };
   function markTier(list, key) {
     NAV.forEach(function (sec) {
       sec.items.forEach(function (it) {
@@ -198,6 +207,14 @@
     });
   }
   markTier(ADVANCED, "advanced");
+  NAV.forEach(function (sec) {
+    sec.items.forEach(function (it) {
+      if (FACETS[it.route]) it.facetOf = FACETS[it.route];
+      (it.views || []).forEach(function (vw) { if (FACETS[vw.route]) vw.facetOf = FACETS[vw.route]; });
+    });
+  });
+  /* the Clients detail views that only the agency workflow uses */
+  markTier(["#people:clients:projects", "#people:clients:deliverables"], "advanced");
 
   /* VISIBILITY. A mount point (a leaf with a `module`) is shown only once its
      module has registered on window.CR. Until then the leaf stays routable (a
@@ -208,16 +225,24 @@
   function isShown(x) { return !!x && !x.hidden && moduleReady(x); }
   function isAdvanced(entry) { return !!(entry && ((entry.item && entry.item.advanced) || (entry.leaf && entry.leaf.advanced))); }
   /* primary views of an item, primary items of a section */
-  function shownViews(item) { return item.advanced ? [] : (item.views || []).filter(function (vw) { return isShown(vw) && !vw.advanced; }); }
+  function shownViews(item) { return item.advanced ? [] : (item.views || []).filter(function (vw) { return isShown(vw) && !vw.advanced && !vw.facetOf; }); }
   function shownItems(sec) {
     return sec.items.filter(function (it) {
-      if (!isShown(it) || it.advanced) return false;
+      if (!isShown(it) || it.advanced || it.facetOf) return false;
       return it.views && it.views.length ? shownViews(it).length > 0 : true;
     });
   }
+  /* A host item and the facets that filter it: [{leaf, entry}] with the host first. */
+  function facetGroup(entry) {
+    var hostId = entry.item.facetOf || (entry.leaf && entry.leaf.facetOf) || entry.item.id;
+    var list = LEAVES.filter(function (l) {
+      return l.section.id === entry.section.id && (l.item.id === hostId || l.item.facetOf === hostId || l.leaf.facetOf === hostId) && isShown(l.leaf);
+    });
+    return list.length > 1 ? { host: hostId, leaves: list } : null;
+  }
   /* what the section's Advanced disclosure lists */
   function advancedLeaves(sec) {
-    return LEAVES.filter(function (l) { return l.section.id === sec.id && isShown(l.item) && isShown(l.leaf) && isAdvanced(l); });
+    return LEAVES.filter(function (l) { return l.section.id === sec.id && isShown(l.item) && isShown(l.leaf) && isAdvanced(l) && !l.item.facetOf && !l.leaf.facetOf; });
   }
 
   /* The old router's aliases (normalizeWorkView / normalizeCreateView /
@@ -348,6 +373,7 @@
     shownViews: shownViews,
     shownItems: shownItems,
     isAdvanced: isAdvanced,
+    facetGroup: facetGroup,
     advancedLeaves: advancedLeaves,
     section: section,
     resolve: resolve,

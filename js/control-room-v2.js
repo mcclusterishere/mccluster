@@ -2830,6 +2830,17 @@
     sheet.hidden = true; sheet.classList.remove("is-open"); sheet.innerHTML = "";
     var more = $("crMore"); if (more) { more.setAttribute("aria-expanded", "false"); }
   }
+  /* Filters of one item (Contacts → Companies, Relationships): chips beside the
+     host, each still its own route. */
+  function facetsHtml(entry) {
+    var fg = NAVI.facetGroup(entry);
+    if (!fg) return "";
+    return '<nav class="cr-seg cr-seg--facets" aria-label="' + esc(entry.item.facetOf ? "Filter" : "Filter " + entry.item.label) + '">' + fg.leaves.map(function (l) {
+      var on = l.leaf.route === entry.leaf.route;
+      var label = l.item.id === fg.host ? "All" : l.leaf.label;
+      return '<a href="' + esc(l.leaf.route) + '" data-nav-route="' + esc(l.leaf.route) + '"' + (on ? ' class="is-on" aria-current="page"' : "") + '>' + esc(label) + '</a>';
+    }).join("") + '</nav>';
+  }
   /* The section's "Advanced" disclosure: views that are not part of the
      everyday set but stay one click away (and in the ⌘K palette). It opens by
      itself when the operator is on one of them. */
@@ -2848,11 +2859,12 @@
     var title = entry.view && NAVI.shownViews(it).length > 1 ? it.label : (entry.leaf.label || it.label);
     var counts = { inbox: state.threads.filter(function (t) { return threadInQueue(t, "inbound"); }).length, orders: openOrders().length };
     var tabs = '<nav class="cr-tabs" aria-label="' + esc(s.label) + ' views">' + NAVI.shownItems(s).map(function (x) {
-      var on = x.id === it.id;
+      var on = x.id === it.id || x.id === it.facetOf || x.id === entry.leaf.facetOf;
       return '<a class="cr-tab' + (on ? " is-on" : "") + '" href="' + esc(x.route) + '" data-nav-route="' + esc(x.route) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(x.label) + (counts[x.id] ? '<b>' + counts[x.id] + '</b>' : "") + '</a>';
     }).join("") + '</nav>';
     if (s.id === "people") {
       var groups = [["Messages", ["inbox"]], ["People", ["contacts", "companies", "clients"]], ["Follow-through", ["deals", "outreach"]]];
+      groups = groups.filter(function (g) { return NAVI.shownItems(s).some(function (x) { return x.id === g[1][0]; }); });
       var activeGroup = groups.filter(function (g) { return g[1].indexOf(it.id) >= 0; })[0];
       tabs = '<nav class="cr-inbox-categories" aria-label="Inbox categories">' + groups.map(function (g) {
         var target = NAVI.shownItems(s).filter(function (x) { return x.id === g[1][0]; })[0];
@@ -2869,7 +2881,7 @@
       return '<a href="' + esc(vw.route) + '" data-nav-route="' + esc(vw.route) + '"' + (on ? ' class="is-on" aria-current="page"' : "") + '>' + esc(vw.label) + '</a>';
     }).join("") + '</nav>' : "";
     return '<header class="cr-head"><div class="cr-head__titles"><p class="cr-eyebrow">' + esc(s.label) + '</p><h1 class="cr-h1">' + esc(title) + '</h1></div>' +
-      '<div class="cr-head__tools">' + (right || "") + '<button class="cr-btn cr-btn--ghost cr-btn--sm" type="button" data-action="refresh">Refresh</button></div></header>' + tabs + views + advancedHtml(entry);
+      '<div class="cr-head__tools">' + (right || "") + '<button class="cr-btn cr-btn--ghost cr-btn--sm" type="button" data-action="refresh">Refresh</button></div></header>' + tabs + views + facetsHtml(entry) + advancedHtml(entry);
   }
   function bindNavLinks(root) {
     (root || document).querySelectorAll("[data-nav-route]").forEach(function (a) {
