@@ -133,6 +133,14 @@ TRAVEL_OSRM_BASE = "https://routing.openstreetmap.de/"
 #   service = "mccluster-mcp"
 # Binding it earlier fails the API Worker deploy. That change is a second PR.
 
+
+# Hedwig self-hosted sequencer (docs/control-plane/HEDWIG.md). Off until both
+# HEDWIG_BASE_URL and HEDWIG_ACCESS_TOKEN are set; list/create/enroll then still
+# cannot start a campaign or send mail. HEDWIG_BASE_URL is not a secret (local
+# HP: http://127.0.0.1:3000). HEDWIG_ACCESS_TOKEN is `wrangler secret put` only
+# and is never committed. Do not point production at the HP's localhost. Token
+# refresh is still a follow-up (tokens last 15 minutes).
+
 # Production secrets are managed with `wrangler secret put` and are never committed.
 # Required core secrets: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
 # Other feature secrets remain documented in repository architecture and service modules.
