@@ -124,7 +124,7 @@ test('executor (SIMULATED runner): Unreal build flow exports, builds, renders in
   for (const c of calls) assert.ok(Array.isArray(c.args) && c.args.every((a) => typeof a === 'string'));
   assert.ok(calls[1].args.some((a) => a.startsWith('-ExecutePythonScript=') && a.endsWith(path.join('unreal', 'mcc_build_shot.py'))));
   // The render uses the in-editor queue that worked on Prime, not -game -MoviePipelineConfig.
-  assert.ok(calls[2].args.some((a) => a.startsWith('-ExecutePythonScript=') && a.endsWith(path.join('unreal', 'mcc_render_sequence.py'))));
+  assert.ok(calls[2].args.some((a) => a.startsWith('-ExecCmds=py ') && a.endsWith('unreal/mcc_render_sequence.py')));
   assert.ok(calls[2].args.includes('-d3d12'));
   assert.ok(!calls[2].args.includes('-game') && !calls[2].args.some((a) => a.startsWith('-MoviePipelineConfig=')));
   assert.equal(out.checks.device.pass, true);

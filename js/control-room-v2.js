@@ -2235,30 +2235,93 @@
       '<div class="cr-grid">' + panel("Service dependencies", "select a service to inspect", '<div class="cr-panel__body">' + flow + '</div>', "cr-span-7") +
       panel("Services", "canonical status", '<div class="cr-list">' + services.map(function (s) { return row(s.title, s.sub, s.value, s.kind, "inspect-service", { key: s.key, badge: s.kind === "ai" ? "AI" : s.kind }); }).join("") + '</div>', "cr-span-5") + '</div>';
   }
-  var JOB_FILTERS = ["all", "running", "queued", "failed", "done"];
+  var JOB_FILTERS = ["all", "running", "queued", "blocked", "failed", "done", "canceled"];
+  var JOB_TERMINAL = ["done", "succeeded", "failed", "canceled", "cancelled"];
+
+  function jobStatus(j) {
+    if (j.status === "succeeded") return "done";
+    if (j.status === "cancelled") return "canceled";
+    return String(j.status || "unknown");
+  }
+
+  function jobStamp(value) {
+    return typeof value === "string" && Number.isFinite(Date.parse(value)) ? value : null;
+  }
+
+  /* locked_at is renewed by the runner heartbeat, and updated_at changes
+     for reasons other than completion. Neither is an execution boundary. */
+  function jobTiming(j, refreshedAt) {
+    var created = jobStamp(j.created_at);
+    var start = jobStamp(j.started_at);
+    var finish = JOB_TERMINAL.indexOf(j.status) >= 0 ? jobStamp(j.finished_at) : null;
+    var snapshot = jobStamp(refreshedAt);
+    var startedInOrder = !created || !start || Date.parse(start) >= Date.parse(created);
+    var finishedInOrder = !start || !finish || Date.parse(finish) >= Date.parse(start);
+    var recorded = "Not recorded";
+    function measured(a, b) {
+      if (!a || !b) return recorded;
+      var ms = Date.parse(b) - Date.parse(a);
+      if (ms < 0) return recorded;
+      if (ms < 1000) return ms + "ms";
+      if (ms < 60000) return (ms / 1000).toFixed(1) + "s";
+      var seconds = Math.floor(ms / 1000);
+      var parts = [];
+      if (seconds >= 3600) parts.push(Math.floor(seconds / 3600) + "h");
+      if (seconds % 3600 >= 60) parts.push(Math.floor((seconds % 3600) / 60) + "m");
+      if (seconds % 60) parts.push((seconds % 60) + "s");
+      return parts.join(" ");
+    }
+    var waiting = j.status === "queued" && j.attempts === 0 && !start;
+    return {
+      queue: startedInOrder ? measured(created, start || (waiting ? snapshot : null)) : recorded,
+      queueLabel: waiting ? "Queued so far" : "Queue wait",
+      run: startedInOrder && finishedInOrder ? measured(start, finish || (j.status === "running" ? snapshot : null)) : recorded,
+      runLabel: j.status === "running" ? "Running so far" : "Run time",
+      total: finishedInOrder ? measured(created, finish) : recorded,
+      age: measured(created, snapshot)
+    };
+  }
+
   function renderWorkload() {
-    var banner = sourceBanner(state.sources.jobs, "Workload (ops_agent_jobs)");
+    var banner = sourceBanner(state.sources.jobs, "Core workload (ops_agent_jobs)");
+    var snapshot = derivedNote(
+      (state.refreshedAt ? "Snapshot as of " + formatDate(state.refreshedAt) + ". " : "") +
+      "This workspace only. Up to 200 newest Core jobs loaded; up to 150 matching rows shown. Refresh to update. " +
+      "Age is measured from creation, not runtime. Completion estimates are not available."
+    ) + derivedNote("Not connected to this view: device compute and AI runs, Creator Suite and HQ renders, GIS and Globe jobs. Media and publishing have separate Control views.");
     var chips = '<div class="cr-workbar cr-workbar--system"><div class="cr-filterchips">' +
       JOB_FILTERS.map(function (f) {
-        var n = f === "all" ? state.jobs.length : state.jobs.filter(function (j) { return j.status === f; }).length;
-        return '<button class="cr-chip' + (state.jobFilter === f ? " is-on" : "") + '" type="button" data-job-filter="' + f + '">' + esc(titleCase(f)) + ' <b>' + n + '</b></button>';
+        var n = f === "all" ? state.jobs.length : state.jobs.filter(function (j) { return jobStatus(j) === f; }).length;
+        var selected = state.jobFilter === f;
+        return '<button class="cr-chip' + (selected ? " is-on" : "") + '" type="button" aria-pressed="' + selected + '" data-job-filter="' + f + '">' + esc(titleCase(f === "done" ? "succeeded" : f)) + ' <b>' + n + '</b></button>';
       }).join("") + '</div>' +
-      '<button class="cr-btn" type="button" data-action="refresh-health">Run system health</button></div>';
+      '<button class="cr-btn" type="button" data-action="refresh">Refresh jobs</button></div>';
 
     if (!state.jobs.length) {
-      return banner + chips + '<div class="cr-canvas">' + empty(
+      return banner + snapshot + chips + '<div class="cr-canvas">' + empty(
         state.sources.jobs && state.sources.jobs.ok ? "No workload records" : "Workload not readable",
         state.sources.jobs && state.sources.jobs.ok
           ? "ops_agent_jobs returned zero rows for this operator session."
           : "The workload query did not succeed, so this is not a statement that no work exists."
       ) + '</div>';
     }
-    var filtered = state.jobFilter === "all" ? state.jobs : state.jobs.filter(function (j) { return j.status === state.jobFilter; });
+    var filtered = state.jobFilter === "all" ? state.jobs : state.jobs.filter(function (j) { return jobStatus(j) === state.jobFilter; });
     var rows = filtered.slice(0, 150).map(function (j) {
-      return { id: j.id, action: "inspect-job", state: j.status, work: titleCase(j.job_type), target: text(j.target_id, j.target_type), age: ago(j.created_at), attempts: String(count(j.attempts)) + "/" + String(count(j.max_attempts) || 1) };
+      var timing = jobTiming(j, state.refreshedAt);
+      return { id: j.id, action: "inspect-job", state: jobStatus(j), work: titleCase(j.job_type), target: text(j.target_id, j.target_type), timing: timing, created: formatDate(jobStamp(j.created_at)), attempts: String(count(j.attempts)) + "/" + String(count(j.max_attempts) || 1) };
     });
-    return banner + chips +
-      renderTable([{ label: "State", html: function (r) { var k = r.state === "failed" ? "bad" : (r.state === "running" ? "ai" : (r.state === "done" ? "ok" : "info")); return '<span class="' + stateClass(k) + '">' + esc(r.state) + '</span>'; } }, { label: "Work", key: "work" }, { label: "Target", key: "target" }, { label: "Started", key: "age" }, { label: "Attempts", key: "attempts" }], rows, "No jobs in this filter");
+    return banner + snapshot + chips + renderTable([
+      { label: "State", html: function (r) {
+        var k = r.state === "failed" ? "bad" : (r.state === "running" ? "ai" : (r.state === "done" ? "ok" : "info"));
+        return '<span class="' + stateClass(k) + '">' + esc(titleCase(r.state === "done" ? "succeeded" : r.state)) + '</span>';
+      } }, { label: "Work", key: "work" }, { label: "Target", key: "target" },
+      { label: "Created", key: "created" },
+      { label: "Timing", html: function (r) {
+        var t = r.timing;
+        return esc(t.queueLabel + ": " + t.queue) + "<br>" + esc(t.runLabel + ": " + t.run) +
+          "<br>" + esc("Total time: " + t.total) + (["queued", "running", "blocked"].indexOf(r.state) >= 0 ? "<br>" + esc("Age at refresh: " + t.age) : "");
+      } }, { label: "Attempts", key: "attempts" }
+    ], rows, "No jobs in this filter");
   }
   /* Observability shows only what the backend actually recorded. There is no
      log pipeline to read, so this is the failure ledger the canonical tables
@@ -3366,25 +3429,29 @@
   function inspectJob(id) {
     var j = findById(state.jobs, id); if (!j) return;
     var failed = j.status === "failed";
+    var timing = jobTiming(j, state.refreshedAt);
     var activity = '<div class="cr-trace">' +
       '<div class="is-done">Created <span>' + esc(formatDate(j.created_at)) + '</span></div>' +
       (j.started_at ? '<div class="is-done">Started <span>' + esc(formatDate(j.started_at)) + '</span></div>' : "") +
       '<div class="' + (j.status === "running" ? "is-live" : (failed ? "is-bad" : "is-done")) + '">Execution <span>' + esc(titleCase(j.status || "unknown")) + '</span></div>' +
       (j.finished_at ? '<div class="is-done">Finished <span>' + esc(formatDate(j.finished_at)) + '</span></div>' : "") +
       (j.last_error ? '<div class="is-bad">Error <span>' + esc(j.last_error) + '</span></div>' : "") + '</div>';
-    /* A failure is only useful if the operator can see what went in, what
-       came back, and how long it ran — all of which the row already holds. */
+    /* Preserve the job evidence this inspector already had access to.
+       Missing timing and progress are not backfilled from generic updates. */
     var detail = "";
     if (j.last_error) detail += inspectorSection("Failure", '<p class="cr-fail">' + esc(j.last_error) + '</p>');
     detail += payloadBlock("Input", j.payload || j.input);
     detail += payloadBlock("Result", j.result || j.output);
     openInspector({
       title: titleCase(j.job_type), subtitle: "Workload · " + titleCase(j.status),
-      description: "Durable job in ops_agent_jobs.",
-      props: [["Target", j.target_id || j.target_type], ["Target type", j.target_type], ["Priority", j.priority],
+      description: "Core workload. A job may have timestamps, progress or a worker that this source does not record. No ETA is available.",
+      props: [["Source", "Core · ops_agent_jobs"], ["Target", j.target_id || j.target_type], ["Target type", j.target_type], ["Priority", j.priority],
         ["Attempts", count(j.attempts) + "/" + count(j.max_attempts)],
-        ["Run time", durationBetween(j.started_at || j.created_at, j.finished_at || j.updated_at)],
-        ["Created", formatDate(j.created_at)], ["Updated", formatDate(j.updated_at)]],
+        [timing.queueLabel, timing.queue], [timing.runLabel, timing.run], ["Total time", timing.total],
+        ["Age at refresh", timing.age], ["Created", formatDate(jobStamp(j.created_at))],
+        ["Started", formatDate(jobStamp(j.started_at))], ["Finished", formatDate(jobStamp(j.finished_at))],
+        ["Last updated", formatDate(jobStamp(j.updated_at))], ["Worker", "Not recorded by this source"],
+        ["Progress", "Not recorded by this source"]],
       custom: detail, activity: activity, raw: j, tabs: ["overview", "activity", "raw", "ai"],
       actions: traceButton({ trace_id: (j.input && j.input.trace_id) || j.id }, "Open job trace")
     });
