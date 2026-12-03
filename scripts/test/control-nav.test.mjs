@@ -159,3 +159,12 @@ test('System: one Status page in the tabs; Command, Workload, Activity, Resource
   assert.equal(N.isAdvanced(N.resolve('#system:overview').entry),false);
   assert.equal(N.search('workload')[0].route,'#system:workload','the palette still finds an advanced view');
 });
+
+test('Sell → Orders is one list (type filter inside it); the two raw record tables are Advanced',()=>{
+  const orders=N.section('sell').items.find(i=>i.id==='orders');
+  assert.deepEqual(N.shownViews(orders).map(v=>v.route),['#sell:orders:all']);
+  assert.equal(N.shownViews(orders)[0].label,'Orders');
+  assert.deepEqual(N.advancedLeaves(N.section('sell')).map(l=>l.leaf.route),['#sell:orders:order-records','#sell:orders:booking-records']);
+  for(const r of ['#work:orders','#work:bookings'])assert.equal(N.isAdvanced(N.resolve(r).entry),true,r);
+  assert.equal(N.search('all orders')[0].route,'#sell:orders:all');
+});

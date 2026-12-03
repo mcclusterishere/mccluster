@@ -83,7 +83,7 @@
     ] },
     { id: "sell", label: "Sell", icon: "sell", phone: true, blurb: "Orders, payments, the store and music.", items: [
       v("orders", "Orders", null, [], { views: [
-        v("all", "All orders", "sell.orders", ["Orders & bookings", "print orders", "merch orders", "marketplace orders", "music orders"]),
+        v("all", "Orders", "sell.orders", ["All orders", "Orders & bookings", "print orders", "merch orders", "marketplace orders", "music orders"]),
         v("order-records", "Order records", "work.orders", ["#work:orders", "Work · Orders", "orders"]),
         v("booking-records", "Bookings", "work.bookings", ["#work:bookings", "Work · Bookings", "bookings", "appointments"])
       ] }),
@@ -181,7 +181,10 @@
      The lists name routes (an item's "#section:item" or a view's
      "#section:item:view") so each reduction is one reviewable line. */
   var ADVANCED = [
-    "#system:command", "#system:workload", "#system:observability", "#system:resources", "#system:apps", "#system:build"
+    "#system:command", "#system:workload", "#system:observability", "#system:resources", "#system:apps", "#system:build",
+    /* Orders is one list with a type filter (sell.orders already carries print, merch, bookings,
+       music and marketplace); the two record views are the raw tables behind it. */
+    "#sell:orders:order-records", "#sell:orders:booking-records"
   ];
   function markTier(list, key) {
     NAV.forEach(function (sec) {
