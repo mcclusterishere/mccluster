@@ -149,7 +149,10 @@ test('device: the GPU and RHI come from the engine log; a basic or software adap
 
 test('editor command line: fixed flags, the D3D12 RHI, the render script, never -game or a queue manifest', () => {
   const args = editorArgs({ uproject: '/j/GIBProof.uproject', script: '/a/mcc_render_sequence.py', abslog: '/j/unreal_render.log' });
-  assert.deepEqual(args, ['/j/GIBProof.uproject', '-ExecutePythonScript=/a/mcc_render_sequence.py', '-d3d12', '-unattended', '-nosplash', '-NoSound', '-NoLoadingScreen', '-log', '-abslog=/j/unreal_render.log']);
+  for (const script of ['/a/with space.py', '/a/with,command.py', '/a/with"quote.py']) {
+    assert.throws(() => editorArgs({ uproject: '/j/GIBProof.uproject', script, abslog: '/j/unreal_render.log' }), /cannot contain/);
+  }
+  assert.deepEqual(args, ['/j/GIBProof.uproject', '-ExecCmds=py /a/mcc_render_sequence.py', '-d3d12', '-unattended', '-nosplash', '-NoSound', '-NoLoadingScreen', '-log', '-abslog=/j/unreal_render.log']);
   assert.ok(!args.some((a) => /nullrhi|warp|-game$|MoviePipelineConfig/i.test(a)));
   assert.deepEqual(frameRun(['frame.0001.png', 'frame.0000.png', 'frame.0002.png']), { count: 3, contiguous: true, pattern: 'frame.%04d.png', start: 0, first: 'frame.0000.png', last: 'frame.0002.png' });
   assert.equal(frameRun(['frame.0000.png', 'frame.0002.png']).contiguous, false);
