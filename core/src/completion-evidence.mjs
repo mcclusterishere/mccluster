@@ -389,7 +389,9 @@ function policyEvidence(job, output) {
       requireValue(job, Boolean(text(output.thread_id)), 'resident AI turn must report thread_id');
       requireValue(job, Boolean(text(output.user_message_id)), 'resident AI turn must report user_message_id');
       requireValue(job, Boolean(text(output.assistant_message_id)), 'resident AI turn must report assistant_message_id');
-      requireValue(job, Boolean(text(output.model)), 'resident AI turn must identify the model');
+      const refused = output.inference === 'refused';
+      requireValue(job, refused ? Boolean(text(output.error_code)) : Boolean(text(output.model)),
+        'resident AI turn must identify the model or a persisted refusal code');
       records.push({
         kind: 'message_persisted',
         channel: 'resident_ai',
@@ -397,6 +399,7 @@ function policyEvidence(job, output) {
         user_message_id: text(output.user_message_id),
         assistant_message_id: text(output.assistant_message_id),
         model: text(output.model),
+        ...(refused ? { inference: 'refused', error_code: text(output.error_code) } : {}),
         replayed: output.replayed === true,
       });
       break;

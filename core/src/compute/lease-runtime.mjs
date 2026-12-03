@@ -106,6 +106,13 @@ export async function runLease({ lease, nodeId, sentAt, request, execute, signal
   let renewal = Promise.resolve();
   let watcher;
   let heartbeat;
+  let progressTimer;
+  let streamProgress = { state: 'running' }, progressDirty = false;
+  const onProgress = update => {
+    if (leaseSignal.aborted || finishing) return;
+    streamProgress = { state: 'running', content: String(update?.content || '').slice(0, 60_000), sequence: Number(update?.sequence) || 0, model: update?.model || null, implementation: update?.implementation || null, time_to_first_token_ms: update?.time_to_first_token_ms ?? null };
+    progressDirty = true;
+  };
   const current = () => { try { authority.assertCurrent(); } catch (error) { onEvent('lease_authority_lost', error); } };
   try {
     authority.assertCurrent();
@@ -116,18 +123,19 @@ export async function runLease({ lease, nodeId, sentAt, request, execute, signal
     const started = await request(`${base}/start`, { ...body, extend_seconds: 120 }, leaseSignal);
     if (started?.ok !== true) throw authority.lose('Lease start was not acknowledged');
     authority.confirm(started.result, startedAt);
-    heartbeat = setIntervalImpl(() => {
+    const renew = () => {
       if (renewing || finishing || leaseSignal.aborted) return;
       renewing = true;
+      progressDirty = false;
       const renewedAt = clock();
       renewal = (async () => {
         try {
           authority.assertCurrent();
-          let reported = { state: 'running' };
+          let reported = { ...streamProgress };
           if (typeof progress === 'function') {
             try {
               const extra = await progress(lease.task);
-              if (extra && typeof extra === 'object' && !Array.isArray(extra)) reported = { ...boundedProgress(extra), state: 'running' };
+              if (extra && typeof extra === 'object' && !Array.isArray(extra)) reported = { ...reported, ...boundedProgress(extra), state: 'running' };
             } catch (error) { onEvent('lease_progress_read_failed', error); }
           }
           const reply = await request(`${base}/heartbeat`, { ...body, extend_seconds: 120, progress: reported }, leaseSignal);
@@ -143,9 +151,13 @@ export async function runLease({ lease, nodeId, sentAt, request, execute, signal
           onEvent('lease_heartbeat_failed', error);
         } finally { renewing = false; }
       })();
-    }, renewMs);
+    };
+    heartbeat = setIntervalImpl(renew, renewMs);
     heartbeat?.unref?.();
-    const result = await execute(lease.task, work.signal);
+    // Progress also renews the same fenced lease. Never send token text to logs.
+    progressTimer = setIntervalImpl(() => { if (progressDirty) renew(); }, 750);
+    progressTimer?.unref?.();
+    const result = await execute(lease.task, work.signal, onProgress);
     if (cancelRequested) throw leaseError('Task canceled by its owner', 'TASK_CANCELED');
     finishing = true;
     clearIntervalImpl(heartbeat);
@@ -172,6 +184,7 @@ export async function runLease({ lease, nodeId, sentAt, request, execute, signal
     onEvent('lease_execution_stopped', error);
     return { status: leaseSignal.aborted ? 'authority_lost' : (cancelRequested ? 'canceled' : 'unconfirmed'), task_id: lease.task.id, lease_id: lease.lease_id, attempt: lease.attempt };
   } finally {
+    clearIntervalImpl(progressTimer);
     clearIntervalImpl(watcher);
     clearIntervalImpl(heartbeat);
     signal?.removeEventListener('abort', abort);
