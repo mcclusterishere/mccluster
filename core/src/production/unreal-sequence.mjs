@@ -235,8 +235,22 @@ export function frameRun(files) {
 
 // The editor command line: fixed flags only. Nothing from a job reaches
 // it except the job file path the adapter wrote.
+//
+// The script runs through `-ExecCmds="py <script>"`, not
+// `-ExecutePythonScript=`: on Prime (UE 5.8.4) the editor issues QUIT_EDITOR
+// a few frames after an -ExecutePythonScript script returns, before the
+// Movie Render Queue the script schedules on a later tick can start, so no
+// result was ever written. With -ExecCmds the editor stays up until the
+// script quits it. -ExecCmds splits on commas and `py` splits on spaces, so
+// the script path must have neither (nor quotes).
+export function editorScriptCommand(script) {
+  const posix = String(script).replace(/\\/g, '/');
+  if (!posix || /[\s,"']/.test(posix)) throw new Error(`the Unreal adapter script path cannot contain spaces, commas or quotes: ${script}`);
+  return `-ExecCmds=py ${posix}`;
+}
+
 export function editorArgs({ uproject, script, abslog, rhi = 'd3d12', renderOffscreen = false }) {
-  const args = [uproject, `-ExecutePythonScript=${script}`, `-${rhi}`, '-unattended', '-nosplash', '-NoSound', '-NoLoadingScreen', '-log', `-abslog=${abslog}`];
+  const args = [uproject, editorScriptCommand(script), `-${rhi}`, '-unattended', '-nosplash', '-NoSound', '-NoLoadingScreen', '-log', `-abslog=${abslog}`];
   if (renderOffscreen) args.push('-RenderOffscreen');
   return args;
 }

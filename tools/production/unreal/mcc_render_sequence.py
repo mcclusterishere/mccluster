@@ -1,7 +1,7 @@
 """Render one approved Level Sequence through the in-editor Movie Render Queue.
 
 Run by core/src/production/executor.mjs (sequence mode) as
-    UnrealEditor.exe <copy of the approved .uproject> -ExecutePythonScript=<this file> -d3d12 ...
+    UnrealEditor.exe <copy of the approved .uproject> -ExecCmds="py <this file>" -d3d12 ...
 with MCC_UNREAL_JOB naming the job file the executor wrote:
 
     {"job_id", "map", "sequence", "output_dir", "result",
