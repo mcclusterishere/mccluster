@@ -1,5 +1,6 @@
 // Controls for the existing site transport. Never construct another Audio element.
 export async function createSharedMusic({ root }) {
+  try { if (parent !== window) parent.MCC_MUSIC_JOURNEYS?.attachEngine(window); } catch (_) {}
   if (!window.MCC_MUSIC) {
     /* the one helper every player asks before it plays (js/now-playing.js) comes first */
     for (const file of ['now-playing.js', 'listen-ledger.js', 'gated-audio.js', 'music-engine.js']) {

@@ -223,7 +223,9 @@
     }).catch(error => {coreReady = null; throw error;});
     return coreReady;
   }
+  const currentLocation = () => window.MCC_MUSIC_JOURNEYS?.location() || location;
   function controlHref(hash) {
+    const location = currentLocation();
     // Same-page changes keep the active organization and workspace presentation.
     const url = /\/control\.html$/.test(location.pathname) ? new URL(location.href) : new URL(page('control.html'));
     url.hash = hash; return url.href;
@@ -672,6 +674,7 @@
   }
   let lastDockDestination = null;
   function markCurrent() {
+    const location = currentLocation();
     if (!installed) return;
     if (osActive()) {
       const os = osState();
@@ -793,6 +796,7 @@
     get('mccAuthChip')?.setAttribute('aria-expanded', String(get('crAccountMenu').classList.contains('is-open')));
   }).observe(get('crAccountMenu'), {attributes:true,attributeFilter:['class']});
   window.addEventListener('hashchange', markCurrent);
+  window.addEventListener('mcc:journey-route', markCurrent);
   window.addEventListener('mcc:appbar-admin', () => {syncAdmin();syncProfileOwner();});
   window.addEventListener('mcc:os-modules', () => {syncAdmin();});
   window.addEventListener('mcc:auth-state', () => {syncProfile(); if (!bar.auth().signed_in) {closePanel();closeProfile();get('crAccountMenu')?.classList.remove('is-open');}});
