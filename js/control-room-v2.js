@@ -121,6 +121,7 @@
     jobFilter: "all",
     pipelineStage: "all",
     inboxQuery: "",
+    homeCategory: "all",
     resources: null,
     observability: null,
     observabilityTrace: null,
@@ -2572,6 +2573,25 @@
      selection, submission, and following each job to a terminal state. */
   function renderGenerator() { return window.CR.media.renderPanel(); }
 
+  function studioLaunchStrip() {
+    var pageUrl = function (p) {
+      var nav = window.MCC_BAR && window.MCC_BAR.navigation;
+      if (nav && nav.page) { try { return nav.page(p); } catch (_) {} }
+      return p;
+    };
+    var houseUrl = function (p) {
+      var nav = window.MCC_BAR && window.MCC_BAR.navigation;
+      if (nav && nav.house) { try { return new URL(p, new URL(nav.house, location.href)).href; } catch (_) {} }
+      return pageUrl(p);
+    };
+    return '<div class="cro-suite-strip" aria-label="Studio applications">' +
+      '<a class="cro-pill-tab" href="' + esc(pageUrl("creator.html")) + '">Creator Studio DAW</a>' +
+      '<a class="cro-pill-tab" href="' + esc(pageUrl("table-read.html")) + '">Table Read</a>' +
+      '<a class="cro-pill-tab" href="' + esc(pageUrl("mccluster-creator-studio.html")) + '">Website Studio</a>' +
+      '<a class="cro-pill-tab" href="' + esc(pageUrl("hq/index.html")) + '">HQ Stations</a>' +
+      '<a class="cro-pill-tab" href="' + esc(houseUrl("listen.html")) + '">Listen Engine</a>' +
+    '</div>';
+  }
   function renderProjects() {
     if (state.selectedProjectId) {
       var project = projectById(state.selectedProjectId);
@@ -2579,7 +2599,7 @@
       state.selectedProjectId = null;
     }
     var banner = sourceStates([["Projects", state.sources.campaigns], ["Variants", state.sources.variants]]);
-    var generator = '<div class="cr-grid">' + renderGenerator() + '</div>';
+    var generator = studioLaunchStrip() + '<div class="cr-grid">' + renderGenerator() + '</div>';
     if (!state.campaigns.length) {
       return banner + generator + '<div class="cr-canvas">' + empty(
         state.sources.campaigns && state.sources.campaigns.ok ? "No creative projects yet" : "Projects not readable",
@@ -3891,6 +3911,186 @@
     if (email && email.indexOf("@") > 0) return titleCase(email.split("@")[0].replace(/[._-]+/g, " ").split(" ")[0]);
     return (state.org && state.org.name) ? state.org.name : "McCluster";
   }
+  var HOME_CATEGORIES = [
+    ["all", "All"],
+    ["music", "Music & Studio"],
+    ["production", "Production & Screens"],
+    ["talent", "Action Network"],
+    ["comms", "Comms & CRM"],
+    ["commerce", "Commerce & Shiloh"],
+    ["create", "Create & Media"],
+    ["world", "World & Civic"],
+    ["games", "PRIM3 & 3D"],
+    ["system", "Whip & Core"]
+  ];
+  function homeSuiteEntries() {
+    var nav = window.MCC_BAR && window.MCC_BAR.navigation;
+    var pageUrl = function (p) {
+      if (nav && nav.page) { try { return nav.page(p); } catch (_) {} }
+      return p;
+    };
+    var houseUrl = function (p) {
+      if (nav && nav.house) { try { return new URL(p, new URL(nav.house, location.href)).href; } catch (_) {} }
+      return pageUrl(p);
+    };
+    var worldUrl = (nav && nav.world) ? nav.world : "mnet.html?view=feed";
+    return [
+      { id: "listen", cat: "music", os: "play", icon: "note", title: "Listen Engine", sub: "Streaming player · Albums · All tracks", href: houseUrl("listen.html") },
+      { id: "creator-studio", cat: "music", os: "play", icon: "waves", title: "Creator Studio DAW", sub: "Record · Arrange · Mix · Releases & Licenses", href: pageUrl("creator.html") },
+      { id: "table-read", cat: "music", os: "play", icon: "frame", title: "Table Read", sub: "Phone-facing script teleprompter · Consent takes", href: pageUrl("table-read.html") },
+      { id: "album-deck", cat: "music", os: "play", icon: "disc", title: "I AM HERE Deck", sub: "6-track album deck & lock-screen player", href: houseUrl("album.html") },
+      { id: "music-videos", cat: "music", os: "play", icon: "film", title: "Music Videos", sub: "Vertical lyric-video swipe feed", href: pageUrl("music-videos.html") },
+      { id: "catalogue", cat: "music", os: "play", icon: "note", title: "Registered Catalogue", sub: "Public ISRC discography & sync", href: pageUrl("catalogue.html") },
+      { id: "creator-profile", cat: "music", os: "play", icon: "people", title: "Artist Profile View", sub: "Public music creator page & terms", href: pageUrl("music-creator.html") },
+      { id: "music-catalog", cat: "music", os: "music-catalog", icon: "disc", title: "Catalog Admin", sub: "Release queue & distribution lanes", route: "#sell:music:catalog" },
+      { id: "lyrics-stems", cat: "music", os: "lyrics-stems", icon: "note", title: "Lyrics & Stems", sub: "Stem separation & lyric timing review", route: "#sell:music:lyrics" },
+      { id: "artists", cat: "music", os: "artists", icon: "people", title: "Artists & Roster", sub: "Roster profiles & acting-as switcher", route: "#sell:music:artists" },
+      { id: "song-test", cat: "music", os: "song-test", icon: "check", title: "Song Test", sub: "Listener feedback & listen verdicts", route: "#create:song-test" },
+      { id: "direct-sales", cat: "music", os: "direct-sales", icon: "card", title: "Direct Sales", sub: "Direct digital sales & bundles", route: "#sell:store:direct" },
+
+      { id: "media-studio", cat: "production", os: "media-studio", icon: "frame", title: "Media Studio", sub: "AI image, video & campaign creative runs", route: "#create:projects:projects" },
+      { id: "library", cat: "production", os: "library", icon: "folder", title: "Asset Library", sub: "Media renders & production vault", route: "#create:projects:library" },
+      { id: "hq-tour", cat: "production", os: "here", icon: "globe", title: "HQ Tour & Labs", sub: "Equity Uprise HQ Floor 1–6 & diagnosis lab", href: pageUrl("hq/index.html") },
+      { id: "hq-station", cat: "production", os: "here", icon: "sliders", title: "HQ Floor 4 Stations", sub: "Private DAW & workstation stations", href: pageUrl("hq/station.html") },
+      { id: "website-studio", cat: "production", os: "media-studio", icon: "layout", title: "Website Studio", sub: "Branded creator profile & site studio", href: pageUrl("mccluster-creator-studio.html") },
+      { id: "mccluster-creator", cat: "production", os: "media-studio", icon: "layout", title: "McCluster Creator Hub", sub: "Creator role templates & publishing", href: pageUrl("mccluster-creator.html") },
+      { id: "front-studio", cat: "production", os: "site-builder", icon: "layout", title: "Front Studio", sub: "Motion front-page layout builder", href: pageUrl("front-studio.html") },
+      { id: "films", cat: "production", os: "media-studio", icon: "frame", title: "Films & Reels", sub: "Directed visual productions", href: pageUrl("films.html") },
+      { id: "shots", cat: "production", os: "media-studio", icon: "camera", title: "Photography", sub: "Editorial shoots & gallery", href: pageUrl("shots.html") },
+      { id: "scr-building", cat: "production", os: "system-health", icon: "system", title: "Screen · Building", sub: "HQ building status display", href: pageUrl("screens/building.html") },
+      { id: "scr-noc", cat: "production", os: "system-health", icon: "system", title: "Screen · NOC", sub: "Network operations wall monitor", href: pageUrl("screens/noc.html") },
+      { id: "scr-studio", cat: "production", os: "media-studio", icon: "frame", title: "Screen · Studio", sub: "Production suite monitor", href: pageUrl("screens/studio.html") },
+      { id: "scr-vms", cat: "production", os: "system-health", icon: "system", title: "Screen · VMS", sub: "Virtual machine & node wall", href: pageUrl("screens/vms.html") },
+      { id: "scr-evidence", cat: "production", os: "system-health", icon: "system", title: "Screen · Evidence", sub: "Verification & evidence stream wall", href: pageUrl("screens/evidence.html") },
+      { id: "scr-departures", cat: "production", os: "system-health", icon: "system", title: "Screen · Departures", sub: "Schedule & transport board", href: pageUrl("screens/departures.html") },
+      { id: "scr-kiosk", cat: "production", os: "here", icon: "layout", title: "Screen · Kiosk", sub: "Interactive lobby check-in kiosk", href: pageUrl("screens/kiosk.html") },
+      { id: "scr-terminal", cat: "production", os: "system-health", icon: "system", title: "Screen · Terminal", sub: "Live system command monitor", href: pageUrl("screens/terminal.html") },
+      { id: "scr-wall", cat: "production", os: "media-studio", icon: "frame", title: "Screen · Media Wall", sub: "Large-format gallery & video wall", href: pageUrl("screens/wall.html") },
+
+      { id: "an-artist", cat: "talent", os: "artists", icon: "note", title: "Role · Artist", sub: "Action Network recording artist lane", href: pageUrl("action-network-artist.html") },
+      { id: "an-audio", cat: "talent", os: "lyrics-stems", icon: "note", title: "Role · Audio Engineer", sub: "Mixing, stems & engineering desk", href: pageUrl("action-network-audio-engineer.html") },
+      { id: "an-producer", cat: "talent", os: "artists", icon: "note", title: "Role · Producer", sub: "Beats, arrangements & production lane", href: pageUrl("action-network-producer.html") },
+      { id: "an-videog", cat: "talent", os: "media-studio", icon: "camera", title: "Role · Videographer", sub: "Camera production & field shoots", href: pageUrl("action-network-videographer.html") },
+      { id: "an-editor", cat: "talent", os: "media-studio", icon: "frame", title: "Role · Video Editor", sub: "Cut assembly, reels & motion edits", href: pageUrl("action-network-video-editor.html") },
+      { id: "an-clippers", cat: "talent", os: "clipping", icon: "scissors", title: "Role · Clippers", sub: "Paid short-form clipping network", href: pageUrl("action-network-clippers.html") },
+      { id: "an-influencers", cat: "talent", os: "social-publish", icon: "people", title: "Role · Influencers", sub: "Creator campaigns & distribution", href: pageUrl("action-network-influencers.html") },
+      { id: "an-cohorts", cat: "talent", os: "missions", icon: "people", title: "Action Cohorts", sub: "Creator cohorts & group programs", href: pageUrl("action-network-cohorts.html") },
+      { id: "an-discovery", cat: "talent", os: "world", icon: "globe", title: "Creator Discovery", sub: "Discover verified talent & roles", href: pageUrl("action-network-discovery.html") },
+      { id: "an-hire", cat: "talent", os: "here", icon: "briefcase", title: "Action Hire Desk", sub: "Book vetted creative crew", href: pageUrl("action-network-hire.html") },
+
+      { id: "inbox", cat: "comms", os: "inbox", icon: "chat", title: "Inbox", sub: "Unified customer & social messages", route: "#people:inbox:conversations" },
+      { id: "ai-reply", cat: "comms", os: "ai-reply", icon: "spark", title: "Desk Bot", sub: "Automated replies, KB & channel safety", route: "#people:inbox:ai-reply" },
+      { id: "outreach", cat: "comms", os: "outreach", icon: "chat", title: "Outreach", sub: "Campaigns, templates & reply tracking", route: "#people:outreach" },
+      { id: "clients", cat: "comms", os: "clients", icon: "briefcase", title: "Clients", sub: "Client portals, requests & approvals", route: "#people:clients:clients" },
+      { id: "crm", cat: "comms", os: "crm", icon: "people", title: "Contacts", sub: "People & company directory", route: "#people:contacts" },
+      { id: "deals", cat: "comms", os: "deals", icon: "kanban", title: "Deals Pipeline", sub: "Leads & stage follow-ups", route: "#people:deals:pipeline" },
+
+      { id: "marketplace", cat: "commerce", os: "marketplace", icon: "store", title: "Marketplace", sub: "Modular mini-apps & storefronts", route: "#sell:store:marketplace" },
+      { id: "orders", cat: "commerce", os: "orders", icon: "bag", title: "Orders", sub: "Fulfillment for prints, merch & records", route: "#sell:orders:all" },
+      { id: "bookings", cat: "commerce", os: "bookings", icon: "cal", title: "Bookings", sub: "Studio & service scheduling", route: "#sell:orders:booking-records" },
+      { id: "payments", cat: "commerce", os: "payments", icon: "card", title: "Payments", sub: "Client billing & receipts", route: "#sell:payments:payments" },
+      { id: "renewals", cat: "commerce", os: "renewals", icon: "repeat", title: "Renewals", sub: "Recurring retainers & hosting", route: "#sell:payments:renewals" },
+      { id: "shop", cat: "commerce", os: "shop", icon: "shirt", title: "Shop Ops", sub: "Inventory, merch & print operations", route: "#sell:store:operations" },
+      { id: "prints", cat: "commerce", os: "shop", icon: "frame", title: "Prints Shop", sub: "Fine art prints & drops", href: pageUrl("prints.html") },
+      { id: "merch", cat: "commerce", os: "shop", icon: "shirt", title: "Merch Store", sub: "Official apparel & drops", href: pageUrl("merch.html") },
+      { id: "closet", cat: "commerce", os: "shop", icon: "shirt", title: "Closet Commissions", sub: "Custom garment commissions", href: pageUrl("closet/commission.html") },
+      { id: "hire", cat: "commerce", os: "here", icon: "briefcase", title: "Hire & Agency", sub: "Production, web & strategy engagements", href: pageUrl("hire.html") },
+      { id: "brand", cat: "commerce", os: "here", icon: "store", title: "Brand & Identity", sub: "Design system & house identity", href: pageUrl("brand.html") },
+      { id: "portfolio", cat: "commerce", os: "here", icon: "frame", title: "Portfolio & Case Studies", sub: "Flagship client & design work", href: pageUrl("portfolio.html") },
+      { id: "shiloh-home", cat: "commerce", os: "site-builder", icon: "globe", title: "Shiloh · Live Portal", sub: "Client broadcast & church workspace", href: pageUrl("demos/shiloh/index.html") },
+      { id: "shiloh-live", cat: "commerce", os: "site-builder", icon: "frame", title: "Shiloh · Go Live", sub: "Live broadcast & stream studio", href: pageUrl("demos/shiloh/golive.html") },
+      { id: "shiloh-admin", cat: "commerce", os: "site-builder", icon: "sliders", title: "Shiloh · Admin", sub: "Client admin & stream controls", href: pageUrl("demos/shiloh/admin.html") },
+
+      { id: "social-publish", cat: "create", os: "social-publish", icon: "send", title: "Social Publish", sub: "Composer, schedule & channel queue", route: "#create:publish:channels" },
+      { id: "instagram", cat: "create", os: "instagram", icon: "camera", title: "Instagram", sub: "Reels publishing & metrics", route: "#create:publish:instagram" },
+      { id: "site-builder", cat: "create", os: "site-builder", icon: "layout", title: "Front Page Editor", sub: "Visual homepage editor", route: "#create:front-page" },
+      { id: "clipping", cat: "create", os: "clipping", icon: "scissors", title: "Clipping", sub: "Paid clip campaigns & review", route: "#create:clipping" },
+      { id: "sites", cat: "create", os: "site-builder", icon: "globe", title: "Hosted Sites", sub: "Client properties directory", href: pageUrl("sites.html") },
+      { id: "walls", cat: "create", os: "media-studio", icon: "frame", title: "Gallery Walls", sub: "Interactive event & art walls", href: pageUrl("walls.html") },
+      { id: "archive", cat: "create", os: "library", icon: "folder", title: "Studio Archive", sub: "Historical works & releases", href: pageUrl("archive.html") },
+
+      { id: "world", cat: "world", os: "world", icon: "globe", title: "Equity Uprise World", sub: "Live global feed & mission map", href: worldUrl },
+      { id: "eu-portal", cat: "world", os: "world", icon: "globe", title: "Equity Uprise Portal", sub: "Movement overview & participation", href: pageUrl("equity-uprise.html") },
+      { id: "ej-league", cat: "world", os: "eup", icon: "shield", title: "EJ League", sub: "Environmental Justice League hub", href: pageUrl("action/league.html") },
+      { id: "fellowship", cat: "world", os: "missions", icon: "award", title: "EU Fellowship", sub: "Fellowship cohorts & community tracks", href: pageUrl("fellowship.html") },
+      { id: "live-mission", cat: "world", os: "missions", icon: "flag", title: "Live Missions", sub: "Field mission briefings & proof", href: pageUrl("live-mission.html") },
+      { id: "docket-516", cat: "world", os: "eup", icon: "flag", title: "Docket 516 / Cohort", sub: "Civic filings & released action audio", href: pageUrl("docket-516.html") },
+      { id: "world-news", cat: "world", os: "world", icon: "globe", title: "World News Desk", sub: "Global news feed & verification", href: pageUrl("world-news.html") },
+      { id: "weather-desk", cat: "world", os: "world", icon: "globe", title: "Weather & Climate Desk", sub: "Regional environmental weather intel", href: pageUrl("weather-desk.html") },
+      { id: "action-policy", cat: "world", os: "eup", icon: "shield", title: "Action Policy", sub: "Civic policy & DNA governance memo", href: pageUrl("action-policy.html") },
+      { id: "eup", cat: "world", os: "eup", icon: "shield", title: "E=Up Governance", sub: "Civic league, companies & sources", route: "#system:eup" },
+      { id: "missions", cat: "world", os: "missions", icon: "flag", title: "Missions Ops", sub: "Fellows, verification & field memos", route: "#system:uprise:missions" },
+      { id: "funding", cat: "world", os: "funding", icon: "award", title: "Funding", sub: "Grants, bounties & intelligence", route: "#system:uprise:funding" },
+
+      { id: "games", cat: "games", os: "games", icon: "games", title: "Game Hub", sub: "Course mini-games & spatial worlds", href: pageUrl("game-hub.html") },
+      { id: "halo", cat: "games", os: "world", icon: "globe", title: "Hitman’s Halo", sub: "Owner 4-screen globe workspace", href: pageUrl("action-globe.html?explore=1&halo=1") },
+      { id: "prim3", cat: "games", os: "games", icon: "award", title: "PRIM3", sub: "Interactive learning workspace", href: pageUrl("prim3.html") },
+      { id: "prim3-world", cat: "games", os: "missions", icon: "globe", title: "PRIM3 World", sub: "Owner mission globe & world builder", href: pageUrl("prim3-world.html") },
+      { id: "prim3-tactics", cat: "games", os: "games", icon: "games", title: "PRIM3 City Tactics", sub: "Turn-based hex tactical simulation", href: pageUrl("prim3-city-tactics.html") },
+      { id: "prim3-builder", cat: "games", os: "games", icon: "layout", title: "PRIM3 Level Builder", sub: "3D tactical map & level authoring", href: pageUrl("prim3-level-builder/index.html") },
+      { id: "prim3-courtyard", cat: "games", os: "games", icon: "globe", title: "PRIM3 Courtyard", sub: "Interactive 3D courtyard scene", href: pageUrl("prim3-courtyard.html") },
+      { id: "prim3-mission", cat: "games", os: "games", icon: "flag", title: "PRIM3 Missions", sub: "Released missions & range drills", href: pageUrl("prim3-mission.html") },
+      { id: "arcade", cat: "games", os: "games", icon: "games", title: "City Arcade", sub: "3D city arcade exploration", href: pageUrl("city-arcade.html") },
+      { id: "fictional-city", cat: "games", os: "games", icon: "globe", title: "Fictional City", sub: "Bridgeport & fictional city explorer", href: pageUrl("fictional-city.html") },
+      { id: "server-lab", cat: "games", os: "games", icon: "system", title: "3D Server Lab", sub: "Interactive 3D infrastructure walkthrough", href: pageUrl("equity-uprise-server-lab-3d.html") },
+      { id: "mission-lab", cat: "games", os: "games", icon: "system", title: "PRIM3 Mission Lab", sub: "Tactical city grid & mission tooling", href: pageUrl("tools/prim3-mission-lab.html") },
+
+      { id: "ai", cat: "system", os: "ai", icon: "spark", title: "McCluster AI", sub: "Resident chat, voice & hardware routing", route: "#home:ask" },
+      { id: "here", cat: "system", os: "here", icon: "home", title: "HERE Front Door", sub: "Public showcase & flagship landing", href: pageUrl("index.html") },
+      { id: "analytics", cat: "system", os: "analytics", icon: "insights", title: "Analytics", sub: "Traffic, attention & globe telemetry", route: "#insights:overview" },
+      { id: "whip", cat: "system", os: "here", icon: "bag", title: "Whip Equipped", sub: "Mobility platform & fleet hub", href: pageUrl("whip.html") },
+      { id: "whip-rentals", cat: "system", os: "here", icon: "bag", title: "Whip · Rentals", sub: "Vehicle rental storefront", href: pageUrl("whip/rentals/index.html") },
+      { id: "whip-rider", cat: "system", os: "here", icon: "people", title: "Whip · Rider App", sub: "Passenger ride request interface", href: pageUrl("whip/rider/index.html") },
+      { id: "whip-driver", cat: "system", os: "here", icon: "bag", title: "Whip · Driver App", sub: "Driver intake & dispatch portal", href: pageUrl("whip/driver/index.html") },
+      { id: "whip-ops", cat: "system", os: "here", icon: "sliders", title: "Whip · Operator", sub: "Fleet & dispatch operator view", href: pageUrl("whip/rider/operator.html") },
+      { id: "we-manufacture", cat: "system", os: "here", icon: "system", title: "WE Manufacture", sub: "Manufacturing operations", href: pageUrl("we-manufacture.html") },
+      { id: "engineering", cat: "system", os: "system-health", icon: "system", title: "Engineering & IPC", sub: "Infrastructure, data center & platform specs", href: pageUrl("engineering/index.html") },
+      { id: "code-build", cat: "system", os: "code-build", icon: "system", title: "Code Build", sub: "Core code jobs & draft PRs", route: "#system:build" },
+      { id: "system-health", cat: "system", os: "system-health", icon: "system", title: "System & Core", sub: "Worker, Supabase, OVH & GPUs", route: "#system:overview" },
+      { id: "module-controls", cat: "system", os: "module-controls", icon: "system", title: "Switchboard", sub: "Per-user OS toggles & pricing", route: "#system:modules" }
+    ];
+  }
+  function renderTodayCategorizedSuite() {
+    var os = window.MCC_BAR && window.MCC_BAR.os ? window.MCC_BAR.os() : null;
+    var activeCat = state.homeCategory || "all";
+    var allEntries = homeSuiteEntries().filter(function (entry) {
+      if (!os || !os.active || os.is_admin) return true;
+      var mod = os.byKey && os.byKey[entry.os];
+      if (!mod) return true;
+      if (mod.access_mode === "admin_only") return Boolean(mod.unlocked);
+      return true;
+    });
+    var visible = activeCat === "all"
+      ? allEntries
+      : allEntries.filter(function (entry) { return entry.cat === activeCat; });
+    var groupedHtml = "";
+    var catsToRender = activeCat === "all" ? HOME_CATEGORIES.slice(1) : HOME_CATEGORIES.filter(function (c) { return c[0] === activeCat; });
+    groupedHtml = catsToRender.map(function (catPair) {
+      var catId = catPair[0], catLabel = catPair[1];
+      var list = visible.filter(function (item) { return item.cat === catId; });
+      if (!list.length) return "";
+      var cards = list.map(function (item) {
+        var mod = os && os.byKey ? os.byKey[item.os] : null;
+        var parentKey = OS_PARENT_MODULE[item.os];
+        var locked = Boolean(os && os.active && !os.is_admin && mod && !mod.unlocked && !(parentKey && os.byKey[parentKey] && os.byKey[parentKey].unlocked));
+        var href = locked ? "#sell:store:marketplace" : (item.route || item.href);
+        var routeAttr = locked ? ' data-nav-route="#sell:store:marketplace"' : (item.route ? ' data-nav-route="' + esc(item.route) + '"' : "");
+        var iconKey = ({ home: "home", people: "people", sell: "sell", create: "create", insights: "insights", system: "system", spark: "spark", check: "check", bag: "bag", chat: "chat", store: "store", card: "card", frame: "frame", shirt: "shirt", cal: "cal", note: "note", globe: "globe" })[item.icon] || "frame";
+        return '<a class="cro-suite-card' + (locked ? " is-locked" : "") + '" href="' + esc(href) + '"' + routeAttr + '>' +
+          '<span class="cro-suite-card__ico">' + navIcon(iconKey) + '</span>' +
+          '<span class="cro-suite-card__body"><strong>' + esc(item.title) + (locked ? ' <em class="cro-pill">Unlock</em>' : "") + '</strong><small>' + esc(item.sub) + '</small></span>' +
+        '</a>';
+      }).join("");
+      return '<div class="cro-suite-group"><h3 class="cro-suite-group__title">' + esc(catLabel) + ' <span>' + list.length + '</span></h3><div class="cro-suite-grid">' + cards + '</div></div>';
+    }).join("");
+    return '<div class="cro-sec-head"><h2>Apps by Category</h2><span>' + allEntries.length + ' tools</span></div>' +
+      '<div class="cro-pill-tabs" role="tablist" aria-label="Tool categories">' +
+        HOME_CATEGORIES.map(function (catPair) {
+          var on = activeCat === catPair[0];
+          return '<button class="cro-pill-tab' + (on ? " is-on" : "") + '" type="button" data-action="home-category" data-category="' + esc(catPair[0]) + '">' + esc(catPair[1]) + '</button>';
+        }).join("") +
+      '</div>' + groupedHtml;
+  }
   function renderToday() {
     ensureWork(["orders", "bookings", "renewals", "payments"]); loadMusicOrders();
     var needs = needsYou(), working = workingNow();
@@ -3957,6 +4157,7 @@
             (waiting.length ? '<span class="cro-qa-badge">' + waiting.length + '</span>' : '') + navIcon("chat") + '<span>Inbox</span></a>' +
           '<a class="cro-qa-btn cro-qa-btn--ruby" href="#home:ask" data-nav-route="#home:ask">' + navIcon("spark") + '<span>Ask AI</span></a>' +
         '</div>' +
+        renderTodayCategorizedSuite() +
         '<div class="cro-sec-head"><h2>Recent Activity</h2><a href="#system:observability" data-nav-route="#system:observability">See All →</a></div>' +
         activityHtml +
         '<details class="cro-details"><summary>System Pulse · ' + (state.health && state.health.ok ? "Operational" : "Inspect") + ' (' + working.length + ' running)</summary>' +
@@ -4898,6 +5099,7 @@
       setSurface("work", "inbox");
     }
     else if (action === "refresh") load(true);
+    else if (action === "home-category") { state.homeCategory = (el && el.getAttribute("data-category")) || "all"; render(); }
     else if (action === "dismiss-notice") { state.notice = null; render(); }
     else if (action === "reload-control") location.reload();
     else if (action === "hero-command") handleCommand($("crHeroInput") && $("crHeroInput").value);

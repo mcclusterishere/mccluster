@@ -14,13 +14,20 @@
   const get = id => document.getElementById(id);
   let coreReady, panel, profile, installed = false, group = 'All', opening = 0, lastControlTap = null;
   // The six Control sections come from NAV (js/control-room/nav.js); Products are the product doors.
-  const groups = ['All', 'Home', 'Inbox', 'Sell', 'Create', 'Analytics', 'System', 'Products'];
-  const OS_ORDER = ['play', 'inbox', 'home', 'here', 'analytics', 'world', 'games', 'marketplace', 'ai', 'orders', 'module-controls'];
+  const groups = ['All', 'Home', 'Music & Studio', 'Action Network', 'Screens & HQ', 'Inbox', 'Sell', 'Create', 'Analytics', 'System', 'Products'];
+  const OS_ORDER = [
+    'play', 'home', 'inbox', 'here', 'analytics', 'world', 'games', 'marketplace', 'ai',
+    'orders', 'bookings', 'payments', 'renewals', 'shop',
+    'direct-sales', 'music-catalog', 'lyrics-stems', 'artists', 'song-test',
+    'media-studio', 'library', 'social-publish', 'instagram', 'site-builder', 'clipping',
+    'crm', 'deals', 'clients', 'outreach', 'ai-reply',
+    'eup', 'missions', 'funding', 'code-build', 'system-health', 'module-controls'
+  ];
   const OS_SHORT = {
     'home': 'Home', 'play': 'Play', 'inbox': 'Inbox', 'here': 'M', 'analytics': 'Stats',
     'world': 'Globe', 'games': 'Games', 'marketplace': 'Market', 'ai': 'Ask AI',
     'orders': 'Orders', 'bookings': 'Bookings', 'payments': 'Pay', 'renewals': 'Renewals',
-    'shop': 'Shop Ops', 'direct-sales': 'Direct', 'music-catalog': 'Music',
+    'shop': 'Shop Ops', 'direct-sales': 'Direct', 'music-catalog': 'Catalog',
     'lyrics-stems': 'Stems', 'artists': 'Artists', 'song-test': 'Song Test',
     'media-studio': 'Studio', 'library': 'Library', 'social-publish': 'Publish',
     'instagram': 'IG', 'site-builder': 'Pages', 'clipping': 'Clipping',
@@ -117,11 +124,14 @@
       default: return `<svg ${s}><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
     }
   }
+  function musicHouseHref(path) {
+    return bar.navigation.house ? new URL(path, new URL(bar.navigation.house, location.href)).href : page(path);
+  }
   function osHref(mod) {
     if (!mod) return controlHref('#home:today');
     if (mod.module_key === 'here') return page('index.html');
     if (mod.module_key === 'world') return resolvedWorldHref();
-    if (mod.external_page === 'listen.html') return bar.navigation.house || page('listen.html');
+    if (mod.external_page === 'listen.html') return musicHouseHref('listen.html');
     if (mod.external_page) return page(mod.external_page);
     return controlHref(mod.route_hash || '#home:today');
   }
@@ -133,6 +143,8 @@
       return parentKey && unlockedSet.has(parentKey) ? parentKey : null;
     };
     const p = location.pathname.toLowerCase();
+    if (/\/creator\.html$/.test(p)) return 'creator-studio';
+    if (/\/table-read\.html$/.test(p)) return 'table-read';
     if (/\/(?:listen|album|track)\.html$|\/tracks\//.test(p)) return unlockedSet.has('play') ? 'play' : null;
     if (/\/mnet\.html$/.test(p)) return unlockedSet.has('world') ? 'world' : null;
     if (/\/(?:game-hub|prim3.*|city-arcade|fictional-city|equity-uprise-server-lab.*)\.html$/.test(p)) return unlockedSet.has('games') ? 'games' : null;
@@ -220,8 +232,52 @@
     const C = window.CR.workspaceCore;
     let list = C.routes.map(route => ({
       href: controlHref(route.hash), hash: route.hash,
-      label: route.label, group: route.group, context: route.group
+      label: route.label,
+      group: route.hash.startsWith('#sell:music:') || route.hash === '#create:song-test' ? 'Music & Studio' : route.group,
+      context: route.hash.startsWith('#sell:music:') || route.hash === '#create:song-test' ? 'Music & Studio' : route.group
     })).concat([
+      {label:'Listen Engine', group:'Music & Studio', href:musicHouseHref('listen.html'), context:'Streaming player · Albums · All tracks', osKey:'play'},
+      {label:'Creator Studio', group:'Music & Studio', href:page('creator.html'), context:'DAW · Releases · Albums · Stems · Licensing', osKey:'play'},
+      {label:'Table Read', group:'Music & Studio', href:page('table-read.html'), context:'Phone-facing script teleprompter · Multi-cam takes', osKey:'play'},
+      {label:'I AM HERE (Album)', group:'Music & Studio', href:musicHouseHref('album.html'), context:'6-track player deck · Lock-screen controls', osKey:'play'},
+      {label:'Music Videos', group:'Music & Studio', href:page('music-videos.html'), context:'Vertical swipe lyric-video feed', osKey:'play'},
+      {label:'Registered Catalogue', group:'Music & Studio', href:page('catalogue.html'), context:'Public ISRC discography & sync', osKey:'play'},
+      {label:'Website Studio', group:'Create', href:page('mccluster-creator-studio.html'), context:'Creator landing & portfolio studio', osKey:'media-studio'},
+      {label:'Front Studio', group:'Create', href:page('front-studio.html'), context:'Front-page layout & showcase studio', osKey:'site-builder'},
+      {label:'Films & Reels', group:'Create', href:page('films.html'), context:'Directed films & video releases', osKey:'media-studio'},
+      {label:'Photography & Shots', group:'Create', href:page('shots.html'), context:'Editorial photography showcase', osKey:'media-studio'},
+      {label:'Sites & Domains', group:'Create', href:page('sites.html'), context:'Hosted sites directory', osKey:'site-builder'},
+      {label:'Prints Shop', group:'Sell', href:page('prints.html'), context:'Fine art prints & drops', osKey:'shop'},
+      {label:'Closet Commissions', group:'Sell', href:page('closet/commission.html'), context:'Custom garment commissions', osKey:'shop'},
+      {label:'HQ Tour & Stations', group:'Screens & HQ', href:page('hq/index.html'), context:'Equity Uprise HQ · Floor 1–6 & repair lab', osKey:'here'},
+      {label:'HQ Floor 4 Stations', group:'Screens & HQ', href:page('hq/station.html'), context:'Floor 4 DAW & diagnostic stations', osKey:'here'},
+      {label:'Screen · Building', group:'Screens & HQ', href:page('screens/building.html'), context:'HQ building live wall display', osKey:'system-health'},
+      {label:'Screen · NOC', group:'Screens & HQ', href:page('screens/noc.html'), context:'Network operations display monitor', osKey:'system-health'},
+      {label:'Screen · Studio', group:'Screens & HQ', href:page('screens/studio.html'), context:'Production suite display', osKey:'media-studio'},
+      {label:'Screen · VMS', group:'Screens & HQ', href:page('screens/vms.html'), context:'Virtual compute wall display', osKey:'system-health'},
+      {label:'Screen · Evidence', group:'Screens & HQ', href:page('screens/evidence.html'), context:'Verification stream monitor', osKey:'system-health'},
+      {label:'Screen · Kiosk', group:'Screens & HQ', href:page('screens/kiosk.html'), context:'Lobby interactive check-in kiosk', osKey:'here'},
+      {label:'Role · Artist', group:'Action Network', href:page('action-network-artist.html'), context:'Recording artist creator workspace', osKey:'artists'},
+      {label:'Role · Audio Engineer', group:'Action Network', href:page('action-network-audio-engineer.html'), context:'Mixing, stems & engineering desk', osKey:'lyrics-stems'},
+      {label:'Role · Producer', group:'Action Network', href:page('action-network-producer.html'), context:'Beats & arrangement production desk', osKey:'artists'},
+      {label:'Role · Videographer', group:'Action Network', href:page('action-network-videographer.html'), context:'Camera shoots & film production', osKey:'media-studio'},
+      {label:'Role · Video Editor', group:'Action Network', href:page('action-network-video-editor.html'), context:'Reels, cuts & motion editing', osKey:'media-studio'},
+      {label:'Role · Clippers', group:'Action Network', href:page('action-network-clippers.html'), context:'Paid short-form clipping campaigns', osKey:'clipping'},
+      {label:'Role · Influencers', group:'Action Network', href:page('action-network-influencers.html'), context:'Creator distribution & talent network', osKey:'social-publish'},
+      {label:'Action Cohorts', group:'Action Network', href:page('action-network-cohorts.html'), context:'Creator cohorts & onboarding', osKey:'missions'},
+      {label:'Hire & Agency', group:'Products', href:page('hire.html'), context:'Brand films, web builds & campaign strategy', osKey:'here'},
+      {label:'City Arcade', group:'Products', href:page('city-arcade.html'), context:'Interactive spatial arcade', osKey:'games'},
+      {label:'Fictional City', group:'Products', href:page('fictional-city.html'), context:'Bridgeport & spatial city explorer', osKey:'games'},
+      {label:'PRIM3 City Tactics', group:'Products', href:page('prim3-city-tactics.html'), context:'Turn-based hex tactical simulator', osKey:'games'},
+      {label:'PRIM3 Level Builder', group:'Products', href:page('prim3-level-builder/index.html'), context:'3D tactical level authoring tool', osKey:'games'},
+      {label:'Server Lab 3D', group:'Products', href:page('equity-uprise-server-lab-3d.html'), context:'3D facility & server rack walkthrough', osKey:'games'},
+      {label:'Shiloh · Live Portal', group:'Products', href:page('demos/shiloh/index.html'), context:'Client live streaming & broadcast hub', osKey:'site-builder'},
+      {label:'World News Desk', group:'Products', href:page('world-news.html'), context:'Global news verification desk', osKey:'world'},
+      {label:'Weather & Climate Desk', group:'Products', href:page('weather-desk.html'), context:'Regional climate intelligence desk', osKey:'world'},
+      {label:'Docket 516 / League', group:'Products', href:page('docket-516.html'), context:'EJ League filings & action audio', osKey:'eup'},
+      {label:'Whip · Rentals', group:'Products', href:page('whip/rentals/index.html'), context:'Fleet rentals storefront', osKey:'here'},
+      {label:'Whip · Rider App', group:'Products', href:page('whip/rider/index.html'), context:'Rider booking app', osKey:'here'},
+      {label:'Whip · Driver App', group:'Products', href:page('whip/driver/index.html'), context:'Driver intake & dispatch', osKey:'here'},
       {label:'World', group:'Products', href:resolvedWorldHref(), context:'Equity Uprise', osKey:'world'},
       {label:'Policy', group:'Products', href:resolvedWorldHref() + (resolvedWorldHref().includes('?') ? '&' : '?') + 'policy=1', context:'Owner preview · Go Live · Globe · Feed', osKey:'missions'},
       {label:'Your desk', group:'Inbox', href:new URL('mnet.html?view=feed&desk', root).href, context:'Personal work', osKey:'inbox'},
@@ -340,7 +396,7 @@
       const link = event.target.closest('a[href]');
       if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       event.preventDefault();
-      if (!bar.admin()) {closePanel(); return;}
+      if (!bar.admin() && !osActive()) {closePanel(); return;}
       const destination = link.href; closePanel(); go(destination);
       if (/\/control\.html$/.test(location.pathname)) requestAnimationFrame(() => {
         const main = get('crMain'); if (main) {main.tabIndex = -1; main.focus({preventScroll:true});}
@@ -376,9 +432,14 @@
     haptic(10);
     openPanel();
   }
-  async function openPanel() {
-    if (panel?.matches(':popover-open')) {closePanel(true); return;}
-    const attempt = ++opening, button = get('mccControlToggle');
+  async function openPanel(initialGroup = 'All', focusEl = null) {
+    if (panel?.matches(':popover-open')) {
+      if (initialGroup !== 'All' && group !== initialGroup) {
+        group = initialGroup; get('mccDestinationSearch').value = ''; render(); return;
+      }
+      closePanel(true); return;
+    }
+    const attempt = ++opening, button = focusEl || get('mccControlToggle');
     if (!button) return;
     const allowed = osActive() && !bar.admin() ? true : await (async () => {
       button.setAttribute('aria-busy', 'true');
@@ -387,7 +448,7 @@
       return ok;
     })();
     if (attempt !== opening || (!allowed && !osActive()) || (!bar.admin() && !osActive())) return;
-    createPanel(); group = 'All'; get('mccDestinationSearch').value = ''; render();
+    createPanel(); group = initialGroup || 'All'; get('mccDestinationSearch').value = ''; render();
     // Keep the phone keyboard closed until the person chooses to search.
     panel.showPopover(); get('mccDestinationsClose').focus({preventScroll:true});
   }
@@ -454,6 +515,29 @@
       window.addEventListener('mcc:installed-dock',resized);
     }
   }
+  function bindPlayHold(a) {
+    let holdTimer = null, holdTriggered = false;
+    a.addEventListener('pointerdown', e => {
+      if (e.button && e.button !== 0) return;
+      holdTriggered = false;
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => { holdTriggered = true; haptic(10); openPanel('Music & Studio', a); }, 420);
+    });
+    ['pointerup', 'pointercancel', 'pointermove'].forEach(ev => a.addEventListener(ev, () => clearTimeout(holdTimer)));
+    a.addEventListener('click', e => { if (holdTriggered) { e.preventDefault(); e.stopPropagation(); holdTriggered = false; } }, true);
+    a.addEventListener('contextmenu', e => { e.preventDefault(); openPanel('Music & Studio', a); });
+  }
+  function makeShortcutLink(id, label, iconKey, href, desc, category) {
+    const a = document.createElement('a');
+    a.className = 'appbar__tab appbar__tab--os appbar__tab--shortcut';
+    a.href = href;
+    a.dataset.appnav = 'os-' + id;
+    a.dataset.osShortcut = id;
+    a.dataset.osCat = category;
+    a.setAttribute('aria-label', `${label}: ${desc}`);
+    a.innerHTML = osIconSvg(iconKey) + `<span>${label}</span>`;
+    return a;
+  }
   function syncOsDock() {
     const os = osState();
     if (!osActive() || !dock) { dock?.classList.remove('appbar--os'); delete document.body.dataset.osDock; return false; }
@@ -472,10 +556,15 @@
     if (dock.dataset.osDockSig !== sig || !dock.querySelector('[data-os-module]')) {
       dock.dataset.osDockSig = sig;
       strip.replaceChildren();
-      unlocked.forEach(mod => {
+      let prevCat = '';
+      let studioAdded = false;
+      unlocked.forEach((mod, idx) => {
         const key = mod.module_key;
         const appnav = OS_LEGACY_APPNAV[key] || ('os-' + key);
         const label = OS_SHORT[key] || mod.title || key;
+        const cat = mod.category || 'core';
+        const isCatStart = idx > 8 && prevCat && cat !== prevCat;
+        prevCat = cat;
         if (key === 'home') {
           const button = document.createElement('button');
           button.className = 'appbar__tab appbar__tab--os';
@@ -483,7 +572,8 @@
           button.id = 'mccControlToggle';
           button.dataset.appnav = appnav;
           button.dataset.osModule = key;
-          button.setAttribute('aria-label', 'Home: tap for sections, tap twice for Today');
+          button.dataset.osCat = cat;
+          button.setAttribute('aria-label', 'Home: tap for categorized apps, tap twice for Today');
           button.setAttribute('aria-expanded', 'false');
           button.setAttribute('aria-controls', 'mccDestinations');
           button.setAttribute('aria-haspopup', 'dialog');
@@ -496,21 +586,31 @@
         a.href = osHref(mod);
         a.dataset.appnav = appnav;
         a.dataset.osModule = key;
+        a.dataset.osCat = cat;
+        if (isCatStart) a.dataset.osCatStart = '1';
         if (key === 'here') {
           a.className = 'appbar__tab appbar__tab--mid appbar__tab--os';
           a.setAttribute('aria-label', 'McCluster home door');
           a.innerHTML = `<img class="appbar__m" src="${root}assets/img/m-mark.png" alt=""><span class="appbar__sr">McCluster</span>`;
         } else if (key === 'play') {
-          a.className = 'appbar__tab appbar__tab--icon appbar__tab--os';
+          a.className = 'appbar__tab appbar__tab--os';
           a.id = 'appbarNP';
-          a.setAttribute('aria-label', 'Play: the player');
-          a.innerHTML = osIconSvg('play') + '<span class="appbar__sr">Play</span>';
+          a.setAttribute('aria-label', 'Play music: Listen, Creator Studio and Music Suite (hold or right-click for menu)');
+          a.innerHTML = osIconSvg('play') + '<span>Play</span>';
+          bindPlayHold(a);
         } else {
           a.className = 'appbar__tab appbar__tab--os' + (key === 'world' ? ' appbar__world' : '');
           a.setAttribute('aria-label', `${mod.title}${mod.tagline ? ': ' + mod.tagline : ''}`);
           a.innerHTML = osIconSvg(mod.icon_key) + `<span>${label}</span>`;
         }
         strip.append(a);
+        if (!studioAdded && (key === 'ai' || (idx === unlocked.length - 1 && unlocked.some(m => m.module_key === 'play')))) {
+          studioAdded = true;
+          const creatorLink = makeShortcutLink('creator-studio', 'Creator', 'note', page('creator.html'), 'Creator Studio DAW, releases & stems', 'music');
+          creatorLink.dataset.osCatStart = '1';
+          const readLink = makeShortcutLink('table-read', 'Read', 'frame', page('table-read.html'), 'Table Read phone script reader & takes', 'music');
+          strip.append(creatorLink, readLink);
+        }
       });
     }
     ensureDockObservers();
@@ -573,6 +673,11 @@
       const os = osState();
       const dockKeys = new Set([...dock.querySelectorAll('[data-os-module]')].map(link => link.dataset.osModule));
       const activeKey = resolveActiveOsKey(os.unlocked, dockKeys);
+      dock.querySelectorAll('[data-os-shortcut]').forEach(link => {
+        const on = link.dataset.osShortcut === activeKey;
+        link.classList.toggle('is-here', on);
+        if (on) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+      });
       dock.querySelectorAll('[data-os-module]').forEach(link => {
         const modKey = link.dataset.osModule;
         const on = modKey === activeKey;

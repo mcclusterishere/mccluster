@@ -182,10 +182,26 @@
     var rows=M.lanes.rows.filter(function(l){var f=M.lanes.filter;if(f==="all")return true;if(f==="locked")return!l.unlocked;if(f==="ready")return l.unlocked&&!l.onboarded;return l.lane===f;}).sort(function(a,b){return(a.priority||99)-(b.priority||99);}),h=M.lanes.house||{};
     return'<section class="cro-card"><h2>House facts</h2><div class="cro-form cro-form--2"><label>Published bylines<input id="cromBylines" type="number" min="0" value="'+e(h.bylines||0)+'"></label><label>Portfolio URL<input id="cromPortfolio" value="'+e(h.portfolio_url||"")+'"></label><label>PLUS ID<input id="cromPlus" value="'+e(h.plus_id||"")+'"></label><label>Copyright filed<select id="cromCopyright"><option value="false"'+(h.copyright_filed?"":" selected")+'>Not yet</option><option value="true"'+(h.copyright_filed?" selected":"")+'>Filed</option></select></label></div><div class="cro-actions" style="margin-top:8px"><button class="cr-btn cr-btn--primary" type="button" data-crom-savehouse>Save house facts</button></div></section><div class="cro-chips">'+["all","ready","locked","editorial","microstock","premium","aggregator"].map(function(f){return'<button class="cro-chip'+(M.lanes.filter===f?" is-on":"")+'" type="button" data-crom-filter="'+f+'">'+e(f)+'</button>';}).join("")+'</div><div class="cro-list">'+(rows.length?rows.map(laneCard).join(""):note("No lanes match this filter."))+'</div>';
   }
+  function pageHrefFor(p, useHouse){
+    var nav=window.MCC_BAR&&window.MCC_BAR.navigation;
+    if(useHouse&&nav&&nav.house){try{return new URL(p,new URL(nav.house,location.href)).href;}catch(_){}}
+    if(nav&&nav.page){try{return nav.page(p);}catch(_){}}
+    return p;
+  }
+  function studioStrip(){
+    return'<div class="cro-suite-strip" aria-label="Music and Creator workspaces">'+
+      '<a class="cro-pill-tab" href="'+e(pageHrefFor("listen.html",true))+'">Listen Engine</a>'+
+      '<a class="cro-pill-tab" href="'+e(pageHrefFor("creator.html",false))+'">Creator Studio DAW</a>'+
+      '<a class="cro-pill-tab" href="'+e(pageHrefFor("table-read.html",false))+'">Table Read</a>'+
+      '<a class="cro-pill-tab" href="'+e(pageHrefFor("album.html",true))+'">I AM HERE Deck</a>'+
+      '<a class="cro-pill-tab" href="'+e(pageHrefFor("music-videos.html",false))+'">Music Videos</a>'+
+      '<a class="cro-pill-tab" href="'+e(pageHrefFor("catalogue.html",false))+'">Public Catalogue</a>'+
+    '</div>';
+  }
   function render(){
     reconcileAccount();
     if(!M.loaded&&!M.loading)load();
-    return'<div class="cro"><div class="cro-tabs">'+[["review","Review"],["direct","Direct sales"],["lyrics","Lyrics"],["stems","Stems"],["catalog","Catalog"],["distribution","Distribution"]].map(function(t){return'<button class="cro-tab'+(M.section===t[0]?" is-on":"")+'" type="button" data-crom-section="'+t[0]+'">'+t[1]+'</button>';}).join("")+'</div>'+(M.loading&&!M.loaded?note("Loading music operations…"):M.error?note("Some music sources failed: "+(M.error.message||M.error),true):"")+(M.section==="stems"?(window.CR.stemsPanel?window.CR.stemsPanel.render():note("Stems did not load.",true)):M.section==="lyrics"?(window.CR.lyricsReview?window.CR.lyricsReview.render():note("Lyrics review did not load.",true)):M.section==="direct"?(window.CR.musicDirect?window.CR.musicDirect.render():note("Direct sales did not load.",true)):M.section==="catalog"?catalog():M.section==="distribution"?distribution():review())+'</div>';
+    return'<div class="cro">'+studioStrip()+'<div class="cro-tabs">'+[["review","Review"],["direct","Direct sales"],["lyrics","Lyrics"],["stems","Stems"],["catalog","Catalog"],["distribution","Distribution"]].map(function(t){return'<button class="cro-tab'+(M.section===t[0]?" is-on":"")+'" type="button" data-crom-section="'+t[0]+'">'+t[1]+'</button>';}).join("")+'</div>'+(M.loading&&!M.loaded?note("Loading music operations…"):M.error?note("Some music sources failed: "+(M.error.message||M.error),true):"")+(M.section==="stems"?(window.CR.stemsPanel?window.CR.stemsPanel.render():note("Stems did not load.",true)):M.section==="lyrics"?(window.CR.lyricsReview?window.CR.lyricsReview.render():note("Lyrics review did not load.",true)):M.section==="direct"?(window.CR.musicDirect?window.CR.musicDirect.render():note("Direct sales did not load.",true)):M.section==="catalog"?catalog():M.section==="distribution"?distribution():review())+'</div>';
   }
   function reloadSection(){return load();}
   function bind(root){

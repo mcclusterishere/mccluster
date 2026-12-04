@@ -279,3 +279,13 @@ html body[data-os-dock="ready"] .appbar.appbar--os .appbar__tab[aria-current="pa
   }
   html body[data-os-dock="ready"] .appbar.appbar--os .appbar__tab{flex:0 0 74px}
 }
+html body[data-os-dock="ready"] .appbar.appbar--os .appbar__tab[data-os-cat-start="1"]{margin-left:6px}
+html body[data-os-dock="ready"] .appbar.appbar--os .appbar__tab[data-os-cat-start="1"]::before{
+  content:"";
+  position:absolute;
+  left:-4px;
+  top:14px;
+  bottom:14px;
+  width:1px;
+  background:rgba(255,255,255,.14);
+}
