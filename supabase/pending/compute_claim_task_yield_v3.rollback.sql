@@ -22,11 +22,12 @@ declare expected record;actual record;function_oid oid;present_count integer:=0;
 begin
   if to_regprocedure('public.compute_owner_workspace_status()') is not null
     or to_regprocedure('public.compute_claim_task_v4(text,text[],text[],integer)') is not null
+    or to_regprocedure('public.compute_claim_task_v4(text,text[],text[],integer,integer)') is not null
     or to_regclass('public.ops_compute_pairs') is not null
     or to_regclass('public.ops_compute_pair_reservations') is not null
     or exists(select 1 from pg_attribute where attrelid='public.ops_compute_nodes'::regclass
       and attname in('pair_cleanup_required','pair_cleanup_details') and not attisdropped) then
-    raise exception using errcode='55000',message='COMPUTE_WORKSPACE_YIELD_CONFLICT: workspace and legacy yield schedulers cannot overwrite each other';
+    raise exception using errcode='55000',message='COMPUTE_WORKSPACE_YIELD_CONFLICT: unified workspace scheduler cannot be overwritten by standalone yield rollback';
   end if;
   if exists(select 1 from pg_proc where oid=to_regprocedure('public.compute_claim_task(text,text[],text[],integer)') and encode(sha256(convert_to(prosrc,'UTF8')),'hex')='f58ca22a92c5950fe79adb88e1b0f64d0a815f2e42a90c88aea8ae251df8dc15') then
   for expected in select * from (values

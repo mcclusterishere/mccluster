@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 841,
+  "candidate_count": 849,
   "capability_source_count": 107,
-  "support_only_count": 734,
-  "checks_total": 3259,
-  "checks_passed": 3259,
+  "support_only_count": 742,
+  "checks_total": 3291,
+  "checks_passed": 3291,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -85,6 +85,7 @@
     "core/data/fictional-city/places.v1.json",
     "core/ontology/graph-v2.json",
     "core/production-executor.prime.example.json",
+    "core/test/helpers/owner-workspace-db.mjs",
     "core/test/helpers/production-fixtures.mjs",
     "core/test/production-blend-render.test.mjs",
     "create.html",
@@ -495,6 +496,7 @@
     "scripts/export-equity-environment.mjs",
     "scripts/funding/validate-register-db.mjs",
     "scripts/kb-build.mjs",
+    "scripts/owner-workspace-native-check.mjs",
     "scripts/prim3/blind-the-floor-sim.mjs",
     "scripts/prim3/build-equity-uprise-package.mjs",
     "scripts/prim3/check-tactics-layout.mjs",
@@ -701,6 +703,12 @@
     "supabase/pending/20261129180000_creator_studio_daw_v1.sql",
     "supabase/pending/PROMOTION-ORDER.md",
     "supabase/pending/README.md",
+    "supabase/pending/compute_claim_task_yield_v3.rollback.sql",
+    "supabase/pending/compute_claim_task_yield_v3.sql",
+    "supabase/pending/compute_owner_enrollment_v1.rollback.sql",
+    "supabase/pending/compute_owner_enrollment_v1.sql",
+    "supabase/pending/compute_owner_workspace_v1.rollback.sql",
+    "supabase/pending/compute_owner_workspace_v1.sql",
     "supabase/pending/eup_module_policy_v1.provenance.json",
     "supabase/pending/live_missions_v1.sql",
     "supabase/pending/mission_admin_approval_v1.sql",
@@ -855,7 +863,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "841 entries"
+      "detail": "849 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -2294,6 +2302,26 @@
     },
     {
       "name": "core/production-executor.prime.example.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/helpers/owner-workspace-db.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/helpers/owner-workspace-db.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "core/test/helpers/owner-workspace-db.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "core/test/helpers/owner-workspace-db.mjs support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -10263,6 +10291,26 @@
       "detail": "support-only sources must not also claim capability ownership"
     },
     {
+      "name": "scripts/owner-workspace-native-check.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/owner-workspace-native-check.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/owner-workspace-native-check.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/owner-workspace-native-check.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "scripts/prim3/blind-the-floor-sim.mjs capability ids known",
       "passed": true,
       "detail": ""
@@ -14279,6 +14327,126 @@
     },
     {
       "name": "supabase/pending/README.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_claim_task_yield_v3.rollback.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_claim_task_yield_v3.rollback.sql classified",
+      "passed": true,
+      "detail": "classification='migration_recovery_support'"
+    },
+    {
+      "name": "supabase/pending/compute_claim_task_yield_v3.rollback.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/compute_claim_task_yield_v3.rollback.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_claim_task_yield_v3.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_claim_task_yield_v3.sql classified",
+      "passed": true,
+      "detail": "classification='migration_support'"
+    },
+    {
+      "name": "supabase/pending/compute_claim_task_yield_v3.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/compute_claim_task_yield_v3.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_owner_enrollment_v1.rollback.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_owner_enrollment_v1.rollback.sql classified",
+      "passed": true,
+      "detail": "classification='migration_recovery_support'"
+    },
+    {
+      "name": "supabase/pending/compute_owner_enrollment_v1.rollback.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/compute_owner_enrollment_v1.rollback.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_owner_enrollment_v1.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_owner_enrollment_v1.sql classified",
+      "passed": true,
+      "detail": "classification='migration_support'"
+    },
+    {
+      "name": "supabase/pending/compute_owner_enrollment_v1.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/compute_owner_enrollment_v1.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_owner_workspace_v1.rollback.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_owner_workspace_v1.rollback.sql classified",
+      "passed": true,
+      "detail": "classification='migration_recovery_support'"
+    },
+    {
+      "name": "supabase/pending/compute_owner_workspace_v1.rollback.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/compute_owner_workspace_v1.rollback.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_owner_workspace_v1.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_owner_workspace_v1.sql classified",
+      "passed": true,
+      "detail": "classification='migration_support'"
+    },
+    {
+      "name": "supabase/pending/compute_owner_workspace_v1.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/compute_owner_workspace_v1.sql support rationale present",
       "passed": true,
       "detail": ""
     },

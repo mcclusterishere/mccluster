@@ -23,9 +23,6 @@ begin
   if to_regclass('public.ops_compute_enrollments') is null or to_regprocedure('public.compute_enroll_once(text,jsonb)') is null then
     raise exception using errcode='55000',message='WORKSPACE_ENROLLMENT_REQUIRED: apply reviewed enrollment first';
   end if;
-  if to_regprocedure('public.compute_claim_task(text,text[],text[],integer,integer)') is not null then
-    raise exception using errcode='55000',message='COMPUTE_WORKSPACE_YIELD_CONFLICT: roll back the reviewed yield proposal before workspace';
-  end if;
   for expected in select * from (values
       ('compute_enroll_once','compute_enroll_once(text,jsonb)','97918135eb8ec6a39d432bd52b6fe5e06649a8c808671c1528ecb6bf3abe0e24','plpgsql',false,'public, extensions, pg_temp',array['p_credential_hash','p_node']::text[],0,'','jsonb')
     ) as signatures(name,signature,body_sha,language_name,is_definer,search_path,arg_names,default_count,default_sql,return_type) loop
@@ -58,7 +55,7 @@ begin
       ('compute_ack_pair_cleanup','compute_ack_pair_cleanup(text,uuid,jsonb)','88d1d01b7a3bb6e00c9872655adeb276dba8ba904a9f01d1b17a3fd6d2320fa8','plpgsql',false,'public, pg_temp',array['p_node_id','p_reservation_id','p_receipt']::text[],0,'','jsonb'),
       ('compute_reconcile_expired_pairs','compute_reconcile_expired_pairs(uuid)','5d4752fa02bd75782c0f6397c612841da1938e2a2864d6abe48bf676f45ccdb4','plpgsql',false,'public, pg_temp',array['p_org_id']::text[],0,'','jsonb'),
       ('compute_enqueue_pair_task','compute_enqueue_pair_task(uuid,uuid,jsonb,text)','aaf1369e65602e4bda79a7bfce33f484c233fe0b7ef9d151382a5c00377eff63','plpgsql',false,'public, extensions, pg_temp',array['p_org_id','p_reservation_id','p_task','p_idempotency_key']::text[],0,'','jsonb'),
-      ('compute_claim_task_v4','compute_claim_task_v4(text,text[],text[],integer)','2957a4663c8be57f69fa4ebbc27e84c5095718da70df9ee3361770472fc196b9','plpgsql',false,'public, extensions, pg_temp',array['p_node_id','p_capabilities','p_implementations','p_lease_seconds']::text[],1,'120','jsonb'),
+      ('compute_claim_task_v4','compute_claim_task_v4(text,text[],text[],integer,integer)','38293570bb07eba99bb68bd902778a9e9c5af9d0403b244c4a9cc7c66259ea8e','plpgsql',false,'public, extensions, pg_temp',array['p_node_id','p_capabilities','p_implementations','p_lease_seconds','p_yield_seconds']::text[],2,'120, 0','jsonb'),
       ('ops_ai_submit_workspace_turn','ops_ai_submit_workspace_turn(uuid,uuid,uuid,uuid,text,jsonb)','892fc62123ef11f966dd682773ec7fc58bfd32214e3288094db10ca1b89d8de3','plpgsql',false,'public, pg_temp',array['p_org_id','p_thread_id','p_user_message_id','p_assistant_message_id','p_content','p_metadata']::text[],0,'','jsonb'),
       ('ops_ai_enqueue_workspace_task','ops_ai_enqueue_workspace_task(uuid,uuid,text,integer,jsonb,text)','1fb86d6c361e28b02df099b54397d570dae3c13626c536a3943d8699cd094f2e','plpgsql',false,'public, extensions, pg_temp',array['p_org_id','p_turn_id','p_job_lease','p_job_attempt','p_task','p_idempotency_key']::text[],0,'','jsonb'),
       ('ops_ai_checkpoint_workspace_turn','ops_ai_checkpoint_workspace_turn(uuid,uuid,text,integer,jsonb)','8c0b184b93772da3178bf42b48114647caca185e62ba388e429c597d82640394','plpgsql',false,'public, pg_temp',array['p_org_id','p_turn_id','p_job_lease','p_job_attempt','p_metadata']::text[],0,'','boolean'),
@@ -112,9 +109,35 @@ begin
   end loop;
     legacy_matched := legacy_matched + 1;
   end if;
-  if exists(select 1 from pg_proc where oid=to_regprocedure('public.compute_claim_task(text,text[],text[],integer)') and encode(sha256(convert_to(prosrc,'UTF8')),'hex')='16f2a71a0699c2bd0177de78f40253bd4f355e79e5e5fd873073640bccd39b5a') then
+  if exists(select 1 from pg_proc where oid=to_regprocedure('public.compute_claim_task(text,text[],text[],integer,integer)') and encode(sha256(convert_to(prosrc,'UTF8')),'hex')='77c49d0d2fabe6f9b6e47e21bdfdd6136e2e527642edde9a0a7cc07b0b4d646a') then
   for expected in select * from (values
-      ('compute_claim_task','compute_claim_task(text,text[],text[],integer)','16f2a71a0699c2bd0177de78f40253bd4f355e79e5e5fd873073640bccd39b5a','sql',false,'public, extensions, pg_temp',array['p_node_id','p_capabilities','p_implementations','p_lease_seconds']::text[],1,'120','jsonb')
+      ('compute_claim_task','compute_claim_task(text,text[],text[],integer,integer)','77c49d0d2fabe6f9b6e47e21bdfdd6136e2e527642edde9a0a7cc07b0b4d646a','plpgsql',true,'public, extensions, pg_temp',array['p_node_id','p_capabilities','p_implementations','p_lease_seconds','p_yield_seconds']::text[],2,'120, 0','jsonb')
+    ) as signatures(name,signature,body_sha,language_name,is_definer,search_path,arg_names,default_count,default_sql,return_type) loop
+    function_oid := to_regprocedure('public.'||expected.signature);
+    if (select count(*) from pg_proc where pronamespace='public'::regnamespace and proname=expected.name) > 1 then
+      raise exception using errcode='55000',message='COMPUTE_BASELINE_CHANGED: unexpected overload '||expected.name;
+    end if;
+    if function_oid is null then raise exception using errcode='55000',message='COMPUTE_BASELINE_CHANGED: missing reviewed function '||expected.signature; end if;
+    select p.*,l.lanname into actual from pg_proc p join pg_language l on l.oid=p.prolang where p.oid=function_oid;
+    if encode(sha256(convert_to(actual.prosrc,'UTF8')),'hex') <> expected.body_sha
+      or actual.lanname <> expected.language_name or actual.prosecdef is distinct from expected.is_definer
+      or actual.proconfig is distinct from array['search_path='||expected.search_path]
+      or coalesce(actual.proargnames,'{}'::text[]) is distinct from expected.arg_names
+      or actual.pronargdefaults <> expected.default_count
+      or coalesce(pg_get_expr(actual.proargdefaults,0),'') <> expected.default_sql
+      or actual.prorettype <> expected.return_type::regtype or actual.proretset
+      or actual.prokind <> 'f' or actual.proisstrict or actual.proleakproof
+      or actual.provolatile <> 'v' or actual.proparallel <> 'u'
+      or pg_get_userbyid(actual.proowner) <> 'postgres' then
+      raise exception using errcode='55000',message='COMPUTE_BASELINE_CHANGED: reviewed function changed '||expected.signature;
+    end if;
+    present_count := present_count + 1;
+  end loop;
+    legacy_matched := legacy_matched + 1;
+  end if;
+  if exists(select 1 from pg_proc where oid=to_regprocedure('public.compute_claim_task(text,text[],text[],integer,integer)') and encode(sha256(convert_to(prosrc,'UTF8')),'hex')='8b641b27c3f217982e6fe0a72139e00efbbdda9877ca83a13b97319c5f556ef4') then
+  for expected in select * from (values
+      ('compute_claim_task','compute_claim_task(text,text[],text[],integer,integer)','8b641b27c3f217982e6fe0a72139e00efbbdda9877ca83a13b97319c5f556ef4','sql',false,'public, extensions, pg_temp',array['p_node_id','p_capabilities','p_implementations','p_lease_seconds','p_yield_seconds']::text[],2,'120, 0','jsonb')
     ) as signatures(name,signature,body_sha,language_name,is_definer,search_path,arg_names,default_count,default_sql,return_type) loop
     function_oid := to_regprocedure('public.'||expected.signature);
     if (select count(*) from pg_proc where pronamespace='public'::regnamespace and proname=expected.name) > 1 then
@@ -143,13 +166,16 @@ begin
   if new_count=0 then
     if to_regclass('public.ops_compute_pairs') is not null or to_regclass('public.ops_compute_pair_reservations') is not null
       or exists(select 1 from pg_attribute where attrelid='public.ops_compute_nodes'::regclass and attname in('pair_cleanup_required','pair_cleanup_details') and not attisdropped)
-      or not exists(select 1 from pg_proc where oid='public.compute_claim_task(text,text[],text[],integer)'::regprocedure and encode(sha256(convert_to(prosrc,'UTF8')),'hex')='f58ca22a92c5950fe79adb88e1b0f64d0a815f2e42a90c88aea8ae251df8dc15') then
+      or not (
+        exists(select 1 from pg_proc where oid=to_regprocedure('public.compute_claim_task(text,text[],text[],integer)') and encode(sha256(convert_to(prosrc,'UTF8')),'hex')='f58ca22a92c5950fe79adb88e1b0f64d0a815f2e42a90c88aea8ae251df8dc15')
+        or exists(select 1 from pg_proc where oid=to_regprocedure('public.compute_claim_task(text,text[],text[],integer,integer)') and encode(sha256(convert_to(prosrc,'UTF8')),'hex')='77c49d0d2fabe6f9b6e47e21bdfdd6136e2e527642edde9a0a7cc07b0b4d646a')
+      ) then
       raise exception using errcode='55000',message='COMPUTE_BASELINE_CHANGED: unexpected workspace objects before first application';
     end if;
   else
     if to_regclass('public.ops_compute_pairs') is null or to_regclass('public.ops_compute_pair_reservations') is null
       or (select count(*) from pg_attribute where attrelid='public.ops_compute_nodes'::regclass and attname in('pair_cleanup_required','pair_cleanup_details') and not attisdropped)<>2
-      or not exists(select 1 from pg_proc where oid='public.compute_claim_task(text,text[],text[],integer)'::regprocedure and encode(sha256(convert_to(prosrc,'UTF8')),'hex')='16f2a71a0699c2bd0177de78f40253bd4f355e79e5e5fd873073640bccd39b5a') then
+      or not exists(select 1 from pg_proc where oid=to_regprocedure('public.compute_claim_task(text,text[],text[],integer,integer)') and encode(sha256(convert_to(prosrc,'UTF8')),'hex')='8b641b27c3f217982e6fe0a72139e00efbbdda9877ca83a13b97319c5f556ef4') then
       raise exception using errcode='55000',message='COMPUTE_BASELINE_CHANGED: incomplete workspace or replaced claim wrapper';
     end if;
   end if;
@@ -364,7 +390,8 @@ create or replace function public.compute_claim_task_v4(
   p_node_id text,
   p_capabilities text[],
   p_implementations text[],
-  p_lease_seconds integer default 120
+  p_lease_seconds integer default 120,
+  p_yield_seconds integer default 0
 ) returns jsonb
 language plpgsql
 security invoker
@@ -380,6 +407,7 @@ declare
   v_token text;
   v_running integer;
   v_seconds integer := greatest(30, least(coalesce(p_lease_seconds, 120), 900));
+  v_yield integer := greatest(0, least(coalesce(p_yield_seconds, 0), 300));
 begin
   -- Serialize claims per node. This makes node-wide and per-implementation
   -- concurrency admission atomic even if more than one gateway replica asks
@@ -462,6 +490,7 @@ begin
      and t.run_after <= now()
      and t.attempts < t.max_attempts
      and t.capability = any(coalesce(p_capabilities, array[]::text[]))
+     and (v_yield = 0 or t.created_at <= now() - make_interval(secs => v_yield))
    order by t.priority desc, t.run_after asc, t.created_at asc
    for update of t skip locked
    limit 1;
@@ -505,6 +534,7 @@ begin
     'server_time', clock_timestamp(),
     'lease_token', v_token,
     'expires_at', now() + make_interval(secs => v_seconds),
+    'yield_seconds', v_yield,
     'task', jsonb_build_object(
       'id', v_task.id,
       'org_id', v_task.org_id,
@@ -512,24 +542,33 @@ begin
       'implementation', v_implementation,
       'input', v_task.input,
       'requirements', v_task.requirements,
+      'priority', v_task.priority,
       'metadata', v_task.metadata
     )
   );
 end;
 $$;
 
-revoke all on function public.compute_claim_task_v4(text,text[],text[],integer) from public, anon, authenticated;
-grant execute on function public.compute_claim_task_v4(text,text[],text[],integer) to service_role;
+drop function if exists public.compute_claim_task_v4(text,text[],text[],integer);
+revoke all on function public.compute_claim_task_v4(text,text[],text[],integer,integer) from public, anon, authenticated;
+grant execute on function public.compute_claim_task_v4(text,text[],text[],integer,integer) to service_role;
 
 
--- Preserve the old RPC signature, but enforce the SAME pins/reservations even
--- when an older gateway calls it. There is no permissive fallback path.
-create or replace function public.compute_claim_task(p_node_id text,p_capabilities text[],p_implementations text[],p_lease_seconds integer default 120)
+-- Preserve the legacy RPC name across 4- and 5-argument calls without overload
+-- ambiguity, enforcing BOTH owner pins/pair reservations and CPU-to-GPU yield.
+drop function if exists public.compute_claim_task(text,text[],text[],integer);
+create or replace function public.compute_claim_task(
+  p_node_id text,
+  p_capabilities text[],
+  p_implementations text[],
+  p_lease_seconds integer default 120,
+  p_yield_seconds integer default 0
+)
 returns jsonb language sql security invoker set search_path=public,extensions,pg_temp as $$
- select public.compute_claim_task_v4(p_node_id,p_capabilities,p_implementations,p_lease_seconds);
+ select public.compute_claim_task_v4(p_node_id,p_capabilities,p_implementations,p_lease_seconds,p_yield_seconds);
 $$;
-revoke all on function public.compute_claim_task(text,text[],text[],integer) from public,anon,authenticated;
-grant execute on function public.compute_claim_task(text,text[],text[],integer) to service_role;
+revoke all on function public.compute_claim_task(text,text[],text[],integer,integer) from public,anon,authenticated;
+grant execute on function public.compute_claim_task(text,text[],text[],integer,integer) to service_role;
 
 create or replace function public.ops_ai_submit_workspace_turn(p_org_id uuid,p_thread_id uuid,p_user_message_id uuid,p_assistant_message_id uuid,p_content text,p_metadata jsonb)
 returns jsonb language plpgsql security invoker set search_path=public,pg_temp as $$

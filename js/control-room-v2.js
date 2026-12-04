@@ -1935,13 +1935,13 @@
     var voiceCaps = aiVoiceCapabilities(), run = selectedAiRun(), problem = aiRouteProblem();
     var fastSelected = selectedAiRoute().mode === "prim2";
     var runningCount = Object.keys(state.aiRuns).filter(function (id) { return state.aiRuns[id].pending; }).length;
-    var workspaceHead = '<header class="cr-ai-workspace__head"><div><span class="cr-ai-eyebrow">Equity Upreneurs · owner workspace</span><h1>McCluster AI</h1></div><div class="cr-ai-workspace__state"><span class="cr-ai-state' + (ready ? ' cr-ai-state--connected' : '') + '">' + (ready ? 'Core connected' : 'Core unavailable') + '</span>' + (runningCount ? '<span>' + runningCount + ' active run' + (runningCount === 1 ? '' : 's') + '</span>' : '') + '</div></header>';
     var tabs = '<div class="cr-ai-localnav" aria-label="AI workspace views">' + [["chat", "Chat"], ["devices", "Devices"], ["runs", "Run history"]].map(function (item) {
       return '<button class="cr-ai-localnav__tab' + (state.aiPanel === item[0] ? ' is-on' : '') + '" type="button" data-action="ai-panel" data-panel="' + item[0] + '" aria-pressed="' + (state.aiPanel === item[0]) + '">' + item[1] + '</button>';
     }).join("") + '</div>';
+    var workspaceHead = '<header class="cr-ai-workspace__head"><div class="cr-ai-workspace__title"><h1>McCluster AI</h1><span class="cr-ai-state' + (ready ? ' cr-ai-state--connected' : '') + '">' + (ready ? 'Connected' : 'Core unavailable') + '</span>' + (runningCount ? '<span class="cr-ai-state cr-ai-state--running">' + runningCount + ' active</span>' : '') + '</div>' + tabs + '</header>';
     var banners = sourceBanner(state.sources.coreBridge, "Core bridge") + sourceBanner(state.sources.coreTools, "AI execution path") + sourceBanner(state.sources.aiThreads, "AI conversations");
-    if (state.aiPanel === "devices") return '<div class="cr-ai-workspace">' + workspaceHead + tabs + banners + renderAiDevices() + '</div>';
-    if (state.aiPanel === "runs") return '<div class="cr-ai-workspace">' + workspaceHead + tabs + banners + renderAiRuns() + '</div>';
+    if (state.aiPanel === "devices") return '<div class="cr-ai-workspace">' + workspaceHead + banners + renderAiDevices() + '</div>';
+    if (state.aiPanel === "runs") return '<div class="cr-ai-workspace">' + workspaceHead + banners + renderAiRuns() + '</div>';
 
     var threads = state.aiThreads.length ? state.aiThreads.map(function (thread) {
       var active = state.aiRuns[thread.id] && state.aiRuns[thread.id].pending;
@@ -2044,7 +2044,7 @@
       var readiness = aiBrowserReadiness(messages);
       browserSwitch = '<div class="cr-ai-browser-switch"><span class="cr-ai-browser-switch__text"><b>Use the browser</b><span>' + (state.aiAllowBrowser ? 'Enabled for this turn on an allowed device.' : 'Off for this turn.') + '</span><span class="cr-ai-browser-switch__ready" data-ai-browser-ready="' + ae(readiness.state) + '">' + ae(readiness.text) + '</span></span><button class="cr-switch' + (state.aiAllowBrowser ? ' is-on' : '') + '" type="button" role="switch" aria-checked="' + state.aiAllowBrowser + '" aria-label="Use the browser for this turn" data-action="ai-browser-toggle"' + (!ready || state.aiChatPending ? ' disabled' : '') + '></button></div>';
     } else browserSwitch = aiCapabilityLine('browser', support);
-    return '<div class="cr-ai-workspace">' + workspaceHead + tabs + banners + '<div class="cr-ai-chat"><details class="cr-ai-chat__sidebar" id="crAiHistory"' + (state.aiHistoryOpen ? ' open' : '') + '><summary>Conversations <span>' + state.aiThreads.length + '</span></summary><div class="cr-ai-chat__sidehead"><button class="cr-btn cr-btn--primary" type="button" data-action="ai-new-thread"' + (state.pending.aiThreadCreate ? ' disabled' : '') + '>+ New chat</button><label class="sr-only" for="crAiHistorySearch">Search loaded conversations</label><input id="crAiHistorySearch" class="cr-input" type="search" placeholder="Search chats" value="' + ae(state.aiHistorySearch) + '"></div><div class="cr-ai-chat__threads">' + threads + '</div><p class="cr-ai-history__none" id="crAiHistoryNone" role="status" hidden></p>' + (state.aiThreadHasMore ? '<button class="cr-ai-textbtn" type="button" data-action="ai-more-threads"' + (state.pending.aiMoreThreads ? ' disabled' : '') + '>Load earlier conversations</button>' : '') + '<div class="cr-ai-history__foot"><span>Search covers loaded titles and your saved messages.</span><a href="#create:projects" data-nav-route="#create:projects">Open projects</a><span>Linking projects to chats needs implementation.</span></div></details><section class="cr-ai-chat__main"><header class="cr-ai-chat__head"><div><b>' + ae(selected ? selected.title : 'New conversation') + '</b><p>' + (state.aiChatPending ? 'You can start another conversation while this job runs.' : 'Saved across devices through your owner account.') + '</p></div><button class="cr-ai-textbtn" type="button" data-action="ai-refresh-thread">Reconnect</button></header><div class="cr-ai-chat__messages" id="crAiMessages">' + (messageError ? sourceBanner(messageError, 'Conversation') : '') + body + '</div><footer class="cr-ai-chat__composer">' +
+    return '<div class="cr-ai-workspace">' + workspaceHead + banners + '<div class="cr-ai-chat"><details class="cr-ai-chat__sidebar" id="crAiHistory"' + (state.aiHistoryOpen ? ' open' : '') + '><summary>Conversations <span>' + state.aiThreads.length + '</span></summary><div class="cr-ai-chat__sidehead"><button class="cr-btn cr-btn--primary" type="button" data-action="ai-new-thread"' + (state.pending.aiThreadCreate ? ' disabled' : '') + '>+ New chat</button><label class="sr-only" for="crAiHistorySearch">Search loaded conversations</label><input id="crAiHistorySearch" class="cr-input" type="search" placeholder="Search chats" value="' + ae(state.aiHistorySearch) + '"></div><div class="cr-ai-chat__threads">' + threads + '</div><p class="cr-ai-history__none" id="crAiHistoryNone" role="status" hidden></p>' + (state.aiThreadHasMore ? '<button class="cr-ai-textbtn" type="button" data-action="ai-more-threads"' + (state.pending.aiMoreThreads ? ' disabled' : '') + '>Load earlier conversations</button>' : '') + '<div class="cr-ai-history__foot"><span>Search covers loaded titles and your saved messages.</span><a href="#create:projects" data-nav-route="#create:projects">Open projects</a><span>Linking projects to chats needs implementation.</span></div></details><section class="cr-ai-chat__main"><header class="cr-ai-chat__head"><div><b>' + ae(selected ? selected.title : 'New conversation') + '</b><p>' + (state.aiChatPending ? 'You can start another conversation while this job runs.' : 'Saved across devices through your owner account.') + '</p></div><button class="cr-ai-textbtn" type="button" data-action="ai-refresh-thread">Reconnect</button></header><div class="cr-ai-chat__messages" id="crAiMessages">' + (messageError ? sourceBanner(messageError, 'Conversation') : '') + body + '</div><footer class="cr-ai-chat__composer">' +
       (state.aiChatError ? '<p class="cr-fail" role="alert">' + ae(state.aiChatError) + '</p>' : '') + (state.aiVoiceError ? '<p class="cr-fail cr-ai-voice-error">' + ae(state.aiVoiceError) + '</p>' : '') +
       (state.aiReviewOf ? '<div class="cr-ai-notice">Reviewing a saved result. Choose a different worker below.<button class="cr-ai-textbtn" type="button" data-action="ai-cancel-review">Cancel review</button></div>' : '') +
       /* The message and Send come first; where it runs sits underneath as secondary options. */
@@ -3666,6 +3666,25 @@
     });
     return items;
   }
+  function aiSummaryHtml(raw, maxLen) {
+    var clean = String(raw || "")
+      .replace(/\r\n?/g, "\n")
+      .replace(/```[\s\S]*?```/g, " [code] ")
+      .replace(/^\s{0,3}#{1,6}\s+/gm, "")
+      .replace(/^\s*[-*+]\s+/gm, "")
+      .replace(/\[([^\]]+)\]\((?:[^)]+)\)/g, "$1")
+      .replace(/\n+/g, " ")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+    var limit = maxLen || 260;
+    var clipped = clean.length > limit;
+    var slice = clipped ? clean.slice(0, limit).replace(/\*\*?[^*]*$/, "").trim() : clean;
+    if (!slice && clipped) slice = clean.slice(0, limit).trim();
+    var html = esc(slice)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>");
+    return html.replace(/\*\*/g, "") + (clipped ? "…" : "");
+  }
   function lastAiReply() {
     var id = state.selectedAiThreadId; if (!id) return null;
     var list = aiMessagesFor(id).filter(function (m) { return m.role === "assistant" && m.content; });
@@ -3681,7 +3700,7 @@
     var reply = lastAiReply();
     var ready = coreToolAvailable("ai.chat");
     var ask = '<section class="cr-ask cr-full" aria-label="Ask McCluster">' +
-      '<div class="cr-ask__row"><input id="crHeroInput" autocomplete="off" placeholder="Ask McCluster, or tell it what to do…" aria-label="Ask McCluster, search, or give it an objective">' +
+      '<div class="cr-ask__row"><input id="crHeroInput" autocomplete="off" placeholder="Ask McCluster anything…" aria-label="Ask McCluster, search, or give it an objective">' +
       '<button class="cr-btn cr-btn--primary" type="button" data-action="hero-command">' + navIcon("spark", ' width="16" height="16"') + 'Go</button></div>' +
       '<div class="cr-ask__chips">' +
         (waiting.length ? '<button class="cr-chip" type="button" data-action="goto-waiting">Open the ' + waiting.length + ' unanswered</button>' : "") +
@@ -3690,7 +3709,7 @@
         '<button class="cr-chip" type="button" data-nav-route="#home:ask">Open the chat</button>' +
         '<button class="cr-chip" type="button" data-nav-route="#create:publish:schedule">What is scheduled?</button></div>' +
       '<div class="cr-answer"><span class="cr-dot-ai">' + navIcon("spark", ' width="13" height="13"') + '</span><span>' +
-        (reply ? '<b>McCluster:</b> ' + esc(String(reply.content).slice(0, 280)) + (String(reply.content).length > 280 ? "…" : "")
+        (reply ? '<b>McCluster:</b> ' + aiSummaryHtml(reply.content, 260)
           : '<b>McCluster</b> ' + esc(ready ? "is ready. Ask a question here, or open the chat for the full thread." : "is offline on this deployment; commands still route and queue.")) +
       '</span></div></section>';
     var kpis = '<div class="cr-kpis2 cr-full">' +

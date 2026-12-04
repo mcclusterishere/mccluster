@@ -212,8 +212,24 @@ try {
   equal((await stop(reclaimed)).status, 'done', 'stop observes a committed answer instead of relabeling it canceled');
   await rejects(() => workspaceEnqueue(reclaimed, newAuthority, routedTask(macA)), /AI_TURN_ALREADY_COMPLETED/, 'completed answer prevents further inference rounds');
 
-  // Re-run the unchanged existing lease-authority behavior suite after this
-  // pending workspace SQL replaces the legacy claim implementation.
-  await db.exec(fs.readFileSync(new URL('../supabase/tests/compute_lease_authority.behaviour.sql', import.meta.url), 'utf8'));
-  console.log(JSON.stringify({ suite: 'owner-workspace-sql', engine: 'disposable PGlite/PostgreSQL', assertions, passed: true, legacy_lease_suite: true, production_changes: false, concurrent_sessions: false, physical_hardware_verified: false }));
+  // Exercise CPU-to-GPU yield on the unified compute_claim_task_v4 and verify
+  // the complete yield + lease-authority SQL behavior suites on the unified scheduler.
+  await settle();
+  const yieldTask = await enqueue({ priority: 7 });
+  equal(await rpc('compute_claim_task_v4', [macA, ['ai.chat', 'compute.pair.control'], ['qwen3.8b.local', 'exo.mlx.local'], 120, 30], ['text', 'text[]', 'text[]', 'integer', 'integer']), null, 'v4 skips fresh task inside yield window');
+  await sql("update public.ops_compute_tasks set created_at=clock_timestamp()-interval '31 seconds' where id=$1", [yieldTask.id]);
+  const yieldedLease = await rpc('compute_claim_task_v4', [macA, ['ai.chat', 'compute.pair.control'], ['qwen3.8b.local', 'exo.mlx.local'], 120, 30], ['text', 'text[]', 'text[]', 'integer', 'integer']);
+  equal(yieldedLease.task_id, yieldTask.id, 'v4 claims aged task after yield window');
+  equal(yieldedLease.yield_seconds, 30, 'v4 echoes yield_seconds');
+  equal(yieldedLease.task.priority, 7, 'v4 includes task priority');
+  await settle();
+  await sql("delete from public.ops_compute_tasks where id=$1", [yieldTask.id]);
+
+  // Re-run the unchanged existing lease-authority and yield behavior suites
+  // after this unified workspace SQL replaces the legacy claim implementation.
+  await db.exec(fs.readFileSync(new URL('../supabase/tests/compute_lease_authority.behaviour.sql', import.meta.url), 'utf8').replace(/\r\n/g, '\n'));
+  // Run yield suite in a separate transaction after clearing fixture org rows.
+  await db.exec('begin; delete from public.ops_compute_pair_reservations; delete from public.ops_compute_pairs; delete from public.ops_ai_messages; delete from public.ops_ai_threads; delete from public.ops_agent_jobs; delete from public.ops_compute_leases; delete from public.ops_compute_tasks; delete from public.ops_compute_enrollments; delete from public.ops_compute_nodes; delete from public.org_members; delete from public.orgs; commit;');
+  await db.exec(fs.readFileSync(new URL('../supabase/tests/compute_claim_task_yield.behaviour.sql', import.meta.url), 'utf8').replace(/\r\n/g, '\n'));
+  console.log(JSON.stringify({ suite: 'owner-workspace-sql', engine: 'disposable PGlite/PostgreSQL', assertions, passed: true, legacy_lease_suite: true, yield_suite: true, production_changes: false, concurrent_sessions: false, physical_hardware_verified: false }));
 } finally { await db.close(); }

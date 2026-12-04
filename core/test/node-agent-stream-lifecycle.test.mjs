@@ -11,7 +11,7 @@ import { spawn, execFileSync } from 'node:child_process';
 import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
 import test from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { generateNodeIdentity, verifySignedRequest } from '../src/compute/signature.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -97,7 +97,7 @@ async function workerStreamFixture(t, mode, { source, capability = 'ai.chat' } =
     MCCLUSTER_NODE_STATE_DIR: directory, MCCLUSTER_NODE_MANIFEST: manifest, MCCLUSTER_NODE_POLL_MS: '1000',
     MCCLUSTER_NODE_HEARTBEAT_MS: '10000', NODE_EXTRA_CA_CERTS: cert };
   for (const name of ['MCCLUSTER_NODE_ENROLL_TOKEN', 'MCCLUSTER_NODE_ENROLL_TOKEN_STDIN', 'MCCLUSTER_NODE_ENROLL_ONLY']) delete env[name];
-  child = spawn(process.execPath, ['--import', path.join(ROOT, 'core/test/helpers/loopback-only.mjs'), path.join(ROOT, 'core/src/compute/node-agent.mjs')], { env, stdio: ['ignore', 'pipe', 'pipe'] });
+  child = spawn(process.execPath, ['--import', pathToFileURL(path.join(ROOT, 'core/test/helpers/loopback-only.mjs')).href, path.join(ROOT, 'core/src/compute/node-agent.mjs')], { env, stdio: ['ignore', 'pipe', 'pipe'] });
   const record = chunk => { diagnostics = (diagnostics + chunk).slice(-8000); };
   child.stdout.on('data', record); child.stderr.on('data', record);
   await eventually(() => executionStarted, () => diagnostics);

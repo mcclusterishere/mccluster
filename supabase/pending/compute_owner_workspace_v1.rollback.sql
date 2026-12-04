@@ -22,8 +22,8 @@ select pg_advisory_xact_lock(821,20261122);
 do $workspace_rollback_guard$
 declare expected record;actual record;function_oid oid;present_count integer:=0;legacy_matched integer:=0;new_count integer;has_rows boolean;
 begin
-  if to_regprocedure('public.compute_claim_task(text,text[],text[],integer,integer)') is not null then
-    raise exception using errcode='55000',message='COMPUTE_WORKSPACE_YIELD_CONFLICT: a yield scheduler cannot be overwritten by workspace recovery';
+  if exists(select 1 from pg_proc where oid=to_regprocedure('public.compute_claim_task(text,text[],text[],integer,integer)') and encode(sha256(convert_to(prosrc,'UTF8')),'hex')='77c49d0d2fabe6f9b6e47e21bdfdd6136e2e527642edde9a0a7cc07b0b4d646a') then
+    raise exception using errcode='55000',message='COMPUTE_WORKSPACE_YIELD_CONFLICT: a standalone yield scheduler cannot be overwritten by workspace recovery';
   end if;
   for expected in select * from (values
       ('compute_owner_workspace_status','compute_owner_workspace_status()','d0932c7153b91e0964b0344d4a580a8669e2913f4d3692e0777d955517fb9fda','sql',false,'public, pg_temp',array[]::text[],0,'','jsonb'),
@@ -33,7 +33,7 @@ begin
       ('compute_ack_pair_cleanup','compute_ack_pair_cleanup(text,uuid,jsonb)','88d1d01b7a3bb6e00c9872655adeb276dba8ba904a9f01d1b17a3fd6d2320fa8','plpgsql',false,'public, pg_temp',array['p_node_id','p_reservation_id','p_receipt']::text[],0,'','jsonb'),
       ('compute_reconcile_expired_pairs','compute_reconcile_expired_pairs(uuid)','5d4752fa02bd75782c0f6397c612841da1938e2a2864d6abe48bf676f45ccdb4','plpgsql',false,'public, pg_temp',array['p_org_id']::text[],0,'','jsonb'),
       ('compute_enqueue_pair_task','compute_enqueue_pair_task(uuid,uuid,jsonb,text)','aaf1369e65602e4bda79a7bfce33f484c233fe0b7ef9d151382a5c00377eff63','plpgsql',false,'public, extensions, pg_temp',array['p_org_id','p_reservation_id','p_task','p_idempotency_key']::text[],0,'','jsonb'),
-      ('compute_claim_task_v4','compute_claim_task_v4(text,text[],text[],integer)','2957a4663c8be57f69fa4ebbc27e84c5095718da70df9ee3361770472fc196b9','plpgsql',false,'public, extensions, pg_temp',array['p_node_id','p_capabilities','p_implementations','p_lease_seconds']::text[],1,'120','jsonb'),
+      ('compute_claim_task_v4','compute_claim_task_v4(text,text[],text[],integer,integer)','38293570bb07eba99bb68bd902778a9e9c5af9d0403b244c4a9cc7c66259ea8e','plpgsql',false,'public, extensions, pg_temp',array['p_node_id','p_capabilities','p_implementations','p_lease_seconds','p_yield_seconds']::text[],2,'120, 0','jsonb'),
       ('ops_ai_submit_workspace_turn','ops_ai_submit_workspace_turn(uuid,uuid,uuid,uuid,text,jsonb)','892fc62123ef11f966dd682773ec7fc58bfd32214e3288094db10ca1b89d8de3','plpgsql',false,'public, pg_temp',array['p_org_id','p_thread_id','p_user_message_id','p_assistant_message_id','p_content','p_metadata']::text[],0,'','jsonb'),
       ('ops_ai_enqueue_workspace_task','ops_ai_enqueue_workspace_task(uuid,uuid,text,integer,jsonb,text)','1fb86d6c361e28b02df099b54397d570dae3c13626c536a3943d8699cd094f2e','plpgsql',false,'public, extensions, pg_temp',array['p_org_id','p_turn_id','p_job_lease','p_job_attempt','p_task','p_idempotency_key']::text[],0,'','jsonb'),
       ('ops_ai_checkpoint_workspace_turn','ops_ai_checkpoint_workspace_turn(uuid,uuid,text,integer,jsonb)','8c0b184b93772da3178bf42b48114647caca185e62ba388e429c597d82640394','plpgsql',false,'public, pg_temp',array['p_org_id','p_turn_id','p_job_lease','p_job_attempt','p_metadata']::text[],0,'','boolean'),
@@ -87,9 +87,9 @@ begin
   end loop;
     legacy_matched := legacy_matched + 1;
   end if;
-  if exists(select 1 from pg_proc where oid=to_regprocedure('public.compute_claim_task(text,text[],text[],integer)') and encode(sha256(convert_to(prosrc,'UTF8')),'hex')='16f2a71a0699c2bd0177de78f40253bd4f355e79e5e5fd873073640bccd39b5a') then
+  if exists(select 1 from pg_proc where oid=to_regprocedure('public.compute_claim_task(text,text[],text[],integer,integer)') and encode(sha256(convert_to(prosrc,'UTF8')),'hex')='8b641b27c3f217982e6fe0a72139e00efbbdda9877ca83a13b97319c5f556ef4') then
   for expected in select * from (values
-      ('compute_claim_task','compute_claim_task(text,text[],text[],integer)','16f2a71a0699c2bd0177de78f40253bd4f355e79e5e5fd873073640bccd39b5a','sql',false,'public, extensions, pg_temp',array['p_node_id','p_capabilities','p_implementations','p_lease_seconds']::text[],1,'120','jsonb')
+      ('compute_claim_task','compute_claim_task(text,text[],text[],integer,integer)','8b641b27c3f217982e6fe0a72139e00efbbdda9877ca83a13b97319c5f556ef4','sql',false,'public, extensions, pg_temp',array['p_node_id','p_capabilities','p_implementations','p_lease_seconds','p_yield_seconds']::text[],2,'120, 0','jsonb')
     ) as signatures(name,signature,body_sha,language_name,is_definer,search_path,arg_names,default_count,default_sql,return_type) loop
     function_oid := to_regprocedure('public.'||expected.signature);
     if (select count(*) from pg_proc where pronamespace='public'::regnamespace and proname=expected.name) > 1 then
@@ -117,12 +117,12 @@ begin
   if new_count not in (0,13) then raise exception using errcode='55000',message='COMPUTE_BASELINE_CHANGED: partial workspace function set'; end if;
   if new_count=0 and (to_regclass('public.ops_compute_pairs') is not null or to_regclass('public.ops_compute_pair_reservations') is not null
       or exists(select 1 from pg_attribute where attrelid='public.ops_compute_nodes'::regclass and attname in('pair_cleanup_required','pair_cleanup_details') and not attisdropped)
-      or not exists(select 1 from pg_proc where oid='public.compute_claim_task(text,text[],text[],integer)'::regprocedure and encode(sha256(convert_to(prosrc,'UTF8')),'hex')='f58ca22a92c5950fe79adb88e1b0f64d0a815f2e42a90c88aea8ae251df8dc15')) then
+      or not exists(select 1 from pg_proc where oid=to_regprocedure('public.compute_claim_task(text,text[],text[],integer)') and encode(sha256(convert_to(prosrc,'UTF8')),'hex')='f58ca22a92c5950fe79adb88e1b0f64d0a815f2e42a90c88aea8ae251df8dc15')) then
     raise exception using errcode='55000',message='COMPUTE_BASELINE_CHANGED: orphaned workspace schema';
   end if;
   if new_count=13 and (to_regclass('public.ops_compute_pairs') is null or to_regclass('public.ops_compute_pair_reservations') is null
       or (select count(*) from pg_attribute where attrelid='public.ops_compute_nodes'::regclass and attname in('pair_cleanup_required','pair_cleanup_details') and not attisdropped)<>2
-      or not exists(select 1 from pg_proc where oid='public.compute_claim_task(text,text[],text[],integer)'::regprocedure and encode(sha256(convert_to(prosrc,'UTF8')),'hex')='16f2a71a0699c2bd0177de78f40253bd4f355e79e5e5fd873073640bccd39b5a')) then
+      or not exists(select 1 from pg_proc where oid=to_regprocedure('public.compute_claim_task(text,text[],text[],integer,integer)') and encode(sha256(convert_to(prosrc,'UTF8')),'hex')='8b641b27c3f217982e6fe0a72139e00efbbdda9877ca83a13b97319c5f556ef4')) then
     raise exception using errcode='55000',message='COMPUTE_BASELINE_CHANGED: workspace wrapper is not the reviewed version';
   end if;
   lock table public.ops_compute_nodes,public.ops_compute_leases,public.ops_compute_tasks,public.ops_agent_jobs,public.ops_ai_messages in share row exclusive mode;
@@ -146,6 +146,7 @@ end $workspace_rollback_guard$;
 
 -- Exact source: 20261020210718_compute_lease_authority_v2.sql.
 -- Function-body SHA-256: f58ca22a92c5950fe79adb88e1b0f64d0a815f2e42a90c88aea8ae251df8dc15.
+drop function if exists public.compute_claim_task(text,text[],text[],integer,integer);
 create or replace function public.compute_claim_task(
   p_node_id text,
   p_capabilities text[],
@@ -300,6 +301,7 @@ drop function if exists public.ops_ai_complete_workspace_turn(uuid,uuid,text,int
 drop function if exists public.ops_ai_checkpoint_workspace_turn(uuid,uuid,text,integer,jsonb);
 drop function if exists public.ops_ai_enqueue_workspace_task(uuid,uuid,text,integer,jsonb,text);
 drop function if exists public.ops_ai_submit_workspace_turn(uuid,uuid,uuid,uuid,text,jsonb);
+drop function if exists public.compute_claim_task_v4(text,text[],text[],integer,integer);
 drop function if exists public.compute_claim_task_v4(text,text[],text[],integer);
 drop function if exists public.compute_enqueue_pair_task(uuid,uuid,jsonb,text);
 drop function if exists public.compute_reconcile_expired_pairs(uuid);

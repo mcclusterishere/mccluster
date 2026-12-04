@@ -873,7 +873,7 @@ not enable the owner-workspace runtime flag or prove a physical device or infere
 | Order | Forward file | Dependency and effect | Recovery file |
 |---|---|---|---|
 | 26.1 | `compute_owner_enrollment_v1.sql` | Applied canonical compute node and lease authority; adds `ops_compute_enrollments` and the service-only `compute_enroll_once(text,jsonb)` function. Core checks current owner membership before issuing a credential; the database consume function trusts that broker-issued record and enforces its expiry, scope and single use. | `compute_owner_enrollment_v1.rollback.sql` |
-| 26.2 | `compute_owner_workspace_v1.sql` | 26.1, canonical `orgs`, `ops_compute_nodes`, `ops_compute_tasks`, `ops_compute_leases`, `ops_ai_threads`, `ops_ai_messages`, `ops_agent_jobs`, and the exact applied four-argument lease-authority-v2 claim function. Adds pair/reservation records, cleanup state and 13 workspace functions; replaces the claim function with a four-argument wrapper of `compute_claim_task_v4`. | `compute_owner_workspace_v1.rollback.sql` |
+| 26.2 | `compute_owner_workspace_v1.sql` | 26.1, canonical `orgs`, `ops_compute_nodes`, `ops_compute_tasks`, `ops_compute_leases`, `ops_ai_threads`, `ops_ai_messages`, `ops_agent_jobs`, and either the applied four-argument lease-authority-v2 claim function or `compute_claim_task_yield_v3.sql`. Adds pair/reservation records, cleanup state, 13 workspace functions, and the unified five-argument `compute_claim_task_v4` + `compute_claim_task` wrapper supporting both owner routing/pair safety and CPU-to-GPU yield (`p_yield_seconds`). | `compute_owner_workspace_v1.rollback.sql` |
 
 ### Preflight and application boundary
 
@@ -896,11 +896,11 @@ The guards pin SHA-256 of reviewed `pg_proc.prosrc` and verify the language, sig
 argument names/defaults, return type, volatility, parallel mode, owner, security mode and
 search path. An unknown body or partial installation fails with SQLSTATE `55000` and
 `COMPUTE_BASELINE_CHANGED`. Missing enrollment fails with `WORKSPACE_ENROLLMENT_REQUIRED`.
-The five-argument yield scheduler and workspace are deliberately mutually exclusive:
-`COMPUTE_WORKSPACE_YIELD_CONFLICT` refuses both apply orderings and prevents the yield
-rollback from overwriting the workspace wrapper. If yield is present, its separately
-approved guarded rollback must restore the exact v2 baseline before 26.2 can be considered.
-This review does not add a combined yield/workspace implementation.
+`compute_owner_workspace_v1.sql` accepts either canonical v2 or standalone Yield v3 as its
+starting baseline and upgrades cleanly to the unified five-argument scheduler (including
+CPU-to-GPU yield); standalone Yield v3 and its rollback still raise
+`COMPUTE_WORKSPACE_YIELD_CONFLICT` if applied over an already unified workspace so owner
+routing and pair safety cannot be stripped away.
 
 After approval, apply 26.1 and verify its version and exact stored bytes before considering
 26.2. After each, follow README's "To promote one": move only the actually applied file to

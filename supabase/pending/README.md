@@ -657,10 +657,13 @@ authorizes application, runtime deployment or enabling owner-device work.
 
 The enrollment file adds short-lived, single-use credential records. Core verifies the
 owner before issuing them; the service-only consume function trusts that broker-issued
-record. The workspace file adds pair/reservation records, two cleanup columns and guarded
-owner-turn functions. It replaces the four-argument claim function with the workspace-safe
-wrapper. It must not be mixed with `compute_claim_task_yield_v3.sql`; forward and recovery
-guards prevent either ordering from silently replacing the other scheduler.
+record. The workspace file adds pair/reservation records, two cleanup columns, guarded
+owner-turn functions, and the unified five-argument `compute_claim_task_v4` +
+`compute_claim_task` wrapper supporting both owner routing/pair safety and
+CPU-to-GPU yield (`p_yield_seconds`). Forward installation accepts either canonical v2
+or `compute_claim_task_yield_v3.sql` as a starting baseline; standalone
+`compute_claim_task_yield_v3.sql` (and its rollback) still refuse to overwrite an
+already unified workspace scheduler so owner routing/pair guarantees are never dropped.
 
 Both forward files and their rollbacks run as one migration-runner-owned transaction,
 with a shared advisory transaction lock and a five-second lock timeout. Function-body

@@ -101,3 +101,22 @@ test('the gateway reports other live GPU nodes on heartbeat and passes a clamped
   assert.match(gateway, /yieldSeconds/);
   assert.match(gateway, /Compute gateway must bind to loopback/, 'the compute-node-ci boundary survives');
 });
+
+test('claimLease uses compute_claim_task_v4 and forwards p_yield_seconds when owner workspace is enabled', async () => {
+  const prev = process.env.CORE_OWNER_AI_WORKSPACE_ENABLED;
+  process.env.CORE_OWNER_AI_WORKSPACE_ENABLED = '1';
+  try {
+    const lease = { lease_id: 'L4', task_id: TASK };
+    const { restImpl, calls } = fakeRest([{ body: lease }, { body: lease }]);
+    assert.deepEqual(await claimLease(NODE, { capabilities: ['ai.chat'], implementations: ['qwen3.8b.local'] }, { restImpl }), lease);
+    assert.equal(calls[0].path, 'rpc/compute_claim_task_v4');
+    assert.deepEqual(calls[0].payload, { p_node_id: NODE, p_capabilities: ['ai.chat'], p_implementations: ['qwen3.8b.local'], p_lease_seconds: 120 });
+
+    await claimLease(NODE, { capabilities: ['ai.chat'], implementations: ['qwen3.8b.local'], leaseSeconds: 90, yieldSeconds: 25 }, { restImpl });
+    assert.equal(calls[1].path, 'rpc/compute_claim_task_v4');
+    assert.deepEqual(calls[1].payload, { p_node_id: NODE, p_capabilities: ['ai.chat'], p_implementations: ['qwen3.8b.local'], p_lease_seconds: 90, p_yield_seconds: 25 });
+  } finally {
+    if (prev === undefined) delete process.env.CORE_OWNER_AI_WORKSPACE_ENABLED;
+    else process.env.CORE_OWNER_AI_WORKSPACE_ENABLED = prev;
+  }
+});

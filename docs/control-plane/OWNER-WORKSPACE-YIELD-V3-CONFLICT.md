@@ -82,4 +82,13 @@ What a recommendation needs first:
 - a real two-device run: the workspace suite reports `physical_hardware_verified: false`, and staging
   here used fixture workers only.
 
-Until then the workspace schema stays in local staging, which is where this branch uses it.
+## Resolution (Choice 3 implemented: one unified scheduler)
+
+Resolved cleanly after merging `origin/main` into `prime/owner-backend-redesign`:
+
+- **`supabase/pending/compute_owner_workspace_v1.sql`**: `public.compute_claim_task_v4` and its unambiguous 5-argument `public.compute_claim_task(..., p_yield_seconds integer default 0)` wrapper now enforce **both** owner routing / pair reservations / cleanup holds **and** CPU-to-GPU yield (`p_yield_seconds` clamped `0..300`, returning `yield_seconds` and `task.priority`). Preflight accepts either canonical v2 or standalone Yield v3 (`77c49d0d...`) as valid upgrade baselines and removes `COMPUTE_WORKSPACE_YIELD_CONFLICT` from the forward workspace migration.
+- **`supabase/pending/compute_owner_workspace_v1.rollback.sql`**: verifies the unified wrapper and `compute_claim_task_v4(text,text[],text[],integer,integer)` before dropping them and restoring exact canonical v2 (`f58ca22a...`) with original privileges (still refuses to clobber standalone Yield v3 if workspace was never installed).
+- **`supabase/pending/compute_claim_task_yield_v3.sql` & `.rollback.sql`**: keep `COMPUTE_WORKSPACE_YIELD_CONFLICT` guards against both 4- and 5-argument `compute_claim_task_v4` so the standalone legacy yield script never strips owner pinning or pair reservations from an already unified database.
+- **`core/src/compute/store.mjs`**: `claimLease` forwards `p_yield_seconds` when `yieldSeconds > 0` for both `compute_claim_task_v4` (when `CORE_OWNER_AI_WORKSPACE_ENABLED=1`) and `compute_claim_task`, with the same `PGRST202` retry fallback.
+
+Still requires owner approval before applying pending SQL to production or enabling `CORE_OWNER_AI_WORKSPACE_ENABLED=1`.

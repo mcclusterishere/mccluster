@@ -76,11 +76,11 @@ export async function acceptNonce(nodeId, nonce, expiresAt) {
   }));
 }
 
-// p_yield_seconds exists only once the pending compute_claim_task_yield_v3
-// SQL is promoted. Until then PostgREST answers 404 PGRST202 for the 5-argument
-// call; the parameter is then dropped for the life of the process (logged
-// once) and the claim is retried as the plain 4-argument call.
-let yieldUnsupported = false;
+// p_yield_seconds exists only once the unified compute_owner_workspace_v1 or
+// compute_claim_task_yield_v3 SQL is promoted. Until then PostgREST answers
+// 404 PGRST202 for the 5-argument call; that RPC drops p_yield_seconds for the
+// life of the process (logged once) and retries as the plain 4-argument call.
+const yieldUnsupported = new Set();
 
 function yieldParameterUnknown(error) {
   if (Number(error?.status) !== 404) return false;
@@ -94,16 +94,16 @@ export async function claimLease(nodeId, { capabilities, implementations, leaseS
     p_implementations: implementations || [],
     p_lease_seconds: leaseSeconds
   };
-  if (process.env.CORE_OWNER_AI_WORKSPACE_ENABLED === '1') return rpc('compute_claim_task_v4', payload, restImpl);
+  const proc = process.env.CORE_OWNER_AI_WORKSPACE_ENABLED === '1' ? 'compute_claim_task_v4' : 'compute_claim_task';
   const yieldValue = Math.floor(Number(yieldSeconds) || 0);
-  if (yieldValue <= 0 || yieldUnsupported) return rpc('compute_claim_task', payload, restImpl);
+  if (yieldValue <= 0 || yieldUnsupported.has(proc)) return rpc(proc, payload, restImpl);
   try {
-    return await rpc('compute_claim_task', { ...payload, p_yield_seconds: yieldValue }, restImpl);
+    return await rpc(proc, { ...payload, p_yield_seconds: yieldValue }, restImpl);
   } catch (error) {
     if (!yieldParameterUnknown(error)) throw error;
-    yieldUnsupported = true;
-    console.log(JSON.stringify({ event: 'compute_claim_yield_unsupported', detail: 'compute_claim_task has no p_yield_seconds (compute_claim_task_yield_v3 is pending); claiming without it' }));
-    return rpc('compute_claim_task', payload, restImpl);
+    yieldUnsupported.add(proc);
+    console.log(JSON.stringify({ event: 'compute_claim_yield_unsupported', detail: `${proc} has no p_yield_seconds (unified scheduler SQL is pending); claiming without it` }));
+    return rpc(proc, payload, restImpl);
   }
 }
 

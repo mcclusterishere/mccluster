@@ -116,7 +116,8 @@ const snapshot = async () => {
   }
   return result;
 };
-const claimDefinition = async () => (await db.query("select pg_get_functiondef('public.compute_claim_task(text,text[],text[],integer)'::regprocedure) as definition")).rows[0].definition;
+const claimDefinition = async (signature = 'public.compute_claim_task(text,text[],text[],integer)') => (await db.query(`select pg_get_functiondef('${signature}'::regprocedure) as definition`)).rows[0].definition;
+const unifiedClaimSignature = 'public.compute_claim_task(text,text[],text[],integer,integer)';
 const claimPrivileges = async () => (await db.query(`select p.proowner::regrole::text as owner,
   (select jsonb_agg(jsonb_build_array(a.grantee::regrole::text,a.privilege_type,a.is_grantable) order by a.grantee,a.privilege_type)
    from aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) a) as grants
@@ -219,24 +220,23 @@ try {
   await migration(enrollmentFile); await migration(enrollmentFile);
   await staleRecovery(enrollmentRollback, 'ops_compute_enrollments', async () => (await issue()).id, 'late enrollment receipt');
   await migration(yieldFile);
-  const yieldDefinition = (await db.query("select pg_get_functiondef('public.compute_claim_task(text,text[],text[],integer,integer)'::regprocedure) as definition")).rows[0].definition;
-  await guard(workspaceFile, 'COMPUTE_WORKSPACE_YIELD_CONFLICT', 'workspace refuses installed yield without modifying it');
-  equal((await db.query("select pg_get_functiondef('public.compute_claim_task(text,text[],text[],integer,integer)'::regprocedure) as definition")).rows[0].definition, yieldDefinition, 'refused workspace preserves yield body');
-  equal((await db.query("select to_regclass('public.ops_compute_pairs') as relation")).rows[0].relation, null, 'refused workspace leaves no partial tables');
-  await migration(yieldRollback);
-  equal(await claimDefinition(), baselineClaim, 'standalone yield rollback preserves original claim definition');
+  await migration(workspaceFile); // Unified scheduler upgrades cleanly from Yield v3 without data loss.
+  const unifiedFromYield = await claimDefinition(unifiedClaimSignature);
+  await migration(workspaceRollback);
+  equal(await claimDefinition(), baselineClaim, 'rollback after Yield v3 -> unified upgrade cleanly restores canonical v2 claim definition');
   ok(baselineClaim.includes('AS $function$'), 'native server returns the expected function-definition delimiter');
   await db.exec(baselineClaim.replace('AS $function$', 'AS $function$\n-- Disposable proof of an independently changed baseline.'));
   try { await guard(workspaceFile, 'COMPUTE_BASELINE_CHANGED', 'workspace refuses to overwrite a changed existing claim body'); }
   finally { await db.exec(baselineClaim); }
   equal((await db.query("select to_regclass('public.ops_compute_pairs') as relation")).rows[0].relation, null, 'changed-baseline refusal leaves no new tables');
   await migration(workspaceFile); await migration(workspaceFile);
-  const safeClaim = await claimDefinition();
+  const safeClaim = await claimDefinition(unifiedClaimSignature);
+  equal(safeClaim, unifiedFromYield, 'direct v2 -> unified apply matches Yield v3 -> unified upgrade byte for byte');
   await staleRecovery(workspaceRollback, 'ops_compute_pairs', async () => (await service.query(
     'insert into public.ops_compute_pairs(org_id,name,node_ids) values($1,$2,$3) returning id',
     [BASE_ORG, 'Synthetic late pair', priorNodes.map(node => node.nodeId)],
   )).rows[0].id, 'late saved workspace pair');
-  for (const file of [yieldFile, yieldRollback]) { await guard(file, 'COMPUTE_WORKSPACE_YIELD_CONFLICT', 'yield cannot replace a workspace claim'); equal(await claimDefinition(), safeClaim, 'rejected yield leaves safe wrapper unchanged'); }
+  for (const file of [yieldFile, yieldRollback]) { await guard(file, 'COMPUTE_WORKSPACE_YIELD_CONFLICT', 'standalone yield cannot overwrite unified workspace claim'); equal(await claimDefinition(unifiedClaimSignature), safeClaim, 'rejected yield leaves unified wrapper unchanged'); }
   await guard(enrollmentRollback, 'WORKSPACE_ROLLBACK_REQUIRED', 'enrollment cannot roll back before its workspace dependent');
   equal(await snapshot(), before, 'apply twice and rejected ordering preserve all preexisting compute rows');
 
@@ -354,7 +354,7 @@ try {
   equal(completedStop.value.status, 'done', 'stop recognizes the already committed answer');
 
   await guard(workspaceRollback, 'WORKSPACE_ROLLBACK_DATA_PRESENT', 'workspace rollback refuses durable owner state');
-  equal(await claimDefinition(), safeClaim, 'refused rollback retains safe claim wrapper');
+  equal(await claimDefinition(unifiedClaimSignature), safeClaim, 'refused rollback retains safe claim wrapper');
   await settle();
   await db.query('delete from public.ops_compute_pair_reservations where org_id=$1', [ORG]);
   await db.query('delete from public.ops_compute_pairs where org_id=$1', [ORG]);
@@ -371,7 +371,7 @@ try {
     for (const row of signatures.filter(row => !['compute_claim_task', 'compute_enroll_once'].includes(row.proname))) await db.exec(`drop function ${row.signature}`);
     await guard(workspaceRollback, 'COMPUTE_BASELINE_CHANGED', 'orphaned safe wrapper is not mistaken for a clean legacy baseline');
   } finally { await db.exec('rollback'); }
-  equal(await claimDefinition(), safeClaim, 'partial-function refusal restores the original safe wrapper');
+  equal(await claimDefinition(unifiedClaimSignature), safeClaim, 'partial-function refusal restores the original safe wrapper');
   await db.exec('begin');
   try {
     await db.exec('alter table public.ops_compute_nodes drop column pair_cleanup_details');
@@ -391,9 +391,9 @@ try {
   await db.query('delete from public.ops_compute_enrollments where id=$1', [pending.id]);
   await migration(enrollmentRollback);
   equal(await snapshot(), before, 'clean rollback preserves two historical nodes, 30 tasks and 40 leases');
-  equal((await db.query("select to_regclass('public.ops_compute_enrollments') as enrollment,to_regclass('public.ops_compute_pairs') as pair,to_regprocedure('public.compute_claim_task_v4(text,text[],text[],integer)') as claim")).rows[0], { enrollment: null, pair: null, claim: null }, 'rollback removes only empty newly introduced objects');
+  equal((await db.query("select to_regclass('public.ops_compute_enrollments') as enrollment,to_regclass('public.ops_compute_pairs') as pair,to_regprocedure('public.compute_claim_task_v4(text,text[],text[],integer,integer)') as claim")).rows[0], { enrollment: null, pair: null, claim: null }, 'rollback removes only empty newly introduced objects');
   await migration(enrollmentFile); await migration(workspaceFile);
-  equal(await claimDefinition(), safeClaim, 'reapply restores the same safe legacy claim wrapper');
+  equal(await claimDefinition(unifiedClaimSignature), safeClaim, 'reapply restores the same safe legacy claim wrapper');
   await migration(workspaceRollback); await migration(enrollmentRollback);
   equal(await snapshot(), before, 'reapply and second rollback preserve preexisting compute history');
   equal(await claimPrivileges(), baselinePrivileges, 'second rollback still preserves original claim privileges');
