@@ -37,16 +37,16 @@ body.cr:not([data-cr-surface="analytics"]) #crApp::before {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 360px;
+  height: 300px;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(125% 95% at 50% 108%, #070709 0%, rgba(7, 7, 9, 0.94) 56%, rgba(7, 7, 9, 0) 64%),
-    radial-gradient(88% 48% at 62% 72%, rgba(236, 40, 58, 0.72) 0%, rgba(178, 18, 34, 0.34) 44%, rgba(7, 7, 9, 0) 76%),
-    radial-gradient(75% 42% at 60% 82%, rgba(255, 118, 128, 0.22) 0%, rgba(7, 7, 9, 0) 62%),
-    url("../assets/img/globe/nasa-clouds-2048.webp") 55% 74% / 140% auto no-repeat;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.35) 18%, #000 42%, transparent 96%);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.35) 18%, #000 42%, transparent 96%);
+    linear-gradient(180deg, #070709 0%, rgba(7, 7, 9, 0.28) 24%, rgba(7, 7, 9, 0.12) 55%, #070709 100%),
+    radial-gradient(110% 80% at 62% 118%, rgba(7, 7, 9, 0.96) 0%, rgba(7, 7, 9, 0.72) 54%, rgba(229, 36, 54, 0) 68%),
+    radial-gradient(88% 58% at 62% 58%, rgba(242, 42, 60, 0.78) 0%, rgba(178, 18, 34, 0.42) 44%, rgba(7, 7, 9, 0) 76%),
+    url("../assets/img/globe/nasa-clouds-2048.webp") 60% 42% / cover no-repeat;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 14%, #000 38%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 14%, #000 38%, transparent 100%);
 }
 
 body.cr:not([data-cr-surface="analytics"]) .cr-shell {
@@ -1078,19 +1078,18 @@ body.cr[data-cr-hero="ai"] .cr-ai-composer__options {
 }
 
 body.cr[data-cr-hero="ai"] .cr-ai-routing {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  flex: 1 1 auto;
+  width: 100%;
 }
 
 body.cr[data-cr-hero="ai"] .cr-ai-routing select {
   font-size: max(16px, 0.9rem);
-  min-height: 40px;
+  min-height: 42px;
   min-width: 0;
-  max-width: 100%;
-  flex: 1 1 140px;
-  padding-inline: 10px;
+  width: 100%;
+  padding: 0 10px;
   border-radius: 12px;
   background: rgba(24, 22, 30, 0.92);
   border: 1px solid var(--os-line);
@@ -1100,11 +1099,19 @@ body.cr[data-cr-hero="ai"] .cr-ai-routing select {
 body.cr[data-cr-hero="ai"] .cr-ai-chat__composerbox {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   padding: 6px 8px;
   border-radius: 16px;
   border: 1px solid var(--os-line-strong);
   background: rgba(18, 17, 23, 0.96);
+}
+
+body.cr[data-cr-hero="ai"] .cr-ai-composer__actions.cr-ai-composer__send {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  flex: none;
 }
 
 body.cr[data-cr-hero="ai"] #crAiComposer {
@@ -1113,13 +1120,21 @@ body.cr[data-cr-hero="ai"] #crAiComposer {
   color: #fff;
   font-size: max(16px, 1rem);
   min-height: 40px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+body.cr[data-cr-hero="ai"] [data-action="ai-voice-toggle"],
+body.cr[data-cr-hero="ai"] [data-action="ai-send"] {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  flex: none;
 }
 
 body.cr[data-cr-hero="ai"] [data-action="ai-send"] {
   background: linear-gradient(180deg, #e52e3d, #b81928);
   border-color: rgba(255, 110, 124, 0.45);
-  border-radius: 12px;
-  min-height: 40px;
   color: #fff;
 }
 
@@ -1475,4 +1490,431 @@ body.cr[data-cr-hero="ai"] [data-action="ai-send"] {
   flex-wrap: wrap;
   gap: 10px;
   padding-top: 6px;
+}
+
+/* =========================================================================
+   UNIVERSAL SINGLE-PURPOSE OS SURFACES & SATELLITE WIDGETS
+   Applies cleanly across People, Sell, Create, System, Music, and Uprise
+   modules when not on the Analytics globe canvas.
+   ========================================================================= */
+body.cr:not([data-cr-surface="analytics"]) .cr-main,
+body.cr:not([data-cr-surface="analytics"]) #crSurface,
+body.cr:not([data-cr-surface="analytics"]) .cr-leaf {
+  display: grid;
+  gap: 14px;
+  min-width: 0 !important;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-system-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 720px) {
+  body.cr:not([data-cr-surface="analytics"]) .cr-system-flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cro-about-note {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(14, 13, 18, 0.68);
+  padding: 2px 12px;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cro-about-note summary {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  font: 500 12px/1.2 system-ui, -apple-system, sans-serif;
+  color: var(--os-muted);
+  cursor: pointer;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cro-about-note .cr-derived {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #b7b0c2;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* Search + primary action bar on CRM / Work / System mini-apps */
+body.cr:not([data-cr-surface="analytics"]) .cr-workbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-workbar--system {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-workbar__search {
+  min-height: 44px;
+  width: 100%;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--os-line);
+  background: rgba(14, 13, 18, 0.9);
+  color: #fff;
+  font-size: max(16px, 1rem);
+  box-sizing: border-box;
+}
+
+/* Unified frosted obsidian glass panels, cards, grids, and KPIs */
+body.cr:not([data-cr-surface="analytics"]) :is(.cr-panel, .cr-panel2, .cr-canvas, .cr-convo, .cr-system-summary) {
+  background: var(--os-surface);
+  border: 1px solid var(--os-line);
+  border-radius: 18px;
+  color: var(--os-text);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  min-width: 0;
+}
+
+body.cr:not([data-cr-surface="analytics"]) :is(.cr-panel__head, .cr-panel2__head, .cr-convo__head) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 14px 16px;
+}
+
+body.cr:not([data-cr-surface="analytics"]) :is(.cr-panel__head h2, .cr-panel2__head h2) {
+  font: 600 16px/1.2 system-ui, -apple-system, sans-serif;
+  color: #fff;
+  margin: 0;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-grid,
+body.cr:not([data-cr-surface="analytics"]) .cro-grid,
+body.cr:not([data-cr-surface="analytics"]) .cr-app-grid,
+body.cr:not([data-cr-surface="analytics"]) .cr-project-grid,
+body.cr:not([data-cr-surface="analytics"]) .cr-asset-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  body.cr:not([data-cr-surface="analytics"]) .cr-grid,
+  body.cr:not([data-cr-surface="analytics"]) .cro-grid,
+  body.cr:not([data-cr-surface="analytics"]) .cr-app-grid,
+  body.cr:not([data-cr-surface="analytics"]) .cr-project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.cr:not([data-cr-surface="analytics"]) .cr-asset-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  body.cr:not([data-cr-surface="analytics"]) .cr-span-12 {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1040px) {
+  body.cr:not([data-cr-surface="analytics"]) .cr-app-grid,
+  body.cr:not([data-cr-surface="analytics"]) .cr-project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-kpis,
+body.cr:not([data-cr-surface="analytics"]) .cr-kpis2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 820px) {
+  body.cr:not([data-cr-surface="analytics"]) .cr-kpis,
+  body.cr:not([data-cr-surface="analytics"]) .cr-kpis2 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+body.cr:not([data-cr-surface="analytics"]) :is(.cr-kpi, .cr-kpi2, .cr-node) {
+  background: var(--os-surface);
+  border: 1px solid var(--os-line);
+  border-radius: 16px;
+  padding: 13px 14px;
+  color: #fff;
+  min-width: 0;
+}
+
+body.cr:not([data-cr-surface="analytics"]) :is(.cr-card, .cr-app-card, .cr-project-card, .cr-asset-card, .cr-row, .cr-rowi, .cr-topology__node, .cr-system-node) {
+  background: rgba(16, 15, 21, 0.9);
+  border: 1px solid var(--os-line);
+  border-radius: 16px;
+  color: #fff;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+body.cr:not([data-cr-surface="analytics"]) :is(.cr-card, .cr-app-card, .cr-project-card, .cr-asset-card, .cr-row, .cr-topology__node, .cr-system-node):hover {
+  border-color: rgba(229, 46, 61, 0.45);
+  background: var(--os-surface-hover);
+}
+
+/* Unified OS Buttons, Pills, Filter Chips, Segmented Controls */
+body.cr:not([data-cr-surface="analytics"]) .cr-btn {
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 14px;
+  border: 1px solid var(--os-line);
+  background: rgba(24, 22, 29, 0.88);
+  color: #fff;
+  font: 600 14px/1.15 system-ui, -apple-system, sans-serif;
+  text-transform: none;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-btn--primary {
+  background: linear-gradient(180deg, #e52e3d, #b81928);
+  border-color: rgba(255, 110, 124, 0.48);
+  box-shadow: 0 8px 24px -6px rgba(229, 46, 61, 0.5);
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-btn--ghost {
+  background: rgba(18, 17, 22, 0.72);
+  color: #f1edf6;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-filterchips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-filterchips::-webkit-scrollbar {
+  display: none;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-chip {
+  flex: none;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--os-line);
+  background: rgba(18, 17, 23, 0.85);
+  color: #cbc5d4;
+  font: 500 13px/1 system-ui, -apple-system, sans-serif;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-chip.is-on {
+  background: linear-gradient(180deg, rgba(164, 24, 38, 0.56), rgba(92, 12, 22, 0.62));
+  border-color: rgba(255, 74, 92, 0.68);
+  color: #fff;
+  box-shadow: 0 0 16px rgba(229, 46, 61, 0.3);
+}
+
+/* Unified Form Inputs / Selects / Textareas across all mini-apps (iOS zoom safe) */
+body.cr:not([data-cr-surface="analytics"]) :is(.cr-input, .cr-select, .cr-textarea, .cr-gen input:not([type="checkbox"]), .cr-gen select, .cr-gen textarea, [class^="crm-"] :is(input:not([type="checkbox"]), select, textarea), [class^="crs-"] :is(input:not([type="checkbox"]), select, textarea), [class^="crl-"] :is(input:not([type="checkbox"]), select, textarea), [class^="crd-"] :is(input:not([type="checkbox"]), select, textarea), [class^="cfp-"] :is(input:not([type="checkbox"]), select, textarea), [class^="cu-"] :is(input:not([type="checkbox"]), select, textarea), [class^="crf-"] :is(input:not([type="checkbox"]), select, textarea), [class^="crb-"] :is(input:not([type="checkbox"]), select, textarea), [class^="is-"] :is(input:not([type="checkbox"]), select, textarea), [class^="nc-"] :is(input:not([type="checkbox"]), select, textarea), [class^="sr-"] :is(input:not([type="checkbox"]), select, textarea)) {
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--os-line);
+  background: rgba(14, 13, 18, 0.92);
+  color: #fff;
+  font-size: max(16px, 1rem);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* Pipeline Kanban: clean stacked columns on phone, fluid multi-column on desktop */
+body.cr:not([data-cr-surface="analytics"]) .cr-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  overflow: visible;
+}
+
+@media (min-width: 820px) {
+  body.cr:not([data-cr-surface="analytics"]) .cr-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  body.cr:not([data-cr-surface="analytics"]) .cr-board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-board__col {
+  background: var(--os-surface);
+  border: 1px solid var(--os-line);
+  border-radius: 18px;
+  padding: 12px;
+  min-width: 0;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-board__col header {
+  color: #fff;
+  font: 600 14px/1.2 system-ui, -apple-system, sans-serif;
+  padding: 2px 2px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 10px;
+}
+
+/* Phone-first Data Tables -> Clean Obsidian Cards below 760px, Sleek Table from 760px */
+body.cr:not([data-cr-surface="analytics"]) .cr-table-wrap {
+  overflow: visible;
+  min-width: 0 !important;
+  max-width: 100%;
+  width: 100%;
+  border: 0;
+  background: transparent;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-data-table,
+body.cr:not([data-cr-surface="analytics"]) .cr-data-table tbody,
+body.cr:not([data-cr-surface="analytics"]) .cr-data-table tr,
+body.cr:not([data-cr-surface="analytics"]) .cr-data-table td {
+  display: block;
+  min-width: 0 !important;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-data-table thead {
+  display: none;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-data-table tbody tr {
+  background: var(--os-surface);
+  border: 1px solid var(--os-line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-data-table tbody tr:hover {
+  border-color: rgba(229, 46, 61, 0.45);
+  background: var(--os-surface-hover);
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-data-table td {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  text-align: right;
+  font-size: 13px;
+  color: #f1edf6;
+  overflow-wrap: anywhere;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-data-table td:last-child {
+  border-bottom: 0;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-data-table td::before {
+  content: attr(data-label);
+  text-align: left;
+  font: 600 11px/1.2 system-ui, -apple-system, sans-serif;
+  color: var(--os-muted);
+  flex: none;
+}
+
+@media (min-width: 760px) {
+  body.cr:not([data-cr-surface="analytics"]) .cr-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--os-line);
+    border-radius: 18px;
+    background: var(--os-surface);
+  }
+  body.cr:not([data-cr-surface="analytics"]) .cr-data-table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+  }
+  body.cr:not([data-cr-surface="analytics"]) .cr-data-table thead {
+    display: table-header-group;
+  }
+  body.cr:not([data-cr-surface="analytics"]) .cr-data-table tbody {
+    display: table-row-group;
+  }
+  body.cr:not([data-cr-surface="analytics"]) .cr-data-table thead tr,
+  body.cr:not([data-cr-surface="analytics"]) .cr-data-table tbody tr {
+    display: table-row;
+    width: auto;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 0;
+    background: transparent;
+    margin: 0;
+    padding: 0;
+    backdrop-filter: none;
+  }
+  body.cr:not([data-cr-surface="analytics"]) .cr-data-table tbody tr:hover {
+    background: rgba(229, 46, 61, 0.08);
+  }
+  body.cr:not([data-cr-surface="analytics"]) .cr-data-table th {
+    display: table-cell;
+    width: auto;
+    padding: 12px 14px;
+    text-align: left;
+    font: 600 11px/1.2 system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.06em;
+    color: var(--os-muted);
+    background: rgba(14, 13, 18, 0.94);
+    border-bottom: 1px solid var(--os-line);
+  }
+  body.cr:not([data-cr-surface="analytics"]) .cr-data-table td {
+    display: table-cell;
+    width: auto;
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 0;
+  }
+  body.cr:not([data-cr-surface="analytics"]) .cr-data-table td::before {
+    content: none;
+  }
+}
+
+/* Harmonize satellite workspaces, Inspector drawer, Command Palette, & Modals */
+body.cr:not([data-cr-surface="analytics"]) :is(.cr-inspector, .cr-palette__box, .cr-sheet__box, .crm-card, .crs-card, .crl-card, .crd-card, .cfp-card, .cu-card, .crf-card, .crb-card, .is-card, .nc-card, .sr-card, .eup-card, .wr-card) {
+  background: var(--os-surface-solid);
+  border: 1px solid var(--os-line);
+  border-radius: 18px;
+  color: var(--os-text);
+  min-width: 0;
+}
+
+body.cr:not([data-cr-surface="analytics"]) :is(.cr-system-event, .cr-system-evidence) {
+  border-color: var(--os-line);
+  color: var(--os-text);
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-topology {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-topology__edge {
+  display: none;
+}
+
+@media (min-width: 760px) {
+  body.cr:not([data-cr-surface="analytics"]) .cr-topology {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }

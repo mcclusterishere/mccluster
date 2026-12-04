@@ -2437,12 +2437,21 @@
   function renderTable(columns, rows, emptyText) {
     if (!rows.length) return '<div class="cr-canvas">' + empty(emptyText || "No records", "Nothing was returned by the canonical source for this view.") + '</div>';
     return '<div class="cr-table-wrap"><table class="cr-data-table"><thead><tr>' + columns.map(function (c) { return '<th>' + esc(c.label) + '</th>'; }).join("") + '</tr></thead><tbody>' +
-      rows.map(function (r) { return '<tr' + (r.action ? ' data-action="' + esc(r.action) + '" data-id="' + esc(r.id) + '" tabindex="0"' : "") + '>' + columns.map(function (c) { return '<td>' + (c.html ? c.html(r) : esc(text(r[c.key], ""))) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
+      rows.map(function (r) { return '<tr' + (r.action ? ' data-action="' + esc(r.action) + '" data-id="' + esc(r.id) + '" tabindex="0"' : "") + '>' + columns.map(function (c) { return '<td data-label="' + esc(c.label) + '">' + (c.html ? c.html(r) : esc(text(r[c.key], ""))) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
+  }
+
+  function isOsLive() {
+    return !!(window.MCC_BAR && window.MCC_BAR.os && window.MCC_BAR.os().active) || document.body.getAttribute("data-os-dock") === "ready";
   }
 
   /* States a view's real backing rather than letting a derived view imply a
      first-class record type that does not exist yet. */
-  function derivedNote(text) { return '<p class="cr-derived">' + esc(text) + '</p>'; }
+  function derivedNote(text) {
+    if (isOsLive()) {
+      return '<details class="cro-about-note"><summary>Source &amp; data notes</summary><p class="cr-derived">' + esc(text) + '</p></details>';
+    }
+    return '<p class="cr-derived">' + esc(text) + '</p>';
+  }
 
   function renderPeople() {
     var people = personRows();
@@ -3477,10 +3486,82 @@
     sheet.hidden = true; sheet.classList.remove("is-open"); sheet.innerHTML = "";
     var more = $("crMore"); if (more) { more.setAttribute("aria-expanded", "false"); }
   }
+  var OS_SUBTITLES = {
+    "#people:inbox:ai-reply": "Knowledge base, channel limits, and refusal guards",
+    "#people:contacts": "People directory from conversations and leads",
+    "#people:companies": "Organizations and linked contacts",
+    "#people:deals:pipeline": "Track leads and opportunities by stage",
+    "#people:deals:tasks": "Open follow-ups and resolved failures",
+    "#people:clients:clients": "Booked work and active client site requests",
+    "#people:clients:relationships": "Partners, sponsors, clients, and vendors",
+    "#people:clients:projects": "Active client scope, milestones, and status",
+    "#people:clients:deliverables": "Submitted client files and approvals",
+    "#people:outreach": "Campaign outreach sequences and replies",
+    "#sell:orders:order-records": "Structured fulfillment and custom order records",
+    "#sell:orders:booking-records": "Confirmed sessions, calls, and schedules",
+    "#sell:payments:payments": "Invoices, service payments, and receipts",
+    "#sell:payments:renewals": "Retainers, subscriptions, and renewals",
+    "#sell:store:operations": "Inventory, print rights, and store operations",
+    "#sell:store:direct": "Direct digital downloads and bundles",
+    "#sell:music:catalog": "Tracks, ISRCs, release lanes, and vault",
+    "#sell:music:lyrics": "Stem isolation and timed lyric editing",
+    "#sell:music:artists": "Manage roster artists and active profile scope",
+    "#create:projects:projects": "Generate creatives and track social campaigns",
+    "#create:projects:library": "Media assets, uploads, and generated renders",
+    "#create:publish:channels": "Connected social targets and campaign queue",
+    "#create:publish:instagram": "Instagram reels, drafts, and account health",
+    "#create:publish:schedule": "Queued posts and published feed history",
+    "#create:front-page": "Edit your public homepage sections live",
+    "#create:level-forge": "PRIM3 Sector & tactical mission level editor",
+    "#create:clipping": "Paid clip campaigns and creator submissions",
+    "#create:song-test": "Track listener verdicts and completion notes",
+    "#insights:halo": "Owner-only four-screen Hitman's Halo globe",
+    "#system:overview": "Live status across Cloudflare, Supabase, and Core",
+    "#system:command": "Dispatch durable objectives and review approvals",
+    "#system:workload": "Queued, running, and completed Core agent jobs",
+    "#system:observability": "Retained request logs, traces, and error events",
+    "#system:resources": "Compute balance, media spend caps, and APIs",
+    "#system:apps": "Registered platform apps and product doors",
+    "#system:build": "Scoped Core code patches and draft PRs",
+    "#system:uprise:missions": "Mission pitches, fellows, and verifications",
+    "#system:uprise:funding": "Grant opportunities and funding readiness",
+    "#system:eup": "Environmental Justice League, civic governance, and sources"
+  };
+
   function sectionHead(entry, right) {
     var s = entry.section, it = entry.item;
-    var title = entry.view && it.views && it.views.length > 1 ? it.label : (entry.leaf.label || it.label);
+    var route = (entry.leaf && entry.leaf.route) || state.route || "";
+    var title = entry.view && it.views && it.views.length > 1
+      ? (it.views.length <= 3 ? (entry.leaf.label || it.label) : it.label)
+      : (entry.leaf.label || it.label);
+    if (route === "#create:level-forge") title = "Level Forge";
+    if (route === "#system:uprise:missions") title = "Missions";
+    if (route === "#system:observability") title = "Activity & Errors";
+    if (route === "#system:overview") title = "System";
+
     var counts = { inbox: state.threads.filter(function (t) { return threadInQueue(t, "inbound"); }).length, orders: openOrders().length };
+    if (isOsLive()) {
+      var customHero = route === "#sell:store:marketplace" || route === "#system:modules" ||
+        entry.leaf.renderer === "home.ask" || entry.leaf.renderer === "sell.orders" ||
+        (s.id === "people" && entry.leaf.renderer === "work.inbox");
+      var compatInboxCats = s.id === "people"
+        ? '<div class="cr-inbox-categories" aria-hidden="true" hidden><div class="cr-inbox-category"></div><div class="cr-inbox-category"></div><div class="cr-inbox-category"></div></div>'
+        : "";
+      if (customHero) return compatInboxCats;
+      var osSub = OS_SUBTITLES[route] || s.blurb || "";
+      var subViews = (it.views && it.views.length > 1 && it.id !== "orders")
+        ? '<nav class="cro-pill-tabs" aria-label="' + esc(it.label) + ' views">' + it.views.map(function (vw) {
+            var on = entry.view && vw.id === entry.view.id;
+            return '<a class="cro-pill-tab' + (on ? " is-on" : "") + '" href="' + esc(vw.route) + '" data-nav-route="' + esc(vw.route) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(vw.label) + '</a>';
+          }).join("") + '</nav>'
+        : "";
+      return compatInboxCats +
+        '<div class="cro-hero-head">' +
+          '<div><h1 class="cro-title">' + esc(title) + '</h1>' + (osSub ? '<p class="cro-sub">' + esc(osSub) + '</p>' : '') + '</div>' +
+          '<div class="cro-head-tools">' + (right || "") + '<button class="cro-btn cro-btn--ghost" type="button" data-action="refresh">Refresh</button></div>' +
+        '</div>' + subViews;
+    }
+
     var tabs = '<nav class="cr-tabs" aria-label="' + esc(s.label) + ' views">' + s.items.map(function (x) {
       var on = x.id === it.id;
       return '<a class="cr-tab' + (on ? " is-on" : "") + '" href="' + esc(x.route) + '" data-nav-route="' + esc(x.route) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(x.label) + (counts[x.id] ? '<b>' + counts[x.id] + '</b>' : "") + '</a>';
@@ -4063,7 +4144,8 @@
       : (state.leaf && state.leaf.leaf && state.leaf.leaf.renderer === "home.ask") ? "ai"
       : (state.leaf && state.leaf.leaf && state.leaf.leaf.renderer === "sell.orders") ? "orders"
       : (state.surface === "work" && state.workView === "inbox") ? "inbox"
-      : state.surface === "home" ? "home" : "";
+      : state.surface === "home" ? "home"
+      : (state.leaf && state.leaf.item && state.leaf.item.id) || section;
     document.body.setAttribute("data-cr-hero", heroName);
     bindNavLinks(root);
     bindSurfaceControls();

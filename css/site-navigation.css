@@ -157,6 +157,31 @@ html.globe-editorial .mcc-dock-hints{display:none!important}
 @keyframes mcc-dock-cue{from{opacity:.6}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.mcc-dock-hints button{animation:none}}
 
+/* In OS mode, phones swipe natively across the beveled dock without chevrons covering edge tabs;
+   at min-width: 760px mouse controls sit beside the bevel bar cleanly. */
+body[data-os-dock="ready"].cr .mcc-dock-hints{
+  display:none;
+}
+@media(min-width:760px){
+  body[data-os-dock="ready"].cr .mcc-dock-hints{
+    display:flex;
+    bottom:calc(max(12px,env(safe-area-inset-bottom)) + 13px);
+    left:max(6px,env(safe-area-inset-left));
+    right:max(6px,env(safe-area-inset-right));
+    max-width:min(70rem,calc(100vw - 12px));
+  }
+  body[data-os-dock="ready"].cr .mcc-dock-hints button{
+    width:36px;
+    min-height:44px;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,.16);
+    background:rgba(12,11,16,.9);
+    box-shadow:0 4px 18px rgba(0,0,0,.78);
+    font-size:18px;
+    opacity:.92;
+  }
+}
+
 /* =========================================================================
    McCluster OS — Multi-Spot Beveled Obsidian Dock (.appbar--os)
    Phone-first (~5 crisp spots at 390px, horizontal glide across all unlocked).
@@ -168,14 +193,14 @@ body[data-os-dock="ready"] .appbar--os{
   align-items:center;
   justify-content:safe center;
   gap:2px;
-  padding:6px 8px;
+  padding:6px 12px;
   border-radius:26px;
   overflow-x:auto;
   overflow-y:hidden;
   overscroll-behavior-x:contain;
   scrollbar-width:none;
   scroll-snap-type:x proximity;
-  scroll-padding-inline:8px;
+  scroll-padding-inline:12px;
   touch-action:pan-x pan-y pinch-zoom;
   background:linear-gradient(180deg,rgba(26,24,30,.95),rgba(11,10,14,.97));
   backdrop-filter:blur(22px) saturate(1.2);
@@ -242,9 +267,9 @@ body[data-os-dock="ready"] .appbar--os .appbar__tab[aria-current="page"]::after{
 @media(min-width:760px){
   body[data-os-dock="ready"] .appbar--os{
     width:fit-content;
-    min-width:min(36rem,calc(100vw - 48px));
-    max-width:min(68rem,calc(100vw - 48px));
-    padding:7px 12px;
+    min-width:min(36rem,calc(100vw - 112px));
+    max-width:min(62rem,calc(100vw - 112px));
+    padding:7px 14px;
     gap:4px;
   }
   body[data-os-dock="ready"] .appbar--os .appbar__tab{flex:0 0 74px}
