@@ -40,6 +40,8 @@ export async function createOwnerWorkspaceDatabase({ modulePath = process.env.PG
       'supabase/migrations/20260919021007_compute_capability_concurrency_live_reconcile.sql',
       'supabase/migrations/20260919021013_compute_crypto_search_path_reconcile.sql',
       'supabase/migrations/20261020210718_compute_lease_authority_v2.sql',
+      'supabase/migrations/20261005071308_control_observability_events_v1.sql',
+      'supabase/migrations/20261005074135_control_observability_events_v2.sql',
     ]) await db.exec(read(file));
     // Exact canonical queue DDL; the remainder creates unrelated ontology tables.
     const ontology = read('supabase/migrations/20260919053445_operational_ontology_v1.sql');
@@ -60,7 +62,7 @@ export async function createOwnerWorkspaceDatabase({ modulePath = process.env.PG
   } catch (error) { await db.close(); throw error; }
 }
 
-const TABLES = new Set(['orgs','org_members','ops_compute_nodes','ops_compute_enrollments','ops_compute_tasks','ops_compute_leases','ops_compute_nonces','ops_compute_pairs','ops_compute_pair_reservations','ops_ai_threads','ops_ai_messages','ops_agent_jobs']);
+const TABLES = new Set(['orgs','org_members','ops_compute_nodes','ops_compute_enrollments','ops_compute_tasks','ops_compute_leases','ops_compute_nonces','ops_compute_pairs','ops_compute_pair_reservations','ops_ai_threads','ops_ai_messages','ops_agent_jobs','control_observability_events']);
 function identifier(value) { if (!/^[a-z][a-z0-9_]*$/.test(value)) throw new Error('Unsupported fixture identifier'); return `"${value}"`; }
 function field(value) {
   const parts = value.split('->>');

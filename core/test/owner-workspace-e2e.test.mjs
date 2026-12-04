@@ -100,6 +100,17 @@ test('owner session to signed worker: parallel streamed durable turns, stop, rev
     assert.equal(workers[0].requests.length, otherRequests);
     const lease = await db.query('select node_id from ops_compute_leases where task_id = $1 and status = $2', [answer.compute_task_id, 'done']);
     assert.deepEqual(lease.rows, [{ node_id: workers[1].nodeId }]);
+    const telemetry = await db.query(`select source, outcome, resource_id, detail
+      from control_observability_events where org_id = $1 and request_id = $2
+        and event_name = 'ai.inference.completed'`, [ORG, connected.turn_id]);
+    assert.equal(telemetry.rows.length, 1, 'Core records one completion event for the signed turn');
+    const [event] = telemetry.rows;
+    assert.equal(event.source, 'core');
+    assert.equal(event.outcome, 'ok');
+    assert.equal(event.resource_id, answer.thread_id);
+    assert.equal(event.detail.node_id, workers[1].nodeId);
+    assert.equal(event.detail.model, answer.model);
+    assert.equal(event.detail.implementation, answer.implementation);
 
     workers[0].generation.delayMs = 1000;
     const stopped = await submit(await thread('Stop this run'), workers[0]);
