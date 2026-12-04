@@ -2,7 +2,7 @@ name: Equity Uprise Core V2 CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'claude/hq-funnel-lab-pilot']
   push:
     branches:
       - main
