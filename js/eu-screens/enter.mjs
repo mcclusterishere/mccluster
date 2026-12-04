@@ -72,6 +72,35 @@ export function openScreenById(registry, screenId, { pose = null, floor = null, 
   return { url, returnPoint: rp, token };
 }
 
+/* HQ stations (docs/design/equity-uprise-building/HQ-STATION-WIRING.md): a screen bound to a wired station opens the
+   station's one app route (/hq/station.html?id=<station>), the same route the mobile scroll view links to, carrying the
+   same return point so "Back to the building" lands on this pose. The route is navigation only; the station page asks
+   the server for access on every load. */
+export const STATION_ROUTE = /^\/hq\/station\.html\?id=(b1|f[1-6]|l7)-[a-z0-9-]{2,60}$/;
+export function buildStationUrl(route, returnPoint, base = siteRoot()) {
+  if (typeof route !== "string" || !STATION_ROUTE.test(route)) throw new Error("invalid station route");
+  const root = base.endsWith("/") ? base : base + "/";
+  const u = new URL(route.slice(1), "https://station.invalid" + root);
+  if (returnPoint) u.searchParams.set("return", encodeReturn(returnPoint));
+  return u.pathname + u.search;
+}
+export function openStationRoute(route, { screen, pose = null, floor = null, room = null, mode, src = "viewer", navigate = true, base = siteRoot(), loc = globalThis.location, hist = globalThis.history } = {}) {
+  const m = normalizeMode(mode || getPref("mode", "WORKPLACE"));
+  const rp = validateReturnPoint({
+    href: loc ? currentHref(loc) : "/screens/building.html",
+    floor: floor || screen?.floor, room: room || screen?.room?.zone_id, mode: m,
+    pose: pose || (screen ? approachPose(screen) : null), screen: screen?.screen_id, src,
+  });
+  const token = encodeReturn(rp);
+  const url = buildStationUrl(route, rp, base);
+  if (navigate && loc) {
+    try { if (hist && hist.replaceState) hist.replaceState(hist.state, "", rp.href + "#" + RETURN_HASH_KEY + "=" + token); } catch (e) { /* non-fatal */ }
+    markEntry(token);
+    loc.assign(url);
+  }
+  return { url, returnPoint: rp, token };
+}
+
 /* the return point the building should restore now, if any; strips the hash so a reload does not repeat it */
 export function consumeReturn({ loc = globalThis.location, hist = globalThis.history } = {}) {
   const pending = takePendingReturn();
@@ -82,7 +111,7 @@ export function consumeReturn({ loc = globalThis.location, hist = globalThis.his
   return validateReturnPoint(pending) || fromHash || null;
 }
 
-export function createScreenHooks({ THREE, camera, controls = null, registry, getMode = () => "WORKPLACE", getFloor = () => null, src = "viewer", onOpen = null }) {
+export function createScreenHooks({ THREE, camera, controls = null, registry, getMode = () => "WORKPLACE", getFloor = () => null, src = "viewer", onOpen = null, stationRoutes = null }) {
   if (!THREE) throw new Error("createScreenHooks needs the host's THREE");
   const bound = new Map();   /* screen id -> [meshes] */
   const proxies = new Map(); /* screen id -> proxy mesh */
@@ -153,6 +182,10 @@ export function createScreenHooks({ THREE, camera, controls = null, registry, ge
     const s = typeof screen === "string" ? screenById(registry, screen) : screen;
     if (!s) return null;
     if (onOpen) onOpen(s);
+    const station = stationRoutes && typeof stationRoutes.get === "function" ? stationRoutes.get(s.screen_id) : null;
+    if (station && station.route) {
+      return openStationRoute(station.route, { screen: s, pose: currentPose(), floor: getFloor() || s.floor, room: s.room.zone_id, mode: getMode(), src, ...extra });
+    }
     return openScreenById(registry, s.screen_id, { pose: currentPose(), floor: getFloor() || s.floor, room: s.room.zone_id, mode: getMode(), src, ...extra });
   }
 

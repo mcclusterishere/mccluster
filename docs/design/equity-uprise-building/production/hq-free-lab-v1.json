@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "status": "draft-for-owner-review",
+  "contract": "docs/design/equity-uprise-building/HQ-FUNNEL-LAB-PILOT.md",
+  "synthetic": true,
+  "synthetic_notice": "Fictional equipment and data. The machine, its maker, its serial number and every reading below are invented for this lab. Nothing here describes a real product, a real fault report or a real person.",
+  "labs": [
+    {
+      "lab_id": "diagnose-bench-07",
+      "version": "1.0.0",
+      "pack_id": "hq-free-lab",
+      "scenario_id": "HQ-DIAGNOSE-BENCH-07-V1",
+      "title": "Can you diagnose this machine?",
+      "short": "A fictional workstation keeps shutting itself off. Gather evidence, name the fault and write it up.",
+      "minutes": 10,
+      "floors": {
+        "F1": {
+          "station": "f1-orientation",
+          "heading": "Floor 1 · Arrival & Intake",
+          "picture": "F01_ENTRY",
+          "intro": "A repair ticket came in at the front desk. Meet the machine, read the ticket, then check in to start the lab. Your work is private to your account."
+        },
+        "F5": {
+          "station": "f5-source-review",
+          "heading": "Floor 5 · Policy + Proof",
+          "picture": "F05_EL_CARREL",
+          "intro": "Run checks to gather evidence, then name the fault and choose a fix. A wrong answer gets feedback; you can try again."
+        },
+        "F6": {
+          "station": "f6-tabletop-briefing",
+          "heading": "Floor 6 · Executive Command",
+          "picture": "F06_HALO_CLOSE",
+          "intro": "Your diagnostic report is built only from what you actually did on Floor 5. Print it or save it as a PDF."
+        }
+      },
+      "machine": {
+        "name": "Bench workstation BW-07",
+        "maker": "Fictional: Uprise Bench Works (not a real company)",
+        "serial": "SIM-BW07-0001",
+        "specs": [
+          "8-core desktop processor, tower air cooler with one 120 mm fan",
+          "32 GB memory in two modules",
+          "1 TB solid-state drive",
+          "650 W power supply",
+          "Three years in a dusty repair-shop corner"
+        ],
+        "ticket": "\"It runs fine for about ten minutes when we start a big render, then it just switches off. No warning. It turns back on straight away, and the fan is loud before it dies.\" (fictional customer)"
+      },
+      "symptoms": [
+        "Powers off without warning about ten minutes into a heavy workload",
+        "Powers back on normally right afterwards",
+        "Fan noise rises sharply before each shutdown",
+        "Light use (email, documents) runs all day without a shutdown"
+      ],
+      "checks": [
+        {
+          "check_id": "hw-monitor",
+          "label": "Read the firmware hardware monitor under load",
+          "result": "CPU temperature climbs from 41 °C at idle to 99 °C after nine minutes of load. The CPU fan reads 2,400 RPM, its maximum.",
+          "relevant": true
+        },
+        {
+          "check_id": "event-log",
+          "label": "Read the system event log",
+          "result": "Each unexpected shutdown is preceded by \"CPU thermal trip: package temperature limit exceeded\". No power-loss or memory events.",
+          "relevant": true
+        },
+        {
+          "check_id": "inspect-cooler",
+          "label": "Open the case and inspect the CPU cooler",
+          "result": "The fan spins. The heatsink fins are packed with grey dust and lint; very little air passes through them.",
+          "relevant": true
+        },
+        {
+          "check_id": "psu-voltages",
+          "label": "Measure the power supply rails under load",
+          "result": "12 V, 5 V and 3.3 V rails all stay within ±2 % right up to the shutdown.",
+          "relevant": false
+        },
+        {
+          "check_id": "memory-test",
+          "label": "Run a full memory test",
+          "result": "Four passes, zero errors on both modules.",
+          "relevant": false
+        },
+        {
+          "check_id": "disk-health",
+          "label": "Read the drive's health report",
+          "result": "Drive healthy: 0 reallocated sectors, 3 % wear, no errors logged.",
+          "relevant": false
+        }
+      ],
+      "diagnoses": [
+        {
+          "diagnosis_id": "cpu-overheating-dust",
+          "label": "The CPU overheats because the cooler is clogged with dust, and the processor's thermal protection shuts the machine off",
+          "correct": true,
+          "feedback": "Right. The temperature climbs to the thermal limit under load, the event log records a thermal trip before each shutdown, and the clogged heatsink explains why."
+        },
+        {
+          "diagnosis_id": "psu-failing",
+          "label": "The power supply is failing under load",
+          "correct": false,
+          "feedback": "Not this time. A failing supply would show sagging rails or power-loss events. Which check measured the rails, and what did it find?"
+        },
+        {
+          "diagnosis_id": "memory-fault",
+          "label": "A memory module is faulty",
+          "correct": false,
+          "feedback": "Not this time. Faulty memory usually crashes with errors rather than switching off cleanly, and a memory test would find it. Look at what the temperature does under load."
+        },
+        {
+          "diagnosis_id": "os-corruption",
+          "label": "The operating system is corrupted",
+          "correct": false,
+          "feedback": "Not this time. A software fault would not cut power instantly, and the shutdowns line up with heavy load. Check what the event log says right before each one."
+        }
+      ],
+      "fixes": [
+        {
+          "fix_id": "clean-cooler-repaste",
+          "label": "Power down, clean the heatsink and fan, renew the thermal paste, then rerun the load test while watching temperatures",
+          "correct": true,
+          "feedback": "Good fix. It removes the cause and the load test proves the result."
+        },
+        {
+          "fix_id": "replace-psu",
+          "label": "Replace the power supply",
+          "correct": false,
+          "feedback": "That spends money on a part the evidence cleared. Choose a fix that addresses the cause you identified."
+        },
+        {
+          "fix_id": "disable-thermal",
+          "label": "Disable thermal protection in the firmware so it stops shutting down",
+          "correct": false,
+          "feedback": "Unsafe. Thermal protection is what prevents permanent damage. Fix the cooling instead."
+        },
+        {
+          "fix_id": "reinstall-os",
+          "label": "Reinstall the operating system",
+          "correct": false,
+          "feedback": "The evidence points at hardware cooling, not software. Choose a fix that addresses the cause."
+        }
+      ],
+      "rubric": {
+        "rubric_id": "hq-diagnose-rubric",
+        "version": "1.0.0",
+        "levels": [0, 1, 2, 3],
+        "criteria": [
+          {
+            "criterion_id": "evidence",
+            "label": "Gathered the evidence that matters",
+            "auto": "relevant checks run: 3 → 3, 2 → 2, 1 → 1, none → 0"
+          },
+          {
+            "criterion_id": "diagnosis",
+            "label": "Named the fault",
+            "auto": "correct on attempt 1 → 3, attempt 2 → 2, later → 1, never → 0"
+          },
+          {
+            "criterion_id": "fix",
+            "label": "Chose a safe, proportionate fix",
+            "auto": "correct on attempt 1 → 3, attempt 2 → 2, later → 1, never → 0"
+          },
+          {
+            "criterion_id": "efficiency",
+            "label": "Worked efficiently",
+            "auto": "irrelevant checks run: 0 → 3, 1 → 2, 2 → 1, 3 → 0"
+          }
+        ],
+        "completion_threshold": 8,
+        "note": "The automated score is a suggestion shown to the facilitator. Only a facilitator's grade can issue a completion record, and a completion record is an internal Equity Uprise record, never a certification or credential."
+      }
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "source_set": "docs/design/equity-uprise-building/production/hq-interior-v2 (PR #874)",
+  "note": "Downscaled copies of committed review renders for the HQ station pages. Geometry authority stays with the Blender set and Core V2; these are pictures, not plans.",
+  "images": {
+    "F01_ENTRY": {
+      "file": "hq/interiors/F01_ENTRY.webp",
+      "source": "docs/design/equity-uprise-building/production/hq-interior-v2/renders/F01_ENTRY.jpg",
+      "source_sha256": "4567460eadf887ee72936033df4db15956c39ad5e8261f7cdfce25314f47813c",
+      "sha256": "c97082c69ad26a9e3e13f1daf0908ad02704200e8a9fee49bd957c0f9dfadc09",
+      "width": 960,
+      "height": 540
+    },
+    "F02_EYE": {
+      "file": "hq/interiors/F02_EYE.webp",
+      "source": "docs/design/equity-uprise-building/production/hq-interior-v2/renders/F02_EYE.jpg",
+      "source_sha256": "1460a2b3573383210fec4ebcfc534eda8d8ed3ebf80cba5e5568bc197e132511",
+      "sha256": "f2016aecc9609ad233e4c48f65b2ac8f1d24003973802c173187bf2b6d18bc96",
+      "width": 960,
+      "height": 540
+    },
+    "F03_EYE": {
+      "file": "hq/interiors/F03_EYE.webp",
+      "source": "docs/design/equity-uprise-building/production/hq-interior-v2/renders/F03_EYE.jpg",
+      "source_sha256": "c488206693ca6f3d57777540a82673e8b3246f11ad9fc55feb894acc40a1d98b",
+      "sha256": "80499ce056582b0c32d0af724cf85f7250d0a65974d98f12f98894fef1effd79",
+      "width": 960,
+      "height": 540
+    },
+    "F04_EYE": {
+      "file": "hq/interiors/F04_EYE.webp",
+      "source": "docs/design/equity-uprise-building/production/hq-interior-v2/renders/F04_EYE.jpg",
+      "source_sha256": "d8c5f395c46d3ff93baf25a50a66756dc3136f8ea544c0852dcdbd6b343540e2",
+      "sha256": "ebba961ecc4be4d81068c273725c0d9add560a5430018abf28a06d4e540c4b36",
+      "width": 960,
+      "height": 540
+    },
+    "F05_EYE": {
+      "file": "hq/interiors/F05_EYE.webp",
+      "source": "docs/design/equity-uprise-building/production/hq-interior-v2/renders/F05_EYE.jpg",
+      "source_sha256": "a20fa47e6ca91647f43ed878c6897254e53cf13fdde20195d1abc559edc9d40e",
+      "sha256": "f5cdd037b7b48c1e8cccd27834f8360a55b04dead8ac8affc91bc865d0980214",
+      "width": 960,
+      "height": 540
+    },
+    "F06_EYE": {
+      "file": "hq/interiors/F06_EYE.webp",
+      "source": "docs/design/equity-uprise-building/production/hq-interior-v2/renders/F06_EYE.jpg",
+      "source_sha256": "52a2b8508b1dc2cebeeda91a457c3ef4cb0de48e140431af3f4719b1de0da53e",
+      "sha256": "43797f09021309d69a51461c1d303b862b8dab0e108e901da10d5ec9092f161b",
+      "width": 960,
+      "height": 540
+    },
+    "F07_EYE": {
+      "file": "hq/interiors/F07_EYE.webp",
+      "source": "docs/design/equity-uprise-building/production/hq-interior-v2/renders/F07_EYE.jpg",
+      "source_sha256": "6aae0fc84f5406135e1284cdc8c6ebc5f50b17720eb6b748420485a86434e234",
+      "sha256": "ebaa8fed28376a5b4539d8dd55789f73944a517e1f8762e7bf128cf5b0950fea",
+      "width": 960,
+      "height": 540
+    },
+    "F04_EL_DESK": {
+      "file": "hq/interiors/F04_EL_DESK.webp",
+      "source": "docs/design/equity-uprise-building/production/hq-interior-v2/renders/F04_EL_DESK.jpg",
+      "source_sha256": "d85f755624564dac708aaedaa166efa8bef40c4bae003739354b618f1a3dce1a",
+      "sha256": "23753f0d06b46cde6b2025b3f790584c8e269982172c594159c8aebe2437ed21",
+      "width": 960,
+      "height": 540
+    },
+    "F05_EL_CARREL": {
+      "file": "hq/interiors/F05_EL_CARREL.webp",
+      "source": "docs/design/equity-uprise-building/production/hq-interior-v2/renders/F05_EL_CARREL.jpg",
+      "source_sha256": "81f904d2c27504e3414638da482d07d8bc120614ecb35a19a77931ba640c16df",
+      "sha256": "0486ea89b0d4e22610ecdb22df6ea4de051da7e41d505edc89b5a8f708808b69",
+      "width": 960,
+      "height": 540
+    },
+    "F06_HALO_CLOSE": {
+      "file": "hq/interiors/F06_HALO_CLOSE.webp",
+      "source": "docs/design/equity-uprise-building/production/hq-interior-v2/renders/F06_HALO_CLOSE.jpg",
+      "source_sha256": "392ef72471d5c4856c5d0c8c0815856dabdb70bac157fb5e4230bd2830c0ed5e",
+      "sha256": "307590d47ccb16d71d2932090f2a6e70d6198e0ca95530468b5f99e66b48b91e",
+      "width": 960,
+      "height": 540
+    }
+  }
+}

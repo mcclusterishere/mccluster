@@ -11,6 +11,7 @@ import { handlePrim3Levels, PRIM3_LEVELS_PREFIX } from './prim3/levels.js';
 import { handleMissionSources, MISSION_SOURCES_PREFIX } from './mission-sources.js';
 import { handleNewsDesk, NEWS_DESK_PATH } from './prim3/news-desk.js';
 import { handleLearning, LEARNING_PATH } from './prim3/learning.js';
+import { handleHq, HQ_PATH } from './hq/stations.js';
 import seekFirst from './seek-first/index.js';
 import { buildEquityUpriseHaloProjection } from './seek-first/equity-uprise-halo.js';
 import { handleWorldLayers } from './world-layers.js';
@@ -181,6 +182,12 @@ export default {
       /* PRIM3 learning evidence: lab sessions, certificates, pathways, HSEEP exercises; house owner only for now (./prim3/learning.js) */
       if (path === LEARNING_PATH || path.startsWith(`${LEARNING_PATH}/`)) {
         return handleLearning(request, env, { requireHouseOwner, authUser });
+      }
+
+      /* Equity Uprise HQ stations: one station ID and app route for the 3D building and the scroll view; the target's
+         own membership decides every call (./hq/stations.js, docs/design/equity-uprise-building/HQ-STATION-WIRING.md) */
+      if (path === HQ_PATH || path.startsWith(`${HQ_PATH}/`)) {
+        return handleHq(request, env, { requireHouseOwner, authUser });
       }
 
       if (path === '/v1/prim3' || path.startsWith('/v1/prim3/')) {

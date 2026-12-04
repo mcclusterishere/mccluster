@@ -177,12 +177,89 @@
         "js/policy-fellowship-desk.js"
       ]
     },
+    "creator-studio-assets": {
+      "kind": "bucket",
+      "pending": "20261129180000_creator_studio_daw_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/studio.js"
+      ]
+    },
+    "creator-studio-takes": {
+      "kind": "bucket",
+      "pending": "20261128190000_hq_stations_creator_studio_projects_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/stations.js"
+      ]
+    },
     "creator_site_cohort_grants": {
       "kind": "table",
       "pending": "20261010009000_creator_site_cohort_grants.sql",
       "callers": [
         "workers/mccluster/src/creator-site-publish.js",
         "workers/mccluster/src/creator-site-view.js"
+      ]
+    },
+    "creator_studio_assets": {
+      "kind": "table",
+      "pending": "20261129180000_creator_studio_daw_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/studio.js"
+      ]
+    },
+    "creator_studio_credits": {
+      "kind": "table",
+      "pending": "20261129180000_creator_studio_daw_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/studio.js"
+      ]
+    },
+    "creator_studio_project_members": {
+      "kind": "table",
+      "pending": "20261128190000_hq_stations_creator_studio_projects_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/stations.js"
+      ]
+    },
+    "creator_studio_projects": {
+      "kind": "table",
+      "pending": "20261128190000_hq_stations_creator_studio_projects_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/stations.js"
+      ]
+    },
+    "creator_studio_release_requests": {
+      "kind": "table",
+      "pending": "20261129180000_creator_studio_daw_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/studio.js"
+      ]
+    },
+    "creator_studio_take_release_consents": {
+      "kind": "table",
+      "pending": "20261129180000_creator_studio_daw_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/studio.js"
+      ]
+    },
+    "creator_studio_review_notes": {
+      "kind": "table",
+      "pending": "20261129180000_creator_studio_daw_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/studio.js"
+      ]
+    },
+    "creator_studio_sessions": {
+      "kind": "table",
+      "pending": "20261129180000_creator_studio_daw_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/studio.js"
+      ]
+    },
+    "creator_studio_takes": {
+      "kind": "table",
+      "pending": "20261128190000_hq_stations_creator_studio_projects_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/stations.js"
       ]
     },
     "eup_civic_read": {
@@ -260,6 +337,76 @@
       "pending": "eup_intake_v1.sql",
       "callers": [
         "workers/mccluster/src/eup/intake.js"
+      ]
+    },
+    "hq_lab_completions": {
+      "kind": "table",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_lab_grades": {
+      "kind": "table",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_lab_report_shares": {
+      "kind": "table",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_lab_runs": {
+      "kind": "table",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_pilot_cohorts": {
+      "kind": "table",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_pilot_grant_seat": {
+      "kind": "function",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_pilot_requests": {
+      "kind": "table",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_pilot_revoke_seat": {
+      "kind": "function",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_pilot_settings": {
+      "kind": "table",
+      "pending": "20261129120000_hq_free_lab_pilot_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/funnel.js"
+      ]
+    },
+    "hq_station_bindings": {
+      "kind": "table",
+      "pending": "20261128190000_hq_stations_creator_studio_projects_v1.sql",
+      "callers": [
+        "workers/mccluster/src/hq/stations.js"
       ]
     },
     "identity_apply_persona_event": {

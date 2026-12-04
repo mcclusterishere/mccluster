@@ -1,0 +1,106 @@
+/* Creator Studio DAW. Mobile first: recording works at phone width; breakpoints only add room for editing.
+   min-width queries only, minmax(0, 1fr) tracks, form controls at max(16px, …). Wide content (the timeline, the
+   step grid, the piano roll) scrolls inside its own box so the page never scrolls sideways. */
+.daw {
+  --d-bg: #0a0c10; --d-panel: #12161d; --d-panel2: #181d26; --d-line: #2a3240; --d-text: #eef2f7; --d-muted: #9aa6b7;
+  --d-accent: #7fd3ff; --d-rec: #ff4d5e; --d-ok: #57d9a3; --d-warn: #ffcb6b; --d-clip-audio: #2f6f8f; --d-clip-pattern: #6b4fa8; --d-clip-midi: #3d7d4f;
+  display: grid; gap: 12px; color: var(--d-text); font: 15px/1.45 Inter, system-ui, -apple-system, sans-serif; min-width: 0;
+}
+.daw .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; color: var(--d-muted); }
+.daw-head { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: end; }
+.daw-eyebrow { font: 700 11px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--d-muted); }
+.daw-title { margin: 4px 0 0; font-size: clamp(22px, 6vw, 32px); line-height: 1.1; }
+.daw-chip { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--d-line); font-size: 12px; color: var(--d-muted); }
+.daw-notice { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--d-warn); background: #241d0b; color: var(--d-text); font-size: 14px; }
+.daw-status { min-height: 1.4em; margin: 0; font-size: 14px; color: var(--d-muted); }
+.daw-status.ok { color: var(--d-ok); } .daw-status.err { color: var(--d-rec); }
+.daw-transport, .daw-tools, .daw-rec-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.daw-transport { position: sticky; top: 0; z-index: 4; padding: 8px; border-radius: 12px; background: rgba(10, 12, 16, .96); border: 1px solid var(--d-line); }
+.daw-spacer { flex: 1 1 0; }
+.daw-pos { min-width: 120px; color: var(--d-text) !important; font-size: 14px !important; }
+.dbtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--d-line); background: var(--d-panel2); color: var(--d-text); font: 700 14px/1.2 inherit; cursor: pointer; text-decoration: none; }
+.dbtn.primary { background: var(--d-accent); color: #04121b; border-color: transparent; }
+.dbtn.record { background: var(--d-rec); color: #1a0306; border-color: transparent; min-width: 140px; font-size: 16px; }
+.dbtn.record.live { animation: daw-pulse 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .dbtn.record.live { animation: none; } }
+@keyframes daw-pulse { 50% { box-shadow: 0 0 0 6px rgba(255, 77, 94, .25); } }
+.dbtn:disabled { opacity: .5; cursor: not-allowed; }
+.dbtn.file { position: relative; }
+.dmini { min-width: 36px; min-height: 36px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--d-line); background: var(--d-panel2); color: var(--d-text); font: 700 12px/1 inherit; cursor: pointer; }
+.dmini[aria-pressed="true"] { background: var(--d-warn); color: #201600; }
+.daw-mini { display: inline-grid; gap: 2px; font-size: 12px; color: var(--d-muted); }
+.daw-mini.check { display: inline-flex; align-items: center; gap: 6px; }
+.daw input, .daw select, .daw textarea { font-size: max(16px, 1rem); }
+.daw input[type="number"], .daw select, .daw input:not([type]), .daw-credit input { min-height: 40px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--d-line); background: #0b0e13; color: var(--d-text); max-width: 100%; }
+.daw input[type="number"] { width: 84px; }
+.daw input[type="range"] { width: 100%; min-width: 0; }
+.daw-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+.daw-tab { flex: 0 0 auto; min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--d-line); background: transparent; color: var(--d-muted); font: 700 13px/1 inherit; cursor: pointer; }
+.daw-tab[aria-current="page"] { background: var(--d-text); color: var(--d-bg); }
+.daw-panel { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: var(--d-panel); border: 1px solid var(--d-line); min-width: 0; }
+.daw-panel h2 { margin: 0; font-size: 18px; } .daw-panel h3 { margin: 6px 0 0; font-size: 14px; }
+.daw-panel p { margin: 0; }
+.daw-hint { font-size: 13px; color: var(--d-muted); }
+.daw-armed { display: flex; gap: 8px; align-items: center; padding: 10px; border-radius: 10px; background: #1d0e12; border: 1px solid var(--d-rec); }
+.daw-armdot { width: 12px; height: 12px; border-radius: 50%; background: var(--d-rec); flex: 0 0 auto; }
+.daw-consent { padding: 10px; border-radius: 10px; background: #0b0e13; border: 1px solid var(--d-line); font-size: 13px; }
+.daw label.check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+.daw label.check input { width: 22px; height: 22px; flex: 0 0 auto; }
+.daw audio { width: 100%; }
+.daw-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.daw-list li { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 10px; background: var(--d-panel2); border: 1px solid var(--d-line); overflow-wrap: anywhere; }
+.daw-sel { overflow-wrap: anywhere; }
+/* timeline */
+.daw-timeline { overflow-x: auto; overflow-y: hidden; max-width: 100%; border-radius: 10px; border: 1px solid var(--d-line); background: #0b0e13; touch-action: pan-y; }
+.daw-lanes { position: relative; width: calc(var(--w) + 120px); padding-left: 120px; }
+.daw-ruler { position: relative; height: 24px; border-bottom: 1px solid var(--d-line); cursor: pointer; }
+.daw-ruler span { position: absolute; top: 4px; font: 600 11px/1 "JetBrains Mono", monospace; color: var(--d-muted); border-left: 1px solid var(--d-line); padding-left: 3px; height: 20px; }
+.daw-lane { position: relative; height: 56px; border-bottom: 1px solid #1a202a; }
+.daw-lane-head { position: absolute; left: -120px; top: 0; width: 116px; height: 100%; display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center; padding: 4px; font-size: 12px; background: var(--d-panel); }
+.daw-lane-head b { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.daw-lane-head .mono { display: none; }
+.daw-lane-head .dmini { min-width: 28px; min-height: 24px; }
+.daw-lane-body { position: relative; height: 100%; background-image: repeating-linear-gradient(90deg, transparent 0 calc(var(--beat, 24px) - 1px), #151a22 0 var(--beat, 24px)); }
+.daw-clip { position: absolute; top: 6px; height: 44px; border-radius: 6px; background: var(--d-clip-audio); border: 1px solid rgba(255, 255, 255, .25); color: #fff; font-size: 12px; overflow: hidden; cursor: grab; touch-action: none; user-select: none; }
+.daw-clip.pattern { background: var(--d-clip-pattern); } .daw-clip.midi { background: var(--d-clip-midi); }
+.daw-clip.sel { outline: 2px solid var(--d-accent); outline-offset: 1px; }
+.daw-clip.silent { background: repeating-linear-gradient(135deg, #2a2d36 0 6px, #22252d 6px 12px); color: var(--d-muted); }
+/* `hidden` always wins over a component's display rule (the withdrawal confirmation is a flex row) */
+.daw [hidden] { display: none !important; }
+.daw-withdraw { display: grid; gap: 8px; padding: 10px; border-radius: 10px; border: 1px solid var(--d-rec); width: 100%; }
+.dbtn.danger { border-color: var(--d-rec); color: #ffd7dc; }
+.daw-clip-name { position: absolute; left: 10px; right: 10px; top: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.daw-handle { position: absolute; top: 0; bottom: 0; width: 10px; background: rgba(255, 255, 255, .18); cursor: ew-resize; }
+.daw-handle.l { left: 0; } .daw-handle.r { right: 0; }
+.daw-playline { position: absolute; top: 0; bottom: 0; left: 120px; width: 2px; background: var(--d-rec); pointer-events: none; }
+/* mixer */
+.daw-mixer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.daw-strip { display: grid; gap: 6px; padding: 10px; border-radius: 10px; background: var(--d-panel2); border: 1px solid var(--d-line); min-width: 0; }
+.daw-strip.master { border-color: var(--d-accent); }
+.daw-meter { --lvl: 0; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--d-ok) 0 calc(var(--lvl) * 70%), var(--d-warn) calc(var(--lvl) * 70%) calc(var(--lvl) * 90%), var(--d-rec) calc(var(--lvl) * 90%) calc(var(--lvl) * 100%), #1c222c calc(var(--lvl) * 100%)); }
+.daw-meter[data-peak="1"] { box-shadow: 0 0 0 1px var(--d-rec); }
+.daw-strip details { font-size: 13px; } .daw-strip summary { cursor: pointer; min-height: 32px; }
+.daw-export { display: grid; gap: 8px; }
+/* step grid and piano roll */
+.daw-grid-wrap { overflow-x: auto; max-width: 100%; }
+.daw-steps, .daw-roll { border-collapse: separate; border-spacing: 3px; }
+.daw-steps th, .daw-roll th { font: 600 11px/1 "JetBrains Mono", monospace; color: var(--d-muted); text-align: right; padding-right: 6px; white-space: nowrap; }
+.dstep { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--d-line); background: #1a202a; cursor: pointer; padding: 0; }
+.dstep.beat { background: #222a36; }
+.dstep[aria-pressed="true"] { background: var(--d-accent); border-color: var(--d-accent); }
+.daw-roll .dstep { width: 24px; height: 18px; }
+.daw-roll tr.black th { color: #6d7a8c; }
+.daw-credits { display: grid; gap: 8px; }
+.daw-credit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.daw [data-artwork] { max-width: 220px; border-radius: 10px; }
+@media (min-width: 720px) {
+  .daw-mixer { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+  .daw-credit { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .daw-desktop-hint { display: none; }
+}
+@media (min-width: 1100px) {
+  .daw-lane { height: 64px; } .daw-clip { height: 52px; }
+}
+/* Creator Studio page: the DAW replaces the profile editor while a project is open */
+body.studio-daw-mode #creatorGate, body.studio-daw-mode #creatorApp, body.studio-daw-mode #creatorOnboard { display: none !important; }
+.studio-daw { margin: 0 0 24px; }

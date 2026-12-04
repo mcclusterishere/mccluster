@@ -1,5 +1,15 @@
 # Pending migrations
 
+## HQ onboarding stack — pending, 2026-11-29
+
+The HQ station/private-project file `20261128190000_hq_stations_creator_studio_projects_v1.sql`
+(including #888's consent-withdrawal amendment) must precede
+`20261129120000_hq_free_lab_pilot_v1.sql`. Both remain pending and have paired rollback files.
+Dependencies, local rehearsal commands, owner decisions and reverse rollback order are in
+`PROMOTION-ORDER.md` sections 23–24. Local booking checkout uses a Stripe test stand-in;
+real Stripe test mode remains a separate proof. No production apply, deployment, enrollment,
+live charge or outreach is authorized by the backlog audit.
+
 ## Production update — 2026-11-24
 
 The audit applied `ai_context_workstreams_v1` (`20261124164529`),

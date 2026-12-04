@@ -398,6 +398,8 @@ export const SITE_TABLE = deepFreeze({
       "/heal-the-3rd-world.html",
       "/help.html",
       "/hire.html",
+      "/hq/",
+      "/hq/station.html",
       "/identity-verify.html",
       "/inbox.html",
       "/insights.html",

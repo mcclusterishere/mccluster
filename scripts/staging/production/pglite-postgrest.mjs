@@ -59,6 +59,10 @@ function castFor(udt) {
   if (udt === 'int8') return '::bigint';
   if (udt === 'bool') return '::boolean';
   if (udt === 'numeric') return '::numeric';
+  if (udt === 'date') return '::date'; // added for the HQ funnel staging (date columns); PostgREST casts these too
+  // array columns (udt_name `_uuid`, `_text`, …; added for the Creator Studio DAW's source_take_ids): PostgREST takes
+  // a JSON array and casts it to the column's array type
+  if (/^_[a-z0-9]+$/.test(udt)) return `::${udt.slice(1)}[]`;
   return '::text';
 }
 
@@ -69,6 +73,7 @@ function paramValue(udt, value, native = false) {
   // array, and stringifying booleans would change the driver's true/false value.
   if (native) return value;
   if (udt === 'jsonb' || udt === 'json') return JSON.stringify(value);
+  if (/^_[a-z0-9]+$/.test(udt || '') && Array.isArray(value)) return `{${value.map((v) => `"${String(v).replace(/["\\]/g, '\\$&')}"`).join(',')}}`;
   return typeof value === 'object' ? JSON.stringify(value) : String(value);
 }
 
@@ -257,6 +262,15 @@ export async function startPostgrestShim({ db, apiKey, host = '127.0.0.1', port 
         }
         const { rows } = await db.query(`insert into public."${name}" (${cols.map((c) => `"${c}"`).join(', ')}) values ${tuples.join(', ')}${conflict} returning *`, values);
         return prefer.representation ? reply(201, rows) : reply(201);
+      }
+      if (req.method === 'DELETE') {
+        // added for the HQ funnel / Creator Studio staging (replacing a project's credits); a filter is required,
+        // like PostgREST's own guard against deleting a whole table
+        const values = [];
+        const where = buildWhere(url.searchParams, types, values);
+        if (!where) return reply(400, { code: 'PGRST106', message: 'DELETE requires a filter' });
+        const { rows } = await db.query(`delete from public."${name}"${where} returning *`, values);
+        return prefer.representation ? reply(200, rows) : reply(204);
       }
       return reply(405, { code: 'PGRST105', message: 'Method not allowed' });
     } catch (error) {

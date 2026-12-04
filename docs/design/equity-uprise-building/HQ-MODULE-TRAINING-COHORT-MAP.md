@@ -1,6 +1,6 @@
 # Equity Uprise HQ: module, training and cohort map
 
-**Status: pre-work.** No launch links are enabled by this proposal. Existing means verified in repository source, not deployed or accessible on a live account. Do not move rooms, render assets, or edit the active HQ interior branch for this change.
+**Status: pre-work, with the first slice now wired on a branch** (F4 recording booth and the synthetic F1 → F5 → F6 exercise; see [HQ-STATION-WIRING.md](HQ-STATION-WIRING.md) for the live / gated / not wired register). Every other station still has no launch link. Existing means verified in repository source, not deployed or accessible on a live account. Do not move rooms, render assets, or edit the active HQ interior branch for this change.
 
 ## One building, two ways in
 

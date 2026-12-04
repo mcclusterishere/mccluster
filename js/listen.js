@@ -435,6 +435,29 @@
     paint();
   });
 
+  /* PUBLISHED CREATOR RELEASES (Creator Studio DAW, docs/design/equity-uprise-building/CREATOR-STUDIO-DAW.md): the
+     track-first list also names every creator release that passed Music review (creator_tracks with status
+     published, the rows anyone may read), each linking to its artist's page, where it plays in the one engine.
+     The same rows the HQ Release Wall lists. A failure leaves the list hidden, as every other enhancing rail. */
+  sb("creator_tracks?status=eq.published&select=id,title,artist,m_uid,genre,published_at&order=published_at.desc&limit=100").then(function (rows) {
+    if (!rows || !rows.length) return null;
+    var ids = rows.map(function (r) { return r.m_uid; }).filter(Boolean);
+    return (ids.length ? sb("music_creator_profiles?status=eq.active&select=m_uid,handle,artist_name&m_uid=in.(" + ids.map(encodeURIComponent).join(",") + ")") : Promise.resolve([])).then(function (profiles) {
+      var by = {}; (profiles || []).forEach(function (p) { by[p.m_uid] = p; });
+      var list = el("creatorAll");
+      if (!list) return;
+      list.innerHTML = rows.map(function (r) {
+        var p = by[r.m_uid];
+        var href = p && p.handle ? "music-creator.html?handle=" + encodeURIComponent(p.handle) : null;
+        var who = (p && p.artist_name) || r.artist || "";
+        return '<li data-creator-track="' + escAttr(r.id) + '">' + (href ? '<a href="' + escAttr(href) + '">' : "") +
+          '<span class="t">' + esc(r.title) + '</span><span class="a">' + esc(who) + "</span>" + (href ? "</a>" : "") + "</li>";
+      }).join("");
+      list.hidden = false;
+      el("creatorK").hidden = false;
+    });
+  }).catch(function () { return null; });
+
   /* ---------------------------------------------------------------
      THE FIELD
      --------------------------------------------------------------- */

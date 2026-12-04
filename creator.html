@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/music-engine.css?v=__STAMP__">
   <link rel="stylesheet" href="css/music-system-v2.css?v=__STAMP__">
   <link rel="stylesheet" href="css/creator-onboarding.css?v=__STAMP__">
+  <link rel="stylesheet" href="css/creator-daw.css?v=__STAMP__">
   <script src="js/theme.js?v=__STAMP__"></script>
   <script src="js/live-content.js?v=__STAMP__"></script>
 </head>
@@ -35,6 +36,11 @@
 
     <!-- ONE SIGN-UP (owner, 2026-10-20): making the account is the site's one sign-up (an email, then the three
          profile pages on the World), and it comes back here for the one tap; signing in comes back here too -->
+    <!-- CREATOR STUDIO DAW (docs/design/equity-uprise-building/CREATOR-STUDIO-DAW.md): private projects you are a
+         member of, and the DAW over one of them (?project=<id>&view=record|arrange|mixer|…). The same project the
+         Floor 4 objects open in the HQ; access is decided by the server from the project's membership. -->
+    <section class="creator-card wide" id="studioProjects" data-studio-projects hidden></section>
+    <div class="studio-daw" id="studioDaw" data-studio-daw hidden></div>
     <section class="creator-gate creator-card wide" id="creatorGate">
       <h2>Sign in to publish.</h2>
       <p>Your artist page is made from your profile. New here? Make an account: an email, then three short pages, and you come straight back here.</p>
@@ -214,6 +220,7 @@
   <script src="js/creator-onboarding.js?v=__STAMP__"></script>
   <script src="js/lyric-sheet.js?v=__STAMP__"></script>
   <script type="module" src="js/music-creator-studio.js?v=__STAMP__"></script>
+  <script type="module" src="js/creator-daw/creator-entry.mjs?v=__STAMP__"></script>
   <script src="js/music-self-analytics.js?v=__STAMP__" defer></script>
   <script src="js/site-editor.js?v=__STAMP__" defer></script>
 </body>

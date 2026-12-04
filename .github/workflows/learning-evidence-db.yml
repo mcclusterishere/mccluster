@@ -9,6 +9,15 @@ on:
       - 'supabase/tests/supabase_api_roles.stub.sql'
       - 'supabase/tests/supabase_storage.stub.sql'
       - 'scripts/test-learning-evidence-db.sh'
+      - 'supabase/pending/*_hq_*.sql'
+      - 'supabase/tests/hq_*.sql'
+      - 'scripts/test-hq-*-db.sh'
+      - 'scripts/e2e/hq-*.e2e.mjs'
+      - 'scripts/staging/hq-funnel/**'
+      - 'workers/mccluster/src/hq/**'
+      - 'js/hq/**'
+      - 'css/hq.css'
+      - 'hq/**'
       - '.github/workflows/learning-evidence-db.yml'
   workflow_dispatch:
 jobs:
@@ -39,3 +48,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y postgresql-client
       - name: Isolated PostgreSQL hash chain, ceilings, RLS and private bucket
         run: bash scripts/test-learning-evidence-db.sh
+      - name: HQ stations apply, roles, behavior, rollback and re-apply
+        run: bash scripts/test-hq-stations-db.sh
+      - name: HQ free lab and pilot apply, isolation, rollback and re-apply
+        run: bash scripts/test-hq-free-lab-db.sh
