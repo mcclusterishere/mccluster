@@ -168,69 +168,182 @@ namespace McClusterDesktop
             }, cancellation);
         }
 
+        private Piper piper;
+
         private CallPcm Speak(string reply, CancellationToken cancellation)
         {
-            string piper = Path.Combine(root, "piper");
-            // The fixed child binary reads one plain-text line. No user input becomes process arguments.
-            var start = new ProcessStartInfo(Path.Combine(piper, "piper.exe"),
-                "--quiet --output_raw --model \"" + Path.Combine(root, Voice) + "\" --espeak_data \"" + Path.Combine(piper, "espeak-ng-data") + "\"");
-            start.WorkingDirectory = piper;
-            start.CreateNoWindow = true;
-            start.UseShellExecute = false;
-            start.RedirectStandardInput = start.RedirectStandardOutput = start.RedirectStandardError = true;
-            start.EnvironmentVariables.Clear();
-            start.EnvironmentVariables["SystemRoot"] = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
-            start.EnvironmentVariables["PATH"] = Environment.SystemDirectory;
-            using (var child = new Process { StartInfo = start })
-            using (var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellation))
-            using (var buffer = new MemoryStream())
+            if (piper != null && !piper.CanContinue()) { piper.Dispose(); piper = null; }
+            if (piper == null) piper = new Piper(root);
+            try { return piper.Speak(reply, cancellation); }
+            catch { piper.Dispose(); piper = null; throw; }
+        }
+
+        // One process per adapter, one outstanding request under sync. A cancelled child is never reused.
+        private sealed class Piper : IDisposable
+        {
+            private readonly Process child;
+            private readonly Task errors;
+            private CancellationTokenRegistration previous;
+            private int stopped;
+
+            internal Piper(string root)
             {
-                deadline.CancelAfter(TimeSpan.FromSeconds(45));
-                if (!child.Start()) throw new InvalidOperationException("Local speech synthesis could not start.");
-                using (deadline.Token.Register(delegate { try { if (!child.HasExited) child.Kill(); } catch (InvalidOperationException) { } }))
+                string dir = Path.Combine(root, "piper");
+                var start = new ProcessStartInfo(Path.Combine(dir, "piper.exe"),
+                    "--quiet --output_file - --model \"" + Path.Combine(root, Voice) + "\" --espeak_data \"" + Path.Combine(dir, "espeak-ng-data") + "\"");
+                start.WorkingDirectory = dir;
+                start.CreateNoWindow = true;
+                start.UseShellExecute = false;
+                start.RedirectStandardInput = start.RedirectStandardOutput = start.RedirectStandardError = true;
+                start.EnvironmentVariables.Clear();
+                start.EnvironmentVariables["SystemRoot"] = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
+                start.EnvironmentVariables["PATH"] = Environment.SystemDirectory;
+                child = new Process { StartInfo = start };
+                try
                 {
+                    if (!child.Start()) throw new InvalidOperationException("Local speech synthesis could not start.");
+                    errors = child.StandardError.BaseStream.CopyToAsync(Stream.Null);
+                }
+                catch { Dispose(); throw; }
+            }
+
+            internal bool CanContinue()
+            {
+                // Dispose waits out a callback already killing the previous turn's process.
+                previous.Dispose();
+                return Volatile.Read(ref stopped) == 0 && !child.HasExited;
+            }
+
+            [DllImport("kernel32.dll", SetLastError = true)]
+            private static extern bool PeekNamedPipe(Microsoft.Win32.SafeHandles.SafeFileHandle pipe, IntPtr data, uint size, IntPtr read, out uint available, IntPtr left);
+
+            private void CheckOutputBoundary()
+            {
+                var output = child.StandardOutput.BaseStream as FileStream;
+                uint available;
+                if (output == null || !PeekNamedPipe(output.SafeFileHandle, IntPtr.Zero, 0, IntPtr.Zero, out available, IntPtr.Zero) || available != 0)
+                    throw new InvalidDataException("The local voice pipe has no verified frame boundary.");
+            }
+
+            private void Stop()
+            {
+                Interlocked.Exchange(ref stopped, 1);
+                try { if (!child.HasExited) child.Kill(); }
+                catch (InvalidOperationException) { }
+                catch (System.ComponentModel.Win32Exception) { }
+            }
+
+            internal CallPcm Speak(string reply, CancellationToken cancellation)
+            {
+                // Keep this registration through playback: an interruption also retires the idle child.
+                previous = cancellation.Register(Stop);
+                using (var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(45)))
+                using (deadline.Token.Register(Stop))
+                {
+                    CallPcm audio = null;
                     try
                     {
-                        Task errors = child.StandardError.BaseStream.CopyToAsync(Stream.Null);
+                        cancellation.ThrowIfCancellationRequested();
+                        CheckOutputBoundary();
                         var line = new StringBuilder(reply.Length + 1);
                         foreach (char c in reply) line.Append(Char.IsControl(c) ? ' ' : c);
-                        line.Append('\n');
-                        byte[] message = Encoding.UTF8.GetBytes(line.ToString());
-                        child.StandardInput.BaseStream.Write(message, 0, message.Length);
-                        child.StandardInput.Close();
-                        var block = new byte[16384];
+                        byte[] message = Encoding.UTF8.GetBytes(line.Append('\n').ToString());
                         try
                         {
-                            int n;
-                            while ((n = child.StandardOutput.BaseStream.Read(block, 0, block.Length)) != 0)
-                            {
-                                deadline.Token.ThrowIfCancellationRequested();
-                                if (buffer.Length + n > VoiceRate * 120 * 2)
-                                    throw new InvalidDataException("The spoken reply exceeds two minutes.");
-                                buffer.Write(block, 0, n);
-                            }
+                            Stream input = child.StandardInput.BaseStream;
+                            input.Write(message, 0, message.Length);
+                            input.Flush();
                         }
-                        finally { Array.Clear(block, 0, block.Length); }
-                        if (!child.WaitForExit(3000) || !errors.Wait(3000)) throw new TimeoutException("Local speech synthesis timed out.");
+                        finally { Array.Clear(message, 0, message.Length); }
+                        audio = ReadPiperWave(child.StandardOutput.BaseStream, cancellation);
+                        CheckOutputBoundary();
+                        cancellation.ThrowIfCancellationRequested();
                         deadline.Token.ThrowIfCancellationRequested();
-                        if (child.ExitCode != 0 || buffer.Length == 0 || buffer.Length % 2 != 0)
-                            throw new InvalidOperationException("The local voice produced no usable audio.");
-                        var samples = new short[buffer.Length / 2];
-                        Buffer.BlockCopy(buffer.GetBuffer(), 0, samples, 0, (int)buffer.Length);
-                        return new CallPcm(samples, VoiceRate);
+                        return audio;
                     }
-                    catch (Exception)
+                    catch
                     {
+                        if (audio != null) Array.Clear(audio.Samples, 0, audio.Samples.Length);
                         cancellation.ThrowIfCancellationRequested();
                         if (deadline.IsCancellationRequested) throw new TimeoutException("Local speech synthesis timed out.");
                         throw;
                     }
-                    finally
-                    {
-                        try { if (!child.HasExited) { child.Kill(); child.WaitForExit(3000); } } catch (InvalidOperationException) { }
-                        Array.Clear(buffer.GetBuffer(), 0, (int)buffer.Length);
-                    }
                 }
+            }
+
+            public void Dispose()
+            {
+                previous.Dispose();
+                Stop();
+                try
+                {
+                    if (child.WaitForExit(3000) && errors != null) errors.Wait(1000);
+                }
+                catch (InvalidOperationException) { }
+                catch (AggregateException) { }
+                finally { child.Dispose(); }
+            }
+        }
+
+        // The pinned Windows Piper uses CRT text-mode stdout in WAV mode. The CRT expands
+        // every LF to CR LF, even inside PCM. Raw mode has no per-turn length. Decode exactly
+        // one length-prefixed WAV on its private pipe and discard the process on any mismatch.
+        private sealed class WindowsPipeReader : IDisposable
+        {
+            private readonly Stream stream;
+            private readonly CancellationToken token;
+            private readonly byte[] wire = new byte[16384];
+            private int index, count;
+
+            internal WindowsPipeReader(Stream stream, CancellationToken token) { this.stream = stream; this.token = token; }
+            internal bool Buffered { get { return index < count; } }
+            private int Peek(bool allowEnd)
+            {
+                if (index == count)
+                {
+                    token.ThrowIfCancellationRequested();
+                    count = stream.Read(wire, 0, wire.Length);
+                    index = 0;
+                    if (count == 0 && allowEnd) return -1;
+                    if (count == 0) throw new InvalidDataException("The local voice returned an incomplete WAV frame.");
+                }
+                return wire[index];
+            }
+
+            internal int Byte()
+            {
+                int b = Peek(false); index++;
+                if (b == 10) throw new InvalidDataException("The local voice returned an invalid pipe escape.");
+                if (b == 13 && Peek(true) == 10) { index++; return 10; }
+                return b;
+            }
+
+            public void Dispose() { Array.Clear(wire, 0, wire.Length); }
+        }
+
+        internal static CallPcm ReadPiperWave(Stream stream, CancellationToken cancellation)
+        {
+            using (var r = new WindowsPipeReader(stream, cancellation))
+            {
+                var header = new byte[44];
+                for (int i = 0; i < header.Length; i++) header[i] = (byte)r.Byte();
+                uint size = BitConverter.ToUInt32(header, 40);
+                if (Encoding.ASCII.GetString(header, 0, 4) != "RIFF" || Encoding.ASCII.GetString(header, 8, 8) != "WAVEfmt " ||
+                    Encoding.ASCII.GetString(header, 36, 4) != "data" || BitConverter.ToUInt32(header, 16) != 16 ||
+                    BitConverter.ToUInt16(header, 20) != 1 || BitConverter.ToUInt16(header, 22) != 1 ||
+                    BitConverter.ToUInt32(header, 24) != VoiceRate || BitConverter.ToUInt32(header, 28) != VoiceRate * 2 ||
+                    BitConverter.ToUInt16(header, 32) != 2 || BitConverter.ToUInt16(header, 34) != 16 ||
+                    size == 0 || size > VoiceRate * 120 * 2 || size % 2 != 0 || BitConverter.ToUInt32(header, 4) != size + 36)
+                    throw new InvalidDataException("The local voice returned an invalid WAV frame.");
+                short[] output = new short[size / 2];
+                try
+                {
+                    for (int i = 0; i < output.Length; i++) output[i] = (short)(r.Byte() | (r.Byte() << 8));
+                    if (r.Buffered) throw new InvalidDataException("The local voice returned unexpected trailing samples.");
+                    cancellation.ThrowIfCancellationRequested();
+                    return new CallPcm(output, VoiceRate);
+                }
+                catch { Array.Clear(output, 0, output.Length); throw; }
             }
         }
 
@@ -240,6 +353,7 @@ namespace McClusterDesktop
             lock (sync)
             {
                 disposed = true;
+                if (piper != null) { piper.Dispose(); piper = null; }
                 if (recognizer != null) { recognizer.Dispose(); recognizer = null; }
                 Unpin();
             }

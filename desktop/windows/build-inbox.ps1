@@ -86,18 +86,29 @@ $sources = Get-ChildItem (Join-Path $src '*.cs') | Sort-Object Name | ForEach-Ob
 $fighter = Join-Path $here '..\..\packages\equity-fighter\windows'
 $fighterRuntime = @((Join-Path $fighter 'LocalConversation.cs'), (Join-Path $fighter 'OfflineCallSpeech.cs'))
 $fighterRuntime += @(Get-ChildItem -LiteralPath $fighter -Filter 'Call*.cs' -File | Sort-Object Name | Select-Object -ExpandProperty FullName)
+$fighterRuntime += @(Get-ChildItem -LiteralPath $fighter -Filter 'PrimeChat*.cs' -File | Sort-Object Name | Select-Object -ExpandProperty FullName)
 $sources += $fighterRuntime
-$sources += @(Get-ChildItem -LiteralPath $fighter -Filter 'PrimeChat*.cs' -File | Sort-Object Name | Select-Object -ExpandProperty FullName)
 $refNames = @('mscorlib.dll','System.dll','System.Core.dll','System.Drawing.dll','System.Windows.Forms.dll','System.Net.Http.dll','System.Management.dll','System.Web.Extensions.dll','System.Runtime.Serialization.dll','System.Security.dll','System.IO.Compression.dll','System.IO.Compression.FileSystem.dll')
 $refs = $refNames | ForEach-Object {
   $p = Join-Path $fw $_
   if (-not (Test-Path $p)) { throw "framework assembly missing: $p" }
   "/r:$p"
 }
+# Studio's offline voices: System.Speech ships with the framework under WPF\.
+$speech = Join-Path $fw 'WPF\System.Speech.dll'
+if (-not (Test-Path $speech)) { throw "framework assembly missing: $speech" }
+$refs += "/r:$speech"
+# Studio's page and Blender builder ship inside McCluster.exe, so the payload's file list is unchanged.
+$studioDir = Join-Path $here 'studio'
+$studioResources = @('index.html','studio.css','studio.js','build_scene.py') | ForEach-Object {
+  $f = Join-Path $studioDir $_
+  if (-not (Test-Path $f)) { throw "Studio asset missing: $f" }
+  "/resource:$f,studio/$_"
+}
 $exe = Join-Path $OutDir 'McCluster.exe'
 # The in-box compiler predates /deterministic; the SDK project keeps <Deterministic>true</Deterministic>.
 $cscArgs = @('/nologo','/noconfig','/nostdlib+','/warnaserror+','/optimize+','/target:winexe','/platform:x64','/langversion:5',
-  "/win32manifest:$(Join-Path $src 'app.manifest')", "/out:$exe") + $refs + @("/r:$wvCore","/r:$wvForms") + $sources
+  "/win32manifest:$(Join-Path $src 'app.manifest')", "/out:$exe") + $refs + @("/r:$wvCore","/r:$wvForms") + $studioResources + $sources
 Write-Host "csc $(Split-Path $csc -Leaf) $((Get-Item $csc).VersionInfo.FileVersion) -> $exe"
 & $csc @cscArgs
 if ($LASTEXITCODE -ne 0) { throw "csc failed with exit $LASTEXITCODE" }
@@ -117,10 +128,10 @@ if ($Tests -or $Installer) {
   $testOut = Join-Path $dist 'tests'
   New-Item -ItemType Directory -Force $testOut | Out-Null
   $testExe = Join-Path $testOut 'McClusterTests.exe'
-  $testSources = @('NavigationPolicy.cs','Json.cs','LocalJobs.cs','DeviceInventory.cs','LocalRuntime.cs','Proof.cs','ExoProbe.cs','Contribution.cs','CoreJobs.cs','PanelRuns.cs','OwnerChatTransport.cs') | ForEach-Object { Join-Path $src $_ }
+  $testSources = @('NavigationPolicy.cs','Json.cs','LocalJobs.cs','DeviceInventory.cs','LocalRuntime.cs','Proof.cs','ExoProbe.cs','Contribution.cs','CoreJobs.cs','PanelRuns.cs','OwnerChatTransport.cs','Studio.cs','StudioProductions.cs','StudioCore.cs') | ForEach-Object { Join-Path $src $_ }
   $testSources += $fighterRuntime
   $testSources += (Get-ChildItem (Join-Path $here 'tests\*.cs') | ForEach-Object { $_.FullName })
-  $testArgs = @('/nologo','/noconfig','/nostdlib+','/warnaserror+','/target:exe','/platform:x64','/langversion:5',"/out:$testExe") + $refs + $testSources
+  $testArgs = @('/nologo','/noconfig','/nostdlib+','/warnaserror+','/target:exe','/platform:x64','/langversion:5',"/out:$testExe") + $refs + $studioResources + $testSources
   & $csc @testArgs
   if ($LASTEXITCODE -ne 0) { throw "test build failed with exit $LASTEXITCODE" }
   & $testExe

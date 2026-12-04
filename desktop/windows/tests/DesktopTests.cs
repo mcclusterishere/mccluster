@@ -24,6 +24,9 @@ internal static class DesktopTests
         {
             NavigationPolicyChecks();
             OwnerChatTests.Run(Assert);
+            PrimeChatPrivacyTests.Run(Assert);
+            OwnerLocalStoreTests.Run(Assert);
+            OfflineCallSpeechTests.Run(Assert);
             CallSessionTests.Run();
             JobStoreChecks();
             AdapterChecks();
@@ -37,6 +40,7 @@ internal static class DesktopTests
             CoreStagingTlsChecks();
             CoreStagingClientChecks();
             PanelRunsChecks();
+            StudioTests.Run(Assert);
             Console.WriteLine(checks + " desktop checks passed.");
             return 0;
         }
@@ -114,7 +118,8 @@ internal static class DesktopTests
             // Listing is newest first.
             List<LocalJob> list = store.List();
             Assert(list.Count == 3 && string.CompareOrdinal(list[0].CreatedAt, list[2].CreatedAt) >= 0, "jobs list newest first");
-            LocalConversationChecks(store);
+            LocalConversationChecks(store.OpenOwnerChat("10000000-0000-4000-8000-000000000001",
+                "20000000-0000-4000-8000-000000000001"));
         }
         finally
         {
@@ -171,7 +176,7 @@ internal static class DesktopTests
         RestoredConversationChecks(store);
     }
 
-    private static void SaveChatFixture(JobStore store, LocalJob job, string state, string detail, string finished)
+    internal static void SaveChatFixture(JobStore store, LocalJob job, string state, string detail, string finished)
     {
         job.State = state;
         job.Receipt = new Dictionary<string, object> {
@@ -211,7 +216,9 @@ internal static class DesktopTests
         SaveChatFixture(store, forged, JobState.Done, "An answer", "2026-11-26T23:00:00Z");
         forged.Input["local_chat_id"] = older.Id;
         store.Save(forged);
-        var restored = LocalConversation.Restore(new JobStore(store.Root));
+        var reopened = new JobStore(store.Root).OpenOwnerChat(Json.Str(legacy.Input, "local_owner_id"),
+            Json.Str(legacy.Input, "local_owner_org_id"));
+        var restored = LocalConversation.Restore(reopened);
         Assert(restored.Count == 2 && restored[0].Id == recent.Id && restored[1].Id == older.Id,
             "restart groups only signed native turns and orders threads by signed completion time");
         Assert(restored[0].Turns.Count == 1 && restored[1].Turns.Count == 2 && restored[1].Turns[0].Id == legacy.Id &&
@@ -400,6 +407,17 @@ internal static class DesktopTests
         Assert(nulls[0] == null && nulls[1] == null && nulls[2] == null && nulls[3] == null, "no reading anywhere is null with no source claimed");
         Assert(Metering.DigestFromExecute.Contains("not atomic") && Metering.DigestFromTags.Contains("AFTER /api/chat") && Metering.DigestFromTags.Contains("not atomic") && Metering.DigestFromHealth.Contains("BEFORE the run"), "each digest source names the exact call and says it is not atomic with the completion");
         Assert(runner.Contains("Metering.AdapterEvidence(usage, implementation.Digest, ollama.Version)") && runner.Contains("evidenceBlock[\"model_digest_source\"] = Metering.DigestFromTags"), "the runner records where the digest came from on both paths");
+
+        int leaked;
+        string bare = ThinkTags.StripLeadingReasoning("Okay, the user wants a hook.\n</think>\n\nYour chains are heavy.", out leaked);
+        Assert(bare == "Your chains are heavy." && leaked == "Okay, the user wants a hook.".Length, "reasoning before a bare </think> is removed and counted");
+        string wrapped = ThinkTags.StripLeadingReasoning("<think>plan</think>Answer", out leaked);
+        Assert(wrapped == "Answer" && leaked == 4, "a leading <think> block is removed and counted");
+        string plain = ThinkTags.StripLeadingReasoning("Just an answer.", out leaked);
+        Assert(plain == "Just an answer." && leaked == 0, "an answer without </think> is untouched");
+        string onlyThinking = ThinkTags.StripLeadingReasoning("all reasoning</think>", out leaked);
+        Assert(onlyThinking == "" && leaked > 0, "reasoning with no answer leaves an empty answer for the no-answer check");
+        Assert(runner.Contains("ThinkTags.StripLeadingReasoning(answer, out leakedReasoning)"), "the runner strips leaked reasoning before the no-answer check");
     }
 
     // desktop\windows\src\<name>, found from the test executable's folder upward (the build runs the tests from its output folder).

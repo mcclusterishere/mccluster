@@ -45,9 +45,9 @@ namespace McClusterDesktop
                     UpdateControls();
                 }
             };
-            startCall.Click += delegate
+            startCall.Click += async delegate
             {
-                if (!startCall.Enabled || current == null) return;
+                if (!startCall.Enabled || current == null || (IsLocal && !await AdmitLocalAction())) return;
                 callThread = current;
                 callRoute = current.Route;
                 callModel = current.LocalModel;
@@ -61,8 +61,10 @@ namespace McClusterDesktop
                 catch (Exception ex) { EndVoiceCall(); CallStatus(ex.Message); }
                 UpdateControls();
             };
-            muteCall.Click += delegate {
+            muteCall.Click += async delegate {
                 if (call == null || !call.Active) return;
+                if (call.Muted && IsLocal && !await AdmitLocalAction()) return;
+                if (!call.Active) return;
                 try { call.SetMuted(!call.Muted); }
                 catch (Exception ex) { EndVoiceCall(); CallStatus(ex.Message); }
                 UpdateControls();
@@ -82,10 +84,11 @@ namespace McClusterDesktop
             UpdateControls();
         }
 
-        private void UpdateCallControls(bool canStart)
+        private void UpdateCallControls()
         {
             bool live = call != null && call.Active;
-            startCall.Enabled = canStart && !live && string.IsNullOrEmpty(packError);
+            startCall.Enabled = current != null && active == null && !checking && !ownerPresentationHidden && TargetReady &&
+                Pending == null && string.IsNullOrWhiteSpace(prompt.Text) && !live && string.IsNullOrEmpty(packError);
             muteCall.Enabled = live;
             muteCall.Text = live && call.Muted ? "Unmute" : "Mute";
             endCall.Enabled = live;

@@ -14,21 +14,23 @@ $framework = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
 $executable = Join-Path $checkDir 'OwnerChatWebViewProof.exe'
 $references = @('mscorlib.dll','System.dll','System.Core.dll','System.Drawing.dll','System.Windows.Forms.dll') | ForEach-Object { "/r:" + (Join-Path $framework $_) }
 $references += @('Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll') | ForEach-Object { "/r:" + (Join-Path $checkDir $_) }
-& (Join-Path $framework 'csc.exe') /nologo /noconfig /nostdlib+ /warnaserror+ /target:exe /platform:x64 /langversion:5 "/out:$executable" @references (Join-Path $fixture 'OwnerChatWebViewProof.cs')
+& (Join-Path $framework 'csc.exe') /nologo /noconfig /nostdlib+ /warnaserror+ /target:exe /platform:x64 /langversion:5 "/out:$executable" @references (Join-Path $fixture 'OwnerChatWebViewProof.cs') (Join-Path $fixture 'OwnerLocalAccountFixture.cs')
 if ($LASTEXITCODE) { throw 'Could not compile the owner chat fixture.' }
 $before = $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS
 try {
     $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--proxy-server=http://127.0.0.1:1 --disable-background-networking --disable-sync --host-resolver-rules="MAP * ~NOTFOUND"'
     $page = Join-Path $fixture 'owner-chat.html'
     $mode = 'native'
+    $companion = '.'
     if ($OwnerDesktopSource) {
         $mode = 'stack'
         $source = (Resolve-Path -LiteralPath $OwnerDesktopSource).Path
+        $companion = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $source))
         $page = Join-Path $checkDir 'owner-chat-stack.html'
         $html = [IO.File]::ReadAllText((Join-Path $fixture 'owner-chat-stack.html')).Replace('/* OWNER_DESKTOP_SOURCE */', [IO.File]::ReadAllText($source))
         [IO.File]::WriteAllText($page, $html)
         Write-Output ("Testing web owner facade " + (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash)
     }
-    & $executable (Join-Path $checkDir 'McCluster.exe') $page $mode
+    & $executable (Join-Path $checkDir 'McCluster.exe') $page $mode $companion
     if ($LASTEXITCODE) { throw 'The real WebView2 transport fixture failed.' }
 } finally { $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = $before }

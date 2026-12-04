@@ -12,9 +12,19 @@ the build device). A signed release is not claimed. What is and is not verified 
 
 Open **Chat** in EquityNet's Windows toolbar. In **Chats**, start a conversation,
 choose **Run on**, then select the exact model or worker. **Prime (local only)**
-uses the device job runner and loopback Ollama. Reopening the module restores
-local threads from this device's signed jobs. **View receipt** shows the selected
-model, the serving runtime and hardware evidence for the turn.
+runs the selected model through loopback Ollama on this PC. Choose **Owner account**
+and sign in with your first-party house-owner account. Chat verifies the current
+owner and organization before accepting a job or showing a result. The owner
+check uses the existing first-party web session. The prompt, answer and signed receipt
+stay on this device. **View receipt** shows the selected model, serving runtime
+and hardware evidence for the turn.
+
+If OVH Core is unreachable and the account service can still verify you,
+you can submit a local job and reopen your signed local history. If account
+verification is also unreachable, Chat locks on a fresh start or reopen and
+declines new work. A job you already submitted may finish locally. Verify
+the same account again to read its result. Signing out locks the owner chat.
+Prime receives new Core-dispatched jobs only while it can reach Core.
 
 **Prime via OVH**, **OVH CPU** and **Connected inference** use the same composer.
 Choose **Owner workspace** to sign in to the first-party page, return to Chats
@@ -61,6 +71,39 @@ picker is reviewed in [#869](https://github.com/mcclusterishere/mccluster/pull/8
 on [#821](https://github.com/mcclusterishere/mccluster/pull/821). The dispatch
 layer merged in [#843](https://github.com/mcclusterishere/mccluster/pull/843);
 its running production version remains unverified.
+
+## Studio: offline microdramas
+
+Open **Studio** in EquityNet's toolbar. Describe a moment in a sentence, pick a genre, length (30/45/60 s) and
+format (vertical 9:16 or wide 16:9), then **Make it**. Studio runs four steps on this PC, each saved as it
+finishes so a stop or crash resumes from the first unfinished step:
+
+| Step | What runs | Output |
+| --- | --- | --- |
+| Script | the selected local model through loopback Ollama, with a JSON schema (`think:false`, `keep_alive:0` so Blender gets the RAM) | title, logline, two characters, one place, 4-12 lines; a deterministic shot plan |
+| Voices | the Windows speech voices installed for this user (System.Speech, offline) | one WAV per line, named by its words and voice; measured durations set the timing |
+| Scene | Blender 5.1+ headless with `studio/build_scene.py` (shipped inside McCluster.exe) | `master.blend` (set, actors, one camera per shot cut by markers, captions, dialogue), `scene.glb`, a storyboard PNG per shot |
+| Render | Blender renders `master.blend` with EEVEE | `drama.mp4` (H.264 + AAC dialogue); preview 432x768, final 720x1280 |
+
+Edit lines, speakers, emotions, names, wardrobe colour, skin tone, hair and voice in the window; only the steps an
+edit affects run again, and unchanged recordings are kept. **Edit in Blender** opens `master.blend`; save there and
+**Render again** renders your edit. On Prime (Ryzen 7 7730U, Radeon iGPU) a 30 s preview took about 7 minutes end to
+end, most of it the render. There is no local text-to-video model: Prime's integrated GPU cannot run one, so the
+picture is Blender's stylized 3D, not photoreal.
+
+Files live in `%LOCALAPPDATA%\McClusterDesktop\studio\<sp_id>\` (`project.json`, schema `mccluster-studio-project/1`);
+**Move to trash** moves a project to `studio\_trash`, it deletes nothing. Studio needs no account and no network.
+
+Boundary: the Studio window has its own WebView2 profile (`StudioProfile`) and loads only its bundled page from
+`https://studio.equitynet.invalid/`, a host that exists nowhere; every request is answered by the app (page assets
+from McCluster.exe, project media by `sp_id` and a fixed file-name pattern) and anything else gets 403, with a CSP of
+`default-src 'none'` plus self for script, style, images and media. Web messages are enabled in this window only, for a
+fixed list of operations; the site window still has host objects and web messages off. Headless check:
+`McCluster.exe --studio-make --idea "..." [--genre] [--seconds] [--aspect] [--model] [--quality final] --out result.json`.
+
+Not verified yet: the window driven by hand end to end (the page was checked at 375/390/1024 against a mock bridge,
+and the pipeline through `--studio-make`), Piper voices in Studio (it uses the Windows voices), and machines without
+Blender or with only one speech voice.
 
 ## Name and compatibility (EquityNet rename)
 
@@ -157,6 +200,13 @@ done | failed`; a job found `running` whose owner process is gone becomes `inter
 keeping input, progress and partial receipt. Drafts persist in `drafts\current.json`; events go to
 `logs\desktop.log`. This ledger is for work that ran on this device; work submitted to the Core is the
 Core's ledger, shown by the site. The two are never merged.
+
+Equity Fighter keeps local Chat jobs and drafts in a separate
+`owner-chats\<organization>\<owner>\` directory under the same Windows profile.
+The signed job input includes the owner and organization. Reopening the chat
+restores verified jobs for that identity. Older chat records without an owner
+stay on disk outside the Chat and Compute lists. The app does not adopt or upload
+them. The standalone Compute diagnostics continue to use the device ledger.
 
 ## Headless modes (for verification, not for use)
 

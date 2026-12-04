@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Table read</title>
+<link rel="stylesheet" href="/s/room.css">
+</head>
+<body>
+<div class="bar"><div id="recbar" class="recbar hidden" role="status" aria-live="polite"></div><h1 class="grow" id="title">Table read</h1><span id="net" class="pill">connecting</span></div>
+<main class="wrap">
+  <section id="join" class="panel">
+    <h2>Join the table read</h2>
+    <p>You are joining as <strong id="role">an actor</strong>. Nothing is recorded until you agree below and then tap <em>Start test capture</em> yourself.</p>
+    <label for="name">Your name</label>
+    <input id="name" type="text" autocomplete="name" maxlength="80">
+    <div class="row" style="margin-top:.8rem"><button class="primary" id="joinBtn">Join</button></div>
+    <p id="joinErr" class="small" style="color:var(--rec)"></p>
+  </section>
+
+  <section id="consent" class="panel hidden">
+    <h2>Recording consent</h2>
+    <p>The director records separate camera and microphone tracks of you on their computer, for this production only.
+      Nothing is uploaded to a cloud service. The director reviews takes and may select short ranges of your face for
+      character animation, only if you allow face tracking. You can stop any capture, and you can withdraw consent at any time.</p>
+    <label class="check"><input type="checkbox" id="sCam" checked> Record my camera</label>
+    <label class="check"><input type="checkbox" id="sMic" checked> Record my microphone</label>
+    <label class="check"><input type="checkbox" id="sFace"> Allow face tracking of the ranges the director selects (on this PC only)</label>
+    <label class="check"><input type="checkbox" id="sUse"> Allow approved selections to be used in this episode</label>
+    <label for="cName">Type your name</label>
+    <input id="cName" type="text" maxlength="80">
+    <label for="cAgree">Type AGREE</label>
+    <input id="cAgree" type="text" maxlength="10" autocapitalize="characters">
+    <div class="row" style="margin-top:.8rem"><button class="primary" id="agreeBtn">I agree</button></div>
+    <p id="consentErr" class="small" style="color:var(--rec)"></p>
+  </section>
+
+  <section id="room" class="hidden">
+    <div class="grid two">
+      <div class="stage" id="otherStage"><video id="otherVideo" autoplay playsinline></video><span class="who" id="otherWho">Waiting for the other actor</span><span class="paused hidden" id="pausedTag">Paused by the director</span></div>
+      <div class="panel" style="margin:0">
+        <h2>Script</h2>
+        <div class="script" id="script" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="panel small muted" id="consentNote"></div>
+  </section>
+</main>
+<div class="selfview hidden" id="self"><video id="selfVideo" autoplay playsinline muted></video><div class="grip" aria-label="Your preview. Drag to move."></div></div>
+<div class="overlay hidden" id="count"></div>
+<div class="dock hidden" id="dock">
+  <button class="primary" id="capBtn" disabled>Start test capture</button>
+  <button class="danger" id="stopBtn" disabled>Stop</button>
+  <button id="withdrawBtn">Withdraw</button>
+</div>
+<script src="/s/common.js"></script>
+<script src="/s/actor.js"></script>
+</body>
+</html>

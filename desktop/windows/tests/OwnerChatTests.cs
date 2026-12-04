@@ -38,8 +38,64 @@ internal static class OwnerChatTests
         }
     }
 
+    private sealed class LocalAuthority : IOwnerChatPage
+    {
+        internal readonly string Owner = Guid.NewGuid().ToString(), Org = Guid.NewGuid().ToString(), Session = Guid.NewGuid().ToString();
+        internal readonly List<TaskCompletionSource<Dictionary<string, object>>> Checks = new List<TaskCompletionSource<Dictionary<string, object>>>();
+
+        public Task<Dictionary<string, object>> RequestAsync(OwnerChatOperation operation, Dictionary<string, object> args)
+        {
+            if (operation != OwnerChatOperation.VerifyOwnerLocal || args.Count != 0)
+                throw new Exception("The local account check attempted another operation or supplied arguments.");
+            var next = new TaskCompletionSource<Dictionary<string, object>>();
+            Checks.Add(next);
+            return next.Task;
+        }
+
+        internal Dictionary<string, object> Result()
+        {
+            return new Dictionary<string, object> { { "owner_id", Owner }, { "org_id", Org }, { "session_id", Session } };
+        }
+    }
+
+    private static bool Locked(Task<OwnerLocalScope> verification)
+    {
+        try { verification.GetAwaiter().GetResult(); return false; }
+        catch (OwnerChatAuthorityException) { return true; }
+    }
+
+    private static void CheckLocalAuthority(Action<bool, string> check)
+    {
+        var page = new LocalAuthority();
+        var transport = new OwnerChatTransport(page);
+        var first = transport.VerifyOwnerLocalAsync();
+        page.Checks[0].SetResult(page.Result());
+        var scope = first.GetAwaiter().GetResult();
+        check(scope.OwnerId == page.Owner && scope.OrganizationId == page.Org && scope.SessionId == page.Session &&
+            transport.SessionId == null, "fresh local owner check succeeds with zero Core discovery or dispatch");
+
+        var offline = transport.VerifyOwnerLocalAsync();
+        page.Checks[1].SetException(new TimeoutException("Simulated unavailable account service."));
+        check(Locked(offline), "previous local owner success cannot satisfy an offline check");
+        var older = transport.VerifyOwnerLocalAsync();
+        var current = transport.VerifyOwnerLocalAsync();
+        page.Checks[3].SetException(new OwnerChatAuthorityException("Signed out."));
+        page.Checks[2].SetResult(page.Result());
+        check(Locked(current) && Locked(older), "an older account response cannot reopen local chat after sign-out");
+
+        foreach (string key in new [] { "org_id", "owner_id", "session_id", "unexpected" })
+        {
+            var reply = page.Result();
+            reply[key] = "unverified";
+            var attempt = transport.VerifyOwnerLocalAsync();
+            page.Checks[page.Checks.Count - 1].SetResult(reply);
+            check(Locked(attempt), "native locks local chat on malformed or overbroad scope response");
+        }
+    }
+
     internal static void Run(Action<bool, string> check)
     {
+        CheckLocalAuthority(check);
         var fixture = new Fixture();
         var transport = new OwnerChatTransport(fixture);
         var target = transport.DiscoverAsync().GetAwaiter().GetResult()[0];

@@ -14,12 +14,26 @@ namespace McClusterDesktop
     internal interface IOwnerChatTransport
     {
         string SessionId { get; }
+        Task<OwnerLocalScope> VerifyOwnerLocalAsync();
         Task<List<OwnerChatTarget>> DiscoverAsync();
         Task<List<OwnerChatThread>> ListThreadsAsync(string sessionId);
         Task<List<OwnerChatTurn>> ListTurnsAsync(string sessionId, string threadId);
         Task StopAsync(OwnerChatTarget target, string threadId, string turnId);
         Task<OwnerChatRun> SubmitAsync(OwnerChatTarget target, string threadId, string messageId, string content);
         Task<OwnerChatRun> GetAsync(OwnerChatTarget target, string threadId, string turnId);
+    }
+
+    // An observation of the signed-in account for one operation. Native never saves it as an offline grant.
+    internal sealed class OwnerLocalScope
+    {
+        internal readonly string OwnerId, OrganizationId, SessionId;
+
+        internal OwnerLocalScope(string ownerId, string organizationId, string sessionId)
+        {
+            OwnerId = ownerId;
+            OrganizationId = organizationId;
+            SessionId = sessionId;
+        }
     }
 
     internal sealed class OwnerChatTarget
@@ -43,7 +57,7 @@ namespace McClusterDesktop
         internal OwnerChatTarget Target;
     }
 
-    internal enum OwnerChatOperation { Discover, Submit, Get, History, Stop }
+    internal enum OwnerChatOperation { Discover, Submit, Get, History, Stop, VerifyOwnerLocal }
 
     internal interface IOwnerChatPage
     {
@@ -56,6 +70,7 @@ namespace McClusterDesktop
         public string SessionId { get; private set; }
         private string writableSession;
         private int discoveryGeneration;
+        private int localVerification;
         private static readonly Regex NodeId = new Regex(@"\Anode_[0-9a-f]{24,64}\z");
         private static readonly Regex Implementation = new Regex(@"\A[a-z0-9][a-z0-9._:-]{0,99}\z");
 
@@ -76,7 +91,7 @@ namespace McClusterDesktop
         private static bool IsGuid(string value)
         {
             Guid parsed;
-            return Guid.TryParseExact(value, "D", out parsed) && parsed != Guid.Empty;
+            return value != null && value.Length == 36 && Guid.TryParseExact(value, "D", out parsed) && parsed != Guid.Empty;
         }
 
         private static void CheckTarget(OwnerChatTarget target)
@@ -96,11 +111,43 @@ namespace McClusterDesktop
                 if (generation == discoveryGeneration)
                 {
                     ++discoveryGeneration;
+                    ++localVerification;
                     SessionId = null;
                     writableSession = null;
                 }
                 throw;
             }
+        }
+
+        public async Task<OwnerLocalScope> VerifyOwnerLocalAsync()
+        {
+            int check = ++localVerification;
+            Dictionary<string, object> result;
+            try
+            {
+                result = await RequestAsync(OwnerChatOperation.VerifyOwnerLocal, new Dictionary<string, object>());
+            }
+            catch (OwnerChatAuthorityException) { throw; }
+            catch (Exception)
+            {
+                throw new OwnerChatAuthorityException("Local chat is locked. Reconnect to the McCluster account service and verify the house owner.");
+            }
+
+            if (check != localVerification)
+                throw new OwnerChatAuthorityException("The owner check changed. Verify the active account again.");
+            string owner = Json.Get(result, "owner_id") as string;
+            string org = Json.Get(result, "org_id") as string;
+            string session = Json.Get(result, "session_id") as string;
+            if (result == null || result.Count != 3 || !IsGuid(owner) || !IsGuid(org) || !IsGuid(session))
+                throw new OwnerChatAuthorityException("Local chat is locked. The owner workspace returned an incomplete account check.");
+
+            if (SessionId != null && !string.Equals(SessionId, session, StringComparison.OrdinalIgnoreCase))
+            {
+                ++discoveryGeneration;
+                SessionId = null;
+                writableSession = null;
+            }
+            return new OwnerLocalScope(Guid.Parse(owner).ToString("D"), Guid.Parse(org).ToString("D"), Guid.Parse(session).ToString("D"));
         }
 
         public async Task<List<OwnerChatTarget>> DiscoverAsync()
