@@ -1,7 +1,7 @@
 /* TABLE READ — Worker routes (OFF BY DEFAULT: TABLE_READ_ENABLED="false").
 
    GET  /v1/table-read/status                    { enabled }
-   POST /v1/table-read/rooms                     signed-in member -> a private room, the host pass,
+   POST /v1/table-read/rooms                     the signed-in HOUSE OWNER only -> a private room, the host pass,
                                                  one actor invite per role asked for
    POST /v1/table-read/rooms/:id/invites         host pass (Authorization: TableRead <pass>) -> one more invite
    GET  /v1/table-read/rooms/:id/socket          WebSocket, pass in Sec-WebSocket-Protocol ["tr1", <pass>]
@@ -13,11 +13,13 @@
    Release gates: docs/creator/TABLE-READ.md. */
 import { fail, reply } from '../lib/http.js';
 import { bearerUser } from '../world-layers.js';
+import { isHouseOwner } from '../world-cctv.js';
 import { signPass, readPass, randomId } from './room.js';
 
 const ROOT = '/v1/table-read';
 const ROOM_ID = /^tr[0-9a-f]{18}$/;
 const PASS_SECONDS = 12 * 60 * 60;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function tableReadReady(env) {
   return String(env?.TABLE_READ_ENABLED || '').toLowerCase() === 'true' &&
@@ -42,6 +44,9 @@ export async function handleTableRead(request, env, { fetchImpl = fetch, now = D
   if (url.pathname === `${ROOT}/rooms` && request.method === 'POST') {
     const user = await bearerUser(request, env, fetchImpl);
     if (!user) return fail(request, env, 'sign_in_required', 401);
+    // Owner-only until recording is disclosed in the privacy policy (release gate 5): only the house owner opens
+    // rooms. Actors still join from the invite links the owner sends. Fails closed if the owner check cannot answer.
+    if (!UUID.test(String(user.id || '')) || !(await isHouseOwner(env, user.id, fetchImpl))) return fail(request, env, 'owner_only', 403);
     let body = {};
     try { body = await request.json(); } catch { /* empty body is fine */ }
     const roomId = randomId('tr', 9);

@@ -142,9 +142,29 @@ test('routes: off by default, sign-in for rooms, host-only invites, pass on the 
     TABLE_READ_ROOM: { idFromName: (n) => n, get: () => ({ fetch: async (req) => { forwarded = req; return new Response('ok'); } }) },
   };
   assert.ok(tableReadReady(env));
-  const fetchImpl = async (u, o) => (o.headers.authorization === 'Bearer good' ? new Response(JSON.stringify({ id: 'u1' })) : new Response('{}', { status: 401 }));
+  const OWNER = '11111111-1111-4111-8111-111111111111', MEMBER = '22222222-2222-4222-8222-222222222222';
+  let ownerLookupFails = false;
+  const fetchImpl = async (u, o) => {
+    const url = String(u);
+    if (url.includes('/rest/v1/orgs')) return ownerLookupFails ? new Response('{}', { status: 500 }) : new Response(JSON.stringify([{ id: 'house' }]));
+    if (url.includes('/rest/v1/org_members')) return new Response(JSON.stringify(url.includes(`profile_id=eq.${OWNER}`) ? [{ role: 'owner' }] : []));
+    const auth = o.headers.authorization;
+    if (auth === 'Bearer good') return new Response(JSON.stringify({ id: OWNER }));
+    if (auth === 'Bearer member') return new Response(JSON.stringify({ id: MEMBER }));
+    return new Response('{}', { status: 401 });
+  };
   const anon = await handleTableRead(new Request('https://api.mccluster.org/v1/table-read/rooms', { method: 'POST' }), env, { fetchImpl });
   assert.equal(anon.status, 401);
+  const member = await handleTableRead(new Request('https://api.mccluster.org/v1/table-read/rooms', {
+    method: 'POST', headers: { authorization: 'Bearer member' }, body: '{}',
+  }), env, { fetchImpl });
+  assert.equal(member.status, 403, 'a signed-in member who is not the house owner cannot open a room');
+  ownerLookupFails = true;
+  const blind = await handleTableRead(new Request('https://api.mccluster.org/v1/table-read/rooms', {
+    method: 'POST', headers: { authorization: 'Bearer good' }, body: '{}',
+  }), env, { fetchImpl });
+  assert.equal(blind.status, 403, 'fails closed when the owner check cannot answer');
+  ownerLookupFails = false;
   const made = await handleTableRead(new Request('https://api.mccluster.org/v1/table-read/rooms', {
     method: 'POST', headers: { authorization: 'Bearer good' }, body: JSON.stringify({ roles: ['DAVE', 'MATTHEW'] }),
   }), env, { fetchImpl });
