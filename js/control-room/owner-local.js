@@ -3,10 +3,11 @@
    three nonsecret identifiers are projected to the native caller. */
 (function () {
   "use strict";
-  const VIEW = "https://mccluster.org/auth/owner-local.html";
+  const SITE = window.MCC_SITE;
+  const VIEW = SITE && SITE.platform && SITE.platform.origin ? SITE.platform.origin + "/auth/owner-local.html" : "";
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   const validId = value => typeof value === "string" && UUID.test(value);
-  const exactView = () => window.top === window && location.href === VIEW;
+  const exactView = () => Boolean(VIEW) && window.top === window && location.href === VIEW;
   if (!exactView()) return;
 
   // The shared account client also handles sign-in callback fragments. Load

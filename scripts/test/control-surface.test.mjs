@@ -199,7 +199,7 @@ test('Home public record reads the canonical SEO authority files and exposes ope
   ]){
     assert.ok(js.includes(path),path+' is not wired into the public record source');
   }
-  assert.match(js,/panel\("Public record", "canonical search authority", renderPublicRecord\(\), "cr-span-12"\)/);
+  assert.match(js,/<details class="cro-details">[\s\S]*?renderPublicRecord\(\)/);
   assert.match(js,/verification_status === "verified" && item\.publish === true/);
   for(const href of [
     'newsroom.html',

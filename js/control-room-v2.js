@@ -5814,6 +5814,9 @@
     window.addEventListener("hashchange", function () {
       if (location.hash === state.route) return;
       token().then(function (t) {
+        if (authority.principal !== undefined && principalOf(t) !== authority.principal) {
+          if (reconcileAuthority(null)) return;
+        }
         if (!t && String(location.hash || "").toLowerCase().indexOf("#sell:store:marketplace") !== 0) {
           $("crApp").hidden = true;
           $("cpGate").hidden = false;
@@ -5913,7 +5916,7 @@
      staging page: that page carries the marker the staging server renders into it (production
      control.html has none), and only a loopback http origin is accepted, so the bridge can be
      exercised by a staging build of the desktop app without touching production. */
-  var ownerDesktopOrigin = "https://mccluster.org";
+  var ownerDesktopOrigin = (window.MCC_SITE && window.MCC_SITE.platform && window.MCC_SITE.platform.origin) || "";
   var ownerStagingMarker = document.querySelector && document.querySelector('meta[name="mccluster-staging"]');
   if (ownerStagingMarker && ownerStagingMarker.content === "owner-ai-isolated-runtime" && location.protocol === "http:" && /^(127\.0\.0\.1|\[::1\])$/.test(location.hostname) && location.port) ownerDesktopOrigin = location.origin;
   var ownerDesktopRoom = ownerDesktopOrigin + "/control.html#home:ask";

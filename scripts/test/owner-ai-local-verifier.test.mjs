@@ -11,7 +11,7 @@ const origin = 'https://mccluster.org', view = origin + '/auth/owner-local.html'
 const statusUrl = 'https://api.mccluster.org/v1/status', workspaceUrl = 'https://api.mccluster.org/v1/workspaces/me';
 const source = path => readFileSync(new URL('../..' + path, import.meta.url), 'utf8');
 const documentHtml = source('/auth/owner-local.html');
-const script = /<script defer src="([^"]+)"><\/script>/.exec(documentHtml)[1];
+const scripts = [...documentHtml.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g)].map(m => m[1]);
 const plain = value => JSON.parse(JSON.stringify(value));
 
 function fixture(t, options = {}) {
@@ -28,18 +28,20 @@ function fixture(t, options = {}) {
   };
   if (!options.signedOut) f.signIn();
   const document = {
-    createElement: tag => { assert.equal(tag, 'script'); return {}; },
+    documentElement: { classList: { add() {}, toggle() {}, remove() {}, contains() { return false; } }, hasAttribute: () => false },
+    createElement: tag => { assert.ok(tag === 'script' || tag === 'style'); return {}; },
     getElementById: id => {
       assert.ok(documentHtml.includes('id="' + id + '"'));
       if (!f.nodes.has(id)) f.nodes.set(id, {});
       return f.nodes.get(id);
     },
-    head: { appendChild: el => { run(el.src); el.onload(); } }
+    head: { appendChild: el => { if (el && el.src) { run(el.src); el.onload(); } } }
   };
   const context = vm.createContext({
     localStorage, document, crypto: { randomUUID }, atob, URL, location: new URL(options.url || view),
-    AbortController, Date: class extends Date { static now() { return f.now; } },
+    navigator: {}, AbortController, Date: class extends Date { static now() { return f.now; } },
     setTimeout: (cb, ms) => { const timer = setTimeout(cb, ms); f.timers.add(timer); return timer; }, clearTimeout,
+    matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
     addEventListener: (type, cb) => { f.events.set(type, cb); },
     dispatchEvent: event => { f.events.get(event.type)?.(event); },
     CustomEvent: class { constructor(type) { this.type = type; } },
@@ -62,7 +64,8 @@ function fixture(t, options = {}) {
   }
   context.window = context;
   context.top = options.framed ? {} : context;
-  run(script);
+  context.parent = options.framed ? {} : context;
+  for (const s of scripts) run(s);
   f.win = context; f.api = context.McClusterOwnerChatV1;
   f.call = async (op = 'verify_owner_local', input = {}) => {
     const id = randomUUID();
@@ -78,7 +81,8 @@ function fixture(t, options = {}) {
 }
 
 test('the company Worker serves the exact verifier, adapter and scripts from the existing static export', async () => {
-  for (const [path, type] of [['/auth/owner-local.html','text/html'], [script,'text/javascript'], ['/js/backend.js?v=__STAMP__','text/javascript']]) {
+  assert.deepEqual(scripts, ['/js/shell-boot.js?v=__STAMP__', '/js/control-room/owner-local.js?v=__STAMP__']);
+  for (const [path, type] of [['/auth/owner-local.html','text/html'], ...scripts.map(s => [s,'text/javascript']), ['/js/backend.js?v=__STAMP__','text/javascript']]) {
     const response = await companySiteResponse(new Request(origin + path), { PUBLIC_ORIGIN: 'https://fixture.invalid' }, async request => {
       assert.equal(request.url, 'https://fixture.invalid' + path);
       return new Response(source(new URL(request.url).pathname), { headers: { 'content-type': type } });
@@ -86,12 +90,12 @@ test('the company Worker serves the exact verifier, adapter and scripts from the
     assert.equal(response.status, 200); assert.equal(response.headers.get('location'), null);
     assert.equal(await response.text(), source(new URL(path, view).pathname));
   }
-  assert.equal(documentHtml.match(/<script\b/g)?.length, 1);
+  assert.equal(documentHtml.match(/<script\b/g)?.length, 2);
 });
 
 test('exact top-level verifier boots without network calls and fresh owner checks project only bounded identifiers', async t => {
   const f = fixture(t);
-  assert.deepEqual(f.assets, ['/js/control-room/owner-local.js','/js/backend.js']);
+  assert.deepEqual(f.assets, ['/js/shell-boot.js','/js/control-room/owner-local.js','/js/backend.js']);
   assert.deepEqual(f.seen, []); assert.deepEqual(Object.keys(f.api).sort(), ['begin','take']);
   assert.equal(f.nodes.get('account-link').href, '/account.html?stay=1');
   const first = (await f.call()).result;
@@ -163,7 +167,7 @@ test('account change during verification, wrong origins, fragments and framed vi
   for (const options of [{url:view + '?x=1'},{url:view + '#access_token=unused'},{url:view.replace('mccluster.org','matthew.mccluster.org')},
     {url:origin + '/control.html#home:ask'},{framed:true}]) {
     const other = fixture(t, options);
-    assert.equal(other.api, undefined); assert.equal(other.assets.length, 1); assert.equal(other.seen.length, 0);
+    assert.equal(other.api, undefined); assert.equal(other.assets.length, 2); assert.equal(other.seen.length, 0);
   }
   const guest = fixture(t, {signedOut:true});
   assert.equal((await guest.call()).code,'OWNER_REQUIRED'); assert.equal(guest.seen.length,0);

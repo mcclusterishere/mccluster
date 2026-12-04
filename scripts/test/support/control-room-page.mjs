@@ -307,6 +307,9 @@ export async function openControl({ hash = '#home:today', origin = 'https://matt
   });
   vm.createContext(win);
   const run = (path, source) => vm.runInContext(source ?? read(path), win, { filename: join(ROOT, path) });
+  const bootSrc = read('js/shell-boot.js');
+  const bootEnd = bootSrc.indexOf('/* END GENERATED SITE HOSTS */');
+  if (bootEnd >= 0) run('js/shell-boot.js', bootSrc.slice(0, bootEnd + '/* END GENERATED SITE HOSTS */'.length));
   run('js/control-room/nav.js');
   run('js/control-room/format.js');
   run('js/control-room/sources.js');
