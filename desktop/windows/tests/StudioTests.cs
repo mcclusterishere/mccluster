@@ -31,6 +31,99 @@ internal static class StudioTests
         Assets(assert);
         BlenderArgs(assert);
         Productions(assert);
+        CoreJobs(assert);
+    }
+
+    // Core production jobs: loopback staging only, a manifest built only from what Core approved, previews served
+    // only when they are the worker's verified file under a production, logs only by id.
+    private static void CoreJobs(Action<bool, string> assert)
+    {
+        assert(StudioCore.IsLoopbackApi("http://127.0.0.1:56488") && !StudioCore.IsLoopbackApi("https://127.0.0.1:1") && !StudioCore.IsLoopbackApi("http://localhost:1") &&
+            !StudioCore.IsLoopbackApi("http://127.0.0.1:1/x") && !StudioCore.IsLoopbackApi("http://api.mccluster.org"), "Core is the loopback staging API only");
+        assert(StudioCore.IsJobId("0b6f1c9e-2a8d-4c5b-9e7f-1a2b3c4d5e6f") && !StudioCore.IsJobId("../x") && !StudioCore.IsJobId(null), "job ids are uuids");
+
+        string dir = Path.Combine(Path.GetTempPath(), "mcc-core-test-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            Directory.CreateDirectory(dir);
+            string staging = Path.Combine(dir, "staging.json");
+            Func<string, StudioCore.Profile> with = delegate(string json) { File.WriteAllText(staging, json); return StudioCore.Load(dir); };
+            assert(!StudioCore.Load(dir).Ready, "no staging.json: offline");
+            File.WriteAllText(Path.Combine(dir, "owner.token"), "tok_0123456789abcdef0123456789\r\n");
+            string good = "{\"schema\":\"mccluster-production-staging/1\",\"production\":false,\"org_id\":\"o\",\"started_at\":\"2026-11-28T17:56:31.670Z\",\"project\":\"get-it-back\",\"urls\":{\"production_api\":\"http://127.0.0.1:56488\"}}";
+            StudioCore.Profile p = with(good);
+            assert(p.Ready && p.Api == "http://127.0.0.1:56488" && p.Token == "tok_0123456789abcdef0123456789" && p.Project == "get-it-back", "a running staging connects with its owner token");
+            assert(!with(good.Replace("\"production\":false", "\"production\":true")).Ready, "a production profile is refused");
+            assert(!with(good.Replace("\"production\":false,", "")).Ready, "a profile that does not say it is not production is refused");
+            assert(!with(good.Replace("http://127.0.0.1:56488", "http://10.0.0.5:56488")).Ready, "a non-loopback API is refused");
+            assert(!with(good.Replace("\"project\"", "\"stopped_at\":\"2026-11-28T18:00:00Z\",\"project\"")).Ready, "a stopped staging is offline");
+            File.WriteAllText(Path.Combine(dir, "owner.token"), "short");
+            assert(!with(good).Ready, "a malformed token is refused");
+            File.WriteAllText(Path.Combine(dir, "owner.token"), "tok_0123456789abcdef0123456789");
+            p = with(good);
+            bool threw = false;
+            try { StudioCore.Request(StudioCore.Load(Path.Combine(dir, "missing")), "GET", "/v1/production/jobs/x", null, 100); } catch (StudioCore.CoreError e) { threw = e.Code == "CORE_OFFLINE"; }
+            assert(threw, "no profile, no request");
+            threw = false;
+            try { StudioCore.Request(p, "GET", "/v1/other", null, 100); } catch (StudioCore.CoreError e) { threw = e.Code == "CORE_REFUSED"; }
+            assert(threw, "only production routes are called");
+
+            object project = Json.Parse("{\"project\":{\"id\":\"get-it-back\"},\"shots\":[{\"shot_id\":\"s31\",\"episode\":\"get-it-back\",\"fps\":24},{\"shot_id\":\"s32\",\"fps\":24}]," +
+                "\"assets\":[{\"asset_id\":\"s31-standin\",\"kind\":\"unreal_sequence\",\"approved\":true,\"sequence\":{\"unreal_project_id\":\"gib-s31-proof\",\"shot_ids\":[\"s31\"],\"frame_start\":0,\"frame_end\":119}}," +
+                "{\"asset_id\":\"draft\",\"kind\":\"unreal_sequence\",\"approved\":false,\"sequence\":{\"unreal_project_id\":\"x\",\"shot_ids\":[\"s32\"],\"frame_start\":0,\"frame_end\":10}}]}");
+            var m = StudioCore.SequenceManifest(project, "s31", "s31-standin", 720, 1280, " first take ");
+            object back = Json.Parse(Json.Compact(m));
+            assert(Json.Str(back, "schema") == "mccluster-shot-render/1" && Json.Str(back, "engine") == "unreal" && Json.Num(back, "take") == 1 &&
+                Json.Num(Json.Get(back, "frames"), "start") == 0 && Json.Num(Json.Get(back, "frames"), "end") == 119 && Json.Num(Json.Get(back, "frames"), "fps") == 24 &&
+                Json.Num(Json.Get(back, "resolution"), "width") == 720 && Json.Num(Json.Get(back, "resolution"), "height") == 1280 &&
+                Json.Str(Json.Get(back, "unreal"), "project_id") == "gib-s31-proof" && Json.Str(Json.Get(back, "unreal"), "sequence_id") == "s31-standin" &&
+                Json.Num(Json.Get(back, "checks"), "expect_duration_s") == 5 && Json.Str(back, "note") == "first take" && Json.Get(back, "source") == null,
+                "the s31 manifest is the documented sequence-mode job: approved ids and range, no path, no master");
+            string[] refusals = { "s32|draft", "s31|draft", "s99|s31-standin", "s32|s31-standin", "s31|nope", "../x|s31-standin" };
+            foreach (string r in refusals)
+            {
+                threw = false;
+                try { StudioCore.SequenceManifest(project, r.Split('|')[0], r.Split('|')[1], 720, 1280, null); } catch (ArgumentException) { threw = true; }
+                assert(threw, "refused: " + r);
+            }
+            threw = false;
+            try { StudioCore.SequenceManifest(project, "s31", "s31-standin", 721, 1280, null); } catch (ArgumentException) { threw = true; }
+            assert(threw, "odd resolutions are refused");
+
+            string prods = Path.Combine(dir, "Productions");
+            string shotDir = Path.Combine(prods, "get-it-back", "renders", "unreal", "s31", "t001-x");
+            Directory.CreateDirectory(shotDir);
+            string mp4 = Path.Combine(shotDir, "s31_t001.mp4");
+            File.WriteAllBytes(mp4, Encoding.ASCII.GetBytes("not really a video"));
+            string sha = StudioCore.Sha256(mp4);
+            Func<string, string, string, object> job = delegate(string status, string path, string hash)
+            {
+                return Json.Parse("{\"status\":\"" + status + "\",\"preview\":{\"path\":" + Json.Quote(path) + ",\"sha256\":\"" + hash + "\"}}");
+            };
+            assert(StudioCore.VerifiedPreview(job("succeeded", mp4, sha), prods) == Path.GetFullPath(mp4), "the worker's file under a production is served");
+            assert(StudioCore.VerifiedPreview(job("succeeded", mp4, new string('0', 64)), prods) == null, "a file that is not the reported sha256 is refused");
+            assert(StudioCore.VerifiedPreview(job("running", mp4, sha), prods) == null, "only a succeeded job has a preview");
+            string outside = Path.Combine(dir, "elsewhere.mp4");
+            File.Copy(mp4, outside);
+            assert(StudioCore.VerifiedPreview(job("succeeded", outside, sha), prods) == null, "a file outside the productions is refused");
+            assert(StudioCore.VerifiedPreview(job("succeeded", Path.Combine(prods, "..", "elsewhere.mp4"), sha), prods) == null, "traversal out of the productions is refused");
+
+            string jid = "0b6f1c9e-2a8d-4c5b-9e7f-1a2b3c4d5e6f";
+            string jobDir = Path.Combine(prods, "get-it-back", "jobs", jid);
+            Directory.CreateDirectory(jobDir);
+            File.WriteAllText(Path.Combine(jobDir, "worker.log"), new string('x', 9000) + "\nlast line\n");
+            var logs = StudioCore.Logs(prods, "get-it-back", jid, 100);
+            assert(logs.Count == 1 && Json.Str(logs[0], "tail").Contains("last line") && Json.Str(logs[0], "tail").Length < 120, "a job's log is its tail, by id");
+            assert(StudioCore.Logs(prods, "..", jid, 100).Count == 0 && StudioCore.Logs(prods, "get-it-back", "..\\x", 100).Count == 0, "logs only by project and job id");
+
+            string ledger = Path.Combine(dir, "jobs.json");
+            StudioCore.Remember(ledger, p, new Dictionary<string, object> { { "id", jid }, { "shot_id", "s31" } });
+            StudioCore.Remember(ledger, p, new Dictionary<string, object> { { "id", jid }, { "shot_id", "s31" } });
+            assert(StudioCore.Ledger(ledger, p).Count == 1, "a job is remembered once");
+            StudioCore.Profile next = with(good.Replace("17:56:31.670Z", "19:00:00.000Z"));
+            assert(StudioCore.Ledger(ledger, next).Count == 0, "jobs from an earlier staging run are not mixed in");
+        }
+        finally { try { Directory.Delete(dir, true); } catch (Exception) { } }
     }
 
     // Ultimate Studio productions: listed from the productions folder, opened only by id + plain file name.
