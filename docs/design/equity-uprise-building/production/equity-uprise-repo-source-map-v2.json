@@ -5956,6 +5956,13 @@
       "rationale": "Generated song-length table for the listen ledger; carries the equity-uprise album slug as catalogue data only, no program capability."
     },
     {
+      "path": "workers/mccluster/src/os/modules.js",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "McCluster OS modular mini-app registry, Stripe/entitlement billing catalog, and Switchboard admin override routes on Worker mccluster; shared control-plane support, not a building capability."
+    },
+    {
       "path": "workers/mccluster/src/platform-api.js",
       "classification": "shared_backend_support",
       "capability_ids": [],
