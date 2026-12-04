@@ -214,7 +214,33 @@ export function createProductionExecutor(config, { runner = defaultRunner({ plat
     return { kind, path: file, project_path: isRelativeProjectPath(rel) ? rel : null, sha256: stat.isFile() ? sha256File(file) : null, bytes: stat.isFile() ? stat.size : null, label };
   }
 
+  // Without ffprobe (a node with an ffmpeg-only build), measure with a
+  // full ffmpeg decode instead: the header gives duration, size and
+  // streams; the decode's last progress line gives the frame count.
+  async function probeWithFfmpeg(file, { log, signal }) {
+    let tail = '';
+    let decodedOk = false;
+    try { ({ tail } = await runner(tool('ffmpeg'), ['-hide_banner', '-i', file, '-map', '0:v:0', '-f', 'null', '-'], { logFile: log, timeoutMs: config.timeouts.encode, signal })); decodedOk = !/\berror\b/i.test(tail.split(/Stream mapping:/)[1] || ''); }
+    catch (error) { tail = error.detail || ''; }
+    const dur = /Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/.exec(tail);
+    const video = /Stream #0:\d+[^\n]*?: Video: (\w+)[^\n]*?, (\d{2,5})x(\d{2,5})/.exec(tail);
+    const frames = [...tail.matchAll(/frame=\s*(\d+)/g)].pop();
+    const parsed = { prober: 'ffmpeg', header: tail.split(/Stream mapping:/)[0].slice(-4000) };
+    fsImpl.writeFileSync(`${file}.probe.json`, JSON.stringify(parsed, null, 1));
+    return {
+      duration_s: dur ? Number(dur[1]) * 3600 + Number(dur[2]) * 60 + Number(dur[3]) : NaN,
+      frames: frames ? Number.parseInt(frames[1], 10) : NaN,
+      width: video ? Number(video[2]) : null,
+      height: video ? Number(video[3]) : null,
+      has_audio: /Stream #0:\d+[^\n]*?: Audio:/.test(tail),
+      codec: video ? video[1] : null,
+      decoded_ok: decodedOk,
+      prober: 'ffmpeg'
+    };
+  }
+
   async function probe(file, { log, signal }) {
+    if (!config.tools.ffprobe) return probeWithFfmpeg(file, { log, signal });
     const ffprobe = tool('ffprobe');
     const outFile = `${file}.probe.json`;
     const { stdout } = await runner(ffprobe, ['-v', 'error', '-show_streams', '-show_format', '-count_frames', '-of', 'json', file], { logFile: null, timeoutMs: config.timeouts.encode, signal });
@@ -492,7 +518,7 @@ export function createProductionExecutor(config, { runner = defaultRunner({ plat
       engines: {
         unreal: unreal ? { ok: unreal.ok, version: unreal.version || null, changelist: unreal.changelist || null, reason: unreal.reason || null } : null,
         blender: has('blender'),
-        ffmpeg: has('ffmpeg') && has('ffprobe'),
+        ffmpeg: has('ffmpeg') && (has('ffprobe') || !config.tools.ffprobe),
         python: has('python')
       }
     };
