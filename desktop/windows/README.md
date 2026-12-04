@@ -1,4 +1,4 @@
-# McCluster for Windows 0.4.0: the live site in a desktop window, a local compute panel, Proof Mode, Contribute
+# McCluster for Windows 0.4.1: the live site in a desktop window, a local compute panel, Proof Mode, Contribute
 
 Status: built and run on one owner Windows device (the in-box compiler, `build-inbox.ps1`). The SDK
 project (`src/McClusterDesktop.csproj`) is kept in step but is **not built on this branch** (no .NET SDK on
@@ -15,7 +15,9 @@ through the Core) and the `receipt.metering` block in the contract's shape on bo
 `prime/contribution-ledger`; that file is not in this tree until that branch is merged. UI parity is kept by reusing the site's own routes: sign-in, the owner's
 Ask McCluster surface (`control.html#home:ask`) and every role check are the site's; the shell never bridges
 the WebView2 session into native code (`AreHostObjectsAllowed` and `IsWebMessageEnabled` stay off), never
-stores credentials and never calls a hosted inference API.
+stores credentials and never calls a hosted inference API. Provider sign-in (Google, Apple, X, Facebook,
+and this project's Supabase auth host) stays in the window. Any other site still asks, then opens in the
+system browser. The first-party host list is unchanged.
 
 Three things stay distinct, and the panel labels each one:
 
@@ -54,11 +56,12 @@ with a bound, and read the result and the receipt of #823's device-job contract.
 are refused outright; any other host that is not loopback needs `staging: true`, https and the profile's
 CA; TLS trusts only that CA for that host through a per-request callback (no global override, no installed
 certificate) and builds the chain from what the server presented, with no AIA download and no revocation
-lookup; the admin token is read from its file per request and never logged, stored or printed. The desktop
-does not verify the Core's Ed25519 receipt signature (.NET Framework 4.8 has none): it records
-`receipt_signature_checked: false`, the reason and the node command that does verify it, and checks what
-it can (receipt schema, job id, that a device is named, that the receipt says signed with a signature and
-a key id, that the Core published that key, and that the input and output hashes are present and match).
+lookup; the admin token is read from its file per request and never logged, stored or printed. The desktop verifies the Core's Ed25519 receipt signature in process (`Ed25519.cs`, RFC 8032; .NET
+Framework 4.8 and this PC's bcrypt have no Ed25519). It records `receipt_signature_checked: true` only
+when that signature matches the canonical receipt (signature null, signed flag omitted) under the
+published SPKI key, and it still records the node command for a second opinion. It also checks receipt
+schema, job id, that a device is named, that the receipt says signed with a signature and a key id, that
+the Core published that key, and that the input and output hashes are present and match.
 A job is `done` only when all of that holds, otherwise `done_unverified` with the reasons. Only the Core's
 named "no eligible device" codes are a refusal; a 401 or 403 is `auth_failed` and a 5xx or gateway error
 is `core_fault`, each with exit 1 even under `--expect-refusal`. The panel shows a
