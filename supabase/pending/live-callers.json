@@ -834,41 +834,6 @@
         "workers/mccluster/src/world-environment.js"
       ]
     },
-    "os_module_events": {
-      "kind": "table",
-      "pending": "os_modules_v1.sql",
-      "callers": [
-        "workers/mccluster/src/os/modules.js"
-      ]
-    },
-    "os_modules": {
-      "kind": "table",
-      "pending": "os_modules_v1.sql",
-      "callers": [
-        "workers/mccluster/src/os/modules.js"
-      ]
-    },
-    "os_resolve_user_modules": {
-      "kind": "function",
-      "pending": "os_modules_v1.sql",
-      "callers": [
-        "workers/mccluster/src/os/modules.js"
-      ]
-    },
-    "os_user_has_module": {
-      "kind": "function",
-      "pending": "os_modules_v1.sql",
-      "callers": [
-        "workers/mccluster/src/os/modules.js"
-      ]
-    },
-    "os_user_modules": {
-      "kind": "table",
-      "pending": "os_modules_v1.sql",
-      "callers": [
-        "workers/mccluster/src/os/modules.js"
-      ]
-    },
     "world_environment_team": {
       "kind": "function",
       "pending": "20261107120000_world_environment_v1.sql",
@@ -884,7 +849,48 @@
       ]
     }
   },
-  "applied_awaiting_evidence": {},
+  "applied_awaiting_evidence": {
+    "os_module_events": {
+      "kind": "table",
+      "migration": "20261204183258_os_modules_v1.sql",
+      "receipt": "docs/control-plane/evidence/os-modules-applied-2026-12-04.md",
+      "callers": [
+        "workers/mccluster/src/os/modules.js"
+      ]
+    },
+    "os_modules": {
+      "kind": "table",
+      "migration": "20261204183258_os_modules_v1.sql",
+      "receipt": "docs/control-plane/evidence/os-modules-applied-2026-12-04.md",
+      "callers": [
+        "workers/mccluster/src/os/modules.js"
+      ]
+    },
+    "os_resolve_user_modules": {
+      "kind": "function",
+      "migration": "20261204183258_os_modules_v1.sql",
+      "receipt": "docs/control-plane/evidence/os-modules-applied-2026-12-04.md",
+      "callers": [
+        "workers/mccluster/src/os/modules.js"
+      ]
+    },
+    "os_user_has_module": {
+      "kind": "function",
+      "migration": "20261204183258_os_modules_v1.sql",
+      "receipt": "docs/control-plane/evidence/os-modules-applied-2026-12-04.md",
+      "callers": [
+        "workers/mccluster/src/os/modules.js"
+      ]
+    },
+    "os_user_modules": {
+      "kind": "table",
+      "migration": "20261204183258_os_modules_v1.sql",
+      "receipt": "docs/control-plane/evidence/os-modules-applied-2026-12-04.md",
+      "callers": [
+        "workers/mccluster/src/os/modules.js"
+      ]
+    }
+  },
   "missing_everywhere": {
     "crm_contacts": {
       "kind": "table",

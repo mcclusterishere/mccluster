@@ -1,4 +1,4 @@
-// Disposable local PGlite verification for supabase/pending/os_modules_v1.sql and rollback.
+// Disposable local PGlite verification for supabase/migrations/20261204183258_os_modules_v1.sql and rollback.
 // Uses pinned PGLITE_MODULE_PATH only; never touches live Supabase.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -37,7 +37,7 @@ try {
   `);
   await db.query('insert into auth.users(id) values ($1), ($2), ($3)', [OWNER, USER_A, USER_B]);
 
-  const upSql = fs.readFileSync(path.join(root, 'supabase/pending/os_modules_v1.sql'), 'utf8');
+  const upSql = fs.readFileSync(path.join(root, 'supabase/migrations/20261204183258_os_modules_v1.sql'), 'utf8');
   const downSql = fs.readFileSync(path.join(root, 'supabase/pending/os_modules_v1.rollback.sql'), 'utf8');
   await db.exec(upSql);
   // Idempotent re-apply check.

@@ -959,6 +959,6 @@ on the final head before approval of any file. Safe before/after evidence and ex
 
 | File (+ rollback) | Creates | Callers | Proof before apply |
 |---|---|---|---|
-| `os_modules_v1.sql` (+ `os_modules_v1.rollback.sql`) | `public.os_modules`, `public.os_user_modules`, `public.os_module_events`, `public.os_user_has_module()`, `public.os_resolve_user_modules()` | `workers/mccluster/src/os/modules.js` | `scripts/os-modules-sql-check.mjs` + `workers/mccluster/test/os-modules.test.mjs` |
+| `20261204183258_os_modules_v1.sql` (promoted; rollback `os_modules_v1.rollback.sql`) | `public.os_modules`, `public.os_user_modules`, `public.os_module_events`, `public.os_user_has_module()`, `public.os_resolve_user_modules()` | `workers/mccluster/src/os/modules.js` | `scripts/os-modules-sql-check.mjs` + `workers/mccluster/test/os-modules.test.mjs` |
 
-Additive tables and `service_role`-gated resolution functions depending on `auth.users(id)` only. Not yet applied to production; requires explicit owner approval before promotion.
+Promoted on 2026-12-04 (`20261204183258_os_modules_v1.sql`, receipt `docs/control-plane/evidence/os-modules-applied-2026-12-04.md`). Additive tables and `service_role`-gated resolution functions depending on `auth.users(id)` only.

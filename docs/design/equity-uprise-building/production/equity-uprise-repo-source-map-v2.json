@@ -1616,6 +1616,13 @@
       "rationale": "Actual production migration versions, SQL hashes and verification boundaries for the 389-row ledger; release evidence only."
     },
     {
+      "path": "docs/control-plane/evidence/os-modules-applied-2026-12-04.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Dated production apply receipt for 20261204183258_os_modules_v1.sql; references the Equity Uprise World module as seeded data only and adds no building capability."
+    },
+    {
       "path": "docs/control-plane/evidence/production-advisors-2026-10-28.json",
       "classification": "documentation_support",
       "capability_ids": [],
@@ -4968,6 +4975,13 @@
       "rationale": "Applied Action Network bounty claim-row existence guard preserves the lookup result across aggregate SELECT statements. Runtime reservation integrity support, not a physical building capability."
     },
     {
+      "path": "supabase/migrations/20261204183258_os_modules_v1.sql",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Applied McCluster OS module registry, per-user entitlement kill switches, and Stripe billing state migration (20261204183258_os_modules_v1.sql); seeds the World (Equity Uprise) navigation entry as data only and adds no building capability."
+    },
+    {
       "path": "supabase/pending/20261013180000_qt6kv_creator_isrc_ledger.sql",
       "classification": "shared_backend_support",
       "capability_ids": [],
@@ -5155,13 +5169,6 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Pending SQL (not applied): music_creator_managers, music_can_act_for() and the creator guards and policies widened to managed artists; seeds PRIM3 and Equity Uprise's music act as login-less artists. The label model (owner, 2026-11-02: one account, several music artists). It names Equity Uprise only as the house owner's second managed music act (its MusicGroup, catalogue.html#artist-equity-uprise), beside PRIM3. No building, spatial or program capability is added."
-    },
-    {
-      "path": "supabase/pending/os_modules_v1.sql",
-      "classification": "shared_backend_support",
-      "capability_ids": [],
-      "support_only": true,
-      "rationale": "Pending (unapplied) McCluster OS module registry, per-user entitlement kill switches, and Stripe billing state migration; seeds the World (Equity Uprise) navigation entry as data only and adds no building capability."
     },
     {
       "path": "supabase/pending/policy_fellowship_ladder_v1.sql",

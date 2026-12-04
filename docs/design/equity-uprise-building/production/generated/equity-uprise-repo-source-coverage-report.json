@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 849,
+  "candidate_count": 853,
   "capability_source_count": 107,
-  "support_only_count": 742,
-  "checks_total": 3291,
-  "checks_passed": 3291,
+  "support_only_count": 746,
+  "checks_total": 3307,
+  "checks_passed": 3307,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -223,6 +223,7 @@
     "docs/control-plane/deploy-gate.json",
     "docs/control-plane/evidence/migration-audit-2026-11-24.md",
     "docs/control-plane/evidence/migration-audit-applied-2026-11-24.md",
+    "docs/control-plane/evidence/os-modules-applied-2026-12-04.md",
     "docs/control-plane/evidence/production-advisors-2026-10-28.json",
     "docs/control-plane/evidence/production-schema-snapshot-2026-10-28.json",
     "docs/control-plane/evidence/production-schema-snapshot-2026-10-29.json",
@@ -686,6 +687,7 @@
     "supabase/migrations/20261118021521_action_mission_details.sql",
     "supabase/migrations/20261124164851_equity_uprise_clipping_sources.sql",
     "supabase/migrations/20261124164904_action_bounty_claim_existing_row_guard_v1.sql",
+    "supabase/migrations/20261204183258_os_modules_v1.sql",
     "supabase/pending/20261013180000_qt6kv_creator_isrc_ledger.sql",
     "supabase/pending/20261014170000_action_mission_curated_catalog_resources.sql",
     "supabase/pending/20261015230000_action_mission_pins_arcs_black_business.sql",
@@ -819,6 +821,7 @@
     "workers/mccluster/src/index.js",
     "workers/mccluster/src/live/index.js",
     "workers/mccluster/src/music/tracks.js",
+    "workers/mccluster/src/os/modules.js",
     "workers/mccluster/src/platform-api.js",
     "workers/mccluster/src/platform/hosts.generated.js",
     "workers/mccluster/src/prim3/learning.js",
@@ -846,6 +849,7 @@
     "workers/mccluster/test/mission-sources.test.mjs",
     "workers/mccluster/test/mnet-live.test.mjs",
     "workers/mccluster/test/mnet-post-limits.test.mjs",
+    "workers/mccluster/test/os-modules.test.mjs",
     "workers/mccluster/test/platform-router.test.mjs",
     "workers/mccluster/test/prim3-learning.test.mjs",
     "workers/mccluster/test/seek-first-catalogs.test.mjs",
@@ -863,7 +867,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "849 entries"
+      "detail": "853 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -4962,6 +4966,26 @@
     },
     {
       "name": "docs/control-plane/evidence/migration-audit-applied-2026-11-24.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/evidence/os-modules-applied-2026-12-04.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/evidence/os-modules-applied-2026-12-04.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/control-plane/evidence/os-modules-applied-2026-12-04.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/control-plane/evidence/os-modules-applied-2026-12-04.md support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -13991,6 +14015,26 @@
       "detail": ""
     },
     {
+      "name": "supabase/migrations/20261204183258_os_modules_v1.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/migrations/20261204183258_os_modules_v1.sql classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "supabase/migrations/20261204183258_os_modules_v1.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/migrations/20261204183258_os_modules_v1.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "supabase/pending/20261013180000_qt6kv_creator_isrc_ledger.sql capability ids known",
       "passed": true,
       "detail": ""
@@ -16541,6 +16585,26 @@
       "detail": ""
     },
     {
+      "name": "workers/mccluster/src/os/modules.js capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workers/mccluster/src/os/modules.js classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "workers/mccluster/src/os/modules.js support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "workers/mccluster/src/os/modules.js support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "workers/mccluster/src/platform-api.js capability ids known",
       "passed": true,
       "detail": ""
@@ -17072,6 +17136,26 @@
     },
     {
       "name": "workers/mccluster/test/mnet-post-limits.test.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workers/mccluster/test/os-modules.test.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workers/mccluster/test/os-modules.test.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "workers/mccluster/test/os-modules.test.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "workers/mccluster/test/os-modules.test.mjs support rationale present",
       "passed": true,
       "detail": ""
     },
