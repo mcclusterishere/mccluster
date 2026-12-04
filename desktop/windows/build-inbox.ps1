@@ -83,16 +83,35 @@ foreach ($f in @($wvCore, $wvForms, $wvLoader)) {
 New-Item -ItemType Directory -Force $OutDir | Out-Null
 $src = Join-Path $here 'src'
 $sources = Get-ChildItem (Join-Path $src '*.cs') | Sort-Object Name | ForEach-Object { $_.FullName }
-$refNames = @('mscorlib.dll','System.dll','System.Core.dll','System.Drawing.dll','System.Windows.Forms.dll','System.Net.Http.dll','System.Management.dll','System.Web.Extensions.dll','System.Runtime.Serialization.dll','System.Security.dll','System.IO.Compression.dll','System.IO.Compression.FileSystem.dll')
+$fighter = Join-Path $here '..\..\packages\equity-fighter\windows'
+$fighterRuntime = @((Join-Path $fighter 'LocalConversation.cs'), (Join-Path $fighter 'OfflineCallSpeech.cs'))
+$fighterRuntime += @(Get-ChildItem -LiteralPath $fighter -Filter 'Call*.cs' -File | Sort-Object Name | Select-Object -ExpandProperty FullName)
+$sources += $fighterRuntime
+$sources += @(Get-ChildItem -LiteralPath $fighter -Filter 'PrimeChat*.cs' -File | Sort-Object Name | Select-Object -ExpandProperty FullName)
+$refNames = @('mscorlib.dll','System.dll','System.Core.dll','System.Drawing.dll','System.Windows.Forms.dll','System.Net.Http.dll','System.Management.dll','System.Numerics.dll','System.Web.Extensions.dll','System.Runtime.Serialization.dll','System.Security.dll','System.IO.Compression.dll','System.IO.Compression.FileSystem.dll')
 $refs = $refNames | ForEach-Object {
   $p = Join-Path $fw $_
   if (-not (Test-Path $p)) { throw "framework assembly missing: $p" }
   "/r:$p"
 }
+# Studio's offline voices: System.Speech ships with the framework under WPF\.
+$speech = Join-Path $fw 'WPF\System.Speech.dll'
+if (-not (Test-Path $speech)) { throw "framework assembly missing: $speech" }
+$refs += "/r:$speech"
+# Studio's page and Blender builder ship inside McCluster.exe, so the payload's file list is unchanged.
+$studioDir = Join-Path $here 'studio'
+$studioResources = @('index.html','studio.css','studio.js','build_scene.py') | ForEach-Object {
+  $f = Join-Path $studioDir $_
+  if (-not (Test-Path $f)) { throw "Studio asset missing: $f" }
+  "/resource:$f,studio/$_"
+}
 $exe = Join-Path $OutDir 'McCluster.exe'
 # The in-box compiler predates /deterministic; the SDK project keeps <Deterministic>true</Deterministic>.
 $cscArgs = @('/nologo','/noconfig','/nostdlib+','/warnaserror+','/optimize+','/target:winexe','/platform:x64','/langversion:5',
-  "/win32manifest:$(Join-Path $src 'app.manifest')", "/out:$exe") + $refs + @("/r:$wvCore","/r:$wvForms") + $sources
+  "/win32manifest:$(Join-Path $src 'app.manifest')", "/out:$exe") + $refs + @("/r:$wvCore","/r:$wvForms") + $studioResources + $sources
+# Staging mode (src\StagingMode.cs) exists only in developer builds. A -Release build is compiled
+# without the symbol, so the shipped binary opens mccluster.org and refuses --staging-origin.
+if (-not $Release) { $cscArgs = @('/define:EQUITYNET_STAGING') + $cscArgs }
 Write-Host "csc $(Split-Path $csc -Leaf) $((Get-Item $csc).VersionInfo.FileVersion) -> $exe"
 & $csc @cscArgs
 if ($LASTEXITCODE -ne 0) { throw "csc failed with exit $LASTEXITCODE" }
@@ -112,9 +131,15 @@ if ($Tests -or $Installer) {
   $testOut = Join-Path $dist 'tests'
   New-Item -ItemType Directory -Force $testOut | Out-Null
   $testExe = Join-Path $testOut 'McClusterTests.exe'
-  $testSources = @('NavigationPolicy.cs','Json.cs','LocalJobs.cs','DeviceInventory.cs','LocalRuntime.cs','Proof.cs','ExoProbe.cs','Contribution.cs','CoreJobs.cs','PanelRuns.cs') | ForEach-Object { Join-Path $src $_ }
+  $testSources = @('NavigationPolicy.cs','StagingMode.cs','Json.cs','Ed25519.cs','LocalJobs.cs','DeviceInventory.cs','LocalRuntime.cs','Proof.cs','ExoProbe.cs','Contribution.cs','ContributeLedger.cs','CoreJobs.cs','PanelRuns.cs','OwnerChatTransport.cs','Studio.cs','StudioProductions.cs','StudioCore.cs') | ForEach-Object { Join-Path $src $_ }
+  $testSources += $fighterRuntime
   $testSources += (Get-ChildItem (Join-Path $here 'tests\*.cs') | ForEach-Object { $_.FullName })
-  $testArgs = @('/nologo','/noconfig','/nostdlib+','/warnaserror+','/target:exe','/platform:x64','/langversion:5',"/out:$testExe") + $refs + $testSources
+  $testArgs = @('/define:EQUITYNET_STAGING','/nologo','/noconfig','/nostdlib+','/warnaserror+','/target:exe','/platform:x64','/langversion:5',"/out:$testExe") + $refs + $studioResources + $testSources
+  # The release shape of the same source must compile too: with the symbol absent, staging is gone.
+  $releaseShape = Join-Path $testOut 'ReleaseShape.dll'
+  & $csc @(@('/nologo','/noconfig','/nostdlib+','/warnaserror+','/target:library','/platform:x64','/langversion:5',"/out:$releaseShape") + $refs + @((Join-Path $src 'StagingMode.cs')))
+  if ($LASTEXITCODE -ne 0) { throw "StagingMode.cs does not compile without EQUITYNET_STAGING (the release shape)" }
+  Remove-Item $releaseShape -Force -ErrorAction SilentlyContinue
   & $csc @testArgs
   if ($LASTEXITCODE -ne 0) { throw "test build failed with exit $LASTEXITCODE" }
   & $testExe
@@ -140,7 +165,7 @@ if ($Installer) {
     $head = (& $gitExe -C $here rev-parse HEAD 2>$null)
     if ($Release -and ($LASTEXITCODE -ne 0 -or $head -notmatch '^[0-9a-f]{40}$')) { throw 'Git could not verify the release source revision.' }
     if ($head -match '^[0-9a-f]{40}$') { if ($SourceCommit -and $SourceCommit -ne $head -and -not $head.StartsWith($SourceCommit)) { throw "-SourceCommit $SourceCommit does not match HEAD $head" }; $SourceCommit = $head }
-    $sourceDirty = [bool]((& $gitExe -C $here status --porcelain -- . 2>$null) | Where-Object { $_ })
+    $sourceDirty = [bool]((& $gitExe -C $here status --porcelain -- . ../../packages/equity-fighter/windows 2>$null) | Where-Object { $_ })
     if ($LASTEXITCODE -ne 0) { throw 'Git could not determine whether the desktop source is clean.' }
     if ($sourceDirty -and -not $AllowDirty) { throw 'the desktop/windows tree has uncommitted changes; commit them or pass -AllowDirty (the manifest will say built_from_clean_tree=false)' }
   } elseif ($SourceCommit -and $SourceCommit -notmatch '^[0-9a-f]{7,40}$') { throw '-SourceCommit must be a hex commit id' }

@@ -1,4 +1,4 @@
-# EquityNet 0.4.0 (Windows): the McCluster compute network client — local compute panel, Proof Mode, Contribute, the live site in a desktop window
+# EquityNet 0.4.2 (Windows): the McCluster compute network client — local compute panel, Proof Mode, Contribute, the live site in a desktop window
 
 EquityNet is the compute/network layer of McCluster: devices as workers, local Qwen via Ollama on Prime,
 signed receipts per job, pause/revoke device controls. Published by McCluster Corp; formerly "McCluster for
@@ -7,6 +7,88 @@ Windows". See [Name and compatibility](#name-and-compatibility-equitynet-rename)
 Status: built and run on one owner Windows device (the in-box compiler, `build-inbox.ps1`). The SDK
 project (`src/McClusterDesktop.csproj`) is kept in step but is **not built on this branch** (no .NET SDK on
 the build device). A signed release is not claimed. What is and is not verified is listed at the end.
+
+## Equity Fighter chats
+
+Open **Chat** in EquityNet's Windows toolbar. In **Chats**, start a conversation,
+choose **Run on**, then select the exact model or worker. **Prime (local only)**
+uses the device job runner and loopback Ollama. Reopening the module restores
+local threads from this device's signed jobs. **View receipt** shows the selected
+model, the serving runtime and hardware evidence for the turn.
+
+**Prime via OVH**, **OVH CPU** and **Connected inference** use the same composer.
+Choose **Owner workspace** to sign in to the first-party page, return to Chats
+and refresh to see the eligible workers. The page retains the account session.
+Core owns remote conversation state and dispatch. An unavailable target leaves
+the turn unsubmitted. Check the serving worker, model and Core task in its
+receipt. **Projects** opens the existing first-party project workspace.
+
+### Hands-free calls on Windows
+
+Run `desktop/windows/prepare-voice-pack.ps1` once on the Windows device to
+download the five pinned assets into `%LOCALAPPDATA%\McClusterDesktop\voice`.
+The script checks each download before installing the pack. To keep a preview
+isolated, select a new local folder with `-Destination` and set
+`MCCLUSTER_VOICE_PACK` to that absolute path for the preview process. Close
+and reopen Chats after installing. The app verifies its local pack before
+enabling calls.
+
+Select the chat, execution target and model. **Start call with mic** opens the
+Windows input device. Speak, pause for the end of your turn, and listen for the
+reply. Speaking again interrupts playback. A headset helps prevent loudspeaker
+feedback. **Mute** closes the microphone until **Unmute**. **End call** closes
+capture and stops the current turn or playback. The status identifies listening,
+recognition, waiting for the selected chat, synthesis and speaking.
+
+Vosk recognizes English and Piper synthesizes replies on this PC. Audio lives
+in memory during the call. The recognized words and verified answer use the
+chat's existing text history. Prime local keeps that history on this device.
+Remote voice requires the signed-in owner workspace, an eligible worker and
+support for canceling the exact Core turn. Pick a new chat to change the
+execution target after sending a message.
+
+The optional pack uses [Vosk 0.3.45](https://github.com/alphacep/vosk-api/tree/v0.3.45)
+and its [Apache-2.0 small US-English 0.15 weights](https://alphacephei.com/vosk/models).
+The [2023.11.14-2 Piper runtime](https://github.com/rhasspy/piper/releases/tag/2023.11.14-2)
+is MIT-licensed and includes separately licensed components such as eSpeak NG.
+The [voice author designates the LJSpeech medium weights as public domain](https://brycebeattie.com/files/tts/).
+The [pinned voice model card](https://huggingface.co/rhasspy/piper-voices/blob/1162a9173d0ce503555aed757976b7a9912eae4c/en/en_US/ljspeech/medium/MODEL_CARD)
+documents the training data. Inference runs on the model selected in the chat.
+
+This Windows interface complements the TypeScript channel adapters in draft
+[#849](https://github.com/mcclusterishere/mccluster/pull/849). The owner
+picker is reviewed in [#869](https://github.com/mcclusterishere/mccluster/pull/869)
+on [#821](https://github.com/mcclusterishere/mccluster/pull/821). The dispatch
+layer merged in [#843](https://github.com/mcclusterishere/mccluster/pull/843);
+its running production version remains unverified.
+
+## Studio: offline microdramas
+
+Open **Studio** in EquityNet's toolbar. Describe a moment in a sentence, pick a genre, length (30/45/60 s) and
+format (vertical 9:16 or wide 16:9), then **Make it**. Studio runs four steps on this PC, each saved as it
+finishes so a stop or crash resumes from the first unfinished step:
+
+| Step | What runs | Output |
+| --- | --- | --- |
+| Script | the selected local model through loopback Ollama, with a JSON schema (`think:false`, `keep_alive:0` so Blender gets the RAM) | title, logline, two characters, one place, 4-12 lines; a deterministic shot plan |
+| Voices | the Windows speech voices installed for this user (System.Speech, offline) | one WAV per line, named by its words and voice; measured durations set the timing |
+| Scene | Blender 5.1+ headless with `studio/build_scene.py` (shipped inside McCluster.exe) | `master.blend` (set, actors, one camera per shot cut by markers, captions, dialogue), `scene.glb`, a storyboard PNG per shot |
+| Render | Blender renders `master.blend` with EEVEE | `drama.mp4` (H.264 + AAC dialogue); preview 432x768, final 720x1280 |
+
+Edit lines, speakers, emotions, names, wardrobe colour, skin tone, hair and voice in the window; only the steps an
+edit affects run again, and unchanged recordings are kept. **Edit in Blender** opens `master.blend`; save there and
+**Render again** renders your edit. Studio also includes `StudioCore` (loopback Core production render submit,
+retake, and verified preview playback) and Ultimate Studio local table-read room tooling (`studio/production/`).
+
+Files live in `%LOCALAPPDATA%\McClusterDesktop\studio\<sp_id>\` (`project.json`, schema `mccluster-studio-project/1`);
+**Move to trash** moves a project to `studio\_trash`, it deletes nothing. Studio needs no account and no network.
+
+Boundary: the Studio window has its own WebView2 profile (`StudioProfile`) and loads only its bundled page from
+`https://studio.equitynet.invalid/`, a host that exists nowhere; every request is answered by the app (page assets
+from McCluster.exe, project media by `sp_id` and a fixed file-name pattern) and anything else gets 403, with a CSP of
+`default-src 'none'` plus self for script, style, images and media. Web messages are enabled in this window only, for a
+fixed list of operations; the site window still has host objects and web messages off. Headless check:
+`McCluster.exe --studio-make --idea "..." [--genre] [--seconds] [--aspect] [--model] [--quality final] --out result.json`.
 
 ## Name and compatibility (EquityNet rename)
 
@@ -46,7 +128,9 @@ through the Core) and the `receipt.metering` block in the contract's shape on bo
 `prime/contribution-ledger`; that file is not in this tree until that branch is merged. UI parity is kept by reusing the site's own routes: sign-in, the owner's
 Ask McCluster surface (`control.html#home:ask`) and every role check are the site's; the shell never bridges
 the WebView2 session into native code (`AreHostObjectsAllowed` and `IsWebMessageEnabled` stay off), never
-stores credentials and never calls a hosted inference API.
+stores credentials and never calls a hosted inference API. Provider sign-in (Google, Apple, X, Facebook,
+and this project's Supabase auth host) stays in the window. Any other site still asks, then opens in the
+system browser. The first-party host list is unchanged.
 
 Three things stay distinct, and the panel labels each one:
 
@@ -85,11 +169,12 @@ with a bound, and read the result and the receipt of #823's device-job contract.
 are refused outright; any other host that is not loopback needs `staging: true`, https and the profile's
 CA; TLS trusts only that CA for that host through a per-request callback (no global override, no installed
 certificate) and builds the chain from what the server presented, with no AIA download and no revocation
-lookup; the admin token is read from its file per request and never logged, stored or printed. The desktop
-does not verify the Core's Ed25519 receipt signature (.NET Framework 4.8 has none): it records
-`receipt_signature_checked: false`, the reason and the node command that does verify it, and checks what
-it can (receipt schema, job id, that a device is named, that the receipt says signed with a signature and
-a key id, that the Core published that key, and that the input and output hashes are present and match).
+lookup; the admin token is read from its file per request and never logged, stored or printed. The desktop verifies the Core's Ed25519 receipt signature in process (`Ed25519.cs`, RFC 8032; .NET
+Framework 4.8 and this PC's bcrypt have no Ed25519). It records `receipt_signature_checked: true` only
+when that signature matches the canonical receipt (signature null, signed flag omitted) under the
+published SPKI key, and it still records the node command for a second opinion. It also checks receipt
+schema, job id, that a device is named, that the receipt says signed with a signature and a key id, that
+the Core published that key, and that the input and output hashes are present and match.
 A job is `done` only when all of that holds, otherwise `done_unverified` with the reasons. Only the Core's
 named "no eligible device" codes are a refusal; a 401 or 403 is `auth_failed` and a 5xx or gateway error
 is `core_fault`, each with exit 1 even under `--expect-refusal`. The panel shows a
@@ -136,9 +221,9 @@ McCluster.exe --core-submit --prompt "<text>" --implementation <id> [--profile <
 - For a signed in-box release, use `build-inbox.ps1 -Installer -Release -Thumbprint <certificate thumbprint>` on the authorized Windows signing machine. The build signs the app before creating the payload manifest and signs the setup before running the install test. Use the approved thumbprint of a publicly issued code-signing certificate. Windows also trusts roots added by local administrators. The standalone `release-gate.ps1 -Thumbprint <certificate thumbprint>` verifies the outer signature, embedded archive, staged and extracted bytes, both artifact checksums and timestamped signatures. The app and setup must share the signer, and the embedded WebView2 binaries must carry Microsoft signatures.
 - The installer (`installer/Setup.cs`) mirrors `package/mccluster.nsi`: per-user, `%LOCALAPPDATA%\McClusterDesktop\App`,
   Start Menu shortcut, HKCU uninstall entry, no admin, no services. The same executable is the uninstaller.
-- Version: `src/Version.cs` (`AssemblyFileVersion` `0.4.0.0`) is what the in-box compiler stamps on
+- Version: `src/Version.cs` (`AssemblyFileVersion` `0.4.2.0`) is what the in-box compiler stamps on
   `McCluster.exe`. The csproj `<Version>` and `package/mccluster.nsi` `PRODUCT_VERSION` must use the
-  same three-part form `0.4.0` (they previously still said `0.3.0`). `check-version.ps1` checks the
+  same three-part form `0.4.2` (they previously still said `0.3.0`). `check-version.ps1` checks the
   sources and can be run off Windows. After `build-inbox.ps1 -Installer`, `release-gate.ps1` also
   checks that the setup filename and `McCluster.exe` FileVersion agree with that version.
 
@@ -179,6 +264,62 @@ included), TLS against an ingress that presents a leaf under an intermediate (th
 presented a self-signed certificate that is itself the pinned one; the leaf and intermediate cases are
 tested at the callback level), and the panel's "Core (staging)" option (compiled, not driven or
 screenshotted).
+
+### Staging mode (developer builds only)
+
+`McCluster.exe --staging-origin http://127.0.0.1:<port>` opens the window on that one origin instead of
+`mccluster.org`. It exists to test the signed-in owner chat against the isolated staging server
+(`scripts/owner-workspace-staging.mjs`) without touching production. The rules, in `src/StagingMode.cs`:
+
+- **Not in a release.** The mode is compiled only with `EQUITYNET_STAGING`, which `build-inbox.ps1`
+  defines unless `-Release` is passed (and the SDK project defines outside the Release configuration).
+  A release binary answers the switch with a refusal.
+- **Opt-in per launch.** One switch with one value; anything else on the line, or an origin it does not
+  accept, shows why and exits 2. It never falls through to the production window.
+- **One exact origin.** `http` only for `127.0.0.1` or `[::1]` on a named port of 1024 or higher;
+  `https` only on the default port for a name that carries a test label (`staging`, `stage`, `dev`,
+  `test`, `qa`, `sandbox`, `preview`) and is not under `mccluster.org`, `humanuprise.com` or
+  `supabase.co`. Every navigation, new window and permission request must match scheme, host and port
+  exactly. Production hosts and provider sign-in hosts are blocked in staging, and "Open in browser" is
+  hidden.
+- **No fallback.** If the origin does not answer, the window says so and stays put.
+- **Separate state.** `%LOCALAPPDATA%\EquityNetStaging` holds the staging WebView2 profile, jobs,
+  drafts, keys and log. `%LOCALAPPDATA%\McClusterDesktop` is not opened, so no production cookie or
+  sign-in is present.
+- **Labelled.** The title reads `EquityNet STAGING (<host:port>) - not production`, the toolbar shows
+  the origin, and an amber banner stays on screen.
+
+The owner workspace page installs its desktop bridge on a non-production origin only when it carries
+the staging server's own marker and is served from loopback http.
+
+Verified on Prime (2026-11-30, installed 0.4.2 in a throwaway root, staging on loopback): bad origins
+(production, a privileged port, a path, an extra argument) each refused with exit 2; the staging launch
+used only the `EquityNetStaging` profile (no WebView2 process on the production profile); in the app's
+own window the synthetic owner sent chats through every worker the picker offered, opened a job
+receipt, cancelled a queued job, closed and reopened the app and reopened both conversations from
+history; a navigation to `https://mccluster.org/` from inside the window was blocked and logged; the
+member identity was refused by the page, by Core (403) and by the desktop bridge (`OWNER_REQUIRED`).
+The window was driven through WebView2's loopback debugging port, not by hand, and the native Chat
+window (`PrimeChatForm`) was not clicked through: its transport call (`discover`) was made directly
+and returned both staging workers. Replies were synthetic (fixture workers and a labelled stub).
+
+Verified for 0.4.2 on Prime (2026-11-29, in-box compiler, unsigned developer build): 0.4.2 is current
+main's EquityNet with the owner chat transport, plus the receipt-signature work that had only existed as
+the uncommitted 0.4.1 build installed on this device. `build-inbox.ps1 -Tests -Installer -AllowDirty`:
+447 desktop checks and 83 installer checks pass. By hand, into a throwaway root, Start Menu folder and
+HKCU key: the 0.4.0 setup installed, the 0.4.2 setup upgraded it in place (file version, receipt and
+uninstall key all 0.4.2), the app opened its window and closed cleanly, and `Uninstall.exe` removed the
+files, shortcut and key while the stable 0.4.1 install, its key and the shared `McClusterDesktop` data
+stayed as they were. `tests\Test-OwnerChatWebView.ps1` passes against the owner workspace's
+`owner-desktop.js`. Fixed on the way: an uninstall that was not given `--start-menu` swept the default
+Programs folder for `EquityNet.lnk` / `McCluster Desktop.lnk` whatever they pointed at, so removing a
+test install deleted the stable install's shortcut (the installer tests did exactly that); a shortcut is
+now removed only when it points into the folder being installed or uninstalled, and the tests compare
+the real Start Menu before and after. `release-gate.ps1` lost its `-Dist` when it dot-sourced
+`check-version.ps1` and threw; it now reports the unsigned build properly. Not verified for 0.4.2: a
+signed release (no certificate), sign-in and owner chat against a live site (the window opens
+`mccluster.org` only, and that site does not serve the owner chat bridge until the owner workspace is
+deployed), a Core (staging) submit from the panel, and Microsoft Store packaging (none exists).
 
 Verified for 0.4.0 (the same day, later): the in-box build with `-Tests -AllowDirty`; the desktop checks
 below plus the new ones (the metering block's keys pinned to the contract on both paths, counters kept

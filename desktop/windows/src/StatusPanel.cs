@@ -191,7 +191,7 @@ namespace McClusterDesktop
             runButton.Click += async delegate { await RunSelected(); };
             openChatButton.Text = "Open Ask McCluster (site)";
             openChatButton.AutoSize = true;
-            openChatButton.Click += delegate { navigate(NavigationPolicy.OwnerChat); };
+            openChatButton.Click += delegate { navigate(NavigationPolicy.OwnerChatUrl); };
             refreshButton.Text = "Refresh";
             refreshButton.AutoSize = true;
             refreshButton.Click += async delegate { await Probe(); };
@@ -371,6 +371,16 @@ namespace McClusterDesktop
             lines.Add("Last heartbeat file: " + (c.LastHeartbeatAt.HasValue ? c.LastHeartbeatAt.Value.ToString("u") : "none recorded") + (c.ClaimGate != null ? " · claim gate " + c.ClaimGate : ""));
             lines.Add("Node id: " + (c.NodeIdForDisplay ?? "not reported yet (appears after the agent's first accepted heartbeat)"));
             lines.Add("Accepted work: " + c.LocalDoneReceipts + " local done receipt(s) on this device" + (c.AcceptedWork.HasValue ? " · node accepted-work file: " + c.AcceptedWork.Value : " · node accepted-work file: absent (the Core settles acceptance; the node writes none yet)"));
+            try
+            {
+                ContributeLedger.Balances ledger = ContributeLedger.ReadBalances(c.StateDir);
+                if (ledger != null)
+                    lines.Add("Contribution ledger (3:1): " + ledger.ContributedMicro + " contributed · " + ledger.EarnedMicro + " earned · " + ledger.CarryMicro + " carry · " + ledger.AvailableMicro + " available micro-units");
+            }
+            catch (Exception ex)
+            {
+                lines.Add("Contribution ledger: unreadable (" + ex.Message + ")");
+            }
             if (c.RevokedNodeId != null) lines.Add("Revoked locally at " + c.RevokedAt + " (node " + c.RevokedNodeId + "): revoke it on the Core too.");
             contributeLabel.Text = string.Join("\n", lines);
             if (!limitsLoadedFromFile && c.Limits != null) { LimitsToControls(c.Limits); limitsLoadedFromFile = true; }
@@ -667,7 +677,7 @@ namespace McClusterDesktop
             }
             else
             {
-                runButton.Text = "Submit via signed-in site";
+                runButton.Text = "Open owner workspace";
                 runButton.Enabled = online;
                 openChatButton.Enabled = online;
             }
@@ -682,10 +692,9 @@ namespace McClusterDesktop
                 // Remote and group work is owned by the OVH Core and submitted by the
                 // owner's authenticated site session (core.ai.turn.submit). The native
                 // shell deliberately has no token bridge, so it opens that surface.
-                store.Log("remote_submission_routed_to_site", "target", targetRemote.Checked ? JobTarget.RemoteWorker : JobTarget.VerifiedGroup);
-                try { Clipboard.SetText(draftBox.Text ?? ""); } catch (Exception) { }
-                navigate(NavigationPolicy.OwnerChat);
-                MessageBox.Show(this, "Remote and group jobs are submitted from the signed-in Ask McCluster surface, which the Core stores and streams back. Your draft was copied to the clipboard.", "Submit via the site", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                store.Log("owner_workspace_open_requested", "target", targetRemote.Checked ? JobTarget.RemoteWorker : JobTarget.VerifiedGroup);
+                navigate(NavigationPolicy.OwnerChatUrl);
+                MessageBox.Show(this, "Sign in to the owner workspace, choose an available target, and send your message there. Your draft stays in the Compute panel.", "Open owner workspace", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
             if (runs.LocalBusy) { runs.CancelLocal(); return; }

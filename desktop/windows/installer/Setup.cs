@@ -191,8 +191,9 @@ namespace McClusterDesktop
                 CreateShortcut(shortcut, Path.Combine(root, "McCluster.exe"), root);
                 // Upgrade from a pre-rename install (0.4.0 and earlier): same folder and uninstall key,
                 // only the Start Menu shortcut name changed, so the old one is removed here.
+                // Only when it points into this install: another install's shortcut of that name is not ours.
                 string legacyShortcut = Path.Combine(startMenu, LegacyShortcutName);
-                if (File.Exists(legacyShortcut)) File.Delete(legacyShortcut);
+                if (File.Exists(legacyShortcut) && ShortcutTargetsRoot(legacyShortcut, root)) File.Delete(legacyShortcut);
                 using (RegistryKey key = Registry.CurrentUser.CreateSubKey(registryKey))
                 {
                     key.SetValue("DisplayName", "EquityNet");
@@ -260,12 +261,20 @@ namespace McClusterDesktop
                     if (File.Exists(path)) File.Delete(path);
                 }
             if (File.Exists(shortcut)) File.Delete(shortcut);
-            // A receipt written before the rename names the old shortcut; also clear whichever is left.
-            foreach (string name in new[] { ShortcutName, LegacyShortcutName })
-            {
-                string candidate = Path.Combine(startMenu, name);
-                if (File.Exists(candidate)) File.Delete(candidate);
-            }
+            // A receipt written before the rename names the old shortcut; also clear whichever is left,
+            // beside the receipt's shortcut and in the Start Menu folder in use. A shortcut is removed
+            // only when it points into the folder being uninstalled: removing a side-by-side or test
+            // install must never take the Start Menu entry of another install with it (it did, when
+            // an uninstall ran without --start-menu and swept the user's real Programs folder).
+            var sweep = new List<string> { startMenu };
+            string beside = Path.GetDirectoryName(shortcut);
+            if (!string.IsNullOrEmpty(beside) && !sweep.Exists(d => string.Equals(d, beside, StringComparison.OrdinalIgnoreCase))) sweep.Add(beside);
+            foreach (string folder in sweep)
+                foreach (string name in new[] { ShortcutName, LegacyShortcutName })
+                {
+                    string candidate = Path.Combine(folder, name);
+                    if (File.Exists(candidate) && ShortcutTargetsRoot(candidate, root)) File.Delete(candidate);
+                }
             try { Registry.CurrentUser.DeleteSubKeyTree(registryKey, false); } catch (Exception) { }
             File.Delete(receiptPath);
             // Remove ourselves after exit through a script file (paths never go on a command line),
@@ -292,6 +301,23 @@ namespace McClusterDesktop
             linkType.InvokeMember("WorkingDirectory", BindingFlags.SetProperty, null, link, new object[] { workingDirectory });
             linkType.InvokeMember("Description", BindingFlags.SetProperty, null, link, new object[] { "EquityNet by McCluster Corp" });
             linkType.InvokeMember("Save", BindingFlags.InvokeMethod, null, link, null);
+        }
+
+        // True only for a readable shortcut whose target lies inside `root`. Anything unreadable,
+        // empty or pointing elsewhere is not ours and is left alone.
+        internal static bool ShortcutTargetsRoot(string shortcutPath, string root)
+        {
+            try
+            {
+                Type shellType = Type.GetTypeFromProgID("WScript.Shell");
+                object shell = Activator.CreateInstance(shellType);
+                object link = shellType.InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, shell, new object[] { shortcutPath });
+                string target = Convert.ToString(link.GetType().InvokeMember("TargetPath", BindingFlags.GetProperty, null, link, null));
+                if (string.IsNullOrEmpty(target)) return false;
+                string prefix = Path.GetFullPath(root).TrimEnd('\\') + "\\";
+                return Path.GetFullPath(target).StartsWith(prefix, StringComparison.OrdinalIgnoreCase);
+            }
+            catch (Exception) { return false; }
         }
 
         private static string Hex(byte[] data)

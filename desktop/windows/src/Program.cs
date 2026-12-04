@@ -20,7 +20,20 @@ namespace McClusterDesktop
         {
             // Headless modes write files and exit; they exist so a build can be verified
             // without driving the window. The window is the product.
-            if (args.Length > 0 && args[0].StartsWith("--", StringComparison.Ordinal))
+            // Staging is chosen here or not at all: one switch, one origin, nothing else on the line.
+            // Any problem ends the launch. It never falls through to the production window.
+            if (args.Length > 0 && args[0] == StagingMode.Switch)
+            {
+                string problem = args.Length == 2 ? null : "Use exactly: McCluster.exe " + StagingMode.Switch + " <origin>";
+                StagingMode mode = problem == null ? StagingMode.Parse(args[1], out problem) : null;
+                if (mode == null)
+                {
+                    MessageBox.Show(problem + "\n\nEquityNet did not start.", "EquityNet staging", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return 2;
+                }
+                NavigationPolicy.EnterStaging(mode);
+            }
+            else if (args.Length > 0 && args[0].StartsWith("--", StringComparison.Ordinal))
                 return Headless.Run(args);
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
@@ -148,6 +161,38 @@ namespace McClusterDesktop
                             Write(outPath, job.ToDictionary());
                             return job.State == JobState.Done ? 0 : 1;
                         }
+                    case "--studio-make":
+                    case "--studio-run":
+                        {
+                            // --studio-make --idea "..." [--genre drama] [--seconds 45] [--aspect vertical] [--model qwen3:4b] [--quality preview] [--stage all]
+                            // --studio-run --id sp_... [--stage all|script|voices|scene|render]
+                            var studioStore = StudioStore.Default(store);
+                            string projectId;
+                            if (args[0] == "--studio-make")
+                            {
+                                var p = StudioProject.New(Option(args, "--idea"), Option(args, "--genre"), Number(args, "--seconds", 45, 20, 90), Option(args, "--model"), Option(args, "--aspect"));
+                                if (Option(args, "--quality") == "final") p["quality"] = "final";
+                                studioStore.Save(p);
+                                projectId = Json.Str(p, "id");
+                            }
+                            else projectId = Option(args, "--id");
+                            var progressLog = new List<object>();
+                            var pipeline = new StudioPipeline(studioStore, null, delegate(string stage, string text, double fraction)
+                            {
+                                lock (progressLog) if (progressLog.Count < 400) progressLog.Add(stage + " " + Math.Round(fraction * 100) + "% " + text);
+                            });
+                            var result = pipeline.Run(projectId, Option(args, "--stage") ?? "all", CancellationToken.None).Result;
+                            var summary = new Dictionary<string, object>();
+                            summary["id"] = projectId;
+                            summary["folder"] = studioStore.Dir(projectId);
+                            summary["title"] = Json.Str(result, "title");
+                            summary["stages"] = Json.Get(result, "stages");
+                            summary["outputs"] = Json.Get(result, "outputs");
+                            summary["duration_seconds"] = Json.Get(result, "duration_seconds");
+                            summary["progress_tail"] = progressLog.Skip(Math.Max(0, progressLog.Count - 12)).ToList();
+                            Write(outPath, summary);
+                            return StudioPipeline.Next(result) == null ? 0 : 1;
+                        }
                     case "--run-local-chat":
                         {
                             store.RecoverInterrupted();
@@ -176,7 +221,7 @@ namespace McClusterDesktop
                             return CoreSubmit.ExitCode(payload);
                         }
                     default:
-                        Write(outPath, new Dictionary<string, object> { { "error", "unknown option " + args[0] }, { "options", new[] { "--core-submit --prompt <text> --implementation <id> [--profile <path>] [--timeout-seconds n] [--expect-refusal] --out <file>", "--status-json --out <file>", "--jobs-json --out <file>", "--run-local-inventory <folder> --out <file>", "--run-local-chat <prompt> --model <name> [--device auto|adapter|ollama] [--max-attempts n] [--context-route <first-party url>]... --out <file>", "--verify-receipt --file <job.json> [--trusted-key-id <id> | --any-key] --out <file>", "--device-key --out <file>", "--image-diff --a <png> --b <png> [--diff <png>] [--tolerance n] --out <file>", "--exo-rank-probe --runtime-url http://127.0.0.1:52415 [--node-id node_...] --out <file>", "--parity-audit [--route <url>]... [--width 1280 --height 800] [--dir <folder>] --out <file>" } } });
+                        Write(outPath, new Dictionary<string, object> { { "error", "unknown option " + args[0] }, { "options", new[] { "--core-submit --prompt <text> --implementation <id> [--profile <path>] [--timeout-seconds n] [--expect-refusal] --out <file>", "--status-json --out <file>", "--jobs-json --out <file>", "--run-local-inventory <folder> --out <file>", "--studio-make --idea <text> [--genre drama] [--seconds 45] [--aspect vertical] [--model <name>] [--quality preview|final] --out <file>", "--studio-run --id <sp_...> [--stage all|script|voices|scene|render] --out <file>", "--run-local-chat <prompt> --model <name> [--device auto|adapter|ollama] [--max-attempts n] [--context-route <first-party url>]... --out <file>", "--verify-receipt --file <job.json> [--trusted-key-id <id> | --any-key] --out <file>", "--device-key --out <file>", "--image-diff --a <png> --b <png> [--diff <png>] [--tolerance n] --out <file>", "--exo-rank-probe --runtime-url http://127.0.0.1:52415 [--node-id node_...] --out <file>", "--parity-audit [--route <url>]... [--width 1280 --height 800] [--dir <folder>] --out <file>" } } });
                         return 2;
                 }
             }
@@ -253,13 +298,23 @@ namespace McClusterDesktop
         private readonly ToolStripButton home = new ToolStripButton("Home");
         private readonly ToolStripButton browser = new ToolStripButton("Open in browser");
         private readonly ToolStripButton compute = new ToolStripButton("Compute");
+        private readonly ToolStripButton chat = new ToolStripButton("Chat");
+        private readonly ToolStripButton studio = new ToolStripButton("Studio");
+        private PrimeChatForm chatWindow;
+        private StudioForm studioWindow;
         private readonly ToolStripLabel origin = new ToolStripLabel("mccluster.org");
-        private readonly JobStore store = JobStore.Default();
+        private readonly JobStore store;
         private readonly StatusPanel panel;
         private bool noticePending;
+        private string startupPage = NavigationPolicy.HomeUrl;
+        private bool webViewUnavailable;
+        private bool navigationReady;
 
-        internal DesktopWindow()
+        internal DesktopWindow() : this(JobStore.Default()) { }
+
+        internal DesktopWindow(JobStore store)
         {
+            this.store = store;
             Text = "EquityNet";
             Width = 1350;
             Height = 870;
@@ -271,17 +326,52 @@ namespace McClusterDesktop
             bar.GripStyle = ToolStripGripStyle.Hidden;
             compute.CheckOnClick = true;
             compute.Checked = true;
-            bar.Items.AddRange(new ToolStripItem[] { back, forward, reload, home, new ToolStripSeparator(), browser, compute, new ToolStripSeparator(), origin });
+            bar.Items.AddRange(new ToolStripItem[] { back, forward, reload, home, new ToolStripSeparator(), browser, chat, studio, compute, new ToolStripSeparator(), origin });
             panel = new StatusPanel(store, Navigate);
             Controls.Add(view);
             Controls.Add(panel);
             Controls.Add(bar);
+            StagingMode staging = NavigationPolicy.Staging;
+            if (staging != null)
+            {
+                // Said three ways so it cannot be mistaken for the real thing: the title, the
+                // origin in the toolbar and a banner that stays on screen.
+                Text = "EquityNet STAGING (" + staging.Label + ") - not production";
+                origin.Text = "  STAGING " + staging.Label;
+                origin.ForeColor = Color.FromArgb(150, 70, 0);
+                var banner = new Label();
+                banner.Dock = DockStyle.Top;
+                banner.Height = 26;
+                banner.TextAlign = ContentAlignment.MiddleCenter;
+                banner.BackColor = Color.FromArgb(217, 164, 65);
+                banner.ForeColor = Color.Black;
+                banner.Font = new Font(Font, FontStyle.Bold);
+                banner.Text = "STAGING: " + staging.Origin + " only. Test accounts and test data. Separate profile and jobs in %LOCALAPPDATA%\\" + StagingMode.DataFolderName + ".";
+                Controls.Add(banner);
+                browser.Visible = false;
+            }
             back.Click += delegate { if (view.CanGoBack) view.GoBack(); };
             forward.Click += delegate { if (view.CanGoForward) view.GoForward(); };
             reload.Click += delegate { if (view.CoreWebView2 != null) view.Reload(); else Close(); };
-            home.Click += delegate { Navigate(NavigationPolicy.Home); };
+            home.Click += delegate { Navigate(NavigationPolicy.HomeUrl); };
             browser.Click += delegate { OpenBrowser(NavigationPolicy.BrowserPage(view.Source == null ? null : view.Source.AbsoluteUri)); };
             compute.CheckedChanged += delegate { panel.Visible = compute.Checked; };
+            chat.Click += delegate
+            {
+                if (chatWindow != null && !chatWindow.IsDisposed) { chatWindow.Show(); chatWindow.Activate(); return; }
+                chatWindow = new PrimeChatForm(store,
+                    delegate { compute.Checked = false; Navigate(NavigationPolicy.OwnerChatUrl); },
+                    delegate { compute.Checked = false; Navigate(NavigationPolicy.OwnerProjectsUrl); },
+                    new OwnerChatTransport(view));
+                chatWindow.Show(this);
+            };
+            // Studio is its own top-level window: it keeps working, and stays open, while the site window navigates.
+            studio.Click += delegate
+            {
+                if (studioWindow != null && !studioWindow.IsDisposed) { studioWindow.Show(); studioWindow.Activate(); return; }
+                studioWindow = new StudioForm(store);
+                studioWindow.Show();
+            };
             SetNavigationButtons();
             Shown += Initialize;
             FormClosed += delegate { store.Log("window_closed", null); };
@@ -289,7 +379,16 @@ namespace McClusterDesktop
 
         private void Navigate(string url)
         {
-            if (view.CoreWebView2 != null) view.CoreWebView2.Navigate(url);
+            if (!NavigationPolicy.IsPanelDestination(url)) return;
+            if (webViewUnavailable)
+            {
+                ShowNotice("The signed-in workspace needs WebView2. Reopen EquityNet after restoring the runtime. Your local chat is available in this app.");
+                return;
+            }
+            // A panel click during startup must survive until navigation
+            // protection and the first-party account profile are ready.
+            startupPage = url;
+            if (navigationReady) view.CoreWebView2.Navigate(url);
         }
 
         private async void Initialize(object sender, EventArgs args)
@@ -300,7 +399,7 @@ namespace McClusterDesktop
             Task status = panel.Probe();
             try
             {
-                string userData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "McClusterDesktop", "Profile");
+                string userData = Path.Combine(store.Root, "Profile");
                 Directory.CreateDirectory(userData);
                 CoreWebView2Environment env = await CoreWebView2Environment.CreateAsync(null, userData, null);
                 if (IsDisposed) return;
@@ -315,32 +414,38 @@ namespace McClusterDesktop
                 view.AllowExternalDrop = false;
                 engine.NavigationStarting += delegate(object s, CoreWebView2NavigationStartingEventArgs evt)
                 {
-                    Uri dest = NavigationPolicy.HttpsTarget(evt.Uri);
-                    if (NavigationPolicy.IsFirstParty(dest)) return;
+                    Uri dest = NavigationPolicy.WindowTarget(evt.Uri);
+                    // Provider login stays in this window so the site session sticks. Host objects stay off.
+                    // In staging the only destination is the one staging origin.
+                    if (NavigationPolicy.AllowedInWindow(dest)) return;
                     evt.Cancel = true;
                     store.Log("navigation_blocked", "host", dest == null ? "(invalid)" : dest.IdnHost);
-                    if (dest != null && (evt.IsUserInitiated || NavigationPolicy.IsProviderLogin(dest)))
+                    if (dest != null && evt.IsUserInitiated && NavigationPolicy.MayOfferExternalBrowser)
                         AskAboutExternal(dest);
                 };
                 engine.NewWindowRequested += delegate(object s, CoreWebView2NewWindowRequestedEventArgs evt)
                 {
                     evt.Handled = true;
-                    Uri dest = NavigationPolicy.HttpsTarget(evt.Uri);
+                    Uri dest = NavigationPolicy.WindowTarget(evt.Uri);
                     if (dest == null || !evt.IsUserInitiated) return;
-                    if (NavigationPolicy.IsFirstParty(dest))
+                    if (NavigationPolicy.AllowedInWindow(dest))
                         BeginInvoke((Action)delegate { if (!IsDisposed) engine.Navigate(dest.AbsoluteUri); });
-                    else
+                    else if (NavigationPolicy.MayOfferExternalBrowser)
                         AskAboutExternal(dest);
                 };
                 engine.PermissionRequested += delegate(object s, CoreWebView2PermissionRequestedEventArgs evt)
                 {
-                    if (!NavigationPolicy.IsFirstParty(NavigationPolicy.HttpsTarget(evt.Uri)))
+                    if (!NavigationPolicy.MayRequestPermissions(NavigationPolicy.WindowTarget(evt.Uri)))
                         evt.State = CoreWebView2PermissionState.Deny;
                 };
                 engine.SourceChanged += delegate
                 {
                     Uri dest = view.Source;
-                    origin.Text = "  " + (NavigationPolicy.IsFirstParty(dest) ? dest.IdnHost : "mccluster.org");
+                    if (NavigationPolicy.Staging == null)
+                    {
+                        bool showHost = dest != null && (NavigationPolicy.IsFirstParty(dest) || NavigationPolicy.IsProviderLogin(dest));
+                        origin.Text = "  " + (showHost ? dest.IdnHost : "mccluster.org");
+                    }
                     SetNavigationButtons();
                 };
                 engine.HistoryChanged += delegate { SetNavigationButtons(); };
@@ -350,21 +455,26 @@ namespace McClusterDesktop
                     Uri current = view.Source;
                     store.Log("navigation_completed", new Dictionary<string, object> { { "ok", evt.IsSuccess }, { "status", evt.WebErrorStatus.ToString() }, { "host", current == null ? null : current.IdnHost }, { "path", current == null ? null : current.AbsolutePath } });
                     if (!evt.IsSuccess && evt.WebErrorStatus != CoreWebView2WebErrorStatus.OperationCanceled)
-                        ShowNotice("Could not load the site (" + evt.WebErrorStatus + "). The Compute panel shows what still runs on this device.");
+                        ShowNotice(NavigationPolicy.Staging == null
+                            ? "Could not load the site (" + evt.WebErrorStatus + "). The Compute panel shows what still runs on this device."
+                            : "The staging origin " + NavigationPolicy.Staging.Origin + " did not answer (" + evt.WebErrorStatus + "). Nothing else was opened: staging never falls back to production. Start the staging server, then Reload.");
                 };
-                engine.Navigate(NavigationPolicy.Home);
+                navigationReady = true;
+                engine.Navigate(startupPage);
                 SetNavigationButtons();
             }
             catch (WebView2RuntimeNotFoundException)
             {
                 if (IsDisposed) return;
+                webViewUnavailable = true;
                 store.Log("webview2_runtime_missing", null);
                 MessageBox.Show(this, "The Microsoft Edge WebView2 Runtime is missing. Install the official Evergreen Runtime from Microsoft, then reopen EquityNet. Local jobs in the Compute panel still work.",
                     "Microsoft WebView2 required", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                store.Log("webview2_error", "error", ex.GetType().Name + ": " + ex.Message);
+                webViewUnavailable = true;
+                store.Log("webview2_error", "error", ex.GetType().Name);
                 if (!IsDisposed)
                     MessageBox.Show(this, "EquityNet could not open its WebView2 session (" + ex.GetType().Name + "). You can still use Open in browser and the Compute panel.",
                         "EquityNet", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -389,15 +499,7 @@ namespace McClusterDesktop
                 try
                 {
                     if (IsDisposed) return;
-                    if (NavigationPolicy.IsProviderLogin(uri))
-                    {
-                        if (MessageBox.Show(this,
-                            "Social sign-in uses your regular browser. Open the McCluster sign-in page there? That browser session does not sign you into this desktop window.",
-                            "Open sign-in in browser", MessageBoxButtons.YesNo, MessageBoxIcon.Information,
-                            MessageBoxDefaultButton.Button2) == DialogResult.Yes)
-                            OpenBrowser(new Uri("https://mccluster.org/account.html"));
-                    }
-                    else if (MessageBox.Show(this, "Open " + uri.IdnHost + " in your default browser?", "External website",
+                    if (MessageBox.Show(this, "Open " + uri.IdnHost + " in your default browser?", "External website",
                         MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
                         OpenBrowser(uri);
                 }
