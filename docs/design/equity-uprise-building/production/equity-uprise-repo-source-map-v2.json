@@ -14,9 +14,9 @@
       "Equity Uprise building CI/viewer artifacts"
     ]
   },
-  "candidate_count": 776,
-  "capability_source_count": 104,
-  "support_only_count": 672,
+  "candidate_count": 850,
+  "capability_source_count": 107,
+  "support_only_count": 743,
   "entries": [
     {
       "path": ".cursorrules",
@@ -497,6 +497,15 @@
       "rationale": "Names Equity Uprise as the public brand of McCluster Corp's movement platform (owner, 2026-10-28: the public brand is Equity Uprise, not Human Uprise; formerly Human Uprise) in public-facing copy, metadata or labels; shared site page; adds no distinct program capability."
     },
     {
+      "path": "artist.html",
+      "classification": "capability_source",
+      "capability_ids": [
+        "music-catalogue"
+      ],
+      "support_only": false,
+      "rationale": "Presents catalogue credits, group memberships and links to playable recordings."
+    },
+    {
       "path": "assets/img/equity-uprise-logo.webp",
       "classification": "presentation_support",
       "capability_ids": [],
@@ -579,6 +588,20 @@
       "rationale": "McCluster City geography/placement authority places the existing HQ on its island with a documented 180\u00b0 placement of the 72 ft plate and the existing doorway anchor; city parcels and streets only, no building geometry, floor program, access policy or capability."
     },
     {
+      "path": "core/ontology/graph-v2.json",
+      "classification": "data_graph_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Ontology graph v2 (pending, owner-gated) maps existing eu_meetings, eu_releases, eu_recordings and eu_release_tracks rows into the McCluster operational ontology as meeting, release and track objects with a release_has_track link; it reads those tables only and defines no Equity Uprise building geometry, program, access or capability."
+    },
+    {
+      "path": "core/production-executor.prime.example.json",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Example executor config for the owner's render node: names the committed HQ interior v2 .blend and its two render scripts as pinned render recipes (blob placeholders the owner fills after review); it renders existing files and adds no spatial or program capability."
+    },
+    {
       "path": "core/test/helpers/owner-workspace-db.mjs",
       "classification": "test_support",
       "capability_ids": [],
@@ -586,11 +609,32 @@
       "rationale": "Disposable owner-workspace SQL test fixture references the shared eu_is_admin authorization helper while verifying owner membership, enrollment and lease rules. It defines no building program or spatial capability and is not a production backend."
     },
     {
+      "path": "core/test/helpers/production-fixtures.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Production pipeline test fixture: names the approved Floor 6 Core V2 set export as a registered render asset for the s31 shot; no spatial or program capability is added."
+    },
+    {
+      "path": "core/test/production-blend-render.test.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Committed .blend render tests: name HQ-style cameras and a stand-in .blend in a temporary Git repository; no spatial or program capability is added."
+    },
+    {
       "path": "create.html",
       "classification": "shared_site_support",
       "capability_ids": [],
       "support_only": true,
       "rationale": "Names Equity Uprise as the public brand of McCluster Corp's movement platform (owner, 2026-10-28: the public brand is Equity Uprise, not Human Uprise; formerly Human Uprise) in public-facing copy, metadata or labels; shared site page; adds no distinct program capability."
+    },
+    {
+      "path": "creator.html",
+      "classification": "shared_frontend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Music's Creator Studio page; adds the Studio projects list and the DAW over a project (?project=\u2026), the same project Floor 4 opens; no building geometry or program."
     },
     {
       "path": "css/daylight.css",
@@ -612,6 +656,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Institutional Desk styling; presentation only."
+    },
+    {
+      "path": "css/hq.css",
+      "classification": "presentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ station wiring (HQ-STATION-WIRING.md): one app route per canonical station ID, opened from the owner-gated 3D building and the mobile scroll view; stations name existing HQ Interior v2 anchors. Styles only; defines no geometry or program capability."
     },
     {
       "path": "css/human-uprise-editorial.css",
@@ -1087,6 +1138,48 @@
       "rationale": "Read-only application schema metadata for the unified owner analytics field directory. Includes existing program relation names but defines no physical building capability or new program authority."
     },
     {
+      "path": "docs/claude-handoff/CLAUDE.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Archived handoff note from a prior agent session. It mentions Equity Uprise context but is not a rules file, a deployment, or a distinct program capability beyond canonical mapped sources."
+    },
+    {
+      "path": "docs/claude-handoff/HQ-PRIME-HANDOFF.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Archived handoff note from a prior agent session. It mentions Equity Uprise context but is not a rules file, a deployment, or a distinct program capability beyond canonical mapped sources."
+    },
+    {
+      "path": "docs/claude-handoff/PRIME-BUILD-REPORT-2026-11-22.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Archived handoff note from a prior agent session. It mentions Equity Uprise context but is not a rules file, a deployment, or a distinct program capability beyond canonical mapped sources."
+    },
+    {
+      "path": "docs/claude-handoff/RC-821-NATIVE-PG-CONCURRENCY-SPEC.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Archived handoff note from a prior agent session. It mentions Equity Uprise context but is not a rules file, a deployment, or a distinct program capability beyond canonical mapped sources."
+    },
+    {
+      "path": "docs/claude-handoff/README.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Archived handoff note from a prior agent session. It mentions Equity Uprise context but is not a rules file, a deployment, or a distinct program capability beyond canonical mapped sources."
+    },
+    {
+      "path": "docs/claude-handoff/RESUME-FROM-HERE.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Archived handoff note from a prior agent session. It mentions Equity Uprise context but is not a rules file, a deployment, or a distinct program capability beyond canonical mapped sources."
+    },
+    {
       "path": "docs/control-plane/API-RECOVERY-20261104.json",
       "classification": "audit_support",
       "capability_ids": [],
@@ -1220,6 +1313,13 @@
       "rationale": "Control-plane design/record document; mentions Equity Uprise only as the program context for shared intelligence, fellowship, identity or mission governance. Defines no building geometry or new program capability."
     },
     {
+      "path": "docs/control-plane/ONTOLOGY-GRAPH-V2.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Ontology graph v2 (pending, owner-gated) maps existing eu_meetings, eu_releases, eu_recordings and eu_release_tracks rows into the McCluster operational ontology as meeting, release and track objects with a release_has_track link; it reads those tables only and defines no Equity Uprise building geometry, program, access or capability."
+    },
+    {
       "path": "docs/control-plane/OVH-510-CONTRACT-AND-AUTH-RUNBOOK.md",
       "classification": "documentation_support",
       "capability_ids": [],
@@ -1232,6 +1332,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Control-plane design/record document; mentions Equity Uprise only as the program context for shared intelligence, fellowship, identity or mission governance. Defines no building geometry or new program capability."
+    },
+    {
+      "path": "docs/control-plane/PRODUCTION-PIPELINE.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Core production pipeline documentation: its committed .blend render section names the HQ interior v2 .blend and render scripts as example render recipes with their pinned blobs; it renders existing files and defines no building geometry, program or capability."
     },
     {
       "path": "docs/control-plane/PRODUCTION-SCHEMA-RECONCILIATION-2026-10-28.md",
@@ -1283,6 +1390,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Stripe reconciler handoff names Equity Uprise only in a list of CI workflows and the portfolio scope; commerce documentation, not a building capability."
+    },
+    {
+      "path": "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Supabase advisor triage naming existing role helpers; documents platform security and performance without changing building program or geometry."
     },
     {
       "path": "docs/control-plane/WORLD-ENVIRONMENT.md",
@@ -1488,6 +1602,20 @@
       "rationale": "Requires existing Equity Uprise CI checks before production deployment; no building capability is introduced."
     },
     {
+      "path": "docs/control-plane/evidence/migration-audit-2026-11-24.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Database migration inventory, live catalog evidence and prerequisites; documents existing platform capabilities without changing building program or geometry."
+    },
+    {
+      "path": "docs/control-plane/evidence/migration-audit-applied-2026-11-24.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Actual production migration versions, SQL hashes and verification boundaries for the 389-row ledger; release evidence only."
+    },
+    {
       "path": "docs/control-plane/evidence/production-advisors-2026-10-28.json",
       "classification": "documentation_support",
       "capability_ids": [],
@@ -1565,6 +1693,13 @@
       "rationale": "Read-only production schema snapshot taken on 2026-11-23 after the network connections consent guard and Environment parts 03 to 05 were recorded at ledger 384; catalog metadata and hashes, including eu_* objects. Evidence only; no building capability, program or geometry."
     },
     {
+      "path": "docs/control-plane/evidence/production-schema-snapshot-2026-11-24.json",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Read-only production catalog snapshot for ledger 389, including existing platform objects; evidence only, with no building program or geometry change."
+    },
+    {
       "path": "docs/control-plane/evidence/releases-2026-11-18/LEDGER-376-APPLIED-VERIFICATION.md",
       "classification": "documentation_support",
       "capability_ids": [],
@@ -1572,11 +1707,53 @@
       "rationale": "Read-only verification of the twelve production-only migrations recorded at ledger 376, including the two Equity Uprise platform migrations applied outside Git (eu_platform_* objects): what production holds, what was read and what it does not establish. Evidence only; no building capability, program or geometry."
     },
     {
+      "path": "docs/control-plane/handoff-20261123/CODEX-HANDOFF.md",
+      "classification": "audit_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Session handoff of 2026-11-23: state, order of work, rules and owner steps for the next agent; references Equity Uprise by name only."
+    },
+    {
+      "path": "docs/control-plane/handoff-20261123/specs/BAR-RESTORE.md",
+      "classification": "audit_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Music bar design record (handoff copy of 2026-11-23); mentions the Equity Uprise World only as a page the bar appears on."
+    },
+    {
+      "path": "docs/control-plane/handoff-20261123/specs/SPEC-ENGINE.md",
+      "classification": "audit_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "One music engine design spec (handoff copy of 2026-11-23); names the Equity Uprise World as a host page only."
+    },
+    {
+      "path": "docs/control-plane/handoff-20261123/specs/SPEC-M5.md",
+      "classification": "audit_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Music one-player design spec (handoff copy of 2026-11-23); names the Equity Uprise World as a host page only."
+    },
+    {
+      "path": "docs/control-plane/handoff-20261123/specs/SPEC-PLATFORM.md",
+      "classification": "audit_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Platform domain and tenancy design spec (handoff copy of 2026-11-23); names Equity Uprise as the brand and future domain, no building capability."
+    },
+    {
       "path": "docs/control-plane/registry.json",
       "classification": "documentation_support",
       "capability_ids": [],
       "support_only": true,
       "rationale": "Shared or adjacent documentation mentions Equity Uprise context but does not define a distinct program capability beyond canonical mapped sources."
+    },
+    {
+      "path": "docs/creator/GET-IT-BACK-60S-PRIME-HANDOFF.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Episode production handoff that names the owner's local HQ Blender Studio folder and the Floor 6 Core v2 proof scene as inputs; it defines no geometry, program or capability and defers to REFERENCE-AUTHORITY.md."
     },
     {
       "path": "docs/design/HERE-BRAND-LIBRARY.md",
@@ -1824,6 +2001,27 @@
         "music-rights"
       ],
       "support_only": false
+    },
+    {
+      "path": "docs/music/ARTIST-PAGES.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Describes release credits, artist profiles and the owner-maintained group roster."
+    },
+    {
+      "path": "docs/music/screenshots/artists-20261124/album-equity-uprise-390.png",
+      "classification": "presentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Phone-width album view captured for review."
+    },
+    {
+      "path": "docs/music/screenshots/artists-20261124/artist-equity-uprise-390.png",
+      "classification": "presentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Phone-width artist view captured for review."
     },
     {
       "path": "docs/pay-now.md",
@@ -2075,6 +2273,27 @@
       "rationale": "Repo-wide content audit found direct Equity Uprise program semantics in this source."
     },
     {
+      "path": "hq/index.html",
+      "classification": "building_projection_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ station wiring (HQ-STATION-WIRING.md): one app route per canonical station ID, opened from the owner-gated 3D building and the mobile scroll view; stations name existing HQ Interior v2 anchors. Mobile scroll view of floors and station cards; projects existing building authority and adds no program capability."
+    },
+    {
+      "path": "hq/interiors/manifest.json",
+      "classification": "building_projection_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ station wiring (HQ-STATION-WIRING.md): one app route per canonical station ID, opened from the owner-gated 3D building and the mobile scroll view; stations name existing HQ Interior v2 anchors. Records each downscaled copy of a committed v2 render with its source path and SHA-256; renders are never geometry authority."
+    },
+    {
+      "path": "hq/station.html",
+      "classification": "building_projection_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ station wiring (HQ-STATION-WIRING.md): one app route per canonical station ID, opened from the owner-gated 3D building and the mobile scroll view; stations name existing HQ Interior v2 anchors. Station page for a single station ID; status comes only from the server."
+    },
+    {
       "path": "identity-verify.html",
       "classification": "shared_site_support",
       "capability_ids": [],
@@ -2223,6 +2442,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Names Equity Uprise as the public brand of McCluster Corp's movement platform (owner, 2026-10-28: the public brand is Equity Uprise, not Human Uprise; formerly Human Uprise) in public-facing copy, metadata or labels; shared frontend/app code; adds no distinct program capability."
+    },
+    {
+      "path": "js/creator-daw/daw.mjs",
+      "classification": "shared_frontend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "The Creator Studio DAW interface mounted by the Floor 4 stations and Creator Studio; points at its contract in the building docs; no building geometry or program."
     },
     {
       "path": "js/crm.js",
@@ -2420,11 +2646,74 @@
       "rationale": "Repo-wide content audit found direct Equity Uprise program semantics in this source."
     },
     {
+      "path": "js/hq/hq-api.mjs",
+      "classification": "shared_frontend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ station wiring (HQ-STATION-WIRING.md): one app route per canonical station ID, opened from the owner-gated 3D building and the mobile scroll view; stations name existing HQ Interior v2 anchors. Client for the authenticated Worker station routes; no client-side authority."
+    },
+    {
+      "path": "js/hq/hq-facilitate.mjs",
+      "classification": "building_projection_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ tour, free lab and cohort pilots (HQ-FUNNEL-LAB-PILOT.md) on the existing /hq/ and /hq/station.html routes; the facilitator panel: evidence review, versioned-rubric grade and internal completion record, server-scoped to the facilitator's own pilots; adds no program capability."
+    },
+    {
+      "path": "js/hq/hq-front.mjs",
+      "classification": "building_projection_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ tour, free lab and cohort pilots (HQ-FUNNEL-LAB-PILOT.md) on the existing /hq/ and /hq/station.html routes; the tour, its two calls to action, the pilot request form and a partner's quote; adds no program capability."
+    },
+    {
+      "path": "js/hq/hq-lab.mjs",
+      "classification": "building_projection_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ tour, free lab and cohort pilots (HQ-FUNNEL-LAB-PILOT.md) on the existing /hq/ and /hq/station.html routes; the fictional machine-diagnosis lab across Floors 1, 5 and 6 and its printable and redacted shared report; adds no program capability."
+    },
+    {
+      "path": "js/hq/hq-owner-pilots.mjs",
+      "classification": "building_projection_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ tour, free lab and cohort pilots (HQ-FUNNEL-LAB-PILOT.md) on the existing /hq/ and /hq/station.html routes; owner controls for pilot pricing, requests, seats, facilitators and funnel counts; adds no program capability."
+    },
+    {
+      "path": "js/hq/hq-owner.mjs",
+      "classification": "shared_frontend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ station wiring (HQ-STATION-WIRING.md): one app route per canonical station ID, opened from the owner-gated 3D building and the mobile scroll view; stations name existing HQ Interior v2 anchors. House-owner controls (projects, members, exercises, bindings, audit) over the server's requireHouseOwner check."
+    },
+    {
+      "path": "js/hq/hq-scroll.mjs",
+      "classification": "building_projection_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ station wiring (HQ-STATION-WIRING.md): one app route per canonical station ID, opened from the owner-gated 3D building and the mobile scroll view; stations name existing HQ Interior v2 anchors. Renders the scroll view from the station register; adds no program capability."
+    },
+    {
+      "path": "js/hq/hq-station.mjs",
+      "classification": "building_projection_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ station wiring (HQ-STATION-WIRING.md): one app route per canonical station ID, opened from the owner-gated 3D building and the mobile scroll view; stations name existing HQ Interior v2 anchors. Renders one station and its launch from server status; adds no program capability."
+    },
+    {
       "path": "js/insights.js",
       "classification": "shared_frontend_support",
       "capability_ids": [],
       "support_only": true,
       "rationale": "Shared analytics insights frontend contains Equity Uprise authorization/context but does not define an independent Equity Uprise capability."
+    },
+    {
+      "path": "js/listen.js",
+      "classification": "shared_frontend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Music's track-first Listen page; also lists published creator releases, the same rows the Floor 4 Release Wall shows; no building geometry or program."
     },
     {
       "path": "js/lockroom.js",
@@ -2490,11 +2779,29 @@
       "rationale": "Action Network client; the ?group= deep link can open the Equity Uprise group. A mobilization surface, not a building capability (same rationale as mnet.html)."
     },
     {
+      "path": "js/music-community.js",
+      "classification": "capability_source",
+      "capability_ids": [
+        "music-catalogue"
+      ],
+      "support_only": false,
+      "rationale": "Builds the listening room artist and producer selectors from the recording catalogue."
+    },
+    {
       "path": "js/music-creator-profile.js",
       "classification": "shared_frontend_support",
       "capability_ids": [],
       "support_only": true,
       "rationale": "Names Equity Uprise as the public brand of McCluster Corp's movement platform (owner, 2026-10-28: the public brand is Equity Uprise, not Human Uprise; formerly Human Uprise) in public-facing copy, metadata or labels; shared frontend/app code; adds no distinct program capability."
+    },
+    {
+      "path": "js/music-credits.js",
+      "classification": "capability_source",
+      "capability_ids": [
+        "music-catalogue"
+      ],
+      "support_only": false,
+      "rationale": "Resolves the catalogue\u2019s release credits, producer roles and group membership."
     },
     {
       "path": "js/now-playing.js",
@@ -2629,6 +2936,13 @@
       "rationale": "Server Lab (SERVER-LAB-SPEC.md): owner-gated hands-on 3D rack/server lab that presents the B1 MDF sandbox clone and runs the canonical Lab Runtime (IT-LAB-041..051); presentation of existing lab-runtime authority, not an independent program capability."
     },
     {
+      "path": "js/shell-boot.js",
+      "classification": "shared_frontend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "The pages' first script: reserves navigation before first paint and, in the block tools/build-site-hosts.mjs generates at its top, sets window.MCC_SITE, the site's host table, whose page lists name the Equity Uprise pages among every published page. Not a building capability."
+    },
+    {
       "path": "js/site-navigation.js",
       "classification": "navigation_support",
       "capability_ids": [],
@@ -2752,6 +3066,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Action Network primary social/mobilization surface carrying the Equity Uprise founding mark; not a building capability."
+    },
+    {
+      "path": "music-creator.html",
+      "classification": "shared_frontend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Provides the creator profile markup for a catalogue-linked release credit."
     },
     {
       "path": "music-videos.html",
@@ -3148,11 +3469,39 @@
       "rationale": "Test-only read-only loopback server and observation fixture for canonical building visual evidence. It is not a published viewer or geometry authority."
     },
     {
+      "path": "scripts/e2e/fixtures/platform-hosts-20261123.json",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Recorded answers of the live hosts on 2026-11-23 (status, Location, canonical and security headers of every classified path, GET and HEAD only), the offline baseline of scripts/e2e/platform-hosts.e2e.mjs; it names the Equity Uprise pages by path only. No building capability, program or geometry."
+    },
+    {
       "path": "scripts/e2e/globe-games.e2e.mjs",
       "classification": "test_support",
       "capability_ids": [],
       "support_only": true,
       "rationale": "Browser checks for the owner-only globe Games overlay verify that its Bridgeport links reach the existing Equity Uprise HQ and B1 routes; verification support only, with no building program or geometry implementation."
+    },
+    {
+      "path": "scripts/e2e/hq-funnel.e2e.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "End-to-end tests for the HQ tour, free lab, pilot booking, payment state and facilitator grading against local staging, with isolation, revocation and funnel checks."
+    },
+    {
+      "path": "scripts/e2e/hq-stations.e2e.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "End-to-end tests for HQ station wiring: both entrances, denied roles, second-device playback and the synthetic exercise."
+    },
+    {
+      "path": "scripts/e2e/music-accounts.e2e.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Verifies music accounts and listener navigation between groups, members and producers."
     },
     {
       "path": "scripts/e2e/prim3-artist.e2e.mjs",
@@ -3311,6 +3660,13 @@
       "rationale": "Public-only static asset exporter references the Equity Uprise preview directory as a frontend asset; it does not define any Equity Uprise program capability."
     },
     {
+      "path": "scripts/staging/hq-funnel/serve.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Local staging for the HQ funnel: pending migrations on a throwaway PostgreSQL, the repository PostgREST subset, the real Worker handler and pages, an Auth double and a local Stripe test stand-in; never production."
+    },
+    {
       "path": "scripts/test-environment-proofs-pglite.mjs",
       "classification": "test_support",
       "capability_ids": [],
@@ -3414,6 +3770,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Pins the public brand, Equity Uprise (owner, 2026-10-28: the public brand is Equity Uprise, not Human Uprise), in the strings it tests; defines no building capability."
+    },
+    {
+      "path": "scripts/test/creator-daw.test.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Tests for the Creator Studio DAW session model and the Floor 4 anchors' shared routes into Music and Creator Studio."
     },
     {
       "path": "scripts/test/domain-architecture.test.mjs",
@@ -3577,6 +3940,13 @@
       "rationale": "Regression tests for the Action Network Homelessness Action intake, recipient-privacy rules, bounty funding/claim lifecycle and persistent Field room; not a physical building capability."
     },
     {
+      "path": "scripts/test/hq-stations.test.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Repository tests for the HQ station register and its v2 anchors."
+    },
+    {
       "path": "scripts/test/human-uprise-door.test.mjs",
       "classification": "test_support",
       "capability_ids": [],
@@ -3589,6 +3959,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Test or behaviour harness for shared Action Network / intelligence governance; references Equity Uprise context but defines no program capability."
+    },
+    {
+      "path": "scripts/test/listening-room.test.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Listening-room regression tests use an Equity Uprise album fixture to verify complete track browsing, search and loading states. Test support only; no independent building or program capability."
     },
     {
       "path": "scripts/test/logo-css-backgrounds.test.mjs",
@@ -3645,6 +4022,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Repo-wide mobile-rule tests (zoomable viewports, min-width-only breakpoints, minmax(0,1fr) grid tracks); names Equity Uprise pages only in its allowlist; not a program capability."
+    },
+    {
+      "path": "scripts/test/music-credits.test.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Tests the catalogue credit rules and their rendering."
     },
     {
       "path": "scripts/test/music-direct-sales.test.mjs",
@@ -3780,6 +4164,13 @@
       "rationale": "Test/verification file exercises Equity Uprise surfaces but is not itself a program capability."
     },
     {
+      "path": "scripts/test/site-hosts.test.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Holds the one-platform host table (data/seo/domain-architecture.json): the generated outputs current and in agreement, no site host in code outside them, and the equityuprise.com rewrite, where Equity Uprise is only the next platform's site name. Not a building capability."
+    },
+    {
       "path": "scripts/test/song-test.test.mjs",
       "classification": "test_support",
       "capability_ids": [],
@@ -3799,6 +4190,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Test harness that applies the pending E=Up module policy SQL; names the Equity Uprise policy schema identifier. Test only; no building capability, program or geometry."
+    },
+    {
+      "path": "scripts/test/support/mcc-site.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Test helper that reads the generated host table (window.MCC_SITE) from js/shell-boot.js and builds the equityuprise.com rewrite of scripts/test/site-hosts.test.mjs, where Equity Uprise is only the next platform's site name. Not a building capability."
     },
     {
       "path": "scripts/test/world-environment-lifecycle.test.mjs",
@@ -3908,6 +4306,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Shared Policy OS server helper used by multiple mapped Edge Functions; no independent user-facing capability."
+    },
+    {
+      "path": "supabase/functions/_shared/site-hosts.ts",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Generated host table for the Supabase functions (tools/build-site-hosts.mjs): return origins and the page lists, which name the Equity Uprise pages among every published page. Not a building capability."
     },
     {
       "path": "supabase/functions/collect/index.ts",
@@ -4549,6 +4954,20 @@
       "rationale": "Action Network mission details table (about, credit, source) read with public missions, applied in production on 2026-11-18 as version 20261118021521 and moved here byte for byte from supabase/pending/; its policies reuse the existing admin helper eu_is_admin. Shared backend; no building program capability."
     },
     {
+      "path": "supabase/migrations/20261124164851_equity_uprise_clipping_sources.sql",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Clipping distribution support on the existing Action Network commerce plane; no spatial or program capability is added."
+    },
+    {
+      "path": "supabase/migrations/20261124164904_action_bounty_claim_existing_row_guard_v1.sql",
+      "classification": "runtime_security_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Applied Action Network bounty claim-row existence guard preserves the lookup result across aggregate SELECT statements. Runtime reservation integrity support, not a physical building capability."
+    },
+    {
       "path": "supabase/pending/20261013180000_qt6kv_creator_isrc_ledger.sql",
       "classification": "shared_backend_support",
       "capability_ids": [],
@@ -4598,6 +5017,62 @@
       "rationale": "Schema reconciliation SQL from the 2026-10-28 production audit that names Equity Uprise (eu_*) tables, policies or functions among many others; database hygiene, not a building capability."
     },
     {
+      "path": "supabase/pending/20261124130000_music_catalog_owner_credits.rollback.sql",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Restores prior catalogue credit strings under matching guards."
+    },
+    {
+      "path": "supabase/pending/20261124130000_music_catalog_owner_credits.sql",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Stages guarded catalogue credit corrections."
+    },
+    {
+      "path": "supabase/pending/20261124190000_music_pax_stage_name.rollback.sql",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Uses the receipt to restore only the prior stage names the application changed."
+    },
+    {
+      "path": "supabase/pending/20261124190000_music_pax_stage_name.sql",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Renames the credited producer in catalogue and archive data and returns a rollback receipt."
+    },
+    {
+      "path": "supabase/pending/20261125010000_ops_ontology_graph_v2.sql",
+      "classification": "data_graph_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Ontology graph v2 (pending, owner-gated) maps existing eu_meetings, eu_releases, eu_recordings and eu_release_tracks rows into the McCluster operational ontology as meeting, release and track objects with a release_has_track link; it reads those tables only and defines no Equity Uprise building geometry, program, access or capability."
+    },
+    {
+      "path": "supabase/pending/20261128190000_hq_stations_creator_studio_projects_v1.sql",
+      "classification": "migration_wrapper",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Pending, never auto-applied: station bindings and private Creator Studio projects, members and takes behind RLS for the HQ stations; reuses existing auth, cohort and audit tables and defines no building geometry."
+    },
+    {
+      "path": "supabase/pending/20261129120000_hq_free_lab_pilot_v1.sql",
+      "classification": "migration_wrapper",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Pending, never auto-applied: HQ lab run index, report shares, grades, completions, pilot settings, requests and pilot cohorts behind RLS; reuses learning evidence, cohorts, orgs, leads, events and control_audit and defines no building geometry."
+    },
+    {
+      "path": "supabase/pending/20261129180000_creator_studio_daw_v1.sql",
+      "classification": "migration_wrapper",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Pending, never auto-applied: DAW session versions, project assets, review notes, credits and release requests behind member RLS; reuses the HQ stations project, membership and takes and defines no building geometry."
+    },
+    {
       "path": "supabase/pending/PROMOTION-ORDER.md",
       "classification": "documentation_support",
       "capability_ids": [],
@@ -4610,13 +5085,6 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Index of staged, unapplied SQL and its promotion record; no spatial or program capability is added."
-    },
-    {
-      "path": "supabase/pending/action_bounty_claim_existing_row_guard_v1.sql",
-      "classification": "runtime_security_support",
-      "capability_ids": [],
-      "support_only": true,
-      "rationale": "Pending Action Network bounty claim-row existence guard preserves the lookup result across aggregate SELECT statements. Runtime reservation integrity support, not a physical building capability."
     },
     {
       "path": "supabase/pending/compute_claim_task_yield_v3.rollback.sql",
@@ -4659,13 +5127,6 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Guarded owner compute enrollment/workspace and scheduler compatibility on the shared platform; supports existing Equity Uprise operations without adding a building capability or authorizing production application."
-    },
-    {
-      "path": "supabase/pending/equity_uprise_clipping_sources.sql",
-      "classification": "shared_backend_support",
-      "capability_ids": [],
-      "support_only": true,
-      "rationale": "Clipping distribution support on the existing Action Network commerce plane; no spatial or program capability is added."
     },
     {
       "path": "supabase/pending/eup_module_policy_v1.provenance.json",
@@ -5161,6 +5622,20 @@
       "rationale": "Behaviour test for the pending label SQL. The label model (owner, 2026-11-02: one account, several music artists). It names Equity Uprise only as the house owner's second managed music act (its MusicGroup, catalogue.html#artist-equity-uprise), beside PRIM3. No building, spatial or program capability is added."
     },
     {
+      "path": "supabase/tests/ops_ontology_graph_v2.behaviour.sql",
+      "classification": "data_graph_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Ontology graph v2 (pending, owner-gated) maps existing eu_meetings, eu_releases, eu_recordings and eu_release_tracks rows into the McCluster operational ontology as meeting, release and track objects with a release_has_track link; it reads those tables only and defines no Equity Uprise building geometry, program, access or capability."
+    },
+    {
+      "path": "supabase/tests/ops_ontology_graph_v2.stub.sql",
+      "classification": "data_graph_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Ontology graph v2 (pending, owner-gated) maps existing eu_meetings, eu_releases, eu_recordings and eu_release_tracks rows into the McCluster operational ontology as meeting, release and track objects with a release_has_track link; it reads those tables only and defines no Equity Uprise building geometry, program, access or capability."
+    },
+    {
       "path": "supabase/tests/policy_fellowship_ladder.behaviour.sql",
       "classification": "test_support",
       "capability_ids": [],
@@ -5423,6 +5898,34 @@
       "rationale": "Owner-only Worker routes and the shared refusal mapping for the E=Up module policy; names the Equity Uprise policy schema identifier. Shared backend; no building capability, program or geometry."
     },
     {
+      "path": "workers/mccluster/src/hq/common.js",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Shared helpers for the HQ Worker routes (moved unchanged from stations.js): input checks, the service-role PostgREST call, the house org and the audit write; no second backend."
+    },
+    {
+      "path": "workers/mccluster/src/hq/funnel.js",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ tour, free lab and cohort pilots (HQ-FUNNEL-LAB-PILOT.md) on the existing /hq/ and /hq/station.html routes; Worker routes on the canonical mccluster Worker reusing M Account, requireHouseOwner, learning evidence, action cohorts, orgs, leads, events, control_audit and the existing Stripe client; no second backend."
+    },
+    {
+      "path": "workers/mccluster/src/hq/stations.js",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "HQ station wiring (HQ-STATION-WIRING.md): one app route per canonical station ID, opened from the owner-gated 3D building and the mobile scroll view; stations name existing HQ Interior v2 anchors. Worker routes on the canonical mccluster Worker reusing M Account, requireHouseOwner, cohort membership and control_audit; no second backend."
+    },
+    {
+      "path": "workers/mccluster/src/hq/studio.js",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Creator Studio DAW (CREATOR-STUDIO-DAW.md): Floor 4 objects and Creator Studio open views of one private project through shared routes; Worker routes on the canonical mccluster Worker reusing M Account, project membership, consented takes, control_audit and the live Music catalog; publishing stays in the existing Music review; no second backend."
+    },
+    {
       "path": "workers/mccluster/src/human-uprise/router.js",
       "classification": "runtime_support",
       "capability_ids": [],
@@ -5458,6 +5961,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Canonical platform API Worker routes; references the eu_is_admin owner check for the mission proof review route; not a building capability."
+    },
+    {
+      "path": "workers/mccluster/src/platform/hosts.generated.js",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Generated host table for Worker mccluster (tools/build-site-hosts.mjs): hosts, doors, CORS and frame-ancestors lists and the page lists, which name the Equity Uprise pages among every published page. Not a building capability."
     },
     {
       "path": "workers/mccluster/src/prim3/learning.js",
@@ -5588,6 +6098,13 @@
       "rationale": "Pins the Halo projection role boundary so an Equity Uprise admin cannot become a McCluster house owner."
     },
     {
+      "path": "workers/mccluster/test/hq-stations.test.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Worker tests for HQ station routes, including denials for unassigned, signed-out and revoked accounts."
+    },
+    {
       "path": "workers/mccluster/test/human-uprise-site.test.mjs",
       "classification": "test_support",
       "capability_ids": [],
@@ -5628,6 +6145,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Pins the public brand, Equity Uprise (owner, 2026-10-28: the public brand is Equity Uprise, not Human Uprise), in the strings it tests; defines no building capability."
+    },
+    {
+      "path": "workers/mccluster/test/platform-router.test.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Tests the host router of Worker mccluster (src/platform/router.js) over every host, path class and method: today's table against the 2026-11-23 probe record, and the P1, P3 and equityuprise.com tables, where Equity Uprise is only the next platform's site name. Not a building capability."
     },
     {
       "path": "workers/mccluster/test/prim3-learning.test.mjs",

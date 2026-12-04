@@ -1,0 +1,692 @@
+{
+  "schema_version": 1,
+  "status": "first-slice-wired",
+  "permission_authority": "existing-site-and-module-server-checks",
+  "cohort_tracks": [
+    "globe-engineering",
+    "mission-design",
+    "creative-studio",
+    "civic-research"
+  ],
+  "module_home": {
+    "ops": "B1",
+    "ai": "B1",
+    "home": "F1",
+    "health": "F1",
+    "news": "F2",
+    "shop": "F2",
+    "missions": "F3",
+    "cohorts": "F3",
+    "music": "F4",
+    "movies": "F4",
+    "studio": "F4",
+    "portfolio": "F4",
+    "research": "F5",
+    "analytics": "F5",
+    "halo": "F6",
+    "prim2": "F6",
+    "games": "F6",
+    "globe": "L7",
+    "travel": "L7"
+  },
+  "floors": [
+    {
+      "id": "B1",
+      "title": "Technical Operations",
+      "lead": "ops",
+      "training": "Crew diagnosis and handoff",
+      "interior": null
+    },
+    {
+      "id": "F1",
+      "title": "Arrival / Orientation / Intake",
+      "lead": "home",
+      "training": "Orientation and synthetic intake",
+      "interior": {
+        "image": "F01_ENTRY",
+        "alt": "Floor 1 arrival: lounge seating, reception and the directory beyond the entry glass"
+      }
+    },
+    {
+      "id": "F2",
+      "title": "Public Forum",
+      "lead": "news",
+      "training": "Public briefing and source comparison",
+      "interior": {
+        "image": "F02_EYE",
+        "alt": "Floor 2 forum: a round table with armchairs facing the conversation display"
+      }
+    },
+    {
+      "id": "F3",
+      "title": "Fellowship / Network",
+      "lead": "cohorts",
+      "training": "Mentored team assignments",
+      "interior": {
+        "image": "F03_EYE",
+        "alt": "Floor 3 exchange: a long table with task chairs in front of the opportunity wall"
+      }
+    },
+    {
+      "id": "F4",
+      "title": "Media / Culture",
+      "lead": "music",
+      "training": "Recording, revision and production credits",
+      "interior": {
+        "image": "F04_EYE",
+        "alt": "Floor 4 media and culture: listening seating facing the release wall"
+      }
+    },
+    {
+      "id": "F5",
+      "title": "Policy / Proof",
+      "lead": "research",
+      "training": "Evidence, review and debrief",
+      "interior": {
+        "image": "F05_EYE",
+        "alt": "Floor 5 policy and proof: workpoints and the policy lab in front of the archive"
+      }
+    },
+    {
+      "id": "F6",
+      "title": "Institutional Command",
+      "lead": "halo",
+      "training": "Facilitated decision tabletop",
+      "interior": {
+        "image": "F06_EYE",
+        "alt": "Floor 6 executive command: the stone command table facing the institutional wall"
+      }
+    },
+    {
+      "id": "L7",
+      "title": "Roof / Mobility Portal",
+      "lead": "travel",
+      "training": "Accessible travel planning and return",
+      "interior": {
+        "image": "F07_EYE",
+        "alt": "Roof level: the open deck with the headhouse and the city overlook"
+      }
+    }
+  ],
+  "stations": [
+    {
+      "id": "b1-systems-lab",
+      "floor": "B1",
+      "module": "ops",
+      "screen": "SCR-B1-LAB-DASHBOARD-01",
+      "room": "b1-systems-lab",
+      "sandbox_route": "/screens/noc.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "staff",
+      "scenario": {
+        "file": "production/lab-runtime/distributed-building-scenario-pack-v1.json",
+        "id": "EU-DIST-B1-IDF-POWER-V1"
+      },
+      "track": "globe-engineering",
+      "activity": "Sandbox outage observation and shift handoff",
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "The B1 sandbox dashboard exists as an owner-only screen app (/screens/noc.html); no station route, crew or cohort access yet."
+      },
+      "interior": null
+    },
+    {
+      "id": "f1-orientation",
+      "floor": "F1",
+      "module": "home",
+      "screen": "SCR-F1-DIRECTORY-01",
+      "room": "zone_08",
+      "sandbox_route": "/screens/kiosk.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "cohort",
+      "scenario": {
+        "file": "production/lab-runtime/public-service-scenario-pack-v1.json",
+        "id": "EU-PSC-VITA-INTAKE-V1"
+      },
+      "track": "civic-research",
+      "activity": "Walk through a fictional intake using no personal information",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f1-orientation",
+        "kind": "hseep_exercise",
+        "step": "checkin",
+        "note": "Synthetic cohort exercise, step 1: a cohort seat checks in and starts a sandbox lab session. Fictional data only."
+      },
+      "interior": {
+        "anchor": "1.6",
+        "asset_id": "DIRECTORY_KIOSK",
+        "label": "Directory kiosk by the arrival lounge",
+        "image": null,
+        "alt": null
+      }
+    },
+    {
+      "id": "f2-issue-desk",
+      "floor": "F2",
+      "module": "news",
+      "screen": "SCR-F2-DISPLAY-CURRENT-ISSUES",
+      "room": "zone_02",
+      "sandbox_route": "/screens/wall.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "owner-preview",
+      "scenario": {
+        "file": "production/lab-runtime/distributed-building-scenario-pack-v1.json",
+        "id": "EU-DIST-F2-WIFI-OFFLINE-V1"
+      },
+      "track": "civic-research",
+      "activity": "Compare two sourced perspectives before recording a decision",
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "The forum wall exists as an owner-only screen app; the sourced-perspectives activity has no app route yet."
+      },
+      "interior": {
+        "anchor": "2.4",
+        "asset_id": "FORUM_DISPLAY",
+        "label": "Forum display, conversation prompts",
+        "image": null,
+        "alt": null
+      }
+    },
+    {
+      "id": "f3-assignment-desk",
+      "floor": "F3",
+      "module": "cohorts",
+      "screen": "SCR-F3-DISPLAY-APPLICATIONS",
+      "room": "zone_02",
+      "sandbox_route": "/screens/wall.html",
+      "product_candidate": "/action-network-cohorts.html",
+      "state": "existing-screen-proposed-binding",
+      "access": "cohort",
+      "scenario": {
+        "file": "production/lab-runtime/distributed-building-scenario-pack-v1.json",
+        "id": "EU-DIST-F3-VOICE-VLAN-V1"
+      },
+      "track": "mission-design",
+      "activity": "Accept a mentor-assigned mission and save a briefing",
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "Cohort pages exist (/action-network-cohorts.html) but the mentor-assignment activity has no station route yet."
+      },
+      "interior": {
+        "anchor": "3.1",
+        "asset_id": "EXCHANGE_TABLE",
+        "label": "Central opportunity exchange table",
+        "image": null,
+        "alt": null
+      }
+    },
+    {
+      "id": "f4-recording-room",
+      "floor": "F4",
+      "module": "studio",
+      "screen": "SCR-F4-RECORDING-MONITOR-01",
+      "room": "zone_04",
+      "sandbox_route": "/screens/studio.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "project-member",
+      "scenario": null,
+      "track": "creative-studio",
+      "activity": "Record vocals over a beat in the project's DAW",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f4-recording-room",
+        "kind": "creator_studio_project",
+        "step": null,
+        "note": "Creator Studio DAW, record view: the bound private project opens at an armed vocal track with an explicit Record button; the microphone opens only when Record or Monitor is pressed. Same project, tracks and takes as Creator Studio (creator.html?project=…). Takes are consented, private and never edited in place."
+      },
+      "interior": {
+        "anchor": "4.4",
+        "asset_id": "VOCAL_RIG",
+        "label": "Vocal rig, beside the edit desk (4.5)",
+        "image": "F04_EL_DESK",
+        "alt": "Floor 4 edit desk: two displays and a compact computer beside the vocal booth"
+      }
+    },
+    {
+      "id": "f4-listening-wall",
+      "floor": "F4",
+      "module": "music",
+      "screen": "SCR-F4-DISPLAY-LISTEN",
+      "room": "zone_02",
+      "sandbox_route": "/screens/studio.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "project-member",
+      "scenario": {
+        "file": "production/lab-runtime/distributed-building-scenario-pack-v1.json",
+        "id": "EU-DIST-F4-AV-QOS-V1"
+      },
+      "track": "creative-studio",
+      "activity": "Play back the mix and leave timestamped review notes",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f4-listening-wall",
+        "kind": "creator_studio_project",
+        "step": "listen",
+        "note": "Creator Studio DAW, review view: active members play the project's mix and masters and leave notes at a time in the track. Nothing is recorded or withdrawn here."
+      },
+      "interior": {
+        "anchor": "4.1",
+        "asset_id": "LISTENING_SEATING",
+        "label": "Listening and screening seating",
+        "image": null,
+        "alt": null
+      }
+    },
+    {
+      "id": "f4-screening-wall",
+      "floor": "F4",
+      "module": "movies",
+      "screen": "SCR-F4-DISPLAY-WATCH",
+      "room": "zone_02",
+      "sandbox_route": "/screens/studio.html",
+      "product_candidate": "/films.html",
+      "state": "existing-screen-proposed-binding",
+      "access": "owner-preview",
+      "scenario": null,
+      "track": "creative-studio",
+      "activity": "Review a rights-cleared cut",
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "Films page exists (/films.html); no rights-cleared review flow or station route yet."
+      },
+      "interior": {
+        "anchor": "4.2",
+        "asset_id": "RELEASE_DISPLAY",
+        "label": "Release wall",
+        "image": null,
+        "alt": null
+      }
+    },
+    {
+      "id": "f5-source-review",
+      "floor": "F5",
+      "module": "research",
+      "screen": "SCR-F5-SOURCE-DISPLAY-01",
+      "room": "zone_04",
+      "sandbox_route": "/screens/evidence.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "cohort",
+      "scenario": {
+        "file": "production/lab-runtime/distributed-building-scenario-pack-v1.json",
+        "id": "EU-DIST-F5-WORKSTATION-VLAN-V1"
+      },
+      "track": "civic-research",
+      "activity": "Compare sources, record uncertainty and submit evidence",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f5-source-review",
+        "kind": "hseep_exercise",
+        "step": "evidence",
+        "note": "Synthetic cohort exercise, step 2: a participant submits a synthetic evidence packet onto their hash-chained session; a facilitator rates it."
+      },
+      "interior": {
+        "anchor": "5.4",
+        "asset_id": "WORKPOINT",
+        "label": "Source review workpoint",
+        "image": "F05_EL_CARREL",
+        "alt": "Floor 5 source review carrel: two displays, keyboard and microphone in a privacy carrel"
+      }
+    },
+    {
+      "id": "f6-tabletop-briefing",
+      "floor": "F6",
+      "module": "games",
+      "screen": "SCR-F6-BRIEFING-DISPLAY-01",
+      "room": "zone_05",
+      "sandbox_route": "/screens/wall.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "facilitator",
+      "scenario": {
+        "file": "production/lab-runtime/hseep-building-safety-scenario-pack-v1.json",
+        "id": "EU-HSEEP-SHELTER-WEATHER-V1"
+      },
+      "track": "mission-design",
+      "activity": "Debrief a fictional severe-weather exercise",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f6-tabletop-briefing",
+        "kind": "hseep_exercise",
+        "step": "debrief",
+        "note": "Synthetic cohort exercise, step 3: the facilitator records the hotwash and the AAR, draft then final, in the existing learning record."
+      },
+      "interior": {
+        "anchor": "6.1",
+        "asset_id": "COMMAND_TABLE",
+        "label": "Command table and conference audio",
+        "image": null,
+        "alt": null
+      }
+    },
+    {
+      "id": "f6-halo-desk",
+      "floor": "F6",
+      "module": "halo",
+      "screen": null,
+      "room": null,
+      "sandbox_route": null,
+      "product_candidate": null,
+      "state": "proposed-unbound",
+      "access": "owner-preview",
+      "scenario": null,
+      "track": null,
+      "activity": "Proposed Halo workbench; actual screen and route unverified",
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "Proposed and unbound: no screen, room or route."
+      },
+      "interior": {
+        "anchor": "6.8",
+        "asset_id": "HALO_GLOBE",
+        "label": "Suspended Halo Globe",
+        "image": "F06_HALO_CLOSE",
+        "alt": "Floor 6: the suspended Halo Globe, no plinth"
+      }
+    },
+    {
+      "id": "f6-prim2-desk",
+      "floor": "F6",
+      "module": "prim2",
+      "screen": null,
+      "room": null,
+      "sandbox_route": null,
+      "product_candidate": null,
+      "state": "proposed-unbound",
+      "access": "owner-preview",
+      "scenario": null,
+      "track": null,
+      "activity": "Separate proposed PRIM2 display; actual screen and route unverified",
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "Proposed and unbound: no screen, room or route."
+      },
+      "interior": {
+        "anchor": "6.2",
+        "asset_id": "COMMAND_DISPLAY",
+        "label": "Institutional wall, the one PRIM2 interface",
+        "image": null,
+        "alt": null
+      }
+    },
+    {
+      "id": "l7-departure-board",
+      "floor": "L7",
+      "module": "travel",
+      "screen": "SCR-F7-ECOSYSTEM-DISPLAY-01",
+      "room": "zone_02",
+      "sandbox_route": "/screens/departures.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "owner-preview",
+      "scenario": {
+        "file": "production/lab-runtime/distributed-building-scenario-pack-v1.json",
+        "id": "EU-DIST-F7-BAS-V1"
+      },
+      "track": "globe-engineering",
+      "activity": "Select an allowed destination or return path",
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "Owner-only screen app; the roof routing registry is not exposed as a station route yet."
+      },
+      "interior": {
+        "anchor": "7.1",
+        "asset_id": "ROUTING_BEACON",
+        "label": "Routing beacon, destinations digital",
+        "image": null,
+        "alt": null
+      }
+    },
+    {
+      "id": "l7-world-portal",
+      "floor": "L7",
+      "module": "globe",
+      "screen": "SCR-F7-UPRISE-WORLD-PORTAL-01",
+      "room": "zone_02",
+      "sandbox_route": "/screens/departures.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "owner-preview",
+      "scenario": null,
+      "track": "globe-engineering",
+      "activity": "Open the existing World through the roof routing registry",
+      "live_control": false,
+      "wiring": {
+        "state": "not-wired",
+        "route": null,
+        "kind": null,
+        "step": null,
+        "note": "The World stays on its own site surfaces; no station route yet."
+      },
+      "interior": null
+    },
+    {
+      "id": "f4-edit-desk",
+      "floor": "F4",
+      "module": "studio",
+      "screen": "SCR-F4-EDIT-DISPLAY-01",
+      "room": "zone_05",
+      "sandbox_route": "/screens/studio.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "project-member",
+      "scenario": null,
+      "track": "creative-studio",
+      "activity": "Arrange clips and mix the project",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f4-edit-desk",
+        "kind": "creator_studio_project",
+        "step": "arrange",
+        "note": "Creator Studio DAW, arrangement and mixer views of the bound project. The edit desk owns the mixer: levels, pan, mute, solo, meters, EQ and compression. There is no separate mix-station anchor."
+      },
+      "interior": {
+        "anchor": "4.5",
+        "asset_id": "EDIT_DESK",
+        "label": "Edit desk: dual displays and headphones",
+        "image": "F04_EL_DESK",
+        "alt": "Floor 4 edit desk: two displays and a compact computer beside the vocal booth"
+      }
+    },
+    {
+      "id": "f4-archive",
+      "floor": "F4",
+      "module": "studio",
+      "screen": "SCR-F4-GALLERY-FRAME-03",
+      "room": "culture_gallery",
+      "sandbox_route": "/screens/studio.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "project-member",
+      "scenario": null,
+      "track": "creative-studio",
+      "activity": "Browse versioned takes, stems and masters",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f4-archive",
+        "kind": "creator_studio_project",
+        "step": "archive",
+        "note": "Creator Studio DAW, archive view of the bound project: every take, every saved session version, and every stem and master export, each kept as its own version."
+      },
+      "interior": {
+        "anchor": "4.3",
+        "asset_id": "ARCHIVE_CABINET",
+        "label": "Framed releases and culture archive",
+        "image": null,
+        "alt": null
+      }
+    },
+    {
+      "id": "f4-brand-desk",
+      "floor": "F4",
+      "module": "studio",
+      "screen": null,
+      "room": null,
+      "sandbox_route": null,
+      "product_candidate": null,
+      "state": "proposed-unbound",
+      "access": "project-member",
+      "scenario": null,
+      "track": "creative-studio",
+      "activity": "Set the project's artwork and credits",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f4-brand-desk",
+        "kind": "creator_studio_project",
+        "step": "brand",
+        "note": "Creator Studio DAW, brand view of the bound project: artwork upload and credits (artist, producer, writer, engineer, ...). No 3D screen sits at this workpoint; it opens from the scroll view and Creator Studio."
+      },
+      "interior": {
+        "anchor": "4.6",
+        "asset_id": "WORKPOINT",
+        "label": "Brand review workpoint",
+        "image": null,
+        "alt": null
+      }
+    },
+    {
+      "id": "f4-gear-locker",
+      "floor": "F4",
+      "module": "studio",
+      "screen": null,
+      "room": null,
+      "sandbox_route": null,
+      "product_candidate": null,
+      "state": "proposed-unbound",
+      "access": "project-member",
+      "scenario": null,
+      "track": "creative-studio",
+      "activity": "Set up equipment and the recording session",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f4-gear-locker",
+        "kind": "creator_studio_project",
+        "step": "setup",
+        "note": "Creator Studio DAW, setup view: input device, monitoring, latency and what this browser supports. Equipment loans and the hardware pilot are a separate, gated rollout. No 3D screen sits at the locker; it opens from the scroll view and Creator Studio."
+      },
+      "interior": {
+        "anchor": "4.8",
+        "asset_id": "GEAR_LOCKER",
+        "label": "Camera, light and stand cases",
+        "image": null,
+        "alt": null
+      }
+    },
+    {
+      "id": "f4-release-wall",
+      "floor": "F4",
+      "module": "music",
+      "screen": "SCR-F4-DISPLAY-ARCHIVE",
+      "room": "zone_02",
+      "sandbox_route": "/screens/studio.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "public",
+      "scenario": null,
+      "track": "creative-studio",
+      "activity": "Browse the released catalog, track first",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f4-release-wall",
+        "kind": "music_catalog",
+        "step": null,
+        "note": "Opens Music's track-first catalog (/listen.html) and lists published creator releases from the live catalog. Shows only what is published."
+      },
+      "interior": {
+        "anchor": "4.2",
+        "asset_id": "RELEASE_DISPLAY",
+        "label": "Release Wall",
+        "image": null,
+        "alt": null
+      }
+    },
+    {
+      "id": "f4-release-control",
+      "floor": "F4",
+      "module": "music",
+      "screen": "SCR-F4-FLOOR-CONTROL-01",
+      "room": "zone_06",
+      "sandbox_route": "/screens/studio.html",
+      "product_candidate": null,
+      "state": "existing-screen-proposed-binding",
+      "access": "owner",
+      "scenario": null,
+      "track": "creative-studio",
+      "activity": "Approve release requests",
+      "live_control": false,
+      "wiring": {
+        "state": "wired",
+        "route": "/hq/station.html?id=f4-release-control",
+        "kind": "release_control",
+        "step": null,
+        "note": "House owner: release requests from projects. Approval here is a go-ahead; publishing stays in the existing Music review (/music-admin.html), which checks the master's hash."
+      },
+      "interior": {
+        "anchor": "4.7",
+        "asset_id": "CHECKIN_KIOSK",
+        "label": "Release Control kiosk",
+        "image": null,
+        "alt": null
+      }
+    }
+  ],
+  "wiring_contract": {
+    "route_pattern": "/hq/station.html?id=<station-id>",
+    "api": "/v1/hq/stations/<station-id> (Worker mccluster, workers/mccluster/src/hq/stations.js)",
+    "status_values": {
+      "live": "wired, bound by the owner and switched on: the route opens real app records through server checks",
+      "gated": "wired, but not bound, switched off, or the database migration is not provisioned; the route shows the plain reason and no app",
+      "not_wired": "no app route; the station shows a directory card only"
+    },
+    "register": "docs/design/equity-uprise-building/HQ-STATION-WIRING.md"
+  },
+  "interior_source": {
+    "set": "docs/design/equity-uprise-building/production/hq-interior-v2/",
+    "asset_map": "docs/design/equity-uprise-building/production/hq-interior-v2/source/asset-map.csv",
+    "images": "hq/interiors/manifest.json",
+    "rule": "Each station names the HQ Interior v2 anchor it stands at (tag and asset_id from asset-map.csv; the pairing is inferred from the anchor notes and is a proposal). B1 is not in the v2 interior set and the roof portal has no anchor, so both carry null. Pictures are downscaled review renders, never geometry authority."
+  }
+}

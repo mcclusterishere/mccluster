@@ -14,7 +14,9 @@ import { DEVICE_TOOLS, callDeviceTool } from './devices.mjs';
 import { PAIR_TOOLS, callPairTool } from './pairs.mjs';
 import { OWNER_TARGETS, requireWorkspaceOwner } from '../compute/owner-routing.mjs';
 import { WORKSTREAM_TOOLS, callWorkstreamTool } from './workstream.mjs';
+import { PRODUCTION_TOOLS, callProductionTool } from './production.mjs';
 import { GAME_LORE_INPUT_SCHEMA, readGameLore } from '../game-lore.mjs';
+import { DISPATCH_TOOLS, callDispatchTool, dispatchDependencies } from './dispatch.mjs';
 
 const REPO = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 const PREVIEW_CONFIGURED = previewConfigured();
@@ -137,7 +139,7 @@ if (OWNER_WORKSPACE_ENABLED) {
   BASE_TOOLS.push({ name: 'core.ai.turn.stop', title: 'Stop a saved conversation run', description: 'Stop an owner conversation run, cancel its outstanding compute leases and fence late results.', inputSchema: { type: 'object', required: ['org_id', 'turn_id'], properties: { org_id: { type: 'string' }, turn_id: { type: 'string' } }, additionalProperties: false } });
 }
 
-BASE_TOOLS.push(...ONTOLOGY_TOOLS, ...INGESTION_TOOLS, ...WORKSTREAM_TOOLS);
+BASE_TOOLS.push(...ONTOLOGY_TOOLS, ...INGESTION_TOOLS, ...WORKSTREAM_TOOLS, ...DISPATCH_TOOLS, ...PRODUCTION_TOOLS);
 BASE_TOOLS.push(...activeMeetingTools());
 
 if (PREVIEW_CONFIGURED) {
@@ -317,6 +319,17 @@ export async function callControlTool(name, args = {}, options = {}) {
   }
 
   if (name.startsWith('core.workstream.')) return callWorkstreamTool(name, args, options);
+  if (name.startsWith('core.production.')) return callProductionTool(name, args, options);
+
+  // The dispatch front end routes into the tools above (never into
+  // itself): it receives callControlTool so the gate it applies is the
+  // only way a routed message reaches them.
+  if (name.startsWith('core.dispatch.')) {
+    return callDispatchTool(name, args, options, dispatchDependencies((tool, toolArgs, toolOptions) => {
+      if (String(tool).startsWith('core.dispatch.')) throw Object.assign(new Error('dispatch cannot route into itself'), { status: 400 });
+      return callControlTool(tool, toolArgs, toolOptions);
+    }));
+  }
 
   if (name.startsWith('core.meeting.')) return callMeetingTool(name, args, options);
 
