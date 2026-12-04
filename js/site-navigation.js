@@ -15,6 +15,136 @@
   let coreReady, panel, profile, installed = false, group = 'All', opening = 0, lastControlTap = null;
   // The six Control sections come from NAV (js/control-room/nav.js); Products are the product doors.
   const groups = ['All', 'Home', 'Inbox', 'Sell', 'Create', 'Analytics', 'System', 'Products'];
+  const OS_ORDER = ['play', 'inbox', 'home', 'here', 'analytics', 'world', 'games', 'marketplace', 'ai', 'orders', 'module-controls'];
+  const OS_SHORT = {
+    'home': 'Home', 'play': 'Play', 'inbox': 'Inbox', 'here': 'M', 'analytics': 'Stats',
+    'world': 'Globe', 'games': 'Games', 'marketplace': 'Market', 'ai': 'Ask AI',
+    'orders': 'Orders', 'bookings': 'Bookings', 'payments': 'Pay', 'renewals': 'Renewals',
+    'shop': 'Shop Ops', 'direct-sales': 'Direct', 'music-catalog': 'Music',
+    'lyrics-stems': 'Stems', 'artists': 'Artists', 'song-test': 'Song Test',
+    'media-studio': 'Studio', 'library': 'Library', 'social-publish': 'Publish',
+    'instagram': 'IG', 'site-builder': 'Pages', 'clipping': 'Clipping',
+    'crm': 'Contacts', 'deals': 'Pipeline', 'clients': 'Clients',
+    'outreach': 'Outreach', 'ai-reply': 'Desk Bot', 'eup': 'E=Up',
+    'missions': 'Missions', 'funding': 'Funding', 'code-build': 'Build',
+    'system-health': 'System', 'module-controls': 'Switchboard'
+  };
+  const OS_LEGACY_APPNAV = {
+    'play': 'music', 'inbox': 'admin-inbox', 'home': 'admin-home',
+    'here': 'home', 'analytics': 'analytics', 'world': 'world', 'games': 'games'
+  };
+  function osState() { return bar.os ? bar.os() : null; }
+  function osActive() { const o = osState(); return !!(o && o.active && Array.isArray(o.unlocked)); }
+  function multiDockActive() { return !!(bar.admin() || osActive()); }
+  function osIconSvg(iconKey) {
+    const s = 'viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+    switch (iconKey) {
+      case 'play': return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.8v14.4L19 12z" fill="currentColor"/></svg>';
+      case 'home': return `<svg ${s}><path d="M3.5 10.6 12 3.8l8.5 6.8"/><path d="M6 9v11h4.4v-5.6h3.2V20H18V9"/></svg>`;
+      case 'chat': return `<svg ${s}><path d="M4 5h16v11H9l-5 4z"/></svg>`;
+      case 'chart': return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="4.5" y="11" width="3" height="9" rx="1"/><rect x="10.5" y="4" width="3" height="16" rx="1"/><rect x="16.5" y="8" width="3" height="12" rx="1"/></svg>';
+      case 'globe': return `<svg ${s}><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`;
+      case 'games': return `<svg ${s}><rect x="3" y="6" width="18" height="13" rx="4"/><path d="M6 12h6M9 9v6M16 11h1M18 14h1"/></svg>`;
+      case 'store': return `<svg ${s}><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9v11h16V9"/><path d="M9 14h6"/></svg>`;
+      case 'spark': return `<svg ${s}><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/><path d="M18.5 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>`;
+      case 'bag': return `<svg ${s}><path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`;
+      case 'cal': return `<svg ${s}><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>`;
+      case 'card': return `<svg ${s}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>`;
+      case 'repeat': return `<svg ${s}><path d="M17 2l3 3-3 3"/><path d="M3 11V9a4 4 0 0 1 4-4h13"/><path d="M7 22l-3-3 3-3"/><path d="M21 13v2a4 4 0 0 1-4 4H4"/></svg>`;
+      case 'shirt': return `<svg ${s}><path d="M16 4l4 3-2 4-2-1v10H8V10l-2 1-2-4 4-3a4 4 0 0 0 8 0z"/></svg>`;
+      case 'note': return `<svg ${s}><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>`;
+      case 'disc': return `<svg ${s}><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>`;
+      case 'waves': return `<svg ${s}><path d="M4 12v0M8 8v8M12 4v16M16 7v10M20 10v4"/></svg>`;
+      case 'users': case 'people': return `<svg ${s}><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a4.5 4.5 0 0 1 4 4.5"/></svg>`;
+      case 'check': return `<svg ${s}><path d="M5 13l4 4L19 7"/></svg>`;
+      case 'frame': return `<svg ${s}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>`;
+      case 'folder': return `<svg ${s}><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`;
+      case 'send': return `<svg ${s}><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg>`;
+      case 'camera': return `<svg ${s}><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/></svg>`;
+      case 'layout': return `<svg ${s}><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>`;
+      case 'scissors': return `<svg ${s}><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.5 8.5L20 17M8.5 15.5L20 7"/></svg>`;
+      case 'kanban': return `<svg ${s}><rect x="4" y="4" width="4" height="14" rx="1"/><rect x="10" y="4" width="4" height="9" rx="1"/><rect x="16" y="4" width="4" height="12" rx="1"/></svg>`;
+      case 'briefcase': return `<svg ${s}><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`;
+      case 'mail': return `<svg ${s}><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>`;
+      case 'bot': return `<svg ${s}><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg>`;
+      case 'shield': return `<svg ${s}><path d="M12 3l8 3.5v5.5c0 4.5-3.3 8.2-8 9.5-4.7-1.3-8-5-8-9.5V6.5z"/></svg>`;
+      case 'flag': return `<svg ${s}><path d="M5 21V4m0 0h12l-2 4 2 4H5"/></svg>`;
+      case 'award': return `<svg ${s}><circle cx="12" cy="9" r="5"/><path d="M9 14l-1 7 4-2 4 2-1-7"/></svg>`;
+      case 'code': return `<svg ${s}><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>`;
+      case 'sliders': return `<svg ${s}><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>`;
+      case 'system':
+      default: return `<svg ${s}><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
+    }
+  }
+  function osHref(mod) {
+    if (!mod) return controlHref('#home:today');
+    if (mod.module_key === 'here') return page('index.html');
+    if (mod.module_key === 'world') return world;
+    if (mod.external_page === 'listen.html') return bar.navigation.house || page('listen.html');
+    if (mod.external_page) return page(mod.external_page);
+    return controlHref(mod.route_hash || '#home:today');
+  }
+  function resolveActiveOsKey(unlockedList) {
+    const unlockedSet = new Set((unlockedList || []).map(m => m.module_key));
+    const p = location.pathname.toLowerCase();
+    if (/\/(?:listen|album|track)\.html$|\/tracks\//.test(p)) return unlockedSet.has('play') ? 'play' : null;
+    if (/\/mnet\.html$/.test(p)) return unlockedSet.has('world') ? 'world' : null;
+    if (/\/(?:game-hub|prim3.*|city-arcade|fictional-city|equity-uprise-server-lab.*)\.html$/.test(p)) return unlockedSet.has('games') ? 'games' : null;
+    if (/\/action-globe\.html$/.test(p)) {
+      const qs = new URLSearchParams(location.search);
+      if (qs.has('games') && unlockedSet.has('games')) return 'games';
+      return unlockedSet.has('world') ? 'world' : null;
+    }
+    if (/\/index\.html$/.test(p)) return unlockedSet.has('here') ? 'here' : null;
+    if (p === '/' || !/\/control\.html$/.test(p)) return unlockedSet.has('here') ? 'here' : (unlockedSet.has('world') ? 'world' : null);
+    const rawHash = (location.hash || '#home:today').toLowerCase();
+    const resolved = window.CR?.workspaceCore ? window.CR.workspaceCore.resolve(location.hash).hash.toLowerCase() : rawHash;
+    const h = rawHash.startsWith('#sell:store:marketplace') || rawHash.startsWith('#system:modules') ? rawHash : resolved;
+    const prefixMap = [
+      ['#system:modules', 'module-controls'],
+      ['#sell:store:marketplace', 'marketplace'],
+      ['#home:ask', 'ai'],
+      ['#home:ai', 'ai'],
+      ['#people:inbox:ai-reply', 'ai-reply'],
+      ['#people:inbox', 'inbox'],
+      ['#people:contacts', 'crm'],
+      ['#people:deals', 'deals'],
+      ['#people:clients', 'clients'],
+      ['#people:outreach', 'outreach'],
+      ['#sell:orders:booking', 'bookings'],
+      ['#sell:orders', 'orders'],
+      ['#sell:payments:renewals', 'renewals'],
+      ['#sell:payments', 'payments'],
+      ['#sell:store:operations', 'shop'],
+      ['#sell:store:direct', 'direct-sales'],
+      ['#sell:music:lyrics', 'lyrics-stems'],
+      ['#sell:music:artists', 'artists'],
+      ['#sell:music', 'music-catalog'],
+      ['#create:song-test', 'song-test'],
+      ['#create:projects:library', 'library'],
+      ['#create:projects', 'media-studio'],
+      ['#create:publish:instagram', 'instagram'],
+      ['#create:publish', 'social-publish'],
+      ['#create:front-page', 'site-builder'],
+      ['#create:clipping', 'clipping'],
+      ['#create:level-forge', 'games'],
+      ['#insights', 'analytics'],
+      ['#analytics', 'analytics'],
+      ['#system:eup', 'eup'],
+      ['#system:uprise:funding', 'funding'],
+      ['#system:uprise', 'missions'],
+      ['#system:build', 'code-build'],
+      ['#system:', 'system-health'],
+      ['#home:', 'home']
+    ];
+    for (const [prefix, key] of prefixMap) {
+      if ((h.startsWith(prefix) || rawHash.startsWith(prefix)) && unlockedSet.has(key)) return key;
+    }
+    const section = window.CR?.workspaceCore ? window.CR.workspaceCore.resolve(location.hash).section : 'home';
+    const fallbackBySec = { home: 'home', people: 'inbox', sell: 'orders', create: 'media-studio', insights: 'analytics', system: 'system-health' };
+    if (unlockedSet.has(fallbackBySec[section])) return fallbackBySec[section];
+    return unlockedSet.has('home') ? 'home' : null;
+  }
   function element(tag, className, text) {
     const el = document.createElement(tag); el.className = className;
     if (text) el.textContent = text; return el;
@@ -39,30 +169,52 @@
   }
   function entries() {
     const C = window.CR.workspaceCore;
-    const native = C.routes.map(route => ({
+    let list = C.routes.map(route => ({
       href: controlHref(route.hash), hash: route.hash,
       label: route.label, group: route.group, context: route.group
-    }));
-    // Existing product doors; these are links, not newly granted entitlements.
-    return native.concat([
-      {label:'World', group:'Products', href:world, context:'Equity Uprise'},
-      {label:'Policy', group:'Products', href:world + '&policy=1', context:'Owner preview · Go Live · Globe · Feed'},
-      {label:'Your desk', group:'Inbox', href:new URL('mnet.html?view=feed&desk', root).href, context:'Personal work'},
+    })).concat([
+      {label:'World', group:'Products', href:world, context:'Equity Uprise', osKey:'world'},
+      {label:'Policy', group:'Products', href:world + '&policy=1', context:'Owner preview · Go Live · Globe · Feed', osKey:'missions'},
+      {label:'Your desk', group:'Inbox', href:new URL('mnet.html?view=feed&desk', root).href, context:'Personal work', osKey:'inbox'},
       /* ONE HALO (owner, 2026-10-22: "it takes you to multiple different places. Not everything is consolidated"): every
          Halo door opens the four screens on the globe (World, Missions, People, Intelligence), never the separate app */
-      {label:'Hitman’s Halo', group:'Products', href:page('action-globe.html?explore=1&halo=1'), context:'World · Missions · People · Intelligence'},
-      {label:'PRIM3', group:'Products', href:page('prim3.html'), context:'Learning'},
+      {label:'Hitman’s Halo', group:'Products', href:page('action-globe.html?explore=1&halo=1'), context:'World · Missions · People · Intelligence', osKey:'world'},
+      {label:'PRIM3', group:'Products', href:page('prim3.html'), context:'Learning', osKey:'games'},
       /* the learning hub is now the game hub (owner, 2026-11-03): a mini game per course, each with its paired music */
-      {label:'Game Hub', group:'Products', href:page('game-hub.html'), context:'Course mini games'},
+      {label:'Game Hub', group:'Products', href:page('game-hub.html'), context:'Course mini games', osKey:'games'},
       /* the owner's mission globe and World builder (owner, 2026-11-02: "its own tab … only admin can see as its own app");
          this panel is the owner's only, and the page checks the owner again itself */
-      {label:'PRIM3 World', group:'Products', href:page('prim3-world.html'), context:'Missions · World builder'},
+      {label:'PRIM3 World', group:'Products', href:page('prim3-world.html'), context:'Missions · World builder', osKey:'missions'},
       /* the admin-only E=Up product workspace (owner, 2026-11-09: "an admin only experience … the E=Up tab in the admin
          experience"): Control › System › E=Up; the Worker's /v1/eup routes repeat the owner check on every request */
-      {label:'E=Up', group:'Products', href:page('control.html#system:eup'), context:'Admin only · League · Civic · Companies · Sources'},
-      {label:'Whip', group:'Products', href:page('whip.html'), context:'Mobility'},
-      {label:'WE Manufacture', group:'Products', href:page('we-manufacture.html'), context:'Manufacturing'}
+      {label:'E=Up', group:'Products', href:page('control.html#system:eup'), context:'Admin only · League · Civic · Companies · Sources', osKey:'eup'},
+      {label:'Whip', group:'Products', href:page('whip.html'), context:'Mobility', osKey:'here'},
+      {label:'WE Manufacture', group:'Products', href:page('we-manufacture.html'), context:'Manufacturing', osKey:'here'}
     ]);
+    if (osActive()) {
+      const unlocked = new Set((osState()?.unlocked || []).map(m => m.module_key));
+      const hashToOs = {
+        '#home:today': 'home', '#home:activity': 'home', '#home:ask': 'ai', '#home:actions': 'ai',
+        '#people:inbox:conversations': 'inbox', '#people:inbox:desk-bot': 'ai-reply', '#people:inbox:ai-reply': 'ai-reply',
+        '#people:contacts': 'crm', '#people:deals:pipeline': 'deals', '#people:clients:clients': 'clients', '#people:outreach': 'outreach',
+        '#sell:orders:all': 'orders', '#sell:orders:booking-records': 'bookings',
+        '#sell:payments:payments': 'payments', '#sell:payments:renewals': 'renewals',
+        '#sell:store:marketplace': 'marketplace', '#sell:store:operations': 'shop', '#sell:store:direct': 'direct-sales',
+        '#sell:music:catalog': 'music-catalog', '#sell:music:lyrics': 'lyrics-stems', '#sell:music:artists': 'artists',
+        '#create:projects:projects': 'media-studio', '#create:projects:library': 'library',
+        '#create:publish:channels': 'social-publish', '#create:publish:instagram': 'instagram',
+        '#create:front-page': 'site-builder', '#create:clipping': 'clipping',
+        '#create:song-test': 'song-test', '#create:level-forge': 'games',
+        '#insights:overview': 'analytics', '#system:modules': 'module-controls', '#system:eup': 'eup',
+        '#system:uprise:missions': 'missions', '#system:uprise:funding': 'funding', '#system:build': 'code-build', '#system:overview': 'system-health'
+      };
+      list = list.filter(item => {
+        const key = item.osKey || (item.hash && hashToOs[item.hash]);
+        if (!key) return bar.admin();
+        return unlocked.has(key);
+      });
+    }
+    return list;
   }
   function closePanel(focus = false) {
     ++opening; lastControlTap = null; // a double tap is two taps with nothing chosen or closed between them
@@ -168,7 +320,7 @@
     if (double) {
       haptic([12, 40, 12]);
       closePanel();
-      if (!bar.admin()) return;
+      if (!multiDockActive()) return;
       go(controlHref('#home:today'));
       return;
     }
@@ -179,22 +331,25 @@
     if (panel?.matches(':popover-open')) {closePanel(true); return;}
     const attempt = ++opening, button = get('mccControlToggle');
     if (!button) return;
-    button.setAttribute('aria-busy', 'true');
-    const allowed = await bar.verifyAdmin();
-    button.removeAttribute('aria-busy');
-    if (attempt !== opening || !allowed || !bar.admin()) return;
+    const allowed = osActive() && !bar.admin() ? true : await (async () => {
+      button.setAttribute('aria-busy', 'true');
+      const ok = await bar.verifyAdmin();
+      button.removeAttribute('aria-busy');
+      return ok;
+    })();
+    if (attempt !== opening || (!allowed && !osActive()) || (!bar.admin() && !osActive())) return;
     createPanel(); group = 'All'; get('mccDestinationSearch').value = ''; render();
     // Keep the phone keyboard closed until the person chooses to search.
     panel.showPopover(); get('mccDestinationsClose').focus({preventScroll:true});
   }
   function ready() { if (document.body.dataset.siteNavigation === 'ready') window.dispatchEvent(new Event('mcc:navigation-ready')); }
-  window.addEventListener('mcc:navigation-style-ready', () => { if (!bar.admin() || installed) ready(); });
+  window.addEventListener('mcc:navigation-style-ready', () => { if (!multiDockActive() || installed) ready(); });
   let dockHints, dockLeft, dockRight, dockObservers = false;
   // The installed app keeps its player outside this scrolling navigation strip.
   // Ordinary browser bars remain their own scroll container.
   function dockItems() { return dock.querySelector('.appbar__tabs') || dock; }
   function revealDockItem(item) {
-    if (!item || !bar.admin()) return;
+    if (!item || !multiDockActive()) return;
     const strip = dockItems(), r = item.getBoundingClientRect(), d = strip.getBoundingClientRect();
     /* A tab pinned at the strip's start (the installed app's Music tab while it is the one Play/Pause,
        css/installed-app-dock.css) is in view by itself and the other tabs pass under it: a focused tab comes to rest
@@ -208,7 +363,7 @@
   }
   function updateDockHints() {
     if (!dockHints) return;
-    const strip = dockItems(), overflow = bar.admin() && strip.scrollWidth > strip.clientWidth + 2;
+    const strip = dockItems(), overflow = multiDockActive() && strip.scrollWidth > strip.clientWidth + 2;
     dockLeft.hidden = !overflow || strip.scrollLeft <= 2;
     dockRight.hidden = !overflow || strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 2;
     [dockLeft,dockRight].forEach(button=>button.setAttribute('aria-controls',strip.id || dock.id));
@@ -219,17 +374,7 @@
       next?.focus({preventScroll:true});
     }
   }
-  function syncDockSections() {
-    const N = window.CR?.nav;
-    if (!bar.admin() || !N) {updateDockHints();return;}
-    N.NAV.filter(section => !['home','people','insights'].includes(section.id)).forEach(section => {
-      let link = dock.querySelector('[data-dock-section="'+section.id+'"]');
-      if (!link) {
-        link = element('a', 'appbar__tab'); link.dataset.appnav = 'admin-'+section.id; link.dataset.dockSection = section.id;
-        link.innerHTML = N.icon(section.icon); link.append(element('span', '', section.label)); dockItems().append(link);
-      }
-      link.href = controlHref(section.route);
-    });
+  function ensureDockObservers() {
     if (!dockHints) {
       dock.id = dock.id || 'mccAppbar';
       dockHints = element('div', 'mcc-dock-hints'); dockHints.id = 'mccDockHints';
@@ -246,7 +391,7 @@
       dock.addEventListener('scroll',updateDockHints,{passive:true,capture:true});
       dock.addEventListener('focusin',event=>revealDockItem(event.target.closest('[data-appnav]')));
       dock.addEventListener('keydown',event=>{
-        if (!bar.admin() || !['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+        if (!multiDockActive() || !['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
         const items=[...dock.querySelectorAll('[data-appnav]')],index=items.indexOf(document.activeElement);
         if(index<0)return;
         event.preventDefault();
@@ -259,13 +404,100 @@
       window.addEventListener('resize',resized);
       window.addEventListener('mcc:installed-dock',resized);
     }
+  }
+  function syncOsDock() {
+    const os = osState();
+    if (!osActive() || !dock) { dock?.classList.remove('appbar--os'); delete document.body.dataset.osDock; return false; }
+    const strip = dockItems();
+    if (!strip) return false;
+    const rank = k => { const i = OS_ORDER.indexOf(k); return i === -1 ? 1000 : i; };
+    const unlocked = os.unlocked.slice().sort((a, b) => {
+      const ra = rank(a.module_key), rb = rank(b.module_key);
+      if (ra !== rb) return ra - rb;
+      return (Number(a.sort_order) || 9999) - (Number(b.sort_order) || 9999);
+    });
+    const sig = `${os.is_admin ? 1 : 0}:${unlocked.map(m => m.module_key).join(',')}`;
+    dock.classList.add('appbar--os');
+    if (bar.admin()) dock.classList.add('appbar--admin');
+    else dock.classList.remove('appbar--admin');
+    if (dock.dataset.osDockSig !== sig || !dock.querySelector('[data-os-module]')) {
+      dock.dataset.osDockSig = sig;
+      strip.replaceChildren();
+      unlocked.forEach(mod => {
+        const key = mod.module_key;
+        const appnav = OS_LEGACY_APPNAV[key] || ('os-' + key);
+        const label = OS_SHORT[key] || mod.title || key;
+        if (key === 'home') {
+          const button = document.createElement('button');
+          button.className = 'appbar__tab appbar__tab--os';
+          button.type = 'button';
+          button.id = 'mccControlToggle';
+          button.dataset.appnav = appnav;
+          button.dataset.osModule = key;
+          button.setAttribute('aria-label', 'Home: tap for sections, tap twice for Today');
+          button.setAttribute('aria-expanded', 'false');
+          button.setAttribute('aria-controls', 'mccDestinations');
+          button.setAttribute('aria-haspopup', 'dialog');
+          button.innerHTML = osIconSvg(mod.icon_key || 'home') + '<span>Home</span>';
+          button.onclick = controlTap;
+          strip.append(button);
+          return;
+        }
+        const a = document.createElement('a');
+        a.href = osHref(mod);
+        a.dataset.appnav = appnav;
+        a.dataset.osModule = key;
+        if (key === 'here') {
+          a.className = 'appbar__tab appbar__tab--mid appbar__tab--os';
+          a.setAttribute('aria-label', 'McCluster home door');
+          a.innerHTML = `<img class="appbar__m" src="${root}assets/img/m-mark.png" alt=""><span class="appbar__sr">McCluster</span>`;
+        } else if (key === 'play') {
+          a.className = 'appbar__tab appbar__tab--icon appbar__tab--os';
+          a.id = 'appbarNP';
+          a.setAttribute('aria-label', 'Play: the player');
+          a.innerHTML = osIconSvg('play') + '<span class="appbar__sr">Play</span>';
+        } else {
+          a.className = 'appbar__tab appbar__tab--os' + (key === 'world' ? ' appbar__world' : '');
+          a.setAttribute('aria-label', `${mod.title}${mod.tagline ? ': ' + mod.tagline : ''}`);
+          a.innerHTML = osIconSvg(mod.icon_key) + `<span>${label}</span>`;
+        }
+        strip.append(a);
+      });
+    }
+    ensureDockObservers();
+    document.body.dataset.osDock = 'ready';
+    if (bar.admin() || /\/control\.html$/.test(location.pathname)) document.body.dataset.adminNavigation = 'ready';
+    else delete document.body.dataset.adminNavigation;
+    installed = true;
+    markCurrent();
+    requestAnimationFrame(() => { revealDockItem(dock.querySelector(':focus') || dock.querySelector('[aria-current="page"]')); updateDockHints(); });
+    ready();
+    return true;
+  }
+  function syncDockSections() {
+    const N = window.CR?.nav;
+    if (!bar.admin() || !N) {updateDockHints();return;}
+    N.NAV.filter(section => !['home','people','insights'].includes(section.id)).forEach(section => {
+      let link = dock.querySelector('[data-dock-section="'+section.id+'"]');
+      if (!link) {
+        link = element('a', 'appbar__tab'); link.dataset.appnav = 'admin-'+section.id; link.dataset.dockSection = section.id;
+        link.innerHTML = N.icon(section.icon); link.append(element('span', '', section.label)); dockItems().append(link);
+      }
+      link.href = controlHref(section.route);
+    });
+    ensureDockObservers();
     requestAnimationFrame(()=>{revealDockItem(dock.querySelector(':focus') || dock.querySelector('[aria-current="page"]'));updateDockHints();});
   }
 
   async function syncAdmin() {
+    if (osActive()) {
+      try { await core(); } catch (_) {}
+      if (syncOsDock()) return;
+    }
     if (!bar.admin()) {
       closePanel(); panel?.remove(); panel = null; installed = false;
-      delete document.body.dataset.adminNavigation; updateDockHints(); ready(); return;
+      delete document.body.dataset.adminNavigation; dock?.classList.remove('appbar--os'); delete document.body.dataset.osDock;
+      updateDockHints(); ready(); return;
     }
     try { await core(); } catch (_) { ready(); return; } // Original Home link and rails remain usable on load failure.
     if (!bar.admin()) return;
@@ -288,6 +520,28 @@
   let lastDockDestination = null;
   function markCurrent() {
     if (!installed) return;
+    if (osActive()) {
+      const os = osState();
+      const activeKey = resolveActiveOsKey(os.unlocked);
+      dock.querySelectorAll('[data-os-module]').forEach(link => {
+        const modKey = link.dataset.osModule;
+        const on = modKey === activeKey;
+        link.classList.toggle('is-here', on);
+        if (on) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+        if (link.tagName === 'A') {
+          const mod = os.byKey?.[modKey];
+          if (mod && mod.module_key !== 'play' && mod.module_key !== 'here' && mod.module_key !== 'world' && !mod.external_page && mod.route_hash) {
+            link.href = controlHref(mod.route_hash);
+          }
+        }
+      });
+      if (activeKey !== lastDockDestination) {
+        lastDockDestination = activeKey;
+        requestAnimationFrame(() => revealDockItem(dock.querySelector(':focus') || dock.querySelector('[aria-current="page"]')));
+      }
+      if (panel?.matches(':popover-open')) render();
+      return;
+    }
     const button = get('mccControlToggle');
     const on = /\/control\.html$/.test(location.pathname) && window.CR.workspaceCore.resolve(location.hash).section === 'home';
     button?.classList.toggle('is-here', on);
@@ -380,6 +634,7 @@
   }).observe(get('crAccountMenu'), {attributes:true,attributeFilter:['class']});
   window.addEventListener('hashchange', markCurrent);
   window.addEventListener('mcc:appbar-admin', () => {syncAdmin();syncProfileOwner();});
+  window.addEventListener('mcc:os-modules', () => {syncAdmin();});
   window.addEventListener('mcc:auth-state', () => {syncProfile(); if (!bar.auth().signed_in) {closePanel();closeProfile();get('crAccountMenu')?.classList.remove('is-open');}});
   window.addEventListener('pagehide', () => {closePanel();closeProfile();});
   if (get('mnMe')) new MutationObserver(syncProfile).observe(get('mnMe'), {attributes:true,attributeFilter:['hidden']});

@@ -5157,6 +5157,13 @@
       "rationale": "Pending SQL (not applied): music_creator_managers, music_can_act_for() and the creator guards and policies widened to managed artists; seeds PRIM3 and Equity Uprise's music act as login-less artists. The label model (owner, 2026-11-02: one account, several music artists). It names Equity Uprise only as the house owner's second managed music act (its MusicGroup, catalogue.html#artist-equity-uprise), beside PRIM3. No building, spatial or program capability is added."
     },
     {
+      "path": "supabase/pending/os_modules_v1.sql",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Pending (unapplied) McCluster OS module registry, per-user entitlement kill switches, and Stripe billing state migration; seeds the World (Equity Uprise) navigation entry as data only and adds no building capability."
+    },
+    {
       "path": "supabase/pending/policy_fellowship_ladder_v1.sql",
       "classification": "shared_backend_support",
       "capability_ids": [],
@@ -6138,6 +6145,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Pins the public brand, Equity Uprise (owner, 2026-10-28: the public brand is Equity Uprise, not Human Uprise), in the strings it tests; defines no building capability."
+    },
+    {
+      "path": "workers/mccluster/test/os-modules.test.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Worker unit test for McCluster OS modular navigation registry, Switchboard per-user toggles, Stripe checkout, and webhooks; references Equity Uprise World only as a module metadata entry. No building capability."
     },
     {
       "path": "workers/mccluster/test/platform-router.test.mjs",

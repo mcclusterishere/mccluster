@@ -120,6 +120,7 @@
     threadFilter: "all",
     jobFilter: "all",
     pipelineStage: "all",
+    inboxQuery: "",
     resources: null,
     observability: null,
     observabilityTrace: null,
@@ -2198,29 +2199,51 @@
   function renderWorkInbox() {
     var threadsResult = state.sources.threads;
     var banners = sourceStates([["Conversations", threadsResult], ["Leads", state.sources.leads], ["Site requests", state.sources.siteRequests]]);
-    var visible = state.threads.filter(function (t) { return threadInQueue(t, state.threadFilter); });
+    var iq = String(state.inboxQuery || "").trim().toLowerCase();
+    var visible = state.threads.filter(function (t) {
+      if (!threadInQueue(t, state.threadFilter)) return false;
+      if (!iq) return true;
+      var hay = (threadLabel(t) + " " + (t.channel || "") + " " + (t.last_message_preview || t.last_body || "")).toLowerCase();
+      return hay.indexOf(iq) >= 0;
+    });
     var selected = state.threads.find(function (t) { return String(t.id) === String(state.selectedThreadId); }) || null;
     var other = unifiedInbox().filter(function (it) { return it.action !== "inspect-thread"; });
 
     var list = visible.length
       ? visible.map(function (t) {
-          return '<button type="button" class="cr-thread' + (String(t.id) === String(state.selectedThreadId) ? " is-on" : "") + '" data-action="select-thread" data-id="' + esc(t.id) + '">' +
-            '<span class="cr-thread__top"><b>' + esc(threadLabel(t)) + '</b><time>' + esc(ago(t.updated_at)) + '</time></span>' +
-            '<span class="cr-thread__sub">' + ownerPill(t) + '<em>' + esc(t.channel || "sms") + '</em></span></button>';
+          var name = threadLabel(t);
+          var initial = (name.trim().charAt(0) || "M").toUpperCase();
+          var unread = threadInQueue(t, "inbound");
+          var preview = t.last_message_preview || t.last_body || ((threadOwned(t) ? "You have it" : "Assistant") + " · " + (t.channel || "message"));
+          return '<button type="button" class="cr-thread' + (String(t.id) === String(state.selectedThreadId) ? " is-on" : "") + (unread ? " is-unread" : "") + '" data-action="select-thread" data-id="' + esc(t.id) + '">' +
+            '<span class="cro-avatar" aria-hidden="true">' + esc(initial) + '</span>' +
+            '<span class="cro-thread-main">' +
+              '<span class="cro-thread-row1"><b>' + esc(name) + '</b><time>' + esc(ago(t.updated_at)) + '</time></span>' +
+              '<span class="cro-thread-row2"><span>' + esc(preview) + '</span>' + (unread ? '<span class="cro-unread-dot" aria-label="Needs reply"></span>' : '') + '</span>' +
+            '</span></button>';
         }).join("")
       : (threadsResult && threadsResult.ok
-          ? '<div class="cr-board__empty">No conversations in this queue.</div>'
-          : '<div class="cr-board__empty">Conversations could not be read.</div>');
+          ? '<div class="cr-board__empty cro-empty">No conversations match this filter.</div>'
+          : '<div class="cr-board__empty cro-empty">Conversations could not be read.</div>');
 
-    return banners + '<div class="cr-inbox">' +
-      '<div class="cr-inbox__list"><div class="cr-filterchips cr-filterchips--inbox">' +
-      THREAD_QUEUES.map(function (q) {
-        var n = state.threads.filter(function (t) { return threadInQueue(t, q[0]); }).length;
-        return '<button class="cr-chip' + (state.threadFilter === q[0] ? " is-on" : "") + '" type="button" data-thread-filter="' + q[0] + '">' + esc(q[1]) + ' <b>' + n + '</b></button>';
-      }).join("") + '</div><div class="cr-threadlist">' + list + '</div>' +
-      (other.length ? '<div class="cr-inbox__other"><h3>Other incoming work</h3><div class="cr-list">' +
-        other.slice(0, 40).map(function (it) { return row(it.title, it.sub, ago(it.when), it.kind, it.action, { id: it.id, badge: it.type }); }).join("") + '</div></div>' : "") +
-      '</div>' + renderConversation(selected) + '</div>';
+    return banners + '<section class="cro-screen cro-inbox-screen">' +
+      '<div class="cro-hero-head">' +
+        '<div><h1 class="cro-title">Inbox</h1><p class="cro-sub">Your conversations</p></div>' +
+        '<div class="cro-head-tools"><a class="cro-btn cro-btn--ghost cro-btn--icon" href="#people:inbox:ai-reply" data-nav-route="#people:inbox:ai-reply" aria-label="Desk Bot settings">⚙</a></div>' +
+      '</div>' +
+      '<div class="cro-search-compose">' +
+        '<input id="crInboxSearch" class="cro-input" type="search" value="' + esc(state.inboxQuery || "") + '" placeholder="Search messages…" aria-label="Search conversations">' +
+        '<a class="cro-btn cro-btn--ruby-icon cro-btn--icon" href="#people:inbox:ai-reply" data-nav-route="#people:inbox:ai-reply" aria-label="Desk Bot rules">✎</a>' +
+      '</div>' +
+      '<div class="cr-inbox">' +
+        '<div class="cr-inbox__list"><div class="cr-filterchips cr-filterchips--inbox cro-pill-tabs">' +
+        THREAD_QUEUES.map(function (q) {
+          var n = state.threads.filter(function (t) { return threadInQueue(t, q[0]); }).length;
+          return '<button class="cr-chip cro-pill-tab' + (state.threadFilter === q[0] ? " is-on" : "") + '" type="button" data-thread-filter="' + q[0] + '">' + esc(q[1]) + ' <b>' + n + '</b></button>';
+        }).join("") + '</div><div class="cr-threadlist">' + list + '</div>' +
+        (other.length ? '<details class="cro-details"><summary>Other incoming work (' + other.length + ')</summary><div class="cr-list">' +
+          other.slice(0, 40).map(function (it) { return row(it.title, it.sub, ago(it.when), it.kind, it.action, { id: it.id, badge: it.type }); }).join("") + '</div></details>' : "") +
+        '</div>' + renderConversation(selected) + '</div></section>';
   }
 
   /* Loads a transcript once per selection and re-renders when it lands.
@@ -3350,7 +3373,9 @@
   }
 
   function renderSystem() {
-    var body = state.systemView === "command" ? renderCommandCenter()
+    var body = state.systemView === "modules"
+      ? (window.CR.moduleControls ? window.CR.moduleControls.render() : empty("Switchboard unavailable", "The OS Switchboard module did not load."))
+      : state.systemView === "command" ? renderCommandCenter()
       : (state.systemView === "overview" ? renderSystemOverview()
       : (state.systemView === "workload" ? renderWorkload()
       : (state.systemView === "observability" ? renderObservability() : renderResources())));
@@ -3580,40 +3605,90 @@
     if (/new|open|pending|proposed|in_production|replied/.test(s)) return "warn";
     return "info";
   }
+  function salesSparklineSvg(orders) {
+    var now = Date.now(), day = 86400000, buckets = [0, 0, 0, 0, 0, 0, 0];
+    (orders || []).forEach(function (o) {
+      var ts = new Date(o.when || 0).getTime();
+      if (!isFinite(ts) || ts <= 0) return;
+      var age = Math.floor((now - ts) / day);
+      if (age >= 0 && age < 7) buckets[6 - age] += 1;
+    });
+    var max = Math.max.apply(null, buckets.concat([1]));
+    var pts = buckets.map(function (v, idx) {
+      var x = 4 + idx * 18;
+      var y = 40 - Math.round((v / max) * 28);
+      return x + "," + y;
+    }).join(" ");
+    var area = "4,44 " + pts + " 112,44";
+    return '<svg class="cro-sparkline" viewBox="0 0 118 50" aria-hidden="true">' +
+      '<defs><linearGradient id="croSparkGrad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#ff3d4f" stop-opacity="0.38"/><stop offset="100%" stop-color="#ff3d4f" stop-opacity="0"/></linearGradient></defs>' +
+      '<polygon points="' + area + '" fill="url(#croSparkGrad)"/>' +
+      '<polyline points="' + pts + '" fill="none" stroke="#ff3d4f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  function orderRevenueCents() {
+    var total = 0;
+    workRows("orders").forEach(function (o) { if (Number(o.amount_cents) > 0) total += Number(o.amount_cents); });
+    rowsOf(state.musicOrders || okResult([])).forEach(function (m) {
+      var st = String(m.status || "").toLowerCase();
+      if (st !== "cancelled" && st !== "refunded" && st !== "failed" && Number(m.amount_cents) > 0) total += Number(m.amount_cents);
+    });
+    var mk = window.CR.marketplace;
+    if (mk && typeof mk.orders === "function") {
+      try { (mk.orders() || []).forEach(function (o) { if (Number(o.amount_cents) > 0) total += Number(o.amount_cents); }); } catch (e) {}
+    }
+    return total;
+  }
   function renderSellOrders() {
     ensureWork(["orders", "bookings", "companies"]); loadMusicOrders();
     var all = allOrders();
     var type = state.orderType || "all", phase = state.orderPhase || "open";
     var typed = all.filter(function (o) { return type === "all" || o.type === type; });
     var shown = typed.filter(function (o) { return phase === "open" ? o.open : phase === "done" ? !o.open && orderStateKind(o) !== "bad" : orderStateKind(o) === "bad"; });
-    var week = Date.now() - 7 * 86400000;
-    var chips = '<div class="cr-chips" role="group" aria-label="Order type">' + ORDER_TYPES.map(function (t) {
+    var totalCents = orderRevenueCents();
+    var openCount = all.filter(function (o) { return o.open; }).length;
+    var sellSwitch = '<div class="cro-pill-tabs" role="navigation" aria-label="Sell workspaces">' +
+      '<a class="cro-pill-tab is-on" href="#sell:orders:all" data-nav-route="#sell:orders:all">Orders</a>' +
+      '<a class="cro-pill-tab" href="#sell:payments:payments" data-nav-route="#sell:payments:payments">Payments</a>' +
+      '<a class="cro-pill-tab" href="#sell:store:marketplace" data-nav-route="#sell:store:marketplace">Store</a>' +
+      '<a class="cro-pill-tab" href="#sell:music:catalog" data-nav-route="#sell:music:catalog">Music</a>' +
+    '</div>';
+    var chips = '<div class="cr-chips cro-pill-tabs" role="group" aria-label="Order type">' + ORDER_TYPES.map(function (t) {
       var n = t[0] === "all" ? all.length : all.filter(function (o) { return o.type === t[0]; }).length;
-      return '<button class="cr-chip' + (type === t[0] ? " is-on" : "") + '" type="button" data-order-type="' + t[0] + '" aria-pressed="' + (type === t[0]) + '">' + esc(t[1]) + ' <b>' + n + '</b></button>';
+      return '<button class="cr-chip cro-pill-tab' + (type === t[0] ? " is-on" : "") + '" type="button" data-order-type="' + t[0] + '" aria-pressed="' + (type === t[0]) + '">' + esc(t[1]) + ' <b>' + n + '</b></button>';
     }).join("") + '</div>';
     var seg = '<div class="cr-seg" role="group" aria-label="Order state">' + [["open", "Open"], ["done", "Done"], ["problems", "Problems"]].map(function (p) {
       return '<button type="button" data-order-phase="' + p[0] + '"' + (phase === p[0] ? ' class="is-on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + p[1] + '</button>';
     }).join("") + '</div>';
     var rows = shown.length ? shown.slice(0, 200).map(function (o) {
       var act = o.action ? ' data-action="' + esc(o.action) + '" data-id="' + esc(o.id) + '"' : ' data-nav-route="' + esc(o.route) + '"';
-      return '<li><button class="cr-order" type="button"' + act + '><span class="cr-ico cr-ico--order">' + navIcon(ORDER_ICON[o.type] || "bag") + '</span>' +
-        '<span class="cr-order__main">' + esc(o.title) + '</span>' +
-        '<span class="cr-order__meta">' + esc([titleCase(o.type), o.who, ago(o.when)].filter(Boolean).join(" · ")) + '</span>' +
-        '<span class="cr-order__type">' + esc(titleCase(o.type)) + '</span><span class="cr-order__cust">' + esc(o.who || "—") + '</span><span class="cr-order__when">' + esc(ago(o.when)) + '</span>' +
-        '<span class="cr-order__state">' + pill(orderStateKind(o), titleCase(o.status)) + '</span><span class="cr-order__val">' + esc(o.total || "—") + '</span></button></li>';
-    }).join("") : '<li class="cr-empty-row">' + esc(all.length ? "Nothing " + (phase === "open" ? "open" : phase === "done" ? "finished" : "failed or refunded") + " in this type." : "No orders came back from any source yet.") + '</li>';
-    var problems = all.filter(function (o) { return orderStateKind(o) === "bad"; }).length;
-    return sourceStates([["Leads", state.sources.leads], ["Music orders", state.musicOrders]]) +
-      '<div class="cr-kpis2">' +
-        kpi2("Open", String(all.filter(function (o) { return o.open; }).length), "across all types") +
-        kpi2("New · 7 days", String(all.filter(function (o) { return new Date(o.when || 0).getTime() > week; }).length), "every source") +
-        kpi2("Bookings", String(all.filter(function (o) { return o.type === "bookings" && o.open; }).length), "open") +
-        kpi2("Problems", String(problems), problems ? "failed, cancelled or refunded" : "none") +
-      '</div>' + chips +
-      '<section class="cr-panel2"><header class="cr-panel2__head"><h2>' + esc(type === "all" ? "All orders" : titleCase(type)) + '</h2>' + seg + '</header>' +
-      '<div class="cr-ohead" aria-hidden="true"><span></span><span>Order</span><span>Type</span><span>Customer</span><span>When</span><span>Status</span><span>Total</span></div>' +
-      '<ul class="cr-orders">' + rows + '</ul></section>' +
-      derivedNote("One list over the existing order sources: print and merch shop leads, Work order and booking records, your music orders and, once it ships, the marketplace. Each row opens where that order lives; the tables are not merged.");
+      return '<li><button class="cr-order cro-order-card" type="button"' + act + '>' +
+        '<span class="cro-order-card__left">' +
+          '<span class="cro-order-card__thumb">' + navIcon(ORDER_ICON[o.type] || "bag") + '</span>' +
+          '<span class="cro-order-card__main"><strong>' + esc(o.title) + '</strong><small>' + esc([titleCase(o.type), o.who, ago(o.when)].filter(Boolean).join(" · ")) + '</small></span>' +
+        '</span>' +
+        '<span class="cro-order-card__right">' +
+          '<span class="cro-order-card__price">' + esc(o.total || "—") + '</span>' +
+          '<span class="cr-order__state">' + pill(orderStateKind(o), titleCase(o.status)) + '</span>' +
+          '<span class="cro-order-card__cta">View Details →</span>' +
+        '</span></button></li>';
+    }).join("") : '<li class="cr-empty-row cro-empty">' + esc(all.length ? "Nothing " + (phase === "open" ? "open" : phase === "done" ? "finished" : "failed or refunded") + " in this filter." : "No orders returned yet.") + '</li>';
+
+    return '<section class="cro-screen cro-sell-orders">' +
+      sourceStates([["Leads", state.sources.leads], ["Music orders", state.musicOrders]]) +
+      '<div class="cro-hero-head"><div><h1 class="cro-title">Sell</h1><p class="cro-sub">Manage your business</p></div>' +
+      '<button class="cro-btn cro-btn--ghost" type="button" data-action="refresh">Refresh</button></div>' +
+      sellSwitch +
+      '<div class="cro-sales-hero">' +
+        '<div><span class="cro-sales-hero__label">Recorded Total Sales</span>' +
+        '<div class="cro-sales-hero__amount"><strong>' + esc(moneyOf(totalCents, "usd") || "$0.00") + '</strong>' +
+        '<span class="cro-pill ' + (openCount ? "cro-pill--accent" : "cro-pill--ok") + '">' + openCount + ' open · ' + all.length + ' total</span></div></div>' +
+        salesSparklineSvg(all) +
+      '</div>' +
+      chips +
+      '<div class="cr-panel2__head"><h2>' + esc(type === "all" ? "Orders" : titleCase(type)) + '</h2>' + seg + '</div>' +
+      '<ul class="cr-orders cro-order-list">' + rows + '</ul>' +
+    '</section>';
   }
   function kpi2(label, value, sub) { return '<div class="cr-kpi2"><div class="cr-kpi2__label">' + esc(label) + '</div><div class="cr-kpi2__value">' + esc(value) + '</div><div class="cr-kpi2__sub">' + esc(sub || "") + '</div></div>'; }
 
@@ -3690,55 +3765,88 @@
     var list = aiMessagesFor(id).filter(function (m) { return m.role === "assistant" && m.content; });
     return list.length ? list[list.length - 1] : null;
   }
+  function heroFirstName() {
+    var op = state.status && state.status.operator;
+    if (op && op.display_name) return String(op.display_name).split(/\s+/)[0];
+    var email = (op && op.email) || "";
+    if (/^matthew|^matt/i.test(email)) return "Matthew";
+    if (email && email.indexOf("@") > 0) return titleCase(email.split("@")[0].replace(/[._-]+/g, " ").split(" ")[0]);
+    return (state.org && state.org.name) ? state.org.name : "McCluster";
+  }
   function renderToday() {
     ensureWork(["orders", "bookings", "renewals", "payments"]); loadMusicOrders();
-    var now = new Date();
-    var eyebrow = now.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" });
     var needs = needsYou(), working = workingNow();
     var waiting = state.threads.filter(function (t) { return threadInQueue(t, "inbound"); });
-    var oldest = waiting.map(function (t) { return t.last_inbound_at || t.updated_at; }).sort()[0];
-    var reply = lastAiReply();
-    var ready = coreToolAvailable("ai.chat");
-    var ask = '<section class="cr-ask cr-full" aria-label="Ask McCluster">' +
-      '<div class="cr-ask__row"><input id="crHeroInput" autocomplete="off" placeholder="Ask McCluster anything…" aria-label="Ask McCluster, search, or give it an objective">' +
-      '<button class="cr-btn cr-btn--primary" type="button" data-action="hero-command">' + navIcon("spark", ' width="16" height="16"') + 'Go</button></div>' +
-      '<div class="cr-ask__chips">' +
-        (waiting.length ? '<button class="cr-chip" type="button" data-action="goto-waiting">Open the ' + waiting.length + ' unanswered</button>' : "") +
-        '<button class="cr-chip" type="button" data-nav-route="#sell:orders:all">Orders to fill</button>' +
-        '<button class="cr-chip" type="button" data-action="goto-failed">Show failed work</button>' +
-        '<button class="cr-chip" type="button" data-nav-route="#home:ask">Open the chat</button>' +
-        '<button class="cr-chip" type="button" data-nav-route="#create:publish:schedule">What is scheduled?</button></div>' +
-      '<div class="cr-answer"><span class="cr-dot-ai">' + navIcon("spark", ' width="13" height="13"') + '</span><span>' +
-        (reply ? '<b>McCluster:</b> ' + aiSummaryHtml(reply.content, 260)
-          : '<b>McCluster</b> ' + esc(ready ? "is ready. Ask a question here, or open the chat for the full thread." : "is offline on this deployment; commands still route and queue.")) +
-      '</span></div></section>';
-    var kpis = '<div class="cr-kpis2 cr-full">' +
-      kpi2("Needs you", String(needs.length), needs.length ? "items below" : "all clear") +
-      kpi2("Open orders", String(openOrders().length), "every source") +
-      kpi2("Unanswered", String(waiting.length), oldest ? "oldest " + ago(oldest) : "none waiting") +
-      kpi2("Running now", String(working.length), "jobs and publishing") + '</div>';
+    var openOrd = openOrders();
+    var revCents = orderRevenueCents();
+    var orgName = (state.org && state.org.name) || "McCluster";
+    var roleText = (state.workspace && state.workspace.role ? titleCase(state.workspace.role) : "Workspace") + " · " + (state.health && state.health.ok ? "Active" : "Checking");
+    var activityItems = recentActivity();
+    var activityHtml = (needs.length ? '<ul class="cr-rows">' + needs.slice(0, 3).join("") + '</ul>' : '') +
+      (activityItems.length ? '<div class="cro-activity-list">' + activityItems.slice(0, 4).map(function (a) {
+        var actAttr = a.action ? ' data-action="' + esc(a.action) + '"' + (a.id ? ' data-id="' + esc(a.id) + '"' : '') : ' data-nav-route="#home:activity"';
+        return '<button class="cro-act-row" type="button"' + actAttr + '>' +
+          '<span class="cro-act-ico">' + navIcon(a.kind === "order" ? "bag" : a.kind === "ai" ? "spark" : "chat") + '</span>' +
+          '<span class="cro-act-body"><strong>' + esc(a.title) + '</strong><small>' + esc([a.sub, ago(a.when)].filter(Boolean).join(" · ")) + '</small></span>' +
+        '</button>';
+      }).join("") + '</div>' : '<div class="cro-empty">No recent activity recorded yet.</div>');
+
     var pulse = [
       rowi("system", "order", "API Worker", "api.mccluster.org", state.health && state.health.ok ? "Edge responding" : "Edge health unavailable", pill(state.health && state.health.ok ? "ok" : "bad", state.health && state.health.ok ? "Healthy" : "Check")),
       rowi("system", "order", "Database", "Canonical Supabase", state.status && state.status.database && state.status.database.reachable ? "Reachable" : "Not confirmed", pill(state.status && state.status.database && state.status.database.reachable ? "ok" : "warn", state.status && state.status.database && state.status.database.reachable ? "Healthy" : "Check")),
       rowi("system", "order", "Core", "OVH McCluster Core", "ai_context-v4", pill(state.ai && state.ai.ok ? "ok" : "warn", state.ai && state.ai.ok ? "Healthy" : "Inspect"))
     ].join("");
-    return '<header class="cr-head"><div class="cr-head__titles"><p class="cr-eyebrow">' + esc(eyebrow) + '</p><h1 class="cr-h1">Today</h1></div><div class="cr-head__tools"><button class="cr-btn cr-btn--ghost cr-btn--sm" type="button" data-action="refresh">Refresh</button></div></header>' +
-      sectionTabsOnly() +
-      '<div class="cr-today">' + ask + kpis +
-        '<section class="cr-panel2"><header class="cr-panel2__head"><h2>Needs you</h2><span class="cr-panel2__meta">' + (needs.length ? needs.length + " item" + (needs.length === 1 ? "" : "s") : "clear") + '</span></header>' +
-          (needs.length ? '<ul class="cr-rows">' + needs.join("") + '</ul>' : '<div class="cr-panel2__body">' + pill("ok", "All clear") + '<p class="cr-muted">Nothing instrumented needs you right now.</p></div>') + '</section>' +
-        '<div class="cr-col">' +
-          '<section class="cr-panel2"><header class="cr-panel2__head"><h2>Working now</h2><span class="cr-panel2__meta">' + working.length + ' active</span></header>' +
-            (working.length ? '<ul class="cr-rows">' + working.join("") + '</ul>' : '<div class="cr-panel2__body cr-muted">No queued or running work.</div>') + '</section>' +
-          '<section class="cr-panel2"><header class="cr-panel2__head"><h2>System pulse</h2><span class="cr-panel2__meta">' + (state.health && state.health.ok ? "operational" : "check") + '</span></header><ul class="cr-rows">' + pulse + '</ul></section>' +
+
+    return sectionTabsOnly() +
+      '<section class="cro-screen cro-today">' +
+        '<div class="cro-hero-head">' +
+          '<div><p class="cro-eyebrow">Welcome Back,</p><h1 class="cro-title">' + esc(heroFirstName()) + '</h1><p class="cro-sub">One platform · Modular OS</p></div>' +
+          '<button class="cro-btn cro-btn--ghost" type="button" data-action="refresh">Refresh</button>' +
         '</div>' +
-        '<div class="cr-grid cr-full">' +
-          panel("Recent activity", "last change per surface", '<div class="cr-list">' + recentActivity().map(function (a) {
-            return row(a.title, a.sub, ago(a.when), a.kind, a.action, a.id ? { id: a.id, badge: a.badge } : { badge: a.badge });
-          }).join("") + '</div>', "cr-span-6") +
-          panel("Public record", "canonical search authority", renderPublicRecord(), "cr-span-12") +
+        '<a class="cro-ws-card" href="#system:overview" data-nav-route="#system:overview">' +
+          '<span class="cro-ws-card__left"><span class="cro-ws-badge"><img src="assets/img/m-mark.png" alt=""></span>' +
+          '<span><span class="cro-ws-card__title">' + esc(orgName) + '</span><span class="cro-ws-card__meta">' + esc(roleText) + '</span></span></span>' +
+          '<span aria-hidden="true">›</span>' +
+        '</a>' +
+        '<div class="cro-stats-grid">' +
+          '<a class="cro-stat-card" href="#sell:orders:all" data-nav-route="#sell:orders:all">' +
+            '<span class="cro-stat-card__ico">' + navIcon("bag") + '</span>' +
+            '<span><span class="cro-stat-card__val">' + openOrd.length + '</span><span class="cro-stat-card__label">Orders</span></span>' +
+          '</a>' +
+          '<a class="cro-stat-card" href="#people:inbox:conversations" data-nav-route="#people:inbox:conversations">' +
+            (waiting.length ? '<span class="cro-stat-dot" aria-label="' + waiting.length + ' unanswered"></span>' : '') +
+            '<span class="cro-stat-card__ico">' + navIcon("chat") + '</span>' +
+            '<span><span class="cro-stat-card__val">' + waiting.length + '</span><span class="cro-stat-card__label">Inbox</span></span>' +
+          '</a>' +
+          '<a class="cro-stat-card cro-stat-card--accent" href="#sell:orders:all" data-nav-route="#sell:orders:all">' +
+            '<span class="cro-stat-card__ico">' + navIcon("card") + '</span>' +
+            '<span><span class="cro-stat-card__val">' + esc(moneyOf(revCents, "usd") || "$0") + '</span><span class="cro-stat-card__label">Total Sales</span></span>' +
+          '</a>' +
+          '<a class="cro-stat-card" href="#home:ask" data-nav-route="#home:ask">' +
+            '<span class="cro-stat-card__ico">' + navIcon("system") + '</span>' +
+            '<span><span class="cro-stat-card__val">' + working.length + '</span><span class="cro-stat-card__label">Active Jobs</span></span>' +
+          '</a>' +
         '</div>' +
-      '</div>';
+        '<div class="cro-hero-command">' +
+          '<input id="crHeroInput" autocomplete="off" placeholder="Ask McCluster anything…" aria-label="Ask McCluster, search, or give it an objective">' +
+          '<button class="cro-btn cro-btn--primary" type="button" data-action="hero-command">' + navIcon("spark", ' width="16" height="16"') + 'Go</button>' +
+        '</div>' +
+        '<div class="cro-sec-head"><h2>Quick Actions</h2><a href="#sell:store:marketplace" data-nav-route="#sell:store:marketplace">Marketplace →</a></div>' +
+        '<div class="cro-qa-grid">' +
+          '<a class="cro-qa-btn" href="#create:projects:projects" data-nav-route="#create:projects:projects">' + navIcon("frame") + '<span>Create</span></a>' +
+          '<a class="cro-qa-btn" href="#sell:orders:all" data-nav-route="#sell:orders:all">' + navIcon("bag") + '<span>Orders</span></a>' +
+          '<a class="cro-qa-btn" href="#people:inbox:conversations" data-nav-route="#people:inbox:conversations">' +
+            (waiting.length ? '<span class="cro-qa-badge">' + waiting.length + '</span>' : '') + navIcon("chat") + '<span>Inbox</span></a>' +
+          '<a class="cro-qa-btn cro-qa-btn--ruby" href="#home:ask" data-nav-route="#home:ask">' + navIcon("spark") + '<span>Ask AI</span></a>' +
+        '</div>' +
+        '<div class="cro-sec-head"><h2>Recent Activity</h2><a href="#system:observability" data-nav-route="#system:observability">See All →</a></div>' +
+        activityHtml +
+        '<details class="cro-details"><summary>System Pulse · ' + (state.health && state.health.ok ? "Operational" : "Inspect") + ' (' + working.length + ' running)</summary>' +
+          '<ul class="cr-rows">' + pulse + '</ul>' +
+          (working.length ? '<ul class="cr-rows">' + working.join("") + '</ul>' : '') +
+          '<div style="margin-top:10px">' + renderPublicRecord() + '</div>' +
+        '</details>' +
+      '</section>';
   }
   function sectionTabsOnly() {
     var entry = state.leaf; if (!entry) return "";
@@ -3781,7 +3889,68 @@
   function workChrome() {
     return '<div class="cr-workbar"><input class="cr-workbar__search" id="crWorkSearch" type="search" placeholder="Filter this view…" aria-label="Filter this view"><button class="cr-btn cr-btn--primary" type="button" data-action="new-work">+ New</button></div>' + (window.CR.work ? window.CR.work.renderForm() : "");
   }
+  var ROUTE_OS_MODULE = {
+    "#home:today": "home",
+    "#home:activity": "home",
+    "#home:actions": "ai",
+    "#home:ask": "ai",
+    "#people:inbox:conversations": "inbox",
+    "#people:inbox:desk-bot": "ai-reply",
+    "#people:inbox:ai-reply": "ai-reply",
+    "#people:contacts": "crm",
+    "#people:deals:pipeline": "deals",
+    "#people:clients:clients": "clients",
+    "#people:outreach": "outreach",
+    "#sell:orders:all": "orders",
+    "#sell:orders:booking-records": "bookings",
+    "#sell:payments:payments": "payments",
+    "#sell:payments:renewals": "renewals",
+    "#sell:store:operations": "shop",
+    "#sell:store:direct": "direct-sales",
+    "#sell:music:catalog": "music-catalog",
+    "#sell:music:lyrics": "lyrics-stems",
+    "#sell:music:artists": "artists",
+    "#create:projects:projects": "media-studio",
+    "#create:projects:library": "library",
+    "#create:publish:channels": "social-publish",
+    "#create:publish:instagram": "instagram",
+    "#create:front-page": "site-builder",
+    "#create:clipping": "clipping",
+    "#create:song-test": "song-test",
+    "#create:level-forge": "games",
+    "#insights:overview": "analytics",
+    "#system:modules": "module-controls",
+    "#system:eup": "eup",
+    "#system:uprise:missions": "missions",
+    "#system:uprise:funding": "funding",
+    "#system:build": "code-build",
+    "#system:overview": "system-health"
+  };
+  function osLockedModule(entry) {
+    var os = window.MCC_BAR && window.MCC_BAR.os ? window.MCC_BAR.os() : null;
+    if (!os || !os.active || os.is_admin) return null;
+    var route = (entry && entry.leaf && entry.leaf.route) || "";
+    if (route === "#sell:store:marketplace") return null;
+    var key = ROUTE_OS_MODULE[route];
+    if (!key || !os.byKey || !os.byKey[key]) return null;
+    return os.byKey[key].unlocked ? null : os.byKey[key];
+  }
+  function renderOsLockedGate(mod) {
+    var canBuy = mod.pricing_model === "subscription" || mod.pricing_model === "one_time" || mod.pricing_model === "both";
+    var cta = canBuy
+      ? '<a class="cro-btn cro-btn--primary" href="#sell:store:marketplace" data-nav-route="#sell:store:marketplace">Unlock in Marketplace →</a>'
+      : '<a class="cro-btn cro-btn--primary" href="#sell:store:marketplace" data-nav-route="#sell:store:marketplace">Browse Marketplace</a>';
+    return '<section class="cro-lock-card">' +
+      '<span class="cro-pill cro-pill--accent">Module Locked</span>' +
+      '<h2>' + esc(mod.title) + ' is not unlocked on this account</h2>' +
+      '<p>' + esc(mod.description || "Unlock this mini-app in Marketplace or ask your workspace owner to enable it in Switchboard.") + '</p>' +
+      '<div class="cro-lock-card__actions">' + cta +
+        '<a class="cro-btn cro-btn--ghost" href="#home:today" data-nav-route="#home:today">Back Home</a>' +
+      '</div></section>';
+  }
   function leafBody(entry) {
+    var locked = osLockedModule(entry);
+    if (locked) return renderOsLockedGate(locked);
     var r = entry.leaf.renderer || "";
     if (r === "home.ask") return renderAi();
     if (r === "sell.orders") return renderSellOrders();
@@ -3795,6 +3964,7 @@
   }
   function renderLeaf() {
     var entry = state.leaf || NAVI.resolve(state.route).entry;
+    if (osLockedModule(entry)) return renderOsLockedGate(osLockedModule(entry));
     if (state.surface === "home") return renderToday();
     return sectionHead(entry) + '<div class="cr-leaf" data-cr-leaf="' + esc(entry.leaf.route) + '">' + leafBody(entry) + '</div>';
   }
@@ -3887,6 +4057,14 @@
     /* the page knows its surface: Analytics runs full-bleed on a phone (css/control-analytics.css) */
     document.body.setAttribute("data-cr-surface", state.surface);
     document.body.setAttribute("data-cr-section", section);
+    var curRoute = (state.leaf && state.leaf.leaf && state.leaf.leaf.route) || state.route || "";
+    var heroName = curRoute === "#sell:store:marketplace" ? "marketplace"
+      : curRoute === "#system:modules" ? "modules"
+      : (state.leaf && state.leaf.leaf && state.leaf.leaf.renderer === "home.ask") ? "ai"
+      : (state.leaf && state.leaf.leaf && state.leaf.leaf.renderer === "sell.orders") ? "orders"
+      : (state.surface === "work" && state.workView === "inbox") ? "inbox"
+      : state.surface === "home" ? "home" : "";
+    document.body.setAttribute("data-cr-hero", heroName);
     bindNavLinks(root);
     bindSurfaceControls();
     aiFields.forEach(function (field) { var input = $(field.id); if (input && input.hasAttribute("data-ai-preserve")) input.value = field.value; });
@@ -4997,6 +5175,20 @@
     if (window.CR.songTest) window.CR.songTest.bind($("crSurface"));
     if (window.CR.buildCode) window.CR.buildCode.bind($("crSurface"));
     if (window.CR.frontPage) window.CR.frontPage.bind($("crSurface"));
+    if (state.systemView === "modules" && window.CR.moduleControls) window.CR.moduleControls.bind($("crSurface"));
+    var inboxSearch = $("crInboxSearch");
+    if (inboxSearch) {
+      inboxSearch.addEventListener("input", function () {
+        state.inboxQuery = inboxSearch.value;
+        var pos = inboxSearch.selectionStart;
+        render();
+        var next = $("crInboxSearch");
+        if (next) {
+          next.focus();
+          try { if (pos !== null) next.setSelectionRange(pos, pos); } catch (e) {}
+        }
+      });
+    }
     /* a NAV mount point whose module has registered binds its own view */
     var slotMod = state.leaf && state.leaf.leaf.renderer === "slot" && window.CR[state.leaf.leaf.module];
     if (slotMod && typeof slotMod.bind === "function") slotMod.bind($("crSurface"), { request: request, orgId: state.org && state.org.id });
@@ -5539,13 +5731,31 @@
     document.addEventListener("keydown", function (e) { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openPalette(); } if (e.key === "Escape") { if ($("crPalette").classList.contains("is-open")) closePalette(); else if ($("crMoreSheet") && !$("crMoreSheet").hidden) { closeMore(); if ($("crMore")) $("crMore").focus(); } else closeInspector(); } });
     window.addEventListener("hashchange", function () {
       if (location.hash === state.route) return;
-      var before = state.surface;
-      readHash(); setHash(true);
-      if (before === "ai" && state.surface !== "ai") { stopAiVoiceListening(true); stopAiVoiceSpeech(); closeAiSetup(); }
-      state.selectedProjectId = null; closeInspector(); closeMore(); render();
+      token().then(function (t) {
+        if (!t && String(location.hash || "").toLowerCase().indexOf("#sell:store:marketplace") !== 0) {
+          $("crApp").hidden = true;
+          $("cpGate").hidden = false;
+          return;
+        }
+        if (!t && $("crApp").hidden) {
+          $("cpGate").hidden = true;
+          $("crApp").hidden = false;
+        }
+        var before = state.surface;
+        readHash(); setHash(true);
+        if (before === "ai" && state.surface !== "ai") { stopAiVoiceListening(true); stopAiVoiceSpeech(); closeAiSetup(); }
+        state.selectedProjectId = null; closeInspector(); closeMore(); render();
+      });
     });
   }
-  function tryResume() { token().then(function (t) { if (t && $("crApp").hidden) boot(); }); }
+  function tryResume() {
+    token().then(function (t) {
+      if (t && $("crApp").hidden) { boot(); return; }
+      if (!t && $("crApp").hidden && String(location.hash || "").toLowerCase().indexOf("#sell:store:marketplace") === 0) {
+        $("cpGate").hidden = true; $("crApp").hidden = false; readHash(); setHash(true); render();
+      }
+    });
+  }
   /* The media module renders into the Create canvas and needs the shell's
      request client, panel chrome and render loop. It owns nothing else. */
   if (window.CR.analytics) window.CR.analytics.init({ request: request, supa: supa });
@@ -5570,6 +5780,33 @@
   if (window.CR.songTest) window.CR.songTest.init({ supa: supa, render: render });
   if (window.CR.buildCode) window.CR.buildCode.init({ request: request, render: render, orgId: function () { return state.org && state.org.id; } });
   if (window.CR.frontPage) window.CR.frontPage.init({ request: request, render: render });
+  if (window.CR.marketplace) window.CR.marketplace.init({
+    request: request,
+    render: render,
+    apiBase: API,
+    token: token,
+    openGate: function () {
+      var app = $("crApp"), gate = $("cpGate");
+      if (app) app.hidden = true;
+      if (gate) gate.hidden = false;
+    }
+  });
+  if (window.CR.moduleControls) window.CR.moduleControls.init({ request: request, render: render });
+  if ((window.CR.lyricsReview || window.CR.stemsPanel) && !window.CR.lyrics) {
+    window.CR.lyrics = {
+      render: function () {
+        return (window.CR.stemsPanel ? window.CR.stemsPanel.render() : "") +
+          (window.CR.lyricsReview ? window.CR.lyricsReview.render() : "");
+      },
+      bind: function (root) {
+        if (window.CR.stemsPanel) window.CR.stemsPanel.bind(root);
+        if (window.CR.lyricsReview) window.CR.lyricsReview.bind(root);
+      }
+    };
+  }
+  window.addEventListener("mcc:os-modules", function () {
+    if ($("crApp") && !$("crApp").hidden) render();
+  });
 
   window.CR.media.init({
     request: request,

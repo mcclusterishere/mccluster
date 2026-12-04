@@ -15,8 +15,10 @@ body[data-site-navigation]:not([data-native-profile]) .mn__top{padding-right:116
 body[data-site-navigation] #mnGuestSignIn{display:none}
 body[data-site-navigation] .sound-dock{right:calc(max(12px,env(safe-area-inset-right)) + 116px)}
 body[data-site-navigation] #mccAuthChip:focus-visible{outline:2px solid #fff;outline-offset:3px}
-body[data-admin-navigation] .appbar [data-appnav="admin-home"]{border:0;cursor:pointer;background:transparent;font:inherit}
-body[data-admin-navigation] .appbar [aria-expanded="true"]{background:#30252a;color:#fff}
+body[data-admin-navigation] .appbar [data-appnav="admin-home"],
+body[data-os-dock] .appbar--os #mccControlToggle{border:0;cursor:pointer;background:transparent;font:inherit;color:inherit}
+body[data-admin-navigation] .appbar [aria-expanded="true"],
+body[data-os-dock] .appbar--os [aria-expanded="true"]{background:radial-gradient(80% 90% at 50% 85%,rgba(229,46,61,.28),transparent 72%);color:#fff}
 .mcc-destinations,.mcc-profile-menu{box-sizing:border-box;color:#f3f1f5;background:#121215;border:1px solid #3b353f;box-shadow:0 16px 64px #0009;font:400 14px/1.4 system-ui,sans-serif}
 .mcc-destinations{
   position:fixed;inset:auto 12px calc(var(--appbar-h,76px) + 20px + env(safe-area-inset-bottom));
@@ -140,16 +142,110 @@ body[data-admin-navigation] .appbar--admin::-webkit-scrollbar{display:none}
 body[data-admin-navigation] .appbar--admin .appbar__tab{flex:0 0 clamp(44px,calc((100vw - 20px)/7),80px);scroll-snap-align:start;min-height:52px}
 body[data-admin-navigation] .appbar--admin .appbar__tab > span:not(.appbar__sr){font-size:11px;line-height:1.2;white-space:nowrap}
 .mcc-dock-hints{position:fixed;bottom:calc(var(--appbar-h,4.6rem) + 18px + env(safe-area-inset-bottom));left:max(4px,env(safe-area-inset-left));right:max(4px,env(safe-area-inset-right));margin-inline:auto;width:auto;max-width:calc(60rem + 88px);display:flex;justify-content:space-between;pointer-events:none;z-index:1000}
-.mcc-dock-hints button{pointer-events:auto;width:44px;min-height:44px;flex:none;border:1px solid #51434b;border-radius:50%;background:#1b171ee8;color:#fff;font:24px/1 system-ui;cursor:pointer;animation:mcc-dock-cue .4s ease-out 2 alternate}
+.mcc-dock-hints button{pointer-events:auto;width:44px;min-height:44px;flex:none;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:rgba(16,15,20,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:rgba(255,255,255,.85);font:22px/1 system-ui;cursor:pointer;opacity:.82;animation:mcc-dock-cue .4s ease-out 2 alternate}
 .mcc-dock-hints button:last-child{margin-left:auto}
 .mcc-dock-hints[hidden],.mcc-dock-hints button[hidden]{display:none!important}
 /* Seven primary tabs already fit on phones. On cinematic/world/game pages,
    these extra overflow arrows compete with independent bottom-corner controls.
    Keep native dock swipe and keyboard navigation, but show the click-arrows only
    inside Control where the destination bar owns that interaction area. */
-body[data-admin-navigation]:not(.cr) .mcc-dock-hints{display:none!important}
+body[data-admin-navigation]:not(.cr) .mcc-dock-hints,
+body[data-os-dock]:not(.cr) .mcc-dock-hints{display:none!important}
 /* Globe control tray and Halo sheets must receive taps; the seven primary owner tabs remain visible without arrows here. */
 html.globe-editorial .mcc-dock-hints{display:none!important}
 .mcc-dock-hints button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @keyframes mcc-dock-cue{from{opacity:.6}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.mcc-dock-hints button{animation:none}}
+
+/* =========================================================================
+   McCluster OS — Multi-Spot Beveled Obsidian Dock (.appbar--os)
+   Phone-first (~5 crisp spots at 390px, horizontal glide across all unlocked).
+   ========================================================================= */
+body[data-os-dock="ready"] .appbar--os{
+  width:calc(100vw - 12px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  max-width:68rem;
+  display:flex;
+  align-items:center;
+  justify-content:safe center;
+  gap:2px;
+  padding:6px 8px;
+  border-radius:26px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  scrollbar-width:none;
+  scroll-snap-type:x proximity;
+  scroll-padding-inline:8px;
+  touch-action:pan-x pan-y pinch-zoom;
+  background:linear-gradient(180deg,rgba(26,24,30,.95),rgba(11,10,14,.97));
+  backdrop-filter:blur(22px) saturate(1.2);
+  -webkit-backdrop-filter:blur(22px) saturate(1.2);
+  box-shadow:0 22px 54px -10px rgba(0,0,0,.92),inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(255,255,255,.04),0 0 0 1px rgba(255,255,255,.08);
+}
+body[data-os-dock="ready"] .appbar--os::-webkit-scrollbar{display:none}
+body[data-os-dock="ready"] .appbar--os .appbar__tab{
+  position:relative;
+  flex:0 0 clamp(58px,calc((100vw - 32px)/5),78px);
+  scroll-snap-align:center;
+  min-width:44px;
+  min-height:56px;
+  height:56px;
+  border-radius:16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  color:rgba(244,240,246,.68);
+  text-decoration:none;
+  transition:color .18s ease,transform .16s ease,background .18s ease;
+}
+body[data-os-dock="ready"] .appbar--os .appbar__tab svg{width:21px;height:21px;flex:none}
+body[data-os-dock="ready"] .appbar--os .appbar__tab .appbar__m{width:2.2rem;height:2.2rem}
+body[data-os-dock="ready"] .appbar--os .appbar__tab > span:not(.appbar__sr){
+  position:static;
+  width:auto;
+  height:auto;
+  clip:auto;
+  clip-path:none;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  max-width:96%;
+  font:500 11px/1.15 system-ui,-apple-system,sans-serif;
+  letter-spacing:-.01em;
+  text-transform:none;
+}
+body[data-os-dock="ready"] .appbar--os .appbar__tab:hover{color:#fff}
+body[data-os-dock="ready"] .appbar--os .appbar__tab.is-here,
+body[data-os-dock="ready"] .appbar--os .appbar__tab[aria-current="page"]{
+  color:#ff3d4f;
+  background:radial-gradient(78% 92% at 50% 88%,rgba(229,46,61,.36),transparent 72%);
+}
+body[data-os-dock="ready"] .appbar--os .appbar__tab.is-here > span:not(.appbar__sr),
+body[data-os-dock="ready"] .appbar--os .appbar__tab[aria-current="page"] > span:not(.appbar__sr){
+  color:#ff6574;
+  font-weight:600;
+}
+body[data-os-dock="ready"] .appbar--os .appbar__tab.is-here::after,
+body[data-os-dock="ready"] .appbar--os .appbar__tab[aria-current="page"]::after{
+  content:"";
+  position:absolute;
+  left:26%;
+  right:26%;
+  bottom:1px;
+  height:3px;
+  border-radius:999px;
+  background:#ff2e42;
+  box-shadow:0 0 12px rgba(255,46,66,.9);
+}
+@media(min-width:760px){
+  body[data-os-dock="ready"] .appbar--os{
+    width:fit-content;
+    min-width:min(36rem,calc(100vw - 48px));
+    max-width:min(68rem,calc(100vw - 48px));
+    padding:7px 12px;
+    gap:4px;
+  }
+  body[data-os-dock="ready"] .appbar--os .appbar__tab{flex:0 0 74px}
+}

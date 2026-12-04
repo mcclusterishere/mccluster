@@ -954,3 +954,11 @@ the entire reset ledger before testing and does not replace baseline tables, fun
 triggers or grants. Require it and the existing owner-device/workspace/yield CI lanes green
 on the final head before approval of any file. Safe before/after evidence and exact SQL hashes:
 `docs/control-plane/evidence/owner-workspace-migration-proof-2026-11-24.md`.
+
+## 27. McCluster OS mini-app registry & admin switchboard
+
+| File (+ rollback) | Creates | Callers | Proof before apply |
+|---|---|---|---|
+| `os_modules_v1.sql` (+ `os_modules_v1.rollback.sql`) | `public.os_modules`, `public.os_user_modules`, `public.os_module_events`, `public.os_user_has_module()`, `public.os_resolve_user_modules()` | `workers/mccluster/src/os/modules.js` | `scripts/os-modules-sql-check.mjs` + `workers/mccluster/test/os-modules.test.mjs` |
+
+Additive tables and `service_role`-gated resolution functions depending on `auth.users(id)` only. Not yet applied to production; requires explicit owner approval before promotion.

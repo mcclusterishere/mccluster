@@ -695,6 +695,66 @@
      and lives under Home instead (the Control Room's account menu links the Desk: mnet.html?view=feed&desk). The
      "mcc:appbar-admin" event fires whenever this changes. */
   var ADMIN_KEY = "mcc_appbar_admin", ADMIN_TTL = 60000, ADMIN_ON = false, BASE_BAR = null;
+  var OS_STATE = { active: false, loaded: false, contract: null, is_admin: false, signed_in: false, pending_sql: false, modules: [], unlocked: [], byKey: {} };
+  var osEpoch = 0, osFlight = null, osActiveKey = null;
+  function normalizeOsModules(data) {
+    if (!data || data.contract !== "mccluster-os-modules/v1" || !Array.isArray(data.modules)) {
+      return { active: false, loaded: false, contract: null, is_admin: false, signed_in: false, pending_sql: false, modules: [], unlocked: [], byKey: {} };
+    }
+    var list = data.modules.slice().sort(function (a, b) {
+      return (Number(a.sort_order) || 9999) - (Number(b.sort_order) || 9999);
+    });
+    var byKey = {}, unlocked = [];
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if (!m || !m.module_key) continue;
+      byKey[m.module_key] = m;
+      if (m.unlocked) unlocked.push(m);
+    }
+    return {
+      active: true,
+      loaded: true,
+      contract: data.contract,
+      is_admin: !!data.is_admin,
+      signed_in: !!data.signed_in,
+      pending_sql: !!data.pending_sql,
+      modules: list,
+      unlocked: unlocked,
+      byKey: byKey
+    };
+  }
+  function applyOsState(nextState) {
+    OS_STATE = nextState;
+    window.MCC_OS_STATE = OS_STATE;
+    try { window.dispatchEvent(new CustomEvent("mcc:os-modules", { detail: OS_STATE })); } catch (e) {}
+  }
+  function fetchOsModules(force) {
+    var session = readAuthSession();
+    var token = session && session.access_token ? String(session.access_token) : "";
+    var cacheKey = token || "guest";
+    if (!force && osFlight && osFlight.key === cacheKey && osFlight.epoch === osEpoch) return osFlight.promise;
+    if (!force && osActiveKey === cacheKey && OS_STATE.loaded) return Promise.resolve(OS_STATE);
+    var attempt = ++osEpoch;
+    var controller = new AbortController(), timeout = setTimeout(function () { controller.abort(); }, 6000);
+    var headers = token ? { authorization: "Bearer " + token } : {};
+    var flight = { key: cacheKey, epoch: attempt, promise: null };
+    osFlight = flight;
+    flight.promise = fetch(API_ORIGIN + "/v1/os/modules", { headers: headers, cache: "no-store", signal: controller.signal })
+      .then(function (r) { return r.ok ? r.json().catch(function () { return null; }) : null; })
+      .then(function (data) {
+        if (attempt !== osEpoch) return OS_STATE;
+        osActiveKey = cacheKey;
+        var normalized = normalizeOsModules(data);
+        applyOsState(normalized);
+        return OS_STATE;
+      })
+      .catch(function () { return OS_STATE; })
+      .finally(function () {
+        clearTimeout(timeout);
+        if (osFlight === flight) osFlight = null;
+      });
+    return flight.promise;
+  }
   var navPermissionReady = false, navPresentationReady = false;
   function revealNavigation() {
     if (navPermissionReady && navPresentationReady) window.MCC_SHELL?.navigationReady();
@@ -760,7 +820,8 @@
   function checkAdmin(force) {
     var session = readAuthSession();
     var token = session && session.access_token, sub = token ? jwtPayload(token).sub : null;
-    if (!AUTH_STATE.signed_in || !token || !sub) { ++adminEpoch; adminSession = null; adminFlight = null; try { sessionStorage.removeItem(ADMIN_KEY); } catch (e) {} paintAdmin(false); return Promise.resolve(false); }
+    if (!AUTH_STATE.signed_in || !token || !sub) { ++adminEpoch; adminSession = null; adminFlight = null; try { sessionStorage.removeItem(ADMIN_KEY); } catch (e) {} paintAdmin(false); fetchOsModules(force); return Promise.resolve(false); }
+    fetchOsModules(force);
     // Independent owner panels may verify together. Share only an in-flight
     // check for this exact session and epoch; never reuse a completed grant.
     if (adminFlight && adminFlight.token === token && adminFlight.epoch === adminEpoch) return adminFlight.promise;
@@ -865,6 +926,7 @@
       lastVerifiedSubject=""; storePerspective(null);
       paintAuthState(false, null, true);
       paintAdmin(false);
+      fetchOsModules(false);
       return Promise.resolve(AUTH_STATE);
     }
     var payload = jwtPayload(session.access_token);
@@ -903,6 +965,7 @@
       storePerspective(null);
       paintAuthState(false, null, true);
       paintAdmin(false);
+      fetchOsModules(false);
       return AUTH_STATE;
     });
     function landed() { if (authFlight === flight) authFlight = null; }
@@ -1616,6 +1679,7 @@
     clearTimeout(lpTimer);
     lpTimer = setTimeout(function () {
       lpFired = true;
+      if (a.hasAttribute("data-os-module")) return;
       var key = a.getAttribute("data-appnav");
       var slot = a.getAttribute("data-dock");
       if (key && WINGS[key]) { if (wingOn === key) revert(); else morph(key); }
@@ -1656,7 +1720,7 @@
 
        A held press never reaches this line (the lpFired gate above swallows
        it), so hold-to-open-the-music-wing is untouched. */
-    var dest = w ? w.home : (slot || a.getAttribute("href"));
+    var dest = a.hasAttribute("data-os-module") ? a.getAttribute("href") : (w ? w.home : (slot || a.getAttribute("href")));
     if (key === "profile") dest = AUTH_STATE.signed_in ? worldAt("?view=profile") : sessionRoom("account.html");
 
     /* This column used to open the desk widget in place instead of sailing
@@ -1691,6 +1755,10 @@
     ownPerspective: function(){return SELF_PROFILE;},
     admin: function () { return ADMIN_ON; },
     verifyAdmin: function () { return checkAdmin(true); },
+    os: function () { return OS_STATE; },
+    refreshOs: function () { return fetchOsModules(true); },
+    osUnlocked: function (key) { return !!(OS_STATE.byKey && OS_STATE.byKey[key] && OS_STATE.byKey[key].unlocked); },
+    apiOrigin: API_ORIGIN,
     /* house: the installed dock's house (Listen's base: Matthew's host until P3 there, the P1 amendment); page: where the
        table serves any other page, for js/site-navigation.js's Control and product doors (review V2-1) */
     navigation: Object.freeze({root: ROOT, house: pageBase("listen.html"), page: pageHref, world: worldAt("?view=feed"), go: function (href) { sail(href, 0); },

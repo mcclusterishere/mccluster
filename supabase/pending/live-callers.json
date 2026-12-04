@@ -834,6 +834,41 @@
         "workers/mccluster/src/world-environment.js"
       ]
     },
+    "os_module_events": {
+      "kind": "table",
+      "pending": "os_modules_v1.sql",
+      "callers": [
+        "workers/mccluster/src/os/modules.js"
+      ]
+    },
+    "os_modules": {
+      "kind": "table",
+      "pending": "os_modules_v1.sql",
+      "callers": [
+        "workers/mccluster/src/os/modules.js"
+      ]
+    },
+    "os_resolve_user_modules": {
+      "kind": "function",
+      "pending": "os_modules_v1.sql",
+      "callers": [
+        "workers/mccluster/src/os/modules.js"
+      ]
+    },
+    "os_user_has_module": {
+      "kind": "function",
+      "pending": "os_modules_v1.sql",
+      "callers": [
+        "workers/mccluster/src/os/modules.js"
+      ]
+    },
+    "os_user_modules": {
+      "kind": "table",
+      "pending": "os_modules_v1.sql",
+      "callers": [
+        "workers/mccluster/src/os/modules.js"
+      ]
+    },
     "world_environment_team": {
       "kind": "function",
       "pending": "20261107120000_world_environment_v1.sql",

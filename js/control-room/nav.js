@@ -148,7 +148,8 @@
          doors) and a mount point: js/control-room/eup.js registers
          window.CR.eup; its five sections are local tabs, never six NAV tabs.
          The old-style "#products:eup" hash lands here too. */
-      v("eup", "E=Up", "slot", ["#products:eup", "Products · E=Up", "E=Up", "e up", "equity uprise admin", "environmental justice league", "civic league", "companies & finance", "sources & review", "offices", "legislation", "elections"], { module: "eup" })
+      v("eup", "E=Up", "slot", ["#products:eup", "Products · E=Up", "E=Up", "e up", "equity uprise admin", "environmental justice league", "civic league", "companies & finance", "sources & review", "offices", "legislation", "elections"], { module: "eup" }),
+      v("modules", "Switchboard", "system.modules", ["#system:modules", "switchboard", "modules", "mini-apps", "toggles", "os"])
     ] }
   ];
 

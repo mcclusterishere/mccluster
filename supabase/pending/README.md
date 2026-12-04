@@ -698,3 +698,5 @@ cancel behaviour (queued, running, done, other org), anon/authenticated refused,
 rollback, re-apply twice. Not applied in production; it needs the owner's
 approval. Until it is applied the `core.production.*` tools answer 503
 `PRODUCTION_NOT_APPLIED`.
+
+Pending (2026-12-04): `os_modules_v1.sql` (+ `os_modules_v1.rollback.sql`) adds the McCluster OS modular app catalog (`os_modules`, 36 seeded mini-apps with `free` / `subscription` / `one_time` / `both` / `admin_only` pricing modes), per-user entitlements & admin toggle overrides (`os_user_modules`), idempotent billing/admin events (`os_module_events`), and `os_resolve_user_modules` / `os_user_has_module`. Callers: `workers/mccluster/src/os/modules.js` (`/v1/os/modules`, `/v1/os/checkout`, `/v1/os/webhook`, `/v1/os/admin/*`). Until promoted, `GET /v1/os/modules` degrades cleanly (`pending_sql: true`) and writes return 503 `OS_MODULES_SQL_PENDING`. Proof: `scripts/os-modules-sql-check.mjs` + `workers/mccluster/test/os-modules.test.mjs`.
