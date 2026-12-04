@@ -2227,13 +2227,8 @@
           : '<div class="cr-board__empty cro-empty">Conversations could not be read.</div>');
 
     return banners + '<section class="cro-screen cro-inbox-screen">' +
-      '<div class="cro-hero-head">' +
-        '<div><h1 class="cro-title">Inbox</h1><p class="cro-sub">Your conversations</p></div>' +
-        '<div class="cro-head-tools"><a class="cro-btn cro-btn--ghost cro-btn--icon" href="#people:inbox:ai-reply" data-nav-route="#people:inbox:ai-reply" aria-label="Desk Bot settings">⚙</a></div>' +
-      '</div>' +
       '<div class="cro-search-compose">' +
-        '<input id="crInboxSearch" class="cro-input" type="search" value="' + esc(state.inboxQuery || "") + '" placeholder="Search messages…" aria-label="Search conversations">' +
-        '<a class="cro-btn cro-btn--ruby-icon cro-btn--icon" href="#people:inbox:ai-reply" data-nav-route="#people:inbox:ai-reply" aria-label="Desk Bot rules">✎</a>' +
+        '<input id="crInboxSearch" class="cro-input" type="search" value="' + esc(state.inboxQuery || "") + '" placeholder="Search messages, channels, or threads…" aria-label="Search conversations">' +
       '</div>' +
       '<div class="cr-inbox">' +
         '<div class="cr-inbox__list"><div class="cr-filterchips cr-filterchips--inbox cro-pill-tabs">' +
@@ -3528,6 +3523,47 @@
     "#system:eup": "Environmental Justice League, civic governance, and sources"
   };
 
+  var MESSAGING_SUBTITLES = {
+    "#people:inbox:conversations": "Unified messaging: live replies, Desk Bot, Outreach, and Client work",
+    "#people:inbox:ai-reply": "Desk Bot rules, knowledge base, channel limits, and refusals",
+    "#people:outreach": "Email campaigns, outreach templates, sequences, and unsubscribes",
+    "#people:clients:clients": "Booked client threads, site change requests, and approvals",
+    "#people:clients:relationships": "Partners, sponsors, clients, and linked company records",
+    "#people:clients:projects": "Active client service projects, milestones, and status",
+    "#people:clients:deliverables": "Submitted client files, reviews, and handoff approvals"
+  };
+
+  function renderMessagingHubHead(entry, right, counts) {
+    var s = entry.section, it = entry.item;
+    var route = (entry.leaf && entry.leaf.route) || state.route || "#people:inbox:conversations";
+    var isMsgItem = s && s.id === "people" && (it.id === "inbox" || it.id === "outreach" || it.id === "clients");
+    if (!isMsgItem) return null;
+    var activeTab = it.id === "outreach" ? "outreach" : (it.id === "clients" ? "clients" : ((entry.view && entry.view.id === "ai-reply") ? "ai-reply" : "inbox"));
+    var unread = Number(counts && counts.inbox) || 0;
+    var mainTabs = [
+      ["inbox", "Inbox", "#people:inbox:conversations", unread],
+      ["ai-reply", "Desk Bot", "#people:inbox:ai-reply", 0],
+      ["outreach", "Outreach", "#people:outreach", 0],
+      ["clients", "Clients", "#people:clients:clients", 0]
+    ];
+    var tabsHtml = '<nav class="cro-pill-tabs" aria-label="Messaging views">' + mainTabs.map(function (t) {
+      var on = activeTab === t[0];
+      var badge = t[3] > 0 ? ' <span class="cro-tab-badge">' + esc(t[3]) + '</span>' : "";
+      return '<a class="cro-pill-tab' + (on ? " is-on" : "") + '" href="' + esc(t[2]) + '" data-nav-route="' + esc(t[2]) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(t[1]) + badge + '</a>';
+    }).join("") + '</nav>';
+    var clientSubs = it.id === "clients" && it.views && it.views.length > 1
+      ? '<nav class="cro-pill-tabs cro-pill-tabs--sub" aria-label="Client views">' + it.views.map(function (vw) {
+          var on = entry.view && vw.id === entry.view.id;
+          return '<a class="cro-pill-tab' + (on ? " is-on" : "") + '" href="' + esc(vw.route) + '" data-nav-route="' + esc(vw.route) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(vw.label) + '</a>';
+        }).join("") + '</nav>'
+      : "";
+    var sub = MESSAGING_SUBTITLES[route] || OS_SUBTITLES[route] || "Your conversations, bots, outreach, and client work";
+    return '<div class="cro-hero-head">' +
+      '<div><h1 class="cro-title">Inbox</h1><p class="cro-sub">' + esc(sub) + '</p></div>' +
+      '<div class="cro-head-tools">' + (right || "") + '<button class="cro-btn cro-btn--ghost" type="button" data-action="refresh">Refresh</button></div>' +
+    '</div>' + tabsHtml + clientSubs;
+  }
+
   function sectionHead(entry, right) {
     var s = entry.section, it = entry.item;
     var route = (entry.leaf && entry.leaf.route) || state.route || "";
@@ -3542,12 +3578,13 @@
     var counts = { inbox: state.threads.filter(function (t) { return threadInQueue(t, "inbound"); }).length, orders: openOrders().length };
     if (isOsLive()) {
       var customHero = route === "#sell:store:marketplace" || route === "#system:modules" ||
-        entry.leaf.renderer === "home.ask" || entry.leaf.renderer === "sell.orders" ||
-        (s.id === "people" && entry.leaf.renderer === "work.inbox");
+        entry.leaf.renderer === "home.ask" || entry.leaf.renderer === "sell.orders";
       var compatInboxCats = s.id === "people"
         ? '<div class="cr-inbox-categories" aria-hidden="true" hidden><div class="cr-inbox-category"></div><div class="cr-inbox-category"></div><div class="cr-inbox-category"></div></div>'
         : "";
       if (customHero) return compatInboxCats;
+      var msgHead = renderMessagingHubHead(entry, right, counts);
+      if (msgHead) return compatInboxCats + msgHead;
       var osSub = OS_SUBTITLES[route] || s.blurb || "";
       var subViews = (it.views && it.views.length > 1 && it.id !== "orders")
         ? '<nav class="cro-pill-tabs" aria-label="' + esc(it.label) + ' views">' + it.views.map(function (vw) {
@@ -3979,10 +4016,16 @@
     "#people:inbox:desk-bot": "ai-reply",
     "#people:inbox:ai-reply": "ai-reply",
     "#people:contacts": "crm",
+    "#people:companies": "crm",
     "#people:deals:pipeline": "deals",
+    "#people:deals:tasks": "deals",
     "#people:clients:clients": "clients",
+    "#people:clients:relationships": "clients",
+    "#people:clients:projects": "clients",
+    "#people:clients:deliverables": "clients",
     "#people:outreach": "outreach",
     "#sell:orders:all": "orders",
+    "#sell:orders:order-records": "orders",
     "#sell:orders:booking-records": "bookings",
     "#sell:payments:payments": "payments",
     "#sell:payments:renewals": "renewals",
@@ -3995,6 +4038,7 @@
     "#create:projects:library": "library",
     "#create:publish:channels": "social-publish",
     "#create:publish:instagram": "instagram",
+    "#create:publish:schedule": "social-publish",
     "#create:front-page": "site-builder",
     "#create:clipping": "clipping",
     "#create:song-test": "song-test",
@@ -4007,6 +4051,14 @@
     "#system:build": "code-build",
     "#system:overview": "system-health"
   };
+  var OS_PARENT_MODULE = {
+    "ai-reply": "inbox",
+    "outreach": "inbox",
+    "clients": "inbox",
+    "bookings": "orders",
+    "renewals": "payments",
+    "library": "media-studio"
+  };
   function osLockedModule(entry) {
     var os = window.MCC_BAR && window.MCC_BAR.os ? window.MCC_BAR.os() : null;
     if (!os || !os.active || os.is_admin) return null;
@@ -4014,7 +4066,12 @@
     if (route === "#sell:store:marketplace") return null;
     var key = ROUTE_OS_MODULE[route];
     if (!key || !os.byKey || !os.byKey[key]) return null;
-    return os.byKey[key].unlocked ? null : os.byKey[key];
+    var mod = os.byKey[key];
+    if (mod.unlocked) return null;
+    if (mod.entitlement_source === "admin_override") return mod;
+    var parentKey = OS_PARENT_MODULE[key];
+    if (parentKey && os.byKey[parentKey] && os.byKey[parentKey].unlocked) return null;
+    return mod;
   }
   function renderOsLockedGate(mod) {
     var canBuy = mod.pricing_model === "subscription" || mod.pricing_model === "one_time" || mod.pricing_model === "both";

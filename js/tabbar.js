@@ -125,6 +125,15 @@
     return onWorldHost() ? location.origin + S.world.root : S.platform.world_url;
   }
   function worldAt(query) { return worldBase() + (query || ""); }
+  /* In an interactive browser preview on a non-site host (e.g. 127.0.0.1 staging),
+     keep Globe / World links inside this preview server rather than escaping to live mccluster.org. */
+  function previewWorldAt(query) {
+    if (typeof document !== "undefined") {
+      var S = window.MCC_SITE;
+      if (!S || !S.hostRole(location.hostname)) return ROOT + "mnet.html" + (query || "");
+    }
+    return worldAt(query);
+  }
   /* the house's root with the World's query is the World: on to mnet.html on this origin, query and fragment (an old
      link's carried sign-in) intact (once his host is routed, P3, the Worker answers it with a 301 to the platform) */
   if (!onWorldHost() && /(?:^\?|&)view=/.test(location.search)) {
@@ -255,7 +264,7 @@
   worldTab.setAttribute("aria-label", "Open the World globe");
   var worldLabel = worldTab.querySelector("span:last-child");
   if (worldLabel) worldLabel.textContent = "Globe";
-  worldTab.href = worldAt("?view=feed");
+  worldTab.href = previewWorldAt("?view=feed");
 
   /* the page tail clears the bar; the padding rule existed in the
      stylesheet for months while nothing ever applied the class */
@@ -316,7 +325,7 @@
      The map is not a room, so it never takes a path. */
   function resolveRoom(wing, path) {
     if (path === MAP) return MAP;
-    if (path.indexOf("mnet.html") === 0) return worldAt(path.slice("mnet.html".length));
+    if (path.indexOf("mnet.html") === 0) return previewWorldAt(path.slice("mnet.html".length));
     return wing === "world" ? sessionRoom(path) : pageOrHere(path);
   }
   /* a page of the site, seen from that very page: the tab is this page (a tap goes back to the top, and on Listen it is
@@ -625,8 +634,8 @@
     AUTH_STATE = { signed_in: !!signedIn, verified: !!verified, user: user || null };
     /* one World, signed in or not: the same screen, read-only for guests */
     var worldDoor = dock.querySelector('[data-appnav="world"]');
-    if (worldDoor) worldDoor.href = worldAt("?view=feed");
-    WINGS.world.home = worldAt("?view=feed");
+    if (worldDoor) worldDoor.href = previewWorldAt("?view=feed");
+    WINGS.world.home = previewWorldAt("?view=feed");
     var body = document.body;
     body.classList.toggle("mcc-auth-in", !!signedIn);
     body.classList.toggle("mcc-auth-out", !signedIn);
@@ -647,7 +656,7 @@
       var label = tab.querySelector("span:last-child");
       var svg = tab.querySelector(":scope > svg");
       var av = tab.querySelector(".appbar__auth-avatar");
-      tab.href = signedIn ? worldAt("?view=profile") : sessionRoom("account.html");
+      tab.href = signedIn ? previewWorldAt("?view=profile") : sessionRoom("account.html");
       tab.setAttribute("aria-label", signedIn ? "Open your member workspace" : "Sign in or create an account");
       tab.classList.toggle("is-authenticated", !!signedIn);
       if (label) label.textContent = signedIn ? "Me" : "Sign in";
@@ -673,7 +682,7 @@
       chipNav.appendChild(chip);
       document.body.appendChild(chipNav);
     }
-    chip.href = signedIn ? worldAt("?view=profile") : sessionRoom("account.html");
+    chip.href = signedIn ? previewWorldAt("?view=profile") : sessionRoom("account.html");
     chip.querySelector(".mcc-auth-chip__text").textContent = signedIn ? "Profile" : "Sign in";
     chip.setAttribute("aria-label", signedIn ? "Profile and account: " + name : "Sign in or create an account");
     window.MCC_AUTH_STATE = AUTH_STATE;
@@ -695,8 +704,27 @@
      and lives under Home instead (the Control Room's account menu links the Desk: mnet.html?view=feed&desk). The
      "mcc:appbar-admin" event fires whenever this changes. */
   var ADMIN_KEY = "mcc_appbar_admin", ADMIN_TTL = 60000, ADMIN_ON = false, BASE_BAR = null;
+  var OS_CACHE_PREFIX = "mcc_os_modules_v1|";
   var OS_STATE = { active: false, loaded: false, contract: null, is_admin: false, signed_in: false, pending_sql: false, modules: [], unlocked: [], byKey: {} };
   var osEpoch = 0, osFlight = null, osActiveKey = null;
+  function osCacheStorageKey() {
+    var session = readAuthSession();
+    var token = session && session.access_token ? String(session.access_token) : "";
+    var sub = token ? String(jwtPayload(token).sub || "member") : "guest";
+    return OS_CACHE_PREFIX + API_ORIGIN + "|" + sub;
+  }
+  function hydrateOsCache() {
+    try {
+      var raw = sessionStorage.getItem(osCacheStorageKey());
+      if (!raw) return false;
+      var parsed = normalizeOsModules(JSON.parse(raw));
+      if (!parsed.active) return false;
+      parsed.loaded = false;
+      OS_STATE = parsed;
+      window.MCC_OS_STATE = OS_STATE;
+      return true;
+    } catch (e) { return false; }
+  }
   function normalizeOsModules(data) {
     if (!data || data.contract !== "mccluster-os-modules/v1" || !Array.isArray(data.modules)) {
       return { active: false, loaded: false, contract: null, is_admin: false, signed_in: false, pending_sql: false, modules: [], unlocked: [], byKey: {} };
@@ -723,9 +751,12 @@
       byKey: byKey
     };
   }
-  function applyOsState(nextState) {
+  function applyOsState(nextState, rawPayload) {
     OS_STATE = nextState;
     window.MCC_OS_STATE = OS_STATE;
+    if (nextState && nextState.active && rawPayload) {
+      try { sessionStorage.setItem(osCacheStorageKey(), JSON.stringify(rawPayload)); } catch (e) {}
+    }
     try { window.dispatchEvent(new CustomEvent("mcc:os-modules", { detail: OS_STATE })); } catch (e) {}
   }
   function fetchOsModules(force) {
@@ -745,7 +776,7 @@
         if (attempt !== osEpoch) return OS_STATE;
         osActiveKey = cacheKey;
         var normalized = normalizeOsModules(data);
-        applyOsState(normalized);
+        applyOsState(normalized, data);
         return OS_STATE;
       })
       .catch(function () { return OS_STATE; })
@@ -755,6 +786,7 @@
       });
     return flight.promise;
   }
+  hydrateOsCache();
   var navPermissionReady = false, navPresentationReady = false;
   function revealNavigation() {
     if (navPermissionReady && navPresentationReady) window.MCC_SHELL?.navigationReady();
@@ -801,7 +833,11 @@
     if (!on) revealNavigation();
     if (on === ADMIN_ON) { markAdminHere(); return; }
     if (wingOn) revert();
-    if (on) { BASE_BAR = barMarkup(); barMarkup(adminBar()); }
+    if (on) {
+      BASE_BAR = barMarkup(); barMarkup(adminBar());
+      var adminWorld = dock.querySelector('[data-appnav="world"]');
+      if (adminWorld) adminWorld.href = previewWorldAt("?view=feed");
+    }
     else if (BASE_BAR !== null) { barMarkup(BASE_BAR); BASE_BAR = null; }
     ADMIN_ON = on;
     dock.classList.toggle("appbar--admin", on);
@@ -1721,7 +1757,7 @@
        A held press never reaches this line (the lpFired gate above swallows
        it), so hold-to-open-the-music-wing is untouched. */
     var dest = a.hasAttribute("data-os-module") ? a.getAttribute("href") : (w ? w.home : (slot || a.getAttribute("href")));
-    if (key === "profile") dest = AUTH_STATE.signed_in ? worldAt("?view=profile") : sessionRoom("account.html");
+    if (key === "profile") dest = AUTH_STATE.signed_in ? previewWorldAt("?view=profile") : sessionRoom("account.html");
 
     /* This column used to open the desk widget in place instead of sailing
        anywhere, because the tab WAS Chat. It is the Closet now, and a tab
@@ -1761,7 +1797,7 @@
     apiOrigin: API_ORIGIN,
     /* house: the installed dock's house (Listen's base: Matthew's host until P3 there, the P1 amendment); page: where the
        table serves any other page, for js/site-navigation.js's Control and product doors (review V2-1) */
-    navigation: Object.freeze({root: ROOT, house: pageBase("listen.html"), page: pageHref, world: worldAt("?view=feed"), go: function (href) { sail(href, 0); },
+    navigation: Object.freeze({root: ROOT, house: pageBase("listen.html"), page: pageHref, world: previewWorldAt("?view=feed"), go: function (href) { sail(href, 0); },
       // The retained Music document uses the existing, origin-bound sign-in
       // handoff for its real World frame. Credentials never enter its messages.
       handoff: handoffHref})

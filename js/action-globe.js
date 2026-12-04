@@ -1077,7 +1077,12 @@ window.addEventListener('message',event=>{
 window.addEventListener('pagehide',()=>{bridgeportCancel();window.BridgeportSlice?.destroy();window.BridgeportSlice=null;});
 function bridgeportSync(){
  if(!viewer)return;let door=document.getElementById('bridgeportEnter');
- if(!door){door=document.createElement('button');door.id='bridgeportEnter';door.type='button';door.textContent='Bridgeport walk';door.style.cssText='position:fixed;top:80px;left:12px;z-index:120;font:16px system-ui;min-height:44px';document.body.append(door);
+ const params=new URLSearchParams(location.search);
+ const deepLinked=['1','2'].includes(params.get('bridgeport'));
+ const cls=document.documentElement&&document.documentElement.classList;
+ const suppressOnFeed=!!(cls&&(cls.contains('globe-surface-network')||cls.contains('globe-surface-analytics')||cls.contains('globe-bare')))&&!deepLinked;
+ const allowDoor=isOwner()&&!suppressOnFeed;
+ if(!door){door=document.createElement('button');door.id='bridgeportEnter';door.type='button';door.textContent='Bridgeport walk';door.style.cssText='position:fixed;top:80px;left:12px;z-index:120;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(13,12,17,.88);color:#f6f4f8;backdrop-filter:blur(12px);font:600 14px/1.1 system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)';document.body.append(door);
  door.onclick=async()=>{
   if(!isOwner()||bridgeportLoading)return;
   const options={entranceId:bridgeportEntrance,regionId:bridgeportRegion};
@@ -1090,8 +1095,8 @@ function bridgeportSync(){
   }catch(e){if(generation===bridgeportGeneration)door.textContent='Retry Bridgeport walk';}
   finally{if(generation===bridgeportGeneration){bridgeportLoading=false;door.disabled=false;}}
  };}
- door.hidden=!isOwner();if(!isOwner())bridgeportCancel();
- if(isOwner()&&!bridgeportDeepLink&&['1','2'].includes(new URLSearchParams(location.search).get('bridgeport'))){bridgeportDeepLink=true;door.click();}
+ door.hidden=!allowDoor;if(!allowDoor)bridgeportCancel();
+ if(isOwner()&&!bridgeportDeepLink&&deepLinked){bridgeportDeepLink=true;door.click();}
 }
 function haloSync(){bridgeportSync();const owner=isOwner()&&!ANALYTICS&&EDITORIAL,door=$('ctlHalo');if(door)door.hidden=!owner;
  if(!EXPLORE||BARE||(!viewer&&!haloMapFailed))return;

@@ -177,6 +177,35 @@ body.cr[data-os-dock="ready"][data-cr-hero="ai"] .cr-seg--views {
   min-width: 0;
 }
 
+.cro-pill-tabs--sub {
+  margin-top: -4px;
+  gap: 6px;
+}
+
+.cro-pill-tabs--sub .cro-pill-tab {
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.cro-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 5px;
+  border-radius: 999px;
+  background: var(--os-ruby);
+  color: #fff;
+  font: 700 11px/1 system-ui, sans-serif;
+}
+
+.cro-pill-tab.is-on .cro-tab-badge {
+  background: rgba(255, 255, 255, 0.22);
+}
+
 .cro-hero-head {
   display: flex;
   align-items: flex-start;

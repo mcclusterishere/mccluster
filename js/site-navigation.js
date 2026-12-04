@@ -29,10 +29,51 @@
     'missions': 'Missions', 'funding': 'Funding', 'code-build': 'Build',
     'system-health': 'System', 'module-controls': 'Switchboard'
   };
+  const OS_DOCK_FOLD = {
+    'ai-reply': 'inbox',
+    'outreach': 'inbox',
+    'clients': 'inbox',
+    'bookings': 'orders',
+    'renewals': 'payments',
+    'library': 'media-studio'
+  };
   const OS_LEGACY_APPNAV = {
     'play': 'music', 'inbox': 'admin-inbox', 'home': 'admin-home',
     'here': 'home', 'analytics': 'analytics', 'world': 'world', 'games': 'games'
   };
+  function localNonSiteHost() {
+    const S = window.MCC_SITE;
+    return !S || !S.hostRole(location.hostname);
+  }
+  function resolvedWorldHref() {
+    return localNonSiteHost() ? new URL('mnet.html?view=feed', root).href : world;
+  }
+  function consolidateDockModules(unlockedList, os) {
+    const unlockedSet = new Set((unlockedList || []).map(m => m.module_key));
+    const foldedByHost = new Map();
+    const out = [];
+    for (const mod of unlockedList || []) {
+      const key = mod.module_key;
+      const hostKey = OS_DOCK_FOLD[key];
+      if (!hostKey) {
+        foldedByHost.set(key, mod);
+        out.push(mod);
+        continue;
+      }
+      if (!unlockedSet.has(hostKey) && !foldedByHost.has(hostKey)) {
+        const parentMeta = os?.byKey?.[hostKey];
+        const proxy = Object.assign({}, parentMeta || mod, {
+          module_key: hostKey,
+          route_hash: mod.route_hash || parentMeta?.route_hash || '#home:today',
+          external_page: mod.external_page || parentMeta?.external_page || null,
+          sort_order: parentMeta ? parentMeta.sort_order : mod.sort_order
+        });
+        foldedByHost.set(hostKey, proxy);
+        out.push(proxy);
+      }
+    }
+    return out;
+  }
   function osState() { return bar.os ? bar.os() : null; }
   function osActive() { const o = osState(); return !!(o && o.active && Array.isArray(o.unlocked)); }
   function multiDockActive() { return !!(bar.admin() || osActive()); }
@@ -79,13 +120,18 @@
   function osHref(mod) {
     if (!mod) return controlHref('#home:today');
     if (mod.module_key === 'here') return page('index.html');
-    if (mod.module_key === 'world') return world;
+    if (mod.module_key === 'world') return resolvedWorldHref();
     if (mod.external_page === 'listen.html') return bar.navigation.house || page('listen.html');
     if (mod.external_page) return page(mod.external_page);
     return controlHref(mod.route_hash || '#home:today');
   }
-  function resolveActiveOsKey(unlockedList) {
-    const unlockedSet = new Set((unlockedList || []).map(m => m.module_key));
+  function resolveActiveOsKey(unlockedList, dockKeys) {
+    const unlockedSet = dockKeys || new Set((unlockedList || []).map(m => m.module_key));
+    const mapDock = key => {
+      if (unlockedSet.has(key)) return key;
+      const parentKey = OS_DOCK_FOLD[key];
+      return parentKey && unlockedSet.has(parentKey) ? parentKey : null;
+    };
     const p = location.pathname.toLowerCase();
     if (/\/(?:listen|album|track)\.html$|\/tracks\//.test(p)) return unlockedSet.has('play') ? 'play' : null;
     if (/\/mnet\.html$/.test(p)) return unlockedSet.has('world') ? 'world' : null;
@@ -138,7 +184,10 @@
       ['#home:', 'home']
     ];
     for (const [prefix, key] of prefixMap) {
-      if ((h.startsWith(prefix) || rawHash.startsWith(prefix)) && unlockedSet.has(key)) return key;
+      if (h.startsWith(prefix) || rawHash.startsWith(prefix)) {
+        const target = mapDock(key);
+        if (target) return target;
+      }
     }
     const section = window.CR?.workspaceCore ? window.CR.workspaceCore.resolve(location.hash).section : 'home';
     const fallbackBySec = { home: 'home', people: 'inbox', sell: 'orders', create: 'media-studio', insights: 'analytics', system: 'system-health' };
@@ -173,8 +222,8 @@
       href: controlHref(route.hash), hash: route.hash,
       label: route.label, group: route.group, context: route.group
     })).concat([
-      {label:'World', group:'Products', href:world, context:'Equity Uprise', osKey:'world'},
-      {label:'Policy', group:'Products', href:world + '&policy=1', context:'Owner preview · Go Live · Globe · Feed', osKey:'missions'},
+      {label:'World', group:'Products', href:resolvedWorldHref(), context:'Equity Uprise', osKey:'world'},
+      {label:'Policy', group:'Products', href:resolvedWorldHref() + (resolvedWorldHref().includes('?') ? '&' : '?') + 'policy=1', context:'Owner preview · Go Live · Globe · Feed', osKey:'missions'},
       {label:'Your desk', group:'Inbox', href:new URL('mnet.html?view=feed&desk', root).href, context:'Personal work', osKey:'inbox'},
       /* ONE HALO (owner, 2026-10-22: "it takes you to multiple different places. Not everything is consolidated"): every
          Halo door opens the four screens on the globe (World, Missions, People, Intelligence), never the separate app */
@@ -411,7 +460,7 @@
     const strip = dockItems();
     if (!strip) return false;
     const rank = k => { const i = OS_ORDER.indexOf(k); return i === -1 ? 1000 : i; };
-    const unlocked = os.unlocked.slice().sort((a, b) => {
+    const unlocked = consolidateDockModules(os.unlocked, os).sort((a, b) => {
       const ra = rank(a.module_key), rb = rank(b.module_key);
       if (ra !== rb) return ra - rb;
       return (Number(a.sort_order) || 9999) - (Number(b.sort_order) || 9999);
@@ -522,7 +571,8 @@
     if (!installed) return;
     if (osActive()) {
       const os = osState();
-      const activeKey = resolveActiveOsKey(os.unlocked);
+      const dockKeys = new Set([...dock.querySelectorAll('[data-os-module]')].map(link => link.dataset.osModule));
+      const activeKey = resolveActiveOsKey(os.unlocked, dockKeys);
       dock.querySelectorAll('[data-os-module]').forEach(link => {
         const modKey = link.dataset.osModule;
         const on = modKey === activeKey;
@@ -604,7 +654,8 @@
     if (!profile) {
       profile = element('nav', 'mcc-profile-menu'); profile.id = 'mccProfileMenu';
       profile.setAttribute('popover', 'auto'); profile.setAttribute('role', 'dialog'); profile.setAttribute('aria-label', 'Profile and account');
-      const view = element('a', '', 'View profile'); view.href = new URL(world).origin === location.origin ? new URL(world).href.replace('view=feed','view=profile') : new URL('mnet.html?view=profile', root).href;
+      const wHref = resolvedWorldHref();
+      const view = element('a', '', 'View profile'); view.href = new URL(wHref).origin === location.origin ? new URL(wHref).href.replace('view=feed','view=profile') : new URL('mnet.html?view=profile', root).href;
       const account = element('a', '', 'Settings & account'); account.href = root + 'account.html?stay=1';
       const close = element('button', '', 'Close'); close.type = 'button'; close.onclick = () => closeProfile(true);
       const home = element('a', '', 'Home · Command Room'); home.href = controlHref('#home:today'); home.dataset.ownerProfileAction = 'home';

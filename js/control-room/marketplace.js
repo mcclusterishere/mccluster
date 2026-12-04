@@ -18,6 +18,20 @@
   };
 
   var ctx = { request: null, render: null, apiBase: "", openGate: null, token: null };
+  var FOLDED_INTO_HUB = {
+    "ai-reply": "inbox",
+    "outreach": "inbox",
+    "clients": "inbox",
+    "bookings": "orders",
+    "renewals": "payments",
+    "library": "media-studio"
+  };
+  var BUNDLED_DESCRIPTIONS = {
+    "inbox": "Unified Messaging Hub: live customer DMs, Desk Bot rules, Outreach email campaigns, and Client project threads.",
+    "orders": "Orders & Bookings: track sales sparklines and fulfill print, merch, record, booking, and custom orders.",
+    "payments": "Payments & Renewals: track client service billing, verified receipts, hosting, subscriptions, and retainers.",
+    "media-studio": "Media Studio & Library: generate AI images, video frames, campaign creatives, and manage your asset vault."
+  };
   var CATEGORY_TABS = [
     ["all", "All"],
     ["unlocked", "Unlocked"],
@@ -162,12 +176,13 @@
       actions = btns.join("") || '<span class="cro-muted-note">Requires Stripe setup or owner grant</span>';
     }
 
+    var desc = BUNDLED_DESCRIPTIONS[m.module_key] || m.description || "";
     return '<article class="cro-mod-card' + (m.unlocked ? " is-unlocked" : "") + '" data-module-card="' + esc(m.module_key) + '">' +
       '<div class="cro-mod-card__top">' +
         '<div><strong>' + esc(m.title) + '</strong><small>' + esc(m.tagline || m.category) + '</small></div>' +
         statusBadge(m, os.is_admin) +
       '</div>' +
-      '<p class="cro-mod-card__desc">' + esc(m.description || "") + '</p>' +
+      '<p class="cro-mod-card__desc">' + esc(desc) + '</p>' +
       '<div class="cro-mod-card__foot">' +
         '<span class="cro-mod-card__price">' + esc(pricingText(m)) + '</span>' +
         '<div class="cro-mod-card__actions">' + actions + '</div>' +
@@ -181,13 +196,17 @@
     if (!os && !state.loading && !state.error) {
       setTimeout(function () { refreshModules(false); }, 0);
     }
-    var modules = (os && Array.isArray(os.modules)) ? os.modules : [];
+    var allModules = (os && Array.isArray(os.modules)) ? os.modules : [];
+    var modules = allModules.filter(function (m) {
+      return !FOLDED_INTO_HUB[m.module_key];
+    });
     var q = state.query.trim().toLowerCase();
     var filtered = modules.filter(function (m) {
       if (state.category === "unlocked" && !m.unlocked) return false;
       if (state.category !== "all" && state.category !== "unlocked" && m.category !== state.category) return false;
       if (!q) return true;
-      return (m.title + " " + m.tagline + " " + m.description + " " + m.category + " " + m.module_key).toLowerCase().indexOf(q) >= 0;
+      var extra = FOLDED_INTO_HUB[m.module_key] ? "" : (BUNDLED_DESCRIPTIONS[m.module_key] || "");
+      return (m.title + " " + m.tagline + " " + m.description + " " + extra + " " + m.category + " " + m.module_key).toLowerCase().indexOf(q) >= 0;
     });
 
     var unlockedCount = modules.filter(function (m) { return !!m.unlocked; }).length;
