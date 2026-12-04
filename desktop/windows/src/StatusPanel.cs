@@ -371,6 +371,16 @@ namespace McClusterDesktop
             lines.Add("Last heartbeat file: " + (c.LastHeartbeatAt.HasValue ? c.LastHeartbeatAt.Value.ToString("u") : "none recorded") + (c.ClaimGate != null ? " · claim gate " + c.ClaimGate : ""));
             lines.Add("Node id: " + (c.NodeIdForDisplay ?? "not reported yet (appears after the agent's first accepted heartbeat)"));
             lines.Add("Accepted work: " + c.LocalDoneReceipts + " local done receipt(s) on this device" + (c.AcceptedWork.HasValue ? " · node accepted-work file: " + c.AcceptedWork.Value : " · node accepted-work file: absent (the Core settles acceptance; the node writes none yet)"));
+            try
+            {
+                ContributeLedger.Balances ledger = ContributeLedger.ReadBalances(c.StateDir);
+                if (ledger != null)
+                    lines.Add("Contribution ledger (3:1): " + ledger.ContributedMicro + " contributed · " + ledger.EarnedMicro + " earned · " + ledger.CarryMicro + " carry · " + ledger.AvailableMicro + " available micro-units");
+            }
+            catch (Exception ex)
+            {
+                lines.Add("Contribution ledger: unreadable (" + ex.Message + ")");
+            }
             if (c.RevokedNodeId != null) lines.Add("Revoked locally at " + c.RevokedAt + " (node " + c.RevokedNodeId + "): revoke it on the Core too.");
             contributeLabel.Text = string.Join("\n", lines);
             if (!limitsLoadedFromFile && c.Limits != null) { LimitsToControls(c.Limits); limitsLoadedFromFile = true; }

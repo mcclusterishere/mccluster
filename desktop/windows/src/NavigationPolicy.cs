@@ -10,6 +10,7 @@ namespace McClusterDesktop
     {
         internal const string Home = "https://mccluster.org/";
         internal const string OwnerChat = "https://mccluster.org/control.html#home:ask";
+        internal const string OwnerLocal = "https://mccluster.org/auth/owner-local.html";
         internal const string OwnerProjects = "https://mccluster.org/control.html#create:projects";
 
         private static readonly HashSet<string> FirstParty = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
@@ -31,16 +32,17 @@ namespace McClusterDesktop
             staging = mode;
         }
 
-        // The three pages native controls may open, in the environment this launch runs in.
+        // The pages native controls may open, in the environment this launch runs in.
         internal static string HomeUrl { get { return staging == null ? Home : staging.Home; } }
         internal static string OwnerChatUrl { get { return staging == null ? OwnerChat : staging.OwnerChat; } }
+        internal static string OwnerLocalUrl { get { return staging == null ? OwnerLocal : staging.OwnerLocal; } }
         internal static string OwnerProjectsUrl { get { return staging == null ? OwnerProjects : staging.OwnerProjects; } }
 
         // Native panel actions select a page. All account and turn data stays
         // inside that page's first-party session.
         internal static bool IsPanelDestination(string url)
         {
-            return url == HomeUrl || url == OwnerChatUrl || url == OwnerProjectsUrl;
+            return url == HomeUrl || url == OwnerChatUrl || url == OwnerLocalUrl || url == OwnerProjectsUrl;
         }
 
         // What a navigation or new-window request is asking for. Production accepts only standard

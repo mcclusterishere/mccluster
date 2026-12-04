@@ -26,6 +26,7 @@ internal static class DesktopTests
             Assert(ed25519 == null, "Ed25519 self-test: " + ed25519);
             NavigationPolicyChecks();
             OwnerChatTests.Run(Assert);
+            OfflineCallSpeechTests.Run(Assert);
             CallSessionTests.Run();
             JobStoreChecks();
             AdapterChecks();
@@ -35,10 +36,12 @@ internal static class DesktopTests
             MeteringChecks();
             QuoteArgChecks();
             ContributionChecks();
+            ContributeLedgerChecks();
             CoreStagingProfileChecks();
             CoreStagingTlsChecks();
             CoreStagingClientChecks();
             PanelRunsChecks();
+            StudioTests.Run(Assert);
             Console.WriteLine(checks + " desktop checks passed.");
             return 0;
         }
@@ -448,6 +451,38 @@ internal static class DesktopTests
         Assert(nulls[0] == null && nulls[1] == null && nulls[2] == null && nulls[3] == null, "no reading anywhere is null with no source claimed");
         Assert(Metering.DigestFromExecute.Contains("not atomic") && Metering.DigestFromTags.Contains("AFTER /api/chat") && Metering.DigestFromTags.Contains("not atomic") && Metering.DigestFromHealth.Contains("BEFORE the run"), "each digest source names the exact call and says it is not atomic with the completion");
         Assert(runner.Contains("Metering.AdapterEvidence(usage, implementation.Digest, ollama.Version)") && runner.Contains("evidenceBlock[\"model_digest_source\"] = Metering.DigestFromTags"), "the runner records where the digest came from on both paths");
+
+        int leaked;
+        string bare = ThinkTags.StripLeadingReasoning("Okay, the user wants a hook.\n</think>\n\nYour chains are heavy.", out leaked);
+        Assert(bare == "Your chains are heavy." && leaked == "Okay, the user wants a hook.".Length, "reasoning before a bare </think> is removed and counted");
+        string wrapped = ThinkTags.StripLeadingReasoning("<think>plan</think>Answer", out leaked);
+        Assert(wrapped == "Answer" && leaked == 4, "a leading <think> block is removed and counted");
+        string plain = ThinkTags.StripLeadingReasoning("Just an answer.", out leaked);
+        Assert(plain == "Just an answer." && leaked == 0, "an answer without </think> is untouched");
+        string onlyThinking = ThinkTags.StripLeadingReasoning("all reasoning</think>", out leaked);
+        Assert(onlyThinking == "" && leaked > 0, "reasoning with no answer leaves an empty answer for the no-answer check");
+        Assert(runner.Contains("ThinkTags.StripLeadingReasoning(answer, out leakedReasoning)"), "the runner strips leaked reasoning before the no-answer check");
+    }
+
+    private static void ContributeLedgerChecks()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "contribute-ledger-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        try
+        {
+            var missing = ContributeLedger.ReadOptIn(root);
+            Assert(!missing.OptedIn && !missing.Present, "new state root defaults to opted out");
+            Assert(ContributeLedger.ReadBalances(root) == null, "missing balances file returns null");
+            ContributeLedger.SetOptIn(root, true, "2026-12-03T00:00:00.000Z");
+            Assert(ContributeLedger.ReadOptIn(root).OptedIn && ContributeLedger.ReadOptIn(root).Present, "contribute opt-in persists");
+            File.WriteAllText(ContributeLedger.BalancesPath(root),
+                "{\n  \"schema\": \"mccluster.contribution-balances/v1\",\n  \"account_id\": \"worker-ratio\",\n  \"contributed_micro\": \"9\",\n  \"earned_micro\": \"3\",\n  \"carry_micro\": \"0\",\n  \"available_micro\": \"3\",\n  \"pending_micro\": \"0\"\n}\n");
+            var balances = ContributeLedger.ReadBalances(root);
+            Assert(balances != null && balances.ContributedMicro == "9" && balances.EarnedMicro == "3", "ledger balances parse contributed and earned micro-units");
+            string line = ContributeLedger.FormatLine(balances);
+            Assert(line.Contains("Contributed: 9") && line.Contains("Earned: 3"), "ledger format line names both totals");
+        }
+        finally { try { Directory.Delete(root, true); } catch (Exception) { } }
     }
 
     // desktop\windows\src\<name>, found from the test executable's folder upward (the build runs the tests from its output folder).

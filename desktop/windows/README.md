@@ -62,6 +62,34 @@ on [#821](https://github.com/mcclusterishere/mccluster/pull/821). The dispatch
 layer merged in [#843](https://github.com/mcclusterishere/mccluster/pull/843);
 its running production version remains unverified.
 
+## Studio: offline microdramas
+
+Open **Studio** in EquityNet's toolbar. Describe a moment in a sentence, pick a genre, length (30/45/60 s) and
+format (vertical 9:16 or wide 16:9), then **Make it**. Studio runs four steps on this PC, each saved as it
+finishes so a stop or crash resumes from the first unfinished step:
+
+| Step | What runs | Output |
+| --- | --- | --- |
+| Script | the selected local model through loopback Ollama, with a JSON schema (`think:false`, `keep_alive:0` so Blender gets the RAM) | title, logline, two characters, one place, 4-12 lines; a deterministic shot plan |
+| Voices | the Windows speech voices installed for this user (System.Speech, offline) | one WAV per line, named by its words and voice; measured durations set the timing |
+| Scene | Blender 5.1+ headless with `studio/build_scene.py` (shipped inside McCluster.exe) | `master.blend` (set, actors, one camera per shot cut by markers, captions, dialogue), `scene.glb`, a storyboard PNG per shot |
+| Render | Blender renders `master.blend` with EEVEE | `drama.mp4` (H.264 + AAC dialogue); preview 432x768, final 720x1280 |
+
+Edit lines, speakers, emotions, names, wardrobe colour, skin tone, hair and voice in the window; only the steps an
+edit affects run again, and unchanged recordings are kept. **Edit in Blender** opens `master.blend`; save there and
+**Render again** renders your edit. Studio also includes `StudioCore` (loopback Core production render submit,
+retake, and verified preview playback) and Ultimate Studio local table-read room tooling (`studio/production/`).
+
+Files live in `%LOCALAPPDATA%\McClusterDesktop\studio\<sp_id>\` (`project.json`, schema `mccluster-studio-project/1`);
+**Move to trash** moves a project to `studio\_trash`, it deletes nothing. Studio needs no account and no network.
+
+Boundary: the Studio window has its own WebView2 profile (`StudioProfile`) and loads only its bundled page from
+`https://studio.equitynet.invalid/`, a host that exists nowhere; every request is answered by the app (page assets
+from McCluster.exe, project media by `sp_id` and a fixed file-name pattern) and anything else gets 403, with a CSP of
+`default-src 'none'` plus self for script, style, images and media. Web messages are enabled in this window only, for a
+fixed list of operations; the site window still has host objects and web messages off. Headless check:
+`McCluster.exe --studio-make --idea "..." [--genre] [--seconds] [--aspect] [--model] [--quality final] --out result.json`.
+
 ## Name and compatibility (EquityNet rename)
 
 This app is **EquityNet**, published by McCluster Corp: the compute and network layer where your own devices

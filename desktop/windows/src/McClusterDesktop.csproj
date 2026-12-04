@@ -38,6 +38,14 @@
     <Reference Include="System.Security" />
     <Reference Include="System.IO.Compression" />
     <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Speech" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Studio's page and Blender builder ship inside McCluster.exe (same logical names as build-inbox.ps1). -->
+    <EmbeddedResource Include="..\studio\index.html" LogicalName="studio/index.html" />
+    <EmbeddedResource Include="..\studio\studio.css" LogicalName="studio/studio.css" />
+    <EmbeddedResource Include="..\studio\studio.js" LogicalName="studio/studio.js" />
+    <EmbeddedResource Include="..\studio\build_scene.py" LogicalName="studio/build_scene.py" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />

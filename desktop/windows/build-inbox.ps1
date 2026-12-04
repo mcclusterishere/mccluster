@@ -94,10 +94,21 @@ $refs = $refNames | ForEach-Object {
   if (-not (Test-Path $p)) { throw "framework assembly missing: $p" }
   "/r:$p"
 }
+# Studio's offline voices: System.Speech ships with the framework under WPF\.
+$speech = Join-Path $fw 'WPF\System.Speech.dll'
+if (-not (Test-Path $speech)) { throw "framework assembly missing: $speech" }
+$refs += "/r:$speech"
+# Studio's page and Blender builder ship inside McCluster.exe, so the payload's file list is unchanged.
+$studioDir = Join-Path $here 'studio'
+$studioResources = @('index.html','studio.css','studio.js','build_scene.py') | ForEach-Object {
+  $f = Join-Path $studioDir $_
+  if (-not (Test-Path $f)) { throw "Studio asset missing: $f" }
+  "/resource:$f,studio/$_"
+}
 $exe = Join-Path $OutDir 'McCluster.exe'
 # The in-box compiler predates /deterministic; the SDK project keeps <Deterministic>true</Deterministic>.
 $cscArgs = @('/nologo','/noconfig','/nostdlib+','/warnaserror+','/optimize+','/target:winexe','/platform:x64','/langversion:5',
-  "/win32manifest:$(Join-Path $src 'app.manifest')", "/out:$exe") + $refs + @("/r:$wvCore","/r:$wvForms") + $sources
+  "/win32manifest:$(Join-Path $src 'app.manifest')", "/out:$exe") + $refs + @("/r:$wvCore","/r:$wvForms") + $studioResources + $sources
 # Staging mode (src\StagingMode.cs) exists only in developer builds. A -Release build is compiled
 # without the symbol, so the shipped binary opens mccluster.org and refuses --staging-origin.
 if (-not $Release) { $cscArgs = @('/define:EQUITYNET_STAGING') + $cscArgs }
@@ -120,10 +131,10 @@ if ($Tests -or $Installer) {
   $testOut = Join-Path $dist 'tests'
   New-Item -ItemType Directory -Force $testOut | Out-Null
   $testExe = Join-Path $testOut 'McClusterTests.exe'
-  $testSources = @('NavigationPolicy.cs','StagingMode.cs','Json.cs','Ed25519.cs','LocalJobs.cs','DeviceInventory.cs','LocalRuntime.cs','Proof.cs','ExoProbe.cs','Contribution.cs','CoreJobs.cs','PanelRuns.cs','OwnerChatTransport.cs') | ForEach-Object { Join-Path $src $_ }
+  $testSources = @('NavigationPolicy.cs','StagingMode.cs','Json.cs','Ed25519.cs','LocalJobs.cs','DeviceInventory.cs','LocalRuntime.cs','Proof.cs','ExoProbe.cs','Contribution.cs','ContributeLedger.cs','CoreJobs.cs','PanelRuns.cs','OwnerChatTransport.cs','Studio.cs','StudioProductions.cs','StudioCore.cs') | ForEach-Object { Join-Path $src $_ }
   $testSources += $fighterRuntime
   $testSources += (Get-ChildItem (Join-Path $here 'tests\*.cs') | ForEach-Object { $_.FullName })
-  $testArgs = @('/define:EQUITYNET_STAGING','/nologo','/noconfig','/nostdlib+','/warnaserror+','/target:exe','/platform:x64','/langversion:5',"/out:$testExe") + $refs + $testSources
+  $testArgs = @('/define:EQUITYNET_STAGING','/nologo','/noconfig','/nostdlib+','/warnaserror+','/target:exe','/platform:x64','/langversion:5',"/out:$testExe") + $refs + $studioResources + $testSources
   # The release shape of the same source must compile too: with the symbol absent, staging is gone.
   $releaseShape = Join-Path $testOut 'ReleaseShape.dll'
   & $csc @(@('/nologo','/noconfig','/nostdlib+','/warnaserror+','/target:library','/platform:x64','/langversion:5',"/out:$releaseShape") + $refs + @((Join-Path $src 'StagingMode.cs')))

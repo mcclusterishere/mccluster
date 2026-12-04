@@ -47,6 +47,7 @@ namespace McClusterDesktop
 
         internal string Home { get { return Origin + "/"; } }
         internal string OwnerChat { get { return Origin + "/control.html#home:ask"; } }
+        internal string OwnerLocal { get { return Origin + "/auth/owner-local.html"; } }
         internal string OwnerProjects { get { return Origin + "/control.html#create:projects"; } }
         internal string Label { get { return Host + (Origin.EndsWith(":" + Port, StringComparison.Ordinal) ? ":" + Port : ""); } }
 

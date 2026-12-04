@@ -158,6 +158,9 @@ namespace McClusterDesktop
             }
         }
 
+        private readonly Action<uint> firstDeviceSample;
+        internal WinMmCallAudio(Action<uint> firstDeviceSample = null) { this.firstDeviceSample = firstDeviceSample; }
+
         private readonly object echoLock = new object();
         private CallEchoReference echo;
         private int head;
@@ -207,11 +210,18 @@ namespace McClusterDesktop
                     token.ThrowIfCancellationRequested();
                     Check(waveOutWrite(device, buffer.Address, HeaderSize), "Cannot play the reply");
                     var clock = Stopwatch.StartNew();
+                    var observe = firstDeviceSample;
                     while (!buffer.Done)
                     {
                         if (token.WaitHandle.WaitOne(8)) token.ThrowIfCancellationRequested();
                         var pos = new MmTime { Kind = 2 }; // TIME_SAMPLES
-                        int samples = waveOutGetPosition(device, ref pos, 12) == 0 && pos.Kind == 2
+                        bool measured = waveOutGetPosition(device, ref pos, 12) == 0 && pos.Kind == 2;
+                        if (measured && pos.Value > 0 && observe != null)
+                        {
+                            observe(pos.Value);
+                            observe = null;
+                        }
+                        int samples = measured
                             ? (int)((long)pos.Value * CallVoiceGate.Rate / pcm.SampleRate)
                             : (int)(clock.ElapsedMilliseconds * 16);
                         lock (echoLock) head = samples;

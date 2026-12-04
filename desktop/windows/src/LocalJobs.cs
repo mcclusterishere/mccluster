@@ -257,6 +257,26 @@ namespace McClusterDesktop
         }
     }
 
+    // Reasoning a model leaked into message.content despite think:false: an optional leading <think>,
+    // the reasoning, then </think>. Only a closing tag removes text; an answer without one is untouched.
+    internal static class ThinkTags
+    {
+        private const string Close = "</think>";
+
+        public static string StripLeadingReasoning(string answer, out int strippedChars)
+        {
+            strippedChars = 0;
+            if (string.IsNullOrEmpty(answer)) return answer ?? "";
+            int close = answer.IndexOf(Close, StringComparison.OrdinalIgnoreCase);
+            if (close < 0) return answer;
+            string reasoning = answer.Substring(0, close);
+            if (reasoning.TrimStart().StartsWith("<think>", StringComparison.OrdinalIgnoreCase))
+                reasoning = reasoning.TrimStart().Substring("<think>".Length);
+            strippedChars = reasoning.Trim().Length;
+            return answer.Substring(close + Close.Length).Trim();
+        }
+    }
+
     // The metering block of the compute contribution contract (docs/control-plane/COMPUTE-CONTRIBUTION-LEDGER.md
     // on branch prime/contribution-ledger; that file is NOT in this tree until that branch is merged), one
     // shape for both execution paths: every raw Ollama counter recorded separately and never summed (null
@@ -782,6 +802,11 @@ namespace McClusterDesktop
                 }
             }
             job.Receipt["task"] = "One chat completion on the local model on loopback (" + chosen + ").";
+            // Some models (qwen3:4b on Ollama 0.40) ignore think:false and write their reasoning into
+            // content, closed by a bare </think>. That text is reasoning, not the answer.
+            int leakedReasoning;
+            answer = ThinkTags.StripLeadingReasoning(answer, out leakedReasoning);
+            thinkingChars += leakedReasoning;
             // A run that spent its whole budget reasoning and produced no answer is not a result:
             // no Result is stored, the diagnostics go into the failure message.
             if (answer.Trim().Length == 0)

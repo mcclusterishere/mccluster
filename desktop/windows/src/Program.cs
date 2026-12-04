@@ -161,6 +161,38 @@ namespace McClusterDesktop
                             Write(outPath, job.ToDictionary());
                             return job.State == JobState.Done ? 0 : 1;
                         }
+                    case "--studio-make":
+                    case "--studio-run":
+                        {
+                            // --studio-make --idea "..." [--genre drama] [--seconds 45] [--aspect vertical] [--model qwen3:4b] [--quality preview] [--stage all]
+                            // --studio-run --id sp_... [--stage all|script|voices|scene|render]
+                            var studioStore = StudioStore.Default(store);
+                            string projectId;
+                            if (args[0] == "--studio-make")
+                            {
+                                var p = StudioProject.New(Option(args, "--idea"), Option(args, "--genre"), Number(args, "--seconds", 45, 20, 90), Option(args, "--model"), Option(args, "--aspect"));
+                                if (Option(args, "--quality") == "final") p["quality"] = "final";
+                                studioStore.Save(p);
+                                projectId = Json.Str(p, "id");
+                            }
+                            else projectId = Option(args, "--id");
+                            var progressLog = new List<object>();
+                            var pipeline = new StudioPipeline(studioStore, null, delegate(string stage, string text, double fraction)
+                            {
+                                lock (progressLog) if (progressLog.Count < 400) progressLog.Add(stage + " " + Math.Round(fraction * 100) + "% " + text);
+                            });
+                            var result = pipeline.Run(projectId, Option(args, "--stage") ?? "all", CancellationToken.None).Result;
+                            var summary = new Dictionary<string, object>();
+                            summary["id"] = projectId;
+                            summary["folder"] = studioStore.Dir(projectId);
+                            summary["title"] = Json.Str(result, "title");
+                            summary["stages"] = Json.Get(result, "stages");
+                            summary["outputs"] = Json.Get(result, "outputs");
+                            summary["duration_seconds"] = Json.Get(result, "duration_seconds");
+                            summary["progress_tail"] = progressLog.Skip(Math.Max(0, progressLog.Count - 12)).ToList();
+                            Write(outPath, summary);
+                            return StudioPipeline.Next(result) == null ? 0 : 1;
+                        }
                     case "--run-local-chat":
                         {
                             store.RecoverInterrupted();
@@ -189,7 +221,7 @@ namespace McClusterDesktop
                             return CoreSubmit.ExitCode(payload);
                         }
                     default:
-                        Write(outPath, new Dictionary<string, object> { { "error", "unknown option " + args[0] }, { "options", new[] { "--core-submit --prompt <text> --implementation <id> [--profile <path>] [--timeout-seconds n] [--expect-refusal] --out <file>", "--status-json --out <file>", "--jobs-json --out <file>", "--run-local-inventory <folder> --out <file>", "--run-local-chat <prompt> --model <name> [--device auto|adapter|ollama] [--max-attempts n] [--context-route <first-party url>]... --out <file>", "--verify-receipt --file <job.json> [--trusted-key-id <id> | --any-key] --out <file>", "--device-key --out <file>", "--image-diff --a <png> --b <png> [--diff <png>] [--tolerance n] --out <file>", "--exo-rank-probe --runtime-url http://127.0.0.1:52415 [--node-id node_...] --out <file>", "--parity-audit [--route <url>]... [--width 1280 --height 800] [--dir <folder>] --out <file>" } } });
+                        Write(outPath, new Dictionary<string, object> { { "error", "unknown option " + args[0] }, { "options", new[] { "--core-submit --prompt <text> --implementation <id> [--profile <path>] [--timeout-seconds n] [--expect-refusal] --out <file>", "--status-json --out <file>", "--jobs-json --out <file>", "--run-local-inventory <folder> --out <file>", "--studio-make --idea <text> [--genre drama] [--seconds 45] [--aspect vertical] [--model <name>] [--quality preview|final] --out <file>", "--studio-run --id <sp_...> [--stage all|script|voices|scene|render] --out <file>", "--run-local-chat <prompt> --model <name> [--device auto|adapter|ollama] [--max-attempts n] [--context-route <first-party url>]... --out <file>", "--verify-receipt --file <job.json> [--trusted-key-id <id> | --any-key] --out <file>", "--device-key --out <file>", "--image-diff --a <png> --b <png> [--diff <png>] [--tolerance n] --out <file>", "--exo-rank-probe --runtime-url http://127.0.0.1:52415 [--node-id node_...] --out <file>", "--parity-audit [--route <url>]... [--width 1280 --height 800] [--dir <folder>] --out <file>" } } });
                         return 2;
                 }
             }
@@ -267,7 +299,9 @@ namespace McClusterDesktop
         private readonly ToolStripButton browser = new ToolStripButton("Open in browser");
         private readonly ToolStripButton compute = new ToolStripButton("Compute");
         private readonly ToolStripButton chat = new ToolStripButton("Chat");
+        private readonly ToolStripButton studio = new ToolStripButton("Studio");
         private PrimeChatForm chatWindow;
+        private StudioForm studioWindow;
         private readonly ToolStripLabel origin = new ToolStripLabel("mccluster.org");
         private readonly JobStore store;
         private readonly StatusPanel panel;
@@ -292,7 +326,7 @@ namespace McClusterDesktop
             bar.GripStyle = ToolStripGripStyle.Hidden;
             compute.CheckOnClick = true;
             compute.Checked = true;
-            bar.Items.AddRange(new ToolStripItem[] { back, forward, reload, home, new ToolStripSeparator(), browser, chat, compute, new ToolStripSeparator(), origin });
+            bar.Items.AddRange(new ToolStripItem[] { back, forward, reload, home, new ToolStripSeparator(), browser, chat, studio, compute, new ToolStripSeparator(), origin });
             panel = new StatusPanel(store, Navigate);
             Controls.Add(view);
             Controls.Add(panel);
@@ -330,6 +364,13 @@ namespace McClusterDesktop
                     delegate { compute.Checked = false; Navigate(NavigationPolicy.OwnerProjectsUrl); },
                     new OwnerChatTransport(view));
                 chatWindow.Show(this);
+            };
+            // Studio is its own top-level window: it keeps working, and stays open, while the site window navigates.
+            studio.Click += delegate
+            {
+                if (studioWindow != null && !studioWindow.IsDisposed) { studioWindow.Show(); studioWindow.Activate(); return; }
+                studioWindow = new StudioForm(store);
+                studioWindow.Show();
             };
             SetNavigationButtons();
             Shown += Initialize;
