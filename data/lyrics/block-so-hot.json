@@ -1,0 +1,602 @@
+{
+ "duration_seconds": 63,
+ "language": "en",
+ "songTitle": "Block So Hot",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:34:59.696Z",
+  "confidence": 0.866,
+  "mismatched_lines": 0,
+  "sheet_lines": 0,
+  "heard_words": 86,
+  "ctc_aligned_lines": 14,
+  "timing": {
+   "align_seconds": 7.4,
+   "separate_seconds": 36.5,
+   "asr_seconds": 31.3,
+   "map_seconds": 0
+  }
+ },
+ "plain": "These streets have no mercy\nDon't hurt me\nThere's no escape Lucas\nBlack so high,\nstreets so far Engulfed in flames, engulfed in flames\nIf you don't get shot,\npolice get you locked There's no escape,\nthere's no escape Blocks so high, streets on fire\nEngulfed in flames, engulfed in flames If you don't\nget shot,\npolice get you locked There's no escape, there's no\nescape She's all mine, she's all mine So please,\nplease, please don't cry Please don't feel it all,\nplease don't cry",
+ "timed": {
+  "line": [
+   {
+    "begin": 1.886,
+    "end": 3.957,
+    "content": "These streets have no mercy",
+    "confidence": 0.773,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 1.886,
+      "end": 2.107,
+      "content": "These"
+     },
+     {
+      "begin": 2.168,
+      "end": 2.469,
+      "content": "streets"
+     },
+     {
+      "begin": 2.57,
+      "end": 2.771,
+      "content": "have"
+     },
+     {
+      "begin": 2.871,
+      "end": 3.052,
+      "content": "no"
+     },
+     {
+      "begin": 3.233,
+      "end": 3.957,
+      "content": "mercy"
+     }
+    ],
+    "align_score": 0.883
+   },
+   {
+    "begin": 6.887,
+    "end": 8.075,
+    "content": "Don't hurt me",
+    "confidence": 0.883,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 6.887,
+      "end": 7.229,
+      "content": "Don't"
+     },
+     {
+      "begin": 7.31,
+      "end": 7.773,
+      "content": "hurt"
+     },
+     {
+      "begin": 7.934,
+      "end": 8.075,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.436
+   },
+   {
+    "begin": 11.284,
+    "end": 14.659,
+    "content": "There's no escape Lucas",
+    "confidence": 0.755,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 11.284,
+      "end": 11.706,
+      "content": "There's"
+     },
+     {
+      "begin": 11.786,
+      "end": 11.987,
+      "content": "no"
+     },
+     {
+      "begin": 12.309,
+      "end": 13.032,
+      "content": "escape"
+     },
+     {
+      "begin": 13.996,
+      "end": 14.659,
+      "content": "Lucas"
+     }
+    ],
+    "align_score": 0.668
+   },
+   {
+    "begin": 15.769,
+    "end": 16.655,
+    "content": "Black so high,",
+    "confidence": 0.637,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 15.769,
+      "end": 16.071,
+      "content": "Black"
+     },
+     {
+      "begin": 16.212,
+      "end": 16.292,
+      "content": "so"
+     },
+     {
+      "begin": 16.454,
+      "end": 16.655,
+      "content": "high,"
+     }
+    ],
+    "align_score": 0.533
+   },
+   {
+    "begin": 17.581,
+    "end": 22.764,
+    "content": "streets so far Engulfed in flames, engulfed in flames",
+    "confidence": 0.916,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 17.581,
+      "end": 18.023,
+      "content": "streets"
+     },
+     {
+      "begin": 18.083,
+      "end": 18.244,
+      "content": "so"
+     },
+     {
+      "begin": 18.364,
+      "end": 18.645,
+      "content": "far"
+     },
+     {
+      "begin": 19.427,
+      "end": 20.07,
+      "content": "Engulfed"
+     },
+     {
+      "begin": 20.15,
+      "end": 20.19,
+      "content": "in"
+     },
+     {
+      "begin": 20.31,
+      "end": 21.133,
+      "content": "flames,"
+     },
+     {
+      "begin": 21.354,
+      "end": 21.996,
+      "content": "engulfed"
+     },
+     {
+      "begin": 22.136,
+      "end": 22.176,
+      "content": "in"
+     },
+     {
+      "begin": 22.297,
+      "end": 22.764,
+      "content": "flames"
+     }
+    ],
+    "align_score": 0.639
+   },
+   {
+    "begin": 22.764,
+    "end": 24.496,
+    "content": "If you don't get shot,",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 22.764,
+      "end": 22.946,
+      "content": "If"
+     },
+     {
+      "begin": 23.409,
+      "end": 23.489,
+      "content": "you"
+     },
+     {
+      "begin": 23.65,
+      "end": 23.932,
+      "content": "don't"
+     },
+     {
+      "begin": 23.952,
+      "end": 24.113,
+      "content": "get"
+     },
+     {
+      "begin": 24.234,
+      "end": 24.496,
+      "content": "shot,"
+     }
+    ],
+    "align_score": 0.481
+   },
+   {
+    "begin": 25.243,
+    "end": 28.859,
+    "content": "police get you locked There's no escape,",
+    "confidence": 0.959,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 25.243,
+      "end": 25.825,
+      "content": "police"
+     },
+     {
+      "begin": 25.866,
+      "end": 25.986,
+      "content": "get"
+     },
+     {
+      "begin": 26.067,
+      "end": 26.167,
+      "content": "you"
+     },
+     {
+      "begin": 26.227,
+      "end": 26.549,
+      "content": "locked"
+     },
+     {
+      "begin": 27.011,
+      "end": 27.453,
+      "content": "There's"
+     },
+     {
+      "begin": 27.533,
+      "end": 27.815,
+      "content": "no"
+     },
+     {
+      "begin": 28.076,
+      "end": 28.859,
+      "content": "escape,"
+     }
+    ],
+    "align_score": 0.509
+   },
+   {
+    "begin": 29.002,
+    "end": 34.261,
+    "content": "there's no escape Blocks so high, streets on fire",
+    "confidence": 0.959,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 29.002,
+      "end": 29.363,
+      "content": "there's"
+     },
+     {
+      "begin": 29.463,
+      "end": 29.784,
+      "content": "no"
+     },
+     {
+      "begin": 30.005,
+      "end": 30.847,
+      "content": "escape"
+     },
+     {
+      "begin": 31.409,
+      "end": 31.77,
+      "content": "Blocks"
+     },
+     {
+      "begin": 31.81,
+      "end": 31.971,
+      "content": "so"
+     },
+     {
+      "begin": 32.111,
+      "end": 32.332,
+      "content": "high,"
+     },
+     {
+      "begin": 33.355,
+      "end": 33.836,
+      "content": "streets"
+     },
+     {
+      "begin": 33.977,
+      "end": 34.017,
+      "content": "on"
+     },
+     {
+      "begin": 34.097,
+      "end": 34.261,
+      "content": "fire"
+     }
+    ],
+    "align_score": 0.519
+   },
+   {
+    "begin": 34.261,
+    "end": 39.667,
+    "content": "Engulfed in flames, engulfed in flames If you don't",
+    "confidence": 0.997,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 34.261,
+      "end": 35.786,
+      "content": "Engulfed"
+     },
+     {
+      "begin": 35.907,
+      "end": 35.947,
+      "content": "in"
+     },
+     {
+      "begin": 36.027,
+      "end": 36.809,
+      "content": "flames,"
+     },
+     {
+      "begin": 37.09,
+      "end": 37.792,
+      "content": "engulfed"
+     },
+     {
+      "begin": 37.893,
+      "end": 37.953,
+      "content": "in"
+     },
+     {
+      "begin": 38.013,
+      "end": 38.735,
+      "content": "flames"
+     },
+     {
+      "begin": 38.976,
+      "end": 39.016,
+      "content": "If"
+     },
+     {
+      "begin": 39.077,
+      "end": 39.177,
+      "content": "you"
+     },
+     {
+      "begin": 39.317,
+      "end": 39.667,
+      "content": "don't"
+     }
+    ],
+    "align_score": 0.419
+   },
+   {
+    "begin": 39.667,
+    "end": 40.274,
+    "content": "get shot,",
+    "confidence": 0.993,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 39.667,
+      "end": 39.87,
+      "content": "get"
+     },
+     {
+      "begin": 39.991,
+      "end": 40.274,
+      "content": "shot,"
+     }
+    ],
+    "align_score": 0.218
+   },
+   {
+    "begin": 40.942,
+    "end": 44.98,
+    "content": "police get you locked There's no escape, there's no",
+    "confidence": 0.978,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 40.942,
+      "end": 41.604,
+      "content": "police"
+     },
+     {
+      "begin": 41.625,
+      "end": 41.765,
+      "content": "get"
+     },
+     {
+      "begin": 41.825,
+      "end": 41.946,
+      "content": "you"
+     },
+     {
+      "begin": 42.026,
+      "end": 42.347,
+      "content": "locked"
+     },
+     {
+      "begin": 42.769,
+      "end": 43.17,
+      "content": "There's"
+     },
+     {
+      "begin": 43.27,
+      "end": 43.531,
+      "content": "no"
+     },
+     {
+      "begin": 43.792,
+      "end": 44.475,
+      "content": "escape,"
+     },
+     {
+      "begin": 44.755,
+      "end": 44.98,
+      "content": "there's"
+     },
+     {
+      "begin": 44.98,
+      "end": 44.98,
+      "content": "no"
+     }
+    ],
+    "align_score": 0.566
+   },
+   {
+    "begin": 44.98,
+    "end": 52.338,
+    "content": "escape She's all mine, she's all mine So please,",
+    "confidence": 0.666,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 44.98,
+      "end": 46.564,
+      "content": "escape"
+     },
+     {
+      "begin": 47.707,
+      "end": 47.988,
+      "content": "She's"
+     },
+     {
+      "begin": 48.028,
+      "end": 48.168,
+      "content": "all"
+     },
+     {
+      "begin": 48.228,
+      "end": 48.489,
+      "content": "mine,"
+     },
+     {
+      "begin": 49.191,
+      "end": 49.712,
+      "content": "she's"
+     },
+     {
+      "begin": 49.812,
+      "end": 49.933,
+      "content": "all"
+     },
+     {
+      "begin": 50.073,
+      "end": 50.434,
+      "content": "mine"
+     },
+     {
+      "begin": 51.156,
+      "end": 51.276,
+      "content": "So"
+     },
+     {
+      "begin": 51.937,
+      "end": 52.338,
+      "content": "please,"
+     }
+    ],
+    "align_score": 0.275
+   },
+   {
+    "begin": 54.245,
+    "end": 58.905,
+    "content": "please, please don't cry Please don't feel it all,",
+    "confidence": 0.642,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 54.245,
+      "end": 54.847,
+      "content": "please,"
+     },
+     {
+      "begin": 55.027,
+      "end": 55.348,
+      "content": "please"
+     },
+     {
+      "begin": 55.368,
+      "end": 55.669,
+      "content": "don't"
+     },
+     {
+      "begin": 55.73,
+      "end": 56.071,
+      "content": "cry"
+     },
+     {
+      "begin": 57.073,
+      "end": 57.294,
+      "content": "Please"
+     },
+     {
+      "begin": 57.374,
+      "end": 57.575,
+      "content": "don't"
+     },
+     {
+      "begin": 57.836,
+      "end": 57.996,
+      "content": "feel"
+     },
+     {
+      "begin": 58.197,
+      "end": 58.237,
+      "content": "it"
+     },
+     {
+      "begin": 58.618,
+      "end": 58.905,
+      "content": "all,"
+     }
+    ],
+    "align_score": 0.263
+   },
+   {
+    "begin": 58.905,
+    "end": 59.894,
+    "content": "please don't cry",
+    "confidence": 0.977,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 58.905,
+      "end": 59.248,
+      "content": "please"
+     },
+     {
+      "begin": 59.37,
+      "end": 59.592,
+      "content": "don't"
+     },
+     {
+      "begin": 59.692,
+      "end": 59.894,
+      "content": "cry"
+     }
+    ],
+    "align_score": 0.499
+   }
+  ]
+ }
+}

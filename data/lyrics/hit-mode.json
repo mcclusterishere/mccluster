@@ -1,0 +1,1427 @@
+{
+ "duration_seconds": 72,
+ "language": "en",
+ "songTitle": "Hit Mode",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:25:18.586Z",
+  "confidence": 0.797,
+  "mismatched_lines": 0,
+  "sheet_lines": 0,
+  "heard_words": 227,
+  "ctc_aligned_lines": 26,
+  "timing": {
+   "align_seconds": 9.3,
+   "separate_seconds": 41.1,
+   "asr_seconds": 36,
+   "map_seconds": 0
+  }
+ },
+ "plain": "so many blue faces they think that i'm a\ncrypto bitch you know i trade in crypto i'm\nin hit mode cash i've been more don't hit\nmy phone unless you can spin i've been in\nhit mode don't hit my phone unless it's a\nlick now i'm in lick mode don't hit my\nphone unless it's a flip when i'm in flip\nmode don't hit my phone unless it's a whip\ni'm a bitter bitter bitter niggas used to be\nmy hitters now they bitter bitter bitter running bridges\ni'm a swimmer i've been grinding Since that Timber,\nTimber, y 'all falling down like Timber, Timber, Timber,\nTimber I'm Tintos, Tintos, y 'all's been cold, I\nsicko's, I been woke, they hit snooze I hate\ngold, I don't need to move the color, no,\nno, no, I don't need to move coca\nEvery day a new whip, new shit missing, honey,\nblue bills to flip, deal it to a dealership\nYou know if you ain't finished, I don't like\nit, label, license, mind, pitch I can bet the\nrules and the rules and the rules I've been\non the coast when I hit the coast of\nglass I've been through the malls with my motherfuckers\nYeah, cold, cold, cold, cold\nI've been in here more and more\nOff of the dome, I don't need a pencil",
+ "timed": {
+  "line": [
+   {
+    "begin": 1.586,
+    "end": 3.183,
+    "content": "so many blue faces they think that i'm a",
+    "confidence": 0.824,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 1.586,
+      "end": 1.687,
+      "content": "so"
+     },
+     {
+      "begin": 1.767,
+      "end": 1.928,
+      "content": "many"
+     },
+     {
+      "begin": 2.009,
+      "end": 2.19,
+      "content": "blue"
+     },
+     {
+      "begin": 2.27,
+      "end": 2.512,
+      "content": "faces"
+     },
+     {
+      "begin": 2.552,
+      "end": 2.633,
+      "content": "they"
+     },
+     {
+      "begin": 2.673,
+      "end": 2.774,
+      "content": "think"
+     },
+     {
+      "begin": 2.814,
+      "end": 2.915,
+      "content": "that"
+     },
+     {
+      "begin": 2.975,
+      "end": 3.055,
+      "content": "i'm"
+     },
+     {
+      "begin": 3.183,
+      "end": 3.183,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.869
+   },
+   {
+    "begin": 3.183,
+    "end": 5.723,
+    "content": "crypto bitch you know i trade in crypto i'm",
+    "confidence": 0.833,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 3.183,
+      "end": 3.646,
+      "content": "crypto"
+     },
+     {
+      "begin": 3.867,
+      "end": 4.068,
+      "content": "bitch"
+     },
+     {
+      "begin": 4.108,
+      "end": 4.168,
+      "content": "you"
+     },
+     {
+      "begin": 4.209,
+      "end": 4.329,
+      "content": "know"
+     },
+     {
+      "begin": 4.49,
+      "end": 4.51,
+      "content": "i"
+     },
+     {
+      "begin": 4.57,
+      "end": 4.751,
+      "content": "trade"
+     },
+     {
+      "begin": 4.771,
+      "end": 4.812,
+      "content": "in"
+     },
+     {
+      "begin": 4.892,
+      "end": 5.375,
+      "content": "crypto"
+     },
+     {
+      "begin": 5.716,
+      "end": 5.723,
+      "content": "i'm"
+     }
+    ],
+    "align_score": 0.517
+   },
+   {
+    "begin": 5.723,
+    "end": 8.444,
+    "content": "in hit mode cash i've been more don't hit",
+    "confidence": 0.815,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 5.723,
+      "end": 5.904,
+      "content": "in"
+     },
+     {
+      "begin": 5.984,
+      "end": 6.105,
+      "content": "hit"
+     },
+     {
+      "begin": 6.225,
+      "end": 6.507,
+      "content": "mode"
+     },
+     {
+      "begin": 6.869,
+      "end": 7.13,
+      "content": "cash"
+     },
+     {
+      "begin": 7.23,
+      "end": 7.371,
+      "content": "i've"
+     },
+     {
+      "begin": 7.432,
+      "end": 7.612,
+      "content": "been"
+     },
+     {
+      "begin": 7.693,
+      "end": 8.035,
+      "content": "more"
+     },
+     {
+      "begin": 8.055,
+      "end": 8.296,
+      "content": "don't"
+     },
+     {
+      "begin": 8.336,
+      "end": 8.444,
+      "content": "hit"
+     }
+    ],
+    "align_score": 0.407
+   },
+   {
+    "begin": 8.444,
+    "end": 10.464,
+    "content": "my phone unless you can spin i've been in",
+    "confidence": 0.933,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 8.444,
+      "end": 8.725,
+      "content": "my"
+     },
+     {
+      "begin": 8.846,
+      "end": 9.088,
+      "content": "phone"
+     },
+     {
+      "begin": 9.168,
+      "end": 9.349,
+      "content": "unless"
+     },
+     {
+      "begin": 9.37,
+      "end": 9.43,
+      "content": "you"
+     },
+     {
+      "begin": 9.47,
+      "end": 9.571,
+      "content": "can"
+     },
+     {
+      "begin": 9.611,
+      "end": 9.812,
+      "content": "spin"
+     },
+     {
+      "begin": 10.074,
+      "end": 10.175,
+      "content": "i've"
+     },
+     {
+      "begin": 10.195,
+      "end": 10.336,
+      "content": "been"
+     },
+     {
+      "begin": 10.464,
+      "end": 10.464,
+      "content": "in"
+     }
+    ],
+    "align_score": 0.421
+   },
+   {
+    "begin": 10.464,
+    "end": 12.783,
+    "content": "hit mode don't hit my phone unless it's a",
+    "confidence": 0.985,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 10.464,
+      "end": 10.584,
+      "content": "hit"
+     },
+     {
+      "begin": 10.705,
+      "end": 11.168,
+      "content": "mode"
+     },
+     {
+      "begin": 11.288,
+      "end": 11.489,
+      "content": "don't"
+     },
+     {
+      "begin": 11.53,
+      "end": 11.65,
+      "content": "hit"
+     },
+     {
+      "begin": 11.791,
+      "end": 11.912,
+      "content": "my"
+     },
+     {
+      "begin": 12.073,
+      "end": 12.294,
+      "content": "phone"
+     },
+     {
+      "begin": 12.354,
+      "end": 12.636,
+      "content": "unless"
+     },
+     {
+      "begin": 12.783,
+      "end": 12.783,
+      "content": "it's"
+     },
+     {
+      "begin": 12.783,
+      "end": 12.783,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.353
+   },
+   {
+    "begin": 12.783,
+    "end": 14.5,
+    "content": "lick now i'm in lick mode don't hit my",
+    "confidence": 0.959,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 12.783,
+      "end": 12.965,
+      "content": "lick"
+     },
+     {
+      "begin": 13.206,
+      "end": 13.347,
+      "content": "now"
+     },
+     {
+      "begin": 13.387,
+      "end": 13.447,
+      "content": "i'm"
+     },
+     {
+      "begin": 13.488,
+      "end": 13.528,
+      "content": "in"
+     },
+     {
+      "begin": 13.608,
+      "end": 13.789,
+      "content": "lick"
+     },
+     {
+      "begin": 13.91,
+      "end": 14.393,
+      "content": "mode"
+     },
+     {
+      "begin": 14.453,
+      "end": 14.5,
+      "content": "don't"
+     },
+     {
+      "begin": 14.5,
+      "end": 14.5,
+      "content": "hit"
+     },
+     {
+      "begin": 14.5,
+      "end": 14.5,
+      "content": "my"
+     }
+    ],
+    "align_score": 0.389
+   },
+   {
+    "begin": 14.5,
+    "end": 17.057,
+    "content": "phone unless it's a flip when i'm in flip",
+    "confidence": 0.966,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 14.5,
+      "end": 14.883,
+      "content": "phone"
+     },
+     {
+      "begin": 15.044,
+      "end": 15.688,
+      "content": "unless"
+     },
+     {
+      "begin": 15.728,
+      "end": 15.809,
+      "content": "it's"
+     },
+     {
+      "begin": 15.869,
+      "end": 15.889,
+      "content": "a"
+     },
+     {
+      "begin": 15.97,
+      "end": 16.171,
+      "content": "flip"
+     },
+     {
+      "begin": 16.433,
+      "end": 16.533,
+      "content": "when"
+     },
+     {
+      "begin": 16.594,
+      "end": 16.674,
+      "content": "i'm"
+     },
+     {
+      "begin": 16.734,
+      "end": 16.775,
+      "content": "in"
+     },
+     {
+      "begin": 16.835,
+      "end": 17.057,
+      "content": "flip"
+     }
+    ],
+    "align_score": 0.525
+   },
+   {
+    "begin": 17.104,
+    "end": 19.283,
+    "content": "mode don't hit my phone unless it's a whip",
+    "confidence": 0.96,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 17.104,
+      "end": 17.365,
+      "content": "mode"
+     },
+     {
+      "begin": 17.647,
+      "end": 17.848,
+      "content": "don't"
+     },
+     {
+      "begin": 17.908,
+      "end": 18.069,
+      "content": "hit"
+     },
+     {
+      "begin": 18.17,
+      "end": 18.291,
+      "content": "my"
+     },
+     {
+      "begin": 18.452,
+      "end": 18.673,
+      "content": "phone"
+     },
+     {
+      "begin": 18.733,
+      "end": 19.035,
+      "content": "unless"
+     },
+     {
+      "begin": 19.283,
+      "end": 19.283,
+      "content": "it's"
+     },
+     {
+      "begin": 19.283,
+      "end": 19.283,
+      "content": "a"
+     },
+     {
+      "begin": 19.283,
+      "end": 19.283,
+      "content": "whip"
+     }
+    ],
+    "align_score": 0.354
+   },
+   {
+    "begin": 19.283,
+    "end": 20.86,
+    "content": "i'm a bitter bitter bitter niggas used to be",
+    "confidence": 0.874,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 19.283,
+      "end": 19.726,
+      "content": "i'm"
+     },
+     {
+      "begin": 19.806,
+      "end": 19.827,
+      "content": "a"
+     },
+     {
+      "begin": 19.887,
+      "end": 20.128,
+      "content": "bitter"
+     },
+     {
+      "begin": 20.169,
+      "end": 20.37,
+      "content": "bitter"
+     },
+     {
+      "begin": 20.43,
+      "end": 20.652,
+      "content": "bitter"
+     },
+     {
+      "begin": 20.86,
+      "end": 20.86,
+      "content": "niggas"
+     },
+     {
+      "begin": 20.86,
+      "end": 20.86,
+      "content": "used"
+     },
+     {
+      "begin": 20.86,
+      "end": 20.86,
+      "content": "to"
+     },
+     {
+      "begin": 20.86,
+      "end": 20.86,
+      "content": "be"
+     }
+    ],
+    "align_score": 0.541
+   },
+   {
+    "begin": 20.86,
+    "end": 23.543,
+    "content": "my hitters now they bitter bitter bitter running bridges",
+    "confidence": 0.913,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 20.86,
+      "end": 20.941,
+      "content": "my"
+     },
+     {
+      "begin": 21.001,
+      "end": 21.222,
+      "content": "hitters"
+     },
+     {
+      "begin": 21.263,
+      "end": 21.343,
+      "content": "now"
+     },
+     {
+      "begin": 21.484,
+      "end": 22.268,
+      "content": "they"
+     },
+     {
+      "begin": 22.329,
+      "end": 22.55,
+      "content": "bitter"
+     },
+     {
+      "begin": 22.57,
+      "end": 22.792,
+      "content": "bitter"
+     },
+     {
+      "begin": 22.832,
+      "end": 23.013,
+      "content": "bitter"
+     },
+     {
+      "begin": 23.254,
+      "end": 23.475,
+      "content": "running"
+     },
+     {
+      "begin": 23.496,
+      "end": 23.543,
+      "content": "bridges"
+     }
+    ],
+    "align_score": 0.432
+   },
+   {
+    "begin": 23.543,
+    "end": 25.6,
+    "content": "i'm a swimmer i've been grinding Since that Timber,",
+    "confidence": 0.773,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 23.543,
+      "end": 23.844,
+      "content": "i'm"
+     },
+     {
+      "begin": 23.905,
+      "end": 23.925,
+      "content": "a"
+     },
+     {
+      "begin": 23.965,
+      "end": 24.206,
+      "content": "swimmer"
+     },
+     {
+      "begin": 24.468,
+      "end": 24.548,
+      "content": "i've"
+     },
+     {
+      "begin": 24.568,
+      "end": 24.669,
+      "content": "been"
+     },
+     {
+      "begin": 24.709,
+      "end": 24.991,
+      "content": "grinding"
+     },
+     {
+      "begin": 25.011,
+      "end": 25.413,
+      "content": "Since"
+     },
+     {
+      "begin": 25.494,
+      "end": 25.6,
+      "content": "that"
+     },
+     {
+      "begin": 25.6,
+      "end": 25.6,
+      "content": "Timber,"
+     }
+    ],
+    "align_score": 0.501
+   },
+   {
+    "begin": 25.6,
+    "end": 30.783,
+    "content": "Timber, y 'all falling down like Timber, Timber, Timber,",
+    "confidence": 0.803,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 25.6,
+      "end": 26.062,
+      "content": "Timber,"
+     },
+     {
+      "begin": 26.303,
+      "end": 26.323,
+      "content": "y"
+     },
+     {
+      "begin": 26.443,
+      "end": 26.925,
+      "content": "'all"
+     },
+     {
+      "begin": 27.246,
+      "end": 27.728,
+      "content": "falling"
+     },
+     {
+      "begin": 27.828,
+      "end": 28.069,
+      "content": "down"
+     },
+     {
+      "begin": 28.169,
+      "end": 28.35,
+      "content": "like"
+     },
+     {
+      "begin": 28.43,
+      "end": 28.952,
+      "content": "Timber,"
+     },
+     {
+      "begin": 29.213,
+      "end": 29.715,
+      "content": "Timber,"
+     },
+     {
+      "begin": 30.016,
+      "end": 30.783,
+      "content": "Timber,"
+     }
+    ],
+    "align_score": 0.616
+   },
+   {
+    "begin": 30.783,
+    "end": 34.084,
+    "content": "Timber I'm Tintos, Tintos, y 'all's been cold, I",
+    "confidence": 0.724,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 30.783,
+      "end": 31.205,
+      "content": "Timber"
+     },
+     {
+      "begin": 31.386,
+      "end": 31.466,
+      "content": "I'm"
+     },
+     {
+      "begin": 31.647,
+      "end": 32.229,
+      "content": "Tintos,"
+     },
+     {
+      "begin": 32.471,
+      "end": 33.013,
+      "content": "Tintos,"
+     },
+     {
+      "begin": 33.053,
+      "end": 33.073,
+      "content": "y"
+     },
+     {
+      "begin": 33.093,
+      "end": 33.254,
+      "content": "'all's"
+     },
+     {
+      "begin": 33.294,
+      "end": 33.475,
+      "content": "been"
+     },
+     {
+      "begin": 33.555,
+      "end": 33.837,
+      "content": "cold,"
+     },
+     {
+      "begin": 34.084,
+      "end": 34.084,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.437
+   },
+   {
+    "begin": 34.084,
+    "end": 36.04,
+    "content": "sicko's, I been woke, they hit snooze I hate",
+    "confidence": 0.602,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 34.084,
+      "end": 34.627,
+      "content": "sicko's,"
+     },
+     {
+      "begin": 34.747,
+      "end": 34.767,
+      "content": "I"
+     },
+     {
+      "begin": 34.848,
+      "end": 35.069,
+      "content": "been"
+     },
+     {
+      "begin": 35.129,
+      "end": 35.411,
+      "content": "woke,"
+     },
+     {
+      "begin": 35.451,
+      "end": 35.592,
+      "content": "they"
+     },
+     {
+      "begin": 35.692,
+      "end": 35.793,
+      "content": "hit"
+     },
+     {
+      "begin": 35.873,
+      "end": 36.04,
+      "content": "snooze"
+     },
+     {
+      "begin": 36.04,
+      "end": 36.04,
+      "content": "I"
+     },
+     {
+      "begin": 36.04,
+      "end": 36.04,
+      "content": "hate"
+     }
+    ],
+    "align_score": 0.393
+   },
+   {
+    "begin": 36.04,
+    "end": 39.241,
+    "content": "gold, I don't need to move the color, no,",
+    "confidence": 0.732,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.04,
+      "end": 36.161,
+      "content": "gold,"
+     },
+     {
+      "begin": 36.321,
+      "end": 36.342,
+      "content": "I"
+     },
+     {
+      "begin": 36.442,
+      "end": 36.623,
+      "content": "don't"
+     },
+     {
+      "begin": 36.703,
+      "end": 37.085,
+      "content": "need"
+     },
+     {
+      "begin": 37.105,
+      "end": 37.347,
+      "content": "to"
+     },
+     {
+      "begin": 37.487,
+      "end": 38.07,
+      "content": "move"
+     },
+     {
+      "begin": 38.332,
+      "end": 38.392,
+      "content": "the"
+     },
+     {
+      "begin": 38.472,
+      "end": 38.995,
+      "content": "color,"
+     },
+     {
+      "begin": 39.241,
+      "end": 39.241,
+      "content": "no,"
+     }
+    ],
+    "align_score": 0.252
+   },
+   {
+    "begin": 39.241,
+    "end": 42.157,
+    "content": "no, no, I don't need to move coca",
+    "confidence": 0.752,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 39.241,
+      "end": 39.362,
+      "content": "no,"
+     },
+     {
+      "begin": 39.523,
+      "end": 39.583,
+      "content": "no,"
+     },
+     {
+      "begin": 39.744,
+      "end": 39.764,
+      "content": "I"
+     },
+     {
+      "begin": 40.086,
+      "end": 40.448,
+      "content": "don't"
+     },
+     {
+      "begin": 40.85,
+      "end": 41.091,
+      "content": "need"
+     },
+     {
+      "begin": 41.132,
+      "end": 41.252,
+      "content": "to"
+     },
+     {
+      "begin": 41.353,
+      "end": 41.594,
+      "content": "move"
+     },
+     {
+      "begin": 41.634,
+      "end": 42.157,
+      "content": "coca"
+     }
+    ],
+    "align_score": 0.214
+   },
+   {
+    "begin": 43.224,
+    "end": 45.917,
+    "content": "Every day a new whip, new shit missing, honey,",
+    "confidence": 0.766,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 43.224,
+      "end": 43.425,
+      "content": "Every"
+     },
+     {
+      "begin": 43.485,
+      "end": 43.666,
+      "content": "day"
+     },
+     {
+      "begin": 43.767,
+      "end": 43.787,
+      "content": "a"
+     },
+     {
+      "begin": 43.827,
+      "end": 44.028,
+      "content": "new"
+     },
+     {
+      "begin": 44.149,
+      "end": 44.33,
+      "content": "whip,"
+     },
+     {
+      "begin": 44.47,
+      "end": 44.611,
+      "content": "new"
+     },
+     {
+      "begin": 44.732,
+      "end": 44.953,
+      "content": "shit"
+     },
+     {
+      "begin": 45.033,
+      "end": 45.475,
+      "content": "missing,"
+     },
+     {
+      "begin": 45.696,
+      "end": 45.917,
+      "content": "honey,"
+     }
+    ],
+    "align_score": 0.428
+   },
+   {
+    "begin": 46.003,
+    "end": 48.423,
+    "content": "blue bills to flip, deal it to a dealership",
+    "confidence": 0.766,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 46.003,
+      "end": 46.184,
+      "content": "blue"
+     },
+     {
+      "begin": 46.264,
+      "end": 46.586,
+      "content": "bills"
+     },
+     {
+      "begin": 46.606,
+      "end": 46.707,
+      "content": "to"
+     },
+     {
+      "begin": 46.827,
+      "end": 47.069,
+      "content": "flip,"
+     },
+     {
+      "begin": 47.27,
+      "end": 47.37,
+      "content": "deal"
+     },
+     {
+      "begin": 47.451,
+      "end": 47.491,
+      "content": "it"
+     },
+     {
+      "begin": 47.551,
+      "end": 47.652,
+      "content": "to"
+     },
+     {
+      "begin": 47.752,
+      "end": 47.773,
+      "content": "a"
+     },
+     {
+      "begin": 47.853,
+      "end": 48.423,
+      "content": "dealership"
+     }
+    ],
+    "align_score": 0.439
+   },
+   {
+    "begin": 48.423,
+    "end": 49.781,
+    "content": "You know if you ain't finished, I don't like",
+    "confidence": 0.666,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 48.423,
+      "end": 48.705,
+      "content": "You"
+     },
+     {
+      "begin": 48.766,
+      "end": 48.886,
+      "content": "know"
+     },
+     {
+      "begin": 48.967,
+      "end": 49.007,
+      "content": "if"
+     },
+     {
+      "begin": 49.048,
+      "end": 49.148,
+      "content": "you"
+     },
+     {
+      "begin": 49.269,
+      "end": 49.41,
+      "content": "ain't"
+     },
+     {
+      "begin": 49.471,
+      "end": 49.781,
+      "content": "finished,"
+     },
+     {
+      "begin": 49.781,
+      "end": 49.781,
+      "content": "I"
+     },
+     {
+      "begin": 49.781,
+      "end": 49.781,
+      "content": "don't"
+     },
+     {
+      "begin": 49.781,
+      "end": 49.781,
+      "content": "like"
+     }
+    ],
+    "align_score": 0.205
+   },
+   {
+    "begin": 49.781,
+    "end": 52.461,
+    "content": "it, label, license, mind, pitch I can bet the",
+    "confidence": 0.64,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 49.781,
+      "end": 50.163,
+      "content": "it,"
+     },
+     {
+      "begin": 50.424,
+      "end": 50.726,
+      "content": "label,"
+     },
+     {
+      "begin": 50.847,
+      "end": 51.088,
+      "content": "license,"
+     },
+     {
+      "begin": 51.249,
+      "end": 51.45,
+      "content": "mind,"
+     },
+     {
+      "begin": 51.631,
+      "end": 51.812,
+      "content": "pitch"
+     },
+     {
+      "begin": 52.153,
+      "end": 52.174,
+      "content": "I"
+     },
+     {
+      "begin": 52.254,
+      "end": 52.375,
+      "content": "can"
+     },
+     {
+      "begin": 52.455,
+      "end": 52.461,
+      "content": "bet"
+     },
+     {
+      "begin": 52.461,
+      "end": 52.461,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.298
+   },
+   {
+    "begin": 52.461,
+    "end": 55.362,
+    "content": "rules and the rules and the rules I've been",
+    "confidence": 0.741,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 52.461,
+      "end": 52.863,
+      "content": "rules"
+     },
+     {
+      "begin": 53.165,
+      "end": 53.346,
+      "content": "and"
+     },
+     {
+      "begin": 53.547,
+      "end": 53.647,
+      "content": "the"
+     },
+     {
+      "begin": 53.728,
+      "end": 54.13,
+      "content": "rules"
+     },
+     {
+      "begin": 54.25,
+      "end": 54.331,
+      "content": "and"
+     },
+     {
+      "begin": 54.351,
+      "end": 54.572,
+      "content": "the"
+     },
+     {
+      "begin": 54.632,
+      "end": 54.954,
+      "content": "rules"
+     },
+     {
+      "begin": 55.362,
+      "end": 55.362,
+      "content": "I've"
+     },
+     {
+      "begin": 55.362,
+      "end": 55.362,
+      "content": "been"
+     }
+    ],
+    "align_score": 0.193
+   },
+   {
+    "begin": 55.362,
+    "end": 57.281,
+    "content": "on the coast when I hit the coast of",
+    "confidence": 0.713,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 55.362,
+      "end": 55.402,
+      "content": "on"
+     },
+     {
+      "begin": 55.442,
+      "end": 55.624,
+      "content": "the"
+     },
+     {
+      "begin": 56.167,
+      "end": 56.549,
+      "content": "coast"
+     },
+     {
+      "begin": 56.75,
+      "end": 57.052,
+      "content": "when"
+     },
+     {
+      "begin": 57.173,
+      "end": 57.193,
+      "content": "I"
+     },
+     {
+      "begin": 57.274,
+      "end": 57.281,
+      "content": "hit"
+     },
+     {
+      "begin": 57.281,
+      "end": 57.281,
+      "content": "the"
+     },
+     {
+      "begin": 57.281,
+      "end": 57.281,
+      "content": "coast"
+     },
+     {
+      "begin": 57.281,
+      "end": 57.281,
+      "content": "of"
+     }
+    ],
+    "align_score": 0.233
+   },
+   {
+    "begin": 57.281,
+    "end": 61.28,
+    "content": "glass I've been through the malls with my motherfuckers",
+    "confidence": 0.641,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 57.281,
+      "end": 57.462,
+      "content": "glass"
+     },
+     {
+      "begin": 57.602,
+      "end": 57.763,
+      "content": "I've"
+     },
+     {
+      "begin": 57.823,
+      "end": 58.245,
+      "content": "been"
+     },
+     {
+      "begin": 58.627,
+      "end": 58.868,
+      "content": "through"
+     },
+     {
+      "begin": 59.13,
+      "end": 59.23,
+      "content": "the"
+     },
+     {
+      "begin": 59.351,
+      "end": 59.672,
+      "content": "malls"
+     },
+     {
+      "begin": 59.732,
+      "end": 59.853,
+      "content": "with"
+     },
+     {
+      "begin": 59.893,
+      "end": 60.034,
+      "content": "my"
+     },
+     {
+      "begin": 60.094,
+      "end": 61.28,
+      "content": "motherfuckers"
+     }
+    ],
+    "align_score": 0.247
+   },
+   {
+    "begin": 61.28,
+    "end": 64.282,
+    "content": "Yeah, cold, cold, cold, cold",
+    "confidence": 0.53,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 61.28,
+      "end": 61.401,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 62.467,
+      "end": 62.93,
+      "content": "cold,"
+     },
+     {
+      "begin": 63.272,
+      "end": 63.614,
+      "content": "cold,"
+     },
+     {
+      "begin": 63.816,
+      "end": 64.037,
+      "content": "cold,"
+     },
+     {
+      "begin": 64.077,
+      "end": 64.282,
+      "content": "cold"
+     }
+    ],
+    "align_score": 0.245
+   },
+   {
+    "begin": 64.282,
+    "end": 67.3,
+    "content": "I've been in here more and more",
+    "confidence": 0.893,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 64.282,
+      "end": 64.483,
+      "content": "I've"
+     },
+     {
+      "begin": 65.046,
+      "end": 65.187,
+      "content": "been"
+     },
+     {
+      "begin": 65.247,
+      "end": 65.288,
+      "content": "in"
+     },
+     {
+      "begin": 65.368,
+      "end": 65.569,
+      "content": "here"
+     },
+     {
+      "begin": 65.63,
+      "end": 65.932,
+      "content": "more"
+     },
+     {
+      "begin": 66.072,
+      "end": 66.173,
+      "content": "and"
+     },
+     {
+      "begin": 66.213,
+      "end": 67.3,
+      "content": "more"
+     }
+    ],
+    "align_score": 0.253
+   },
+   {
+    "begin": 67.381,
+    "end": 70.599,
+    "content": "Off of the dome, I don't need a pencil",
+    "confidence": 0.924,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 67.381,
+      "end": 67.603,
+      "content": "Off"
+     },
+     {
+      "begin": 68.085,
+      "end": 68.126,
+      "content": "of"
+     },
+     {
+      "begin": 68.226,
+      "end": 68.347,
+      "content": "the"
+     },
+     {
+      "begin": 68.447,
+      "end": 68.87,
+      "content": "dome,"
+     },
+     {
+      "begin": 69.292,
+      "end": 69.312,
+      "content": "I"
+     },
+     {
+      "begin": 69.372,
+      "end": 69.513,
+      "content": "don't"
+     },
+     {
+      "begin": 69.533,
+      "end": 69.654,
+      "content": "need"
+     },
+     {
+      "begin": 69.734,
+      "end": 69.754,
+      "content": "a"
+     },
+     {
+      "begin": 69.815,
+      "end": 70.599,
+      "content": "pencil"
+     }
+    ],
+    "align_score": 0.467
+   }
+  ]
+ }
+}

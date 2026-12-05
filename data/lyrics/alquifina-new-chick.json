@@ -1,0 +1,1532 @@
+{
+ "duration_seconds": 113,
+ "language": "en",
+ "songTitle": "Alquifina (New Chick)",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T21:55:37.295Z",
+  "confidence": 0.839,
+  "mismatched_lines": 3,
+  "sheet_lines": 0,
+  "heard_words": 234,
+  "ctc_aligned_lines": 32,
+  "timing": {
+   "align_seconds": 12,
+   "separate_seconds": 62,
+   "asr_seconds": 67.6,
+   "map_seconds": 0
+  }
+ },
+ "plain": "Oh, yeah, oh Oh,\nyeah, oh Hey, Dak, turn this shit up Babe,\ngirl, I knew you were the one for me\nWhen I first saw you smile,\nyour vibe spoke to me, oh, it was conducive,\nsomething I wanted in my life, a solution, oh\nyeah, yeah, yeah, yeah, you my new chick, oh\nyeah, yeah, yeah, yeah, we exclusive,\nbaby girl,\nthe way you walk, the way you talk, the\nway you play, baby girl, I feel amazing when\ninside of you, also smooth shit, when you neck\nain't got the neck tight, neck tighter than our\nnooses oh you got this pollution baby is a\ncrucial still your heart and boosting whoa I never\nkeep a count of my money when we loot\nshit, we've been skimming all of these dummies and\nthey're clueless, whoa, that's my new chick, oh,\nand she got that Aquafina, oh, yeah, splash, splash,\nAquafina, yeah, she got that Aquafina, oh, oh, splash,\nAquafina,\noh, There's something about your vibe, baby.\nI can tell you down a ride.\nYour love be crazy.\nGirl, you must be out your mind.\nYour love be wavy.\nGirl, you must be alkaline.\nOh, oh, oh, oh.\nYeah, I will feel the oh, oh, oh, oh.\nYeah, I will feel the oh, oh, oh, oh.\nYeah, I will feel the oh, Girl, I will\nfeel the oh.\nWhen it's up, topping.",
+ "timed": {
+  "line": [
+   {
+    "begin": 3.36,
+    "end": 8.697,
+    "content": "Oh, yeah, oh Oh,",
+    "confidence": 0.338,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 3.36,
+      "end": 5.126,
+      "content": "Oh,"
+     },
+     {
+      "begin": 6.41,
+      "end": 6.49,
+      "content": "yeah,"
+     },
+     {
+      "begin": 8.437,
+      "end": 8.577,
+      "content": "oh"
+     },
+     {
+      "begin": 8.657,
+      "end": 8.697,
+      "content": "Oh,"
+     }
+    ],
+    "align_score": 0.152
+   },
+   {
+    "begin": 13.12,
+    "end": 23.26,
+    "content": "yeah, oh Hey, Dak, turn this shit up Babe,",
+    "confidence": 0.75,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.12,
+      "end": 13.661,
+      "content": "yeah,"
+     },
+     {
+      "begin": 15.545,
+      "end": 15.826,
+      "content": "oh"
+     },
+     {
+      "begin": 18.451,
+      "end": 19.893,
+      "content": "Hey,"
+     },
+     {
+      "begin": 20.134,
+      "end": 20.334,
+      "content": "Dak,"
+     },
+     {
+      "begin": 20.775,
+      "end": 20.895,
+      "content": "turn"
+     },
+     {
+      "begin": 20.915,
+      "end": 20.995,
+      "content": "this"
+     },
+     {
+      "begin": 21.076,
+      "end": 21.256,
+      "content": "shit"
+     },
+     {
+      "begin": 21.356,
+      "end": 21.436,
+      "content": "up"
+     },
+     {
+      "begin": 22.498,
+      "end": 23.26,
+      "content": "Babe,"
+     }
+    ],
+    "align_score": 0.371
+   },
+   {
+    "begin": 23.522,
+    "end": 27.145,
+    "content": "girl, I knew you were the one for me",
+    "confidence": 0.985,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 23.522,
+      "end": 24.386,
+      "content": "girl,"
+     },
+     {
+      "begin": 24.768,
+      "end": 24.788,
+      "content": "I"
+     },
+     {
+      "begin": 25.009,
+      "end": 25.17,
+      "content": "knew"
+     },
+     {
+      "begin": 25.371,
+      "end": 25.471,
+      "content": "you"
+     },
+     {
+      "begin": 25.592,
+      "end": 25.913,
+      "content": "were"
+     },
+     {
+      "begin": 25.953,
+      "end": 26.054,
+      "content": "the"
+     },
+     {
+      "begin": 26.295,
+      "end": 26.375,
+      "content": "one"
+     },
+     {
+      "begin": 26.415,
+      "end": 26.556,
+      "content": "for"
+     },
+     {
+      "begin": 27.145,
+      "end": 27.145,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.251
+   },
+   {
+    "begin": 27.145,
+    "end": 29.739,
+    "content": "When I first saw you smile,",
+    "confidence": 0.876,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 27.145,
+      "end": 27.366,
+      "content": "When"
+     },
+     {
+      "begin": 27.587,
+      "end": 27.608,
+      "content": "I"
+     },
+     {
+      "begin": 27.789,
+      "end": 28.211,
+      "content": "first"
+     },
+     {
+      "begin": 28.291,
+      "end": 28.492,
+      "content": "saw"
+     },
+     {
+      "begin": 28.633,
+      "end": 28.714,
+      "content": "you"
+     },
+     {
+      "begin": 28.794,
+      "end": 29.739,
+      "content": "smile,"
+     }
+    ],
+    "align_score": 0.653
+   },
+   {
+    "begin": 30.223,
+    "end": 34.244,
+    "content": "your vibe spoke to me, oh, it was conducive,",
+    "confidence": 0.914,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 30.223,
+      "end": 30.404,
+      "content": "your"
+     },
+     {
+      "begin": 30.665,
+      "end": 30.906,
+      "content": "vibe"
+     },
+     {
+      "begin": 30.966,
+      "end": 31.247,
+      "content": "spoke"
+     },
+     {
+      "begin": 31.308,
+      "end": 31.368,
+      "content": "to"
+     },
+     {
+      "begin": 31.488,
+      "end": 31.589,
+      "content": "me,"
+     },
+     {
+      "begin": 31.99,
+      "end": 32.131,
+      "content": "oh,"
+     },
+     {
+      "begin": 32.994,
+      "end": 33.034,
+      "content": "it"
+     },
+     {
+      "begin": 33.094,
+      "end": 33.215,
+      "content": "was"
+     },
+     {
+      "begin": 33.275,
+      "end": 34.244,
+      "content": "conducive,"
+     }
+    ],
+    "align_score": 0.324
+   },
+   {
+    "begin": 34.244,
+    "end": 37.124,
+    "content": "something I wanted in my life, a solution, oh",
+    "confidence": 0.967,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 34.244,
+      "end": 34.585,
+      "content": "something"
+     },
+     {
+      "begin": 34.706,
+      "end": 34.726,
+      "content": "I"
+     },
+     {
+      "begin": 34.806,
+      "end": 35.108,
+      "content": "wanted"
+     },
+     {
+      "begin": 35.188,
+      "end": 35.228,
+      "content": "in"
+     },
+     {
+      "begin": 35.289,
+      "end": 35.409,
+      "content": "my"
+     },
+     {
+      "begin": 35.51,
+      "end": 35.751,
+      "content": "life,"
+     },
+     {
+      "begin": 35.851,
+      "end": 35.872,
+      "content": "a"
+     },
+     {
+      "begin": 35.992,
+      "end": 36.555,
+      "content": "solution,"
+     },
+     {
+      "begin": 36.957,
+      "end": 37.124,
+      "content": "oh"
+     }
+    ],
+    "align_score": 0.633
+   },
+   {
+    "begin": 37.124,
+    "end": 39.1,
+    "content": "yeah, yeah, yeah, yeah, you my new chick, oh",
+    "confidence": 0.875,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 37.124,
+      "end": 37.385,
+      "content": "yeah,"
+     },
+     {
+      "begin": 37.466,
+      "end": 37.687,
+      "content": "yeah,"
+     },
+     {
+      "begin": 37.787,
+      "end": 38.008,
+      "content": "yeah,"
+     },
+     {
+      "begin": 38.129,
+      "end": 38.33,
+      "content": "yeah,"
+     },
+     {
+      "begin": 38.41,
+      "end": 38.491,
+      "content": "you"
+     },
+     {
+      "begin": 38.591,
+      "end": 38.692,
+      "content": "my"
+     },
+     {
+      "begin": 39.074,
+      "end": 39.1,
+      "content": "new"
+     },
+     {
+      "begin": 39.1,
+      "end": 39.1,
+      "content": "chick,"
+     },
+     {
+      "begin": 39.1,
+      "end": 39.1,
+      "content": "oh"
+     }
+    ],
+    "align_score": 0.357
+   },
+   {
+    "begin": 39.1,
+    "end": 41.897,
+    "content": "yeah, yeah, yeah, yeah, we exclusive,",
+    "confidence": 0.9,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 39.1,
+      "end": 39.624,
+      "content": "yeah,"
+     },
+     {
+      "begin": 39.764,
+      "end": 40.046,
+      "content": "yeah,"
+     },
+     {
+      "begin": 40.127,
+      "end": 40.348,
+      "content": "yeah,"
+     },
+     {
+      "begin": 40.469,
+      "end": 40.67,
+      "content": "yeah,"
+     },
+     {
+      "begin": 40.831,
+      "end": 40.972,
+      "content": "we"
+     },
+     {
+      "begin": 41.253,
+      "end": 41.897,
+      "content": "exclusive,"
+     }
+    ],
+    "align_score": 0.354
+   },
+   {
+    "begin": 42.445,
+    "end": 44.54,
+    "content": "baby girl,",
+    "confidence": 0.987,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.445,
+      "end": 43.19,
+      "content": "baby"
+     },
+     {
+      "begin": 43.553,
+      "end": 44.54,
+      "content": "girl,"
+     }
+    ],
+    "align_score": 0.157
+   },
+   {
+    "begin": 44.583,
+    "end": 46.776,
+    "content": "the way you walk, the way you talk, the",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 44.583,
+      "end": 44.684,
+      "content": "the"
+     },
+     {
+      "begin": 44.785,
+      "end": 44.925,
+      "content": "way"
+     },
+     {
+      "begin": 45.046,
+      "end": 45.127,
+      "content": "you"
+     },
+     {
+      "begin": 45.308,
+      "end": 45.589,
+      "content": "walk,"
+     },
+     {
+      "begin": 45.67,
+      "end": 45.75,
+      "content": "the"
+     },
+     {
+      "begin": 45.831,
+      "end": 45.972,
+      "content": "way"
+     },
+     {
+      "begin": 46.072,
+      "end": 46.133,
+      "content": "you"
+     },
+     {
+      "begin": 46.354,
+      "end": 46.595,
+      "content": "talk,"
+     },
+     {
+      "begin": 46.716,
+      "end": 46.776,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.766
+   },
+   {
+    "begin": 46.842,
+    "end": 51.4,
+    "content": "way you play, baby girl, I feel amazing when",
+    "confidence": 0.982,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 46.842,
+      "end": 46.962,
+      "content": "way"
+     },
+     {
+      "begin": 47.043,
+      "end": 47.123,
+      "content": "you"
+     },
+     {
+      "begin": 47.344,
+      "end": 47.584,
+      "content": "play,"
+     },
+     {
+      "begin": 47.905,
+      "end": 48.708,
+      "content": "baby"
+     },
+     {
+      "begin": 48.828,
+      "end": 49.551,
+      "content": "girl,"
+     },
+     {
+      "begin": 50.112,
+      "end": 50.132,
+      "content": "I"
+     },
+     {
+      "begin": 50.333,
+      "end": 50.634,
+      "content": "feel"
+     },
+     {
+      "begin": 50.734,
+      "end": 51.4,
+      "content": "amazing"
+     },
+     {
+      "begin": 51.4,
+      "end": 51.4,
+      "content": "when"
+     }
+    ],
+    "align_score": 0.832
+   },
+   {
+    "begin": 51.4,
+    "end": 55.804,
+    "content": "inside of you, also smooth shit, when you neck",
+    "confidence": 0.852,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 51.4,
+      "end": 52.846,
+      "content": "inside"
+     },
+     {
+      "begin": 53.107,
+      "end": 53.288,
+      "content": "of"
+     },
+     {
+      "begin": 53.328,
+      "end": 53.448,
+      "content": "you,"
+     },
+     {
+      "begin": 54.432,
+      "end": 54.673,
+      "content": "also"
+     },
+     {
+      "begin": 54.753,
+      "end": 55.054,
+      "content": "smooth"
+     },
+     {
+      "begin": 55.135,
+      "end": 55.315,
+      "content": "shit,"
+     },
+     {
+      "begin": 55.436,
+      "end": 55.516,
+      "content": "when"
+     },
+     {
+      "begin": 55.576,
+      "end": 55.677,
+      "content": "you"
+     },
+     {
+      "begin": 55.777,
+      "end": 55.804,
+      "content": "neck"
+     }
+    ],
+    "align_score": 0.518
+   },
+   {
+    "begin": 55.804,
+    "end": 57.221,
+    "content": "ain't got the neck tight, neck tighter than our",
+    "confidence": 0.704,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 55.804,
+      "end": 56.066,
+      "content": "ain't"
+     },
+     {
+      "begin": 56.106,
+      "end": 56.227,
+      "content": "got"
+     },
+     {
+      "begin": 56.267,
+      "end": 56.348,
+      "content": "the"
+     },
+     {
+      "begin": 56.468,
+      "end": 56.609,
+      "content": "neck"
+     },
+     {
+      "begin": 56.751,
+      "end": 56.952,
+      "content": "tight,"
+     },
+     {
+      "begin": 56.992,
+      "end": 57.073,
+      "content": "neck"
+     },
+     {
+      "begin": 57.093,
+      "end": 57.221,
+      "content": "tighter"
+     },
+     {
+      "begin": 57.221,
+      "end": 57.221,
+      "content": "than"
+     },
+     {
+      "begin": 57.221,
+      "end": 57.221,
+      "content": "our"
+     }
+    ],
+    "align_score": 0.446
+   },
+   {
+    "begin": 57.221,
+    "end": 61.358,
+    "content": "nooses oh you got this pollution baby is a",
+    "confidence": 0.773,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 57.221,
+      "end": 58.265,
+      "content": "nooses"
+     },
+     {
+      "begin": 58.707,
+      "end": 59.249,
+      "content": "oh"
+     },
+     {
+      "begin": 59.591,
+      "end": 59.731,
+      "content": "you"
+     },
+     {
+      "begin": 59.771,
+      "end": 59.912,
+      "content": "got"
+     },
+     {
+      "begin": 59.952,
+      "end": 60.032,
+      "content": "this"
+     },
+     {
+      "begin": 60.093,
+      "end": 60.575,
+      "content": "pollution"
+     },
+     {
+      "begin": 60.775,
+      "end": 61.076,
+      "content": "baby"
+     },
+     {
+      "begin": 61.197,
+      "end": 61.257,
+      "content": "is"
+     },
+     {
+      "begin": 61.337,
+      "end": 61.358,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.406
+   },
+   {
+    "begin": 61.403,
+    "end": 64.419,
+    "content": "crucial still your heart and boosting whoa I never",
+    "confidence": 0.515,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 61.403,
+      "end": 61.926,
+      "content": "crucial"
+     },
+     {
+      "begin": 61.966,
+      "end": 62.208,
+      "content": "still"
+     },
+     {
+      "begin": 62.268,
+      "end": 62.348,
+      "content": "your"
+     },
+     {
+      "begin": 62.368,
+      "end": 62.549,
+      "content": "heart"
+     },
+     {
+      "begin": 62.59,
+      "end": 62.69,
+      "content": "and"
+     },
+     {
+      "begin": 62.771,
+      "end": 63.293,
+      "content": "boosting"
+     },
+     {
+      "begin": 63.454,
+      "end": 63.695,
+      "content": "whoa"
+     },
+     {
+      "begin": 63.997,
+      "end": 64.017,
+      "content": "I"
+     },
+     {
+      "begin": 64.238,
+      "end": 64.419,
+      "content": "never"
+     }
+    ],
+    "align_score": 0.376
+   },
+   {
+    "begin": 66.592,
+    "end": 68.404,
+    "content": "keep a count of my money when we loot",
+    "confidence": 0.849,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 66.592,
+      "end": 66.772,
+      "content": "keep"
+     },
+     {
+      "begin": 66.853,
+      "end": 66.873,
+      "content": "a"
+     },
+     {
+      "begin": 66.933,
+      "end": 67.134,
+      "content": "count"
+     },
+     {
+      "begin": 67.194,
+      "end": 67.234,
+      "content": "of"
+     },
+     {
+      "begin": 67.274,
+      "end": 67.375,
+      "content": "my"
+     },
+     {
+      "begin": 67.455,
+      "end": 67.676,
+      "content": "money"
+     },
+     {
+      "begin": 67.756,
+      "end": 67.876,
+      "content": "when"
+     },
+     {
+      "begin": 67.937,
+      "end": 68.017,
+      "content": "we"
+     },
+     {
+      "begin": 68.097,
+      "end": 68.404,
+      "content": "loot"
+     }
+    ],
+    "align_score": 0.849
+   },
+   {
+    "begin": 68.404,
+    "end": 70.061,
+    "content": "shit, we've been skimming all of these dummies and",
+    "confidence": 0.907,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 68.404,
+      "end": 68.545,
+      "content": "shit,"
+     },
+     {
+      "begin": 68.787,
+      "end": 68.947,
+      "content": "we've"
+     },
+     {
+      "begin": 68.968,
+      "end": 69.108,
+      "content": "been"
+     },
+     {
+      "begin": 69.189,
+      "end": 69.551,
+      "content": "skimming"
+     },
+     {
+      "begin": 69.631,
+      "end": 69.732,
+      "content": "all"
+     },
+     {
+      "begin": 69.833,
+      "end": 69.893,
+      "content": "of"
+     },
+     {
+      "begin": 69.913,
+      "end": 70.034,
+      "content": "these"
+     },
+     {
+      "begin": 70.061,
+      "end": 70.061,
+      "content": "dummies"
+     },
+     {
+      "begin": 70.061,
+      "end": 70.061,
+      "content": "and"
+     }
+    ],
+    "align_score": 0.608
+   },
+   {
+    "begin": 70.061,
+    "end": 74.798,
+    "content": "they're clueless, whoa, that's my new chick, oh,",
+    "confidence": 0.775,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 70.061,
+      "end": 70.643,
+      "content": "they're"
+     },
+     {
+      "begin": 70.743,
+      "end": 71.245,
+      "content": "clueless,"
+     },
+     {
+      "begin": 71.727,
+      "end": 72.871,
+      "content": "whoa,"
+     },
+     {
+      "begin": 73.373,
+      "end": 73.734,
+      "content": "that's"
+     },
+     {
+      "begin": 73.855,
+      "end": 73.955,
+      "content": "my"
+     },
+     {
+      "begin": 74.176,
+      "end": 74.336,
+      "content": "new"
+     },
+     {
+      "begin": 74.397,
+      "end": 74.618,
+      "content": "chick,"
+     },
+     {
+      "begin": 74.698,
+      "end": 74.798,
+      "content": "oh,"
+     }
+    ],
+    "align_score": 0.247
+   },
+   {
+    "begin": 75.843,
+    "end": 78.54,
+    "content": "and she got that Aquafina, oh, yeah, splash, splash,",
+    "confidence": 0.838,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 75.843,
+      "end": 75.923,
+      "content": "and"
+     },
+     {
+      "begin": 75.964,
+      "end": 76.024,
+      "content": "she"
+     },
+     {
+      "begin": 76.104,
+      "end": 76.245,
+      "content": "got"
+     },
+     {
+      "begin": 76.265,
+      "end": 76.386,
+      "content": "that"
+     },
+     {
+      "begin": 76.506,
+      "end": 77.028,
+      "content": "Aquafina,"
+     },
+     {
+      "begin": 77.209,
+      "end": 77.45,
+      "content": "oh,"
+     },
+     {
+      "begin": 77.752,
+      "end": 77.993,
+      "content": "yeah,"
+     },
+     {
+      "begin": 78.375,
+      "end": 78.54,
+      "content": "splash,"
+     },
+     {
+      "begin": 78.54,
+      "end": 78.54,
+      "content": "splash,"
+     }
+    ],
+    "align_score": 0.444
+   },
+   {
+    "begin": 78.54,
+    "end": 83.8,
+    "content": "Aquafina, yeah, she got that Aquafina, oh, oh, splash,",
+    "confidence": 0.931,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 78.54,
+      "end": 80.648,
+      "content": "Aquafina,"
+     },
+     {
+      "begin": 81.09,
+      "end": 81.27,
+      "content": "yeah,"
+     },
+     {
+      "begin": 81.291,
+      "end": 81.391,
+      "content": "she"
+     },
+     {
+      "begin": 81.451,
+      "end": 81.592,
+      "content": "got"
+     },
+     {
+      "begin": 81.632,
+      "end": 81.792,
+      "content": "that"
+     },
+     {
+      "begin": 81.853,
+      "end": 82.375,
+      "content": "Aquafina,"
+     },
+     {
+      "begin": 82.535,
+      "end": 82.575,
+      "content": "oh,"
+     },
+     {
+      "begin": 82.856,
+      "end": 82.957,
+      "content": "oh,"
+     },
+     {
+      "begin": 83.037,
+      "end": 83.8,
+      "content": "splash,"
+     }
+    ],
+    "align_score": 0.307
+   },
+   {
+    "begin": 83.848,
+    "end": 84.82,
+    "content": "Aquafina,",
+    "confidence": 0.957,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 83.848,
+      "end": 84.82,
+      "content": "Aquafina,"
+     }
+    ],
+    "align_score": 0.191
+   },
+   {
+    "begin": 86.121,
+    "end": 89.223,
+    "content": "oh, There's something about your vibe, baby.",
+    "confidence": 0.897,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 86.121,
+      "end": 86.302,
+      "content": "oh,"
+     },
+     {
+      "begin": 86.744,
+      "end": 86.925,
+      "content": "There's"
+     },
+     {
+      "begin": 86.945,
+      "end": 87.247,
+      "content": "something"
+     },
+     {
+      "begin": 87.347,
+      "end": 87.669,
+      "content": "about"
+     },
+     {
+      "begin": 87.729,
+      "end": 88.011,
+      "content": "your"
+     },
+     {
+      "begin": 88.795,
+      "end": 89.223,
+      "content": "vibe,"
+     },
+     {
+      "begin": 89.223,
+      "end": 89.223,
+      "content": "baby."
+     }
+    ],
+    "align_score": 0.619
+   },
+   {
+    "begin": 89.223,
+    "end": 90.926,
+    "content": "I can tell you down a ride.",
+    "confidence": 0.855,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 89.223,
+      "end": 89.243,
+      "content": "I"
+     },
+     {
+      "begin": 89.606,
+      "end": 89.727,
+      "content": "can"
+     },
+     {
+      "begin": 89.787,
+      "end": 89.948,
+      "content": "tell"
+     },
+     {
+      "begin": 89.989,
+      "end": 90.069,
+      "content": "you"
+     },
+     {
+      "begin": 90.15,
+      "end": 90.412,
+      "content": "down"
+     },
+     {
+      "begin": 90.533,
+      "end": 90.553,
+      "content": "a"
+     },
+     {
+      "begin": 90.654,
+      "end": 90.926,
+      "content": "ride."
+     }
+    ],
+    "align_score": 0.685
+   },
+   {
+    "begin": 90.926,
+    "end": 91.782,
+    "content": "Your love be crazy.",
+    "confidence": 0.964,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 90.926,
+      "end": 91.067,
+      "content": "Your"
+     },
+     {
+      "begin": 91.107,
+      "end": 91.249,
+      "content": "love"
+     },
+     {
+      "begin": 91.289,
+      "end": 91.35,
+      "content": "be"
+     },
+     {
+      "begin": 91.45,
+      "end": 91.782,
+      "content": "crazy."
+     }
+    ],
+    "align_score": 0.532
+   },
+   {
+    "begin": 91.782,
+    "end": 93.081,
+    "content": "Girl, you must be out your mind.",
+    "confidence": 0.981,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 91.782,
+      "end": 92.266,
+      "content": "Girl,"
+     },
+     {
+      "begin": 92.286,
+      "end": 92.366,
+      "content": "you"
+     },
+     {
+      "begin": 92.447,
+      "end": 92.588,
+      "content": "must"
+     },
+     {
+      "begin": 92.649,
+      "end": 92.729,
+      "content": "be"
+     },
+     {
+      "begin": 92.911,
+      "end": 93.011,
+      "content": "out"
+     },
+     {
+      "begin": 93.072,
+      "end": 93.081,
+      "content": "your"
+     },
+     {
+      "begin": 93.081,
+      "end": 93.081,
+      "content": "mind."
+     }
+    ],
+    "align_score": 0.553
+   },
+   {
+    "begin": 93.081,
+    "end": 94.14,
+    "content": "Your love be wavy.",
+    "confidence": 0.988,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 93.081,
+      "end": 93.707,
+      "content": "Your"
+     },
+     {
+      "begin": 93.767,
+      "end": 93.929,
+      "content": "love"
+     },
+     {
+      "begin": 93.969,
+      "end": 94.03,
+      "content": "be"
+     },
+     {
+      "begin": 94.11,
+      "end": 94.14,
+      "content": "wavy."
+     }
+    ],
+    "align_score": 0.503
+   },
+   {
+    "begin": 94.14,
+    "end": 96.323,
+    "content": "Girl, you must be alkaline.",
+    "confidence": 0.992,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 94.14,
+      "end": 94.563,
+      "content": "Girl,"
+     },
+     {
+      "begin": 94.946,
+      "end": 95.026,
+      "content": "you"
+     },
+     {
+      "begin": 95.107,
+      "end": 95.248,
+      "content": "must"
+     },
+     {
+      "begin": 95.288,
+      "end": 95.369,
+      "content": "be"
+     },
+     {
+      "begin": 95.611,
+      "end": 96.323,
+      "content": "alkaline."
+     }
+    ],
+    "align_score": 0.553
+   },
+   {
+    "begin": 96.323,
+    "end": 98.799,
+    "content": "Oh, oh, oh, oh.",
+    "confidence": 0.477,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 96.323,
+      "end": 96.363,
+      "content": "Oh,"
+     },
+     {
+      "begin": 97.068,
+      "end": 97.672,
+      "content": "oh,"
+     },
+     {
+      "begin": 97.994,
+      "end": 98.135,
+      "content": "oh,"
+     },
+     {
+      "begin": 98.457,
+      "end": 98.799,
+      "content": "oh."
+     }
+    ],
+    "align_score": 0.216
+   },
+   {
+    "begin": 99.4,
+    "end": 102.1,
+    "content": "Yeah, I will feel the oh, oh, oh, oh.",
+    "confidence": 0.636,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 99.4,
+      "end": 99.782,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 100.406,
+      "end": 100.426,
+      "content": "I"
+     },
+     {
+      "begin": 100.566,
+      "end": 100.768,
+      "content": "will"
+     },
+     {
+      "begin": 100.808,
+      "end": 100.928,
+      "content": "feel"
+     },
+     {
+      "begin": 100.969,
+      "end": 101.25,
+      "content": "the"
+     },
+     {
+      "begin": 101.572,
+      "end": 101.673,
+      "content": "oh,"
+     },
+     {
+      "begin": 101.854,
+      "end": 101.954,
+      "content": "oh,"
+     },
+     {
+      "begin": 102.1,
+      "end": 102.1,
+      "content": "oh,"
+     },
+     {
+      "begin": 102.1,
+      "end": 102.1,
+      "content": "oh."
+     }
+    ],
+    "align_score": 0.154
+   },
+   {
+    "begin": 102.1,
+    "end": 104.86,
+    "content": "Yeah, I will feel the oh, oh, oh, oh.",
+    "confidence": 0.963,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 102.1,
+      "end": 102.543,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 103.086,
+      "end": 103.106,
+      "content": "I"
+     },
+     {
+      "begin": 103.287,
+      "end": 103.448,
+      "content": "will"
+     },
+     {
+      "begin": 103.468,
+      "end": 103.931,
+      "content": "feel"
+     },
+     {
+      "begin": 104.092,
+      "end": 104.152,
+      "content": "the"
+     },
+     {
+      "begin": 104.213,
+      "end": 104.313,
+      "content": "oh,"
+     },
+     {
+      "begin": 104.514,
+      "end": 104.555,
+      "content": "oh,"
+     },
+     {
+      "begin": 104.86,
+      "end": 104.86,
+      "content": "oh,"
+     },
+     {
+      "begin": 104.86,
+      "end": 104.86,
+      "content": "oh."
+     }
+    ],
+    "align_score": 0.139
+   },
+   {
+    "begin": 104.86,
+    "end": 105.44,
+    "content": "Yeah, I will feel the oh, Girl, I will",
+    "confidence": 0.823,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 104.86,
+      "end": 104.86,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 104.86,
+      "end": 104.86,
+      "content": "I"
+     },
+     {
+      "begin": 104.86,
+      "end": 104.86,
+      "content": "will"
+     },
+     {
+      "begin": 104.86,
+      "end": 104.86,
+      "content": "feel"
+     },
+     {
+      "begin": 104.86,
+      "end": 104.86,
+      "content": "the"
+     },
+     {
+      "begin": 104.86,
+      "end": 104.86,
+      "content": "oh,"
+     },
+     {
+      "begin": 105.36,
+      "end": 105.44,
+      "content": "Girl,"
+     },
+     {
+      "begin": 105.44,
+      "end": 105.44,
+      "content": "I"
+     },
+     {
+      "begin": 105.44,
+      "end": 105.44,
+      "content": "will"
+     }
+    ],
+    "align_score": 0.092
+   },
+   {
+    "begin": 105.44,
+    "end": 106.774,
+    "content": "feel the oh.",
+    "confidence": 0.949,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 105.44,
+      "end": 105.703,
+      "content": "feel"
+     },
+     {
+      "begin": 105.925,
+      "end": 106.228,
+      "content": "the"
+     },
+     {
+      "begin": 106.592,
+      "end": 106.774,
+      "content": "oh."
+     }
+    ],
+    "align_score": 0.172
+   },
+   {
+    "begin": 108.426,
+    "end": 109.996,
+    "content": "When it's up, topping.",
+    "confidence": 0.477,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 108.426,
+      "end": 108.527,
+      "content": "When"
+     },
+     {
+      "begin": 108.587,
+      "end": 108.748,
+      "content": "it's"
+     },
+     {
+      "begin": 108.889,
+      "end": 108.99,
+      "content": "up,"
+     },
+     {
+      "begin": 109.111,
+      "end": 109.996,
+      "content": "topping."
+     }
+    ],
+    "align_score": 0.641
+   }
+  ]
+ }
+}

@@ -1,0 +1,2202 @@
+{
+ "duration_seconds": 125,
+ "language": "en",
+ "songTitle": "Hitlist",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:23:47.283Z",
+  "confidence": 0.804,
+  "mismatched_lines": 2,
+  "sheet_lines": 0,
+  "heard_words": 348,
+  "ctc_aligned_lines": 41,
+  "timing": {
+   "align_seconds": 14.1,
+   "separate_seconds": 69.5,
+   "asr_seconds": 59.6,
+   "map_seconds": 0
+  }
+ },
+ "plain": "I almost\nOh, yeah\nI need a minute I've been venting Then, then\nrunning, running Make me sick, I need some penicillin\nOh\nFuck a pack, I fly solo Y 'all just\nsheep and sidewalls closed Push my buttons, I almost\nCross them off inside my nose Put them on\nthe head list, whoa Now they looking for redemption,\nno I just solidify the business, whoa With ballistics\nselling ballistics, go Get you a vest when you\nget hit, bitch Bullseye hit, splishy sign it Used\nto read minds, now I'll write them psychics\nI'm spreading suicide till I wanna die Cause every\nsuicide is a homicide, go I just made a\nkilling, flipping dollar signs, whoa We've been on a\njob, you ain't qualified Bad pants got me tugging\non the collar line, whoa She gave me bread\nlike she got the bottom of my Stilogy!\nI flipped the auction, whipped to the dealership You\nknow bite, all barks, pussy willow, you willow smith\nMe blessing ocean to fill the streets with a\nmillion bees Franklin near the ocean and no again\nat the field of heat I feel violent,\nI've been blinded These cowards try to pick my\npockets No honor, I'm just venting, I need silence\nI got no equals in the game, new phone,\nwho's this?\nLot of people say I changed, lot of people\nsay I'm ghosting I don't feel no shame cause\nthat fit don't pay I can't do that shit\ntoday I need that money in my pocket Every\nday mama said go get it out When they\ngot it in every way They make fast money\naccelerate But they never save Niggas looking fly but\ntheir pockets pulling so featherweight Oh, well, we not\nin the same land Oh, we all know we\ndon't need the same name It's true Oh, we\nput this in motion Oh, me blessed hitman no\nshit too Oh, I'm out with the whole shit\nOh, oh, give a fuck about what you do\nOoh, ooh, made it killin' with the crew, true,\nyeah, yeah.",
+ "timed": {
+  "line": [
+   {
+    "begin": 1.56,
+    "end": 2.92,
+    "content": "I almost",
+    "confidence": 0.499,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 1.56,
+      "end": 2.24,
+      "content": "I"
+     },
+     {
+      "begin": 2.24,
+      "end": 2.92,
+      "content": "almost"
+     }
+    ],
+    "align_score": 0.051
+   },
+   {
+    "begin": 5.963,
+    "end": 7.999,
+    "content": "Oh, yeah",
+    "confidence": 0.558,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 5.963,
+      "end": 6.246,
+      "content": "Oh,"
+     },
+     {
+      "begin": 7.354,
+      "end": 7.999,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.375
+   },
+   {
+    "begin": 9.761,
+    "end": 13.542,
+    "content": "I need a minute I've been venting Then, then",
+    "confidence": 0.712,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 9.761,
+      "end": 9.782,
+      "content": "I"
+     },
+     {
+      "begin": 10.786,
+      "end": 10.946,
+      "content": "need"
+     },
+     {
+      "begin": 11.027,
+      "end": 11.047,
+      "content": "a"
+     },
+     {
+      "begin": 11.127,
+      "end": 11.408,
+      "content": "minute"
+     },
+     {
+      "begin": 11.81,
+      "end": 11.89,
+      "content": "I've"
+     },
+     {
+      "begin": 11.91,
+      "end": 12.031,
+      "content": "been"
+     },
+     {
+      "begin": 12.091,
+      "end": 12.433,
+      "content": "venting"
+     },
+     {
+      "begin": 12.754,
+      "end": 12.895,
+      "content": "Then,"
+     },
+     {
+      "begin": 13.357,
+      "end": 13.542,
+      "content": "then"
+     }
+    ],
+    "align_score": 0.506
+   },
+   {
+    "begin": 13.542,
+    "end": 17.378,
+    "content": "running, running Make me sick, I need some penicillin",
+    "confidence": 0.813,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.542,
+      "end": 13.904,
+      "content": "running,"
+     },
+     {
+      "begin": 14.386,
+      "end": 14.908,
+      "content": "running"
+     },
+     {
+      "begin": 15.892,
+      "end": 16.032,
+      "content": "Make"
+     },
+     {
+      "begin": 16.072,
+      "end": 16.133,
+      "content": "me"
+     },
+     {
+      "begin": 16.213,
+      "end": 16.374,
+      "content": "sick,"
+     },
+     {
+      "begin": 16.434,
+      "end": 16.454,
+      "content": "I"
+     },
+     {
+      "begin": 16.534,
+      "end": 16.655,
+      "content": "need"
+     },
+     {
+      "begin": 16.675,
+      "end": 16.795,
+      "content": "some"
+     },
+     {
+      "begin": 16.815,
+      "end": 17.378,
+      "content": "penicillin"
+     }
+    ],
+    "align_score": 0.279
+   },
+   {
+    "begin": 17.4,
+    "end": 17.98,
+    "content": "Oh",
+    "confidence": 0.262,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 17.4,
+      "end": 17.98,
+      "content": "Oh"
+     }
+    ],
+    "align_score": 0.006
+   },
+   {
+    "begin": 18.984,
+    "end": 21.982,
+    "content": "Fuck a pack, I fly solo Y 'all just",
+    "confidence": 0.904,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 18.984,
+      "end": 19.225,
+      "content": "Fuck"
+     },
+     {
+      "begin": 19.325,
+      "end": 19.345,
+      "content": "a"
+     },
+     {
+      "begin": 19.446,
+      "end": 19.707,
+      "content": "pack,"
+     },
+     {
+      "begin": 19.807,
+      "end": 19.827,
+      "content": "I"
+     },
+     {
+      "begin": 19.968,
+      "end": 20.29,
+      "content": "fly"
+     },
+     {
+      "begin": 20.511,
+      "end": 21.214,
+      "content": "solo"
+     },
+     {
+      "begin": 21.495,
+      "end": 21.515,
+      "content": "Y"
+     },
+     {
+      "begin": 21.756,
+      "end": 21.957,
+      "content": "'all"
+     },
+     {
+      "begin": 21.982,
+      "end": 21.982,
+      "content": "just"
+     }
+    ],
+    "align_score": 0.417
+   },
+   {
+    "begin": 21.982,
+    "end": 26.339,
+    "content": "sheep and sidewalls closed Push my buttons, I almost",
+    "confidence": 0.858,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 21.982,
+      "end": 22.203,
+      "content": "sheep"
+     },
+     {
+      "begin": 22.324,
+      "end": 22.404,
+      "content": "and"
+     },
+     {
+      "begin": 22.524,
+      "end": 23.348,
+      "content": "sidewalls"
+     },
+     {
+      "begin": 23.448,
+      "end": 23.91,
+      "content": "closed"
+     },
+     {
+      "begin": 24.05,
+      "end": 24.271,
+      "content": "Push"
+     },
+     {
+      "begin": 24.351,
+      "end": 24.452,
+      "content": "my"
+     },
+     {
+      "begin": 24.572,
+      "end": 24.974,
+      "content": "buttons,"
+     },
+     {
+      "begin": 25.435,
+      "end": 25.455,
+      "content": "I"
+     },
+     {
+      "begin": 25.797,
+      "end": 26.339,
+      "content": "almost"
+     }
+    ],
+    "align_score": 0.599
+   },
+   {
+    "begin": 26.605,
+    "end": 29.241,
+    "content": "Cross them off inside my nose Put them on",
+    "confidence": 0.774,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 26.605,
+      "end": 26.846,
+      "content": "Cross"
+     },
+     {
+      "begin": 26.926,
+      "end": 27.087,
+      "content": "them"
+     },
+     {
+      "begin": 27.187,
+      "end": 27.308,
+      "content": "off"
+     },
+     {
+      "begin": 27.408,
+      "end": 28.031,
+      "content": "inside"
+     },
+     {
+      "begin": 28.091,
+      "end": 28.332,
+      "content": "my"
+     },
+     {
+      "begin": 28.533,
+      "end": 28.854,
+      "content": "nose"
+     },
+     {
+      "begin": 29.135,
+      "end": 29.241,
+      "content": "Put"
+     },
+     {
+      "begin": 29.241,
+      "end": 29.241,
+      "content": "them"
+     },
+     {
+      "begin": 29.241,
+      "end": 29.241,
+      "content": "on"
+     }
+    ],
+    "align_score": 0.572
+   },
+   {
+    "begin": 29.241,
+    "end": 32.718,
+    "content": "the head list, whoa Now they looking for redemption,",
+    "confidence": 0.64,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 29.241,
+      "end": 29.382,
+      "content": "the"
+     },
+     {
+      "begin": 29.643,
+      "end": 29.965,
+      "content": "head"
+     },
+     {
+      "begin": 30.045,
+      "end": 30.226,
+      "content": "list,"
+     },
+     {
+      "begin": 30.628,
+      "end": 30.829,
+      "content": "whoa"
+     },
+     {
+      "begin": 31.311,
+      "end": 31.452,
+      "content": "Now"
+     },
+     {
+      "begin": 31.472,
+      "end": 31.553,
+      "content": "they"
+     },
+     {
+      "begin": 31.593,
+      "end": 31.834,
+      "content": "looking"
+     },
+     {
+      "begin": 31.894,
+      "end": 31.995,
+      "content": "for"
+     },
+     {
+      "begin": 32.055,
+      "end": 32.718,
+      "content": "redemption,"
+     }
+    ],
+    "align_score": 0.464
+   },
+   {
+    "begin": 33.143,
+    "end": 36.784,
+    "content": "no I just solidify the business, whoa With ballistics",
+    "confidence": 0.902,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 33.143,
+      "end": 33.464,
+      "content": "no"
+     },
+     {
+      "begin": 33.645,
+      "end": 33.665,
+      "content": "I"
+     },
+     {
+      "begin": 33.725,
+      "end": 33.906,
+      "content": "just"
+     },
+     {
+      "begin": 33.926,
+      "end": 34.489,
+      "content": "solidify"
+     },
+     {
+      "begin": 34.529,
+      "end": 34.609,
+      "content": "the"
+     },
+     {
+      "begin": 34.73,
+      "end": 35.252,
+      "content": "business,"
+     },
+     {
+      "begin": 35.653,
+      "end": 36.015,
+      "content": "whoa"
+     },
+     {
+      "begin": 36.296,
+      "end": 36.678,
+      "content": "With"
+     },
+     {
+      "begin": 36.784,
+      "end": 36.784,
+      "content": "ballistics"
+     }
+    ],
+    "align_score": 0.453
+   },
+   {
+    "begin": 36.784,
+    "end": 39.121,
+    "content": "selling ballistics, go Get you a vest when you",
+    "confidence": 0.91,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.784,
+      "end": 37.085,
+      "content": "selling"
+     },
+     {
+      "begin": 37.125,
+      "end": 37.809,
+      "content": "ballistics,"
+     },
+     {
+      "begin": 38.17,
+      "end": 38.492,
+      "content": "go"
+     },
+     {
+      "begin": 38.673,
+      "end": 38.793,
+      "content": "Get"
+     },
+     {
+      "begin": 38.834,
+      "end": 38.934,
+      "content": "you"
+     },
+     {
+      "begin": 39.035,
+      "end": 39.055,
+      "content": "a"
+     },
+     {
+      "begin": 39.115,
+      "end": 39.121,
+      "content": "vest"
+     },
+     {
+      "begin": 39.121,
+      "end": 39.121,
+      "content": "when"
+     },
+     {
+      "begin": 39.121,
+      "end": 39.121,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.574
+   },
+   {
+    "begin": 39.121,
+    "end": 42.621,
+    "content": "get hit, bitch Bullseye hit, splishy sign it Used",
+    "confidence": 0.713,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 39.121,
+      "end": 39.261,
+      "content": "get"
+     },
+     {
+      "begin": 39.804,
+      "end": 39.864,
+      "content": "hit,"
+     },
+     {
+      "begin": 40.085,
+      "end": 40.346,
+      "content": "bitch"
+     },
+     {
+      "begin": 40.768,
+      "end": 41.39,
+      "content": "Bullseye"
+     },
+     {
+      "begin": 41.471,
+      "end": 41.591,
+      "content": "hit,"
+     },
+     {
+      "begin": 41.631,
+      "end": 42.174,
+      "content": "splishy"
+     },
+     {
+      "begin": 42.314,
+      "end": 42.621,
+      "content": "sign"
+     },
+     {
+      "begin": 42.621,
+      "end": 42.621,
+      "content": "it"
+     },
+     {
+      "begin": 42.621,
+      "end": 42.621,
+      "content": "Used"
+     }
+    ],
+    "align_score": 0.549
+   },
+   {
+    "begin": 42.621,
+    "end": 45.52,
+    "content": "to read minds, now I'll write them psychics",
+    "confidence": 0.85,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.621,
+      "end": 42.742,
+      "content": "to"
+     },
+     {
+      "begin": 43.285,
+      "end": 43.507,
+      "content": "read"
+     },
+     {
+      "begin": 43.607,
+      "end": 43.889,
+      "content": "minds,"
+     },
+     {
+      "begin": 43.929,
+      "end": 44.111,
+      "content": "now"
+     },
+     {
+      "begin": 44.131,
+      "end": 44.231,
+      "content": "I'll"
+     },
+     {
+      "begin": 44.272,
+      "end": 44.493,
+      "content": "write"
+     },
+     {
+      "begin": 44.594,
+      "end": 44.694,
+      "content": "them"
+     },
+     {
+      "begin": 44.835,
+      "end": 45.52,
+      "content": "psychics"
+     }
+    ],
+    "align_score": 0.398
+   },
+   {
+    "begin": 45.623,
+    "end": 48.943,
+    "content": "I'm spreading suicide till I wanna die Cause every",
+    "confidence": 0.794,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.623,
+      "end": 45.964,
+      "content": "I'm"
+     },
+     {
+      "begin": 46.025,
+      "end": 46.366,
+      "content": "spreading"
+     },
+     {
+      "begin": 46.426,
+      "end": 46.969,
+      "content": "suicide"
+     },
+     {
+      "begin": 46.989,
+      "end": 47.19,
+      "content": "till"
+     },
+     {
+      "begin": 47.25,
+      "end": 47.27,
+      "content": "I"
+     },
+     {
+      "begin": 47.351,
+      "end": 47.551,
+      "content": "wanna"
+     },
+     {
+      "begin": 47.652,
+      "end": 48.737,
+      "content": "die"
+     },
+     {
+      "begin": 48.817,
+      "end": 48.943,
+      "content": "Cause"
+     },
+     {
+      "begin": 48.943,
+      "end": 48.943,
+      "content": "every"
+     }
+    ],
+    "align_score": 0.269
+   },
+   {
+    "begin": 48.943,
+    "end": 51.783,
+    "content": "suicide is a homicide, go I just made a",
+    "confidence": 0.959,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 48.943,
+      "end": 49.566,
+      "content": "suicide"
+     },
+     {
+      "begin": 49.627,
+      "end": 49.667,
+      "content": "is"
+     },
+     {
+      "begin": 49.767,
+      "end": 49.788,
+      "content": "a"
+     },
+     {
+      "begin": 49.868,
+      "end": 50.491,
+      "content": "homicide,"
+     },
+     {
+      "begin": 50.551,
+      "end": 50.652,
+      "content": "go"
+     },
+     {
+      "begin": 51.235,
+      "end": 51.255,
+      "content": "I"
+     },
+     {
+      "begin": 51.355,
+      "end": 51.476,
+      "content": "just"
+     },
+     {
+      "begin": 51.516,
+      "end": 51.657,
+      "content": "made"
+     },
+     {
+      "begin": 51.783,
+      "end": 51.783,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.551
+   },
+   {
+    "begin": 51.783,
+    "end": 54.323,
+    "content": "killing, flipping dollar signs, whoa We've been on a",
+    "confidence": 0.854,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 51.783,
+      "end": 52.065,
+      "content": "killing,"
+     },
+     {
+      "begin": 52.105,
+      "end": 52.387,
+      "content": "flipping"
+     },
+     {
+      "begin": 52.427,
+      "end": 52.668,
+      "content": "dollar"
+     },
+     {
+      "begin": 52.729,
+      "end": 53.01,
+      "content": "signs,"
+     },
+     {
+      "begin": 53.05,
+      "end": 53.191,
+      "content": "whoa"
+     },
+     {
+      "begin": 53.694,
+      "end": 53.834,
+      "content": "We've"
+     },
+     {
+      "begin": 53.855,
+      "end": 53.975,
+      "content": "been"
+     },
+     {
+      "begin": 54.076,
+      "end": 54.136,
+      "content": "on"
+     },
+     {
+      "begin": 54.323,
+      "end": 54.323,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.487
+   },
+   {
+    "begin": 54.323,
+    "end": 56.882,
+    "content": "job, you ain't qualified Bad pants got me tugging",
+    "confidence": 0.923,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 54.323,
+      "end": 54.564,
+      "content": "job,"
+     },
+     {
+      "begin": 54.625,
+      "end": 54.685,
+      "content": "you"
+     },
+     {
+      "begin": 54.765,
+      "end": 54.866,
+      "content": "ain't"
+     },
+     {
+      "begin": 54.926,
+      "end": 55.549,
+      "content": "qualified"
+     },
+     {
+      "begin": 55.891,
+      "end": 56.152,
+      "content": "Bad"
+     },
+     {
+      "begin": 56.233,
+      "end": 56.494,
+      "content": "pants"
+     },
+     {
+      "begin": 56.534,
+      "end": 56.615,
+      "content": "got"
+     },
+     {
+      "begin": 56.655,
+      "end": 56.735,
+      "content": "me"
+     },
+     {
+      "begin": 56.836,
+      "end": 56.882,
+      "content": "tugging"
+     }
+    ],
+    "align_score": 0.529
+   },
+   {
+    "begin": 56.882,
+    "end": 59.365,
+    "content": "on the collar line, whoa She gave me bread",
+    "confidence": 0.699,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 56.882,
+      "end": 57.084,
+      "content": "on"
+     },
+     {
+      "begin": 57.265,
+      "end": 57.405,
+      "content": "the"
+     },
+     {
+      "begin": 57.466,
+      "end": 57.707,
+      "content": "collar"
+     },
+     {
+      "begin": 57.788,
+      "end": 58.009,
+      "content": "line,"
+     },
+     {
+      "begin": 58.089,
+      "end": 58.23,
+      "content": "whoa"
+     },
+     {
+      "begin": 58.733,
+      "end": 58.834,
+      "content": "She"
+     },
+     {
+      "begin": 58.894,
+      "end": 59.035,
+      "content": "gave"
+     },
+     {
+      "begin": 59.055,
+      "end": 59.115,
+      "content": "me"
+     },
+     {
+      "begin": 59.216,
+      "end": 59.365,
+      "content": "bread"
+     }
+    ],
+    "align_score": 0.566
+   },
+   {
+    "begin": 59.365,
+    "end": 60.841,
+    "content": "like she got the bottom of my Stilogy!",
+    "confidence": 0.728,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 59.365,
+      "end": 59.506,
+      "content": "like"
+     },
+     {
+      "begin": 59.546,
+      "end": 59.606,
+      "content": "she"
+     },
+     {
+      "begin": 59.667,
+      "end": 59.808,
+      "content": "got"
+     },
+     {
+      "begin": 59.848,
+      "end": 59.908,
+      "content": "the"
+     },
+     {
+      "begin": 59.989,
+      "end": 60.17,
+      "content": "bottom"
+     },
+     {
+      "begin": 60.19,
+      "end": 60.231,
+      "content": "of"
+     },
+     {
+      "begin": 60.311,
+      "end": 60.432,
+      "content": "my"
+     },
+     {
+      "begin": 60.513,
+      "end": 60.841,
+      "content": "Stilogy!"
+     }
+    ],
+    "align_score": 0.469
+   },
+   {
+    "begin": 60.841,
+    "end": 63.204,
+    "content": "I flipped the auction, whipped to the dealership You",
+    "confidence": 0.838,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 60.841,
+      "end": 60.861,
+      "content": "I"
+     },
+     {
+      "begin": 60.921,
+      "end": 61.546,
+      "content": "flipped"
+     },
+     {
+      "begin": 61.626,
+      "end": 61.686,
+      "content": "the"
+     },
+     {
+      "begin": 61.807,
+      "end": 62.029,
+      "content": "auction,"
+     },
+     {
+      "begin": 62.089,
+      "end": 62.27,
+      "content": "whipped"
+     },
+     {
+      "begin": 62.29,
+      "end": 62.371,
+      "content": "to"
+     },
+     {
+      "begin": 62.452,
+      "end": 62.512,
+      "content": "the"
+     },
+     {
+      "begin": 62.592,
+      "end": 62.995,
+      "content": "dealership"
+     },
+     {
+      "begin": 63.096,
+      "end": 63.204,
+      "content": "You"
+     }
+    ],
+    "align_score": 0.415
+   },
+   {
+    "begin": 63.204,
+    "end": 65.765,
+    "content": "know bite, all barks, pussy willow, you willow smith",
+    "confidence": 0.764,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 63.204,
+      "end": 63.385,
+      "content": "know"
+     },
+     {
+      "begin": 63.485,
+      "end": 63.646,
+      "content": "bite,"
+     },
+     {
+      "begin": 63.827,
+      "end": 63.948,
+      "content": "all"
+     },
+     {
+      "begin": 64.008,
+      "end": 64.25,
+      "content": "barks,"
+     },
+     {
+      "begin": 64.31,
+      "end": 64.571,
+      "content": "pussy"
+     },
+     {
+      "begin": 64.632,
+      "end": 64.873,
+      "content": "willow,"
+     },
+     {
+      "begin": 64.933,
+      "end": 65.034,
+      "content": "you"
+     },
+     {
+      "begin": 65.114,
+      "end": 65.416,
+      "content": "willow"
+     },
+     {
+      "begin": 65.758,
+      "end": 65.765,
+      "content": "smith"
+     }
+    ],
+    "align_score": 0.474
+   },
+   {
+    "begin": 65.765,
+    "end": 67.604,
+    "content": "Me blessing ocean to fill the streets with a",
+    "confidence": 0.803,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 65.765,
+      "end": 65.846,
+      "content": "Me"
+     },
+     {
+      "begin": 66.007,
+      "end": 66.329,
+      "content": "blessing"
+     },
+     {
+      "begin": 66.429,
+      "end": 66.631,
+      "content": "ocean"
+     },
+     {
+      "begin": 66.671,
+      "end": 66.731,
+      "content": "to"
+     },
+     {
+      "begin": 66.812,
+      "end": 66.953,
+      "content": "fill"
+     },
+     {
+      "begin": 66.973,
+      "end": 67.033,
+      "content": "the"
+     },
+     {
+      "begin": 67.073,
+      "end": 67.335,
+      "content": "streets"
+     },
+     {
+      "begin": 67.375,
+      "end": 67.476,
+      "content": "with"
+     },
+     {
+      "begin": 67.604,
+      "end": 67.604,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.521
+   },
+   {
+    "begin": 67.604,
+    "end": 69.22,
+    "content": "million bees Franklin near the ocean and no again",
+    "confidence": 0.604,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 67.604,
+      "end": 67.845,
+      "content": "million"
+     },
+     {
+      "begin": 67.906,
+      "end": 68.087,
+      "content": "bees"
+     },
+     {
+      "begin": 68.268,
+      "end": 68.57,
+      "content": "Franklin"
+     },
+     {
+      "begin": 68.63,
+      "end": 68.73,
+      "content": "near"
+     },
+     {
+      "begin": 68.751,
+      "end": 68.811,
+      "content": "the"
+     },
+     {
+      "begin": 68.891,
+      "end": 69.133,
+      "content": "ocean"
+     },
+     {
+      "begin": 69.22,
+      "end": 69.22,
+      "content": "and"
+     },
+     {
+      "begin": 69.22,
+      "end": 69.22,
+      "content": "no"
+     },
+     {
+      "begin": 69.22,
+      "end": 69.22,
+      "content": "again"
+     }
+    ],
+    "align_score": 0.468
+   },
+   {
+    "begin": 69.22,
+    "end": 71.997,
+    "content": "at the field of heat I feel violent,",
+    "confidence": 0.849,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 69.22,
+      "end": 69.261,
+      "content": "at"
+     },
+     {
+      "begin": 69.321,
+      "end": 69.522,
+      "content": "the"
+     },
+     {
+      "begin": 69.643,
+      "end": 69.864,
+      "content": "field"
+     },
+     {
+      "begin": 69.905,
+      "end": 69.945,
+      "content": "of"
+     },
+     {
+      "begin": 70.025,
+      "end": 70.307,
+      "content": "heat"
+     },
+     {
+      "begin": 70.991,
+      "end": 71.011,
+      "content": "I"
+     },
+     {
+      "begin": 71.132,
+      "end": 71.313,
+      "content": "feel"
+     },
+     {
+      "begin": 71.434,
+      "end": 71.997,
+      "content": "violent,"
+     }
+    ],
+    "align_score": 0.473
+   },
+   {
+    "begin": 72.723,
+    "end": 75.181,
+    "content": "I've been blinded These cowards try to pick my",
+    "confidence": 0.954,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 72.723,
+      "end": 72.884,
+      "content": "I've"
+     },
+     {
+      "begin": 72.944,
+      "end": 73.085,
+      "content": "been"
+     },
+     {
+      "begin": 73.185,
+      "end": 73.627,
+      "content": "blinded"
+     },
+     {
+      "begin": 73.969,
+      "end": 74.17,
+      "content": "These"
+     },
+     {
+      "begin": 74.271,
+      "end": 74.813,
+      "content": "cowards"
+     },
+     {
+      "begin": 74.874,
+      "end": 74.994,
+      "content": "try"
+     },
+     {
+      "begin": 75.075,
+      "end": 75.115,
+      "content": "to"
+     },
+     {
+      "begin": 75.181,
+      "end": 75.181,
+      "content": "pick"
+     },
+     {
+      "begin": 75.181,
+      "end": 75.181,
+      "content": "my"
+     }
+    ],
+    "align_score": 0.759
+   },
+   {
+    "begin": 75.181,
+    "end": 79.561,
+    "content": "pockets No honor, I'm just venting, I need silence",
+    "confidence": 0.923,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 75.181,
+      "end": 76.144,
+      "content": "pockets"
+     },
+     {
+      "begin": 76.486,
+      "end": 76.626,
+      "content": "No"
+     },
+     {
+      "begin": 76.787,
+      "end": 77.228,
+      "content": "honor,"
+     },
+     {
+      "begin": 77.79,
+      "end": 77.911,
+      "content": "I'm"
+     },
+     {
+      "begin": 77.991,
+      "end": 78.172,
+      "content": "just"
+     },
+     {
+      "begin": 78.272,
+      "end": 78.694,
+      "content": "venting,"
+     },
+     {
+      "begin": 78.874,
+      "end": 78.894,
+      "content": "I"
+     },
+     {
+      "begin": 78.995,
+      "end": 79.175,
+      "content": "need"
+     },
+     {
+      "begin": 79.316,
+      "end": 79.561,
+      "content": "silence"
+     }
+    ],
+    "align_score": 0.677
+   },
+   {
+    "begin": 79.561,
+    "end": 83.747,
+    "content": "I got no equals in the game, new phone,",
+    "confidence": 0.85,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 79.561,
+      "end": 79.581,
+      "content": "I"
+     },
+     {
+      "begin": 81.77,
+      "end": 81.891,
+      "content": "got"
+     },
+     {
+      "begin": 81.951,
+      "end": 82.011,
+      "content": "no"
+     },
+     {
+      "begin": 82.152,
+      "end": 82.393,
+      "content": "equals"
+     },
+     {
+      "begin": 82.473,
+      "end": 82.513,
+      "content": "in"
+     },
+     {
+      "begin": 82.573,
+      "end": 82.654,
+      "content": "the"
+     },
+     {
+      "begin": 82.734,
+      "end": 83.035,
+      "content": "game,"
+     },
+     {
+      "begin": 83.116,
+      "end": 83.256,
+      "content": "new"
+     },
+     {
+      "begin": 83.377,
+      "end": 83.747,
+      "content": "phone,"
+     }
+    ],
+    "align_score": 0.648
+   },
+   {
+    "begin": 83.747,
+    "end": 84.344,
+    "content": "who's this?",
+    "confidence": 0.928,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 83.747,
+      "end": 84.273,
+      "content": "who's"
+     },
+     {
+      "begin": 84.344,
+      "end": 84.344,
+      "content": "this?"
+     }
+    ],
+    "align_score": 0.436
+   },
+   {
+    "begin": 84.344,
+    "end": 85.56,
+    "content": "Lot of people say I changed, lot of people",
+    "confidence": 0.881,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 84.344,
+      "end": 84.465,
+      "content": "Lot"
+     },
+     {
+      "begin": 84.546,
+      "end": 84.586,
+      "content": "of"
+     },
+     {
+      "begin": 84.626,
+      "end": 84.848,
+      "content": "people"
+     },
+     {
+      "begin": 84.928,
+      "end": 85.069,
+      "content": "say"
+     },
+     {
+      "begin": 85.15,
+      "end": 85.17,
+      "content": "I"
+     },
+     {
+      "begin": 85.271,
+      "end": 85.56,
+      "content": "changed,"
+     },
+     {
+      "begin": 85.56,
+      "end": 85.56,
+      "content": "lot"
+     },
+     {
+      "begin": 85.56,
+      "end": 85.56,
+      "content": "of"
+     },
+     {
+      "begin": 85.56,
+      "end": 85.56,
+      "content": "people"
+     }
+    ],
+    "align_score": 0.616
+   },
+   {
+    "begin": 85.56,
+    "end": 87.781,
+    "content": "say I'm ghosting I don't feel no shame cause",
+    "confidence": 0.884,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 85.56,
+      "end": 85.822,
+      "content": "say"
+     },
+     {
+      "begin": 85.923,
+      "end": 86.446,
+      "content": "I'm"
+     },
+     {
+      "begin": 86.526,
+      "end": 86.969,
+      "content": "ghosting"
+     },
+     {
+      "begin": 87.271,
+      "end": 87.291,
+      "content": "I"
+     },
+     {
+      "begin": 87.331,
+      "end": 87.432,
+      "content": "don't"
+     },
+     {
+      "begin": 87.472,
+      "end": 87.613,
+      "content": "feel"
+     },
+     {
+      "begin": 87.633,
+      "end": 87.673,
+      "content": "no"
+     },
+     {
+      "begin": 87.781,
+      "end": 87.781,
+      "content": "shame"
+     },
+     {
+      "begin": 87.781,
+      "end": 87.781,
+      "content": "cause"
+     }
+    ],
+    "align_score": 0.255
+   },
+   {
+    "begin": 87.781,
+    "end": 89.701,
+    "content": "that fit don't pay I can't do that shit",
+    "confidence": 0.85,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 87.781,
+      "end": 88.304,
+      "content": "that"
+     },
+     {
+      "begin": 88.445,
+      "end": 88.626,
+      "content": "fit"
+     },
+     {
+      "begin": 88.687,
+      "end": 88.868,
+      "content": "don't"
+     },
+     {
+      "begin": 88.949,
+      "end": 89.17,
+      "content": "pay"
+     },
+     {
+      "begin": 89.291,
+      "end": 89.311,
+      "content": "I"
+     },
+     {
+      "begin": 89.411,
+      "end": 89.633,
+      "content": "can't"
+     },
+     {
+      "begin": 89.701,
+      "end": 89.701,
+      "content": "do"
+     },
+     {
+      "begin": 89.701,
+      "end": 89.701,
+      "content": "that"
+     },
+     {
+      "begin": 89.701,
+      "end": 89.701,
+      "content": "shit"
+     }
+    ],
+    "align_score": 0.28
+   },
+   {
+    "begin": 89.701,
+    "end": 93.117,
+    "content": "today I need that money in my pocket Every",
+    "confidence": 0.894,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 89.701,
+      "end": 90.665,
+      "content": "today"
+     },
+     {
+      "begin": 90.826,
+      "end": 90.846,
+      "content": "I"
+     },
+     {
+      "begin": 91.007,
+      "end": 91.248,
+      "content": "need"
+     },
+     {
+      "begin": 91.329,
+      "end": 91.51,
+      "content": "that"
+     },
+     {
+      "begin": 91.63,
+      "end": 91.831,
+      "content": "money"
+     },
+     {
+      "begin": 91.932,
+      "end": 91.972,
+      "content": "in"
+     },
+     {
+      "begin": 92.032,
+      "end": 92.153,
+      "content": "my"
+     },
+     {
+      "begin": 92.253,
+      "end": 92.635,
+      "content": "pocket"
+     },
+     {
+      "begin": 92.957,
+      "end": 93.117,
+      "content": "Every"
+     }
+    ],
+    "align_score": 0.882
+   },
+   {
+    "begin": 93.165,
+    "end": 94.964,
+    "content": "day mama said go get it out When they",
+    "confidence": 0.738,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 93.165,
+      "end": 93.286,
+      "content": "day"
+     },
+     {
+      "begin": 93.527,
+      "end": 93.728,
+      "content": "mama"
+     },
+     {
+      "begin": 93.809,
+      "end": 93.95,
+      "content": "said"
+     },
+     {
+      "begin": 93.99,
+      "end": 94.051,
+      "content": "go"
+     },
+     {
+      "begin": 94.171,
+      "end": 94.272,
+      "content": "get"
+     },
+     {
+      "begin": 94.373,
+      "end": 94.433,
+      "content": "it"
+     },
+     {
+      "begin": 94.514,
+      "end": 94.614,
+      "content": "out"
+     },
+     {
+      "begin": 94.655,
+      "end": 94.775,
+      "content": "When"
+     },
+     {
+      "begin": 94.964,
+      "end": 94.964,
+      "content": "they"
+     }
+    ],
+    "align_score": 0.613
+   },
+   {
+    "begin": 94.964,
+    "end": 96.481,
+    "content": "got it in every way They make fast money",
+    "confidence": 0.96,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 94.964,
+      "end": 95.105,
+      "content": "got"
+     },
+     {
+      "begin": 95.186,
+      "end": 95.226,
+      "content": "it"
+     },
+     {
+      "begin": 95.306,
+      "end": 95.347,
+      "content": "in"
+     },
+     {
+      "begin": 95.488,
+      "end": 95.649,
+      "content": "every"
+     },
+     {
+      "begin": 95.709,
+      "end": 95.83,
+      "content": "way"
+     },
+     {
+      "begin": 96.051,
+      "end": 96.152,
+      "content": "They"
+     },
+     {
+      "begin": 96.212,
+      "end": 96.333,
+      "content": "make"
+     },
+     {
+      "begin": 96.393,
+      "end": 96.481,
+      "content": "fast"
+     },
+     {
+      "begin": 96.481,
+      "end": 96.481,
+      "content": "money"
+     }
+    ],
+    "align_score": 0.912
+   },
+   {
+    "begin": 96.481,
+    "end": 98.94,
+    "content": "accelerate But they never save Niggas looking fly but",
+    "confidence": 0.787,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 96.481,
+      "end": 97.567,
+      "content": "accelerate"
+     },
+     {
+      "begin": 97.587,
+      "end": 97.708,
+      "content": "But"
+     },
+     {
+      "begin": 97.728,
+      "end": 97.808,
+      "content": "they"
+     },
+     {
+      "begin": 97.909,
+      "end": 98.11,
+      "content": "never"
+     },
+     {
+      "begin": 98.19,
+      "end": 98.411,
+      "content": "save"
+     },
+     {
+      "begin": 98.572,
+      "end": 98.813,
+      "content": "Niggas"
+     },
+     {
+      "begin": 98.834,
+      "end": 98.94,
+      "content": "looking"
+     },
+     {
+      "begin": 98.94,
+      "end": 98.94,
+      "content": "fly"
+     },
+     {
+      "begin": 98.94,
+      "end": 98.94,
+      "content": "but"
+     }
+    ],
+    "align_score": 0.648
+   },
+   {
+    "begin": 98.94,
+    "end": 102.402,
+    "content": "their pockets pulling so featherweight Oh, well, we not",
+    "confidence": 0.716,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 98.94,
+      "end": 99.463,
+      "content": "their"
+     },
+     {
+      "begin": 99.624,
+      "end": 99.925,
+      "content": "pockets"
+     },
+     {
+      "begin": 99.965,
+      "end": 100.206,
+      "content": "pulling"
+     },
+     {
+      "begin": 100.246,
+      "end": 100.307,
+      "content": "so"
+     },
+     {
+      "begin": 100.407,
+      "end": 101.211,
+      "content": "featherweight"
+     },
+     {
+      "begin": 101.231,
+      "end": 101.271,
+      "content": "Oh,"
+     },
+     {
+      "begin": 101.713,
+      "end": 101.934,
+      "content": "well,"
+     },
+     {
+      "begin": 102.376,
+      "end": 102.402,
+      "content": "we"
+     },
+     {
+      "begin": 102.402,
+      "end": 102.402,
+      "content": "not"
+     }
+    ],
+    "align_score": 0.492
+   },
+   {
+    "begin": 102.402,
+    "end": 104.621,
+    "content": "in the same land Oh, we all know we",
+    "confidence": 0.846,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 102.402,
+      "end": 102.543,
+      "content": "in"
+     },
+     {
+      "begin": 102.804,
+      "end": 102.885,
+      "content": "the"
+     },
+     {
+      "begin": 102.965,
+      "end": 103.187,
+      "content": "same"
+     },
+     {
+      "begin": 103.307,
+      "end": 103.77,
+      "content": "land"
+     },
+     {
+      "begin": 104.474,
+      "end": 104.574,
+      "content": "Oh,"
+     },
+     {
+      "begin": 104.621,
+      "end": 104.621,
+      "content": "we"
+     },
+     {
+      "begin": 104.621,
+      "end": 104.621,
+      "content": "all"
+     },
+     {
+      "begin": 104.621,
+      "end": 104.621,
+      "content": "know"
+     },
+     {
+      "begin": 104.621,
+      "end": 104.621,
+      "content": "we"
+     }
+    ],
+    "align_score": 0.485
+   },
+   {
+    "begin": 104.621,
+    "end": 107.442,
+    "content": "don't need the same name It's true Oh, we",
+    "confidence": 0.771,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 104.621,
+      "end": 104.883,
+      "content": "don't"
+     },
+     {
+      "begin": 105.144,
+      "end": 105.325,
+      "content": "need"
+     },
+     {
+      "begin": 105.345,
+      "end": 105.405,
+      "content": "the"
+     },
+     {
+      "begin": 105.526,
+      "end": 105.767,
+      "content": "same"
+     },
+     {
+      "begin": 105.848,
+      "end": 106.33,
+      "content": "name"
+     },
+     {
+      "begin": 107.442,
+      "end": 107.442,
+      "content": "It's"
+     },
+     {
+      "begin": 107.442,
+      "end": 107.442,
+      "content": "true"
+     },
+     {
+      "begin": 107.442,
+      "end": 107.442,
+      "content": "Oh,"
+     },
+     {
+      "begin": 107.442,
+      "end": 107.442,
+      "content": "we"
+     }
+    ],
+    "align_score": 0.27
+   },
+   {
+    "begin": 107.442,
+    "end": 110.903,
+    "content": "put this in motion Oh, me blessed hitman no",
+    "confidence": 0.832,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 107.442,
+      "end": 107.723,
+      "content": "put"
+     },
+     {
+      "begin": 107.784,
+      "end": 107.864,
+      "content": "this"
+     },
+     {
+      "begin": 107.964,
+      "end": 108.025,
+      "content": "in"
+     },
+     {
+      "begin": 108.085,
+      "end": 108.607,
+      "content": "motion"
+     },
+     {
+      "begin": 108.808,
+      "end": 108.909,
+      "content": "Oh,"
+     },
+     {
+      "begin": 109.391,
+      "end": 109.491,
+      "content": "me"
+     },
+     {
+      "begin": 109.652,
+      "end": 110.134,
+      "content": "blessed"
+     },
+     {
+      "begin": 110.214,
+      "end": 110.516,
+      "content": "hitman"
+     },
+     {
+      "begin": 110.616,
+      "end": 110.903,
+      "content": "no"
+     }
+    ],
+    "align_score": 0.481
+   },
+   {
+    "begin": 110.903,
+    "end": 113.697,
+    "content": "shit too Oh, I'm out with the whole shit",
+    "confidence": 0.919,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 110.903,
+      "end": 111.144,
+      "content": "shit"
+     },
+     {
+      "begin": 111.245,
+      "end": 111.386,
+      "content": "too"
+     },
+     {
+      "begin": 111.969,
+      "end": 112.049,
+      "content": "Oh,"
+     },
+     {
+      "begin": 112.551,
+      "end": 112.612,
+      "content": "I'm"
+     },
+     {
+      "begin": 112.712,
+      "end": 112.793,
+      "content": "out"
+     },
+     {
+      "begin": 112.853,
+      "end": 112.954,
+      "content": "with"
+     },
+     {
+      "begin": 112.994,
+      "end": 113.054,
+      "content": "the"
+     },
+     {
+      "begin": 113.175,
+      "end": 113.396,
+      "content": "whole"
+     },
+     {
+      "begin": 113.456,
+      "end": 113.697,
+      "content": "shit"
+     }
+    ],
+    "align_score": 0.397
+   },
+   {
+    "begin": 113.844,
+    "end": 115.96,
+    "content": "Oh, oh, give a fuck about what you do",
+    "confidence": 0.879,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 113.844,
+      "end": 113.945,
+      "content": "Oh,"
+     },
+     {
+      "begin": 114.487,
+      "end": 114.588,
+      "content": "oh,"
+     },
+     {
+      "begin": 115.03,
+      "end": 115.191,
+      "content": "give"
+     },
+     {
+      "begin": 115.291,
+      "end": 115.311,
+      "content": "a"
+     },
+     {
+      "begin": 115.452,
+      "end": 115.613,
+      "content": "fuck"
+     },
+     {
+      "begin": 115.653,
+      "end": 115.874,
+      "content": "about"
+     },
+     {
+      "begin": 115.894,
+      "end": 115.96,
+      "content": "what"
+     },
+     {
+      "begin": 115.96,
+      "end": 115.96,
+      "content": "you"
+     },
+     {
+      "begin": 115.96,
+      "end": 115.96,
+      "content": "do"
+     }
+    ],
+    "align_score": 0.288
+   },
+   {
+    "begin": 115.96,
+    "end": 120.006,
+    "content": "Ooh, ooh, made it killin' with the crew, true,",
+    "confidence": 0.761,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 115.96,
+      "end": 116.262,
+      "content": "Ooh,"
+     },
+     {
+      "begin": 116.443,
+      "end": 117.106,
+      "content": "ooh,"
+     },
+     {
+      "begin": 117.548,
+      "end": 117.729,
+      "content": "made"
+     },
+     {
+      "begin": 117.829,
+      "end": 117.869,
+      "content": "it"
+     },
+     {
+      "begin": 117.93,
+      "end": 118.311,
+      "content": "killin'"
+     },
+     {
+      "begin": 118.351,
+      "end": 118.492,
+      "content": "with"
+     },
+     {
+      "begin": 118.532,
+      "end": 118.633,
+      "content": "the"
+     },
+     {
+      "begin": 118.773,
+      "end": 118.934,
+      "content": "crew,"
+     },
+     {
+      "begin": 119.376,
+      "end": 120.006,
+      "content": "true,"
+     }
+    ],
+    "align_score": 0.369
+   },
+   {
+    "begin": 120.006,
+    "end": 121.258,
+    "content": "yeah, yeah.",
+    "confidence": 0.974,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 120.006,
+      "end": 120.491,
+      "content": "yeah,"
+     },
+     {
+      "begin": 120.592,
+      "end": 121.258,
+      "content": "yeah."
+     }
+    ],
+    "align_score": 0.166
+   }
+  ]
+ }
+}

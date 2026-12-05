@@ -695,7 +695,24 @@
     fetch(abs(st.lyrics), { cache: "force-cache" })
       .then(function (r) { return r.ok ? r.text() : ""; })
       .then(function (txt) {
-        /* [mm:ss.xx] lines only; an unsynced sheet has nothing to ride */
+        /* the shelf's lyrics are JSON (js/lyrics-sync.js): timed.line[] {begin, content} from the lyric machine and
+           DistroKid, or the older lines[] {t, text}. Use the shared reader when the page has it, the same two shapes
+           when it does not; an LRC sheet still works below. Words with no times have nothing to ride. */
+        var doc = null;
+        try { doc = JSON.parse(txt); } catch (e) { doc = null; }
+        if (doc && typeof doc === "object") {
+          var norm = window.MCC_LYRICS && window.MCC_LYRICS.normalize ? window.MCC_LYRICS.normalize(doc) : null;
+          var rows = norm ? (norm.timed ? norm.lines.map(function (l) { return { t: l.t, s: l.text }; }) : [])
+            : ((doc.timed && Array.isArray(doc.timed.line)) ? doc.timed.line.map(function (l) { return { t: l && l.begin, s: l && l.content }; })
+              : (Array.isArray(doc.lines) ? doc.lines.map(function (l) { return { t: l && l.t, s: l && l.text }; }) : []));
+          rows.forEach(function (r) {
+            var s = typeof r.s === "string" ? r.s.trim() : "";
+            if (s && typeof r.t === "number" && isFinite(r.t)) lyric.lines.push({ t: r.t, s: s });
+          });
+          lyric.lines.sort(function (a, b) { return a.t - b.t; });
+          return;
+        }
+        /* [mm:ss.xx] lines; an unsynced sheet has nothing to ride */
         txt.split("\n").forEach(function (ln) {
           var m = ln.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/);
           if (!m) return;

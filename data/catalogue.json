@@ -1,7 +1,7 @@
 {
  "generated_by": "tools/build-music-registry.mjs",
  "isrc_prefix": "QT6KV",
- "count": 65,
+ "count": 66,
  "tracks": [
   {
    "slug": "who-did-the-shoot",
@@ -501,6 +501,34 @@
    }
   },
   {
+   "slug": "scar-stories",
+   "title": "Scar Stories",
+   "credit": "Angel Kastro ft. Pax Tha Collector, McCluster & Ocho · prod. Pax Tha Collector",
+   "album": "Docket 516R",
+   "albumSlug": "equity-uprise",
+   "page": "album.html?album=equity-uprise",
+   "length": "3:34",
+   "available": true,
+   "no": 31,
+   "credits": {
+    "primary": [
+     "equity-uprise"
+    ],
+    "lead": [
+     "angel-kastro"
+    ],
+    "featured": [
+     "pax",
+     "mccluster",
+     "ocho"
+    ],
+    "producers": [
+     "pax"
+    ],
+    "produced_as": "prod"
+   }
+  },
+  {
    "slug": "deep-end",
    "title": "Deep End",
    "credit": "McCluster × VVS Madè · the dark side · Produced by McCluster & Zakir Elhajoui",
@@ -585,7 +613,7 @@
    "page": "album.html?album=whip-equipped",
    "length": "1:35",
    "available": true,
-   "no": 31,
+   "no": 32,
    "credits": {
     "primary": [
      "mccluster"
@@ -605,7 +633,7 @@
    "page": "album.html?album=whip-equipped",
    "length": "1:29",
    "available": true,
-   "no": 32,
+   "no": 33,
    "credits": {
     "primary": [
      "mccluster"
@@ -625,7 +653,7 @@
    "page": "album.html?album=whip-equipped",
    "length": "2:00",
    "available": true,
-   "no": 33,
+   "no": 34,
    "credits": {
     "primary": [
      "mccluster"
@@ -645,7 +673,7 @@
    "page": "album.html?album=whip-equipped",
    "length": "2:23",
    "available": true,
-   "no": 34,
+   "no": 35,
    "credits": {
     "primary": [
      "mccluster"
@@ -707,7 +735,7 @@
    "page": "album.html?album=whip-equipped",
    "length": "1:06",
    "available": true,
-   "no": 35,
+   "no": 36,
    "credits": {
     "primary": [
      "mccluster"
@@ -727,7 +755,7 @@
    "page": "album.html?album=whip-equipped",
    "length": "1:48",
    "available": true,
-   "no": 36,
+   "no": 37,
    "credits": {
     "primary": [
      "mccluster"
@@ -747,7 +775,7 @@
    "page": "album.html?album=whip-equipped",
    "length": "1:25",
    "available": true,
-   "no": 37,
+   "no": 38,
    "credits": {
     "primary": [
      "mccluster"
@@ -767,7 +795,7 @@
    "page": "album.html?album=whip-equipped",
    "length": "2:01",
    "available": true,
-   "no": 38,
+   "no": 39,
    "credits": {
     "primary": [
      "mccluster"
@@ -787,7 +815,7 @@
    "page": "album.html?album=whip-equipped",
    "length": "2:35",
    "available": true,
-   "no": 39,
+   "no": 40,
    "credits": {
     "primary": [
      "mccluster"
@@ -826,7 +854,7 @@
    "page": "album.html?album=cia-mind-control",
    "length": "3:53",
    "available": true,
-   "no": 40,
+   "no": 41,
    "credits": {
     "primary": [
      "kkk"
@@ -842,7 +870,7 @@
    "page": "album.html?album=cia-mind-control",
    "length": "2:30",
    "available": true,
-   "no": 41,
+   "no": 42,
    "credits": {
     "primary": [
      "kkk"
@@ -876,7 +904,7 @@
    "page": "album.html?album=tinderfessions",
    "length": "2:31",
    "available": true,
-   "no": 42,
+   "no": 43,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -892,7 +920,7 @@
    "page": "album.html?album=tinderfessions",
    "length": "3:32",
    "available": true,
-   "no": 43,
+   "no": 44,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -908,7 +936,7 @@
    "page": "album.html?album=tinderfessions",
    "length": "1:53",
    "available": true,
-   "no": 44,
+   "no": 45,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -924,7 +952,7 @@
    "page": "album.html?album=tinderfessions",
    "length": "1:59",
    "available": true,
-   "no": 45,
+   "no": 46,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -940,7 +968,7 @@
    "page": "album.html?album=tinderfessions",
    "length": "1:38",
    "available": true,
-   "no": 46,
+   "no": 47,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -959,7 +987,7 @@
    "page": "album.html?album=tinderfessions",
    "length": "1:36",
    "available": true,
-   "no": 47,
+   "no": 48,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -975,7 +1003,7 @@
    "page": "album.html?album=tinderfessions",
    "length": "1:36",
    "available": true,
-   "no": 48,
+   "no": 49,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -991,7 +1019,7 @@
    "page": "album.html?album=tinderfessions",
    "length": "2:14",
    "available": true,
-   "no": 49,
+   "no": 50,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -1007,7 +1035,7 @@
    "page": "album.html?album=tinderfessions",
    "length": "3:59",
    "available": true,
-   "no": 50,
+   "no": 51,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -1023,7 +1051,7 @@
    "page": "album.html?album=tinderfessions",
    "length": "2:07",
    "available": true,
-   "no": 51,
+   "no": 52,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -1039,7 +1067,7 @@
    "page": "album.html?album=tinderfessions",
    "length": "2:48",
    "available": true,
-   "no": 52,
+   "no": 53,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -1055,7 +1083,7 @@
    "page": "album.html?album=tinderfessions",
    "length": "3:36",
    "available": true,
-   "no": 53,
+   "no": 54,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -1071,7 +1099,7 @@
    "page": "album.html?album=in-hot-pursuit",
    "length": "0:42",
    "available": true,
-   "no": 54,
+   "no": 55,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -1087,7 +1115,7 @@
    "page": "album.html?album=in-hot-pursuit",
    "length": "2:05",
    "available": true,
-   "no": 55,
+   "no": 56,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -1103,7 +1131,7 @@
    "page": "album.html?album=in-hot-pursuit",
    "length": "1:12",
    "available": true,
-   "no": 56,
+   "no": 57,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -1119,7 +1147,7 @@
    "page": "album.html?album=in-hot-pursuit",
    "length": "2:13",
    "available": true,
-   "no": 57,
+   "no": 58,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -1135,7 +1163,7 @@
    "page": "album.html?album=in-hot-pursuit",
    "length": "2:53",
    "available": true,
-   "no": 58,
+   "no": 59,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -1151,7 +1179,7 @@
    "page": "album.html?album=in-hot-pursuit",
    "length": "1:57",
    "available": true,
-   "no": 59,
+   "no": 60,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -1167,7 +1195,7 @@
    "page": "album.html?album=in-hot-pursuit",
    "length": "1:03",
    "available": true,
-   "no": 60,
+   "no": 61,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -1183,7 +1211,7 @@
    "page": "album.html?album=in-hot-pursuit",
    "length": "3:37",
    "available": true,
-   "no": 61,
+   "no": 62,
    "credits": {
     "primary": [
      "hitman-benji"
@@ -1199,7 +1227,7 @@
    "page": "album.html?album=audio-engineer",
    "length": "0:37",
    "available": true,
-   "no": 62,
+   "no": 63,
    "credits": {
     "primary": [
      "mccluster"
@@ -1218,7 +1246,7 @@
    "page": "album.html?album=audio-engineer",
    "length": "0:55",
    "available": true,
-   "no": 63,
+   "no": 64,
    "credits": {
     "primary": [
      "mccluster"
@@ -1237,7 +1265,7 @@
    "page": "album.html?album=audio-engineer",
    "length": "3:15",
    "available": true,
-   "no": 64,
+   "no": 65,
    "credits": {
     "primary": [
      "mccluster"
@@ -1256,7 +1284,7 @@
    "page": "album.html?album=audio-engineer",
    "length": "0:51",
    "available": true,
-   "no": 65,
+   "no": 66,
    "credits": {
     "primary": [
      "mccluster"

@@ -1,0 +1,1872 @@
+{
+ "duration_seconds": 132,
+ "language": "en",
+ "songTitle": "Lightroom",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T21:31:32.143Z",
+  "confidence": 0.892,
+  "mismatched_lines": 1,
+  "sheet_lines": 0,
+  "heard_words": 292,
+  "ctc_aligned_lines": 37,
+  "timing": {
+   "align_seconds": 12.4,
+   "separate_seconds": 71.9,
+   "asr_seconds": 94.3,
+   "map_seconds": 0
+  }
+ },
+ "plain": "If you in the room, you in the right\nroom If\nLight up the room when you glide through\nLife gets dark, you still shine through And turn\nthe dark room to a light room It's a\nlight move if you need Photoshop with me That's\nthe right move Hit Photoshop with the sauce This\nis iFood\nTemperature set the right mood Get your chills when\nI hit it in Lightroom\nIn the right room I light up the dark\nas soon as I glide through Life got dark,\nI still shine through Turn that dark room into\na light room Langston with the right hue S\n-log LUT displays gets nothing but an A When\nit comes to color grade Take a blemish from\nyour skin, even fix your complexion So triple what\nyou spend, set a tip and a blessing Port\nmoving green, chrome and keys, no police I focus\non the green that no one sees, chroma key\nIf you know, you know, if you don't come\nsee my workshop Stopper than workshop and close the\nsleeve The port moving green, chrome and keys, no\npolice I focus on the green that no one\nsees, chroma key If you know, you know, if\nyou don't come see my workshop Stopper than workshop\nand close the sleeve\nThat's what I do boy,\nI got a vision and I'll put your vision\non the move boy\nWorking with me is a move boy, working with\nme is a move move move move\nThat's what I do boy,\nI got a vision and I'll put your vision\non the move boy\nThat's what I do boy, if you wanna work\nwith me yeah that's the move move Oh, oh.\nYou Thank you.",
+ "timed": {
+  "line": [
+   {
+    "begin": 12.467,
+    "end": 13.261,
+    "content": "If you in the room, you in the right",
+    "confidence": 0.858,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 12.467,
+      "end": 12.507,
+      "content": "If"
+     },
+     {
+      "begin": 12.568,
+      "end": 12.628,
+      "content": "you"
+     },
+     {
+      "begin": 12.729,
+      "end": 12.789,
+      "content": "in"
+     },
+     {
+      "begin": 12.93,
+      "end": 12.99,
+      "content": "the"
+     },
+     {
+      "begin": 13.091,
+      "end": 13.212,
+      "content": "room,"
+     },
+     {
+      "begin": 13.261,
+      "end": 13.261,
+      "content": "you"
+     },
+     {
+      "begin": 13.261,
+      "end": 13.261,
+      "content": "in"
+     },
+     {
+      "begin": 13.261,
+      "end": 13.261,
+      "content": "the"
+     },
+     {
+      "begin": 13.261,
+      "end": 13.261,
+      "content": "right"
+     }
+    ],
+    "align_score": 0.592
+   },
+   {
+    "begin": 13.261,
+    "end": 14.156,
+    "content": "room If",
+    "confidence": 0.876,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.261,
+      "end": 13.465,
+      "content": "room"
+     },
+     {
+      "begin": 13.749,
+      "end": 14.156,
+      "content": "If"
+     }
+    ],
+    "align_score": 0.427
+   },
+   {
+    "begin": 15.246,
+    "end": 17.238,
+    "content": "Light up the room when you glide through",
+    "confidence": 0.925,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 15.246,
+      "end": 15.407,
+      "content": "Light"
+     },
+     {
+      "begin": 15.487,
+      "end": 15.527,
+      "content": "up"
+     },
+     {
+      "begin": 15.588,
+      "end": 15.688,
+      "content": "the"
+     },
+     {
+      "begin": 15.809,
+      "end": 16.151,
+      "content": "room"
+     },
+     {
+      "begin": 16.232,
+      "end": 16.332,
+      "content": "when"
+     },
+     {
+      "begin": 16.393,
+      "end": 16.453,
+      "content": "you"
+     },
+     {
+      "begin": 16.553,
+      "end": 16.855,
+      "content": "glide"
+     },
+     {
+      "begin": 16.916,
+      "end": 17.238,
+      "content": "through"
+     }
+    ],
+    "align_score": 0.724
+   },
+   {
+    "begin": 18.104,
+    "end": 21.103,
+    "content": "Life gets dark, you still shine through And turn",
+    "confidence": 0.937,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 18.104,
+      "end": 18.365,
+      "content": "Life"
+     },
+     {
+      "begin": 18.405,
+      "end": 18.646,
+      "content": "gets"
+     },
+     {
+      "begin": 18.727,
+      "end": 19.008,
+      "content": "dark,"
+     },
+     {
+      "begin": 19.088,
+      "end": 19.169,
+      "content": "you"
+     },
+     {
+      "begin": 19.269,
+      "end": 19.49,
+      "content": "still"
+     },
+     {
+      "begin": 19.59,
+      "end": 19.952,
+      "content": "shine"
+     },
+     {
+      "begin": 20.032,
+      "end": 20.273,
+      "content": "through"
+     },
+     {
+      "begin": 20.936,
+      "end": 21.016,
+      "content": "And"
+     },
+     {
+      "begin": 21.097,
+      "end": 21.103,
+      "content": "turn"
+     }
+    ],
+    "align_score": 0.645
+   },
+   {
+    "begin": 21.103,
+    "end": 22.82,
+    "content": "the dark room to a light room It's a",
+    "confidence": 0.897,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 21.103,
+      "end": 21.445,
+      "content": "the"
+     },
+     {
+      "begin": 21.545,
+      "end": 21.787,
+      "content": "dark"
+     },
+     {
+      "begin": 21.928,
+      "end": 22.149,
+      "content": "room"
+     },
+     {
+      "begin": 22.27,
+      "end": 22.35,
+      "content": "to"
+     },
+     {
+      "begin": 22.451,
+      "end": 22.471,
+      "content": "a"
+     },
+     {
+      "begin": 22.531,
+      "end": 22.753,
+      "content": "light"
+     },
+     {
+      "begin": 22.82,
+      "end": 22.82,
+      "content": "room"
+     },
+     {
+      "begin": 22.82,
+      "end": 22.82,
+      "content": "It's"
+     },
+     {
+      "begin": 22.82,
+      "end": 22.82,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.811
+   },
+   {
+    "begin": 22.82,
+    "end": 26.002,
+    "content": "light move if you need Photoshop with me That's",
+    "confidence": 0.833,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 22.82,
+      "end": 23.263,
+      "content": "light"
+     },
+     {
+      "begin": 23.564,
+      "end": 23.725,
+      "content": "move"
+     },
+     {
+      "begin": 23.825,
+      "end": 23.866,
+      "content": "if"
+     },
+     {
+      "begin": 23.926,
+      "end": 24.006,
+      "content": "you"
+     },
+     {
+      "begin": 24.087,
+      "end": 24.288,
+      "content": "need"
+     },
+     {
+      "begin": 24.388,
+      "end": 25.092,
+      "content": "Photoshop"
+     },
+     {
+      "begin": 25.152,
+      "end": 25.293,
+      "content": "with"
+     },
+     {
+      "begin": 25.353,
+      "end": 25.474,
+      "content": "me"
+     },
+     {
+      "begin": 26.002,
+      "end": 26.002,
+      "content": "That's"
+     }
+    ],
+    "align_score": 0.522
+   },
+   {
+    "begin": 26.002,
+    "end": 29.065,
+    "content": "the right move Hit Photoshop with the sauce This",
+    "confidence": 0.898,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 26.002,
+      "end": 26.082,
+      "content": "the"
+     },
+     {
+      "begin": 26.283,
+      "end": 26.504,
+      "content": "right"
+     },
+     {
+      "begin": 26.565,
+      "end": 26.886,
+      "content": "move"
+     },
+     {
+      "begin": 27.087,
+      "end": 27.248,
+      "content": "Hit"
+     },
+     {
+      "begin": 27.409,
+      "end": 28.032,
+      "content": "Photoshop"
+     },
+     {
+      "begin": 28.213,
+      "end": 28.353,
+      "content": "with"
+     },
+     {
+      "begin": 28.414,
+      "end": 28.494,
+      "content": "the"
+     },
+     {
+      "begin": 28.594,
+      "end": 28.996,
+      "content": "sauce"
+     },
+     {
+      "begin": 29.017,
+      "end": 29.065,
+      "content": "This"
+     }
+    ],
+    "align_score": 0.616
+   },
+   {
+    "begin": 29.065,
+    "end": 30.155,
+    "content": "is iFood",
+    "confidence": 0.872,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 29.065,
+      "end": 29.247,
+      "content": "is"
+     },
+     {
+      "begin": 29.449,
+      "end": 30.155,
+      "content": "iFood"
+     }
+    ],
+    "align_score": 0.552
+   },
+   {
+    "begin": 31.483,
+    "end": 34.221,
+    "content": "Temperature set the right mood Get your chills when",
+    "confidence": 0.851,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 31.483,
+      "end": 31.945,
+      "content": "Temperature"
+     },
+     {
+      "begin": 32.066,
+      "end": 32.146,
+      "content": "set"
+     },
+     {
+      "begin": 32.206,
+      "end": 32.267,
+      "content": "the"
+     },
+     {
+      "begin": 32.327,
+      "end": 32.568,
+      "content": "right"
+     },
+     {
+      "begin": 32.648,
+      "end": 32.99,
+      "content": "mood"
+     },
+     {
+      "begin": 33.753,
+      "end": 33.914,
+      "content": "Get"
+     },
+     {
+      "begin": 33.934,
+      "end": 34.015,
+      "content": "your"
+     },
+     {
+      "begin": 34.035,
+      "end": 34.221,
+      "content": "chills"
+     },
+     {
+      "begin": 34.221,
+      "end": 34.221,
+      "content": "when"
+     }
+    ],
+    "align_score": 0.545
+   },
+   {
+    "begin": 34.221,
+    "end": 35.936,
+    "content": "I hit it in Lightroom",
+    "confidence": 0.871,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 34.221,
+      "end": 34.242,
+      "content": "I"
+     },
+     {
+      "begin": 34.524,
+      "end": 34.907,
+      "content": "hit"
+     },
+     {
+      "begin": 34.968,
+      "end": 35.028,
+      "content": "it"
+     },
+     {
+      "begin": 35.129,
+      "end": 35.19,
+      "content": "in"
+     },
+     {
+      "begin": 35.29,
+      "end": 35.936,
+      "content": "Lightroom"
+     }
+    ],
+    "align_score": 0.404
+   },
+   {
+    "begin": 38.105,
+    "end": 40.502,
+    "content": "In the right room I light up the dark",
+    "confidence": 0.934,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 38.105,
+      "end": 38.145,
+      "content": "In"
+     },
+     {
+      "begin": 38.206,
+      "end": 38.266,
+      "content": "the"
+     },
+     {
+      "begin": 38.326,
+      "end": 38.527,
+      "content": "right"
+     },
+     {
+      "begin": 38.608,
+      "end": 38.829,
+      "content": "room"
+     },
+     {
+      "begin": 39.813,
+      "end": 39.833,
+      "content": "I"
+     },
+     {
+      "begin": 39.914,
+      "end": 40.075,
+      "content": "light"
+     },
+     {
+      "begin": 40.135,
+      "end": 40.175,
+      "content": "up"
+     },
+     {
+      "begin": 40.235,
+      "end": 40.296,
+      "content": "the"
+     },
+     {
+      "begin": 40.396,
+      "end": 40.502,
+      "content": "dark"
+     }
+    ],
+    "align_score": 0.755
+   },
+   {
+    "begin": 40.502,
+    "end": 43.562,
+    "content": "as soon as I glide through Life got dark,",
+    "confidence": 0.92,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 40.502,
+      "end": 40.562,
+      "content": "as"
+     },
+     {
+      "begin": 40.763,
+      "end": 40.944,
+      "content": "soon"
+     },
+     {
+      "begin": 41.025,
+      "end": 41.085,
+      "content": "as"
+     },
+     {
+      "begin": 41.206,
+      "end": 41.226,
+      "content": "I"
+     },
+     {
+      "begin": 41.346,
+      "end": 41.628,
+      "content": "glide"
+     },
+     {
+      "begin": 41.708,
+      "end": 41.909,
+      "content": "through"
+     },
+     {
+      "begin": 42.894,
+      "end": 43.094,
+      "content": "Life"
+     },
+     {
+      "begin": 43.155,
+      "end": 43.356,
+      "content": "got"
+     },
+     {
+      "begin": 43.456,
+      "end": 43.562,
+      "content": "dark,"
+     }
+    ],
+    "align_score": 0.881
+   },
+   {
+    "begin": 43.562,
+    "end": 46.601,
+    "content": "I still shine through Turn that dark room into",
+    "confidence": 0.94,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 43.562,
+      "end": 43.582,
+      "content": "I"
+     },
+     {
+      "begin": 43.923,
+      "end": 44.185,
+      "content": "still"
+     },
+     {
+      "begin": 44.285,
+      "end": 44.687,
+      "content": "shine"
+     },
+     {
+      "begin": 44.888,
+      "end": 45.069,
+      "content": "through"
+     },
+     {
+      "begin": 45.691,
+      "end": 45.892,
+      "content": "Turn"
+     },
+     {
+      "begin": 45.973,
+      "end": 46.113,
+      "content": "that"
+     },
+     {
+      "begin": 46.234,
+      "end": 46.435,
+      "content": "dark"
+     },
+     {
+      "begin": 46.555,
+      "end": 46.601,
+      "content": "room"
+     },
+     {
+      "begin": 46.601,
+      "end": 46.601,
+      "content": "into"
+     }
+    ],
+    "align_score": 0.572
+   },
+   {
+    "begin": 46.601,
+    "end": 49.924,
+    "content": "a light room Langston with the right hue S",
+    "confidence": 0.884,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 46.601,
+      "end": 46.621,
+      "content": "a"
+     },
+     {
+      "begin": 46.722,
+      "end": 46.862,
+      "content": "light"
+     },
+     {
+      "begin": 46.943,
+      "end": 47.325,
+      "content": "room"
+     },
+     {
+      "begin": 48.149,
+      "end": 48.49,
+      "content": "Langston"
+     },
+     {
+      "begin": 48.551,
+      "end": 48.651,
+      "content": "with"
+     },
+     {
+      "begin": 48.671,
+      "end": 49.053,
+      "content": "the"
+     },
+     {
+      "begin": 49.194,
+      "end": 49.737,
+      "content": "right"
+     },
+     {
+      "begin": 49.918,
+      "end": 49.924,
+      "content": "hue"
+     },
+     {
+      "begin": 49.924,
+      "end": 49.924,
+      "content": "S"
+     }
+    ],
+    "align_score": 0.169
+   },
+   {
+    "begin": 49.924,
+    "end": 52.744,
+    "content": "-log LUT displays gets nothing but an A When",
+    "confidence": 0.739,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 49.924,
+      "end": 50.064,
+      "content": "-log"
+     },
+     {
+      "begin": 50.265,
+      "end": 50.426,
+      "content": "LUT"
+     },
+     {
+      "begin": 50.486,
+      "end": 51.009,
+      "content": "displays"
+     },
+     {
+      "begin": 51.109,
+      "end": 51.33,
+      "content": "gets"
+     },
+     {
+      "begin": 51.451,
+      "end": 51.712,
+      "content": "nothing"
+     },
+     {
+      "begin": 51.813,
+      "end": 51.994,
+      "content": "but"
+     },
+     {
+      "begin": 52.637,
+      "end": 52.677,
+      "content": "an"
+     },
+     {
+      "begin": 52.744,
+      "end": 52.744,
+      "content": "A"
+     },
+     {
+      "begin": 52.744,
+      "end": 52.744,
+      "content": "When"
+     }
+    ],
+    "align_score": 0.7
+   },
+   {
+    "begin": 52.744,
+    "end": 54.821,
+    "content": "it comes to color grade Take a blemish from",
+    "confidence": 0.984,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 52.744,
+      "end": 52.784,
+      "content": "it"
+     },
+     {
+      "begin": 52.864,
+      "end": 53.085,
+      "content": "comes"
+     },
+     {
+      "begin": 53.146,
+      "end": 53.226,
+      "content": "to"
+     },
+     {
+      "begin": 53.307,
+      "end": 53.568,
+      "content": "color"
+     },
+     {
+      "begin": 53.689,
+      "end": 54.03,
+      "content": "grade"
+     },
+     {
+      "begin": 54.412,
+      "end": 54.593,
+      "content": "Take"
+     },
+     {
+      "begin": 54.654,
+      "end": 54.674,
+      "content": "a"
+     },
+     {
+      "begin": 54.774,
+      "end": 54.821,
+      "content": "blemish"
+     },
+     {
+      "begin": 54.821,
+      "end": 54.821,
+      "content": "from"
+     }
+    ],
+    "align_score": 0.881
+   },
+   {
+    "begin": 54.821,
+    "end": 58.277,
+    "content": "your skin, even fix your complexion So triple what",
+    "confidence": 0.939,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 54.821,
+      "end": 55.183,
+      "content": "your"
+     },
+     {
+      "begin": 55.524,
+      "end": 55.846,
+      "content": "skin,"
+     },
+     {
+      "begin": 55.986,
+      "end": 56.127,
+      "content": "even"
+     },
+     {
+      "begin": 56.268,
+      "end": 56.408,
+      "content": "fix"
+     },
+     {
+      "begin": 56.509,
+      "end": 56.589,
+      "content": "your"
+     },
+     {
+      "begin": 56.609,
+      "end": 57.212,
+      "content": "complexion"
+     },
+     {
+      "begin": 57.534,
+      "end": 57.614,
+      "content": "So"
+     },
+     {
+      "begin": 57.735,
+      "end": 58.056,
+      "content": "triple"
+     },
+     {
+      "begin": 58.137,
+      "end": 58.277,
+      "content": "what"
+     }
+    ],
+    "align_score": 0.795
+   },
+   {
+    "begin": 58.324,
+    "end": 60.737,
+    "content": "you spend, set a tip and a blessing Port",
+    "confidence": 0.861,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 58.324,
+      "end": 58.424,
+      "content": "you"
+     },
+     {
+      "begin": 58.505,
+      "end": 58.907,
+      "content": "spend,"
+     },
+     {
+      "begin": 58.987,
+      "end": 59.148,
+      "content": "set"
+     },
+     {
+      "begin": 59.209,
+      "end": 59.229,
+      "content": "a"
+     },
+     {
+      "begin": 59.329,
+      "end": 59.53,
+      "content": "tip"
+     },
+     {
+      "begin": 59.591,
+      "end": 59.651,
+      "content": "and"
+     },
+     {
+      "begin": 59.711,
+      "end": 59.732,
+      "content": "a"
+     },
+     {
+      "begin": 59.872,
+      "end": 60.315,
+      "content": "blessing"
+     },
+     {
+      "begin": 60.516,
+      "end": 60.737,
+      "content": "Port"
+     }
+    ],
+    "align_score": 0.775
+   },
+   {
+    "begin": 60.784,
+    "end": 63.498,
+    "content": "moving green, chrome and keys, no police I focus",
+    "confidence": 0.934,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 60.784,
+      "end": 61.146,
+      "content": "moving"
+     },
+     {
+      "begin": 61.186,
+      "end": 61.447,
+      "content": "green,"
+     },
+     {
+      "begin": 61.548,
+      "end": 61.789,
+      "content": "chrome"
+     },
+     {
+      "begin": 61.869,
+      "end": 61.95,
+      "content": "and"
+     },
+     {
+      "begin": 62.01,
+      "end": 62.292,
+      "content": "keys,"
+     },
+     {
+      "begin": 62.332,
+      "end": 62.412,
+      "content": "no"
+     },
+     {
+      "begin": 62.593,
+      "end": 62.935,
+      "content": "police"
+     },
+     {
+      "begin": 63.035,
+      "end": 63.055,
+      "content": "I"
+     },
+     {
+      "begin": 63.136,
+      "end": 63.498,
+      "content": "focus"
+     }
+    ],
+    "align_score": 0.563
+   },
+   {
+    "begin": 63.564,
+    "end": 65.4,
+    "content": "on the green that no one sees, chroma key",
+    "confidence": 0.952,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 63.564,
+      "end": 63.625,
+      "content": "on"
+     },
+     {
+      "begin": 63.685,
+      "end": 63.765,
+      "content": "the"
+     },
+     {
+      "begin": 63.846,
+      "end": 64.047,
+      "content": "green"
+     },
+     {
+      "begin": 64.168,
+      "end": 64.288,
+      "content": "that"
+     },
+     {
+      "begin": 64.369,
+      "end": 64.449,
+      "content": "no"
+     },
+     {
+      "begin": 64.59,
+      "end": 64.65,
+      "content": "one"
+     },
+     {
+      "begin": 64.751,
+      "end": 65.012,
+      "content": "sees,"
+     },
+     {
+      "begin": 65.293,
+      "end": 65.4,
+      "content": "chroma"
+     },
+     {
+      "begin": 65.4,
+      "end": 65.4,
+      "content": "key"
+     }
+    ],
+    "align_score": 0.694
+   },
+   {
+    "begin": 65.4,
+    "end": 68.703,
+    "content": "If you know, you know, if you don't come",
+    "confidence": 0.974,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 65.4,
+      "end": 65.782,
+      "content": "If"
+     },
+     {
+      "begin": 66.607,
+      "end": 66.687,
+      "content": "you"
+     },
+     {
+      "begin": 66.808,
+      "end": 66.948,
+      "content": "know,"
+     },
+     {
+      "begin": 67.149,
+      "end": 67.23,
+      "content": "you"
+     },
+     {
+      "begin": 67.35,
+      "end": 67.551,
+      "content": "know,"
+     },
+     {
+      "begin": 67.994,
+      "end": 68.034,
+      "content": "if"
+     },
+     {
+      "begin": 68.074,
+      "end": 68.155,
+      "content": "you"
+     },
+     {
+      "begin": 68.275,
+      "end": 68.476,
+      "content": "don't"
+     },
+     {
+      "begin": 68.536,
+      "end": 68.703,
+      "content": "come"
+     }
+    ],
+    "align_score": 0.836
+   },
+   {
+    "begin": 68.703,
+    "end": 71.723,
+    "content": "see my workshop Stopper than workshop and close the",
+    "confidence": 0.75,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 68.703,
+      "end": 68.824,
+      "content": "see"
+     },
+     {
+      "begin": 68.884,
+      "end": 69.025,
+      "content": "my"
+     },
+     {
+      "begin": 69.085,
+      "end": 69.627,
+      "content": "workshop"
+     },
+     {
+      "begin": 69.748,
+      "end": 70.07,
+      "content": "Stopper"
+     },
+     {
+      "begin": 70.17,
+      "end": 70.27,
+      "content": "than"
+     },
+     {
+      "begin": 70.371,
+      "end": 71.014,
+      "content": "workshop"
+     },
+     {
+      "begin": 71.155,
+      "end": 71.215,
+      "content": "and"
+     },
+     {
+      "begin": 71.295,
+      "end": 71.536,
+      "content": "close"
+     },
+     {
+      "begin": 71.617,
+      "end": 71.723,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.787
+   },
+   {
+    "begin": 71.723,
+    "end": 73.961,
+    "content": "sleeve The port moving green, chrome and keys, no",
+    "confidence": 0.946,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 71.723,
+      "end": 72.085,
+      "content": "sleeve"
+     },
+     {
+      "begin": 72.266,
+      "end": 72.346,
+      "content": "The"
+     },
+     {
+      "begin": 72.407,
+      "end": 72.648,
+      "content": "port"
+     },
+     {
+      "begin": 72.748,
+      "end": 73.13,
+      "content": "moving"
+     },
+     {
+      "begin": 73.191,
+      "end": 73.412,
+      "content": "green,"
+     },
+     {
+      "begin": 73.532,
+      "end": 73.753,
+      "content": "chrome"
+     },
+     {
+      "begin": 73.854,
+      "end": 73.914,
+      "content": "and"
+     },
+     {
+      "begin": 73.961,
+      "end": 73.961,
+      "content": "keys,"
+     },
+     {
+      "begin": 73.961,
+      "end": 73.961,
+      "content": "no"
+     }
+    ],
+    "align_score": 0.64
+   },
+   {
+    "begin": 73.961,
+    "end": 76.763,
+    "content": "police I focus on the green that no one",
+    "confidence": 1,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 73.961,
+      "end": 74.866,
+      "content": "police"
+     },
+     {
+      "begin": 74.967,
+      "end": 74.987,
+      "content": "I"
+     },
+     {
+      "begin": 75.087,
+      "end": 75.429,
+      "content": "focus"
+     },
+     {
+      "begin": 75.57,
+      "end": 75.61,
+      "content": "on"
+     },
+     {
+      "begin": 75.671,
+      "end": 75.731,
+      "content": "the"
+     },
+     {
+      "begin": 75.832,
+      "end": 76.113,
+      "content": "green"
+     },
+     {
+      "begin": 76.174,
+      "end": 76.274,
+      "content": "that"
+     },
+     {
+      "begin": 76.395,
+      "end": 76.496,
+      "content": "no"
+     },
+     {
+      "begin": 76.616,
+      "end": 76.763,
+      "content": "one"
+     }
+    ],
+    "align_score": 0.718
+   },
+   {
+    "begin": 76.763,
+    "end": 80.037,
+    "content": "sees, chroma key If you know, you know, if",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 76.763,
+      "end": 77.125,
+      "content": "sees,"
+     },
+     {
+      "begin": 77.305,
+      "end": 77.667,
+      "content": "chroma"
+     },
+     {
+      "begin": 77.787,
+      "end": 77.948,
+      "content": "key"
+     },
+     {
+      "begin": 78.511,
+      "end": 78.551,
+      "content": "If"
+     },
+     {
+      "begin": 78.611,
+      "end": 78.711,
+      "content": "you"
+     },
+     {
+      "begin": 78.812,
+      "end": 78.993,
+      "content": "know,"
+     },
+     {
+      "begin": 79.133,
+      "end": 79.254,
+      "content": "you"
+     },
+     {
+      "begin": 79.354,
+      "end": 79.555,
+      "content": "know,"
+     },
+     {
+      "begin": 79.997,
+      "end": 80.037,
+      "content": "if"
+     }
+    ],
+    "align_score": 0.772
+   },
+   {
+    "begin": 80.083,
+    "end": 82.22,
+    "content": "you don't come see my workshop Stopper than workshop",
+    "confidence": 0.994,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 80.083,
+      "end": 80.163,
+      "content": "you"
+     },
+     {
+      "begin": 80.264,
+      "end": 80.445,
+      "content": "don't"
+     },
+     {
+      "begin": 80.525,
+      "end": 80.666,
+      "content": "come"
+     },
+     {
+      "begin": 80.726,
+      "end": 80.867,
+      "content": "see"
+     },
+     {
+      "begin": 80.968,
+      "end": 81.068,
+      "content": "my"
+     },
+     {
+      "begin": 81.149,
+      "end": 81.671,
+      "content": "workshop"
+     },
+     {
+      "begin": 81.792,
+      "end": 82.113,
+      "content": "Stopper"
+     },
+     {
+      "begin": 82.174,
+      "end": 82.22,
+      "content": "than"
+     },
+     {
+      "begin": 82.22,
+      "end": 82.22,
+      "content": "workshop"
+     }
+    ],
+    "align_score": 0.835
+   },
+   {
+    "begin": 82.22,
+    "end": 84.156,
+    "content": "and close the sleeve",
+    "confidence": 0.993,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 82.22,
+      "end": 82.301,
+      "content": "and"
+     },
+     {
+      "begin": 83.289,
+      "end": 83.551,
+      "content": "close"
+     },
+     {
+      "begin": 83.632,
+      "end": 83.692,
+      "content": "the"
+     },
+     {
+      "begin": 83.753,
+      "end": 84.156,
+      "content": "sleeve"
+     }
+    ],
+    "align_score": 0.835
+   },
+   {
+    "begin": 85.047,
+    "end": 86.479,
+    "content": "That's what I do boy,",
+    "confidence": 0.801,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 85.047,
+      "end": 85.208,
+      "content": "That's"
+     },
+     {
+      "begin": 85.248,
+      "end": 85.369,
+      "content": "what"
+     },
+     {
+      "begin": 85.43,
+      "end": 85.45,
+      "content": "I"
+     },
+     {
+      "begin": 85.531,
+      "end": 85.652,
+      "content": "do"
+     },
+     {
+      "begin": 85.813,
+      "end": 86.479,
+      "content": "boy,"
+     }
+    ],
+    "align_score": 0.525
+   },
+   {
+    "begin": 86.866,
+    "end": 87.62,
+    "content": "I got a vision and I'll put your vision",
+    "confidence": 0.941,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 86.866,
+      "end": 86.886,
+      "content": "I"
+     },
+     {
+      "begin": 86.966,
+      "end": 87.107,
+      "content": "got"
+     },
+     {
+      "begin": 87.168,
+      "end": 87.188,
+      "content": "a"
+     },
+     {
+      "begin": 87.228,
+      "end": 87.45,
+      "content": "vision"
+     },
+     {
+      "begin": 87.531,
+      "end": 87.591,
+      "content": "and"
+     },
+     {
+      "begin": 87.62,
+      "end": 87.62,
+      "content": "I'll"
+     },
+     {
+      "begin": 87.62,
+      "end": 87.62,
+      "content": "put"
+     },
+     {
+      "begin": 87.62,
+      "end": 87.62,
+      "content": "your"
+     },
+     {
+      "begin": 87.62,
+      "end": 87.62,
+      "content": "vision"
+     }
+    ],
+    "align_score": 0.686
+   },
+   {
+    "begin": 87.62,
+    "end": 89.68,
+    "content": "on the move boy",
+    "confidence": 0.796,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 87.62,
+      "end": 87.701,
+      "content": "on"
+     },
+     {
+      "begin": 87.742,
+      "end": 87.802,
+      "content": "the"
+     },
+     {
+      "begin": 87.883,
+      "end": 88.065,
+      "content": "move"
+     },
+     {
+      "begin": 88.448,
+      "end": 89.68,
+      "content": "boy"
+     }
+    ],
+    "align_score": 0.3
+   },
+   {
+    "begin": 90.703,
+    "end": 94.064,
+    "content": "Working with me is a move boy, working with",
+    "confidence": 0.854,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 90.703,
+      "end": 90.844,
+      "content": "Working"
+     },
+     {
+      "begin": 90.904,
+      "end": 91.105,
+      "content": "with"
+     },
+     {
+      "begin": 91.125,
+      "end": 91.185,
+      "content": "me"
+     },
+     {
+      "begin": 91.245,
+      "end": 91.306,
+      "content": "is"
+     },
+     {
+      "begin": 91.386,
+      "end": 91.406,
+      "content": "a"
+     },
+     {
+      "begin": 91.466,
+      "end": 91.788,
+      "content": "move"
+     },
+     {
+      "begin": 91.828,
+      "end": 92.712,
+      "content": "boy,"
+     },
+     {
+      "begin": 93.736,
+      "end": 94.064,
+      "content": "working"
+     },
+     {
+      "begin": 94.064,
+      "end": 94.064,
+      "content": "with"
+     }
+    ],
+    "align_score": 0.262
+   },
+   {
+    "begin": 94.064,
+    "end": 96.139,
+    "content": "me is a move move move move",
+    "confidence": 0.819,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 94.064,
+      "end": 94.225,
+      "content": "me"
+     },
+     {
+      "begin": 94.266,
+      "end": 94.326,
+      "content": "is"
+     },
+     {
+      "begin": 94.427,
+      "end": 94.447,
+      "content": "a"
+     },
+     {
+      "begin": 94.487,
+      "end": 94.93,
+      "content": "move"
+     },
+     {
+      "begin": 95.051,
+      "end": 95.394,
+      "content": "move"
+     },
+     {
+      "begin": 95.474,
+      "end": 95.998,
+      "content": "move"
+     },
+     {
+      "begin": 96.059,
+      "end": 96.139,
+      "content": "move"
+     }
+    ],
+    "align_score": 0.326
+   },
+   {
+    "begin": 96.845,
+    "end": 97.893,
+    "content": "That's what I do boy,",
+    "confidence": 0.967,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 96.845,
+      "end": 97.228,
+      "content": "That's"
+     },
+     {
+      "begin": 97.248,
+      "end": 97.369,
+      "content": "what"
+     },
+     {
+      "begin": 97.429,
+      "end": 97.449,
+      "content": "I"
+     },
+     {
+      "begin": 97.55,
+      "end": 97.631,
+      "content": "do"
+     },
+     {
+      "begin": 97.812,
+      "end": 97.893,
+      "content": "boy,"
+     }
+    ],
+    "align_score": 0.484
+   },
+   {
+    "begin": 98.925,
+    "end": 99.782,
+    "content": "I got a vision and I'll put your vision",
+    "confidence": 0.985,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 98.925,
+      "end": 98.945,
+      "content": "I"
+     },
+     {
+      "begin": 99.026,
+      "end": 99.147,
+      "content": "got"
+     },
+     {
+      "begin": 99.228,
+      "end": 99.248,
+      "content": "a"
+     },
+     {
+      "begin": 99.308,
+      "end": 99.53,
+      "content": "vision"
+     },
+     {
+      "begin": 99.591,
+      "end": 99.651,
+      "content": "and"
+     },
+     {
+      "begin": 99.671,
+      "end": 99.772,
+      "content": "I'll"
+     },
+     {
+      "begin": 99.782,
+      "end": 99.782,
+      "content": "put"
+     },
+     {
+      "begin": 99.782,
+      "end": 99.782,
+      "content": "your"
+     },
+     {
+      "begin": 99.782,
+      "end": 99.782,
+      "content": "vision"
+     }
+    ],
+    "align_score": 0.225
+   },
+   {
+    "begin": 99.782,
+    "end": 100.81,
+    "content": "on the move boy",
+    "confidence": 0.991,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 99.782,
+      "end": 99.883,
+      "content": "on"
+     },
+     {
+      "begin": 99.903,
+      "end": 99.963,
+      "content": "the"
+     },
+     {
+      "begin": 100.024,
+      "end": 100.447,
+      "content": "move"
+     },
+     {
+      "begin": 100.508,
+      "end": 100.81,
+      "content": "boy"
+     }
+    ],
+    "align_score": 0.136
+   },
+   {
+    "begin": 102.32,
+    "end": 104.9,
+    "content": "That's what I do boy, if you wanna work",
+    "confidence": 0.942,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 102.32,
+      "end": 103.285,
+      "content": "That's"
+     },
+     {
+      "begin": 103.325,
+      "end": 103.446,
+      "content": "what"
+     },
+     {
+      "begin": 103.547,
+      "end": 103.567,
+      "content": "I"
+     },
+     {
+      "begin": 103.647,
+      "end": 103.728,
+      "content": "do"
+     },
+     {
+      "begin": 103.908,
+      "end": 104.532,
+      "content": "boy,"
+     },
+     {
+      "begin": 104.813,
+      "end": 104.854,
+      "content": "if"
+     },
+     {
+      "begin": 104.9,
+      "end": 104.9,
+      "content": "you"
+     },
+     {
+      "begin": 104.9,
+      "end": 104.9,
+      "content": "wanna"
+     },
+     {
+      "begin": 104.9,
+      "end": 104.9,
+      "content": "work"
+     }
+    ],
+    "align_score": 0.557
+   },
+   {
+    "begin": 104.9,
+    "end": 108.037,
+    "content": "with me yeah that's the move move Oh, oh.",
+    "confidence": 0.77,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 104.9,
+      "end": 105.242,
+      "content": "with"
+     },
+     {
+      "begin": 105.302,
+      "end": 105.363,
+      "content": "me"
+     },
+     {
+      "begin": 105.705,
+      "end": 106.006,
+      "content": "yeah"
+     },
+     {
+      "begin": 106.046,
+      "end": 106.207,
+      "content": "that's"
+     },
+     {
+      "begin": 106.288,
+      "end": 106.469,
+      "content": "the"
+     },
+     {
+      "begin": 106.529,
+      "end": 106.831,
+      "content": "move"
+     },
+     {
+      "begin": 107.092,
+      "end": 107.454,
+      "content": "move"
+     },
+     {
+      "begin": 107.515,
+      "end": 107.756,
+      "content": "Oh,"
+     },
+     {
+      "begin": 107.917,
+      "end": 108.037,
+      "content": "oh."
+     }
+    ],
+    "align_score": 0.315
+   },
+   {
+    "begin": 122.74,
+    "end": 124.54,
+    "content": "You Thank you.",
+    "confidence": 0.464,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 122.74,
+      "end": 124.14,
+      "content": "You"
+     },
+     {
+      "begin": 123.64,
+      "end": 124.3,
+      "content": "Thank"
+     },
+     {
+      "begin": 124.3,
+      "end": 124.54,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.021
+   }
+  ]
+ }
+}

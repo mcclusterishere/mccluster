@@ -1,0 +1,1772 @@
+{
+ "duration_seconds": 168,
+ "language": "en",
+ "songTitle": "No Friend",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:16:29.302Z",
+  "confidence": 0.894,
+  "mismatched_lines": 1,
+  "sheet_lines": 0,
+  "heard_words": 276,
+  "ctc_aligned_lines": 35,
+  "timing": {
+   "align_seconds": 14.2,
+   "separate_seconds": 89.8,
+   "asr_seconds": 82.6,
+   "map_seconds": 0
+  }
+ },
+ "plain": "When you were having doubts, I was chosen I\nhad to drown you out and get focused Now\nyou around for clout and I know this When\nI was down and out, you were no friend\nof mine\nYou were no friend of mine\nYou were no friend of mine\nNo friend, no friend She said you saying anything\nIt's all about love, not about who's wrong and\nwho's right i said you saying anything girl you\nwere dub because there's only one way to do\nright on the way up he was trying to\ntear me down down down now i'm on the\nway up and i see you going down down\ndown i'm a real nigga and i keep it\nreal with the ones i'm around don't even come\naround here acting brand new around your new friends\nit was really hard to get over you And\nyou really broke my heart so there's no excuse\nNo friend, no friend\nNo friend, no friend No friend of mine, no\nfriend, no friend of mine We're no friend of\nmine We're no friend of mine\nWe're no friend, no friend\nWhen you were having doubts I was chosen I\nhad to drown you out and get focused\nNow you around for power and I know this\nWhen I was down and out you were no\nfriend of mine When you were having doubts you\nwere no friend of mine When I had to\ndrown you out you were no friend of mine\nNow you around for power and I know this\nWhen I was down and out, you were no\nfriends.\nfriends.\nYou Thank you.",
+ "timed": {
+  "line": [
+   {
+    "begin": 0.643,
+    "end": 3.44,
+    "content": "When you were having doubts, I was chosen I",
+    "confidence": 0.893,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 0.643,
+      "end": 0.763,
+      "content": "When"
+     },
+     {
+      "begin": 0.864,
+      "end": 0.964,
+      "content": "you"
+     },
+     {
+      "begin": 1.065,
+      "end": 1.225,
+      "content": "were"
+     },
+     {
+      "begin": 1.286,
+      "end": 1.607,
+      "content": "having"
+     },
+     {
+      "begin": 1.687,
+      "end": 2.069,
+      "content": "doubts,"
+     },
+     {
+      "begin": 2.169,
+      "end": 2.189,
+      "content": "I"
+     },
+     {
+      "begin": 2.27,
+      "end": 2.37,
+      "content": "was"
+     },
+     {
+      "begin": 2.491,
+      "end": 3.44,
+      "content": "chosen"
+     },
+     {
+      "begin": 3.44,
+      "end": 3.44,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.829
+   },
+   {
+    "begin": 3.44,
+    "end": 7.377,
+    "content": "had to drown you out and get focused Now",
+    "confidence": 0.935,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 3.44,
+      "end": 3.701,
+      "content": "had"
+     },
+     {
+      "begin": 4.284,
+      "end": 4.364,
+      "content": "to"
+     },
+     {
+      "begin": 4.465,
+      "end": 4.665,
+      "content": "drown"
+     },
+     {
+      "begin": 4.746,
+      "end": 4.826,
+      "content": "you"
+     },
+     {
+      "begin": 5.047,
+      "end": 5.168,
+      "content": "out"
+     },
+     {
+      "begin": 5.328,
+      "end": 5.389,
+      "content": "and"
+     },
+     {
+      "begin": 5.429,
+      "end": 5.549,
+      "content": "get"
+     },
+     {
+      "begin": 5.69,
+      "end": 6.654,
+      "content": "focused"
+     },
+     {
+      "begin": 7.277,
+      "end": 7.377,
+      "content": "Now"
+     }
+    ],
+    "align_score": 0.497
+   },
+   {
+    "begin": 7.423,
+    "end": 10.397,
+    "content": "you around for clout and I know this When",
+    "confidence": 0.898,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 7.423,
+      "end": 7.504,
+      "content": "you"
+     },
+     {
+      "begin": 7.624,
+      "end": 7.865,
+      "content": "around"
+     },
+     {
+      "begin": 7.885,
+      "end": 7.966,
+      "content": "for"
+     },
+     {
+      "begin": 8.066,
+      "end": 8.388,
+      "content": "clout"
+     },
+     {
+      "begin": 8.569,
+      "end": 8.629,
+      "content": "and"
+     },
+     {
+      "begin": 8.729,
+      "end": 8.749,
+      "content": "I"
+     },
+     {
+      "begin": 8.85,
+      "end": 9.111,
+      "content": "know"
+     },
+     {
+      "begin": 9.312,
+      "end": 10.196,
+      "content": "this"
+     },
+     {
+      "begin": 10.297,
+      "end": 10.397,
+      "content": "When"
+     }
+    ],
+    "align_score": 0.539
+   },
+   {
+    "begin": 10.544,
+    "end": 12.14,
+    "content": "I was down and out, you were no friend",
+    "confidence": 0.965,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 10.544,
+      "end": 10.564,
+      "content": "I"
+     },
+     {
+      "begin": 10.645,
+      "end": 10.745,
+      "content": "was"
+     },
+     {
+      "begin": 10.846,
+      "end": 11.047,
+      "content": "down"
+     },
+     {
+      "begin": 11.128,
+      "end": 11.188,
+      "content": "and"
+     },
+     {
+      "begin": 11.409,
+      "end": 11.53,
+      "content": "out,"
+     },
+     {
+      "begin": 11.65,
+      "end": 11.731,
+      "content": "you"
+     },
+     {
+      "begin": 11.771,
+      "end": 11.952,
+      "content": "were"
+     },
+     {
+      "begin": 12.073,
+      "end": 12.14,
+      "content": "no"
+     },
+     {
+      "begin": 12.14,
+      "end": 12.14,
+      "content": "friend"
+     }
+    ],
+    "align_score": 0.533
+   },
+   {
+    "begin": 12.14,
+    "end": 13.695,
+    "content": "of mine",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 12.14,
+      "end": 12.443,
+      "content": "of"
+     },
+     {
+      "begin": 13.291,
+      "end": 13.695,
+      "content": "mine"
+     }
+    ],
+    "align_score": 0.987
+   },
+   {
+    "begin": 14.846,
+    "end": 16.977,
+    "content": "You were no friend of mine",
+    "confidence": 0.995,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 14.846,
+      "end": 14.926,
+      "content": "You"
+     },
+     {
+      "begin": 14.987,
+      "end": 15.127,
+      "content": "were"
+     },
+     {
+      "begin": 15.268,
+      "end": 15.369,
+      "content": "no"
+     },
+     {
+      "begin": 15.65,
+      "end": 16.233,
+      "content": "friend"
+     },
+     {
+      "begin": 16.334,
+      "end": 16.374,
+      "content": "of"
+     },
+     {
+      "begin": 16.535,
+      "end": 16.977,
+      "content": "mine"
+     }
+    ],
+    "align_score": 0.625
+   },
+   {
+    "begin": 18.126,
+    "end": 20.157,
+    "content": "You were no friend of mine",
+    "confidence": 0.964,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 18.126,
+      "end": 18.206,
+      "content": "You"
+     },
+     {
+      "begin": 18.247,
+      "end": 18.367,
+      "content": "were"
+     },
+     {
+      "begin": 18.508,
+      "end": 18.629,
+      "content": "no"
+     },
+     {
+      "begin": 18.87,
+      "end": 19.493,
+      "content": "friend"
+     },
+     {
+      "begin": 19.594,
+      "end": 19.634,
+      "content": "of"
+     },
+     {
+      "begin": 19.755,
+      "end": 20.157,
+      "content": "mine"
+     }
+    ],
+    "align_score": 0.653
+   },
+   {
+    "begin": 21.683,
+    "end": 25.801,
+    "content": "No friend, no friend She said you saying anything",
+    "confidence": 0.901,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 21.683,
+      "end": 21.824,
+      "content": "No"
+     },
+     {
+      "begin": 22.045,
+      "end": 22.847,
+      "content": "friend,"
+     },
+     {
+      "begin": 23.309,
+      "end": 23.509,
+      "content": "no"
+     },
+     {
+      "begin": 23.71,
+      "end": 24.533,
+      "content": "friend"
+     },
+     {
+      "begin": 24.653,
+      "end": 24.733,
+      "content": "She"
+     },
+     {
+      "begin": 24.854,
+      "end": 25.014,
+      "content": "said"
+     },
+     {
+      "begin": 25.054,
+      "end": 25.135,
+      "content": "you"
+     },
+     {
+      "begin": 25.275,
+      "end": 25.616,
+      "content": "saying"
+     },
+     {
+      "begin": 25.801,
+      "end": 25.801,
+      "content": "anything"
+     }
+    ],
+    "align_score": 0.826
+   },
+   {
+    "begin": 25.801,
+    "end": 29.681,
+    "content": "It's all about love, not about who's wrong and",
+    "confidence": 0.872,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 25.801,
+      "end": 26.363,
+      "content": "It's"
+     },
+     {
+      "begin": 27.427,
+      "end": 27.528,
+      "content": "all"
+     },
+     {
+      "begin": 27.568,
+      "end": 27.969,
+      "content": "about"
+     },
+     {
+      "begin": 28.11,
+      "end": 28.431,
+      "content": "love,"
+     },
+     {
+      "begin": 28.532,
+      "end": 28.833,
+      "content": "not"
+     },
+     {
+      "begin": 28.853,
+      "end": 29.275,
+      "content": "about"
+     },
+     {
+      "begin": 29.335,
+      "end": 29.616,
+      "content": "who's"
+     },
+     {
+      "begin": 29.681,
+      "end": 29.681,
+      "content": "wrong"
+     },
+     {
+      "begin": 29.681,
+      "end": 29.681,
+      "content": "and"
+     }
+    ],
+    "align_score": 0.502
+   },
+   {
+    "begin": 29.681,
+    "end": 33.68,
+    "content": "who's right i said you saying anything girl you",
+    "confidence": 0.906,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 29.681,
+      "end": 30.444,
+      "content": "who's"
+     },
+     {
+      "begin": 30.524,
+      "end": 30.745,
+      "content": "right"
+     },
+     {
+      "begin": 31.126,
+      "end": 31.146,
+      "content": "i"
+     },
+     {
+      "begin": 31.287,
+      "end": 31.447,
+      "content": "said"
+     },
+     {
+      "begin": 31.488,
+      "end": 31.568,
+      "content": "you"
+     },
+     {
+      "begin": 31.688,
+      "end": 31.989,
+      "content": "saying"
+     },
+     {
+      "begin": 32.19,
+      "end": 32.833,
+      "content": "anything"
+     },
+     {
+      "begin": 33.676,
+      "end": 33.68,
+      "content": "girl"
+     },
+     {
+      "begin": 33.68,
+      "end": 33.68,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.907
+   },
+   {
+    "begin": 33.68,
+    "end": 36.863,
+    "content": "were dub because there's only one way to do",
+    "confidence": 0.813,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 33.68,
+      "end": 33.962,
+      "content": "were"
+     },
+     {
+      "begin": 34.083,
+      "end": 34.364,
+      "content": "dub"
+     },
+     {
+      "begin": 34.505,
+      "end": 35.068,
+      "content": "because"
+     },
+     {
+      "begin": 35.088,
+      "end": 35.229,
+      "content": "there's"
+     },
+     {
+      "begin": 35.41,
+      "end": 35.591,
+      "content": "only"
+     },
+     {
+      "begin": 35.852,
+      "end": 35.973,
+      "content": "one"
+     },
+     {
+      "begin": 36.074,
+      "end": 36.335,
+      "content": "way"
+     },
+     {
+      "begin": 36.456,
+      "end": 36.617,
+      "content": "to"
+     },
+     {
+      "begin": 36.863,
+      "end": 36.863,
+      "content": "do"
+     }
+    ],
+    "align_score": 0.317
+   },
+   {
+    "begin": 36.863,
+    "end": 39.96,
+    "content": "right on the way up he was trying to",
+    "confidence": 0.964,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.863,
+      "end": 37.084,
+      "content": "right"
+     },
+     {
+      "begin": 39.333,
+      "end": 39.373,
+      "content": "on"
+     },
+     {
+      "begin": 39.413,
+      "end": 39.474,
+      "content": "the"
+     },
+     {
+      "begin": 39.554,
+      "end": 39.755,
+      "content": "way"
+     },
+     {
+      "begin": 39.935,
+      "end": 39.96,
+      "content": "up"
+     },
+     {
+      "begin": 39.96,
+      "end": 39.96,
+      "content": "he"
+     },
+     {
+      "begin": 39.96,
+      "end": 39.96,
+      "content": "was"
+     },
+     {
+      "begin": 39.96,
+      "end": 39.96,
+      "content": "trying"
+     },
+     {
+      "begin": 39.96,
+      "end": 39.96,
+      "content": "to"
+     }
+    ],
+    "align_score": 0.642
+   },
+   {
+    "begin": 39.96,
+    "end": 42.716,
+    "content": "tear me down down down now i'm on the",
+    "confidence": 0.926,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 39.96,
+      "end": 40.322,
+      "content": "tear"
+     },
+     {
+      "begin": 40.745,
+      "end": 40.805,
+      "content": "me"
+     },
+     {
+      "begin": 40.886,
+      "end": 41.107,
+      "content": "down"
+     },
+     {
+      "begin": 41.208,
+      "end": 41.429,
+      "content": "down"
+     },
+     {
+      "begin": 41.529,
+      "end": 42.032,
+      "content": "down"
+     },
+     {
+      "begin": 42.113,
+      "end": 42.254,
+      "content": "now"
+     },
+     {
+      "begin": 42.354,
+      "end": 42.415,
+      "content": "i'm"
+     },
+     {
+      "begin": 42.535,
+      "end": 42.576,
+      "content": "on"
+     },
+     {
+      "begin": 42.636,
+      "end": 42.716,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.814
+   },
+   {
+    "begin": 42.764,
+    "end": 44.021,
+    "content": "way up and i see you going down down",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.764,
+      "end": 42.925,
+      "content": "way"
+     },
+     {
+      "begin": 43.127,
+      "end": 43.187,
+      "content": "up"
+     },
+     {
+      "begin": 43.268,
+      "end": 43.348,
+      "content": "and"
+     },
+     {
+      "begin": 43.389,
+      "end": 43.409,
+      "content": "i"
+     },
+     {
+      "begin": 43.429,
+      "end": 43.529,
+      "content": "see"
+     },
+     {
+      "begin": 43.55,
+      "end": 43.65,
+      "content": "you"
+     },
+     {
+      "begin": 43.771,
+      "end": 43.993,
+      "content": "going"
+     },
+     {
+      "begin": 44.021,
+      "end": 44.021,
+      "content": "down"
+     },
+     {
+      "begin": 44.021,
+      "end": 44.021,
+      "content": "down"
+     }
+    ],
+    "align_score": 0.755
+   },
+   {
+    "begin": 44.021,
+    "end": 46.241,
+    "content": "down i'm a real nigga and i keep it",
+    "confidence": 0.952,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 44.021,
+      "end": 44.262,
+      "content": "down"
+     },
+     {
+      "begin": 44.443,
+      "end": 44.564,
+      "content": "i'm"
+     },
+     {
+      "begin": 44.966,
+      "end": 44.986,
+      "content": "a"
+     },
+     {
+      "begin": 45.268,
+      "end": 45.409,
+      "content": "real"
+     },
+     {
+      "begin": 45.932,
+      "end": 46.214,
+      "content": "nigga"
+     },
+     {
+      "begin": 46.241,
+      "end": 46.241,
+      "content": "and"
+     },
+     {
+      "begin": 46.241,
+      "end": 46.241,
+      "content": "i"
+     },
+     {
+      "begin": 46.241,
+      "end": 46.241,
+      "content": "keep"
+     },
+     {
+      "begin": 46.241,
+      "end": 46.241,
+      "content": "it"
+     }
+    ],
+    "align_score": 0.456
+   },
+   {
+    "begin": 46.241,
+    "end": 48.801,
+    "content": "real with the ones i'm around don't even come",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 46.241,
+      "end": 46.945,
+      "content": "real"
+     },
+     {
+      "begin": 47.005,
+      "end": 47.105,
+      "content": "with"
+     },
+     {
+      "begin": 47.146,
+      "end": 47.206,
+      "content": "the"
+     },
+     {
+      "begin": 47.347,
+      "end": 47.528,
+      "content": "ones"
+     },
+     {
+      "begin": 47.608,
+      "end": 47.668,
+      "content": "i'm"
+     },
+     {
+      "begin": 47.749,
+      "end": 48.171,
+      "content": "around"
+     },
+     {
+      "begin": 48.473,
+      "end": 48.794,
+      "content": "don't"
+     },
+     {
+      "begin": 48.801,
+      "end": 48.801,
+      "content": "even"
+     },
+     {
+      "begin": 48.801,
+      "end": 48.801,
+      "content": "come"
+     }
+    ],
+    "align_score": 0.868
+   },
+   {
+    "begin": 48.801,
+    "end": 53.981,
+    "content": "around here acting brand new around your new friends",
+    "confidence": 0.982,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 48.801,
+      "end": 49.784,
+      "content": "around"
+     },
+     {
+      "begin": 49.904,
+      "end": 50.787,
+      "content": "here"
+     },
+     {
+      "begin": 51.95,
+      "end": 52.312,
+      "content": "acting"
+     },
+     {
+      "begin": 52.372,
+      "end": 52.974,
+      "content": "brand"
+     },
+     {
+      "begin": 53.014,
+      "end": 53.154,
+      "content": "new"
+     },
+     {
+      "begin": 53.254,
+      "end": 53.555,
+      "content": "around"
+     },
+     {
+      "begin": 53.575,
+      "end": 53.676,
+      "content": "your"
+     },
+     {
+      "begin": 53.756,
+      "end": 53.896,
+      "content": "new"
+     },
+     {
+      "begin": 53.981,
+      "end": 53.981,
+      "content": "friends"
+     }
+    ],
+    "align_score": 0.548
+   },
+   {
+    "begin": 53.981,
+    "end": 57.681,
+    "content": "it was really hard to get over you And",
+    "confidence": 0.882,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 53.981,
+      "end": 54.141,
+      "content": "it"
+     },
+     {
+      "begin": 55.065,
+      "end": 55.206,
+      "content": "was"
+     },
+     {
+      "begin": 55.326,
+      "end": 55.627,
+      "content": "really"
+     },
+     {
+      "begin": 56.149,
+      "end": 56.471,
+      "content": "hard"
+     },
+     {
+      "begin": 56.531,
+      "end": 56.611,
+      "content": "to"
+     },
+     {
+      "begin": 56.692,
+      "end": 56.892,
+      "content": "get"
+     },
+     {
+      "begin": 57.093,
+      "end": 57.595,
+      "content": "over"
+     },
+     {
+      "begin": 57.681,
+      "end": 57.681,
+      "content": "you"
+     },
+     {
+      "begin": 57.681,
+      "end": 57.681,
+      "content": "And"
+     }
+    ],
+    "align_score": 0.773
+   },
+   {
+    "begin": 57.681,
+    "end": 61.325,
+    "content": "you really broke my heart so there's no excuse",
+    "confidence": 0.933,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 57.681,
+      "end": 57.781,
+      "content": "you"
+     },
+     {
+      "begin": 58.465,
+      "end": 58.726,
+      "content": "really"
+     },
+     {
+      "begin": 58.826,
+      "end": 59.048,
+      "content": "broke"
+     },
+     {
+      "begin": 59.108,
+      "end": 59.208,
+      "content": "my"
+     },
+     {
+      "begin": 59.289,
+      "end": 59.59,
+      "content": "heart"
+     },
+     {
+      "begin": 59.671,
+      "end": 59.751,
+      "content": "so"
+     },
+     {
+      "begin": 59.791,
+      "end": 59.992,
+      "content": "there's"
+     },
+     {
+      "begin": 60.073,
+      "end": 60.254,
+      "content": "no"
+     },
+     {
+      "begin": 60.636,
+      "end": 61.325,
+      "content": "excuse"
+     }
+    ],
+    "align_score": 0.619
+   },
+   {
+    "begin": 61.325,
+    "end": 64.499,
+    "content": "No friend, no friend",
+    "confidence": 0.786,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 61.325,
+      "end": 61.827,
+      "content": "No"
+     },
+     {
+      "begin": 62.169,
+      "end": 62.731,
+      "content": "friend,"
+     },
+     {
+      "begin": 62.872,
+      "end": 63.414,
+      "content": "no"
+     },
+     {
+      "begin": 63.696,
+      "end": 64.499,
+      "content": "friend"
+     }
+    ],
+    "align_score": 0.55
+   },
+   {
+    "begin": 65.641,
+    "end": 72.139,
+    "content": "No friend, no friend No friend of mine, no",
+    "confidence": 0.873,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 65.641,
+      "end": 65.722,
+      "content": "No"
+     },
+     {
+      "begin": 66.845,
+      "end": 67.667,
+      "content": "friend,"
+     },
+     {
+      "begin": 68.108,
+      "end": 68.248,
+      "content": "no"
+     },
+     {
+      "begin": 68.529,
+      "end": 69.391,
+      "content": "friend"
+     },
+     {
+      "begin": 69.532,
+      "end": 70.194,
+      "content": "No"
+     },
+     {
+      "begin": 70.334,
+      "end": 70.715,
+      "content": "friend"
+     },
+     {
+      "begin": 70.775,
+      "end": 70.815,
+      "content": "of"
+     },
+     {
+      "begin": 70.936,
+      "end": 71.297,
+      "content": "mine,"
+     },
+     {
+      "begin": 71.718,
+      "end": 72.139,
+      "content": "no"
+     }
+    ],
+    "align_score": 0.592
+   },
+   {
+    "begin": 72.483,
+    "end": 77.262,
+    "content": "friend, no friend of mine We're no friend of",
+    "confidence": 0.941,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 72.483,
+      "end": 73.145,
+      "content": "friend,"
+     },
+     {
+      "begin": 73.246,
+      "end": 73.366,
+      "content": "no"
+     },
+     {
+      "begin": 73.547,
+      "end": 73.928,
+      "content": "friend"
+     },
+     {
+      "begin": 74.108,
+      "end": 74.169,
+      "content": "of"
+     },
+     {
+      "begin": 74.891,
+      "end": 75.152,
+      "content": "mine"
+     },
+     {
+      "begin": 75.794,
+      "end": 75.954,
+      "content": "We're"
+     },
+     {
+      "begin": 76.054,
+      "end": 76.175,
+      "content": "no"
+     },
+     {
+      "begin": 76.436,
+      "end": 76.957,
+      "content": "friend"
+     },
+     {
+      "begin": 77.262,
+      "end": 77.262,
+      "content": "of"
+     }
+    ],
+    "align_score": 0.473
+   },
+   {
+    "begin": 77.262,
+    "end": 81.299,
+    "content": "mine We're no friend of mine",
+    "confidence": 0.927,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 77.262,
+      "end": 77.664,
+      "content": "mine"
+     },
+     {
+      "begin": 77.865,
+      "end": 79.11,
+      "content": "We're"
+     },
+     {
+      "begin": 79.25,
+      "end": 79.371,
+      "content": "no"
+     },
+     {
+      "begin": 79.652,
+      "end": 80.275,
+      "content": "friend"
+     },
+     {
+      "begin": 80.797,
+      "end": 80.877,
+      "content": "of"
+     },
+     {
+      "begin": 80.998,
+      "end": 81.299,
+      "content": "mine"
+     }
+    ],
+    "align_score": 0.33
+   },
+   {
+    "begin": 82.105,
+    "end": 84.759,
+    "content": "We're no friend, no friend",
+    "confidence": 0.964,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 82.105,
+      "end": 82.366,
+      "content": "We're"
+     },
+     {
+      "begin": 82.467,
+      "end": 82.668,
+      "content": "no"
+     },
+     {
+      "begin": 82.969,
+      "end": 83.593,
+      "content": "friend,"
+     },
+     {
+      "begin": 83.713,
+      "end": 83.854,
+      "content": "no"
+     },
+     {
+      "begin": 84.135,
+      "end": 84.759,
+      "content": "friend"
+     }
+    ],
+    "align_score": 0.317
+   },
+   {
+    "begin": 90.244,
+    "end": 93.04,
+    "content": "When you were having doubts I was chosen I",
+    "confidence": 0.713,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 90.244,
+      "end": 90.365,
+      "content": "When"
+     },
+     {
+      "begin": 90.485,
+      "end": 90.586,
+      "content": "you"
+     },
+     {
+      "begin": 90.666,
+      "end": 90.827,
+      "content": "were"
+     },
+     {
+      "begin": 90.887,
+      "end": 91.208,
+      "content": "having"
+     },
+     {
+      "begin": 91.288,
+      "end": 91.67,
+      "content": "doubts"
+     },
+     {
+      "begin": 91.79,
+      "end": 91.81,
+      "content": "I"
+     },
+     {
+      "begin": 91.871,
+      "end": 91.951,
+      "content": "was"
+     },
+     {
+      "begin": 92.092,
+      "end": 93.04,
+      "content": "chosen"
+     },
+     {
+      "begin": 93.04,
+      "end": 93.04,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.746
+   },
+   {
+    "begin": 93.04,
+    "end": 96.299,
+    "content": "had to drown you out and get focused",
+    "confidence": 0.949,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 93.04,
+      "end": 93.302,
+      "content": "had"
+     },
+     {
+      "begin": 93.583,
+      "end": 93.784,
+      "content": "to"
+     },
+     {
+      "begin": 93.885,
+      "end": 94.267,
+      "content": "drown"
+     },
+     {
+      "begin": 94.348,
+      "end": 94.408,
+      "content": "you"
+     },
+     {
+      "begin": 94.65,
+      "end": 94.77,
+      "content": "out"
+     },
+     {
+      "begin": 94.931,
+      "end": 94.992,
+      "content": "and"
+     },
+     {
+      "begin": 95.032,
+      "end": 95.152,
+      "content": "get"
+     },
+     {
+      "begin": 95.313,
+      "end": 96.299,
+      "content": "focused"
+     }
+    ],
+    "align_score": 0.447
+   },
+   {
+    "begin": 96.845,
+    "end": 98.681,
+    "content": "Now you around for power and I know this",
+    "confidence": 0.816,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 96.845,
+      "end": 96.966,
+      "content": "Now"
+     },
+     {
+      "begin": 97.026,
+      "end": 97.126,
+      "content": "you"
+     },
+     {
+      "begin": 97.207,
+      "end": 97.448,
+      "content": "around"
+     },
+     {
+      "begin": 97.508,
+      "end": 97.569,
+      "content": "for"
+     },
+     {
+      "begin": 97.669,
+      "end": 98.051,
+      "content": "power"
+     },
+     {
+      "begin": 98.172,
+      "end": 98.232,
+      "content": "and"
+     },
+     {
+      "begin": 98.353,
+      "end": 98.373,
+      "content": "I"
+     },
+     {
+      "begin": 98.453,
+      "end": 98.681,
+      "content": "know"
+     },
+     {
+      "begin": 98.681,
+      "end": 98.681,
+      "content": "this"
+     }
+    ],
+    "align_score": 0.467
+   },
+   {
+    "begin": 98.681,
+    "end": 102.024,
+    "content": "When I was down and out you were no",
+    "confidence": 0.908,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 98.681,
+      "end": 99.967,
+      "content": "When"
+     },
+     {
+      "begin": 100.148,
+      "end": 100.168,
+      "content": "I"
+     },
+     {
+      "begin": 100.249,
+      "end": 100.349,
+      "content": "was"
+     },
+     {
+      "begin": 100.45,
+      "end": 100.651,
+      "content": "down"
+     },
+     {
+      "begin": 100.792,
+      "end": 100.892,
+      "content": "and"
+     },
+     {
+      "begin": 100.993,
+      "end": 101.134,
+      "content": "out"
+     },
+     {
+      "begin": 101.375,
+      "end": 101.455,
+      "content": "you"
+     },
+     {
+      "begin": 101.676,
+      "end": 101.877,
+      "content": "were"
+     },
+     {
+      "begin": 102.018,
+      "end": 102.024,
+      "content": "no"
+     }
+    ],
+    "align_score": 0.387
+   },
+   {
+    "begin": 102.024,
+    "end": 104.262,
+    "content": "friend of mine When you were having doubts you",
+    "confidence": 0.918,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 102.024,
+      "end": 102.567,
+      "content": "friend"
+     },
+     {
+      "begin": 102.708,
+      "end": 102.748,
+      "content": "of"
+     },
+     {
+      "begin": 102.889,
+      "end": 103.15,
+      "content": "mine"
+     },
+     {
+      "begin": 103.17,
+      "end": 103.25,
+      "content": "When"
+     },
+     {
+      "begin": 103.311,
+      "end": 103.411,
+      "content": "you"
+     },
+     {
+      "begin": 103.472,
+      "end": 103.612,
+      "content": "were"
+     },
+     {
+      "begin": 103.672,
+      "end": 104.014,
+      "content": "having"
+     },
+     {
+      "begin": 104.095,
+      "end": 104.262,
+      "content": "doubts"
+     },
+     {
+      "begin": 104.262,
+      "end": 104.262,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.572
+   },
+   {
+    "begin": 104.262,
+    "end": 106.682,
+    "content": "were no friend of mine When I had to",
+    "confidence": 0.915,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 104.262,
+      "end": 104.704,
+      "content": "were"
+     },
+     {
+      "begin": 104.865,
+      "end": 104.946,
+      "content": "no"
+     },
+     {
+      "begin": 105.247,
+      "end": 105.831,
+      "content": "friend"
+     },
+     {
+      "begin": 105.951,
+      "end": 105.992,
+      "content": "of"
+     },
+     {
+      "begin": 106.132,
+      "end": 106.494,
+      "content": "mine"
+     },
+     {
+      "begin": 106.535,
+      "end": 106.635,
+      "content": "When"
+     },
+     {
+      "begin": 106.682,
+      "end": 106.682,
+      "content": "I"
+     },
+     {
+      "begin": 106.682,
+      "end": 106.682,
+      "content": "had"
+     },
+     {
+      "begin": 106.682,
+      "end": 106.682,
+      "content": "to"
+     }
+    ],
+    "align_score": 0.404
+   },
+   {
+    "begin": 106.682,
+    "end": 109.04,
+    "content": "drown you out you were no friend of mine",
+    "confidence": 0.994,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 106.682,
+      "end": 107.044,
+      "content": "drown"
+     },
+     {
+      "begin": 107.145,
+      "end": 107.225,
+      "content": "you"
+     },
+     {
+      "begin": 107.426,
+      "end": 107.567,
+      "content": "out"
+     },
+     {
+      "begin": 107.748,
+      "end": 107.808,
+      "content": "you"
+     },
+     {
+      "begin": 107.868,
+      "end": 108.009,
+      "content": "were"
+     },
+     {
+      "begin": 108.109,
+      "end": 108.21,
+      "content": "no"
+     },
+     {
+      "begin": 108.491,
+      "end": 109.04,
+      "content": "friend"
+     },
+     {
+      "begin": 109.04,
+      "end": 109.04,
+      "content": "of"
+     },
+     {
+      "begin": 109.04,
+      "end": 109.04,
+      "content": "mine"
+     }
+    ],
+    "align_score": 0.617
+   },
+   {
+    "begin": 109.04,
+    "end": 111.681,
+    "content": "Now you around for power and I know this",
+    "confidence": 0.981,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 109.04,
+      "end": 109.382,
+      "content": "Now"
+     },
+     {
+      "begin": 109.845,
+      "end": 109.945,
+      "content": "you"
+     },
+     {
+      "begin": 110.026,
+      "end": 110.227,
+      "content": "around"
+     },
+     {
+      "begin": 110.267,
+      "end": 110.367,
+      "content": "for"
+     },
+     {
+      "begin": 110.468,
+      "end": 110.87,
+      "content": "power"
+     },
+     {
+      "begin": 110.971,
+      "end": 111.031,
+      "content": "and"
+     },
+     {
+      "begin": 111.131,
+      "end": 111.152,
+      "content": "I"
+     },
+     {
+      "begin": 111.252,
+      "end": 111.513,
+      "content": "know"
+     },
+     {
+      "begin": 111.681,
+      "end": 111.681,
+      "content": "this"
+     }
+    ],
+    "align_score": 0.402
+   },
+   {
+    "begin": 111.681,
+    "end": 114.597,
+    "content": "When I was down and out, you were no",
+    "confidence": 0.827,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 111.681,
+      "end": 112.787,
+      "content": "When"
+     },
+     {
+      "begin": 112.968,
+      "end": 112.988,
+      "content": "I"
+     },
+     {
+      "begin": 113.048,
+      "end": 113.149,
+      "content": "was"
+     },
+     {
+      "begin": 113.249,
+      "end": 113.491,
+      "content": "down"
+     },
+     {
+      "begin": 113.531,
+      "end": 113.591,
+      "content": "and"
+     },
+     {
+      "begin": 113.792,
+      "end": 113.933,
+      "content": "out,"
+     },
+     {
+      "begin": 114.054,
+      "end": 114.114,
+      "content": "you"
+     },
+     {
+      "begin": 114.174,
+      "end": 114.355,
+      "content": "were"
+     },
+     {
+      "begin": 114.496,
+      "end": 114.597,
+      "content": "no"
+     }
+    ],
+    "align_score": 0.417
+   },
+   {
+    "begin": 114.809,
+    "end": 114.834,
+    "content": "friends.",
+    "confidence": 0.555,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 114.809,
+      "end": 114.834,
+      "content": "friends."
+     }
+    ],
+    "align_score": 0.654
+   },
+   {
+    "begin": 114.834,
+    "end": 115.139,
+    "content": "friends.",
+    "confidence": 0.908,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 114.834,
+      "end": 115.139,
+      "content": "friends."
+     }
+    ],
+    "align_score": 0.645
+   },
+   {
+    "begin": 150.5,
+    "end": 160.98,
+    "content": "You Thank you.",
+    "confidence": 0.448,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 150.5,
+      "end": 151.9,
+      "content": "You"
+     },
+     {
+      "begin": 151.4,
+      "end": 151.8,
+      "content": "Thank"
+     },
+     {
+      "begin": 151.8,
+      "end": 160.98,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.013
+   }
+  ]
+ }
+}

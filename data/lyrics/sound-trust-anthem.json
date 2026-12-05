@@ -1,0 +1,1982 @@
+{
+ "duration_seconds": 195,
+ "language": "en",
+ "songTitle": "Sound Trust Anthem",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:45:57.961Z",
+  "confidence": 0.879,
+  "mismatched_lines": 1,
+  "sheet_lines": 0,
+  "heard_words": 308,
+  "ctc_aligned_lines": 32,
+  "timing": {
+   "align_seconds": 12.4,
+   "separate_seconds": 100.8,
+   "asr_seconds": 142.1,
+   "map_seconds": 0
+  }
+ },
+ "plain": "Pull up to the stew, man, if you don't\ngot a car Pull\nWe'll pull up to you, it don't matter where\nyou are We can do a shoot right after\nyou lay the bars And it's up to you,\npay cash, you pay with card Pull up to\nthe stew, but if you don't got a car\nWe'll pull up to you, it don't matter where\nyou are We can do a shoot right after\nyou lay the bars And it's up to you,\npay cash, you pay with car I'm never late,\nit's on my calendar I charge $80 an hour,\nso I'll go 80 miles an hour plus As\nI blaze an ass to sour up Got good\ntaste, I got my palate up Hit that stage\nand got my talent up Mix that bass and\ngot the balance up They make faces like they\nproud of us No vacation flying out because no\nlocation's out about them nuts A sensation never out\nof touch You could page me now down me\nup Got them sane in my sound, we trust\nGet creative when they round me up My arrangers\nmake a thousand plus So when they pay, pull\nup to the stew, man, if you don't got\na car We'll pull up to you, it don't\nmatter where you are We can do a shoot\nright after you lay the bars And it's up\nto you, pay cash, you pay with car Pull\nup to the stew, but if you don't got\na car We'll pull up to you, it don't\nmatter where you are We can do a shoot\nright after you lay the bars And it's up\nto you, pay cash, you pay with car\nThank you.\nThank you.\nThank Thank you.\nThank you.\nThank you.\nThank you.\nThank you.\nThank you.",
+ "timed": {
+  "line": [
+   {
+    "begin": 11.445,
+    "end": 13.3,
+    "content": "Pull up to the stew, man, if you don't",
+    "confidence": 0.822,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 11.445,
+      "end": 11.626,
+      "content": "Pull"
+     },
+     {
+      "begin": 11.667,
+      "end": 11.747,
+      "content": "up"
+     },
+     {
+      "begin": 11.808,
+      "end": 11.928,
+      "content": "to"
+     },
+     {
+      "begin": 11.989,
+      "end": 12.089,
+      "content": "the"
+     },
+     {
+      "begin": 12.15,
+      "end": 12.492,
+      "content": "stew,"
+     },
+     {
+      "begin": 12.612,
+      "end": 12.773,
+      "content": "man,"
+     },
+     {
+      "begin": 12.874,
+      "end": 12.914,
+      "content": "if"
+     },
+     {
+      "begin": 12.995,
+      "end": 13.095,
+      "content": "you"
+     },
+     {
+      "begin": 13.156,
+      "end": 13.3,
+      "content": "don't"
+     }
+    ],
+    "align_score": 0.653
+   },
+   {
+    "begin": 13.3,
+    "end": 13.5,
+    "content": "got a car Pull",
+    "confidence": 0.911,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.3,
+      "end": 13.48,
+      "content": "got"
+     },
+     {
+      "begin": 13.48,
+      "end": 13.5,
+      "content": "a"
+     },
+     {
+      "begin": 13.5,
+      "end": 13.5,
+      "content": "car"
+     },
+     {
+      "begin": 13.5,
+      "end": 13.5,
+      "content": "Pull"
+     }
+    ],
+    "align_score": 0.116
+   },
+   {
+    "begin": 13.5,
+    "end": 16.557,
+    "content": "We'll pull up to you, it don't matter where",
+    "confidence": 0.961,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.5,
+      "end": 13.722,
+      "content": "We'll"
+     },
+     {
+      "begin": 14.667,
+      "end": 14.848,
+      "content": "pull"
+     },
+     {
+      "begin": 14.908,
+      "end": 14.988,
+      "content": "up"
+     },
+     {
+      "begin": 15.069,
+      "end": 15.149,
+      "content": "to"
+     },
+     {
+      "begin": 15.23,
+      "end": 15.411,
+      "content": "you,"
+     },
+     {
+      "begin": 15.672,
+      "end": 15.733,
+      "content": "it"
+     },
+     {
+      "begin": 15.813,
+      "end": 15.954,
+      "content": "don't"
+     },
+     {
+      "begin": 16.014,
+      "end": 16.296,
+      "content": "matter"
+     },
+     {
+      "begin": 16.396,
+      "end": 16.557,
+      "content": "where"
+     }
+    ],
+    "align_score": 0.712
+   },
+   {
+    "begin": 16.604,
+    "end": 19.197,
+    "content": "you are We can do a shoot right after",
+    "confidence": 0.951,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 16.604,
+      "end": 16.704,
+      "content": "you"
+     },
+     {
+      "begin": 17.126,
+      "end": 17.227,
+      "content": "are"
+     },
+     {
+      "begin": 17.548,
+      "end": 17.629,
+      "content": "We"
+     },
+     {
+      "begin": 17.709,
+      "end": 17.81,
+      "content": "can"
+     },
+     {
+      "begin": 17.89,
+      "end": 17.991,
+      "content": "do"
+     },
+     {
+      "begin": 18.152,
+      "end": 18.172,
+      "content": "a"
+     },
+     {
+      "begin": 18.292,
+      "end": 18.554,
+      "content": "shoot"
+     },
+     {
+      "begin": 18.674,
+      "end": 18.855,
+      "content": "right"
+     },
+     {
+      "begin": 18.976,
+      "end": 19.197,
+      "content": "after"
+     }
+    ],
+    "align_score": 0.862
+   },
+   {
+    "begin": 19.244,
+    "end": 21.477,
+    "content": "you lay the bars And it's up to you,",
+    "confidence": 0.917,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 19.244,
+      "end": 19.344,
+      "content": "you"
+     },
+     {
+      "begin": 19.425,
+      "end": 19.586,
+      "content": "lay"
+     },
+     {
+      "begin": 19.626,
+      "end": 19.686,
+      "content": "the"
+     },
+     {
+      "begin": 19.787,
+      "end": 20.531,
+      "content": "bars"
+     },
+     {
+      "begin": 20.652,
+      "end": 20.712,
+      "content": "And"
+     },
+     {
+      "begin": 20.793,
+      "end": 20.893,
+      "content": "it's"
+     },
+     {
+      "begin": 20.994,
+      "end": 21.094,
+      "content": "up"
+     },
+     {
+      "begin": 21.135,
+      "end": 21.195,
+      "content": "to"
+     },
+     {
+      "begin": 21.296,
+      "end": 21.477,
+      "content": "you,"
+     }
+    ],
+    "align_score": 0.555
+   },
+   {
+    "begin": 21.663,
+    "end": 24.124,
+    "content": "pay cash, you pay with card Pull up to",
+    "confidence": 0.912,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 21.663,
+      "end": 21.804,
+      "content": "pay"
+     },
+     {
+      "begin": 21.865,
+      "end": 22.166,
+      "content": "cash,"
+     },
+     {
+      "begin": 22.226,
+      "end": 22.327,
+      "content": "you"
+     },
+     {
+      "begin": 22.448,
+      "end": 22.629,
+      "content": "pay"
+     },
+     {
+      "begin": 22.669,
+      "end": 22.79,
+      "content": "with"
+     },
+     {
+      "begin": 22.83,
+      "end": 23.272,
+      "content": "card"
+     },
+     {
+      "begin": 23.654,
+      "end": 23.835,
+      "content": "Pull"
+     },
+     {
+      "begin": 23.896,
+      "end": 23.956,
+      "content": "up"
+     },
+     {
+      "begin": 24.124,
+      "end": 24.124,
+      "content": "to"
+     }
+    ],
+    "align_score": 0.569
+   },
+   {
+    "begin": 24.124,
+    "end": 25.62,
+    "content": "the stew, but if you don't got a car",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 24.124,
+      "end": 24.265,
+      "content": "the"
+     },
+     {
+      "begin": 24.365,
+      "end": 24.627,
+      "content": "stew,"
+     },
+     {
+      "begin": 24.748,
+      "end": 24.909,
+      "content": "but"
+     },
+     {
+      "begin": 25.009,
+      "end": 25.049,
+      "content": "if"
+     },
+     {
+      "begin": 25.17,
+      "end": 25.251,
+      "content": "you"
+     },
+     {
+      "begin": 25.331,
+      "end": 25.492,
+      "content": "don't"
+     },
+     {
+      "begin": 25.553,
+      "end": 25.62,
+      "content": "got"
+     },
+     {
+      "begin": 25.62,
+      "end": 25.62,
+      "content": "a"
+     },
+     {
+      "begin": 25.62,
+      "end": 25.62,
+      "content": "car"
+     }
+    ],
+    "align_score": 0.703
+   },
+   {
+    "begin": 25.62,
+    "end": 28.161,
+    "content": "We'll pull up to you, it don't matter where",
+    "confidence": 1,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 25.62,
+      "end": 26.807,
+      "content": "We'll"
+     },
+     {
+      "begin": 26.847,
+      "end": 27.028,
+      "content": "pull"
+     },
+     {
+      "begin": 27.068,
+      "end": 27.149,
+      "content": "up"
+     },
+     {
+      "begin": 27.169,
+      "end": 27.209,
+      "content": "to"
+     },
+     {
+      "begin": 27.309,
+      "end": 27.511,
+      "content": "you,"
+     },
+     {
+      "begin": 27.832,
+      "end": 27.893,
+      "content": "it"
+     },
+     {
+      "begin": 27.993,
+      "end": 28.134,
+      "content": "don't"
+     },
+     {
+      "begin": 28.161,
+      "end": 28.161,
+      "content": "matter"
+     },
+     {
+      "begin": 28.161,
+      "end": 28.161,
+      "content": "where"
+     }
+    ],
+    "align_score": 0.607
+   },
+   {
+    "begin": 28.161,
+    "end": 31.404,
+    "content": "you are We can do a shoot right after",
+    "confidence": 0.892,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 28.161,
+      "end": 28.281,
+      "content": "you"
+     },
+     {
+      "begin": 28.623,
+      "end": 28.703,
+      "content": "are"
+     },
+     {
+      "begin": 29.708,
+      "end": 29.789,
+      "content": "We"
+     },
+     {
+      "begin": 29.869,
+      "end": 29.97,
+      "content": "can"
+     },
+     {
+      "begin": 30.05,
+      "end": 30.151,
+      "content": "do"
+     },
+     {
+      "begin": 30.312,
+      "end": 30.332,
+      "content": "a"
+     },
+     {
+      "begin": 30.452,
+      "end": 30.714,
+      "content": "shoot"
+     },
+     {
+      "begin": 30.834,
+      "end": 31.015,
+      "content": "right"
+     },
+     {
+      "begin": 31.156,
+      "end": 31.404,
+      "content": "after"
+     }
+    ],
+    "align_score": 0.592
+   },
+   {
+    "begin": 31.404,
+    "end": 33.181,
+    "content": "you lay the bars And it's up to you,",
+    "confidence": 0.938,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 31.404,
+      "end": 31.504,
+      "content": "you"
+     },
+     {
+      "begin": 31.585,
+      "end": 31.705,
+      "content": "lay"
+     },
+     {
+      "begin": 31.806,
+      "end": 31.886,
+      "content": "the"
+     },
+     {
+      "begin": 31.987,
+      "end": 32.53,
+      "content": "bars"
+     },
+     {
+      "begin": 32.752,
+      "end": 32.832,
+      "content": "And"
+     },
+     {
+      "begin": 32.933,
+      "end": 33.013,
+      "content": "it's"
+     },
+     {
+      "begin": 33.154,
+      "end": 33.181,
+      "content": "up"
+     },
+     {
+      "begin": 33.181,
+      "end": 33.181,
+      "content": "to"
+     },
+     {
+      "begin": 33.181,
+      "end": 33.181,
+      "content": "you,"
+     }
+    ],
+    "align_score": 0.767
+   },
+   {
+    "begin": 33.181,
+    "end": 36.16,
+    "content": "pay cash, you pay with car I'm never late,",
+    "confidence": 0.825,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 33.181,
+      "end": 33.442,
+      "content": "pay"
+     },
+     {
+      "begin": 34.005,
+      "end": 34.286,
+      "content": "cash,"
+     },
+     {
+      "begin": 34.346,
+      "end": 34.447,
+      "content": "you"
+     },
+     {
+      "begin": 34.567,
+      "end": 34.728,
+      "content": "pay"
+     },
+     {
+      "begin": 34.829,
+      "end": 34.929,
+      "content": "with"
+     },
+     {
+      "begin": 34.969,
+      "end": 35.331,
+      "content": "car"
+     },
+     {
+      "begin": 35.934,
+      "end": 36.034,
+      "content": "I'm"
+     },
+     {
+      "begin": 36.115,
+      "end": 36.16,
+      "content": "never"
+     },
+     {
+      "begin": 36.16,
+      "end": 36.16,
+      "content": "late,"
+     }
+    ],
+    "align_score": 0.68
+   },
+   {
+    "begin": 36.16,
+    "end": 38.884,
+    "content": "it's on my calendar I charge $80 an hour,",
+    "confidence": 0.915,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.16,
+      "end": 36.724,
+      "content": "it's"
+     },
+     {
+      "begin": 36.824,
+      "end": 36.885,
+      "content": "on"
+     },
+     {
+      "begin": 36.945,
+      "end": 37.005,
+      "content": "my"
+     },
+     {
+      "begin": 37.066,
+      "end": 37.589,
+      "content": "calendar"
+     },
+     {
+      "begin": 37.609,
+      "end": 37.629,
+      "content": "I"
+     },
+     {
+      "begin": 37.67,
+      "end": 37.891,
+      "content": "charge"
+     },
+     {
+      "begin": 38.012,
+      "end": 38.555,
+      "content": "$80"
+     },
+     {
+      "begin": 38.696,
+      "end": 38.736,
+      "content": "an"
+     },
+     {
+      "begin": 38.884,
+      "end": 38.884,
+      "content": "hour,"
+     }
+    ],
+    "align_score": 0.416
+   },
+   {
+    "begin": 38.884,
+    "end": 40.865,
+    "content": "so I'll go 80 miles an hour plus As",
+    "confidence": 0.9,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 38.884,
+      "end": 38.984,
+      "content": "so"
+     },
+     {
+      "begin": 39.085,
+      "end": 39.206,
+      "content": "I'll"
+     },
+     {
+      "begin": 39.246,
+      "end": 39.347,
+      "content": "go"
+     },
+     {
+      "begin": 39.528,
+      "end": 39.749,
+      "content": "80"
+     },
+     {
+      "begin": 39.77,
+      "end": 39.971,
+      "content": "miles"
+     },
+     {
+      "begin": 40.011,
+      "end": 40.051,
+      "content": "an"
+     },
+     {
+      "begin": 40.112,
+      "end": 40.293,
+      "content": "hour"
+     },
+     {
+      "begin": 40.373,
+      "end": 40.796,
+      "content": "plus"
+     },
+     {
+      "begin": 40.865,
+      "end": 40.865,
+      "content": "As"
+     }
+    ],
+    "align_score": 0.584
+   },
+   {
+    "begin": 40.865,
+    "end": 42.544,
+    "content": "I blaze an ass to sour up Got good",
+    "confidence": 0.811,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 40.865,
+      "end": 40.885,
+      "content": "I"
+     },
+     {
+      "begin": 41.026,
+      "end": 41.207,
+      "content": "blaze"
+     },
+     {
+      "begin": 41.247,
+      "end": 41.288,
+      "content": "an"
+     },
+     {
+      "begin": 41.368,
+      "end": 41.449,
+      "content": "ass"
+     },
+     {
+      "begin": 41.509,
+      "end": 41.549,
+      "content": "to"
+     },
+     {
+      "begin": 41.63,
+      "end": 42.033,
+      "content": "sour"
+     },
+     {
+      "begin": 42.073,
+      "end": 42.154,
+      "content": "up"
+     },
+     {
+      "begin": 42.234,
+      "end": 42.355,
+      "content": "Got"
+     },
+     {
+      "begin": 42.395,
+      "end": 42.544,
+      "content": "good"
+     }
+    ],
+    "align_score": 0.52
+   },
+   {
+    "begin": 42.544,
+    "end": 44.123,
+    "content": "taste, I got my palate up Hit that stage",
+    "confidence": 0.986,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.544,
+      "end": 42.726,
+      "content": "taste,"
+     },
+     {
+      "begin": 42.786,
+      "end": 42.806,
+      "content": "I"
+     },
+     {
+      "begin": 42.847,
+      "end": 42.967,
+      "content": "got"
+     },
+     {
+      "begin": 43.028,
+      "end": 43.068,
+      "content": "my"
+     },
+     {
+      "begin": 43.149,
+      "end": 43.531,
+      "content": "palate"
+     },
+     {
+      "begin": 43.571,
+      "end": 43.632,
+      "content": "up"
+     },
+     {
+      "begin": 43.672,
+      "end": 43.813,
+      "content": "Hit"
+     },
+     {
+      "begin": 43.873,
+      "end": 43.974,
+      "content": "that"
+     },
+     {
+      "begin": 44.035,
+      "end": 44.123,
+      "content": "stage"
+     }
+    ],
+    "align_score": 0.501
+   },
+   {
+    "begin": 44.123,
+    "end": 45.864,
+    "content": "and got my talent up Mix that bass and",
+    "confidence": 0.968,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 44.123,
+      "end": 44.345,
+      "content": "and"
+     },
+     {
+      "begin": 44.385,
+      "end": 44.446,
+      "content": "got"
+     },
+     {
+      "begin": 44.526,
+      "end": 44.567,
+      "content": "my"
+     },
+     {
+      "begin": 44.667,
+      "end": 44.99,
+      "content": "talent"
+     },
+     {
+      "begin": 45.05,
+      "end": 45.111,
+      "content": "up"
+     },
+     {
+      "begin": 45.211,
+      "end": 45.312,
+      "content": "Mix"
+     },
+     {
+      "begin": 45.393,
+      "end": 45.513,
+      "content": "that"
+     },
+     {
+      "begin": 45.554,
+      "end": 45.775,
+      "content": "bass"
+     },
+     {
+      "begin": 45.864,
+      "end": 45.864,
+      "content": "and"
+     }
+    ],
+    "align_score": 0.6
+   },
+   {
+    "begin": 45.864,
+    "end": 47.684,
+    "content": "got the balance up They make faces like they",
+    "confidence": 0.997,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.864,
+      "end": 45.965,
+      "content": "got"
+     },
+     {
+      "begin": 46.025,
+      "end": 46.086,
+      "content": "the"
+     },
+     {
+      "begin": 46.146,
+      "end": 46.509,
+      "content": "balance"
+     },
+     {
+      "begin": 46.609,
+      "end": 46.67,
+      "content": "up"
+     },
+     {
+      "begin": 46.75,
+      "end": 46.851,
+      "content": "They"
+     },
+     {
+      "begin": 46.931,
+      "end": 47.052,
+      "content": "make"
+     },
+     {
+      "begin": 47.113,
+      "end": 47.394,
+      "content": "faces"
+     },
+     {
+      "begin": 47.415,
+      "end": 47.535,
+      "content": "like"
+     },
+     {
+      "begin": 47.576,
+      "end": 47.684,
+      "content": "they"
+     }
+    ],
+    "align_score": 0.854
+   },
+   {
+    "begin": 47.684,
+    "end": 49.964,
+    "content": "proud of us No vacation flying out because no",
+    "confidence": 0.919,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 47.684,
+      "end": 47.925,
+      "content": "proud"
+     },
+     {
+      "begin": 47.985,
+      "end": 48.026,
+      "content": "of"
+     },
+     {
+      "begin": 48.126,
+      "end": 48.187,
+      "content": "us"
+     },
+     {
+      "begin": 48.287,
+      "end": 48.348,
+      "content": "No"
+     },
+     {
+      "begin": 48.448,
+      "end": 48.911,
+      "content": "vacation"
+     },
+     {
+      "begin": 48.991,
+      "end": 49.253,
+      "content": "flying"
+     },
+     {
+      "begin": 49.333,
+      "end": 49.414,
+      "content": "out"
+     },
+     {
+      "begin": 49.474,
+      "end": 49.736,
+      "content": "because"
+     },
+     {
+      "begin": 49.836,
+      "end": 49.964,
+      "content": "no"
+     }
+    ],
+    "align_score": 0.85
+   },
+   {
+    "begin": 49.964,
+    "end": 52.062,
+    "content": "location's out about them nuts A sensation never out",
+    "confidence": 0.9,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 49.964,
+      "end": 50.487,
+      "content": "location's"
+     },
+     {
+      "begin": 50.547,
+      "end": 50.627,
+      "content": "out"
+     },
+     {
+      "begin": 50.688,
+      "end": 50.909,
+      "content": "about"
+     },
+     {
+      "begin": 50.929,
+      "end": 51.009,
+      "content": "them"
+     },
+     {
+      "begin": 51.09,
+      "end": 51.251,
+      "content": "nuts"
+     },
+     {
+      "begin": 51.351,
+      "end": 51.371,
+      "content": "A"
+     },
+     {
+      "begin": 51.472,
+      "end": 51.954,
+      "content": "sensation"
+     },
+     {
+      "begin": 52.015,
+      "end": 52.062,
+      "content": "never"
+     },
+     {
+      "begin": 52.062,
+      "end": 52.062,
+      "content": "out"
+     }
+    ],
+    "align_score": 0.822
+   },
+   {
+    "begin": 52.062,
+    "end": 54.205,
+    "content": "of touch You could page me now down me",
+    "confidence": 0.787,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 52.062,
+      "end": 52.122,
+      "content": "of"
+     },
+     {
+      "begin": 52.545,
+      "end": 52.767,
+      "content": "touch"
+     },
+     {
+      "begin": 52.807,
+      "end": 52.908,
+      "content": "You"
+     },
+     {
+      "begin": 52.988,
+      "end": 53.109,
+      "content": "could"
+     },
+     {
+      "begin": 53.19,
+      "end": 53.391,
+      "content": "page"
+     },
+     {
+      "begin": 53.431,
+      "end": 53.492,
+      "content": "me"
+     },
+     {
+      "begin": 53.552,
+      "end": 53.633,
+      "content": "now"
+     },
+     {
+      "begin": 53.774,
+      "end": 53.955,
+      "content": "down"
+     },
+     {
+      "begin": 54.015,
+      "end": 54.205,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.562
+   },
+   {
+    "begin": 54.205,
+    "end": 55.522,
+    "content": "up Got them sane in my sound, we trust",
+    "confidence": 0.908,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 54.205,
+      "end": 54.306,
+      "content": "up"
+     },
+     {
+      "begin": 54.346,
+      "end": 54.507,
+      "content": "Got"
+     },
+     {
+      "begin": 54.527,
+      "end": 54.608,
+      "content": "them"
+     },
+     {
+      "begin": 54.708,
+      "end": 54.97,
+      "content": "sane"
+     },
+     {
+      "begin": 55.03,
+      "end": 55.071,
+      "content": "in"
+     },
+     {
+      "begin": 55.091,
+      "end": 55.171,
+      "content": "my"
+     },
+     {
+      "begin": 55.272,
+      "end": 55.514,
+      "content": "sound,"
+     },
+     {
+      "begin": 55.522,
+      "end": 55.522,
+      "content": "we"
+     },
+     {
+      "begin": 55.522,
+      "end": 55.522,
+      "content": "trust"
+     }
+    ],
+    "align_score": 0.585
+   },
+   {
+    "begin": 55.522,
+    "end": 57.521,
+    "content": "Get creative when they round me up My arrangers",
+    "confidence": 0.982,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 55.522,
+      "end": 55.924,
+      "content": "Get"
+     },
+     {
+      "begin": 56.145,
+      "end": 56.528,
+      "content": "creative"
+     },
+     {
+      "begin": 56.568,
+      "end": 56.648,
+      "content": "when"
+     },
+     {
+      "begin": 56.689,
+      "end": 56.789,
+      "content": "they"
+     },
+     {
+      "begin": 56.829,
+      "end": 57.031,
+      "content": "round"
+     },
+     {
+      "begin": 57.071,
+      "end": 57.131,
+      "content": "me"
+     },
+     {
+      "begin": 57.332,
+      "end": 57.433,
+      "content": "up"
+     },
+     {
+      "begin": 57.521,
+      "end": 57.521,
+      "content": "My"
+     },
+     {
+      "begin": 57.521,
+      "end": 57.521,
+      "content": "arrangers"
+     }
+    ],
+    "align_score": 0.706
+   },
+   {
+    "begin": 57.521,
+    "end": 60.305,
+    "content": "make a thousand plus So when they pay, pull",
+    "confidence": 0.855,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 57.521,
+      "end": 57.923,
+      "content": "make"
+     },
+     {
+      "begin": 58.124,
+      "end": 58.145,
+      "content": "a"
+     },
+     {
+      "begin": 58.305,
+      "end": 58.587,
+      "content": "thousand"
+     },
+     {
+      "begin": 58.668,
+      "end": 58.829,
+      "content": "plus"
+     },
+     {
+      "begin": 58.869,
+      "end": 58.929,
+      "content": "So"
+     },
+     {
+      "begin": 58.99,
+      "end": 59.07,
+      "content": "when"
+     },
+     {
+      "begin": 59.11,
+      "end": 59.191,
+      "content": "they"
+     },
+     {
+      "begin": 60.056,
+      "end": 60.305,
+      "content": "pay,"
+     },
+     {
+      "begin": 60.305,
+      "end": 60.305,
+      "content": "pull"
+     }
+    ],
+    "align_score": 0.605
+   },
+   {
+    "begin": 60.305,
+    "end": 61.802,
+    "content": "up to the stew, man, if you don't got",
+    "confidence": 0.945,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 60.305,
+      "end": 60.365,
+      "content": "up"
+     },
+     {
+      "begin": 60.426,
+      "end": 60.546,
+      "content": "to"
+     },
+     {
+      "begin": 60.607,
+      "end": 60.707,
+      "content": "the"
+     },
+     {
+      "begin": 60.768,
+      "end": 61.09,
+      "content": "stew,"
+     },
+     {
+      "begin": 61.231,
+      "end": 61.392,
+      "content": "man,"
+     },
+     {
+      "begin": 61.492,
+      "end": 61.553,
+      "content": "if"
+     },
+     {
+      "begin": 61.633,
+      "end": 61.734,
+      "content": "you"
+     },
+     {
+      "begin": 61.794,
+      "end": 61.802,
+      "content": "don't"
+     },
+     {
+      "begin": 61.802,
+      "end": 61.802,
+      "content": "got"
+     }
+    ],
+    "align_score": 0.584
+   },
+   {
+    "begin": 61.802,
+    "end": 64.623,
+    "content": "a car We'll pull up to you, it don't",
+    "confidence": 0.972,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 61.802,
+      "end": 61.822,
+      "content": "a"
+     },
+     {
+      "begin": 62.324,
+      "end": 62.888,
+      "content": "car"
+     },
+     {
+      "begin": 63.089,
+      "end": 63.25,
+      "content": "We'll"
+     },
+     {
+      "begin": 63.29,
+      "end": 63.471,
+      "content": "pull"
+     },
+     {
+      "begin": 63.551,
+      "end": 63.611,
+      "content": "up"
+     },
+     {
+      "begin": 63.692,
+      "end": 63.752,
+      "content": "to"
+     },
+     {
+      "begin": 63.853,
+      "end": 64.034,
+      "content": "you,"
+     },
+     {
+      "begin": 64.315,
+      "end": 64.356,
+      "content": "it"
+     },
+     {
+      "begin": 64.416,
+      "end": 64.623,
+      "content": "don't"
+     }
+    ],
+    "align_score": 0.772
+   },
+   {
+    "begin": 64.623,
+    "end": 67.284,
+    "content": "matter where you are We can do a shoot",
+    "confidence": 0.981,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 64.623,
+      "end": 64.925,
+      "content": "matter"
+     },
+     {
+      "begin": 65.006,
+      "end": 65.166,
+      "content": "where"
+     },
+     {
+      "begin": 65.227,
+      "end": 65.327,
+      "content": "you"
+     },
+     {
+      "begin": 65.77,
+      "end": 65.85,
+      "content": "are"
+     },
+     {
+      "begin": 66.172,
+      "end": 66.272,
+      "content": "We"
+     },
+     {
+      "begin": 66.333,
+      "end": 66.433,
+      "content": "can"
+     },
+     {
+      "begin": 66.534,
+      "end": 66.614,
+      "content": "do"
+     },
+     {
+      "begin": 66.775,
+      "end": 66.795,
+      "content": "a"
+     },
+     {
+      "begin": 66.916,
+      "end": 67.284,
+      "content": "shoot"
+     }
+    ],
+    "align_score": 0.837
+   },
+   {
+    "begin": 67.284,
+    "end": 69.341,
+    "content": "right after you lay the bars And it's up",
+    "confidence": 0.982,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 67.284,
+      "end": 67.465,
+      "content": "right"
+     },
+     {
+      "begin": 67.606,
+      "end": 67.807,
+      "content": "after"
+     },
+     {
+      "begin": 67.867,
+      "end": 67.968,
+      "content": "you"
+     },
+     {
+      "begin": 68.048,
+      "end": 68.169,
+      "content": "lay"
+     },
+     {
+      "begin": 68.249,
+      "end": 68.31,
+      "content": "the"
+     },
+     {
+      "begin": 68.41,
+      "end": 69.154,
+      "content": "bars"
+     },
+     {
+      "begin": 69.275,
+      "end": 69.341,
+      "content": "And"
+     },
+     {
+      "begin": 69.341,
+      "end": 69.341,
+      "content": "it's"
+     },
+     {
+      "begin": 69.341,
+      "end": 69.341,
+      "content": "up"
+     }
+    ],
+    "align_score": 0.623
+   },
+   {
+    "begin": 69.341,
+    "end": 72.364,
+    "content": "to you, pay cash, you pay with car Pull",
+    "confidence": 0.932,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 69.341,
+      "end": 69.422,
+      "content": "to"
+     },
+     {
+      "begin": 69.904,
+      "end": 70.065,
+      "content": "you,"
+     },
+     {
+      "begin": 70.286,
+      "end": 70.427,
+      "content": "pay"
+     },
+     {
+      "begin": 70.487,
+      "end": 70.809,
+      "content": "cash,"
+     },
+     {
+      "begin": 70.849,
+      "end": 70.949,
+      "content": "you"
+     },
+     {
+      "begin": 71.07,
+      "end": 71.251,
+      "content": "pay"
+     },
+     {
+      "begin": 71.311,
+      "end": 71.412,
+      "content": "with"
+     },
+     {
+      "begin": 71.452,
+      "end": 71.854,
+      "content": "car"
+     },
+     {
+      "begin": 72.296,
+      "end": 72.364,
+      "content": "Pull"
+     }
+    ],
+    "align_score": 0.626
+   },
+   {
+    "begin": 72.364,
+    "end": 74.337,
+    "content": "up to the stew, but if you don't got",
+    "confidence": 0.997,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 72.364,
+      "end": 72.565,
+      "content": "up"
+     },
+     {
+      "begin": 72.625,
+      "end": 72.746,
+      "content": "to"
+     },
+     {
+      "begin": 72.807,
+      "end": 72.907,
+      "content": "the"
+     },
+     {
+      "begin": 72.968,
+      "end": 73.249,
+      "content": "stew,"
+     },
+     {
+      "begin": 73.37,
+      "end": 73.531,
+      "content": "but"
+     },
+     {
+      "begin": 73.632,
+      "end": 73.672,
+      "content": "if"
+     },
+     {
+      "begin": 73.793,
+      "end": 73.874,
+      "content": "you"
+     },
+     {
+      "begin": 73.934,
+      "end": 74.115,
+      "content": "don't"
+     },
+     {
+      "begin": 74.176,
+      "end": 74.337,
+      "content": "got"
+     }
+    ],
+    "align_score": 0.605
+   },
+   {
+    "begin": 74.404,
+    "end": 76.783,
+    "content": "a car We'll pull up to you, it don't",
+    "confidence": 1,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 74.404,
+      "end": 74.424,
+      "content": "a"
+     },
+     {
+      "begin": 74.505,
+      "end": 75.068,
+      "content": "car"
+     },
+     {
+      "begin": 75.269,
+      "end": 75.43,
+      "content": "We'll"
+     },
+     {
+      "begin": 75.47,
+      "end": 75.651,
+      "content": "pull"
+     },
+     {
+      "begin": 75.691,
+      "end": 75.771,
+      "content": "up"
+     },
+     {
+      "begin": 75.852,
+      "end": 75.892,
+      "content": "to"
+     },
+     {
+      "begin": 75.952,
+      "end": 76.133,
+      "content": "you,"
+     },
+     {
+      "begin": 76.475,
+      "end": 76.516,
+      "content": "it"
+     },
+     {
+      "begin": 76.596,
+      "end": 76.783,
+      "content": "don't"
+     }
+    ],
+    "align_score": 0.634
+   },
+   {
+    "begin": 76.783,
+    "end": 79.444,
+    "content": "matter where you are We can do a shoot",
+    "confidence": 1,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 76.783,
+      "end": 77.065,
+      "content": "matter"
+     },
+     {
+      "begin": 77.166,
+      "end": 77.326,
+      "content": "where"
+     },
+     {
+      "begin": 77.387,
+      "end": 77.467,
+      "content": "you"
+     },
+     {
+      "begin": 77.91,
+      "end": 78.03,
+      "content": "are"
+     },
+     {
+      "begin": 78.312,
+      "end": 78.412,
+      "content": "We"
+     },
+     {
+      "begin": 78.493,
+      "end": 78.593,
+      "content": "can"
+     },
+     {
+      "begin": 78.674,
+      "end": 78.774,
+      "content": "do"
+     },
+     {
+      "begin": 78.955,
+      "end": 78.975,
+      "content": "a"
+     },
+     {
+      "begin": 79.076,
+      "end": 79.444,
+      "content": "shoot"
+     }
+    ],
+    "align_score": 0.74
+   },
+   {
+    "begin": 79.444,
+    "end": 81.837,
+    "content": "right after you lay the bars And it's up",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 79.444,
+      "end": 79.625,
+      "content": "right"
+     },
+     {
+      "begin": 79.766,
+      "end": 79.987,
+      "content": "after"
+     },
+     {
+      "begin": 80.027,
+      "end": 80.128,
+      "content": "you"
+     },
+     {
+      "begin": 80.208,
+      "end": 80.349,
+      "content": "lay"
+     },
+     {
+      "begin": 80.429,
+      "end": 80.51,
+      "content": "the"
+     },
+     {
+      "begin": 80.61,
+      "end": 81.153,
+      "content": "bars"
+     },
+     {
+      "begin": 81.374,
+      "end": 81.455,
+      "content": "And"
+     },
+     {
+      "begin": 81.555,
+      "end": 81.636,
+      "content": "it's"
+     },
+     {
+      "begin": 81.777,
+      "end": 81.837,
+      "content": "up"
+     }
+    ],
+    "align_score": 0.79
+   },
+   {
+    "begin": 81.904,
+    "end": 83.997,
+    "content": "to you, pay cash, you pay with car",
+    "confidence": 0.995,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 81.904,
+      "end": 81.964,
+      "content": "to"
+     },
+     {
+      "begin": 82.065,
+      "end": 82.186,
+      "content": "you,"
+     },
+     {
+      "begin": 82.387,
+      "end": 82.528,
+      "content": "pay"
+     },
+     {
+      "begin": 82.628,
+      "end": 82.91,
+      "content": "cash,"
+     },
+     {
+      "begin": 82.991,
+      "end": 83.071,
+      "content": "you"
+     },
+     {
+      "begin": 83.192,
+      "end": 83.353,
+      "content": "pay"
+     },
+     {
+      "begin": 83.413,
+      "end": 83.534,
+      "content": "with"
+     },
+     {
+      "begin": 83.594,
+      "end": 83.997,
+      "content": "car"
+     }
+    ],
+    "align_score": 0.716
+   },
+   {
+    "begin": 88.64,
+    "end": 88.82,
+    "content": "Thank you.",
+    "confidence": 0.694,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 88.64,
+      "end": 88.82,
+      "content": "Thank"
+     },
+     {
+      "begin": 88.82,
+      "end": 88.82,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.011
+   },
+   {
+    "begin": 88.82,
+    "end": 89.14,
+    "content": "Thank you.",
+    "confidence": 0.675,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 88.82,
+      "end": 89.14,
+      "content": "Thank"
+     },
+     {
+      "begin": 89.14,
+      "end": 89.14,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.018
+   },
+   {
+    "begin": 118.64,
+    "end": 118.92,
+    "content": "Thank Thank you.",
+    "confidence": 0.483,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 118.64,
+      "end": 118.92,
+      "content": "Thank"
+     },
+     {
+      "begin": 118.82,
+      "end": 118.92,
+      "content": "Thank"
+     },
+     {
+      "begin": 118.92,
+      "end": 118.92,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.018
+   },
+   {
+    "begin": 118.92,
+    "end": 119.3,
+    "content": "Thank you.",
+    "confidence": 0.685,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 118.92,
+      "end": 119.3,
+      "content": "Thank"
+     },
+     {
+      "begin": 119.3,
+      "end": 119.3,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.019
+   },
+   {
+    "begin": 148.82,
+    "end": 148.92,
+    "content": "Thank you.",
+    "confidence": 0.681,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 148.82,
+      "end": 148.92,
+      "content": "Thank"
+     },
+     {
+      "begin": 148.92,
+      "end": 148.92,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.017
+   },
+   {
+    "begin": 148.92,
+    "end": 149.3,
+    "content": "Thank you.",
+    "confidence": 0.685,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 148.92,
+      "end": 149.3,
+      "content": "Thank"
+     },
+     {
+      "begin": 149.3,
+      "end": 149.3,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.019
+   },
+   {
+    "begin": 178.82,
+    "end": 180.1,
+    "content": "Thank you.",
+    "confidence": 0.66,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 178.82,
+      "end": 179.5,
+      "content": "Thank"
+     },
+     {
+      "begin": 179.5,
+      "end": 180.1,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.023
+   },
+   {
+    "begin": 180.1,
+    "end": 189.88,
+    "content": "Thank you.",
+    "confidence": 0.605,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 180.1,
+      "end": 180.4,
+      "content": "Thank"
+     },
+     {
+      "begin": 180.4,
+      "end": 189.88,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.013
+   }
+  ]
+ }
+}

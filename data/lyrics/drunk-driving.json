@@ -1,0 +1,1862 @@
+{
+ "duration_seconds": 127,
+ "language": "en",
+ "songTitle": "Drunk Driving",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:13:24.149Z",
+  "confidence": 0.892,
+  "mismatched_lines": 2,
+  "sheet_lines": 0,
+  "heard_words": 284,
+  "ctc_aligned_lines": 40,
+  "timing": {
+   "align_seconds": 12.7,
+   "separate_seconds": 68.9,
+   "asr_seconds": 70.7,
+   "map_seconds": 0
+  }
+ },
+ "plain": "I've been sippin', I've been drinkin', now I'm drivin'\nto you\nI've been flippin', I've been trippin' when my mind\nis on you\nWhy you always actin' different over lies that ain't\ntrue?\nYeah, yeah, yeah, yeah I've been sippin', I've been\ndrinkin', now I'm drivin' to you\nUh,\nyeah, on the highway to hell, puttin' time marks\nin it Tell that all your fake friends trying\nto lie on niggas I was really getting money,\nI was grinding all winter\nNow I'm in a new rental and I'm flying\noff in it like Oh yeah, I'm here, get\na popping tank I'll be poppy, young sensei Get\ntopped and take you shopping, catch a few stains\nGirl, we had something special, now I just regret\nyou\nI tried to compromise and be with you Said\nthis past money ain't good for me, I agree\nwith you But don't speak too soon Cause I\ncan read through you You do things I don't\nalways agree with you But I'll see you soon\nI've been sipping, I've been drinking Now I'm driving\nto you\nI've been slipping, I've been tripping When my mind\nis on you\nWhy you always acting different Over lies, that ain't\ntrue Yeah, yeah, yeah, yeah I've been sipping, I've\nbeen drinking Now I'm driving to you\nNah, you don't know what I did when you\nfirst met me\nNah, what's changed now?\nIt's not like you changed either\nNah, fuck that Nah, I don't wanna hear that\nNah, get out, get out I said get out\nYeah, you heard me, get the fuck out\nI've been sippin', I've been drinkin', now I'm drivin'\nto you into you.\nYou Thank you.",
+ "timed": {
+  "line": [
+   {
+    "begin": 0.543,
+    "end": 2.48,
+    "content": "I've been sippin', I've been drinkin', now I'm drivin'",
+    "confidence": 0.93,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 0.543,
+      "end": 0.664,
+      "content": "I've"
+     },
+     {
+      "begin": 0.704,
+      "end": 0.845,
+      "content": "been"
+     },
+     {
+      "begin": 0.925,
+      "end": 1.247,
+      "content": "sippin',"
+     },
+     {
+      "begin": 1.388,
+      "end": 1.488,
+      "content": "I've"
+     },
+     {
+      "begin": 1.508,
+      "end": 1.629,
+      "content": "been"
+     },
+     {
+      "begin": 1.689,
+      "end": 1.991,
+      "content": "drinkin',"
+     },
+     {
+      "begin": 2.092,
+      "end": 2.273,
+      "content": "now"
+     },
+     {
+      "begin": 2.313,
+      "end": 2.373,
+      "content": "I'm"
+     },
+     {
+      "begin": 2.474,
+      "end": 2.48,
+      "content": "drivin'"
+     }
+    ],
+    "align_score": 0.648
+   },
+   {
+    "begin": 2.48,
+    "end": 3.473,
+    "content": "to you",
+    "confidence": 0.986,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 2.48,
+      "end": 3.291,
+      "content": "to"
+     },
+     {
+      "begin": 3.412,
+      "end": 3.473,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.212
+   },
+   {
+    "begin": 6.905,
+    "end": 9.177,
+    "content": "I've been flippin', I've been trippin' when my mind",
+    "confidence": 0.965,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 6.905,
+      "end": 7.025,
+      "content": "I've"
+     },
+     {
+      "begin": 7.045,
+      "end": 7.186,
+      "content": "been"
+     },
+     {
+      "begin": 7.247,
+      "end": 7.588,
+      "content": "flippin',"
+     },
+     {
+      "begin": 7.729,
+      "end": 7.83,
+      "content": "I've"
+     },
+     {
+      "begin": 7.85,
+      "end": 7.97,
+      "content": "been"
+     },
+     {
+      "begin": 8.031,
+      "end": 8.352,
+      "content": "trippin'"
+     },
+     {
+      "begin": 8.453,
+      "end": 8.554,
+      "content": "when"
+     },
+     {
+      "begin": 8.614,
+      "end": 8.714,
+      "content": "my"
+     },
+     {
+      "begin": 8.835,
+      "end": 9.177,
+      "content": "mind"
+     }
+    ],
+    "align_score": 0.703
+   },
+   {
+    "begin": 9.287,
+    "end": 10.439,
+    "content": "is on you",
+    "confidence": 0.994,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 9.287,
+      "end": 9.348,
+      "content": "is"
+     },
+     {
+      "begin": 9.489,
+      "end": 9.631,
+      "content": "on"
+     },
+     {
+      "begin": 10.378,
+      "end": 10.439,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.274
+   },
+   {
+    "begin": 13.204,
+    "end": 15.765,
+    "content": "Why you always actin' different over lies that ain't",
+    "confidence": 0.946,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.204,
+      "end": 13.325,
+      "content": "Why"
+     },
+     {
+      "begin": 13.425,
+      "end": 13.526,
+      "content": "you"
+     },
+     {
+      "begin": 13.666,
+      "end": 13.968,
+      "content": "always"
+     },
+     {
+      "begin": 14.088,
+      "end": 14.309,
+      "content": "actin'"
+     },
+     {
+      "begin": 14.41,
+      "end": 14.752,
+      "content": "different"
+     },
+     {
+      "begin": 14.872,
+      "end": 15.073,
+      "content": "over"
+     },
+     {
+      "begin": 15.194,
+      "end": 15.555,
+      "content": "lies"
+     },
+     {
+      "begin": 15.636,
+      "end": 15.765,
+      "content": "that"
+     },
+     {
+      "begin": 15.765,
+      "end": 15.765,
+      "content": "ain't"
+     }
+    ],
+    "align_score": 0.766
+   },
+   {
+    "begin": 15.765,
+    "end": 16.779,
+    "content": "true?",
+    "confidence": 0.596,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 15.765,
+      "end": 16.779,
+      "content": "true?"
+     }
+    ],
+    "align_score": 0.301
+   },
+   {
+    "begin": 17.063,
+    "end": 20.724,
+    "content": "Yeah, yeah, yeah, yeah I've been sippin', I've been",
+    "confidence": 0.959,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 17.063,
+      "end": 17.926,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 18.007,
+      "end": 18.368,
+      "content": "yeah,"
+     },
+     {
+      "begin": 18.408,
+      "end": 18.77,
+      "content": "yeah,"
+     },
+     {
+      "begin": 18.83,
+      "end": 19.011,
+      "content": "yeah"
+     },
+     {
+      "begin": 19.613,
+      "end": 19.774,
+      "content": "I've"
+     },
+     {
+      "begin": 19.794,
+      "end": 19.894,
+      "content": "been"
+     },
+     {
+      "begin": 19.955,
+      "end": 20.296,
+      "content": "sippin',"
+     },
+     {
+      "begin": 20.457,
+      "end": 20.637,
+      "content": "I've"
+     },
+     {
+      "begin": 20.724,
+      "end": 20.724,
+      "content": "been"
+     }
+    ],
+    "align_score": 0.302
+   },
+   {
+    "begin": 20.724,
+    "end": 22.556,
+    "content": "drinkin', now I'm drivin' to you",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 20.724,
+      "end": 21.067,
+      "content": "drinkin',"
+     },
+     {
+      "begin": 21.167,
+      "end": 21.288,
+      "content": "now"
+     },
+     {
+      "begin": 21.389,
+      "end": 21.449,
+      "content": "I'm"
+     },
+     {
+      "begin": 21.53,
+      "end": 22.134,
+      "content": "drivin'"
+     },
+     {
+      "begin": 22.274,
+      "end": 22.375,
+      "content": "to"
+     },
+     {
+      "begin": 22.496,
+      "end": 22.556,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.504
+   },
+   {
+    "begin": 23.733,
+    "end": 23.814,
+    "content": "Uh,",
+    "confidence": 0.401,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 23.733,
+      "end": 23.814,
+      "content": "Uh,"
+     }
+    ],
+    "align_score": 0.38
+   },
+   {
+    "begin": 25.164,
+    "end": 27.141,
+    "content": "yeah, on the highway to hell, puttin' time marks",
+    "confidence": 0.937,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 25.164,
+      "end": 25.345,
+      "content": "yeah,"
+     },
+     {
+      "begin": 25.626,
+      "end": 25.686,
+      "content": "on"
+     },
+     {
+      "begin": 25.727,
+      "end": 25.807,
+      "content": "the"
+     },
+     {
+      "begin": 25.888,
+      "end": 26.229,
+      "content": "highway"
+     },
+     {
+      "begin": 26.29,
+      "end": 26.33,
+      "content": "to"
+     },
+     {
+      "begin": 26.431,
+      "end": 26.632,
+      "content": "hell,"
+     },
+     {
+      "begin": 26.732,
+      "end": 27.141,
+      "content": "puttin'"
+     },
+     {
+      "begin": 27.141,
+      "end": 27.141,
+      "content": "time"
+     },
+     {
+      "begin": 27.141,
+      "end": 27.141,
+      "content": "marks"
+     }
+    ],
+    "align_score": 0.48
+   },
+   {
+    "begin": 27.141,
+    "end": 29.742,
+    "content": "in it Tell that all your fake friends trying",
+    "confidence": 0.777,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 27.141,
+      "end": 27.242,
+      "content": "in"
+     },
+     {
+      "begin": 27.382,
+      "end": 27.483,
+      "content": "it"
+     },
+     {
+      "begin": 27.543,
+      "end": 27.805,
+      "content": "Tell"
+     },
+     {
+      "begin": 28.71,
+      "end": 28.891,
+      "content": "that"
+     },
+     {
+      "begin": 29.032,
+      "end": 29.112,
+      "content": "all"
+     },
+     {
+      "begin": 29.152,
+      "end": 29.253,
+      "content": "your"
+     },
+     {
+      "begin": 29.313,
+      "end": 29.514,
+      "content": "fake"
+     },
+     {
+      "begin": 29.575,
+      "end": 29.742,
+      "content": "friends"
+     },
+     {
+      "begin": 29.742,
+      "end": 29.742,
+      "content": "trying"
+     }
+    ],
+    "align_score": 0.359
+   },
+   {
+    "begin": 29.742,
+    "end": 32.643,
+    "content": "to lie on niggas I was really getting money,",
+    "confidence": 0.977,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 29.742,
+      "end": 29.943,
+      "content": "to"
+     },
+     {
+      "begin": 30.184,
+      "end": 30.445,
+      "content": "lie"
+     },
+     {
+      "begin": 30.566,
+      "end": 30.606,
+      "content": "on"
+     },
+     {
+      "begin": 30.727,
+      "end": 31.028,
+      "content": "niggas"
+     },
+     {
+      "begin": 31.973,
+      "end": 31.993,
+      "content": "I"
+     },
+     {
+      "begin": 32.053,
+      "end": 32.153,
+      "content": "was"
+     },
+     {
+      "begin": 32.214,
+      "end": 32.375,
+      "content": "really"
+     },
+     {
+      "begin": 32.475,
+      "end": 32.643,
+      "content": "getting"
+     },
+     {
+      "begin": 32.643,
+      "end": 32.643,
+      "content": "money,"
+     }
+    ],
+    "align_score": 0.697
+   },
+   {
+    "begin": 32.643,
+    "end": 34.135,
+    "content": "I was grinding all winter",
+    "confidence": 0.96,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 32.643,
+      "end": 32.663,
+      "content": "I"
+     },
+     {
+      "begin": 32.965,
+      "end": 33.127,
+      "content": "was"
+     },
+     {
+      "begin": 33.268,
+      "end": 33.55,
+      "content": "grinding"
+     },
+     {
+      "begin": 33.732,
+      "end": 33.833,
+      "content": "all"
+     },
+     {
+      "begin": 33.893,
+      "end": 34.135,
+      "content": "winter"
+     }
+    ],
+    "align_score": 0.361
+   },
+   {
+    "begin": 35.126,
+    "end": 36.18,
+    "content": "Now I'm in a new rental and I'm flying",
+    "confidence": 0.825,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 35.126,
+      "end": 35.227,
+      "content": "Now"
+     },
+     {
+      "begin": 35.307,
+      "end": 35.408,
+      "content": "I'm"
+     },
+     {
+      "begin": 35.448,
+      "end": 35.509,
+      "content": "in"
+     },
+     {
+      "begin": 35.569,
+      "end": 35.589,
+      "content": "a"
+     },
+     {
+      "begin": 35.67,
+      "end": 35.79,
+      "content": "new"
+     },
+     {
+      "begin": 35.911,
+      "end": 36.133,
+      "content": "rental"
+     },
+     {
+      "begin": 36.18,
+      "end": 36.18,
+      "content": "and"
+     },
+     {
+      "begin": 36.18,
+      "end": 36.18,
+      "content": "I'm"
+     },
+     {
+      "begin": 36.18,
+      "end": 36.18,
+      "content": "flying"
+     }
+    ],
+    "align_score": 0.514
+   },
+   {
+    "begin": 36.18,
+    "end": 38.641,
+    "content": "off in it like Oh yeah, I'm here, get",
+    "confidence": 0.931,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.18,
+      "end": 36.341,
+      "content": "off"
+     },
+     {
+      "begin": 36.744,
+      "end": 36.784,
+      "content": "in"
+     },
+     {
+      "begin": 37.307,
+      "end": 37.347,
+      "content": "it"
+     },
+     {
+      "begin": 37.428,
+      "end": 37.609,
+      "content": "like"
+     },
+     {
+      "begin": 37.83,
+      "end": 37.89,
+      "content": "Oh"
+     },
+     {
+      "begin": 37.991,
+      "end": 38.172,
+      "content": "yeah,"
+     },
+     {
+      "begin": 38.393,
+      "end": 38.514,
+      "content": "I'm"
+     },
+     {
+      "begin": 38.594,
+      "end": 38.641,
+      "content": "here,"
+     },
+     {
+      "begin": 38.641,
+      "end": 38.641,
+      "content": "get"
+     }
+    ],
+    "align_score": 0.639
+   },
+   {
+    "begin": 38.641,
+    "end": 42.082,
+    "content": "a popping tank I'll be poppy, young sensei Get",
+    "confidence": 0.764,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 38.641,
+      "end": 38.661,
+      "content": "a"
+     },
+     {
+      "begin": 39.123,
+      "end": 39.606,
+      "content": "popping"
+     },
+     {
+      "begin": 39.706,
+      "end": 39.967,
+      "content": "tank"
+     },
+     {
+      "begin": 40.028,
+      "end": 40.128,
+      "content": "I'll"
+     },
+     {
+      "begin": 40.148,
+      "end": 40.188,
+      "content": "be"
+     },
+     {
+      "begin": 40.289,
+      "end": 40.67,
+      "content": "poppy,"
+     },
+     {
+      "begin": 40.891,
+      "end": 41.112,
+      "content": "young"
+     },
+     {
+      "begin": 41.213,
+      "end": 41.615,
+      "content": "sensei"
+     },
+     {
+      "begin": 42.082,
+      "end": 42.082,
+      "content": "Get"
+     }
+    ],
+    "align_score": 0.573
+   },
+   {
+    "begin": 42.082,
+    "end": 44.4,
+    "content": "topped and take you shopping, catch a few stains",
+    "confidence": 0.898,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.082,
+      "end": 42.605,
+      "content": "topped"
+     },
+     {
+      "begin": 42.746,
+      "end": 42.887,
+      "content": "and"
+     },
+     {
+      "begin": 42.947,
+      "end": 43.148,
+      "content": "take"
+     },
+     {
+      "begin": 43.228,
+      "end": 43.329,
+      "content": "you"
+     },
+     {
+      "begin": 43.47,
+      "end": 44.053,
+      "content": "shopping,"
+     },
+     {
+      "begin": 44.093,
+      "end": 44.254,
+      "content": "catch"
+     },
+     {
+      "begin": 44.314,
+      "end": 44.334,
+      "content": "a"
+     },
+     {
+      "begin": 44.4,
+      "end": 44.4,
+      "content": "few"
+     },
+     {
+      "begin": 44.4,
+      "end": 44.4,
+      "content": "stains"
+     }
+    ],
+    "align_score": 0.535
+   },
+   {
+    "begin": 44.4,
+    "end": 49.03,
+    "content": "Girl, we had something special, now I just regret",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 44.4,
+      "end": 45.424,
+      "content": "Girl,"
+     },
+     {
+      "begin": 45.525,
+      "end": 45.665,
+      "content": "we"
+     },
+     {
+      "begin": 45.866,
+      "end": 46.127,
+      "content": "had"
+     },
+     {
+      "begin": 46.228,
+      "end": 46.83,
+      "content": "something"
+     },
+     {
+      "begin": 46.991,
+      "end": 47.573,
+      "content": "special,"
+     },
+     {
+      "begin": 47.834,
+      "end": 47.974,
+      "content": "now"
+     },
+     {
+      "begin": 48.095,
+      "end": 48.115,
+      "content": "I"
+     },
+     {
+      "begin": 48.255,
+      "end": 48.416,
+      "content": "just"
+     },
+     {
+      "begin": 48.456,
+      "end": 49.03,
+      "content": "regret"
+     }
+    ],
+    "align_score": 0.749
+   },
+   {
+    "begin": 49.03,
+    "end": 49.253,
+    "content": "you",
+    "confidence": 0.981,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 49.03,
+      "end": 49.253,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.221
+   },
+   {
+    "begin": 50.325,
+    "end": 53.264,
+    "content": "I tried to compromise and be with you Said",
+    "confidence": 0.895,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 50.325,
+      "end": 50.345,
+      "content": "I"
+     },
+     {
+      "begin": 50.546,
+      "end": 50.787,
+      "content": "tried"
+     },
+     {
+      "begin": 50.847,
+      "end": 50.927,
+      "content": "to"
+     },
+     {
+      "begin": 51.048,
+      "end": 51.65,
+      "content": "compromise"
+     },
+     {
+      "begin": 51.751,
+      "end": 51.831,
+      "content": "and"
+     },
+     {
+      "begin": 51.912,
+      "end": 52.052,
+      "content": "be"
+     },
+     {
+      "begin": 52.253,
+      "end": 52.454,
+      "content": "with"
+     },
+     {
+      "begin": 52.514,
+      "end": 52.615,
+      "content": "you"
+     },
+     {
+      "begin": 53.137,
+      "end": 53.264,
+      "content": "Said"
+     }
+    ],
+    "align_score": 0.532
+   },
+   {
+    "begin": 53.264,
+    "end": 54.66,
+    "content": "this past money ain't good for me, I agree",
+    "confidence": 0.893,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 53.264,
+      "end": 53.405,
+      "content": "this"
+     },
+     {
+      "begin": 53.445,
+      "end": 53.687,
+      "content": "past"
+     },
+     {
+      "begin": 53.787,
+      "end": 53.988,
+      "content": "money"
+     },
+     {
+      "begin": 54.089,
+      "end": 54.21,
+      "content": "ain't"
+     },
+     {
+      "begin": 54.25,
+      "end": 54.431,
+      "content": "good"
+     },
+     {
+      "begin": 54.512,
+      "end": 54.612,
+      "content": "for"
+     },
+     {
+      "begin": 54.66,
+      "end": 54.66,
+      "content": "me,"
+     },
+     {
+      "begin": 54.66,
+      "end": 54.66,
+      "content": "I"
+     },
+     {
+      "begin": 54.66,
+      "end": 54.66,
+      "content": "agree"
+     }
+    ],
+    "align_score": 0.597
+   },
+   {
+    "begin": 54.66,
+    "end": 57.822,
+    "content": "with you But don't speak too soon Cause I",
+    "confidence": 0.912,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 54.66,
+      "end": 55.142,
+      "content": "with"
+     },
+     {
+      "begin": 55.504,
+      "end": 55.766,
+      "content": "you"
+     },
+     {
+      "begin": 56.268,
+      "end": 56.369,
+      "content": "But"
+     },
+     {
+      "begin": 56.409,
+      "end": 56.549,
+      "content": "don't"
+     },
+     {
+      "begin": 56.61,
+      "end": 56.831,
+      "content": "speak"
+     },
+     {
+      "begin": 56.911,
+      "end": 57.052,
+      "content": "too"
+     },
+     {
+      "begin": 57.173,
+      "end": 57.333,
+      "content": "soon"
+     },
+     {
+      "begin": 57.816,
+      "end": 57.822,
+      "content": "Cause"
+     },
+     {
+      "begin": 57.822,
+      "end": 57.822,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.256
+   },
+   {
+    "begin": 57.822,
+    "end": 60.743,
+    "content": "can read through you You do things I don't",
+    "confidence": 0.928,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 57.822,
+      "end": 58.063,
+      "content": "can"
+     },
+     {
+      "begin": 58.204,
+      "end": 58.445,
+      "content": "read"
+     },
+     {
+      "begin": 58.526,
+      "end": 58.747,
+      "content": "through"
+     },
+     {
+      "begin": 58.787,
+      "end": 58.888,
+      "content": "you"
+     },
+     {
+      "begin": 59.491,
+      "end": 59.571,
+      "content": "You"
+     },
+     {
+      "begin": 59.692,
+      "end": 59.812,
+      "content": "do"
+     },
+     {
+      "begin": 59.993,
+      "end": 60.235,
+      "content": "things"
+     },
+     {
+      "begin": 60.375,
+      "end": 60.396,
+      "content": "I"
+     },
+     {
+      "begin": 60.496,
+      "end": 60.743,
+      "content": "don't"
+     }
+    ],
+    "align_score": 0.53
+   },
+   {
+    "begin": 60.743,
+    "end": 63.617,
+    "content": "always agree with you But I'll see you soon",
+    "confidence": 0.951,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 60.743,
+      "end": 61.085,
+      "content": "always"
+     },
+     {
+      "begin": 61.125,
+      "end": 61.487,
+      "content": "agree"
+     },
+     {
+      "begin": 61.527,
+      "end": 61.708,
+      "content": "with"
+     },
+     {
+      "begin": 61.748,
+      "end": 61.909,
+      "content": "you"
+     },
+     {
+      "begin": 62.391,
+      "end": 62.472,
+      "content": "But"
+     },
+     {
+      "begin": 62.552,
+      "end": 62.733,
+      "content": "I'll"
+     },
+     {
+      "begin": 62.793,
+      "end": 62.954,
+      "content": "see"
+     },
+     {
+      "begin": 63.075,
+      "end": 63.195,
+      "content": "you"
+     },
+     {
+      "begin": 63.316,
+      "end": 63.617,
+      "content": "soon"
+     }
+    ],
+    "align_score": 0.742
+   },
+   {
+    "begin": 64.126,
+    "end": 66.042,
+    "content": "I've been sipping, I've been drinking Now I'm driving",
+    "confidence": 0.915,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 64.126,
+      "end": 64.246,
+      "content": "I've"
+     },
+     {
+      "begin": 64.287,
+      "end": 64.427,
+      "content": "been"
+     },
+     {
+      "begin": 64.508,
+      "end": 64.829,
+      "content": "sipping,"
+     },
+     {
+      "begin": 64.95,
+      "end": 65.05,
+      "content": "I've"
+     },
+     {
+      "begin": 65.09,
+      "end": 65.211,
+      "content": "been"
+     },
+     {
+      "begin": 65.271,
+      "end": 65.573,
+      "content": "drinking"
+     },
+     {
+      "begin": 65.653,
+      "end": 65.774,
+      "content": "Now"
+     },
+     {
+      "begin": 65.854,
+      "end": 65.934,
+      "content": "I'm"
+     },
+     {
+      "begin": 66.042,
+      "end": 66.042,
+      "content": "driving"
+     }
+    ],
+    "align_score": 0.763
+   },
+   {
+    "begin": 66.042,
+    "end": 67.094,
+    "content": "to you",
+    "confidence": 0.988,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 66.042,
+      "end": 66.892,
+      "content": "to"
+     },
+     {
+      "begin": 67.034,
+      "end": 67.094,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.327
+   },
+   {
+    "begin": 70.485,
+    "end": 72.645,
+    "content": "I've been slipping, I've been tripping When my mind",
+    "confidence": 0.946,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 70.485,
+      "end": 70.606,
+      "content": "I've"
+     },
+     {
+      "begin": 70.626,
+      "end": 70.747,
+      "content": "been"
+     },
+     {
+      "begin": 70.827,
+      "end": 71.149,
+      "content": "slipping,"
+     },
+     {
+      "begin": 71.31,
+      "end": 71.39,
+      "content": "I've"
+     },
+     {
+      "begin": 71.41,
+      "end": 71.511,
+      "content": "been"
+     },
+     {
+      "begin": 71.591,
+      "end": 71.933,
+      "content": "tripping"
+     },
+     {
+      "begin": 72.013,
+      "end": 72.134,
+      "content": "When"
+     },
+     {
+      "begin": 72.194,
+      "end": 72.295,
+      "content": "my"
+     },
+     {
+      "begin": 72.415,
+      "end": 72.645,
+      "content": "mind"
+     }
+    ],
+    "align_score": 0.685
+   },
+   {
+    "begin": 72.645,
+    "end": 73.393,
+    "content": "is on you",
+    "confidence": 1,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 72.645,
+      "end": 72.888,
+      "content": "is"
+     },
+     {
+      "begin": 73.049,
+      "end": 73.09,
+      "content": "on"
+     },
+     {
+      "begin": 73.191,
+      "end": 73.393,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.635
+   },
+   {
+    "begin": 76.765,
+    "end": 79.322,
+    "content": "Why you always acting different Over lies, that ain't",
+    "confidence": 0.922,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 76.765,
+      "end": 76.905,
+      "content": "Why"
+     },
+     {
+      "begin": 77.006,
+      "end": 77.086,
+      "content": "you"
+     },
+     {
+      "begin": 77.227,
+      "end": 77.528,
+      "content": "always"
+     },
+     {
+      "begin": 77.669,
+      "end": 77.89,
+      "content": "acting"
+     },
+     {
+      "begin": 77.97,
+      "end": 78.332,
+      "content": "different"
+     },
+     {
+      "begin": 78.453,
+      "end": 78.633,
+      "content": "Over"
+     },
+     {
+      "begin": 78.774,
+      "end": 79.116,
+      "content": "lies,"
+     },
+     {
+      "begin": 79.196,
+      "end": 79.322,
+      "content": "that"
+     },
+     {
+      "begin": 79.322,
+      "end": 79.322,
+      "content": "ain't"
+     }
+    ],
+    "align_score": 0.857
+   },
+   {
+    "begin": 79.322,
+    "end": 83.741,
+    "content": "true Yeah, yeah, yeah, yeah I've been sipping, I've",
+    "confidence": 0.995,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 79.322,
+      "end": 80.024,
+      "content": "true"
+     },
+     {
+      "begin": 80.746,
+      "end": 81.469,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 81.589,
+      "end": 81.91,
+      "content": "yeah,"
+     },
+     {
+      "begin": 81.971,
+      "end": 82.272,
+      "content": "yeah,"
+     },
+     {
+      "begin": 82.372,
+      "end": 82.633,
+      "content": "yeah"
+     },
+     {
+      "begin": 83.195,
+      "end": 83.315,
+      "content": "I've"
+     },
+     {
+      "begin": 83.355,
+      "end": 83.476,
+      "content": "been"
+     },
+     {
+      "begin": 83.536,
+      "end": 83.741,
+      "content": "sipping,"
+     },
+     {
+      "begin": 83.741,
+      "end": 83.741,
+      "content": "I've"
+     }
+    ],
+    "align_score": 0.656
+   },
+   {
+    "begin": 83.741,
+    "end": 86.137,
+    "content": "been drinking Now I'm driving to you",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 83.741,
+      "end": 83.862,
+      "content": "been"
+     },
+     {
+      "begin": 84.305,
+      "end": 84.627,
+      "content": "drinking"
+     },
+     {
+      "begin": 84.727,
+      "end": 84.868,
+      "content": "Now"
+     },
+     {
+      "begin": 84.949,
+      "end": 85.009,
+      "content": "I'm"
+     },
+     {
+      "begin": 85.09,
+      "end": 85.653,
+      "content": "driving"
+     },
+     {
+      "begin": 85.855,
+      "end": 85.935,
+      "content": "to"
+     },
+     {
+      "begin": 86.076,
+      "end": 86.137,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.726
+   },
+   {
+    "begin": 89.526,
+    "end": 90.707,
+    "content": "Nah, you don't know what I did when you",
+    "confidence": 0.874,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 89.526,
+      "end": 89.647,
+      "content": "Nah,"
+     },
+     {
+      "begin": 89.668,
+      "end": 89.728,
+      "content": "you"
+     },
+     {
+      "begin": 89.748,
+      "end": 89.909,
+      "content": "don't"
+     },
+     {
+      "begin": 89.95,
+      "end": 90.05,
+      "content": "know"
+     },
+     {
+      "begin": 90.091,
+      "end": 90.171,
+      "content": "what"
+     },
+     {
+      "begin": 90.232,
+      "end": 90.252,
+      "content": "I"
+     },
+     {
+      "begin": 90.333,
+      "end": 90.454,
+      "content": "did"
+     },
+     {
+      "begin": 90.514,
+      "end": 90.615,
+      "content": "when"
+     },
+     {
+      "begin": 90.707,
+      "end": 90.707,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.575
+   },
+   {
+    "begin": 90.707,
+    "end": 91.233,
+    "content": "first met me",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 90.707,
+      "end": 90.909,
+      "content": "first"
+     },
+     {
+      "begin": 90.99,
+      "end": 91.112,
+      "content": "met"
+     },
+     {
+      "begin": 91.172,
+      "end": 91.233,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.905
+   },
+   {
+    "begin": 93.347,
+    "end": 94.275,
+    "content": "Nah, what's changed now?",
+    "confidence": 0.674,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 93.347,
+      "end": 93.448,
+      "content": "Nah,"
+     },
+     {
+      "begin": 93.549,
+      "end": 93.73,
+      "content": "what's"
+     },
+     {
+      "begin": 93.75,
+      "end": 93.952,
+      "content": "changed"
+     },
+     {
+      "begin": 94.013,
+      "end": 94.275,
+      "content": "now?"
+     }
+    ],
+    "align_score": 0.427
+   },
+   {
+    "begin": 95.846,
+    "end": 96.955,
+    "content": "It's not like you changed either",
+    "confidence": 0.869,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 95.846,
+      "end": 95.947,
+      "content": "It's"
+     },
+     {
+      "begin": 95.987,
+      "end": 96.068,
+      "content": "not"
+     },
+     {
+      "begin": 96.088,
+      "end": 96.209,
+      "content": "like"
+     },
+     {
+      "begin": 96.229,
+      "end": 96.33,
+      "content": "you"
+     },
+     {
+      "begin": 96.431,
+      "end": 96.713,
+      "content": "changed"
+     },
+     {
+      "begin": 96.754,
+      "end": 96.955,
+      "content": "either"
+     }
+    ],
+    "align_score": 0.213
+   },
+   {
+    "begin": 98.324,
+    "end": 100.777,
+    "content": "Nah, fuck that Nah, I don't wanna hear that",
+    "confidence": 0.943,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 98.324,
+      "end": 98.465,
+      "content": "Nah,"
+     },
+     {
+      "begin": 98.666,
+      "end": 98.867,
+      "content": "fuck"
+     },
+     {
+      "begin": 98.927,
+      "end": 99.068,
+      "content": "that"
+     },
+     {
+      "begin": 99.872,
+      "end": 100.013,
+      "content": "Nah,"
+     },
+     {
+      "begin": 100.133,
+      "end": 100.153,
+      "content": "I"
+     },
+     {
+      "begin": 100.194,
+      "end": 100.294,
+      "content": "don't"
+     },
+     {
+      "begin": 100.314,
+      "end": 100.435,
+      "content": "wanna"
+     },
+     {
+      "begin": 100.495,
+      "end": 100.596,
+      "content": "hear"
+     },
+     {
+      "begin": 100.676,
+      "end": 100.777,
+      "content": "that"
+     }
+    ],
+    "align_score": 0.338
+   },
+   {
+    "begin": 101.325,
+    "end": 103.04,
+    "content": "Nah, get out, get out I said get out",
+    "confidence": 0.968,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 101.325,
+      "end": 101.466,
+      "content": "Nah,"
+     },
+     {
+      "begin": 101.526,
+      "end": 101.607,
+      "content": "get"
+     },
+     {
+      "begin": 101.667,
+      "end": 101.748,
+      "content": "out,"
+     },
+     {
+      "begin": 101.888,
+      "end": 101.969,
+      "content": "get"
+     },
+     {
+      "begin": 102.029,
+      "end": 102.089,
+      "content": "out"
+     },
+     {
+      "begin": 102.974,
+      "end": 102.994,
+      "content": "I"
+     },
+     {
+      "begin": 103.04,
+      "end": 103.04,
+      "content": "said"
+     },
+     {
+      "begin": 103.04,
+      "end": 103.04,
+      "content": "get"
+     },
+     {
+      "begin": 103.04,
+      "end": 103.04,
+      "content": "out"
+     }
+    ],
+    "align_score": 0.285
+   },
+   {
+    "begin": 103.04,
+    "end": 105.436,
+    "content": "Yeah, you heard me, get the fuck out",
+    "confidence": 0.98,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 103.04,
+      "end": 103.221,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 103.282,
+      "end": 103.503,
+      "content": "you"
+     },
+     {
+      "begin": 104.127,
+      "end": 104.268,
+      "content": "heard"
+     },
+     {
+      "begin": 104.651,
+      "end": 104.711,
+      "content": "me,"
+     },
+     {
+      "begin": 104.751,
+      "end": 104.852,
+      "content": "get"
+     },
+     {
+      "begin": 104.892,
+      "end": 104.953,
+      "content": "the"
+     },
+     {
+      "begin": 105.013,
+      "end": 105.215,
+      "content": "fuck"
+     },
+     {
+      "begin": 105.356,
+      "end": 105.436,
+      "content": "out"
+     }
+    ],
+    "align_score": 0.329
+   },
+   {
+    "begin": 108.624,
+    "end": 110.54,
+    "content": "I've been sippin', I've been drinkin', now I'm drivin'",
+    "confidence": 0.957,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 108.624,
+      "end": 108.745,
+      "content": "I've"
+     },
+     {
+      "begin": 108.785,
+      "end": 108.926,
+      "content": "been"
+     },
+     {
+      "begin": 109.006,
+      "end": 109.328,
+      "content": "sippin',"
+     },
+     {
+      "begin": 109.468,
+      "end": 109.549,
+      "content": "I've"
+     },
+     {
+      "begin": 109.589,
+      "end": 109.71,
+      "content": "been"
+     },
+     {
+      "begin": 109.77,
+      "end": 110.072,
+      "content": "drinkin',"
+     },
+     {
+      "begin": 110.152,
+      "end": 110.313,
+      "content": "now"
+     },
+     {
+      "begin": 110.373,
+      "end": 110.474,
+      "content": "I'm"
+     },
+     {
+      "begin": 110.54,
+      "end": 110.54,
+      "content": "drivin'"
+     }
+    ],
+    "align_score": 0.696
+   },
+   {
+    "begin": 110.54,
+    "end": 111.573,
+    "content": "to you into you.",
+    "confidence": 0.734,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 110.54,
+      "end": 110.601,
+      "content": "to"
+     },
+     {
+      "begin": 110.824,
+      "end": 110.945,
+      "content": "you"
+     },
+     {
+      "begin": 111.047,
+      "end": 111.209,
+      "content": "into"
+     },
+     {
+      "begin": 111.269,
+      "end": 111.573,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.436
+   },
+   {
+    "begin": 118.64,
+    "end": 120.32,
+    "content": "You Thank you.",
+    "confidence": 0.394,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 118.64,
+      "end": 120.04,
+      "content": "You"
+     },
+     {
+      "begin": 119.88,
+      "end": 120.2,
+      "content": "Thank"
+     },
+     {
+      "begin": 120.2,
+      "end": 120.32,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.024
+   }
+  ]
+ }
+}

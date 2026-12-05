@@ -1,0 +1,3417 @@
+{
+ "duration_seconds": 214,
+ "language": "en",
+ "songTitle": "Scar Stories",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T23:44:34.625Z",
+  "confidence": 0.861,
+  "mismatched_lines": 1,
+  "sheet_lines": 0,
+  "heard_words": 539,
+  "ctc_aligned_lines": 67,
+  "timing": {
+   "align_seconds": 49.7,
+   "separate_seconds": 221.9,
+   "asr_seconds": 162,
+   "map_seconds": 0
+  }
+ },
+ "plain": "Yeah, these are some star stories\nLittle story, tell you about\nBetter change me, maybe the man who I am\nYeah\nEvery star that I have tells a story Show\nem' most, tell em don't worry Show love, let\nthe past be perfect Don't rush, take your time,\ndon't hurry\nWe done came from nothing Working hard, got my\nblood pumping These thoughts, all came from something So\nlost, and turned me into a king All witnessing\nGod at his best The heart on my chest\nThe eyes may deny, but the price isn't less\nI got inscribed in my flesh These tests, they\nget the best of us To the Father, Yahweh,\ny 'all redemption is next to us Shalom, chosen\npeople repent in the name of Yeshua Peace, love,\nand light on repeat, Elohim blessing us Every mess\nis God Till my test of testimonies, may the\nblessed survive The pastor said we all good, let\nit ride Focus set on God, set aside the\ndevil's lies Keep my prayers in harmonies, you know\nlet it rise Deep rooted the music, you see\nI exercise Get on track and flex for God\nEvery star that I have tells a story Show\nem us, tell em don't worry Show love, let\nthe past be perfect Don't rush, take your time,\ndon't hurry\nWe done came from nothing Working hard, got my\nblood pumping I'm disgust, all came from something, something's\non my mind, and turned me into a king\nDo you know you made a stardust?\nHave you ever felt God's love?\nCan you tell the difference when it's all lust?\nLet me mind my black -owned businesses and charters\nI just split the dividends we all are,\nall the fish we pitch in top dollar Ops\nin competition move harder,\nbut the militia moves smarter\nDo you really move Prada?\nCause we really move Prada\nWe got our own starter\nWe got our own star silk With the blacked\nout koofy Blacked out toothy Best plated from the\nback Most cats won't shoot me to my face\nAnd I pray that a snake Not move me\nfrom my face Yahweh, kumayi Why choose me for\nthis fate?\nEvery star that I have Tells a story Don't\nshow em off Tell em don't worry Don't show\nlove Let the past be perfect Don't rush Take\nyour time Don't hurry\nWe done came from nothing Working hard Got my\nblood pumping These scars, all came from something, they\nturned me into a king\nInto a king, okay, good Oh, I got stories,\nI don't really wanna tell them I got scar\nupon scar, got a slice to my melon I\ngot bar upon bar, like I'm sittin' in a\ncellin' Big charge, my force to be a star,\nbut I fell in Men it's ours, all ours,\nwhen I get it, I'ma spread it Men it's\nlove, all of them, my scars got a message\nYeah, and every star got a lesson I'ma keep\nsteppin', ain't no missin' my blessings Yeah, all my\nsoul I'm confessin', I'ma leave in precious, need another\ndirection Yeah, only up is expected, been down so\nlong I'm bringin' the resurrection Resurrection.\nThank you.",
+ "timed": {
+  "line": [
+   {
+    "begin": 4.407,
+    "end": 6.137,
+    "content": "Yeah, these are some star stories",
+    "confidence": 0.807,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 4.407,
+      "end": 4.508,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 4.628,
+      "end": 4.809,
+      "content": "these"
+     },
+     {
+      "begin": 4.89,
+      "end": 5.051,
+      "content": "are"
+     },
+     {
+      "begin": 5.151,
+      "end": 5.312,
+      "content": "some"
+     },
+     {
+      "begin": 5.413,
+      "end": 5.594,
+      "content": "star"
+     },
+     {
+      "begin": 5.695,
+      "end": 6.137,
+      "content": "stories"
+     }
+    ],
+    "align_score": 0.307
+   },
+   {
+    "begin": 9.006,
+    "end": 11.077,
+    "content": "Little story, tell you about",
+    "confidence": 0.641,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 9.006,
+      "end": 9.187,
+      "content": "Little"
+     },
+     {
+      "begin": 9.227,
+      "end": 9.508,
+      "content": "story,"
+     },
+     {
+      "begin": 10.594,
+      "end": 10.735,
+      "content": "tell"
+     },
+     {
+      "begin": 10.775,
+      "end": 10.835,
+      "content": "you"
+     },
+     {
+      "begin": 10.896,
+      "end": 11.077,
+      "content": "about"
+     }
+    ],
+    "align_score": 0.617
+   },
+   {
+    "begin": 13.384,
+    "end": 16.938,
+    "content": "Better change me, maybe the man who I am",
+    "confidence": 0.795,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.384,
+      "end": 13.585,
+      "content": "Better"
+     },
+     {
+      "begin": 13.645,
+      "end": 13.806,
+      "content": "change"
+     },
+     {
+      "begin": 13.886,
+      "end": 13.966,
+      "content": "me,"
+     },
+     {
+      "begin": 15.834,
+      "end": 16.035,
+      "content": "maybe"
+     },
+     {
+      "begin": 16.075,
+      "end": 16.155,
+      "content": "the"
+     },
+     {
+      "begin": 16.175,
+      "end": 16.255,
+      "content": "man"
+     },
+     {
+      "begin": 16.336,
+      "end": 16.396,
+      "content": "who"
+     },
+     {
+      "begin": 16.577,
+      "end": 16.597,
+      "content": "I"
+     },
+     {
+      "begin": 16.898,
+      "end": 16.938,
+      "content": "am"
+     }
+    ],
+    "align_score": 0.379
+   },
+   {
+    "begin": 17.92,
+    "end": 18.44,
+    "content": "Yeah",
+    "confidence": 0.314,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 17.92,
+      "end": 18.44,
+      "content": "Yeah"
+     }
+    ],
+    "align_score": 0.075
+   },
+   {
+    "begin": 21.465,
+    "end": 23.5,
+    "content": "Every star that I have tells a story Show",
+    "confidence": 0.938,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 21.465,
+      "end": 21.645,
+      "content": "Every"
+     },
+     {
+      "begin": 21.746,
+      "end": 21.907,
+      "content": "star"
+     },
+     {
+      "begin": 22.088,
+      "end": 22.208,
+      "content": "that"
+     },
+     {
+      "begin": 22.309,
+      "end": 22.329,
+      "content": "I"
+     },
+     {
+      "begin": 22.409,
+      "end": 22.59,
+      "content": "have"
+     },
+     {
+      "begin": 22.65,
+      "end": 22.851,
+      "content": "tells"
+     },
+     {
+      "begin": 22.912,
+      "end": 22.932,
+      "content": "a"
+     },
+     {
+      "begin": 22.992,
+      "end": 23.5,
+      "content": "story"
+     },
+     {
+      "begin": 23.5,
+      "end": 23.5,
+      "content": "Show"
+     }
+    ],
+    "align_score": 0.502
+   },
+   {
+    "begin": 23.5,
+    "end": 27.163,
+    "content": "em' most, tell em don't worry Show love, let",
+    "confidence": 0.725,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 23.5,
+      "end": 23.661,
+      "content": "em'"
+     },
+     {
+      "begin": 24.264,
+      "end": 24.485,
+      "content": "most,"
+     },
+     {
+      "begin": 24.847,
+      "end": 25.007,
+      "content": "tell"
+     },
+     {
+      "begin": 25.088,
+      "end": 25.128,
+      "content": "em"
+     },
+     {
+      "begin": 25.188,
+      "end": 25.429,
+      "content": "don't"
+     },
+     {
+      "begin": 25.49,
+      "end": 26.253,
+      "content": "worry"
+     },
+     {
+      "begin": 26.394,
+      "end": 26.555,
+      "content": "Show"
+     },
+     {
+      "begin": 26.715,
+      "end": 26.936,
+      "content": "love,"
+     },
+     {
+      "begin": 26.997,
+      "end": 27.163,
+      "content": "let"
+     }
+    ],
+    "align_score": 0.537
+   },
+   {
+    "begin": 27.163,
+    "end": 29.601,
+    "content": "the past be perfect Don't rush, take your time,",
+    "confidence": 0.854,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 27.163,
+      "end": 27.224,
+      "content": "the"
+     },
+     {
+      "begin": 27.304,
+      "end": 27.565,
+      "content": "past"
+     },
+     {
+      "begin": 27.646,
+      "end": 27.766,
+      "content": "be"
+     },
+     {
+      "begin": 27.927,
+      "end": 28.811,
+      "content": "perfect"
+     },
+     {
+      "begin": 28.892,
+      "end": 29.133,
+      "content": "Don't"
+     },
+     {
+      "begin": 29.193,
+      "end": 29.394,
+      "content": "rush,"
+     },
+     {
+      "begin": 29.455,
+      "end": 29.601,
+      "content": "take"
+     },
+     {
+      "begin": 29.601,
+      "end": 29.601,
+      "content": "your"
+     },
+     {
+      "begin": 29.601,
+      "end": 29.601,
+      "content": "time,"
+     }
+    ],
+    "align_score": 0.365
+   },
+   {
+    "begin": 29.601,
+    "end": 31.056,
+    "content": "don't hurry",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 29.601,
+      "end": 30.126,
+      "content": "don't"
+     },
+     {
+      "begin": 30.45,
+      "end": 31.056,
+      "content": "hurry"
+     }
+    ],
+    "align_score": 0.442
+   },
+   {
+    "begin": 32.244,
+    "end": 35.063,
+    "content": "We done came from nothing Working hard, got my",
+    "confidence": 0.919,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 32.244,
+      "end": 32.305,
+      "content": "We"
+     },
+     {
+      "begin": 32.365,
+      "end": 32.506,
+      "content": "done"
+     },
+     {
+      "begin": 32.546,
+      "end": 32.666,
+      "content": "came"
+     },
+     {
+      "begin": 32.707,
+      "end": 32.807,
+      "content": "from"
+     },
+     {
+      "begin": 32.887,
+      "end": 33.43,
+      "content": "nothing"
+     },
+     {
+      "begin": 33.55,
+      "end": 34.093,
+      "content": "Working"
+     },
+     {
+      "begin": 34.153,
+      "end": 34.294,
+      "content": "hard,"
+     },
+     {
+      "begin": 34.736,
+      "end": 34.877,
+      "content": "got"
+     },
+     {
+      "begin": 35.063,
+      "end": 35.063,
+      "content": "my"
+     }
+    ],
+    "align_score": 0.382
+   },
+   {
+    "begin": 35.063,
+    "end": 38.141,
+    "content": "blood pumping These thoughts, all came from something So",
+    "confidence": 0.844,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 35.063,
+      "end": 35.284,
+      "content": "blood"
+     },
+     {
+      "begin": 35.344,
+      "end": 35.947,
+      "content": "pumping"
+     },
+     {
+      "begin": 36.288,
+      "end": 36.569,
+      "content": "These"
+     },
+     {
+      "begin": 36.609,
+      "end": 36.91,
+      "content": "thoughts,"
+     },
+     {
+      "begin": 37.312,
+      "end": 37.433,
+      "content": "all"
+     },
+     {
+      "begin": 37.493,
+      "end": 37.754,
+      "content": "came"
+     },
+     {
+      "begin": 37.834,
+      "end": 37.975,
+      "content": "from"
+     },
+     {
+      "begin": 38.141,
+      "end": 38.141,
+      "content": "something"
+     },
+     {
+      "begin": 38.141,
+      "end": 38.141,
+      "content": "So"
+     }
+    ],
+    "align_score": 0.321
+   },
+   {
+    "begin": 38.141,
+    "end": 40.18,
+    "content": "lost, and turned me into a king All witnessing",
+    "confidence": 0.829,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 38.141,
+      "end": 38.443,
+      "content": "lost,"
+     },
+     {
+      "begin": 38.523,
+      "end": 38.644,
+      "content": "and"
+     },
+     {
+      "begin": 38.744,
+      "end": 39.026,
+      "content": "turned"
+     },
+     {
+      "begin": 39.107,
+      "end": 39.308,
+      "content": "me"
+     },
+     {
+      "begin": 39.469,
+      "end": 39.59,
+      "content": "into"
+     },
+     {
+      "begin": 39.61,
+      "end": 39.63,
+      "content": "a"
+     },
+     {
+      "begin": 39.67,
+      "end": 40.032,
+      "content": "king"
+     },
+     {
+      "begin": 40.18,
+      "end": 40.18,
+      "content": "All"
+     },
+     {
+      "begin": 40.18,
+      "end": 40.18,
+      "content": "witnessing"
+     }
+    ],
+    "align_score": 0.209
+   },
+   {
+    "begin": 40.18,
+    "end": 43.325,
+    "content": "God at his best The heart on my chest",
+    "confidence": 0.95,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 40.18,
+      "end": 40.361,
+      "content": "God"
+     },
+     {
+      "begin": 40.542,
+      "end": 40.583,
+      "content": "at"
+     },
+     {
+      "begin": 40.663,
+      "end": 40.744,
+      "content": "his"
+     },
+     {
+      "begin": 41.588,
+      "end": 41.81,
+      "content": "best"
+     },
+     {
+      "begin": 42.091,
+      "end": 42.151,
+      "content": "The"
+     },
+     {
+      "begin": 42.232,
+      "end": 42.453,
+      "content": "heart"
+     },
+     {
+      "begin": 42.534,
+      "end": 42.574,
+      "content": "on"
+     },
+     {
+      "begin": 42.634,
+      "end": 42.715,
+      "content": "my"
+     },
+     {
+      "begin": 42.855,
+      "end": 43.325,
+      "content": "chest"
+     }
+    ],
+    "align_score": 0.465
+   },
+   {
+    "begin": 43.325,
+    "end": 45.437,
+    "content": "The eyes may deny, but the price isn't less",
+    "confidence": 0.959,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 43.325,
+      "end": 43.405,
+      "content": "The"
+     },
+     {
+      "begin": 43.546,
+      "end": 43.707,
+      "content": "eyes"
+     },
+     {
+      "begin": 43.747,
+      "end": 43.848,
+      "content": "may"
+     },
+     {
+      "begin": 43.928,
+      "end": 44.21,
+      "content": "deny,"
+     },
+     {
+      "begin": 44.351,
+      "end": 44.471,
+      "content": "but"
+     },
+     {
+      "begin": 44.512,
+      "end": 44.592,
+      "content": "the"
+     },
+     {
+      "begin": 44.673,
+      "end": 44.994,
+      "content": "price"
+     },
+     {
+      "begin": 45.035,
+      "end": 45.216,
+      "content": "isn't"
+     },
+     {
+      "begin": 45.276,
+      "end": 45.437,
+      "content": "less"
+     }
+    ],
+    "align_score": 0.767
+   },
+   {
+    "begin": 45.464,
+    "end": 47.464,
+    "content": "I got inscribed in my flesh These tests, they",
+    "confidence": 0.935,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.464,
+      "end": 45.484,
+      "content": "I"
+     },
+     {
+      "begin": 45.585,
+      "end": 45.686,
+      "content": "got"
+     },
+     {
+      "begin": 45.766,
+      "end": 46.169,
+      "content": "inscribed"
+     },
+     {
+      "begin": 46.229,
+      "end": 46.269,
+      "content": "in"
+     },
+     {
+      "begin": 46.33,
+      "end": 46.41,
+      "content": "my"
+     },
+     {
+      "begin": 46.511,
+      "end": 46.732,
+      "content": "flesh"
+     },
+     {
+      "begin": 46.974,
+      "end": 47.114,
+      "content": "These"
+     },
+     {
+      "begin": 47.155,
+      "end": 47.356,
+      "content": "tests,"
+     },
+     {
+      "begin": 47.464,
+      "end": 47.464,
+      "content": "they"
+     }
+    ],
+    "align_score": 0.636
+   },
+   {
+    "begin": 47.464,
+    "end": 48.921,
+    "content": "get the best of us To the Father, Yahweh,",
+    "confidence": 0.984,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 47.464,
+      "end": 47.565,
+      "content": "get"
+     },
+     {
+      "begin": 47.625,
+      "end": 47.706,
+      "content": "the"
+     },
+     {
+      "begin": 47.746,
+      "end": 47.927,
+      "content": "best"
+     },
+     {
+      "begin": 48.008,
+      "end": 48.048,
+      "content": "of"
+     },
+     {
+      "begin": 48.128,
+      "end": 48.189,
+      "content": "us"
+     },
+     {
+      "begin": 48.451,
+      "end": 48.511,
+      "content": "To"
+     },
+     {
+      "begin": 48.591,
+      "end": 48.652,
+      "content": "the"
+     },
+     {
+      "begin": 48.712,
+      "end": 48.921,
+      "content": "Father,"
+     },
+     {
+      "begin": 48.921,
+      "end": 48.921,
+      "content": "Yahweh,"
+     }
+    ],
+    "align_score": 0.719
+   },
+   {
+    "begin": 48.921,
+    "end": 51.397,
+    "content": "y 'all redemption is next to us Shalom, chosen",
+    "confidence": 0.898,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 48.921,
+      "end": 48.941,
+      "content": "y"
+     },
+     {
+      "begin": 48.982,
+      "end": 49.163,
+      "content": "'all"
+     },
+     {
+      "begin": 49.646,
+      "end": 50.048,
+      "content": "redemption"
+     },
+     {
+      "begin": 50.129,
+      "end": 50.189,
+      "content": "is"
+     },
+     {
+      "begin": 50.229,
+      "end": 50.39,
+      "content": "next"
+     },
+     {
+      "begin": 50.431,
+      "end": 50.491,
+      "content": "to"
+     },
+     {
+      "begin": 50.612,
+      "end": 50.692,
+      "content": "us"
+     },
+     {
+      "begin": 50.813,
+      "end": 51.055,
+      "content": "Shalom,"
+     },
+     {
+      "begin": 51.135,
+      "end": 51.397,
+      "content": "chosen"
+     }
+    ],
+    "align_score": 0.596
+   },
+   {
+    "begin": 51.444,
+    "end": 53.722,
+    "content": "people repent in the name of Yeshua Peace, love,",
+    "confidence": 0.929,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 51.444,
+      "end": 51.685,
+      "content": "people"
+     },
+     {
+      "begin": 51.806,
+      "end": 52.108,
+      "content": "repent"
+     },
+     {
+      "begin": 52.148,
+      "end": 52.188,
+      "content": "in"
+     },
+     {
+      "begin": 52.268,
+      "end": 52.329,
+      "content": "the"
+     },
+     {
+      "begin": 52.389,
+      "end": 52.53,
+      "content": "name"
+     },
+     {
+      "begin": 52.61,
+      "end": 52.65,
+      "content": "of"
+     },
+     {
+      "begin": 52.711,
+      "end": 53.093,
+      "content": "Yeshua"
+     },
+     {
+      "begin": 53.415,
+      "end": 53.616,
+      "content": "Peace,"
+     },
+     {
+      "begin": 53.722,
+      "end": 53.722,
+      "content": "love,"
+     }
+    ],
+    "align_score": 0.696
+   },
+   {
+    "begin": 53.722,
+    "end": 56.483,
+    "content": "and light on repeat, Elohim blessing us Every mess",
+    "confidence": 0.874,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 53.722,
+      "end": 53.903,
+      "content": "and"
+     },
+     {
+      "begin": 53.964,
+      "end": 54.125,
+      "content": "light"
+     },
+     {
+      "begin": 54.185,
+      "end": 54.225,
+      "content": "on"
+     },
+     {
+      "begin": 54.285,
+      "end": 54.587,
+      "content": "repeat,"
+     },
+     {
+      "begin": 54.627,
+      "end": 55.069,
+      "content": "Elohim"
+     },
+     {
+      "begin": 55.17,
+      "end": 55.491,
+      "content": "blessing"
+     },
+     {
+      "begin": 55.552,
+      "end": 55.632,
+      "content": "us"
+     },
+     {
+      "begin": 56.215,
+      "end": 56.376,
+      "content": "Every"
+     },
+     {
+      "begin": 56.436,
+      "end": 56.483,
+      "content": "mess"
+     }
+    ],
+    "align_score": 0.661
+   },
+   {
+    "begin": 56.483,
+    "end": 58.26,
+    "content": "is God Till my test of testimonies, may the",
+    "confidence": 0.833,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 56.483,
+      "end": 56.523,
+      "content": "is"
+     },
+     {
+      "begin": 56.765,
+      "end": 56.966,
+      "content": "God"
+     },
+     {
+      "begin": 57.348,
+      "end": 57.469,
+      "content": "Till"
+     },
+     {
+      "begin": 57.489,
+      "end": 57.569,
+      "content": "my"
+     },
+     {
+      "begin": 57.63,
+      "end": 57.811,
+      "content": "test"
+     },
+     {
+      "begin": 57.871,
+      "end": 57.911,
+      "content": "of"
+     },
+     {
+      "begin": 57.952,
+      "end": 58.26,
+      "content": "testimonies,"
+     },
+     {
+      "begin": 58.26,
+      "end": 58.26,
+      "content": "may"
+     },
+     {
+      "begin": 58.26,
+      "end": 58.26,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.688
+   },
+   {
+    "begin": 58.26,
+    "end": 60.86,
+    "content": "blessed survive The pastor said we all good, let",
+    "confidence": 0.856,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 58.26,
+      "end": 58.703,
+      "content": "blessed"
+     },
+     {
+      "begin": 59.024,
+      "end": 59.446,
+      "content": "survive"
+     },
+     {
+      "begin": 59.969,
+      "end": 60.05,
+      "content": "The"
+     },
+     {
+      "begin": 60.11,
+      "end": 60.391,
+      "content": "pastor"
+     },
+     {
+      "begin": 60.452,
+      "end": 60.592,
+      "content": "said"
+     },
+     {
+      "begin": 60.612,
+      "end": 60.673,
+      "content": "we"
+     },
+     {
+      "begin": 60.854,
+      "end": 60.86,
+      "content": "all"
+     },
+     {
+      "begin": 60.86,
+      "end": 60.86,
+      "content": "good,"
+     },
+     {
+      "begin": 60.86,
+      "end": 60.86,
+      "content": "let"
+     }
+    ],
+    "align_score": 0.589
+   },
+   {
+    "begin": 60.86,
+    "end": 63.602,
+    "content": "it ride Focus set on God, set aside the",
+    "confidence": 0.979,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 60.86,
+      "end": 60.981,
+      "content": "it"
+     },
+     {
+      "begin": 61.685,
+      "end": 61.906,
+      "content": "ride"
+     },
+     {
+      "begin": 62.248,
+      "end": 62.529,
+      "content": "Focus"
+     },
+     {
+      "begin": 62.57,
+      "end": 62.71,
+      "content": "set"
+     },
+     {
+      "begin": 62.771,
+      "end": 62.811,
+      "content": "on"
+     },
+     {
+      "begin": 62.891,
+      "end": 63.072,
+      "content": "God,"
+     },
+     {
+      "begin": 63.193,
+      "end": 63.334,
+      "content": "set"
+     },
+     {
+      "begin": 63.414,
+      "end": 63.602,
+      "content": "aside"
+     },
+     {
+      "begin": 63.602,
+      "end": 63.602,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.784
+   },
+   {
+    "begin": 63.602,
+    "end": 66.324,
+    "content": "devil's lies Keep my prayers in harmonies, you know",
+    "confidence": 0.96,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 63.602,
+      "end": 64.105,
+      "content": "devil's"
+     },
+     {
+      "begin": 64.145,
+      "end": 64.407,
+      "content": "lies"
+     },
+     {
+      "begin": 64.789,
+      "end": 64.909,
+      "content": "Keep"
+     },
+     {
+      "begin": 64.93,
+      "end": 64.99,
+      "content": "my"
+     },
+     {
+      "begin": 65.07,
+      "end": 65.352,
+      "content": "prayers"
+     },
+     {
+      "begin": 65.392,
+      "end": 65.432,
+      "content": "in"
+     },
+     {
+      "begin": 65.533,
+      "end": 65.955,
+      "content": "harmonies,"
+     },
+     {
+      "begin": 65.995,
+      "end": 66.076,
+      "content": "you"
+     },
+     {
+      "begin": 66.156,
+      "end": 66.324,
+      "content": "know"
+     }
+    ],
+    "align_score": 0.865
+   },
+   {
+    "begin": 66.324,
+    "end": 68.665,
+    "content": "let it rise Deep rooted the music, you see",
+    "confidence": 0.907,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 66.324,
+      "end": 66.404,
+      "content": "let"
+     },
+     {
+      "begin": 66.485,
+      "end": 66.525,
+      "content": "it"
+     },
+     {
+      "begin": 66.585,
+      "end": 66.887,
+      "content": "rise"
+     },
+     {
+      "begin": 67.229,
+      "end": 67.39,
+      "content": "Deep"
+     },
+     {
+      "begin": 67.511,
+      "end": 67.752,
+      "content": "rooted"
+     },
+     {
+      "begin": 67.833,
+      "end": 67.893,
+      "content": "the"
+     },
+     {
+      "begin": 67.973,
+      "end": 68.255,
+      "content": "music,"
+     },
+     {
+      "begin": 68.335,
+      "end": 68.416,
+      "content": "you"
+     },
+     {
+      "begin": 68.456,
+      "end": 68.665,
+      "content": "see"
+     }
+    ],
+    "align_score": 0.744
+   },
+   {
+    "begin": 68.665,
+    "end": 70.241,
+    "content": "I exercise Get on track and flex for God",
+    "confidence": 0.979,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 68.665,
+      "end": 68.685,
+      "content": "I"
+     },
+     {
+      "begin": 68.826,
+      "end": 69.329,
+      "content": "exercise"
+     },
+     {
+      "begin": 69.409,
+      "end": 69.49,
+      "content": "Get"
+     },
+     {
+      "begin": 69.55,
+      "end": 69.59,
+      "content": "on"
+     },
+     {
+      "begin": 69.671,
+      "end": 69.812,
+      "content": "track"
+     },
+     {
+      "begin": 69.852,
+      "end": 69.932,
+      "content": "and"
+     },
+     {
+      "begin": 69.973,
+      "end": 70.114,
+      "content": "flex"
+     },
+     {
+      "begin": 70.194,
+      "end": 70.241,
+      "content": "for"
+     },
+     {
+      "begin": 70.241,
+      "end": 70.241,
+      "content": "God"
+     }
+    ],
+    "align_score": 0.642
+   },
+   {
+    "begin": 70.241,
+    "end": 72.98,
+    "content": "Every star that I have tells a story Show",
+    "confidence": 0.935,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 70.241,
+      "end": 71.085,
+      "content": "Every"
+     },
+     {
+      "begin": 71.226,
+      "end": 71.407,
+      "content": "star"
+     },
+     {
+      "begin": 71.568,
+      "end": 71.688,
+      "content": "that"
+     },
+     {
+      "begin": 71.809,
+      "end": 71.829,
+      "content": "I"
+     },
+     {
+      "begin": 71.909,
+      "end": 72.07,
+      "content": "have"
+     },
+     {
+      "begin": 72.15,
+      "end": 72.351,
+      "content": "tells"
+     },
+     {
+      "begin": 72.392,
+      "end": 72.412,
+      "content": "a"
+     },
+     {
+      "begin": 72.472,
+      "end": 72.98,
+      "content": "story"
+     },
+     {
+      "begin": 72.98,
+      "end": 72.98,
+      "content": "Show"
+     }
+    ],
+    "align_score": 0.516
+   },
+   {
+    "begin": 72.98,
+    "end": 76.482,
+    "content": "em us, tell em don't worry Show love, let",
+    "confidence": 0.83,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 72.98,
+      "end": 73.081,
+      "content": "em"
+     },
+     {
+      "begin": 73.844,
+      "end": 73.985,
+      "content": "us,"
+     },
+     {
+      "begin": 74.347,
+      "end": 74.507,
+      "content": "tell"
+     },
+     {
+      "begin": 74.568,
+      "end": 74.608,
+      "content": "em"
+     },
+     {
+      "begin": 74.668,
+      "end": 74.909,
+      "content": "don't"
+     },
+     {
+      "begin": 74.97,
+      "end": 75.532,
+      "content": "worry"
+     },
+     {
+      "begin": 75.894,
+      "end": 76.035,
+      "content": "Show"
+     },
+     {
+      "begin": 76.075,
+      "end": 76.416,
+      "content": "love,"
+     },
+     {
+      "begin": 76.482,
+      "end": 76.482,
+      "content": "let"
+     }
+    ],
+    "align_score": 0.601
+   },
+   {
+    "begin": 76.482,
+    "end": 79.242,
+    "content": "the past be perfect Don't rush, take your time,",
+    "confidence": 0.906,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 76.482,
+      "end": 76.543,
+      "content": "the"
+     },
+     {
+      "begin": 76.784,
+      "end": 77.045,
+      "content": "past"
+     },
+     {
+      "begin": 77.126,
+      "end": 77.246,
+      "content": "be"
+     },
+     {
+      "begin": 77.407,
+      "end": 78.251,
+      "content": "perfect"
+     },
+     {
+      "begin": 78.372,
+      "end": 78.613,
+      "content": "Don't"
+     },
+     {
+      "begin": 78.673,
+      "end": 78.934,
+      "content": "rush,"
+     },
+     {
+      "begin": 78.955,
+      "end": 79.176,
+      "content": "take"
+     },
+     {
+      "begin": 79.242,
+      "end": 79.242,
+      "content": "your"
+     },
+     {
+      "begin": 79.242,
+      "end": 79.242,
+      "content": "time,"
+     }
+    ],
+    "align_score": 0.29
+   },
+   {
+    "begin": 79.242,
+    "end": 80.435,
+    "content": "don't hurry",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 79.242,
+      "end": 79.606,
+      "content": "don't"
+     },
+     {
+      "begin": 79.93,
+      "end": 80.435,
+      "content": "hurry"
+     }
+    ],
+    "align_score": 0.364
+   },
+   {
+    "begin": 81.724,
+    "end": 84.543,
+    "content": "We done came from nothing Working hard, got my",
+    "confidence": 0.943,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 81.724,
+      "end": 81.785,
+      "content": "We"
+     },
+     {
+      "begin": 81.845,
+      "end": 81.986,
+      "content": "done"
+     },
+     {
+      "begin": 82.026,
+      "end": 82.146,
+      "content": "came"
+     },
+     {
+      "begin": 82.187,
+      "end": 82.287,
+      "content": "from"
+     },
+     {
+      "begin": 82.367,
+      "end": 82.87,
+      "content": "nothing"
+     },
+     {
+      "begin": 83.051,
+      "end": 83.593,
+      "content": "Working"
+     },
+     {
+      "begin": 84.236,
+      "end": 84.517,
+      "content": "hard,"
+     },
+     {
+      "begin": 84.543,
+      "end": 84.543,
+      "content": "got"
+     },
+     {
+      "begin": 84.543,
+      "end": 84.543,
+      "content": "my"
+     }
+    ],
+    "align_score": 0.418
+   },
+   {
+    "begin": 84.543,
+    "end": 88.002,
+    "content": "blood pumping I'm disgust, all came from something, something's",
+    "confidence": 0.802,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 84.543,
+      "end": 84.743,
+      "content": "blood"
+     },
+     {
+      "begin": 84.844,
+      "end": 85.486,
+      "content": "pumping"
+     },
+     {
+      "begin": 85.587,
+      "end": 85.647,
+      "content": "I'm"
+     },
+     {
+      "begin": 85.768,
+      "end": 86.31,
+      "content": "disgust,"
+     },
+     {
+      "begin": 86.792,
+      "end": 86.932,
+      "content": "all"
+     },
+     {
+      "begin": 86.972,
+      "end": 87.093,
+      "content": "came"
+     },
+     {
+      "begin": 87.173,
+      "end": 87.253,
+      "content": "from"
+     },
+     {
+      "begin": 87.314,
+      "end": 88.002,
+      "content": "something,"
+     },
+     {
+      "begin": 88.002,
+      "end": 88.002,
+      "content": "something's"
+     }
+    ],
+    "align_score": 0.342
+   },
+   {
+    "begin": 88.002,
+    "end": 90.317,
+    "content": "on my mind, and turned me into a king",
+    "confidence": 0.728,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 88.002,
+      "end": 88.062,
+      "content": "on"
+     },
+     {
+      "begin": 88.404,
+      "end": 88.525,
+      "content": "my"
+     },
+     {
+      "begin": 88.586,
+      "end": 88.787,
+      "content": "mind,"
+     },
+     {
+      "begin": 89.008,
+      "end": 89.149,
+      "content": "and"
+     },
+     {
+      "begin": 89.189,
+      "end": 89.451,
+      "content": "turned"
+     },
+     {
+      "begin": 89.491,
+      "end": 89.552,
+      "content": "me"
+     },
+     {
+      "begin": 89.652,
+      "end": 89.854,
+      "content": "into"
+     },
+     {
+      "begin": 89.954,
+      "end": 89.974,
+      "content": "a"
+     },
+     {
+      "begin": 90.095,
+      "end": 90.317,
+      "content": "king"
+     }
+    ],
+    "align_score": 0.378
+   },
+   {
+    "begin": 91.427,
+    "end": 92.937,
+    "content": "Do you know you made a stardust?",
+    "confidence": 0.841,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 91.427,
+      "end": 91.487,
+      "content": "Do"
+     },
+     {
+      "begin": 91.568,
+      "end": 91.628,
+      "content": "you"
+     },
+     {
+      "begin": 91.688,
+      "end": 91.769,
+      "content": "know"
+     },
+     {
+      "begin": 91.809,
+      "end": 91.89,
+      "content": "you"
+     },
+     {
+      "begin": 91.97,
+      "end": 92.091,
+      "content": "made"
+     },
+     {
+      "begin": 92.172,
+      "end": 92.192,
+      "content": "a"
+     },
+     {
+      "begin": 92.252,
+      "end": 92.937,
+      "content": "stardust?"
+     }
+    ],
+    "align_score": 0.891
+   },
+   {
+    "begin": 93.826,
+    "end": 95.397,
+    "content": "Have you ever felt God's love?",
+    "confidence": 0.997,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 93.826,
+      "end": 93.947,
+      "content": "Have"
+     },
+     {
+      "begin": 93.988,
+      "end": 94.068,
+      "content": "you"
+     },
+     {
+      "begin": 94.149,
+      "end": 94.289,
+      "content": "ever"
+     },
+     {
+      "begin": 94.35,
+      "end": 94.632,
+      "content": "felt"
+     },
+     {
+      "begin": 94.732,
+      "end": 95.034,
+      "content": "God's"
+     },
+     {
+      "begin": 95.095,
+      "end": 95.397,
+      "content": "love?"
+     }
+    ],
+    "align_score": 0.651
+   },
+   {
+    "begin": 95.946,
+    "end": 97.462,
+    "content": "Can you tell the difference when it's all lust?",
+    "confidence": 0.979,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 95.946,
+      "end": 96.046,
+      "content": "Can"
+     },
+     {
+      "begin": 96.127,
+      "end": 96.187,
+      "content": "you"
+     },
+     {
+      "begin": 96.268,
+      "end": 96.408,
+      "content": "tell"
+     },
+     {
+      "begin": 96.449,
+      "end": 96.509,
+      "content": "the"
+     },
+     {
+      "begin": 96.569,
+      "end": 96.851,
+      "content": "difference"
+     },
+     {
+      "begin": 96.912,
+      "end": 97.012,
+      "content": "when"
+     },
+     {
+      "begin": 97.073,
+      "end": 97.173,
+      "content": "it's"
+     },
+     {
+      "begin": 97.294,
+      "end": 97.395,
+      "content": "all"
+     },
+     {
+      "begin": 97.462,
+      "end": 97.462,
+      "content": "lust?"
+     }
+    ],
+    "align_score": 0.844
+   },
+   {
+    "begin": 97.462,
+    "end": 99.5,
+    "content": "Let me mind my black -owned businesses and charters",
+    "confidence": 0.926,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 97.462,
+      "end": 97.663,
+      "content": "Let"
+     },
+     {
+      "begin": 97.804,
+      "end": 97.884,
+      "content": "me"
+     },
+     {
+      "begin": 97.964,
+      "end": 98.045,
+      "content": "mind"
+     },
+     {
+      "begin": 98.085,
+      "end": 98.166,
+      "content": "my"
+     },
+     {
+      "begin": 98.447,
+      "end": 98.628,
+      "content": "black"
+     },
+     {
+      "begin": 98.829,
+      "end": 98.97,
+      "content": "-owned"
+     },
+     {
+      "begin": 99.031,
+      "end": 99.453,
+      "content": "businesses"
+     },
+     {
+      "begin": 99.5,
+      "end": 99.5,
+      "content": "and"
+     },
+     {
+      "begin": 99.5,
+      "end": 99.5,
+      "content": "charters"
+     }
+    ],
+    "align_score": 0.533
+   },
+   {
+    "begin": 99.5,
+    "end": 102.657,
+    "content": "I just split the dividends we all are,",
+    "confidence": 0.825,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 99.5,
+      "end": 99.52,
+      "content": "I"
+     },
+     {
+      "begin": 99.641,
+      "end": 99.963,
+      "content": "just"
+     },
+     {
+      "begin": 101.109,
+      "end": 101.31,
+      "content": "split"
+     },
+     {
+      "begin": 101.37,
+      "end": 101.43,
+      "content": "the"
+     },
+     {
+      "begin": 101.531,
+      "end": 101.933,
+      "content": "dividends"
+     },
+     {
+      "begin": 101.993,
+      "end": 102.074,
+      "content": "we"
+     },
+     {
+      "begin": 102.335,
+      "end": 102.456,
+      "content": "all"
+     },
+     {
+      "begin": 102.596,
+      "end": 102.657,
+      "content": "are,"
+     }
+    ],
+    "align_score": 0.368
+   },
+   {
+    "begin": 103.363,
+    "end": 105.843,
+    "content": "all the fish we pitch in top dollar Ops",
+    "confidence": 0.817,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 103.363,
+      "end": 103.463,
+      "content": "all"
+     },
+     {
+      "begin": 103.504,
+      "end": 103.584,
+      "content": "the"
+     },
+     {
+      "begin": 103.624,
+      "end": 103.785,
+      "content": "fish"
+     },
+     {
+      "begin": 103.805,
+      "end": 103.866,
+      "content": "we"
+     },
+     {
+      "begin": 103.966,
+      "end": 104.147,
+      "content": "pitch"
+     },
+     {
+      "begin": 104.207,
+      "end": 104.248,
+      "content": "in"
+     },
+     {
+      "begin": 104.388,
+      "end": 104.509,
+      "content": "top"
+     },
+     {
+      "begin": 104.65,
+      "end": 105.072,
+      "content": "dollar"
+     },
+     {
+      "begin": 105.843,
+      "end": 105.843,
+      "content": "Ops"
+     }
+    ],
+    "align_score": 0.378
+   },
+   {
+    "begin": 105.843,
+    "end": 107.536,
+    "content": "in competition move harder,",
+    "confidence": 0.933,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 105.843,
+      "end": 106.085,
+      "content": "in"
+     },
+     {
+      "begin": 106.166,
+      "end": 106.77,
+      "content": "competition"
+     },
+     {
+      "begin": 106.871,
+      "end": 107.073,
+      "content": "move"
+     },
+     {
+      "begin": 107.133,
+      "end": 107.536,
+      "content": "harder,"
+     }
+    ],
+    "align_score": 0.415
+   },
+   {
+    "begin": 108.444,
+    "end": 110.137,
+    "content": "but the militia moves smarter",
+    "confidence": 0.845,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 108.444,
+      "end": 108.565,
+      "content": "but"
+     },
+     {
+      "begin": 108.606,
+      "end": 108.706,
+      "content": "the"
+     },
+     {
+      "begin": 108.767,
+      "end": 109.17,
+      "content": "militia"
+     },
+     {
+      "begin": 109.271,
+      "end": 109.512,
+      "content": "moves"
+     },
+     {
+      "begin": 109.573,
+      "end": 110.137,
+      "content": "smarter"
+     }
+    ],
+    "align_score": 0.642
+   },
+   {
+    "begin": 111.147,
+    "end": 112.557,
+    "content": "Do you really move Prada?",
+    "confidence": 0.941,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 111.147,
+      "end": 111.228,
+      "content": "Do"
+     },
+     {
+      "begin": 111.288,
+      "end": 111.369,
+      "content": "you"
+     },
+     {
+      "begin": 111.449,
+      "end": 111.671,
+      "content": "really"
+     },
+     {
+      "begin": 111.731,
+      "end": 112.013,
+      "content": "move"
+     },
+     {
+      "begin": 112.094,
+      "end": 112.557,
+      "content": "Prada?"
+     }
+    ],
+    "align_score": 0.395
+   },
+   {
+    "begin": 113.607,
+    "end": 115.077,
+    "content": "Cause we really move Prada",
+    "confidence": 0.96,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 113.607,
+      "end": 113.788,
+      "content": "Cause"
+     },
+     {
+      "begin": 113.808,
+      "end": 113.869,
+      "content": "we"
+     },
+     {
+      "begin": 113.949,
+      "end": 114.171,
+      "content": "really"
+     },
+     {
+      "begin": 114.231,
+      "end": 114.453,
+      "content": "move"
+     },
+     {
+      "begin": 114.553,
+      "end": 115.077,
+      "content": "Prada"
+     }
+    ],
+    "align_score": 0.856
+   },
+   {
+    "begin": 116.288,
+    "end": 117.436,
+    "content": "We got our own starter",
+    "confidence": 0.805,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 116.288,
+      "end": 116.348,
+      "content": "We"
+     },
+     {
+      "begin": 116.409,
+      "end": 116.57,
+      "content": "got"
+     },
+     {
+      "begin": 116.59,
+      "end": 116.651,
+      "content": "our"
+     },
+     {
+      "begin": 116.731,
+      "end": 116.832,
+      "content": "own"
+     },
+     {
+      "begin": 116.973,
+      "end": 117.436,
+      "content": "starter"
+     }
+    ],
+    "align_score": 0.629
+   },
+   {
+    "begin": 118.706,
+    "end": 120.743,
+    "content": "We got our own star silk With the blacked",
+    "confidence": 0.799,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 118.706,
+      "end": 118.786,
+      "content": "We"
+     },
+     {
+      "begin": 118.887,
+      "end": 119.027,
+      "content": "got"
+     },
+     {
+      "begin": 119.068,
+      "end": 119.128,
+      "content": "our"
+     },
+     {
+      "begin": 119.188,
+      "end": 119.369,
+      "content": "own"
+     },
+     {
+      "begin": 119.409,
+      "end": 119.671,
+      "content": "star"
+     },
+     {
+      "begin": 119.791,
+      "end": 119.993,
+      "content": "silk"
+     },
+     {
+      "begin": 120.093,
+      "end": 120.194,
+      "content": "With"
+     },
+     {
+      "begin": 120.254,
+      "end": 120.314,
+      "content": "the"
+     },
+     {
+      "begin": 120.415,
+      "end": 120.743,
+      "content": "blacked"
+     }
+    ],
+    "align_score": 0.602
+   },
+   {
+    "begin": 120.743,
+    "end": 122.56,
+    "content": "out koofy Blacked out toothy Best plated from the",
+    "confidence": 0.706,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 120.743,
+      "end": 120.844,
+      "content": "out"
+     },
+     {
+      "begin": 120.904,
+      "end": 121.226,
+      "content": "koofy"
+     },
+     {
+      "begin": 121.327,
+      "end": 121.588,
+      "content": "Blacked"
+     },
+     {
+      "begin": 121.669,
+      "end": 121.769,
+      "content": "out"
+     },
+     {
+      "begin": 121.83,
+      "end": 122.171,
+      "content": "toothy"
+     },
+     {
+      "begin": 122.312,
+      "end": 122.493,
+      "content": "Best"
+     },
+     {
+      "begin": 122.56,
+      "end": 122.56,
+      "content": "plated"
+     },
+     {
+      "begin": 122.56,
+      "end": 122.56,
+      "content": "from"
+     },
+     {
+      "begin": 122.56,
+      "end": 122.56,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.664
+   },
+   {
+    "begin": 122.56,
+    "end": 125.083,
+    "content": "back Most cats won't shoot me to my face",
+    "confidence": 0.973,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 122.56,
+      "end": 122.963,
+      "content": "back"
+     },
+     {
+      "begin": 123.567,
+      "end": 123.748,
+      "content": "Most"
+     },
+     {
+      "begin": 123.808,
+      "end": 124.009,
+      "content": "cats"
+     },
+     {
+      "begin": 124.07,
+      "end": 124.251,
+      "content": "won't"
+     },
+     {
+      "begin": 124.291,
+      "end": 124.472,
+      "content": "shoot"
+     },
+     {
+      "begin": 124.553,
+      "end": 124.613,
+      "content": "me"
+     },
+     {
+      "begin": 124.693,
+      "end": 124.774,
+      "content": "to"
+     },
+     {
+      "begin": 124.834,
+      "end": 124.915,
+      "content": "my"
+     },
+     {
+      "begin": 125.035,
+      "end": 125.083,
+      "content": "face"
+     }
+    ],
+    "align_score": 0.539
+   },
+   {
+    "begin": 125.083,
+    "end": 127.076,
+    "content": "And I pray that a snake Not move me",
+    "confidence": 0.918,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 125.083,
+      "end": 125.506,
+      "content": "And"
+     },
+     {
+      "begin": 125.566,
+      "end": 125.586,
+      "content": "I"
+     },
+     {
+      "begin": 125.687,
+      "end": 125.848,
+      "content": "pray"
+     },
+     {
+      "begin": 126.029,
+      "end": 126.13,
+      "content": "that"
+     },
+     {
+      "begin": 126.19,
+      "end": 126.211,
+      "content": "a"
+     },
+     {
+      "begin": 126.291,
+      "end": 126.512,
+      "content": "snake"
+     },
+     {
+      "begin": 126.593,
+      "end": 126.694,
+      "content": "Not"
+     },
+     {
+      "begin": 126.794,
+      "end": 126.955,
+      "content": "move"
+     },
+     {
+      "begin": 127.016,
+      "end": 127.076,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.691
+   },
+   {
+    "begin": 127.164,
+    "end": 129.181,
+    "content": "from my face Yahweh, kumayi Why choose me for",
+    "confidence": 0.816,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 127.164,
+      "end": 127.284,
+      "content": "from"
+     },
+     {
+      "begin": 127.344,
+      "end": 127.405,
+      "content": "my"
+     },
+     {
+      "begin": 127.525,
+      "end": 127.706,
+      "content": "face"
+     },
+     {
+      "begin": 127.847,
+      "end": 128.289,
+      "content": "Yahweh,"
+     },
+     {
+      "begin": 128.39,
+      "end": 128.832,
+      "content": "kumayi"
+     },
+     {
+      "begin": 128.933,
+      "end": 129.053,
+      "content": "Why"
+     },
+     {
+      "begin": 129.174,
+      "end": 129.181,
+      "content": "choose"
+     },
+     {
+      "begin": 129.181,
+      "end": 129.181,
+      "content": "me"
+     },
+     {
+      "begin": 129.181,
+      "end": 129.181,
+      "content": "for"
+     }
+    ],
+    "align_score": 0.484
+   },
+   {
+    "begin": 129.181,
+    "end": 130.343,
+    "content": "this fate?",
+    "confidence": 0.633,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 129.181,
+      "end": 129.646,
+      "content": "this"
+     },
+     {
+      "begin": 129.95,
+      "end": 130.343,
+      "content": "fate?"
+     }
+    ],
+    "align_score": 0.653
+   },
+   {
+    "begin": 130.343,
+    "end": 132.803,
+    "content": "Every star that I have Tells a story Don't",
+    "confidence": 0.972,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 130.343,
+      "end": 130.504,
+      "content": "Every"
+     },
+     {
+      "begin": 130.585,
+      "end": 130.786,
+      "content": "star"
+     },
+     {
+      "begin": 130.946,
+      "end": 131.067,
+      "content": "that"
+     },
+     {
+      "begin": 131.168,
+      "end": 131.188,
+      "content": "I"
+     },
+     {
+      "begin": 131.288,
+      "end": 131.791,
+      "content": "have"
+     },
+     {
+      "begin": 131.892,
+      "end": 132.555,
+      "content": "Tells"
+     },
+     {
+      "begin": 132.656,
+      "end": 132.676,
+      "content": "a"
+     },
+     {
+      "begin": 132.803,
+      "end": 132.803,
+      "content": "story"
+     },
+     {
+      "begin": 132.803,
+      "end": 132.803,
+      "content": "Don't"
+     }
+    ],
+    "align_score": 0.401
+   },
+   {
+    "begin": 132.803,
+    "end": 135.417,
+    "content": "show em off Tell em don't worry Don't show",
+    "confidence": 0.822,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 132.803,
+      "end": 132.984,
+      "content": "show"
+     },
+     {
+      "begin": 133.024,
+      "end": 133.145,
+      "content": "em"
+     },
+     {
+      "begin": 133.225,
+      "end": 133.346,
+      "content": "off"
+     },
+     {
+      "begin": 133.708,
+      "end": 133.889,
+      "content": "Tell"
+     },
+     {
+      "begin": 133.949,
+      "end": 133.989,
+      "content": "em"
+     },
+     {
+      "begin": 134.05,
+      "end": 134.271,
+      "content": "don't"
+     },
+     {
+      "begin": 134.351,
+      "end": 134.753,
+      "content": "worry"
+     },
+     {
+      "begin": 134.934,
+      "end": 135.216,
+      "content": "Don't"
+     },
+     {
+      "begin": 135.256,
+      "end": 135.417,
+      "content": "show"
+     }
+    ],
+    "align_score": 0.535
+   },
+   {
+    "begin": 135.564,
+    "end": 138.042,
+    "content": "love Let the past be perfect Don't rush Take",
+    "confidence": 0.836,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 135.564,
+      "end": 135.785,
+      "content": "love"
+     },
+     {
+      "begin": 135.865,
+      "end": 135.986,
+      "content": "Let"
+     },
+     {
+      "begin": 136.026,
+      "end": 136.086,
+      "content": "the"
+     },
+     {
+      "begin": 136.166,
+      "end": 136.428,
+      "content": "past"
+     },
+     {
+      "begin": 136.508,
+      "end": 136.609,
+      "content": "be"
+     },
+     {
+      "begin": 136.789,
+      "end": 137.633,
+      "content": "perfect"
+     },
+     {
+      "begin": 137.754,
+      "end": 137.995,
+      "content": "Don't"
+     },
+     {
+      "begin": 138.042,
+      "end": 138.042,
+      "content": "rush"
+     },
+     {
+      "begin": 138.042,
+      "end": 138.042,
+      "content": "Take"
+     }
+    ],
+    "align_score": 0.367
+   },
+   {
+    "begin": 138.042,
+    "end": 140.038,
+    "content": "your time Don't hurry",
+    "confidence": 0.966,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 138.042,
+      "end": 138.163,
+      "content": "your"
+     },
+     {
+      "begin": 138.284,
+      "end": 138.546,
+      "content": "time"
+     },
+     {
+      "begin": 138.626,
+      "end": 138.989,
+      "content": "Don't"
+     },
+     {
+      "begin": 139.312,
+      "end": 140.038,
+      "content": "hurry"
+     }
+    ],
+    "align_score": 0.308
+   },
+   {
+    "begin": 141.125,
+    "end": 143.922,
+    "content": "We done came from nothing Working hard Got my",
+    "confidence": 0.909,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 141.125,
+      "end": 141.185,
+      "content": "We"
+     },
+     {
+      "begin": 141.245,
+      "end": 141.366,
+      "content": "done"
+     },
+     {
+      "begin": 141.406,
+      "end": 141.527,
+      "content": "came"
+     },
+     {
+      "begin": 141.567,
+      "end": 141.667,
+      "content": "from"
+     },
+     {
+      "begin": 141.748,
+      "end": 142.27,
+      "content": "nothing"
+     },
+     {
+      "begin": 142.431,
+      "end": 142.953,
+      "content": "Working"
+     },
+     {
+      "begin": 142.993,
+      "end": 143.154,
+      "content": "hard"
+     },
+     {
+      "begin": 143.616,
+      "end": 143.737,
+      "content": "Got"
+     },
+     {
+      "begin": 143.922,
+      "end": 143.922,
+      "content": "my"
+     }
+    ],
+    "align_score": 0.405
+   },
+   {
+    "begin": 143.922,
+    "end": 148.566,
+    "content": "blood pumping These scars, all came from something, they",
+    "confidence": 0.696,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 143.922,
+      "end": 144.143,
+      "content": "blood"
+     },
+     {
+      "begin": 144.223,
+      "end": 144.846,
+      "content": "pumping"
+     },
+     {
+      "begin": 145.147,
+      "end": 145.448,
+      "content": "These"
+     },
+     {
+      "begin": 145.468,
+      "end": 145.708,
+      "content": "scars,"
+     },
+     {
+      "begin": 146.17,
+      "end": 146.311,
+      "content": "all"
+     },
+     {
+      "begin": 146.351,
+      "end": 146.893,
+      "content": "came"
+     },
+     {
+      "begin": 147.013,
+      "end": 147.434,
+      "content": "from"
+     },
+     {
+      "begin": 147.615,
+      "end": 148.566,
+      "content": "something,"
+     },
+     {
+      "begin": 148.566,
+      "end": 148.566,
+      "content": "they"
+     }
+    ],
+    "align_score": 0.416
+   },
+   {
+    "begin": 148.566,
+    "end": 150.118,
+    "content": "turned me into a king",
+    "confidence": 0.955,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 148.566,
+      "end": 148.828,
+      "content": "turned"
+     },
+     {
+      "begin": 148.848,
+      "end": 148.928,
+      "content": "me"
+     },
+     {
+      "begin": 149.029,
+      "end": 149.231,
+      "content": "into"
+     },
+     {
+      "begin": 149.352,
+      "end": 149.372,
+      "content": "a"
+     },
+     {
+      "begin": 149.473,
+      "end": 150.118,
+      "content": "king"
+     }
+    ],
+    "align_score": 0.528
+   },
+   {
+    "begin": 151.503,
+    "end": 155.441,
+    "content": "Into a king, okay, good Oh, I got stories,",
+    "confidence": 0.696,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 151.503,
+      "end": 151.744,
+      "content": "Into"
+     },
+     {
+      "begin": 151.864,
+      "end": 151.884,
+      "content": "a"
+     },
+     {
+      "begin": 151.985,
+      "end": 152.286,
+      "content": "king,"
+     },
+     {
+      "begin": 152.487,
+      "end": 152.808,
+      "content": "okay,"
+     },
+     {
+      "begin": 153.189,
+      "end": 153.41,
+      "content": "good"
+     },
+     {
+      "begin": 153.932,
+      "end": 154.112,
+      "content": "Oh,"
+     },
+     {
+      "begin": 154.976,
+      "end": 154.996,
+      "content": "I"
+     },
+     {
+      "begin": 155.096,
+      "end": 155.277,
+      "content": "got"
+     },
+     {
+      "begin": 155.377,
+      "end": 155.441,
+      "content": "stories,"
+     }
+    ],
+    "align_score": 0.316
+   },
+   {
+    "begin": 155.441,
+    "end": 157.524,
+    "content": "I don't really wanna tell them I got scar",
+    "confidence": 0.796,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 155.441,
+      "end": 155.461,
+      "content": "I"
+     },
+     {
+      "begin": 155.602,
+      "end": 155.965,
+      "content": "don't"
+     },
+     {
+      "begin": 156.066,
+      "end": 156.287,
+      "content": "really"
+     },
+     {
+      "begin": 156.328,
+      "end": 156.589,
+      "content": "wanna"
+     },
+     {
+      "begin": 156.63,
+      "end": 156.771,
+      "content": "tell"
+     },
+     {
+      "begin": 156.791,
+      "end": 156.932,
+      "content": "them"
+     },
+     {
+      "begin": 157.395,
+      "end": 157.415,
+      "content": "I"
+     },
+     {
+      "begin": 157.524,
+      "end": 157.524,
+      "content": "got"
+     },
+     {
+      "begin": 157.524,
+      "end": 157.524,
+      "content": "scar"
+     }
+    ],
+    "align_score": 0.238
+   },
+   {
+    "begin": 157.524,
+    "end": 159.102,
+    "content": "upon scar, got a slice to my melon I",
+    "confidence": 0.866,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 157.524,
+      "end": 157.746,
+      "content": "upon"
+     },
+     {
+      "begin": 157.826,
+      "end": 158.047,
+      "content": "scar,"
+     },
+     {
+      "begin": 158.088,
+      "end": 158.168,
+      "content": "got"
+     },
+     {
+      "begin": 158.289,
+      "end": 158.309,
+      "content": "a"
+     },
+     {
+      "begin": 158.51,
+      "end": 158.752,
+      "content": "slice"
+     },
+     {
+      "begin": 158.812,
+      "end": 158.893,
+      "content": "to"
+     },
+     {
+      "begin": 158.973,
+      "end": 159.034,
+      "content": "my"
+     },
+     {
+      "begin": 159.102,
+      "end": 159.102,
+      "content": "melon"
+     },
+     {
+      "begin": 159.102,
+      "end": 159.102,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.447
+   },
+   {
+    "begin": 159.102,
+    "end": 160.981,
+    "content": "got bar upon bar, like I'm sittin' in a",
+    "confidence": 0.85,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 159.102,
+      "end": 159.242,
+      "content": "got"
+     },
+     {
+      "begin": 159.725,
+      "end": 159.866,
+      "content": "bar"
+     },
+     {
+      "begin": 159.947,
+      "end": 160.188,
+      "content": "upon"
+     },
+     {
+      "begin": 160.329,
+      "end": 160.51,
+      "content": "bar,"
+     },
+     {
+      "begin": 160.631,
+      "end": 160.752,
+      "content": "like"
+     },
+     {
+      "begin": 160.772,
+      "end": 160.832,
+      "content": "I'm"
+     },
+     {
+      "begin": 160.973,
+      "end": 160.981,
+      "content": "sittin'"
+     },
+     {
+      "begin": 160.981,
+      "end": 160.981,
+      "content": "in"
+     },
+     {
+      "begin": 160.981,
+      "end": 160.981,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.389
+   },
+   {
+    "begin": 160.981,
+    "end": 163.764,
+    "content": "cellin' Big charge, my force to be a star,",
+    "confidence": 0.906,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 160.981,
+      "end": 161.343,
+      "content": "cellin'"
+     },
+     {
+      "begin": 161.624,
+      "end": 161.866,
+      "content": "Big"
+     },
+     {
+      "begin": 162.208,
+      "end": 162.49,
+      "content": "charge,"
+     },
+     {
+      "begin": 162.55,
+      "end": 162.63,
+      "content": "my"
+     },
+     {
+      "begin": 162.812,
+      "end": 163.133,
+      "content": "force"
+     },
+     {
+      "begin": 163.476,
+      "end": 163.637,
+      "content": "to"
+     },
+     {
+      "begin": 163.757,
+      "end": 163.764,
+      "content": "be"
+     },
+     {
+      "begin": 163.764,
+      "end": 163.764,
+      "content": "a"
+     },
+     {
+      "begin": 163.764,
+      "end": 163.764,
+      "content": "star,"
+     }
+    ],
+    "align_score": 0.396
+   },
+   {
+    "begin": 163.764,
+    "end": 165.262,
+    "content": "but I fell in Men it's ours, all ours,",
+    "confidence": 0.844,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 163.764,
+      "end": 163.825,
+      "content": "but"
+     },
+     {
+      "begin": 163.885,
+      "end": 163.905,
+      "content": "I"
+     },
+     {
+      "begin": 164.046,
+      "end": 164.227,
+      "content": "fell"
+     },
+     {
+      "begin": 164.268,
+      "end": 164.308,
+      "content": "in"
+     },
+     {
+      "begin": 164.368,
+      "end": 164.469,
+      "content": "Men"
+     },
+     {
+      "begin": 164.529,
+      "end": 164.61,
+      "content": "it's"
+     },
+     {
+      "begin": 164.751,
+      "end": 164.892,
+      "content": "ours,"
+     },
+     {
+      "begin": 165.254,
+      "end": 165.262,
+      "content": "all"
+     },
+     {
+      "begin": 165.262,
+      "end": 165.262,
+      "content": "ours,"
+     }
+    ],
+    "align_score": 0.353
+   },
+   {
+    "begin": 165.262,
+    "end": 167.144,
+    "content": "when I get it, I'ma spread it Men it's",
+    "confidence": 0.988,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 165.262,
+      "end": 165.524,
+      "content": "when"
+     },
+     {
+      "begin": 165.786,
+      "end": 165.806,
+      "content": "I"
+     },
+     {
+      "begin": 165.967,
+      "end": 166.088,
+      "content": "get"
+     },
+     {
+      "begin": 166.149,
+      "end": 166.189,
+      "content": "it,"
+     },
+     {
+      "begin": 166.249,
+      "end": 166.39,
+      "content": "I'ma"
+     },
+     {
+      "begin": 166.491,
+      "end": 166.733,
+      "content": "spread"
+     },
+     {
+      "begin": 166.773,
+      "end": 166.813,
+      "content": "it"
+     },
+     {
+      "begin": 166.854,
+      "end": 166.934,
+      "content": "Men"
+     },
+     {
+      "begin": 167.144,
+      "end": 167.144,
+      "content": "it's"
+     }
+    ],
+    "align_score": 0.195
+   },
+   {
+    "begin": 167.144,
+    "end": 168.74,
+    "content": "love, all of them, my scars got a message",
+    "confidence": 0.902,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 167.144,
+      "end": 167.365,
+      "content": "love,"
+     },
+     {
+      "begin": 167.707,
+      "end": 167.828,
+      "content": "all"
+     },
+     {
+      "begin": 167.948,
+      "end": 167.989,
+      "content": "of"
+     },
+     {
+      "begin": 168.069,
+      "end": 168.17,
+      "content": "them,"
+     },
+     {
+      "begin": 168.21,
+      "end": 168.311,
+      "content": "my"
+     },
+     {
+      "begin": 168.371,
+      "end": 168.673,
+      "content": "scars"
+     },
+     {
+      "begin": 168.713,
+      "end": 168.74,
+      "content": "got"
+     },
+     {
+      "begin": 168.74,
+      "end": 168.74,
+      "content": "a"
+     },
+     {
+      "begin": 168.74,
+      "end": 168.74,
+      "content": "message"
+     }
+    ],
+    "align_score": 0.507
+   },
+   {
+    "begin": 168.74,
+    "end": 172.623,
+    "content": "Yeah, and every star got a lesson I'ma keep",
+    "confidence": 0.895,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 168.74,
+      "end": 169.865,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 170.408,
+      "end": 170.488,
+      "content": "and"
+     },
+     {
+      "begin": 170.568,
+      "end": 170.749,
+      "content": "every"
+     },
+     {
+      "begin": 170.83,
+      "end": 171.091,
+      "content": "star"
+     },
+     {
+      "begin": 171.171,
+      "end": 171.292,
+      "content": "got"
+     },
+     {
+      "begin": 171.372,
+      "end": 171.392,
+      "content": "a"
+     },
+     {
+      "begin": 171.473,
+      "end": 171.854,
+      "content": "lesson"
+     },
+     {
+      "begin": 171.995,
+      "end": 172.316,
+      "content": "I'ma"
+     },
+     {
+      "begin": 172.417,
+      "end": 172.623,
+      "content": "keep"
+     }
+    ],
+    "align_score": 0.399
+   },
+   {
+    "begin": 172.623,
+    "end": 175.717,
+    "content": "steppin', ain't no missin' my blessings Yeah, all my",
+    "confidence": 0.846,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 172.623,
+      "end": 173.105,
+      "content": "steppin',"
+     },
+     {
+      "begin": 173.146,
+      "end": 173.266,
+      "content": "ain't"
+     },
+     {
+      "begin": 173.286,
+      "end": 173.347,
+      "content": "no"
+     },
+     {
+      "begin": 173.467,
+      "end": 173.748,
+      "content": "missin'"
+     },
+     {
+      "begin": 173.768,
+      "end": 173.849,
+      "content": "my"
+     },
+     {
+      "begin": 173.929,
+      "end": 174.431,
+      "content": "blessings"
+     },
+     {
+      "begin": 174.853,
+      "end": 175.054,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 175.496,
+      "end": 175.597,
+      "content": "all"
+     },
+     {
+      "begin": 175.637,
+      "end": 175.717,
+      "content": "my"
+     }
+    ],
+    "align_score": 0.299
+   },
+   {
+    "begin": 175.824,
+    "end": 178.683,
+    "content": "soul I'm confessin', I'ma leave in precious, need another",
+    "confidence": 0.779,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 175.824,
+      "end": 176.005,
+      "content": "soul"
+     },
+     {
+      "begin": 176.085,
+      "end": 176.165,
+      "content": "I'm"
+     },
+     {
+      "begin": 176.266,
+      "end": 176.809,
+      "content": "confessin',"
+     },
+     {
+      "begin": 177.05,
+      "end": 177.21,
+      "content": "I'ma"
+     },
+     {
+      "begin": 177.291,
+      "end": 177.432,
+      "content": "leave"
+     },
+     {
+      "begin": 177.492,
+      "end": 177.532,
+      "content": "in"
+     },
+     {
+      "begin": 177.613,
+      "end": 178.075,
+      "content": "precious,"
+     },
+     {
+      "begin": 178.115,
+      "end": 178.236,
+      "content": "need"
+     },
+     {
+      "begin": 178.296,
+      "end": 178.683,
+      "content": "another"
+     }
+    ],
+    "align_score": 0.643
+   },
+   {
+    "begin": 178.683,
+    "end": 182.182,
+    "content": "direction Yeah, only up is expected, been down so",
+    "confidence": 0.913,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 178.683,
+      "end": 179.265,
+      "content": "direction"
+     },
+     {
+      "begin": 179.787,
+      "end": 179.988,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 180.47,
+      "end": 180.671,
+      "content": "only"
+     },
+     {
+      "begin": 180.851,
+      "end": 180.912,
+      "content": "up"
+     },
+     {
+      "begin": 181.052,
+      "end": 181.153,
+      "content": "is"
+     },
+     {
+      "begin": 181.213,
+      "end": 181.795,
+      "content": "expected,"
+     },
+     {
+      "begin": 181.815,
+      "end": 181.936,
+      "content": "been"
+     },
+     {
+      "begin": 182.016,
+      "end": 182.182,
+      "content": "down"
+     },
+     {
+      "begin": 182.182,
+      "end": 182.182,
+      "content": "so"
+     }
+    ],
+    "align_score": 0.643
+   },
+   {
+    "begin": 182.182,
+    "end": 184.76,
+    "content": "long I'm bringin' the resurrection Resurrection.",
+    "confidence": 0.891,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 182.182,
+      "end": 182.524,
+      "content": "long"
+     },
+     {
+      "begin": 182.686,
+      "end": 183.008,
+      "content": "I'm"
+     },
+     {
+      "begin": 183.068,
+      "end": 183.33,
+      "content": "bringin'"
+     },
+     {
+      "begin": 183.39,
+      "end": 183.451,
+      "content": "the"
+     },
+     {
+      "begin": 183.531,
+      "end": 184.297,
+      "content": "resurrection"
+     },
+     {
+      "begin": 184.418,
+      "end": 184.76,
+      "content": "Resurrection."
+     }
+    ],
+    "align_score": 0.324
+   },
+   {
+    "begin": 210.06,
+    "end": 212.86,
+    "content": "Thank you.",
+    "confidence": 0.532,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 210.06,
+      "end": 211.46,
+      "content": "Thank"
+     },
+     {
+      "begin": 211.46,
+      "end": 212.86,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.017
+   }
+  ]
+ }
+}

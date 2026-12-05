@@ -1,0 +1,1762 @@
+{
+ "duration_seconds": 134,
+ "language": "en",
+ "songTitle": "Fire",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:06:35.777Z",
+  "confidence": 0.922,
+  "mismatched_lines": 0,
+  "sheet_lines": 0,
+  "heard_words": 272,
+  "ctc_aligned_lines": 36,
+  "timing": {
+   "align_seconds": 12.9,
+   "separate_seconds": 68.3,
+   "asr_seconds": 60.7,
+   "map_seconds": 0
+  }
+ },
+ "plain": "I just wanna make you better\nIn every single way Like every single day I\nlove you, Benji Love you, too\nI love you too Girl,\nyou fire, fire Yeah,\nYou so, so true\nYeah, yeah, yeah, yeah Fire,\nfire\nFire, fire Fire, fire\nGive me what you got, girl What you got,\ngirl Cause I know you a hot girl You\na hot girl You're on fire\nYou're on fire\nGive me what you got, girl What you got,\ngirl Cause I know you a hot girl, you\na hot girl You're on fire, you're on fire\nA hundred degrees, baby, got that heat, baby Classy\nin the streets, freaky in the sheets, baby You\ngot what I need, you got what I need,\nbaby See, I might even give you the keys,\nbaby Let me be a king, I'll make you\na queen, baby Take you overseas, got a lot\nto see, baby You already seen the way she\ncould be We both got a temper, so I\nneed you to be my piece, baby Cause you\na hot mama, you a hot mama, oh You\nget your Michelle, I get my Barack on them,\noh Can't reach my cell like I'm in Guantanamo\nTryna make a sale, I'm flippin' a hot dollar\nI don't even mean to preach, baby\nI'ma let it breathe, baby Give me a shot,\njust give me a shot, mama, oh Take you\nfrom the block straight up to the top, mama,\noh I just wanna make you better\nIn every single way Like every single day Cause\nyou fire, fire Fire,\nfire Fire, fire",
+ "timed": {
+  "line": [
+   {
+    "begin": 0.483,
+    "end": 3.279,
+    "content": "I just wanna make you better",
+    "confidence": 0.939,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 0.483,
+      "end": 0.503,
+      "content": "I"
+     },
+     {
+      "begin": 0.624,
+      "end": 0.885,
+      "content": "just"
+     },
+     {
+      "begin": 0.946,
+      "end": 1.469,
+      "content": "wanna"
+     },
+     {
+      "begin": 1.65,
+      "end": 1.951,
+      "content": "make"
+     },
+     {
+      "begin": 2.032,
+      "end": 2.193,
+      "content": "you"
+     },
+     {
+      "begin": 2.374,
+      "end": 3.279,
+      "content": "better"
+     }
+    ],
+    "align_score": 0.421
+   },
+   {
+    "begin": 4.824,
+    "end": 10.038,
+    "content": "In every single way Like every single day I",
+    "confidence": 0.876,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 4.824,
+      "end": 4.864,
+      "content": "In"
+     },
+     {
+      "begin": 5.205,
+      "end": 5.405,
+      "content": "every"
+     },
+     {
+      "begin": 5.466,
+      "end": 5.786,
+      "content": "single"
+     },
+     {
+      "begin": 5.847,
+      "end": 6.468,
+      "content": "way"
+     },
+     {
+      "begin": 7.551,
+      "end": 7.732,
+      "content": "Like"
+     },
+     {
+      "begin": 8.012,
+      "end": 8.193,
+      "content": "every"
+     },
+     {
+      "begin": 8.233,
+      "end": 8.534,
+      "content": "single"
+     },
+     {
+      "begin": 9.616,
+      "end": 9.877,
+      "content": "day"
+     },
+     {
+      "begin": 10.017,
+      "end": 10.038,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.838
+   },
+   {
+    "begin": 11.468,
+    "end": 13.597,
+    "content": "love you, Benji Love you, too",
+    "confidence": 0.931,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 11.468,
+      "end": 11.628,
+      "content": "love"
+     },
+     {
+      "begin": 11.648,
+      "end": 11.709,
+      "content": "you,"
+     },
+     {
+      "begin": 11.749,
+      "end": 12.151,
+      "content": "Benji"
+     },
+     {
+      "begin": 13.135,
+      "end": 13.296,
+      "content": "Love"
+     },
+     {
+      "begin": 13.316,
+      "end": 13.376,
+      "content": "you,"
+     },
+     {
+      "begin": 13.456,
+      "end": 13.597,
+      "content": "too"
+     }
+    ],
+    "align_score": 0.505
+   },
+   {
+    "begin": 20.78,
+    "end": 23.3,
+    "content": "I love you too Girl,",
+    "confidence": 0.66,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 20.78,
+      "end": 21.54,
+      "content": "I"
+     },
+     {
+      "begin": 21.54,
+      "end": 22.3,
+      "content": "love"
+     },
+     {
+      "begin": 22.3,
+      "end": 22.32,
+      "content": "you"
+     },
+     {
+      "begin": 22.32,
+      "end": 22.34,
+      "content": "too"
+     },
+     {
+      "begin": 22.34,
+      "end": 23.3,
+      "content": "Girl,"
+     }
+    ],
+    "align_score": 0.042
+   },
+   {
+    "begin": 24.385,
+    "end": 25.718,
+    "content": "you fire, fire Yeah,",
+    "confidence": 0.7,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 24.385,
+      "end": 24.466,
+      "content": "you"
+     },
+     {
+      "begin": 24.628,
+      "end": 24.931,
+      "content": "fire,"
+     },
+     {
+      "begin": 25.314,
+      "end": 25.597,
+      "content": "fire"
+     },
+     {
+      "begin": 25.617,
+      "end": 25.718,
+      "content": "Yeah,"
+     }
+    ],
+    "align_score": 0.418
+   },
+   {
+    "begin": 26.066,
+    "end": 28.418,
+    "content": "You so, so true",
+    "confidence": 0.906,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 26.066,
+      "end": 26.186,
+      "content": "You"
+     },
+     {
+      "begin": 26.367,
+      "end": 26.588,
+      "content": "so,"
+     },
+     {
+      "begin": 27.574,
+      "end": 27.714,
+      "content": "so"
+     },
+     {
+      "begin": 27.915,
+      "end": 28.418,
+      "content": "true"
+     }
+    ],
+    "align_score": 0.774
+   },
+   {
+    "begin": 30.583,
+    "end": 34.78,
+    "content": "Yeah, yeah, yeah, yeah Fire,",
+    "confidence": 0.715,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 30.583,
+      "end": 31.025,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 31.386,
+      "end": 31.587,
+      "content": "yeah,"
+     },
+     {
+      "begin": 31.868,
+      "end": 32.37,
+      "content": "yeah,"
+     },
+     {
+      "begin": 32.531,
+      "end": 33.515,
+      "content": "yeah"
+     },
+     {
+      "begin": 34.017,
+      "end": 34.78,
+      "content": "Fire,"
+     }
+    ],
+    "align_score": 0.303
+   },
+   {
+    "begin": 34.886,
+    "end": 35.554,
+    "content": "fire",
+    "confidence": 0.981,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 34.886,
+      "end": 35.554,
+      "content": "fire"
+     }
+    ],
+    "align_score": 0.412
+   },
+   {
+    "begin": 37.04,
+    "end": 41.5,
+    "content": "Fire, fire Fire, fire",
+    "confidence": 0.816,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 37.04,
+      "end": 37.422,
+      "content": "Fire,"
+     },
+     {
+      "begin": 37.683,
+      "end": 39.129,
+      "content": "fire"
+     },
+     {
+      "begin": 39.612,
+      "end": 40.275,
+      "content": "Fire,"
+     },
+     {
+      "begin": 40.495,
+      "end": 41.5,
+      "content": "fire"
+     }
+    ],
+    "align_score": 0.177
+   },
+   {
+    "begin": 44.226,
+    "end": 46.284,
+    "content": "Give me what you got, girl What you got,",
+    "confidence": 0.928,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 44.226,
+      "end": 44.367,
+      "content": "Give"
+     },
+     {
+      "begin": 44.407,
+      "end": 44.467,
+      "content": "me"
+     },
+     {
+      "begin": 44.548,
+      "end": 44.668,
+      "content": "what"
+     },
+     {
+      "begin": 44.729,
+      "end": 44.829,
+      "content": "you"
+     },
+     {
+      "begin": 44.91,
+      "end": 45.151,
+      "content": "got,"
+     },
+     {
+      "begin": 45.272,
+      "end": 45.493,
+      "content": "girl"
+     },
+     {
+      "begin": 45.574,
+      "end": 45.694,
+      "content": "What"
+     },
+     {
+      "begin": 45.775,
+      "end": 45.855,
+      "content": "you"
+     },
+     {
+      "begin": 46.284,
+      "end": 46.284,
+      "content": "got,"
+     }
+    ],
+    "align_score": 0.789
+   },
+   {
+    "begin": 46.284,
+    "end": 48.537,
+    "content": "girl Cause I know you a hot girl You",
+    "confidence": 0.931,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 46.284,
+      "end": 46.525,
+      "content": "girl"
+     },
+     {
+      "begin": 46.766,
+      "end": 46.947,
+      "content": "Cause"
+     },
+     {
+      "begin": 47.028,
+      "end": 47.048,
+      "content": "I"
+     },
+     {
+      "begin": 47.129,
+      "end": 47.229,
+      "content": "know"
+     },
+     {
+      "begin": 47.33,
+      "end": 47.41,
+      "content": "you"
+     },
+     {
+      "begin": 47.571,
+      "end": 47.591,
+      "content": "a"
+     },
+     {
+      "begin": 47.732,
+      "end": 47.994,
+      "content": "hot"
+     },
+     {
+      "begin": 48.074,
+      "end": 48.295,
+      "content": "girl"
+     },
+     {
+      "begin": 48.416,
+      "end": 48.537,
+      "content": "You"
+     }
+    ],
+    "align_score": 0.881
+   },
+   {
+    "begin": 48.644,
+    "end": 51.239,
+    "content": "a hot girl You're on fire",
+    "confidence": 0.993,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 48.644,
+      "end": 48.664,
+      "content": "a"
+     },
+     {
+      "begin": 48.785,
+      "end": 48.986,
+      "content": "hot"
+     },
+     {
+      "begin": 49.107,
+      "end": 49.529,
+      "content": "girl"
+     },
+     {
+      "begin": 49.65,
+      "end": 50.676,
+      "content": "You're"
+     },
+     {
+      "begin": 50.937,
+      "end": 51.058,
+      "content": "on"
+     },
+     {
+      "begin": 51.158,
+      "end": 51.239,
+      "content": "fire"
+     }
+    ],
+    "align_score": 0.284
+   },
+   {
+    "begin": 52.346,
+    "end": 54.279,
+    "content": "You're on fire",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 52.346,
+      "end": 52.548,
+      "content": "You're"
+     },
+     {
+      "begin": 52.95,
+      "end": 53.011,
+      "content": "on"
+     },
+     {
+      "begin": 53.172,
+      "end": 54.279,
+      "content": "fire"
+     }
+    ],
+    "align_score": 0.236
+   },
+   {
+    "begin": 55.366,
+    "end": 57.464,
+    "content": "Give me what you got, girl What you got,",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 55.366,
+      "end": 55.507,
+      "content": "Give"
+     },
+     {
+      "begin": 55.567,
+      "end": 55.627,
+      "content": "me"
+     },
+     {
+      "begin": 55.688,
+      "end": 55.808,
+      "content": "what"
+     },
+     {
+      "begin": 55.889,
+      "end": 55.989,
+      "content": "you"
+     },
+     {
+      "begin": 56.07,
+      "end": 56.351,
+      "content": "got,"
+     },
+     {
+      "begin": 56.452,
+      "end": 56.673,
+      "content": "girl"
+     },
+     {
+      "begin": 56.754,
+      "end": 56.874,
+      "content": "What"
+     },
+     {
+      "begin": 56.955,
+      "end": 57.055,
+      "content": "you"
+     },
+     {
+      "begin": 57.136,
+      "end": 57.464,
+      "content": "got,"
+     }
+    ],
+    "align_score": 0.783
+   },
+   {
+    "begin": 57.464,
+    "end": 59.06,
+    "content": "girl Cause I know you a hot girl, you",
+    "confidence": 0.941,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 57.464,
+      "end": 57.705,
+      "content": "girl"
+     },
+     {
+      "begin": 57.987,
+      "end": 58.148,
+      "content": "Cause"
+     },
+     {
+      "begin": 58.248,
+      "end": 58.268,
+      "content": "I"
+     },
+     {
+      "begin": 58.329,
+      "end": 58.449,
+      "content": "know"
+     },
+     {
+      "begin": 58.53,
+      "end": 58.61,
+      "content": "you"
+     },
+     {
+      "begin": 58.771,
+      "end": 58.791,
+      "content": "a"
+     },
+     {
+      "begin": 58.912,
+      "end": 59.06,
+      "content": "hot"
+     },
+     {
+      "begin": 59.06,
+      "end": 59.06,
+      "content": "girl,"
+     },
+     {
+      "begin": 59.06,
+      "end": 59.06,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.736
+   },
+   {
+    "begin": 59.06,
+    "end": 64.858,
+    "content": "a hot girl You're on fire, you're on fire",
+    "confidence": 0.984,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 59.06,
+      "end": 59.08,
+      "content": "a"
+     },
+     {
+      "begin": 59.542,
+      "end": 59.802,
+      "content": "hot"
+     },
+     {
+      "begin": 60.224,
+      "end": 60.585,
+      "content": "girl"
+     },
+     {
+      "begin": 60.765,
+      "end": 60.966,
+      "content": "You're"
+     },
+     {
+      "begin": 61.207,
+      "end": 61.267,
+      "content": "on"
+     },
+     {
+      "begin": 61.407,
+      "end": 61.829,
+      "content": "fire,"
+     },
+     {
+      "begin": 63.554,
+      "end": 63.775,
+      "content": "you're"
+     },
+     {
+      "begin": 63.975,
+      "end": 64.036,
+      "content": "on"
+     },
+     {
+      "begin": 64.176,
+      "end": 64.858,
+      "content": "fire"
+     }
+    ],
+    "align_score": 0.527
+   },
+   {
+    "begin": 67.264,
+    "end": 70.323,
+    "content": "A hundred degrees, baby, got that heat, baby Classy",
+    "confidence": 0.955,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 67.264,
+      "end": 67.284,
+      "content": "A"
+     },
+     {
+      "begin": 67.405,
+      "end": 67.666,
+      "content": "hundred"
+     },
+     {
+      "begin": 67.706,
+      "end": 68.168,
+      "content": "degrees,"
+     },
+     {
+      "begin": 68.228,
+      "end": 68.53,
+      "content": "baby,"
+     },
+     {
+      "begin": 68.59,
+      "end": 68.73,
+      "content": "got"
+     },
+     {
+      "begin": 68.771,
+      "end": 68.891,
+      "content": "that"
+     },
+     {
+      "begin": 68.971,
+      "end": 69.172,
+      "content": "heat,"
+     },
+     {
+      "begin": 69.273,
+      "end": 69.634,
+      "content": "baby"
+     },
+     {
+      "begin": 70.036,
+      "end": 70.323,
+      "content": "Classy"
+     }
+    ],
+    "align_score": 0.643
+   },
+   {
+    "begin": 70.323,
+    "end": 72.944,
+    "content": "in the streets, freaky in the sheets, baby You",
+    "confidence": 0.976,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 70.323,
+      "end": 70.363,
+      "content": "in"
+     },
+     {
+      "begin": 70.504,
+      "end": 70.564,
+      "content": "the"
+     },
+     {
+      "begin": 70.625,
+      "end": 70.966,
+      "content": "streets,"
+     },
+     {
+      "begin": 71.047,
+      "end": 71.409,
+      "content": "freaky"
+     },
+     {
+      "begin": 71.449,
+      "end": 71.489,
+      "content": "in"
+     },
+     {
+      "begin": 71.55,
+      "end": 71.61,
+      "content": "the"
+     },
+     {
+      "begin": 71.71,
+      "end": 72.012,
+      "content": "sheets,"
+     },
+     {
+      "begin": 72.072,
+      "end": 72.374,
+      "content": "baby"
+     },
+     {
+      "begin": 72.434,
+      "end": 72.944,
+      "content": "You"
+     }
+    ],
+    "align_score": 0.514
+   },
+   {
+    "begin": 72.944,
+    "end": 74.2,
+    "content": "got what I need, you got what I need,",
+    "confidence": 1,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 72.944,
+      "end": 73.105,
+      "content": "got"
+     },
+     {
+      "begin": 73.166,
+      "end": 73.307,
+      "content": "what"
+     },
+     {
+      "begin": 73.387,
+      "end": 73.407,
+      "content": "I"
+     },
+     {
+      "begin": 73.508,
+      "end": 73.81,
+      "content": "need,"
+     },
+     {
+      "begin": 73.87,
+      "end": 73.951,
+      "content": "you"
+     },
+     {
+      "begin": 73.991,
+      "end": 74.132,
+      "content": "got"
+     },
+     {
+      "begin": 74.2,
+      "end": 74.2,
+      "content": "what"
+     },
+     {
+      "begin": 74.2,
+      "end": 74.2,
+      "content": "I"
+     },
+     {
+      "begin": 74.2,
+      "end": 74.2,
+      "content": "need,"
+     }
+    ],
+    "align_score": 0.505
+   },
+   {
+    "begin": 74.2,
+    "end": 77.121,
+    "content": "baby See, I might even give you the keys,",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 74.2,
+      "end": 75.185,
+      "content": "baby"
+     },
+     {
+      "begin": 75.949,
+      "end": 76.09,
+      "content": "See,"
+     },
+     {
+      "begin": 76.17,
+      "end": 76.19,
+      "content": "I"
+     },
+     {
+      "begin": 76.271,
+      "end": 76.451,
+      "content": "might"
+     },
+     {
+      "begin": 76.532,
+      "end": 76.733,
+      "content": "even"
+     },
+     {
+      "begin": 76.813,
+      "end": 76.954,
+      "content": "give"
+     },
+     {
+      "begin": 76.974,
+      "end": 77.075,
+      "content": "you"
+     },
+     {
+      "begin": 77.121,
+      "end": 77.121,
+      "content": "the"
+     },
+     {
+      "begin": 77.121,
+      "end": 77.121,
+      "content": "keys,"
+     }
+    ],
+    "align_score": 0.842
+   },
+   {
+    "begin": 77.121,
+    "end": 79.602,
+    "content": "baby Let me be a king, I'll make you",
+    "confidence": 0.982,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 77.121,
+      "end": 77.764,
+      "content": "baby"
+     },
+     {
+      "begin": 77.966,
+      "end": 78.348,
+      "content": "Let"
+     },
+     {
+      "begin": 78.388,
+      "end": 78.448,
+      "content": "me"
+     },
+     {
+      "begin": 78.71,
+      "end": 78.79,
+      "content": "be"
+     },
+     {
+      "begin": 78.911,
+      "end": 78.931,
+      "content": "a"
+     },
+     {
+      "begin": 79.072,
+      "end": 79.354,
+      "content": "king,"
+     },
+     {
+      "begin": 79.394,
+      "end": 79.535,
+      "content": "I'll"
+     },
+     {
+      "begin": 79.575,
+      "end": 79.602,
+      "content": "make"
+     },
+     {
+      "begin": 79.602,
+      "end": 79.602,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.421
+   },
+   {
+    "begin": 79.602,
+    "end": 82.362,
+    "content": "a queen, baby Take you overseas, got a lot",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 79.602,
+      "end": 79.622,
+      "content": "a"
+     },
+     {
+      "begin": 80.084,
+      "end": 80.366,
+      "content": "queen,"
+     },
+     {
+      "begin": 80.446,
+      "end": 80.727,
+      "content": "baby"
+     },
+     {
+      "begin": 81.15,
+      "end": 81.31,
+      "content": "Take"
+     },
+     {
+      "begin": 81.351,
+      "end": 81.431,
+      "content": "you"
+     },
+     {
+      "begin": 81.572,
+      "end": 82.155,
+      "content": "overseas,"
+     },
+     {
+      "begin": 82.255,
+      "end": 82.356,
+      "content": "got"
+     },
+     {
+      "begin": 82.362,
+      "end": 82.362,
+      "content": "a"
+     },
+     {
+      "begin": 82.362,
+      "end": 82.362,
+      "content": "lot"
+     }
+    ],
+    "align_score": 0.702
+   },
+   {
+    "begin": 82.362,
+    "end": 85.504,
+    "content": "to see, baby You already seen the way she",
+    "confidence": 0.945,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 82.362,
+      "end": 82.603,
+      "content": "to"
+     },
+     {
+      "begin": 82.884,
+      "end": 83.105,
+      "content": "see,"
+     },
+     {
+      "begin": 83.226,
+      "end": 83.528,
+      "content": "baby"
+     },
+     {
+      "begin": 83.95,
+      "end": 84.07,
+      "content": "You"
+     },
+     {
+      "begin": 84.211,
+      "end": 84.512,
+      "content": "already"
+     },
+     {
+      "begin": 84.633,
+      "end": 84.914,
+      "content": "seen"
+     },
+     {
+      "begin": 84.995,
+      "end": 85.055,
+      "content": "the"
+     },
+     {
+      "begin": 85.156,
+      "end": 85.276,
+      "content": "way"
+     },
+     {
+      "begin": 85.377,
+      "end": 85.504,
+      "content": "she"
+     }
+    ],
+    "align_score": 0.448
+   },
+   {
+    "begin": 85.504,
+    "end": 86.8,
+    "content": "could be We both got a temper, so I",
+    "confidence": 0.929,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 85.504,
+      "end": 85.665,
+      "content": "could"
+     },
+     {
+      "begin": 85.726,
+      "end": 85.867,
+      "content": "be"
+     },
+     {
+      "begin": 86.048,
+      "end": 86.108,
+      "content": "We"
+     },
+     {
+      "begin": 86.189,
+      "end": 86.329,
+      "content": "both"
+     },
+     {
+      "begin": 86.37,
+      "end": 86.531,
+      "content": "got"
+     },
+     {
+      "begin": 86.611,
+      "end": 86.631,
+      "content": "a"
+     },
+     {
+      "begin": 86.712,
+      "end": 86.8,
+      "content": "temper,"
+     },
+     {
+      "begin": 86.8,
+      "end": 86.8,
+      "content": "so"
+     },
+     {
+      "begin": 86.8,
+      "end": 86.8,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.717
+   },
+   {
+    "begin": 86.8,
+    "end": 89.762,
+    "content": "need you to be my piece, baby Cause you",
+    "confidence": 0.843,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 86.8,
+      "end": 87.705,
+      "content": "need"
+     },
+     {
+      "begin": 87.765,
+      "end": 87.866,
+      "content": "you"
+     },
+     {
+      "begin": 87.946,
+      "end": 88.026,
+      "content": "to"
+     },
+     {
+      "begin": 88.127,
+      "end": 88.207,
+      "content": "be"
+     },
+     {
+      "begin": 88.288,
+      "end": 88.388,
+      "content": "my"
+     },
+     {
+      "begin": 88.509,
+      "end": 88.811,
+      "content": "piece,"
+     },
+     {
+      "begin": 88.891,
+      "end": 89.172,
+      "content": "baby"
+     },
+     {
+      "begin": 89.735,
+      "end": 89.762,
+      "content": "Cause"
+     },
+     {
+      "begin": 89.762,
+      "end": 89.762,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.719
+   },
+   {
+    "begin": 89.762,
+    "end": 92.484,
+    "content": "a hot mama, you a hot mama, oh You",
+    "confidence": 0.972,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 89.762,
+      "end": 89.782,
+      "content": "a"
+     },
+     {
+      "begin": 89.903,
+      "end": 90.225,
+      "content": "hot"
+     },
+     {
+      "begin": 90.587,
+      "end": 90.828,
+      "content": "mama,"
+     },
+     {
+      "begin": 90.949,
+      "end": 91.069,
+      "content": "you"
+     },
+     {
+      "begin": 91.17,
+      "end": 91.19,
+      "content": "a"
+     },
+     {
+      "begin": 91.311,
+      "end": 91.512,
+      "content": "hot"
+     },
+     {
+      "begin": 91.612,
+      "end": 91.894,
+      "content": "mama,"
+     },
+     {
+      "begin": 92.115,
+      "end": 92.175,
+      "content": "oh"
+     },
+     {
+      "begin": 92.484,
+      "end": 92.484,
+      "content": "You"
+     }
+    ],
+    "align_score": 0.713
+   },
+   {
+    "begin": 92.484,
+    "end": 94.461,
+    "content": "get your Michelle, I get my Barack on them,",
+    "confidence": 0.922,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 92.484,
+      "end": 92.625,
+      "content": "get"
+     },
+     {
+      "begin": 92.685,
+      "end": 92.786,
+      "content": "your"
+     },
+     {
+      "begin": 92.826,
+      "end": 93.248,
+      "content": "Michelle,"
+     },
+     {
+      "begin": 93.389,
+      "end": 93.409,
+      "content": "I"
+     },
+     {
+      "begin": 93.53,
+      "end": 93.631,
+      "content": "get"
+     },
+     {
+      "begin": 93.691,
+      "end": 93.751,
+      "content": "my"
+     },
+     {
+      "begin": 93.832,
+      "end": 94.335,
+      "content": "Barack"
+     },
+     {
+      "begin": 94.461,
+      "end": 94.461,
+      "content": "on"
+     },
+     {
+      "begin": 94.461,
+      "end": 94.461,
+      "content": "them,"
+     }
+    ],
+    "align_score": 0.397
+   },
+   {
+    "begin": 94.461,
+    "end": 97.698,
+    "content": "oh Can't reach my cell like I'm in Guantanamo",
+    "confidence": 0.962,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 94.461,
+      "end": 94.622,
+      "content": "oh"
+     },
+     {
+      "begin": 95.144,
+      "end": 95.386,
+      "content": "Can't"
+     },
+     {
+      "begin": 95.406,
+      "end": 95.587,
+      "content": "reach"
+     },
+     {
+      "begin": 95.667,
+      "end": 95.747,
+      "content": "my"
+     },
+     {
+      "begin": 95.888,
+      "end": 96.15,
+      "content": "cell"
+     },
+     {
+      "begin": 96.17,
+      "end": 96.31,
+      "content": "like"
+     },
+     {
+      "begin": 96.451,
+      "end": 96.511,
+      "content": "I'm"
+     },
+     {
+      "begin": 96.652,
+      "end": 96.753,
+      "content": "in"
+     },
+     {
+      "begin": 96.873,
+      "end": 97.698,
+      "content": "Guantanamo"
+     }
+    ],
+    "align_score": 0.363
+   },
+   {
+    "begin": 97.985,
+    "end": 100.679,
+    "content": "Tryna make a sale, I'm flippin' a hot dollar",
+    "confidence": 0.893,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 97.985,
+      "end": 98.247,
+      "content": "Tryna"
+     },
+     {
+      "begin": 98.307,
+      "end": 98.468,
+      "content": "make"
+     },
+     {
+      "begin": 98.528,
+      "end": 98.548,
+      "content": "a"
+     },
+     {
+      "begin": 98.629,
+      "end": 98.93,
+      "content": "sale,"
+     },
+     {
+      "begin": 98.95,
+      "end": 99.071,
+      "content": "I'm"
+     },
+     {
+      "begin": 99.131,
+      "end": 99.473,
+      "content": "flippin'"
+     },
+     {
+      "begin": 99.554,
+      "end": 99.574,
+      "content": "a"
+     },
+     {
+      "begin": 99.674,
+      "end": 99.895,
+      "content": "hot"
+     },
+     {
+      "begin": 99.976,
+      "end": 100.679,
+      "content": "dollar"
+     }
+    ],
+    "align_score": 0.653
+   },
+   {
+    "begin": 101.124,
+    "end": 103.177,
+    "content": "I don't even mean to preach, baby",
+    "confidence": 0.937,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 101.124,
+      "end": 101.144,
+      "content": "I"
+     },
+     {
+      "begin": 101.406,
+      "end": 101.748,
+      "content": "don't"
+     },
+     {
+      "begin": 101.849,
+      "end": 102.01,
+      "content": "even"
+     },
+     {
+      "begin": 102.11,
+      "end": 102.231,
+      "content": "mean"
+     },
+     {
+      "begin": 102.312,
+      "end": 102.372,
+      "content": "to"
+     },
+     {
+      "begin": 102.453,
+      "end": 102.755,
+      "content": "preach,"
+     },
+     {
+      "begin": 102.815,
+      "end": 103.177,
+      "content": "baby"
+     }
+    ],
+    "align_score": 0.416
+   },
+   {
+    "begin": 104.564,
+    "end": 106.761,
+    "content": "I'ma let it breathe, baby Give me a shot,",
+    "confidence": 0.95,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 104.564,
+      "end": 104.745,
+      "content": "I'ma"
+     },
+     {
+      "begin": 104.825,
+      "end": 104.986,
+      "content": "let"
+     },
+     {
+      "begin": 105.066,
+      "end": 105.107,
+      "content": "it"
+     },
+     {
+      "begin": 105.187,
+      "end": 105.509,
+      "content": "breathe,"
+     },
+     {
+      "begin": 105.569,
+      "end": 106.112,
+      "content": "baby"
+     },
+     {
+      "begin": 106.494,
+      "end": 106.614,
+      "content": "Give"
+     },
+     {
+      "begin": 106.654,
+      "end": 106.695,
+      "content": "me"
+     },
+     {
+      "begin": 106.761,
+      "end": 106.761,
+      "content": "a"
+     },
+     {
+      "begin": 106.761,
+      "end": 106.761,
+      "content": "shot,"
+     }
+    ],
+    "align_score": 0.678
+   },
+   {
+    "begin": 106.761,
+    "end": 109.336,
+    "content": "just give me a shot, mama, oh Take you",
+    "confidence": 0.993,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 106.761,
+      "end": 107.324,
+      "content": "just"
+     },
+     {
+      "begin": 107.505,
+      "end": 107.646,
+      "content": "give"
+     },
+     {
+      "begin": 107.686,
+      "end": 107.727,
+      "content": "me"
+     },
+     {
+      "begin": 107.827,
+      "end": 107.847,
+      "content": "a"
+     },
+     {
+      "begin": 107.988,
+      "end": 108.27,
+      "content": "shot,"
+     },
+     {
+      "begin": 108.371,
+      "end": 108.632,
+      "content": "mama,"
+     },
+     {
+      "begin": 108.833,
+      "end": 108.914,
+      "content": "oh"
+     },
+     {
+      "begin": 109.055,
+      "end": 109.216,
+      "content": "Take"
+     },
+     {
+      "begin": 109.256,
+      "end": 109.336,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.702
+   },
+   {
+    "begin": 109.384,
+    "end": 110.961,
+    "content": "from the block straight up to the top, mama,",
+    "confidence": 0.979,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 109.384,
+      "end": 109.525,
+      "content": "from"
+     },
+     {
+      "begin": 109.585,
+      "end": 109.666,
+      "content": "the"
+     },
+     {
+      "begin": 109.746,
+      "end": 110.008,
+      "content": "block"
+     },
+     {
+      "begin": 110.068,
+      "end": 110.27,
+      "content": "straight"
+     },
+     {
+      "begin": 110.31,
+      "end": 110.35,
+      "content": "up"
+     },
+     {
+      "begin": 110.431,
+      "end": 110.592,
+      "content": "to"
+     },
+     {
+      "begin": 110.773,
+      "end": 110.961,
+      "content": "the"
+     },
+     {
+      "begin": 110.961,
+      "end": 110.961,
+      "content": "top,"
+     },
+     {
+      "begin": 110.961,
+      "end": 110.961,
+      "content": "mama,"
+     }
+    ],
+    "align_score": 0.632
+   },
+   {
+    "begin": 110.961,
+    "end": 114.337,
+    "content": "oh I just wanna make you better",
+    "confidence": 0.995,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 110.961,
+      "end": 111.443,
+      "content": "oh"
+     },
+     {
+      "begin": 112.066,
+      "end": 112.086,
+      "content": "I"
+     },
+     {
+      "begin": 112.227,
+      "end": 112.448,
+      "content": "just"
+     },
+     {
+      "begin": 112.569,
+      "end": 113.051,
+      "content": "wanna"
+     },
+     {
+      "begin": 113.252,
+      "end": 113.573,
+      "content": "make"
+     },
+     {
+      "begin": 113.634,
+      "end": 113.794,
+      "content": "you"
+     },
+     {
+      "begin": 113.975,
+      "end": 114.337,
+      "content": "better"
+     }
+    ],
+    "align_score": 0.732
+   },
+   {
+    "begin": 116.383,
+    "end": 122.683,
+    "content": "In every single way Like every single day Cause",
+    "confidence": 0.844,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 116.383,
+      "end": 116.423,
+      "content": "In"
+     },
+     {
+      "begin": 116.784,
+      "end": 117.004,
+      "content": "every"
+     },
+     {
+      "begin": 117.065,
+      "end": 117.385,
+      "content": "single"
+     },
+     {
+      "begin": 117.466,
+      "end": 118.348,
+      "content": "way"
+     },
+     {
+      "begin": 119.21,
+      "end": 119.39,
+      "content": "Like"
+     },
+     {
+      "begin": 119.651,
+      "end": 119.832,
+      "content": "every"
+     },
+     {
+      "begin": 119.892,
+      "end": 120.172,
+      "content": "single"
+     },
+     {
+      "begin": 120.273,
+      "end": 121.315,
+      "content": "day"
+     },
+     {
+      "begin": 122.438,
+      "end": 122.683,
+      "content": "Cause"
+     }
+    ],
+    "align_score": 0.931
+   },
+   {
+    "begin": 122.683,
+    "end": 126.739,
+    "content": "you fire, fire Fire,",
+    "confidence": 0.825,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 122.683,
+      "end": 122.783,
+      "content": "you"
+     },
+     {
+      "begin": 123.366,
+      "end": 123.908,
+      "content": "fire,"
+     },
+     {
+      "begin": 124.229,
+      "end": 124.852,
+      "content": "fire"
+     },
+     {
+      "begin": 126.137,
+      "end": 126.739,
+      "content": "Fire,"
+     }
+    ],
+    "align_score": 0.671
+   },
+   {
+    "begin": 126.963,
+    "end": 130.398,
+    "content": "fire Fire, fire",
+    "confidence": 0.928,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 126.963,
+      "end": 128.45,
+      "content": "fire"
+     },
+     {
+      "begin": 128.912,
+      "end": 129.655,
+      "content": "Fire,"
+     },
+     {
+      "begin": 129.816,
+      "end": 130.398,
+      "content": "fire"
+     }
+    ],
+    "align_score": 0.438
+   }
+  ]
+ }
+}

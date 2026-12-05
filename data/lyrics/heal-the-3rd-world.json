@@ -1,0 +1,2697 @@
+{
+ "duration_seconds": 146,
+ "language": "en",
+ "songTitle": "Heal the 3rd World",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T21:34:17.303Z",
+  "confidence": 0.909,
+  "mismatched_lines": 1,
+  "sheet_lines": 0,
+  "heard_words": 433,
+  "ctc_aligned_lines": 50,
+  "timing": {
+   "align_seconds": 15.4,
+   "separate_seconds": 79.5,
+   "asr_seconds": 73.2,
+   "map_seconds": 0
+  }
+ },
+ "plain": "Here the three\nHere the three\nHere the third world, here the third world I\nknow you feel the third world So here the\nthird world, here the third world Turn it up\nso you can hear the third world Cause we're\nthe third world With some first world problems We're\nthe only ones you're gonna solve And here the\nthird world The new world's evolving and I can\nhear the third world calling Let's hear the third\nworld In the third world and I could not\nleave Can I give up cause it's all on\nme Back home I sent a village, the phone\nis not that deep Too busy healing the world,\nI cannot sleep I do it all for my\nsoul, not for the street I really pay the\ncost and now I'm flitting my bone Never buy\nthe money, I'm the one who put you on\nShout out to my brother in the third world,\nthat's my home Shout out to my sister, that's\nmy tuning, that's my clone Speaking to the cookers,\nI'm the realest that I know And all the\nthanks I give to God, I put it on\na song For the third world Hear the third\nworld, hear the third world I know you feel\nthe third world So hear the third world, hear\nthe third world Turn it up so you can\nhear the third world Cause we're the third world\nWith the first world problems, we're the only ones\nyou're gonna solve I mean, hear the third world\nThe new world's evolving And I can hear the\nthird world calling, let's hear the third world It's\nfor the third world, so hear the third world\nAnd hear the third world, and hear the third\nworld It's for the third world, so hear the\nthird world And hear the third world, for the\nthird world Shout out to my folks that I\nknow I'm gonna heal my world Manifest in this\ndream, I put it into every word I got\nthis pain in my feeling, I'm about to break\nthe curse In the sky, I feel your spirit\nwhen you gone Came from the bottom, they know\nmy city on the dawn Stacking up like bricks,\nI'm bout to build a Superdome Did it for\nthe role, I'm bigger than the Superbowl Only trust\nthe Lord, I ain't getting off of what you've\ndone told Only trust the Lord, I ain't getting\noff of what you've done told Only trust the\nLord, I ain't getting off of what you've done\ntold Oh -oh -oh",
+ "timed": {
+  "line": [
+   {
+    "begin": 5.269,
+    "end": 5.976,
+    "content": "Here the three",
+    "confidence": 0.336,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 5.269,
+      "end": 5.39,
+      "content": "Here"
+     },
+     {
+      "begin": 5.491,
+      "end": 5.552,
+      "content": "the"
+     },
+     {
+      "begin": 5.633,
+      "end": 5.976,
+      "content": "three"
+     }
+    ],
+    "align_score": 0.135
+   },
+   {
+    "begin": 8.009,
+    "end": 8.635,
+    "content": "Here the three",
+    "confidence": 0.744,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 8.009,
+      "end": 8.15,
+      "content": "Here"
+     },
+     {
+      "begin": 8.191,
+      "end": 8.271,
+      "content": "the"
+     },
+     {
+      "begin": 8.393,
+      "end": 8.635,
+      "content": "three"
+     }
+    ],
+    "align_score": 0.221
+   },
+   {
+    "begin": 10.444,
+    "end": 13.818,
+    "content": "Here the third world, here the third world I",
+    "confidence": 0.938,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 10.444,
+      "end": 10.605,
+      "content": "Here"
+     },
+     {
+      "begin": 10.645,
+      "end": 10.705,
+      "content": "the"
+     },
+     {
+      "begin": 10.786,
+      "end": 11.087,
+      "content": "third"
+     },
+     {
+      "begin": 11.147,
+      "end": 11.428,
+      "content": "world,"
+     },
+     {
+      "begin": 11.87,
+      "end": 12.031,
+      "content": "here"
+     },
+     {
+      "begin": 12.071,
+      "end": 12.131,
+      "content": "the"
+     },
+     {
+      "begin": 12.191,
+      "end": 12.472,
+      "content": "third"
+     },
+     {
+      "begin": 12.573,
+      "end": 12.854,
+      "content": "world"
+     },
+     {
+      "begin": 13.798,
+      "end": 13.818,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.444
+   },
+   {
+    "begin": 14.085,
+    "end": 16.223,
+    "content": "know you feel the third world So here the",
+    "confidence": 0.951,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 14.085,
+      "end": 14.246,
+      "content": "know"
+     },
+     {
+      "begin": 14.366,
+      "end": 14.427,
+      "content": "you"
+     },
+     {
+      "begin": 14.588,
+      "end": 14.749,
+      "content": "feel"
+     },
+     {
+      "begin": 14.789,
+      "end": 14.849,
+      "content": "the"
+     },
+     {
+      "begin": 14.95,
+      "end": 15.191,
+      "content": "third"
+     },
+     {
+      "begin": 15.312,
+      "end": 15.533,
+      "content": "world"
+     },
+     {
+      "begin": 15.794,
+      "end": 15.875,
+      "content": "So"
+     },
+     {
+      "begin": 15.955,
+      "end": 16.223,
+      "content": "here"
+     },
+     {
+      "begin": 16.223,
+      "end": 16.223,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.574
+   },
+   {
+    "begin": 16.223,
+    "end": 19.041,
+    "content": "third world, here the third world Turn it up",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 16.223,
+      "end": 16.584,
+      "content": "third"
+     },
+     {
+      "begin": 16.705,
+      "end": 16.986,
+      "content": "world,"
+     },
+     {
+      "begin": 17.308,
+      "end": 17.448,
+      "content": "here"
+     },
+     {
+      "begin": 17.589,
+      "end": 17.649,
+      "content": "the"
+     },
+     {
+      "begin": 17.669,
+      "end": 17.91,
+      "content": "third"
+     },
+     {
+      "begin": 18.071,
+      "end": 18.352,
+      "content": "world"
+     },
+     {
+      "begin": 19.041,
+      "end": 19.041,
+      "content": "Turn"
+     },
+     {
+      "begin": 19.041,
+      "end": 19.041,
+      "content": "it"
+     },
+     {
+      "begin": 19.041,
+      "end": 19.041,
+      "content": "up"
+     }
+    ],
+    "align_score": 0.44
+   },
+   {
+    "begin": 19.041,
+    "end": 21.261,
+    "content": "so you can hear the third world Cause we're",
+    "confidence": 0.944,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 19.041,
+      "end": 19.141,
+      "content": "so"
+     },
+     {
+      "begin": 19.745,
+      "end": 19.805,
+      "content": "you"
+     },
+     {
+      "begin": 19.866,
+      "end": 19.966,
+      "content": "can"
+     },
+     {
+      "begin": 20.047,
+      "end": 20.188,
+      "content": "hear"
+     },
+     {
+      "begin": 20.389,
+      "end": 20.55,
+      "content": "the"
+     },
+     {
+      "begin": 20.751,
+      "end": 21.033,
+      "content": "third"
+     },
+     {
+      "begin": 21.261,
+      "end": 21.261,
+      "content": "world"
+     },
+     {
+      "begin": 21.261,
+      "end": 21.261,
+      "content": "Cause"
+     },
+     {
+      "begin": 21.261,
+      "end": 21.261,
+      "content": "we're"
+     }
+    ],
+    "align_score": 0.439
+   },
+   {
+    "begin": 21.261,
+    "end": 25.164,
+    "content": "the third world With some first world problems We're",
+    "confidence": 0.959,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 21.261,
+      "end": 21.522,
+      "content": "the"
+     },
+     {
+      "begin": 21.783,
+      "end": 22.085,
+      "content": "third"
+     },
+     {
+      "begin": 22.125,
+      "end": 22.426,
+      "content": "world"
+     },
+     {
+      "begin": 23.209,
+      "end": 23.33,
+      "content": "With"
+     },
+     {
+      "begin": 23.37,
+      "end": 23.491,
+      "content": "some"
+     },
+     {
+      "begin": 23.551,
+      "end": 23.792,
+      "content": "first"
+     },
+     {
+      "begin": 23.892,
+      "end": 24.174,
+      "content": "world"
+     },
+     {
+      "begin": 24.234,
+      "end": 24.776,
+      "content": "problems"
+     },
+     {
+      "begin": 24.977,
+      "end": 25.164,
+      "content": "We're"
+     }
+    ],
+    "align_score": 0.56
+   },
+   {
+    "begin": 25.164,
+    "end": 27.323,
+    "content": "the only ones you're gonna solve And here the",
+    "confidence": 0.877,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 25.164,
+      "end": 25.224,
+      "content": "the"
+     },
+     {
+      "begin": 25.345,
+      "end": 25.506,
+      "content": "only"
+     },
+     {
+      "begin": 25.667,
+      "end": 25.768,
+      "content": "ones"
+     },
+     {
+      "begin": 25.788,
+      "end": 25.949,
+      "content": "you're"
+     },
+     {
+      "begin": 25.969,
+      "end": 26.21,
+      "content": "gonna"
+     },
+     {
+      "begin": 26.291,
+      "end": 26.653,
+      "content": "solve"
+     },
+     {
+      "begin": 26.874,
+      "end": 26.955,
+      "content": "And"
+     },
+     {
+      "begin": 27.015,
+      "end": 27.256,
+      "content": "here"
+     },
+     {
+      "begin": 27.323,
+      "end": 27.323,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.637
+   },
+   {
+    "begin": 27.323,
+    "end": 30.14,
+    "content": "third world The new world's evolving and I can",
+    "confidence": 0.839,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 27.323,
+      "end": 27.584,
+      "content": "third"
+     },
+     {
+      "begin": 27.664,
+      "end": 27.986,
+      "content": "world"
+     },
+     {
+      "begin": 28.709,
+      "end": 28.809,
+      "content": "The"
+     },
+     {
+      "begin": 28.93,
+      "end": 29.07,
+      "content": "new"
+     },
+     {
+      "begin": 29.251,
+      "end": 29.573,
+      "content": "world's"
+     },
+     {
+      "begin": 29.653,
+      "end": 30.14,
+      "content": "evolving"
+     },
+     {
+      "begin": 30.14,
+      "end": 30.14,
+      "content": "and"
+     },
+     {
+      "begin": 30.14,
+      "end": 30.14,
+      "content": "I"
+     },
+     {
+      "begin": 30.14,
+      "end": 30.14,
+      "content": "can"
+     }
+    ],
+    "align_score": 0.54
+   },
+   {
+    "begin": 30.14,
+    "end": 33.204,
+    "content": "hear the third world calling Let's hear the third",
+    "confidence": 0.94,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 30.14,
+      "end": 30.341,
+      "content": "hear"
+     },
+     {
+      "begin": 30.442,
+      "end": 30.703,
+      "content": "the"
+     },
+     {
+      "begin": 30.945,
+      "end": 31.387,
+      "content": "third"
+     },
+     {
+      "begin": 31.468,
+      "end": 31.729,
+      "content": "world"
+     },
+     {
+      "begin": 31.83,
+      "end": 32.332,
+      "content": "calling"
+     },
+     {
+      "begin": 32.393,
+      "end": 32.534,
+      "content": "Let's"
+     },
+     {
+      "begin": 32.554,
+      "end": 32.755,
+      "content": "hear"
+     },
+     {
+      "begin": 32.855,
+      "end": 32.996,
+      "content": "the"
+     },
+     {
+      "begin": 33.197,
+      "end": 33.204,
+      "content": "third"
+     }
+    ],
+    "align_score": 0.276
+   },
+   {
+    "begin": 33.204,
+    "end": 35.984,
+    "content": "world In the third world and I could not",
+    "confidence": 0.961,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 33.204,
+      "end": 33.767,
+      "content": "world"
+     },
+     {
+      "begin": 34.309,
+      "end": 34.35,
+      "content": "In"
+     },
+     {
+      "begin": 34.41,
+      "end": 34.47,
+      "content": "the"
+     },
+     {
+      "begin": 34.591,
+      "end": 34.772,
+      "content": "third"
+     },
+     {
+      "begin": 34.792,
+      "end": 34.912,
+      "content": "world"
+     },
+     {
+      "begin": 35.013,
+      "end": 35.113,
+      "content": "and"
+     },
+     {
+      "begin": 35.174,
+      "end": 35.194,
+      "content": "I"
+     },
+     {
+      "begin": 35.254,
+      "end": 35.576,
+      "content": "could"
+     },
+     {
+      "begin": 35.636,
+      "end": 35.984,
+      "content": "not"
+     }
+    ],
+    "align_score": 0.335
+   },
+   {
+    "begin": 35.984,
+    "end": 38.637,
+    "content": "leave Can I give up cause it's all on",
+    "confidence": 0.955,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 35.984,
+      "end": 36.265,
+      "content": "leave"
+     },
+     {
+      "begin": 36.989,
+      "end": 37.13,
+      "content": "Can"
+     },
+     {
+      "begin": 37.25,
+      "end": 37.27,
+      "content": "I"
+     },
+     {
+      "begin": 37.371,
+      "end": 37.531,
+      "content": "give"
+     },
+     {
+      "begin": 37.592,
+      "end": 37.632,
+      "content": "up"
+     },
+     {
+      "begin": 37.692,
+      "end": 37.873,
+      "content": "cause"
+     },
+     {
+      "begin": 37.893,
+      "end": 38.034,
+      "content": "it's"
+     },
+     {
+      "begin": 38.235,
+      "end": 38.376,
+      "content": "all"
+     },
+     {
+      "begin": 38.577,
+      "end": 38.637,
+      "content": "on"
+     }
+    ],
+    "align_score": 0.592
+   },
+   {
+    "begin": 38.764,
+    "end": 41.004,
+    "content": "me Back home I sent a village, the phone",
+    "confidence": 0.872,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 38.764,
+      "end": 38.865,
+      "content": "me"
+     },
+     {
+      "begin": 39.106,
+      "end": 39.247,
+      "content": "Back"
+     },
+     {
+      "begin": 39.267,
+      "end": 39.529,
+      "content": "home"
+     },
+     {
+      "begin": 39.649,
+      "end": 39.669,
+      "content": "I"
+     },
+     {
+      "begin": 39.75,
+      "end": 39.931,
+      "content": "sent"
+     },
+     {
+      "begin": 39.991,
+      "end": 40.011,
+      "content": "a"
+     },
+     {
+      "begin": 40.092,
+      "end": 40.434,
+      "content": "village,"
+     },
+     {
+      "begin": 40.454,
+      "end": 40.534,
+      "content": "the"
+     },
+     {
+      "begin": 40.635,
+      "end": 41.004,
+      "content": "phone"
+     }
+    ],
+    "align_score": 0.67
+   },
+   {
+    "begin": 41.004,
+    "end": 43.522,
+    "content": "is not that deep Too busy healing the world,",
+    "confidence": 0.962,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 41.004,
+      "end": 41.064,
+      "content": "is"
+     },
+     {
+      "begin": 41.124,
+      "end": 41.245,
+      "content": "not"
+     },
+     {
+      "begin": 41.285,
+      "end": 41.406,
+      "content": "that"
+     },
+     {
+      "begin": 41.486,
+      "end": 41.747,
+      "content": "deep"
+     },
+     {
+      "begin": 42.35,
+      "end": 42.471,
+      "content": "Too"
+     },
+     {
+      "begin": 42.551,
+      "end": 42.793,
+      "content": "busy"
+     },
+     {
+      "begin": 42.873,
+      "end": 43.255,
+      "content": "healing"
+     },
+     {
+      "begin": 43.295,
+      "end": 43.356,
+      "content": "the"
+     },
+     {
+      "begin": 43.436,
+      "end": 43.522,
+      "content": "world,"
+     }
+    ],
+    "align_score": 0.609
+   },
+   {
+    "begin": 43.522,
+    "end": 46.077,
+    "content": "I cannot sleep I do it all for my",
+    "confidence": 0.955,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 43.522,
+      "end": 43.543,
+      "content": "I"
+     },
+     {
+      "begin": 43.945,
+      "end": 44.166,
+      "content": "cannot"
+     },
+     {
+      "begin": 44.226,
+      "end": 44.508,
+      "content": "sleep"
+     },
+     {
+      "begin": 45.172,
+      "end": 45.192,
+      "content": "I"
+     },
+     {
+      "begin": 45.292,
+      "end": 45.393,
+      "content": "do"
+     },
+     {
+      "begin": 45.514,
+      "end": 45.654,
+      "content": "it"
+     },
+     {
+      "begin": 45.715,
+      "end": 45.795,
+      "content": "all"
+     },
+     {
+      "begin": 45.835,
+      "end": 45.916,
+      "content": "for"
+     },
+     {
+      "begin": 45.996,
+      "end": 46.077,
+      "content": "my"
+     }
+    ],
+    "align_score": 0.428
+   },
+   {
+    "begin": 46.124,
+    "end": 48.363,
+    "content": "soul, not for the street I really pay the",
+    "confidence": 0.958,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 46.124,
+      "end": 46.345,
+      "content": "soul,"
+     },
+     {
+      "begin": 46.546,
+      "end": 46.647,
+      "content": "not"
+     },
+     {
+      "begin": 46.707,
+      "end": 46.808,
+      "content": "for"
+     },
+     {
+      "begin": 46.848,
+      "end": 46.908,
+      "content": "the"
+     },
+     {
+      "begin": 46.989,
+      "end": 47.291,
+      "content": "street"
+     },
+     {
+      "begin": 47.552,
+      "end": 47.572,
+      "content": "I"
+     },
+     {
+      "begin": 47.693,
+      "end": 47.914,
+      "content": "really"
+     },
+     {
+      "begin": 48.035,
+      "end": 48.256,
+      "content": "pay"
+     },
+     {
+      "begin": 48.363,
+      "end": 48.363,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.552
+   },
+   {
+    "begin": 48.363,
+    "end": 50.682,
+    "content": "cost and now I'm flitting my bone Never buy",
+    "confidence": 0.833,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 48.363,
+      "end": 48.524,
+      "content": "cost"
+     },
+     {
+      "begin": 48.565,
+      "end": 48.665,
+      "content": "and"
+     },
+     {
+      "begin": 48.745,
+      "end": 48.886,
+      "content": "now"
+     },
+     {
+      "begin": 48.906,
+      "end": 48.967,
+      "content": "I'm"
+     },
+     {
+      "begin": 49.168,
+      "end": 49.55,
+      "content": "flitting"
+     },
+     {
+      "begin": 49.59,
+      "end": 49.67,
+      "content": "my"
+     },
+     {
+      "begin": 49.771,
+      "end": 50.032,
+      "content": "bone"
+     },
+     {
+      "begin": 50.475,
+      "end": 50.655,
+      "content": "Never"
+     },
+     {
+      "begin": 50.682,
+      "end": 50.682,
+      "content": "buy"
+     }
+    ],
+    "align_score": 0.482
+   },
+   {
+    "begin": 50.682,
+    "end": 52.3,
+    "content": "the money, I'm the one who put you on",
+    "confidence": 0.991,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 50.682,
+      "end": 50.864,
+      "content": "the"
+     },
+     {
+      "begin": 51.145,
+      "end": 51.407,
+      "content": "money,"
+     },
+     {
+      "begin": 51.528,
+      "end": 51.588,
+      "content": "I'm"
+     },
+     {
+      "begin": 51.628,
+      "end": 51.709,
+      "content": "the"
+     },
+     {
+      "begin": 51.729,
+      "end": 51.81,
+      "content": "one"
+     },
+     {
+      "begin": 51.951,
+      "end": 52.011,
+      "content": "who"
+     },
+     {
+      "begin": 52.172,
+      "end": 52.293,
+      "content": "put"
+     },
+     {
+      "begin": 52.3,
+      "end": 52.3,
+      "content": "you"
+     },
+     {
+      "begin": 52.3,
+      "end": 52.3,
+      "content": "on"
+     }
+    ],
+    "align_score": 0.492
+   },
+   {
+    "begin": 52.3,
+    "end": 54.421,
+    "content": "Shout out to my brother in the third world,",
+    "confidence": 0.987,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 52.3,
+      "end": 52.763,
+      "content": "Shout"
+     },
+     {
+      "begin": 53.287,
+      "end": 53.488,
+      "content": "out"
+     },
+     {
+      "begin": 53.568,
+      "end": 53.629,
+      "content": "to"
+     },
+     {
+      "begin": 53.689,
+      "end": 53.81,
+      "content": "my"
+     },
+     {
+      "begin": 53.951,
+      "end": 54.232,
+      "content": "brother"
+     },
+     {
+      "begin": 54.333,
+      "end": 54.373,
+      "content": "in"
+     },
+     {
+      "begin": 54.413,
+      "end": 54.421,
+      "content": "the"
+     },
+     {
+      "begin": 54.421,
+      "end": 54.421,
+      "content": "third"
+     },
+     {
+      "begin": 54.421,
+      "end": 54.421,
+      "content": "world,"
+     }
+    ],
+    "align_score": 0.411
+   },
+   {
+    "begin": 54.421,
+    "end": 56.661,
+    "content": "that's my home Shout out to my sister, that's",
+    "confidence": 0.925,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 54.421,
+      "end": 55.084,
+      "content": "that's"
+     },
+     {
+      "begin": 55.105,
+      "end": 55.165,
+      "content": "my"
+     },
+     {
+      "begin": 55.266,
+      "end": 55.708,
+      "content": "home"
+     },
+     {
+      "begin": 56.01,
+      "end": 56.131,
+      "content": "Shout"
+     },
+     {
+      "begin": 56.191,
+      "end": 56.271,
+      "content": "out"
+     },
+     {
+      "begin": 56.312,
+      "end": 56.412,
+      "content": "to"
+     },
+     {
+      "begin": 56.493,
+      "end": 56.533,
+      "content": "my"
+     },
+     {
+      "begin": 56.661,
+      "end": 56.661,
+      "content": "sister,"
+     },
+     {
+      "begin": 56.661,
+      "end": 56.661,
+      "content": "that's"
+     }
+    ],
+    "align_score": 0.449
+   },
+   {
+    "begin": 56.661,
+    "end": 59.14,
+    "content": "my tuning, that's my clone Speaking to the cookers,",
+    "confidence": 0.837,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 56.661,
+      "end": 56.741,
+      "content": "my"
+     },
+     {
+      "begin": 57.244,
+      "end": 57.666,
+      "content": "tuning,"
+     },
+     {
+      "begin": 57.706,
+      "end": 57.827,
+      "content": "that's"
+     },
+     {
+      "begin": 57.847,
+      "end": 57.927,
+      "content": "my"
+     },
+     {
+      "begin": 58.048,
+      "end": 58.49,
+      "content": "clone"
+     },
+     {
+      "begin": 58.712,
+      "end": 59.013,
+      "content": "Speaking"
+     },
+     {
+      "begin": 59.073,
+      "end": 59.14,
+      "content": "to"
+     },
+     {
+      "begin": 59.14,
+      "end": 59.14,
+      "content": "the"
+     },
+     {
+      "begin": 59.14,
+      "end": 59.14,
+      "content": "cookers,"
+     }
+    ],
+    "align_score": 0.434
+   },
+   {
+    "begin": 59.14,
+    "end": 61.583,
+    "content": "I'm the realest that I know And all the",
+    "confidence": 0.956,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 59.14,
+      "end": 59.885,
+      "content": "I'm"
+     },
+     {
+      "begin": 59.925,
+      "end": 60.005,
+      "content": "the"
+     },
+     {
+      "begin": 60.086,
+      "end": 60.408,
+      "content": "realest"
+     },
+     {
+      "begin": 60.448,
+      "end": 60.569,
+      "content": "that"
+     },
+     {
+      "begin": 60.649,
+      "end": 60.67,
+      "content": "I"
+     },
+     {
+      "begin": 60.79,
+      "end": 60.992,
+      "content": "know"
+     },
+     {
+      "begin": 61.354,
+      "end": 61.434,
+      "content": "And"
+     },
+     {
+      "begin": 61.555,
+      "end": 61.583,
+      "content": "all"
+     },
+     {
+      "begin": 61.583,
+      "end": 61.583,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.512
+   },
+   {
+    "begin": 61.583,
+    "end": 63.142,
+    "content": "thanks I give to God, I put it on",
+    "confidence": 0.976,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 61.583,
+      "end": 61.946,
+      "content": "thanks"
+     },
+     {
+      "begin": 62.006,
+      "end": 62.026,
+      "content": "I"
+     },
+     {
+      "begin": 62.167,
+      "end": 62.308,
+      "content": "give"
+     },
+     {
+      "begin": 62.328,
+      "end": 62.409,
+      "content": "to"
+     },
+     {
+      "begin": 62.53,
+      "end": 62.691,
+      "content": "God,"
+     },
+     {
+      "begin": 62.752,
+      "end": 62.772,
+      "content": "I"
+     },
+     {
+      "begin": 62.893,
+      "end": 63.054,
+      "content": "put"
+     },
+     {
+      "begin": 63.142,
+      "end": 63.142,
+      "content": "it"
+     },
+     {
+      "begin": 63.142,
+      "end": 63.142,
+      "content": "on"
+     }
+    ],
+    "align_score": 0.622
+   },
+   {
+    "begin": 63.142,
+    "end": 66.323,
+    "content": "a song For the third world Hear the third",
+    "confidence": 0.897,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 63.142,
+      "end": 63.162,
+      "content": "a"
+     },
+     {
+      "begin": 63.524,
+      "end": 64.368,
+      "content": "song"
+     },
+     {
+      "begin": 64.569,
+      "end": 64.69,
+      "content": "For"
+     },
+     {
+      "begin": 64.73,
+      "end": 64.79,
+      "content": "the"
+     },
+     {
+      "begin": 64.911,
+      "end": 65.252,
+      "content": "third"
+     },
+     {
+      "begin": 65.293,
+      "end": 65.534,
+      "content": "world"
+     },
+     {
+      "begin": 65.654,
+      "end": 65.815,
+      "content": "Hear"
+     },
+     {
+      "begin": 65.956,
+      "end": 66.177,
+      "content": "the"
+     },
+     {
+      "begin": 66.323,
+      "end": 66.323,
+      "content": "third"
+     }
+    ],
+    "align_score": 0.424
+   },
+   {
+    "begin": 66.323,
+    "end": 69.38,
+    "content": "world, hear the third world I know you feel",
+    "confidence": 0.986,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 66.323,
+      "end": 66.624,
+      "content": "world,"
+     },
+     {
+      "begin": 67.046,
+      "end": 67.187,
+      "content": "hear"
+     },
+     {
+      "begin": 67.267,
+      "end": 67.327,
+      "content": "the"
+     },
+     {
+      "begin": 67.387,
+      "end": 67.709,
+      "content": "third"
+     },
+     {
+      "begin": 67.769,
+      "end": 68.09,
+      "content": "world"
+     },
+     {
+      "begin": 68.974,
+      "end": 68.994,
+      "content": "I"
+     },
+     {
+      "begin": 69.295,
+      "end": 69.38,
+      "content": "know"
+     },
+     {
+      "begin": 69.38,
+      "end": 69.38,
+      "content": "you"
+     },
+     {
+      "begin": 69.38,
+      "end": 69.38,
+      "content": "feel"
+     }
+    ],
+    "align_score": 0.475
+   },
+   {
+    "begin": 69.38,
+    "end": 72.181,
+    "content": "the third world So hear the third world, hear",
+    "confidence": 0.974,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 69.38,
+      "end": 69.863,
+      "content": "the"
+     },
+     {
+      "begin": 70.124,
+      "end": 70.466,
+      "content": "third"
+     },
+     {
+      "begin": 70.506,
+      "end": 70.747,
+      "content": "world"
+     },
+     {
+      "begin": 70.968,
+      "end": 71.049,
+      "content": "So"
+     },
+     {
+      "begin": 71.149,
+      "end": 71.29,
+      "content": "hear"
+     },
+     {
+      "begin": 71.371,
+      "end": 71.431,
+      "content": "the"
+     },
+     {
+      "begin": 71.491,
+      "end": 71.873,
+      "content": "third"
+     },
+     {
+      "begin": 71.913,
+      "end": 72.181,
+      "content": "world,"
+     },
+     {
+      "begin": 72.181,
+      "end": 72.181,
+      "content": "hear"
+     }
+    ],
+    "align_score": 0.445
+   },
+   {
+    "begin": 72.181,
+    "end": 75.244,
+    "content": "the third world Turn it up so you can",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 72.181,
+      "end": 72.563,
+      "content": "the"
+     },
+     {
+      "begin": 72.864,
+      "end": 73.106,
+      "content": "third"
+     },
+     {
+      "begin": 73.246,
+      "end": 73.508,
+      "content": "world"
+     },
+     {
+      "begin": 74.252,
+      "end": 74.393,
+      "content": "Turn"
+     },
+     {
+      "begin": 74.533,
+      "end": 74.594,
+      "content": "it"
+     },
+     {
+      "begin": 74.674,
+      "end": 74.734,
+      "content": "up"
+     },
+     {
+      "begin": 74.795,
+      "end": 74.855,
+      "content": "so"
+     },
+     {
+      "begin": 74.935,
+      "end": 75.016,
+      "content": "you"
+     },
+     {
+      "begin": 75.244,
+      "end": 75.244,
+      "content": "can"
+     }
+    ],
+    "align_score": 0.557
+   },
+   {
+    "begin": 75.244,
+    "end": 77.717,
+    "content": "hear the third world Cause we're the third world",
+    "confidence": 0.988,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 75.244,
+      "end": 75.384,
+      "content": "hear"
+     },
+     {
+      "begin": 75.445,
+      "end": 75.505,
+      "content": "the"
+     },
+     {
+      "begin": 75.565,
+      "end": 75.827,
+      "content": "third"
+     },
+     {
+      "begin": 75.947,
+      "end": 76.209,
+      "content": "world"
+     },
+     {
+      "begin": 76.45,
+      "end": 76.611,
+      "content": "Cause"
+     },
+     {
+      "begin": 76.651,
+      "end": 76.812,
+      "content": "we're"
+     },
+     {
+      "begin": 76.832,
+      "end": 76.893,
+      "content": "the"
+     },
+     {
+      "begin": 76.973,
+      "end": 77.234,
+      "content": "third"
+     },
+     {
+      "begin": 77.355,
+      "end": 77.717,
+      "content": "world"
+     }
+    ],
+    "align_score": 0.454
+   },
+   {
+    "begin": 78.406,
+    "end": 80.662,
+    "content": "With the first world problems, we're the only ones",
+    "confidence": 0.881,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 78.406,
+      "end": 78.526,
+      "content": "With"
+     },
+     {
+      "begin": 78.567,
+      "end": 78.647,
+      "content": "the"
+     },
+     {
+      "begin": 78.747,
+      "end": 78.989,
+      "content": "first"
+     },
+     {
+      "begin": 79.089,
+      "end": 79.33,
+      "content": "world"
+     },
+     {
+      "begin": 79.41,
+      "end": 79.953,
+      "content": "problems,"
+     },
+     {
+      "begin": 80.174,
+      "end": 80.315,
+      "content": "we're"
+     },
+     {
+      "begin": 80.355,
+      "end": 80.415,
+      "content": "the"
+     },
+     {
+      "begin": 80.556,
+      "end": 80.662,
+      "content": "only"
+     },
+     {
+      "begin": 80.662,
+      "end": 80.662,
+      "content": "ones"
+     }
+    ],
+    "align_score": 0.595
+   },
+   {
+    "begin": 80.662,
+    "end": 83.217,
+    "content": "you're gonna solve I mean, hear the third world",
+    "confidence": 0.968,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 80.662,
+      "end": 81.084,
+      "content": "you're"
+     },
+     {
+      "begin": 81.125,
+      "end": 81.366,
+      "content": "gonna"
+     },
+     {
+      "begin": 81.467,
+      "end": 81.829,
+      "content": "solve"
+     },
+     {
+      "begin": 81.909,
+      "end": 81.929,
+      "content": "I"
+     },
+     {
+      "begin": 82.01,
+      "end": 82.09,
+      "content": "mean,"
+     },
+     {
+      "begin": 82.171,
+      "end": 82.332,
+      "content": "hear"
+     },
+     {
+      "begin": 82.352,
+      "end": 82.412,
+      "content": "the"
+     },
+     {
+      "begin": 82.513,
+      "end": 83.096,
+      "content": "third"
+     },
+     {
+      "begin": 83.116,
+      "end": 83.217,
+      "content": "world"
+     }
+    ],
+    "align_score": 0.347
+   },
+   {
+    "begin": 83.906,
+    "end": 85.781,
+    "content": "The new world's evolving And I can hear the",
+    "confidence": 0.774,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 83.906,
+      "end": 84.027,
+      "content": "The"
+     },
+     {
+      "begin": 84.147,
+      "end": 84.388,
+      "content": "new"
+     },
+     {
+      "begin": 84.509,
+      "end": 84.77,
+      "content": "world's"
+     },
+     {
+      "begin": 84.851,
+      "end": 85.453,
+      "content": "evolving"
+     },
+     {
+      "begin": 85.534,
+      "end": 85.594,
+      "content": "And"
+     },
+     {
+      "begin": 85.715,
+      "end": 85.735,
+      "content": "I"
+     },
+     {
+      "begin": 85.781,
+      "end": 85.781,
+      "content": "can"
+     },
+     {
+      "begin": 85.781,
+      "end": 85.781,
+      "content": "hear"
+     },
+     {
+      "begin": 85.781,
+      "end": 85.781,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.304
+   },
+   {
+    "begin": 85.781,
+    "end": 89.064,
+    "content": "third world calling, let's hear the third world It's",
+    "confidence": 0.911,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 85.781,
+      "end": 86.142,
+      "content": "third"
+     },
+     {
+      "begin": 86.665,
+      "end": 86.926,
+      "content": "world"
+     },
+     {
+      "begin": 87.007,
+      "end": 87.509,
+      "content": "calling,"
+     },
+     {
+      "begin": 87.549,
+      "end": 87.69,
+      "content": "let's"
+     },
+     {
+      "begin": 87.71,
+      "end": 87.851,
+      "content": "hear"
+     },
+     {
+      "begin": 88.032,
+      "end": 88.293,
+      "content": "the"
+     },
+     {
+      "begin": 88.374,
+      "end": 89.037,
+      "content": "third"
+     },
+     {
+      "begin": 89.064,
+      "end": 89.064,
+      "content": "world"
+     },
+     {
+      "begin": 89.064,
+      "end": 89.064,
+      "content": "It's"
+     }
+    ],
+    "align_score": 0.271
+   },
+   {
+    "begin": 89.064,
+    "end": 90.88,
+    "content": "for the third world, so hear the third world",
+    "confidence": 0.986,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 89.064,
+      "end": 89.164,
+      "content": "for"
+     },
+     {
+      "begin": 89.224,
+      "end": 89.285,
+      "content": "the"
+     },
+     {
+      "begin": 89.385,
+      "end": 89.747,
+      "content": "third"
+     },
+     {
+      "begin": 89.788,
+      "end": 90.089,
+      "content": "world,"
+     },
+     {
+      "begin": 90.25,
+      "end": 90.331,
+      "content": "so"
+     },
+     {
+      "begin": 90.431,
+      "end": 90.652,
+      "content": "hear"
+     },
+     {
+      "begin": 90.753,
+      "end": 90.88,
+      "content": "the"
+     },
+     {
+      "begin": 90.88,
+      "end": 90.88,
+      "content": "third"
+     },
+     {
+      "begin": 90.88,
+      "end": 90.88,
+      "content": "world"
+     }
+    ],
+    "align_score": 0.429
+   },
+   {
+    "begin": 90.88,
+    "end": 93.402,
+    "content": "And hear the third world, and hear the third",
+    "confidence": 0.95,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 90.88,
+      "end": 91.745,
+      "content": "And"
+     },
+     {
+      "begin": 91.806,
+      "end": 91.987,
+      "content": "hear"
+     },
+     {
+      "begin": 92.007,
+      "end": 92.087,
+      "content": "the"
+     },
+     {
+      "begin": 92.168,
+      "end": 92.53,
+      "content": "third"
+     },
+     {
+      "begin": 92.57,
+      "end": 92.832,
+      "content": "world,"
+     },
+     {
+      "begin": 93.053,
+      "end": 93.113,
+      "content": "and"
+     },
+     {
+      "begin": 93.214,
+      "end": 93.402,
+      "content": "hear"
+     },
+     {
+      "begin": 93.402,
+      "end": 93.402,
+      "content": "the"
+     },
+     {
+      "begin": 93.402,
+      "end": 93.402,
+      "content": "third"
+     }
+    ],
+    "align_score": 0.339
+   },
+   {
+    "begin": 93.402,
+    "end": 95.781,
+    "content": "world It's for the third world, so hear the",
+    "confidence": 0.981,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 93.402,
+      "end": 93.844,
+      "content": "world"
+     },
+     {
+      "begin": 94.186,
+      "end": 94.467,
+      "content": "It's"
+     },
+     {
+      "begin": 94.588,
+      "end": 94.688,
+      "content": "for"
+     },
+     {
+      "begin": 94.749,
+      "end": 94.809,
+      "content": "the"
+     },
+     {
+      "begin": 94.91,
+      "end": 95.292,
+      "content": "third"
+     },
+     {
+      "begin": 95.312,
+      "end": 95.573,
+      "content": "world,"
+     },
+     {
+      "begin": 95.774,
+      "end": 95.781,
+      "content": "so"
+     },
+     {
+      "begin": 95.781,
+      "end": 95.781,
+      "content": "hear"
+     },
+     {
+      "begin": 95.781,
+      "end": 95.781,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.541
+   },
+   {
+    "begin": 95.781,
+    "end": 99.384,
+    "content": "third world And hear the third world, for the",
+    "confidence": 0.962,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 95.781,
+      "end": 96.544,
+      "content": "third"
+     },
+     {
+      "begin": 96.665,
+      "end": 96.906,
+      "content": "world"
+     },
+     {
+      "begin": 97.167,
+      "end": 97.248,
+      "content": "And"
+     },
+     {
+      "begin": 97.328,
+      "end": 97.509,
+      "content": "hear"
+     },
+     {
+      "begin": 97.549,
+      "end": 97.609,
+      "content": "the"
+     },
+     {
+      "begin": 97.69,
+      "end": 97.971,
+      "content": "third"
+     },
+     {
+      "begin": 98.071,
+      "end": 98.433,
+      "content": "world,"
+     },
+     {
+      "begin": 99.076,
+      "end": 99.197,
+      "content": "for"
+     },
+     {
+      "begin": 99.384,
+      "end": 99.384,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.444
+   },
+   {
+    "begin": 99.384,
+    "end": 100.941,
+    "content": "third world Shout out to my folks that I",
+    "confidence": 0.978,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 99.384,
+      "end": 99.686,
+      "content": "third"
+     },
+     {
+      "begin": 99.786,
+      "end": 100.048,
+      "content": "world"
+     },
+     {
+      "begin": 100.29,
+      "end": 100.43,
+      "content": "Shout"
+     },
+     {
+      "begin": 100.551,
+      "end": 100.611,
+      "content": "out"
+     },
+     {
+      "begin": 100.632,
+      "end": 100.712,
+      "content": "to"
+     },
+     {
+      "begin": 100.833,
+      "end": 100.893,
+      "content": "my"
+     },
+     {
+      "begin": 100.941,
+      "end": 100.941,
+      "content": "folks"
+     },
+     {
+      "begin": 100.941,
+      "end": 100.941,
+      "content": "that"
+     },
+     {
+      "begin": 100.941,
+      "end": 100.941,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.538
+   },
+   {
+    "begin": 100.941,
+    "end": 103.361,
+    "content": "know I'm gonna heal my world Manifest in this",
+    "confidence": 0.956,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 100.941,
+      "end": 101.423,
+      "content": "know"
+     },
+     {
+      "begin": 101.624,
+      "end": 101.725,
+      "content": "I'm"
+     },
+     {
+      "begin": 101.846,
+      "end": 102.087,
+      "content": "gonna"
+     },
+     {
+      "begin": 102.188,
+      "end": 102.288,
+      "content": "heal"
+     },
+     {
+      "begin": 102.369,
+      "end": 102.469,
+      "content": "my"
+     },
+     {
+      "begin": 102.57,
+      "end": 102.791,
+      "content": "world"
+     },
+     {
+      "begin": 103.032,
+      "end": 103.361,
+      "content": "Manifest"
+     },
+     {
+      "begin": 103.361,
+      "end": 103.361,
+      "content": "in"
+     },
+     {
+      "begin": 103.361,
+      "end": 103.361,
+      "content": "this"
+     }
+    ],
+    "align_score": 0.46
+   },
+   {
+    "begin": 103.361,
+    "end": 106.084,
+    "content": "dream, I put it into every word I got",
+    "confidence": 0.949,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 103.361,
+      "end": 103.662,
+      "content": "dream,"
+     },
+     {
+      "begin": 103.984,
+      "end": 104.004,
+      "content": "I"
+     },
+     {
+      "begin": 104.246,
+      "end": 104.427,
+      "content": "put"
+     },
+     {
+      "begin": 104.507,
+      "end": 104.548,
+      "content": "it"
+     },
+     {
+      "begin": 104.668,
+      "end": 104.829,
+      "content": "into"
+     },
+     {
+      "begin": 105.051,
+      "end": 105.212,
+      "content": "every"
+     },
+     {
+      "begin": 105.292,
+      "end": 105.614,
+      "content": "word"
+     },
+     {
+      "begin": 105.855,
+      "end": 105.875,
+      "content": "I"
+     },
+     {
+      "begin": 105.996,
+      "end": 106.084,
+      "content": "got"
+     }
+    ],
+    "align_score": 0.651
+   },
+   {
+    "begin": 106.084,
+    "end": 107.482,
+    "content": "this pain in my feeling, I'm about to break",
+    "confidence": 0.914,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 106.084,
+      "end": 106.245,
+      "content": "this"
+     },
+     {
+      "begin": 106.286,
+      "end": 106.427,
+      "content": "pain"
+     },
+     {
+      "begin": 106.527,
+      "end": 106.588,
+      "content": "in"
+     },
+     {
+      "begin": 106.668,
+      "end": 106.729,
+      "content": "my"
+     },
+     {
+      "begin": 106.809,
+      "end": 107.152,
+      "content": "feeling,"
+     },
+     {
+      "begin": 107.232,
+      "end": 107.293,
+      "content": "I'm"
+     },
+     {
+      "begin": 107.333,
+      "end": 107.482,
+      "content": "about"
+     },
+     {
+      "begin": 107.482,
+      "end": 107.482,
+      "content": "to"
+     },
+     {
+      "begin": 107.482,
+      "end": 107.482,
+      "content": "break"
+     }
+    ],
+    "align_score": 0.536
+   },
+   {
+    "begin": 107.482,
+    "end": 110.124,
+    "content": "the curse In the sky, I feel your spirit",
+    "confidence": 0.989,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 107.482,
+      "end": 107.562,
+      "content": "the"
+     },
+     {
+      "begin": 108.025,
+      "end": 108.367,
+      "content": "curse"
+     },
+     {
+      "begin": 108.628,
+      "end": 108.669,
+      "content": "In"
+     },
+     {
+      "begin": 108.749,
+      "end": 108.81,
+      "content": "the"
+     },
+     {
+      "begin": 108.83,
+      "end": 109.172,
+      "content": "sky,"
+     },
+     {
+      "begin": 109.333,
+      "end": 109.353,
+      "content": "I"
+     },
+     {
+      "begin": 109.433,
+      "end": 109.554,
+      "content": "feel"
+     },
+     {
+      "begin": 109.574,
+      "end": 109.695,
+      "content": "your"
+     },
+     {
+      "begin": 109.735,
+      "end": 110.124,
+      "content": "spirit"
+     }
+    ],
+    "align_score": 0.403
+   },
+   {
+    "begin": 110.124,
+    "end": 111.941,
+    "content": "when you gone Came from the bottom, they know",
+    "confidence": 0.968,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 110.124,
+      "end": 110.225,
+      "content": "when"
+     },
+     {
+      "begin": 110.285,
+      "end": 110.366,
+      "content": "you"
+     },
+     {
+      "begin": 110.466,
+      "end": 110.949,
+      "content": "gone"
+     },
+     {
+      "begin": 111.15,
+      "end": 111.351,
+      "content": "Came"
+     },
+     {
+      "begin": 111.371,
+      "end": 111.492,
+      "content": "from"
+     },
+     {
+      "begin": 111.552,
+      "end": 111.613,
+      "content": "the"
+     },
+     {
+      "begin": 111.713,
+      "end": 111.941,
+      "content": "bottom,"
+     },
+     {
+      "begin": 111.941,
+      "end": 111.941,
+      "content": "they"
+     },
+     {
+      "begin": 111.941,
+      "end": 111.941,
+      "content": "know"
+     }
+    ],
+    "align_score": 0.494
+   },
+   {
+    "begin": 111.941,
+    "end": 114.662,
+    "content": "my city on the dawn Stacking up like bricks,",
+    "confidence": 0.88,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 111.941,
+      "end": 112.444,
+      "content": "my"
+     },
+     {
+      "begin": 112.545,
+      "end": 112.806,
+      "content": "city"
+     },
+     {
+      "begin": 112.947,
+      "end": 113.007,
+      "content": "on"
+     },
+     {
+      "begin": 113.027,
+      "end": 113.088,
+      "content": "the"
+     },
+     {
+      "begin": 113.208,
+      "end": 113.771,
+      "content": "dawn"
+     },
+     {
+      "begin": 113.912,
+      "end": 114.234,
+      "content": "Stacking"
+     },
+     {
+      "begin": 114.355,
+      "end": 114.395,
+      "content": "up"
+     },
+     {
+      "begin": 114.455,
+      "end": 114.662,
+      "content": "like"
+     },
+     {
+      "begin": 114.662,
+      "end": 114.662,
+      "content": "bricks,"
+     }
+    ],
+    "align_score": 0.407
+   },
+   {
+    "begin": 114.662,
+    "end": 116.741,
+    "content": "I'm bout to build a Superdome Did it for",
+    "confidence": 0.805,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 114.662,
+      "end": 114.863,
+      "content": "I'm"
+     },
+     {
+      "begin": 114.964,
+      "end": 115.125,
+      "content": "bout"
+     },
+     {
+      "begin": 115.145,
+      "end": 115.185,
+      "content": "to"
+     },
+     {
+      "begin": 115.326,
+      "end": 115.467,
+      "content": "build"
+     },
+     {
+      "begin": 115.507,
+      "end": 115.527,
+      "content": "a"
+     },
+     {
+      "begin": 115.648,
+      "end": 116.432,
+      "content": "Superdome"
+     },
+     {
+      "begin": 116.734,
+      "end": 116.741,
+      "content": "Did"
+     },
+     {
+      "begin": 116.741,
+      "end": 116.741,
+      "content": "it"
+     },
+     {
+      "begin": 116.741,
+      "end": 116.741,
+      "content": "for"
+     }
+    ],
+    "align_score": 0.418
+   },
+   {
+    "begin": 116.741,
+    "end": 119.542,
+    "content": "the role, I'm bigger than the Superbowl Only trust",
+    "confidence": 0.901,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 116.741,
+      "end": 116.801,
+      "content": "the"
+     },
+     {
+      "begin": 117.384,
+      "end": 117.565,
+      "content": "role,"
+     },
+     {
+      "begin": 117.585,
+      "end": 117.645,
+      "content": "I'm"
+     },
+     {
+      "begin": 117.766,
+      "end": 118.007,
+      "content": "bigger"
+     },
+     {
+      "begin": 118.088,
+      "end": 118.188,
+      "content": "than"
+     },
+     {
+      "begin": 118.228,
+      "end": 118.289,
+      "content": "the"
+     },
+     {
+      "begin": 118.369,
+      "end": 119.173,
+      "content": "Superbowl"
+     },
+     {
+      "begin": 119.535,
+      "end": 119.542,
+      "content": "Only"
+     },
+     {
+      "begin": 119.542,
+      "end": 119.542,
+      "content": "trust"
+     }
+    ],
+    "align_score": 0.508
+   },
+   {
+    "begin": 119.542,
+    "end": 121.123,
+    "content": "the Lord, I ain't getting off of what you've",
+    "confidence": 0.694,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 119.542,
+      "end": 119.663,
+      "content": "the"
+     },
+     {
+      "begin": 119.743,
+      "end": 119.925,
+      "content": "Lord,"
+     },
+     {
+      "begin": 119.985,
+      "end": 120.005,
+      "content": "I"
+     },
+     {
+      "begin": 120.066,
+      "end": 120.227,
+      "content": "ain't"
+     },
+     {
+      "begin": 120.288,
+      "end": 120.61,
+      "content": "getting"
+     },
+     {
+      "begin": 120.671,
+      "end": 120.751,
+      "content": "off"
+     },
+     {
+      "begin": 120.872,
+      "end": 120.912,
+      "content": "of"
+     },
+     {
+      "begin": 120.953,
+      "end": 121.094,
+      "content": "what"
+     },
+     {
+      "begin": 121.123,
+      "end": 121.123,
+      "content": "you've"
+     }
+    ],
+    "align_score": 0.165
+   },
+   {
+    "begin": 121.123,
+    "end": 122.921,
+    "content": "done told Only trust the Lord, I ain't getting",
+    "confidence": 0.924,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 121.123,
+      "end": 121.344,
+      "content": "done"
+     },
+     {
+      "begin": 121.465,
+      "end": 121.988,
+      "content": "told"
+     },
+     {
+      "begin": 122.25,
+      "end": 122.41,
+      "content": "Only"
+     },
+     {
+      "begin": 122.511,
+      "end": 122.652,
+      "content": "trust"
+     },
+     {
+      "begin": 122.672,
+      "end": 122.732,
+      "content": "the"
+     },
+     {
+      "begin": 122.853,
+      "end": 122.921,
+      "content": "Lord,"
+     },
+     {
+      "begin": 122.921,
+      "end": 122.921,
+      "content": "I"
+     },
+     {
+      "begin": 122.921,
+      "end": 122.921,
+      "content": "ain't"
+     },
+     {
+      "begin": 122.921,
+      "end": 122.921,
+      "content": "getting"
+     }
+    ],
+    "align_score": 0.337
+   },
+   {
+    "begin": 122.921,
+    "end": 125.121,
+    "content": "off of what you've done told Only trust the",
+    "confidence": 0.993,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 122.921,
+      "end": 123.122,
+      "content": "off"
+     },
+     {
+      "begin": 123.424,
+      "end": 123.565,
+      "content": "of"
+     },
+     {
+      "begin": 123.726,
+      "end": 123.866,
+      "content": "what"
+     },
+     {
+      "begin": 123.907,
+      "end": 124.027,
+      "content": "you've"
+     },
+     {
+      "begin": 124.047,
+      "end": 124.188,
+      "content": "done"
+     },
+     {
+      "begin": 124.228,
+      "end": 124.53,
+      "content": "told"
+     },
+     {
+      "begin": 125.033,
+      "end": 125.121,
+      "content": "Only"
+     },
+     {
+      "begin": 125.121,
+      "end": 125.121,
+      "content": "trust"
+     },
+     {
+      "begin": 125.121,
+      "end": 125.121,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.393
+   },
+   {
+    "begin": 125.121,
+    "end": 126.642,
+    "content": "Lord, I ain't getting off of what you've done",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 125.121,
+      "end": 125.423,
+      "content": "Lord,"
+     },
+     {
+      "begin": 125.463,
+      "end": 125.484,
+      "content": "I"
+     },
+     {
+      "begin": 125.705,
+      "end": 125.927,
+      "content": "ain't"
+     },
+     {
+      "begin": 125.947,
+      "end": 126.149,
+      "content": "getting"
+     },
+     {
+      "begin": 126.189,
+      "end": 126.27,
+      "content": "off"
+     },
+     {
+      "begin": 126.371,
+      "end": 126.411,
+      "content": "of"
+     },
+     {
+      "begin": 126.512,
+      "end": 126.642,
+      "content": "what"
+     },
+     {
+      "begin": 126.642,
+      "end": 126.642,
+      "content": "you've"
+     },
+     {
+      "begin": 126.642,
+      "end": 126.642,
+      "content": "done"
+     }
+    ],
+    "align_score": 0.144
+   },
+   {
+    "begin": 126.642,
+    "end": 128.072,
+    "content": "told Oh -oh -oh",
+    "confidence": 0.57,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 126.642,
+      "end": 126.803,
+      "content": "told"
+     },
+     {
+      "begin": 126.864,
+      "end": 127.005,
+      "content": "Oh"
+     },
+     {
+      "begin": 127.166,
+      "end": 127.307,
+      "content": "-oh"
+     },
+     {
+      "begin": 127.89,
+      "end": 128.072,
+      "content": "-oh"
+     }
+    ],
+    "align_score": 0.139
+   }
+  ]
+ }
+}

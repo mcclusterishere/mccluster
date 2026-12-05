@@ -1,0 +1,1212 @@
+{
+ "duration_seconds": 97,
+ "language": "en",
+ "songTitle": "Dealer Plates (B-Side)",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T21:38:19.863Z",
+  "confidence": 0.818,
+  "mismatched_lines": 2,
+  "sheet_lines": 0,
+  "heard_words": 190,
+  "ctc_aligned_lines": 21,
+  "timing": {
+   "align_seconds": 9.9,
+   "separate_seconds": 56.1,
+   "asr_seconds": 57.1,
+   "map_seconds": 0
+  }
+ },
+ "plain": "Do the Diller plates,\nI just printed tax for the interstate I just\nhit the auction, I'm bittin' lanes Just hand me\nthe ox, I'll get you paid Diller plates, Diller\nplates I'm convinced why, if you with the gang\nDo with the cops, just playin' the tank Just\nhand me the outside, get your pay Till I\nplay this For the low, get your rights Spin\nthe bag, print your tags Print your tags, print\nyour tags More control, this device Trigger that, switch\nyour tags Switch your tags, switch your tags Run\nintense, catch it black Rig the back, bust a\nlick Hit the dash, really fast Button click, different\ntags Mission passed, money clicked Did the math, split\nthe cash Dilla plates I just printed tops for\nthe interstate I just hit the auction, I'm bidding\nlanes Just hand me the ox, I'll get you\npaid Dilla plates, Dilla plates I can then swap\nif you with the gang If you with the\ncops, just playing a tank Just hand me the\nox, I'll get you paid Dilla plates\nSee you next time.\nWe'll be right back.",
+ "timed": {
+  "line": [
+   {
+    "begin": 9.187,
+    "end": 11.54,
+    "content": "Do the Diller plates,",
+    "confidence": 0.418,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 9.187,
+      "end": 9.288,
+      "content": "Do"
+     },
+     {
+      "begin": 9.449,
+      "end": 9.529,
+      "content": "the"
+     },
+     {
+      "begin": 9.69,
+      "end": 10.092,
+      "content": "Diller"
+     },
+     {
+      "begin": 10.474,
+      "end": 11.54,
+      "content": "plates,"
+     }
+    ],
+    "align_score": 0.123
+   },
+   {
+    "begin": 12.861,
+    "end": 16.962,
+    "content": "I just printed tax for the interstate I just",
+    "confidence": 0.773,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 12.861,
+      "end": 12.881,
+      "content": "I"
+     },
+     {
+      "begin": 13.905,
+      "end": 14.046,
+      "content": "just"
+     },
+     {
+      "begin": 14.126,
+      "end": 14.387,
+      "content": "printed"
+     },
+     {
+      "begin": 14.507,
+      "end": 14.728,
+      "content": "tax"
+     },
+     {
+      "begin": 14.889,
+      "end": 15.009,
+      "content": "for"
+     },
+     {
+      "begin": 15.07,
+      "end": 15.23,
+      "content": "the"
+     },
+     {
+      "begin": 15.351,
+      "end": 15.913,
+      "content": "interstate"
+     },
+     {
+      "begin": 16.857,
+      "end": 16.877,
+      "content": "I"
+     },
+     {
+      "begin": 16.962,
+      "end": 16.962,
+      "content": "just"
+     }
+    ],
+    "align_score": 0.621
+   },
+   {
+    "begin": 16.962,
+    "end": 19.961,
+    "content": "hit the auction, I'm bittin' lanes Just hand me",
+    "confidence": 0.921,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 16.962,
+      "end": 17.103,
+      "content": "hit"
+     },
+     {
+      "begin": 17.143,
+      "end": 17.223,
+      "content": "the"
+     },
+     {
+      "begin": 17.545,
+      "end": 18.007,
+      "content": "auction,"
+     },
+     {
+      "begin": 18.127,
+      "end": 18.188,
+      "content": "I'm"
+     },
+     {
+      "begin": 18.328,
+      "end": 18.63,
+      "content": "bittin'"
+     },
+     {
+      "begin": 18.71,
+      "end": 19.011,
+      "content": "lanes"
+     },
+     {
+      "begin": 19.835,
+      "end": 19.961,
+      "content": "Just"
+     },
+     {
+      "begin": 19.961,
+      "end": 19.961,
+      "content": "hand"
+     },
+     {
+      "begin": 19.961,
+      "end": 19.961,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.416
+   },
+   {
+    "begin": 19.961,
+    "end": 24.763,
+    "content": "the ox, I'll get you paid Diller plates, Diller",
+    "confidence": 0.865,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 19.961,
+      "end": 20.342,
+      "content": "the"
+     },
+     {
+      "begin": 20.663,
+      "end": 20.784,
+      "content": "ox,"
+     },
+     {
+      "begin": 21.225,
+      "end": 21.346,
+      "content": "I'll"
+     },
+     {
+      "begin": 21.366,
+      "end": 21.486,
+      "content": "get"
+     },
+     {
+      "begin": 21.567,
+      "end": 21.647,
+      "content": "you"
+     },
+     {
+      "begin": 21.747,
+      "end": 22.028,
+      "content": "paid"
+     },
+     {
+      "begin": 22.892,
+      "end": 23.173,
+      "content": "Diller"
+     },
+     {
+      "begin": 23.273,
+      "end": 23.594,
+      "content": "plates,"
+     },
+     {
+      "begin": 24.397,
+      "end": 24.763,
+      "content": "Diller"
+     }
+    ],
+    "align_score": 0.532
+   },
+   {
+    "begin": 24.763,
+    "end": 28.218,
+    "content": "plates I'm convinced why, if you with the gang",
+    "confidence": 0.852,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 24.763,
+      "end": 25.085,
+      "content": "plates"
+     },
+     {
+      "begin": 25.989,
+      "end": 26.049,
+      "content": "I'm"
+     },
+     {
+      "begin": 26.089,
+      "end": 26.591,
+      "content": "convinced"
+     },
+     {
+      "begin": 26.712,
+      "end": 26.852,
+      "content": "why,"
+     },
+     {
+      "begin": 27.133,
+      "end": 27.174,
+      "content": "if"
+     },
+     {
+      "begin": 27.254,
+      "end": 27.334,
+      "content": "you"
+     },
+     {
+      "begin": 27.415,
+      "end": 27.575,
+      "content": "with"
+     },
+     {
+      "begin": 27.635,
+      "end": 27.696,
+      "content": "the"
+     },
+     {
+      "begin": 27.796,
+      "end": 28.218,
+      "content": "gang"
+     }
+    ],
+    "align_score": 0.503
+   },
+   {
+    "begin": 29.086,
+    "end": 32.158,
+    "content": "Do with the cops, just playin' the tank Just",
+    "confidence": 0.644,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 29.086,
+      "end": 29.207,
+      "content": "Do"
+     },
+     {
+      "begin": 29.307,
+      "end": 29.468,
+      "content": "with"
+     },
+     {
+      "begin": 29.528,
+      "end": 29.588,
+      "content": "the"
+     },
+     {
+      "begin": 29.708,
+      "end": 30.01,
+      "content": "cops,"
+     },
+     {
+      "begin": 30.07,
+      "end": 30.271,
+      "content": "just"
+     },
+     {
+      "begin": 30.291,
+      "end": 30.652,
+      "content": "playin'"
+     },
+     {
+      "begin": 30.692,
+      "end": 30.772,
+      "content": "the"
+     },
+     {
+      "begin": 30.853,
+      "end": 31.154,
+      "content": "tank"
+     },
+     {
+      "begin": 31.997,
+      "end": 32.158,
+      "content": "Just"
+     }
+    ],
+    "align_score": 0.587
+   },
+   {
+    "begin": 32.183,
+    "end": 35.363,
+    "content": "hand me the outside, get your pay Till I",
+    "confidence": 0.737,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 32.183,
+      "end": 32.384,
+      "content": "hand"
+     },
+     {
+      "begin": 32.404,
+      "end": 32.504,
+      "content": "me"
+     },
+     {
+      "begin": 32.585,
+      "end": 32.645,
+      "content": "the"
+     },
+     {
+      "begin": 32.826,
+      "end": 33.529,
+      "content": "outside,"
+     },
+     {
+      "begin": 33.549,
+      "end": 33.65,
+      "content": "get"
+     },
+     {
+      "begin": 33.69,
+      "end": 33.831,
+      "content": "your"
+     },
+     {
+      "begin": 33.911,
+      "end": 34.172,
+      "content": "pay"
+     },
+     {
+      "begin": 35.036,
+      "end": 35.217,
+      "content": "Till"
+     },
+     {
+      "begin": 35.363,
+      "end": 35.363,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.468
+   },
+   {
+    "begin": 35.363,
+    "end": 38.978,
+    "content": "play this For the low, get your rights Spin",
+    "confidence": 0.818,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 35.363,
+      "end": 35.785,
+      "content": "play"
+     },
+     {
+      "begin": 36.026,
+      "end": 36.427,
+      "content": "this"
+     },
+     {
+      "begin": 36.568,
+      "end": 36.688,
+      "content": "For"
+     },
+     {
+      "begin": 36.749,
+      "end": 36.829,
+      "content": "the"
+     },
+     {
+      "begin": 36.929,
+      "end": 37.251,
+      "content": "low,"
+     },
+     {
+      "begin": 37.692,
+      "end": 37.813,
+      "content": "get"
+     },
+     {
+      "begin": 37.913,
+      "end": 37.994,
+      "content": "your"
+     },
+     {
+      "begin": 38.094,
+      "end": 38.636,
+      "content": "rights"
+     },
+     {
+      "begin": 38.757,
+      "end": 38.978,
+      "content": "Spin"
+     }
+    ],
+    "align_score": 0.57
+   },
+   {
+    "begin": 39.003,
+    "end": 41.962,
+    "content": "the bag, print your tags Print your tags, print",
+    "confidence": 0.87,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 39.003,
+      "end": 39.104,
+      "content": "the"
+     },
+     {
+      "begin": 39.224,
+      "end": 39.526,
+      "content": "bag,"
+     },
+     {
+      "begin": 39.646,
+      "end": 39.827,
+      "content": "print"
+     },
+     {
+      "begin": 39.867,
+      "end": 39.948,
+      "content": "your"
+     },
+     {
+      "begin": 40.028,
+      "end": 40.49,
+      "content": "tags"
+     },
+     {
+      "begin": 40.812,
+      "end": 40.972,
+      "content": "Print"
+     },
+     {
+      "begin": 41.013,
+      "end": 41.113,
+      "content": "your"
+     },
+     {
+      "begin": 41.173,
+      "end": 41.555,
+      "content": "tags,"
+     },
+     {
+      "begin": 41.877,
+      "end": 41.962,
+      "content": "print"
+     }
+    ],
+    "align_score": 0.445
+   },
+   {
+    "begin": 41.962,
+    "end": 45.481,
+    "content": "your tags More control, this device Trigger that, switch",
+    "confidence": 0.962,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 41.962,
+      "end": 42.163,
+      "content": "your"
+     },
+     {
+      "begin": 42.243,
+      "end": 42.565,
+      "content": "tags"
+     },
+     {
+      "begin": 42.625,
+      "end": 42.786,
+      "content": "More"
+     },
+     {
+      "begin": 42.826,
+      "end": 43.308,
+      "content": "control,"
+     },
+     {
+      "begin": 43.81,
+      "end": 43.95,
+      "content": "this"
+     },
+     {
+      "begin": 44.01,
+      "end": 44.472,
+      "content": "device"
+     },
+     {
+      "begin": 44.914,
+      "end": 45.195,
+      "content": "Trigger"
+     },
+     {
+      "begin": 45.235,
+      "end": 45.336,
+      "content": "that,"
+     },
+     {
+      "begin": 45.481,
+      "end": 45.481,
+      "content": "switch"
+     }
+    ],
+    "align_score": 0.651
+   },
+   {
+    "begin": 45.481,
+    "end": 48.481,
+    "content": "your tags Switch your tags, switch your tags Run",
+    "confidence": 0.929,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.481,
+      "end": 45.843,
+      "content": "your"
+     },
+     {
+      "begin": 46.084,
+      "end": 46.486,
+      "content": "tags"
+     },
+     {
+      "begin": 46.787,
+      "end": 47.028,
+      "content": "Switch"
+     },
+     {
+      "begin": 47.069,
+      "end": 47.149,
+      "content": "your"
+     },
+     {
+      "begin": 47.229,
+      "end": 47.611,
+      "content": "tags,"
+     },
+     {
+      "begin": 47.933,
+      "end": 48.154,
+      "content": "switch"
+     },
+     {
+      "begin": 48.194,
+      "end": 48.274,
+      "content": "your"
+     },
+     {
+      "begin": 48.355,
+      "end": 48.481,
+      "content": "tags"
+     },
+     {
+      "begin": 48.481,
+      "end": 48.481,
+      "content": "Run"
+     }
+    ],
+    "align_score": 0.443
+   },
+   {
+    "begin": 48.481,
+    "end": 52.102,
+    "content": "intense, catch it black Rig the back, bust a",
+    "confidence": 0.891,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 48.481,
+      "end": 49.345,
+      "content": "intense,"
+     },
+     {
+      "begin": 49.867,
+      "end": 50.028,
+      "content": "catch"
+     },
+     {
+      "begin": 50.088,
+      "end": 50.129,
+      "content": "it"
+     },
+     {
+      "begin": 50.229,
+      "end": 50.49,
+      "content": "black"
+     },
+     {
+      "begin": 50.992,
+      "end": 51.113,
+      "content": "Rig"
+     },
+     {
+      "begin": 51.193,
+      "end": 51.274,
+      "content": "the"
+     },
+     {
+      "begin": 51.354,
+      "end": 51.555,
+      "content": "back,"
+     },
+     {
+      "begin": 51.736,
+      "end": 51.917,
+      "content": "bust"
+     },
+     {
+      "begin": 52.102,
+      "end": 52.102,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.708
+   },
+   {
+    "begin": 52.102,
+    "end": 56.203,
+    "content": "lick Hit the dash, really fast Button click, different",
+    "confidence": 0.919,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 52.102,
+      "end": 52.303,
+      "content": "lick"
+     },
+     {
+      "begin": 52.925,
+      "end": 53.006,
+      "content": "Hit"
+     },
+     {
+      "begin": 53.086,
+      "end": 53.146,
+      "content": "the"
+     },
+     {
+      "begin": 53.287,
+      "end": 53.628,
+      "content": "dash,"
+     },
+     {
+      "begin": 54.07,
+      "end": 54.25,
+      "content": "really"
+     },
+     {
+      "begin": 54.411,
+      "end": 54.732,
+      "content": "fast"
+     },
+     {
+      "begin": 54.833,
+      "end": 55.054,
+      "content": "Button"
+     },
+     {
+      "begin": 55.194,
+      "end": 55.415,
+      "content": "click,"
+     },
+     {
+      "begin": 55.937,
+      "end": 56.203,
+      "content": "different"
+     }
+    ],
+    "align_score": 0.6
+   },
+   {
+    "begin": 56.203,
+    "end": 60.243,
+    "content": "tags Mission passed, money clicked Did the math, split",
+    "confidence": 0.821,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 56.203,
+      "end": 56.664,
+      "content": "tags"
+     },
+     {
+      "begin": 57.066,
+      "end": 57.307,
+      "content": "Mission"
+     },
+     {
+      "begin": 57.427,
+      "end": 57.769,
+      "content": "passed,"
+     },
+     {
+      "begin": 57.849,
+      "end": 58.03,
+      "content": "money"
+     },
+     {
+      "begin": 58.17,
+      "end": 58.511,
+      "content": "clicked"
+     },
+     {
+      "begin": 58.973,
+      "end": 59.094,
+      "content": "Did"
+     },
+     {
+      "begin": 59.154,
+      "end": 59.214,
+      "content": "the"
+     },
+     {
+      "begin": 59.334,
+      "end": 59.636,
+      "content": "math,"
+     },
+     {
+      "begin": 60.017,
+      "end": 60.243,
+      "content": "split"
+     }
+    ],
+    "align_score": 0.551
+   },
+   {
+    "begin": 60.243,
+    "end": 63.12,
+    "content": "the cash Dilla plates I just printed tops for",
+    "confidence": 0.859,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 60.243,
+      "end": 60.323,
+      "content": "the"
+     },
+     {
+      "begin": 60.464,
+      "end": 60.785,
+      "content": "cash"
+     },
+     {
+      "begin": 60.845,
+      "end": 61.066,
+      "content": "Dilla"
+     },
+     {
+      "begin": 61.207,
+      "end": 61.589,
+      "content": "plates"
+     },
+     {
+      "begin": 62.412,
+      "end": 62.432,
+      "content": "I"
+     },
+     {
+      "begin": 62.533,
+      "end": 62.653,
+      "content": "just"
+     },
+     {
+      "begin": 62.734,
+      "end": 63.015,
+      "content": "printed"
+     },
+     {
+      "begin": 63.12,
+      "end": 63.12,
+      "content": "tops"
+     },
+     {
+      "begin": 63.12,
+      "end": 63.12,
+      "content": "for"
+     }
+    ],
+    "align_score": 0.445
+   },
+   {
+    "begin": 63.12,
+    "end": 66.681,
+    "content": "the interstate I just hit the auction, I'm bidding",
+    "confidence": 0.901,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 63.12,
+      "end": 63.261,
+      "content": "the"
+     },
+     {
+      "begin": 63.562,
+      "end": 64.466,
+      "content": "interstate"
+     },
+     {
+      "begin": 65.45,
+      "end": 65.47,
+      "content": "I"
+     },
+     {
+      "begin": 65.571,
+      "end": 65.711,
+      "content": "just"
+     },
+     {
+      "begin": 65.772,
+      "end": 65.892,
+      "content": "hit"
+     },
+     {
+      "begin": 65.952,
+      "end": 66.053,
+      "content": "the"
+     },
+     {
+      "begin": 66.234,
+      "end": 66.635,
+      "content": "auction,"
+     },
+     {
+      "begin": 66.681,
+      "end": 66.681,
+      "content": "I'm"
+     },
+     {
+      "begin": 66.681,
+      "end": 66.681,
+      "content": "bidding"
+     }
+    ],
+    "align_score": 0.442
+   },
+   {
+    "begin": 66.681,
+    "end": 70.342,
+    "content": "lanes Just hand me the ox, I'll get you",
+    "confidence": 0.904,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 66.681,
+      "end": 67.103,
+      "content": "lanes"
+     },
+     {
+      "begin": 68.429,
+      "end": 68.61,
+      "content": "Just"
+     },
+     {
+      "begin": 68.67,
+      "end": 68.831,
+      "content": "hand"
+     },
+     {
+      "begin": 68.871,
+      "end": 68.951,
+      "content": "me"
+     },
+     {
+      "begin": 69.052,
+      "end": 69.132,
+      "content": "the"
+     },
+     {
+      "begin": 69.253,
+      "end": 69.393,
+      "content": "ox,"
+     },
+     {
+      "begin": 69.835,
+      "end": 69.936,
+      "content": "I'll"
+     },
+     {
+      "begin": 69.976,
+      "end": 70.097,
+      "content": "get"
+     },
+     {
+      "begin": 70.177,
+      "end": 70.342,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.44
+   },
+   {
+    "begin": 70.342,
+    "end": 75.061,
+    "content": "paid Dilla plates, Dilla plates I can then swap",
+    "confidence": 0.874,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 70.342,
+      "end": 70.563,
+      "content": "paid"
+     },
+     {
+      "begin": 71.486,
+      "end": 71.767,
+      "content": "Dilla"
+     },
+     {
+      "begin": 71.867,
+      "end": 72.208,
+      "content": "plates,"
+     },
+     {
+      "begin": 72.991,
+      "end": 73.292,
+      "content": "Dilla"
+     },
+     {
+      "begin": 73.372,
+      "end": 73.713,
+      "content": "plates"
+     },
+     {
+      "begin": 74.596,
+      "end": 74.616,
+      "content": "I"
+     },
+     {
+      "begin": 74.716,
+      "end": 74.816,
+      "content": "can"
+     },
+     {
+      "begin": 74.937,
+      "end": 75.061,
+      "content": "then"
+     },
+     {
+      "begin": 75.061,
+      "end": 75.061,
+      "content": "swap"
+     }
+    ],
+    "align_score": 0.531
+   },
+   {
+    "begin": 75.061,
+    "end": 78.217,
+    "content": "if you with the gang If you with the",
+    "confidence": 0.933,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 75.061,
+      "end": 75.323,
+      "content": "if"
+     },
+     {
+      "begin": 75.825,
+      "end": 75.966,
+      "content": "you"
+     },
+     {
+      "begin": 76.026,
+      "end": 76.207,
+      "content": "with"
+     },
+     {
+      "begin": 76.227,
+      "end": 76.307,
+      "content": "the"
+     },
+     {
+      "begin": 76.388,
+      "end": 76.709,
+      "content": "gang"
+     },
+     {
+      "begin": 77.574,
+      "end": 77.614,
+      "content": "If"
+     },
+     {
+      "begin": 77.694,
+      "end": 77.835,
+      "content": "you"
+     },
+     {
+      "begin": 77.956,
+      "end": 78.076,
+      "content": "with"
+     },
+     {
+      "begin": 78.137,
+      "end": 78.217,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.455
+   },
+   {
+    "begin": 78.323,
+    "end": 81.423,
+    "content": "cops, just playing a tank Just hand me the",
+    "confidence": 0.865,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 78.323,
+      "end": 78.605,
+      "content": "cops,"
+     },
+     {
+      "begin": 78.685,
+      "end": 78.886,
+      "content": "just"
+     },
+     {
+      "begin": 78.926,
+      "end": 79.248,
+      "content": "playing"
+     },
+     {
+      "begin": 79.328,
+      "end": 79.348,
+      "content": "a"
+     },
+     {
+      "begin": 79.428,
+      "end": 79.75,
+      "content": "tank"
+     },
+     {
+      "begin": 80.614,
+      "end": 80.755,
+      "content": "Just"
+     },
+     {
+      "begin": 80.795,
+      "end": 80.996,
+      "content": "hand"
+     },
+     {
+      "begin": 81.036,
+      "end": 81.116,
+      "content": "me"
+     },
+     {
+      "begin": 81.217,
+      "end": 81.423,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.528
+   },
+   {
+    "begin": 81.423,
+    "end": 85.12,
+    "content": "ox, I'll get you paid Dilla plates",
+    "confidence": 0.935,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 81.423,
+      "end": 81.564,
+      "content": "ox,"
+     },
+     {
+      "begin": 82.026,
+      "end": 82.126,
+      "content": "I'll"
+     },
+     {
+      "begin": 82.146,
+      "end": 82.267,
+      "content": "get"
+     },
+     {
+      "begin": 82.307,
+      "end": 82.388,
+      "content": "you"
+     },
+     {
+      "begin": 82.528,
+      "end": 82.85,
+      "content": "paid"
+     },
+     {
+      "begin": 83.633,
+      "end": 83.894,
+      "content": "Dilla"
+     },
+     {
+      "begin": 83.995,
+      "end": 85.12,
+      "content": "plates"
+     }
+    ],
+    "align_score": 0.422
+   },
+   {
+    "begin": 86.68,
+    "end": 87.68,
+    "content": "See you next time.",
+    "confidence": 0.382,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 86.68,
+      "end": 86.96,
+      "content": "See"
+     },
+     {
+      "begin": 86.96,
+      "end": 87.68,
+      "content": "you"
+     },
+     {
+      "begin": 87.68,
+      "end": 87.68,
+      "content": "next"
+     },
+     {
+      "begin": 87.68,
+      "end": 87.68,
+      "content": "time."
+     }
+    ],
+    "align_score": 0.097
+   },
+   {
+    "begin": 87.68,
+    "end": 88.78,
+    "content": "We'll be right back.",
+    "confidence": 0.744,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 87.68,
+      "end": 87.9,
+      "content": "We'll"
+     },
+     {
+      "begin": 87.9,
+      "end": 87.9,
+      "content": "be"
+     },
+     {
+      "begin": 87.9,
+      "end": 88.54,
+      "content": "right"
+     },
+     {
+      "begin": 88.54,
+      "end": 88.78,
+      "content": "back."
+     }
+    ],
+    "align_score": 0.116
+   }
+  ]
+ }
+}

@@ -736,17 +736,21 @@ body.music-v2 .appbar__tab.is-active{color:#fff}
 }
 
 /* Release credits are catalogue facts shared by the listening room and artist profiles. */
+/* The Equity Uprise verified badge is the owner's supplied mark, scaled only: no plate, border or box (owner,
+   2026-12-05). The white mark sits on the music pages' dark ground; the supplied dark mark takes over by day. */
 .artist__credit-badge {
-  display: inline-block;
-  max-width: 100%;
-  padding: .18rem .4rem;
-  border: 1px solid currentColor;
-  border-radius: .45rem;
-  color: inherit;
-  font: 700 .7rem/1.2 var(--ui, sans-serif);
-  overflow-wrap: anywhere;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  line-height: 0;
+  vertical-align: middle;
 }
 .artist__credit-badge[hidden] { display: none; }
+.artist__credit-mark { display: block; width: 13px; height: 13px; object-fit: contain; opacity: .85; }
+#artistCreditBadge .artist__credit-mark { width: 16px; height: 16px; }
+.artist__credit-mark--dark { display: none; }
+html[data-daylight="day"] .artist__credit-mark--white { display: none; }
+html[data-daylight="day"] .artist__credit-mark--dark { display: block; }
 .artist-relations { margin: 1.25rem 0; }
 .artist-relations h2 { font: 700 1rem/1.3 var(--ui, sans-serif); }
 .artist-relations ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; list-style: none; margin: .5rem 0; padding: 0; }

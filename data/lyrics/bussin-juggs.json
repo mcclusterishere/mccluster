@@ -1,0 +1,2202 @@
+{
+ "duration_seconds": 119,
+ "language": "en",
+ "songTitle": "Bussin' Juggs",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T21:58:34.334Z",
+  "confidence": 0.918,
+  "mismatched_lines": 0,
+  "sheet_lines": 0,
+  "heard_words": 336,
+  "ctc_aligned_lines": 48,
+  "timing": {
+   "align_seconds": 15.1,
+   "separate_seconds": 63.2,
+   "asr_seconds": 101.7,
+   "map_seconds": 0
+  }
+ },
+ "plain": "Send that shimmy right off in the package, dog.\nMade a killer for a living.\nIt's a trap -a -thon.\nI'm lapping, y 'all.\nDripping sauce.\nThanks to Apple Store.\nI got applesauce.\nMove it double time.\nHalf the cost.\nSend that shimmy right off in the package, dog.\nI just made a killer for a living.\nIt's a trap -a -thon.\nAnd I'm lapping, y 'all.\nDripping sauce.\nThanks to Apple Store.\nI got applesauce.\nMove it double time.\nHalf the cost.\nShe hit a lick and cooked me dinner.\nOoh, I got myself a winner I got her\ntrappin' on Tinder\nTrappin' on Tinder I was trappin' on Clover Met\nthis girl who never sober She dribbin' around like\nmy chauffeur Bushing jokes in a Rover I told\nher, baby girl, I love you Fun to plug,\nyou the plug too Let's get this bag and\nnever fumble Now she trappin' on Bumble Got my\nmissus in checko Always gettin' to a check hole\nAlways trappin' on let go Hold on, let go\nWhy these bumble bitches blocking us?\nOnly mad cause I don't wanna fuck Now I'm\ntrapping all off a rub I'm trapping all off\na rub I'm the middle man, I'm not the\nplug But I tell these bitches that I'm the\nplug Got a lot of grub If I eat,\nwe all eat, I gotta grub Nigga, gotta grub\nShe is massage therapist And she wanna rub I\nsaid, baby girl, you can get it And these\ndrugs Gotta give me the payment\nI got you proclaiming amen I got you loving\nit, how we doing it?\nBaby girl, you love me like an angel I\ncame to save you and I ain't saving these\nsouls I'm trapped, I'm trapped on a road I\ncan't stop it, I'm on go Oh, oh, oh,\noh, oh, oh, oh, oh, oh, oh,\noh, oh, oh, oh, oh, oh, oh, oh, oh,\noh, oh, oh, oh, oh, oh, oh, oh, oh,\noh, oh,",
+ "timed": {
+  "line": [
+   {
+    "begin": 0.221,
+    "end": 3.257,
+    "content": "Send that shimmy right off in the package, dog.",
+    "confidence": 0.77,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 0.221,
+      "end": 0.462,
+      "content": "Send"
+     },
+     {
+      "begin": 0.523,
+      "end": 0.643,
+      "content": "that"
+     },
+     {
+      "begin": 0.744,
+      "end": 1.005,
+      "content": "shimmy"
+     },
+     {
+      "begin": 1.166,
+      "end": 1.468,
+      "content": "right"
+     },
+     {
+      "begin": 1.79,
+      "end": 1.93,
+      "content": "off"
+     },
+     {
+      "begin": 2.071,
+      "end": 2.111,
+      "content": "in"
+     },
+     {
+      "begin": 2.192,
+      "end": 2.252,
+      "content": "the"
+     },
+     {
+      "begin": 2.353,
+      "end": 2.855,
+      "content": "package,"
+     },
+     {
+      "begin": 2.916,
+      "end": 3.257,
+      "content": "dog."
+     }
+    ],
+    "align_score": 0.625
+   },
+   {
+    "begin": 3.645,
+    "end": 5.439,
+    "content": "Made a killer for a living.",
+    "confidence": 0.905,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 3.645,
+      "end": 3.806,
+      "content": "Made"
+     },
+     {
+      "begin": 3.867,
+      "end": 3.887,
+      "content": "a"
+     },
+     {
+      "begin": 3.927,
+      "end": 4.169,
+      "content": "killer"
+     },
+     {
+      "begin": 4.189,
+      "end": 4.411,
+      "content": "for"
+     },
+     {
+      "begin": 4.492,
+      "end": 4.512,
+      "content": "a"
+     },
+     {
+      "begin": 4.572,
+      "end": 5.439,
+      "content": "living."
+     }
+    ],
+    "align_score": 0.606
+   },
+   {
+    "begin": 5.507,
+    "end": 6.924,
+    "content": "It's a trap -a -thon.",
+    "confidence": 0.959,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 5.507,
+      "end": 5.608,
+      "content": "It's"
+     },
+     {
+      "begin": 5.708,
+      "end": 5.728,
+      "content": "a"
+     },
+     {
+      "begin": 5.829,
+      "end": 6.192,
+      "content": "trap"
+     },
+     {
+      "begin": 6.272,
+      "end": 6.292,
+      "content": "-a"
+     },
+     {
+      "begin": 6.393,
+      "end": 6.924,
+      "content": "-thon."
+     }
+    ],
+    "align_score": 0.489
+   },
+   {
+    "begin": 6.924,
+    "end": 8.106,
+    "content": "I'm lapping, y 'all.",
+    "confidence": 0.955,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 6.924,
+      "end": 7.126,
+      "content": "I'm"
+     },
+     {
+      "begin": 7.227,
+      "end": 7.651,
+      "content": "lapping,"
+     },
+     {
+      "begin": 7.732,
+      "end": 7.752,
+      "content": "y"
+     },
+     {
+      "begin": 8.106,
+      "end": 8.106,
+      "content": "'all."
+     }
+    ],
+    "align_score": 0.267
+   },
+   {
+    "begin": 8.106,
+    "end": 9.045,
+    "content": "Dripping sauce.",
+    "confidence": 0.981,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 8.106,
+      "end": 8.49,
+      "content": "Dripping"
+     },
+     {
+      "begin": 8.571,
+      "end": 9.045,
+      "content": "sauce."
+     }
+    ],
+    "align_score": 0.53
+   },
+   {
+    "begin": 9.045,
+    "end": 10.337,
+    "content": "Thanks to Apple Store.",
+    "confidence": 0.982,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 9.045,
+      "end": 9.267,
+      "content": "Thanks"
+     },
+     {
+      "begin": 9.328,
+      "end": 9.388,
+      "content": "to"
+     },
+     {
+      "begin": 9.57,
+      "end": 9.832,
+      "content": "Apple"
+     },
+     {
+      "begin": 9.913,
+      "end": 10.337,
+      "content": "Store."
+     }
+    ],
+    "align_score": 0.819
+   },
+   {
+    "begin": 10.425,
+    "end": 11.665,
+    "content": "I got applesauce.",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 10.425,
+      "end": 10.446,
+      "content": "I"
+     },
+     {
+      "begin": 10.526,
+      "end": 10.708,
+      "content": "got"
+     },
+     {
+      "begin": 10.849,
+      "end": 11.665,
+      "content": "applesauce."
+     }
+    ],
+    "align_score": 0.786
+   },
+   {
+    "begin": 11.665,
+    "end": 13.027,
+    "content": "Move it double time.",
+    "confidence": 0.94,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 11.665,
+      "end": 11.887,
+      "content": "Move"
+     },
+     {
+      "begin": 11.968,
+      "end": 12.009,
+      "content": "it"
+     },
+     {
+      "begin": 12.109,
+      "end": 12.432,
+      "content": "double"
+     },
+     {
+      "begin": 12.513,
+      "end": 13.027,
+      "content": "time."
+     }
+    ],
+    "align_score": 0.55
+   },
+   {
+    "begin": 13.027,
+    "end": 14.096,
+    "content": "Half the cost.",
+    "confidence": 0.951,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.027,
+      "end": 13.31,
+      "content": "Half"
+     },
+     {
+      "begin": 13.411,
+      "end": 13.491,
+      "content": "the"
+     },
+     {
+      "begin": 13.592,
+      "end": 14.096,
+      "content": "cost."
+     }
+    ],
+    "align_score": 0.862
+   },
+   {
+    "begin": 14.283,
+    "end": 16.72,
+    "content": "Send that shimmy right off in the package, dog.",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 14.283,
+      "end": 14.504,
+      "content": "Send"
+     },
+     {
+      "begin": 14.544,
+      "end": 14.685,
+      "content": "that"
+     },
+     {
+      "begin": 14.765,
+      "end": 15.147,
+      "content": "shimmy"
+     },
+     {
+      "begin": 15.288,
+      "end": 15.629,
+      "content": "right"
+     },
+     {
+      "begin": 15.911,
+      "end": 16.031,
+      "content": "off"
+     },
+     {
+      "begin": 16.172,
+      "end": 16.212,
+      "content": "in"
+     },
+     {
+      "begin": 16.293,
+      "end": 16.353,
+      "content": "the"
+     },
+     {
+      "begin": 16.473,
+      "end": 16.72,
+      "content": "package,"
+     },
+     {
+      "begin": 16.72,
+      "end": 16.72,
+      "content": "dog."
+     }
+    ],
+    "align_score": 0.44
+   },
+   {
+    "begin": 16.72,
+    "end": 18.982,
+    "content": "I just made a killer for a living.",
+    "confidence": 0.95,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 16.72,
+      "end": 16.74,
+      "content": "I"
+     },
+     {
+      "begin": 17.022,
+      "end": 17.767,
+      "content": "just"
+     },
+     {
+      "begin": 17.807,
+      "end": 17.948,
+      "content": "made"
+     },
+     {
+      "begin": 18.029,
+      "end": 18.049,
+      "content": "a"
+     },
+     {
+      "begin": 18.089,
+      "end": 18.371,
+      "content": "killer"
+     },
+     {
+      "begin": 18.411,
+      "end": 18.592,
+      "content": "for"
+     },
+     {
+      "begin": 18.693,
+      "end": 18.713,
+      "content": "a"
+     },
+     {
+      "begin": 18.794,
+      "end": 18.982,
+      "content": "living."
+     }
+    ],
+    "align_score": 0.648
+   },
+   {
+    "begin": 18.982,
+    "end": 20.845,
+    "content": "It's a trap -a -thon.",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 18.982,
+      "end": 19.768,
+      "content": "It's"
+     },
+     {
+      "begin": 19.808,
+      "end": 19.828,
+      "content": "a"
+     },
+     {
+      "begin": 19.969,
+      "end": 20.292,
+      "content": "trap"
+     },
+     {
+      "begin": 20.845,
+      "end": 20.845,
+      "content": "-a"
+     },
+     {
+      "begin": 20.845,
+      "end": 20.845,
+      "content": "-thon."
+     }
+    ],
+    "align_score": 0.435
+   },
+   {
+    "begin": 20.845,
+    "end": 22.125,
+    "content": "And I'm lapping, y 'all.",
+    "confidence": 0.965,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 20.845,
+      "end": 21.026,
+      "content": "And"
+     },
+     {
+      "begin": 21.047,
+      "end": 21.127,
+      "content": "I'm"
+     },
+     {
+      "begin": 21.329,
+      "end": 22.125,
+      "content": "lapping,"
+     },
+     {
+      "begin": 22.125,
+      "end": 22.125,
+      "content": "y"
+     },
+     {
+      "begin": 22.125,
+      "end": 22.125,
+      "content": "'all."
+     }
+    ],
+    "align_score": 0.297
+   },
+   {
+    "begin": 22.125,
+    "end": 23.165,
+    "content": "Dripping sauce.",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 22.125,
+      "end": 22.61,
+      "content": "Dripping"
+     },
+     {
+      "begin": 22.671,
+      "end": 23.165,
+      "content": "sauce."
+     }
+    ],
+    "align_score": 0.541
+   },
+   {
+    "begin": 23.165,
+    "end": 24.356,
+    "content": "Thanks to Apple Store.",
+    "confidence": 1,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 23.165,
+      "end": 23.387,
+      "content": "Thanks"
+     },
+     {
+      "begin": 23.428,
+      "end": 23.508,
+      "content": "to"
+     },
+     {
+      "begin": 23.71,
+      "end": 23.972,
+      "content": "Apple"
+     },
+     {
+      "begin": 24.033,
+      "end": 24.356,
+      "content": "Store."
+     }
+    ],
+    "align_score": 0.943
+   },
+   {
+    "begin": 24.667,
+    "end": 25.865,
+    "content": "I got applesauce.",
+    "confidence": 1,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 24.667,
+      "end": 24.687,
+      "content": "I"
+     },
+     {
+      "begin": 24.788,
+      "end": 24.929,
+      "content": "got"
+     },
+     {
+      "begin": 25.05,
+      "end": 25.865,
+      "content": "applesauce."
+     }
+    ],
+    "align_score": 0.827
+   },
+   {
+    "begin": 25.865,
+    "end": 26.722,
+    "content": "Move it double time.",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 25.865,
+      "end": 26.047,
+      "content": "Move"
+     },
+     {
+      "begin": 26.127,
+      "end": 26.168,
+      "content": "it"
+     },
+     {
+      "begin": 26.269,
+      "end": 26.592,
+      "content": "double"
+     },
+     {
+      "begin": 26.722,
+      "end": 26.722,
+      "content": "time."
+     }
+    ],
+    "align_score": 0.727
+   },
+   {
+    "begin": 26.722,
+    "end": 28.055,
+    "content": "Half the cost.",
+    "confidence": 0.993,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 26.722,
+      "end": 27.025,
+      "content": "Half"
+     },
+     {
+      "begin": 27.409,
+      "end": 27.51,
+      "content": "the"
+     },
+     {
+      "begin": 27.611,
+      "end": 28.055,
+      "content": "cost."
+     }
+    ],
+    "align_score": 0.43
+   },
+   {
+    "begin": 28.627,
+    "end": 29.42,
+    "content": "She hit a lick and cooked me dinner.",
+    "confidence": 0.765,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 28.627,
+      "end": 28.728,
+      "content": "She"
+     },
+     {
+      "begin": 28.808,
+      "end": 28.929,
+      "content": "hit"
+     },
+     {
+      "begin": 28.99,
+      "end": 29.01,
+      "content": "a"
+     },
+     {
+      "begin": 29.07,
+      "end": 29.211,
+      "content": "lick"
+     },
+     {
+      "begin": 29.271,
+      "end": 29.332,
+      "content": "and"
+     },
+     {
+      "begin": 29.352,
+      "end": 29.42,
+      "content": "cooked"
+     },
+     {
+      "begin": 29.42,
+      "end": 29.42,
+      "content": "me"
+     },
+     {
+      "begin": 29.42,
+      "end": 29.42,
+      "content": "dinner."
+     }
+    ],
+    "align_score": 0.682
+   },
+   {
+    "begin": 29.42,
+    "end": 32.464,
+    "content": "Ooh, I got myself a winner I got her",
+    "confidence": 0.852,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 29.42,
+      "end": 30.244,
+      "content": "Ooh,"
+     },
+     {
+      "begin": 30.767,
+      "end": 30.787,
+      "content": "I"
+     },
+     {
+      "begin": 30.848,
+      "end": 30.968,
+      "content": "got"
+     },
+     {
+      "begin": 31.009,
+      "end": 31.29,
+      "content": "myself"
+     },
+     {
+      "begin": 31.35,
+      "end": 31.37,
+      "content": "a"
+     },
+     {
+      "begin": 31.471,
+      "end": 32.054,
+      "content": "winner"
+     },
+     {
+      "begin": 32.275,
+      "end": 32.295,
+      "content": "I"
+     },
+     {
+      "begin": 32.376,
+      "end": 32.464,
+      "content": "got"
+     },
+     {
+      "begin": 32.464,
+      "end": 32.464,
+      "content": "her"
+     }
+    ],
+    "align_score": 0.747
+   },
+   {
+    "begin": 32.464,
+    "end": 33.941,
+    "content": "trappin' on Tinder",
+    "confidence": 0.901,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 32.464,
+      "end": 32.928,
+      "content": "trappin'"
+     },
+     {
+      "begin": 33.07,
+      "end": 33.191,
+      "content": "on"
+     },
+     {
+      "begin": 33.251,
+      "end": 33.941,
+      "content": "Tinder"
+     }
+    ],
+    "align_score": 0.595
+   },
+   {
+    "begin": 33.941,
+    "end": 37.683,
+    "content": "Trappin' on Tinder I was trappin' on Clover Met",
+    "confidence": 0.965,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 33.941,
+      "end": 34.685,
+      "content": "Trappin'"
+     },
+     {
+      "begin": 34.805,
+      "end": 34.926,
+      "content": "on"
+     },
+     {
+      "begin": 35.006,
+      "end": 35.408,
+      "content": "Tinder"
+     },
+     {
+      "begin": 35.95,
+      "end": 35.97,
+      "content": "I"
+     },
+     {
+      "begin": 36.03,
+      "end": 36.131,
+      "content": "was"
+     },
+     {
+      "begin": 36.191,
+      "end": 36.492,
+      "content": "trappin'"
+     },
+     {
+      "begin": 36.573,
+      "end": 36.653,
+      "content": "on"
+     },
+     {
+      "begin": 36.753,
+      "end": 37.356,
+      "content": "Clover"
+     },
+     {
+      "begin": 37.617,
+      "end": 37.683,
+      "content": "Met"
+     }
+    ],
+    "align_score": 0.691
+   },
+   {
+    "begin": 37.683,
+    "end": 40.143,
+    "content": "this girl who never sober She dribbin' around like",
+    "confidence": 0.924,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 37.683,
+      "end": 37.844,
+      "content": "this"
+     },
+     {
+      "begin": 37.905,
+      "end": 38.065,
+      "content": "girl"
+     },
+     {
+      "begin": 38.106,
+      "end": 38.166,
+      "content": "who"
+     },
+     {
+      "begin": 38.246,
+      "end": 38.407,
+      "content": "never"
+     },
+     {
+      "begin": 38.488,
+      "end": 39.111,
+      "content": "sober"
+     },
+     {
+      "begin": 39.252,
+      "end": 39.333,
+      "content": "She"
+     },
+     {
+      "begin": 39.413,
+      "end": 39.695,
+      "content": "dribbin'"
+     },
+     {
+      "begin": 39.735,
+      "end": 39.976,
+      "content": "around"
+     },
+     {
+      "begin": 40.016,
+      "end": 40.143,
+      "content": "like"
+     }
+    ],
+    "align_score": 0.648
+   },
+   {
+    "begin": 40.143,
+    "end": 42.903,
+    "content": "my chauffeur Bushing jokes in a Rover I told",
+    "confidence": 0.852,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 40.143,
+      "end": 40.224,
+      "content": "my"
+     },
+     {
+      "begin": 40.324,
+      "end": 40.987,
+      "content": "chauffeur"
+     },
+     {
+      "begin": 41.128,
+      "end": 41.409,
+      "content": "Bushing"
+     },
+     {
+      "begin": 41.47,
+      "end": 41.731,
+      "content": "jokes"
+     },
+     {
+      "begin": 41.791,
+      "end": 41.831,
+      "content": "in"
+     },
+     {
+      "begin": 41.932,
+      "end": 41.952,
+      "content": "a"
+     },
+     {
+      "begin": 42.012,
+      "end": 42.414,
+      "content": "Rover"
+     },
+     {
+      "begin": 42.796,
+      "end": 42.816,
+      "content": "I"
+     },
+     {
+      "begin": 42.903,
+      "end": 42.903,
+      "content": "told"
+     }
+    ],
+    "align_score": 0.551
+   },
+   {
+    "begin": 42.903,
+    "end": 45.123,
+    "content": "her, baby girl, I love you Fun to plug,",
+    "confidence": 0.793,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.903,
+      "end": 43.003,
+      "content": "her,"
+     },
+     {
+      "begin": 43.225,
+      "end": 43.426,
+      "content": "baby"
+     },
+     {
+      "begin": 43.486,
+      "end": 43.647,
+      "content": "girl,"
+     },
+     {
+      "begin": 43.708,
+      "end": 43.728,
+      "content": "I"
+     },
+     {
+      "begin": 43.808,
+      "end": 44.09,
+      "content": "love"
+     },
+     {
+      "begin": 44.13,
+      "end": 44.251,
+      "content": "you"
+     },
+     {
+      "begin": 44.653,
+      "end": 44.774,
+      "content": "Fun"
+     },
+     {
+      "begin": 44.855,
+      "end": 44.915,
+      "content": "to"
+     },
+     {
+      "begin": 44.975,
+      "end": 45.123,
+      "content": "plug,"
+     }
+    ],
+    "align_score": 0.698
+   },
+   {
+    "begin": 45.123,
+    "end": 46.922,
+    "content": "you the plug too Let's get this bag and",
+    "confidence": 0.9,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.123,
+      "end": 45.345,
+      "content": "you"
+     },
+     {
+      "begin": 45.405,
+      "end": 45.466,
+      "content": "the"
+     },
+     {
+      "begin": 45.526,
+      "end": 45.727,
+      "content": "plug"
+     },
+     {
+      "begin": 45.868,
+      "end": 46.029,
+      "content": "too"
+     },
+     {
+      "begin": 46.211,
+      "end": 46.352,
+      "content": "Let's"
+     },
+     {
+      "begin": 46.392,
+      "end": 46.513,
+      "content": "get"
+     },
+     {
+      "begin": 46.553,
+      "end": 46.654,
+      "content": "this"
+     },
+     {
+      "begin": 46.714,
+      "end": 46.875,
+      "content": "bag"
+     },
+     {
+      "begin": 46.922,
+      "end": 46.922,
+      "content": "and"
+     }
+    ],
+    "align_score": 0.63
+   },
+   {
+    "begin": 46.922,
+    "end": 50.263,
+    "content": "never fumble Now she trappin' on Bumble Got my",
+    "confidence": 0.935,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 46.922,
+      "end": 47.184,
+      "content": "never"
+     },
+     {
+      "begin": 47.284,
+      "end": 47.967,
+      "content": "fumble"
+     },
+     {
+      "begin": 48.208,
+      "end": 48.309,
+      "content": "Now"
+     },
+     {
+      "begin": 48.349,
+      "end": 48.449,
+      "content": "she"
+     },
+     {
+      "begin": 48.49,
+      "end": 48.811,
+      "content": "trappin'"
+     },
+     {
+      "begin": 48.932,
+      "end": 49.012,
+      "content": "on"
+     },
+     {
+      "begin": 49.092,
+      "end": 49.534,
+      "content": "Bumble"
+     },
+     {
+      "begin": 49.956,
+      "end": 50.057,
+      "content": "Got"
+     },
+     {
+      "begin": 50.263,
+      "end": 50.263,
+      "content": "my"
+     }
+    ],
+    "align_score": 0.559
+   },
+   {
+    "begin": 50.263,
+    "end": 52.741,
+    "content": "missus in checko Always gettin' to a check hole",
+    "confidence": 0.782,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 50.263,
+      "end": 50.545,
+      "content": "missus"
+     },
+     {
+      "begin": 50.665,
+      "end": 50.746,
+      "content": "in"
+     },
+     {
+      "begin": 50.846,
+      "end": 51.409,
+      "content": "checko"
+     },
+     {
+      "begin": 51.77,
+      "end": 52.012,
+      "content": "Always"
+     },
+     {
+      "begin": 52.032,
+      "end": 52.273,
+      "content": "gettin'"
+     },
+     {
+      "begin": 52.333,
+      "end": 52.413,
+      "content": "to"
+     },
+     {
+      "begin": 52.534,
+      "end": 52.554,
+      "content": "a"
+     },
+     {
+      "begin": 52.634,
+      "end": 52.741,
+      "content": "check"
+     },
+     {
+      "begin": 52.741,
+      "end": 52.741,
+      "content": "hole"
+     }
+    ],
+    "align_score": 0.663
+   },
+   {
+    "begin": 52.741,
+    "end": 57.026,
+    "content": "Always trappin' on let go Hold on, let go",
+    "confidence": 0.787,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 52.741,
+      "end": 53.745,
+      "content": "Always"
+     },
+     {
+      "begin": 53.785,
+      "end": 54.086,
+      "content": "trappin'"
+     },
+     {
+      "begin": 54.227,
+      "end": 54.327,
+      "content": "on"
+     },
+     {
+      "begin": 54.428,
+      "end": 54.589,
+      "content": "let"
+     },
+     {
+      "begin": 54.689,
+      "end": 54.99,
+      "content": "go"
+     },
+     {
+      "begin": 55.01,
+      "end": 55.211,
+      "content": "Hold"
+     },
+     {
+      "begin": 55.995,
+      "end": 56.055,
+      "content": "on,"
+     },
+     {
+      "begin": 56.155,
+      "end": 56.336,
+      "content": "let"
+     },
+     {
+      "begin": 57.026,
+      "end": 57.026,
+      "content": "go"
+     }
+    ],
+    "align_score": 0.64
+   },
+   {
+    "begin": 57.026,
+    "end": 58.496,
+    "content": "Why these bumble bitches blocking us?",
+    "confidence": 0.704,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 57.026,
+      "end": 57.127,
+      "content": "Why"
+     },
+     {
+      "begin": 57.188,
+      "end": 57.328,
+      "content": "these"
+     },
+     {
+      "begin": 57.349,
+      "end": 57.57,
+      "content": "bumble"
+     },
+     {
+      "begin": 57.63,
+      "end": 57.892,
+      "content": "bitches"
+     },
+     {
+      "begin": 57.932,
+      "end": 58.254,
+      "content": "blocking"
+     },
+     {
+      "begin": 58.395,
+      "end": 58.496,
+      "content": "us?"
+     }
+    ],
+    "align_score": 0.856
+   },
+   {
+    "begin": 58.865,
+    "end": 60.863,
+    "content": "Only mad cause I don't wanna fuck Now I'm",
+    "confidence": 0.857,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 58.865,
+      "end": 59.005,
+      "content": "Only"
+     },
+     {
+      "begin": 59.086,
+      "end": 59.247,
+      "content": "mad"
+     },
+     {
+      "begin": 59.267,
+      "end": 59.408,
+      "content": "cause"
+     },
+     {
+      "begin": 59.448,
+      "end": 59.468,
+      "content": "I"
+     },
+     {
+      "begin": 59.529,
+      "end": 59.669,
+      "content": "don't"
+     },
+     {
+      "begin": 59.69,
+      "end": 59.891,
+      "content": "wanna"
+     },
+     {
+      "begin": 59.971,
+      "end": 60.213,
+      "content": "fuck"
+     },
+     {
+      "begin": 60.615,
+      "end": 60.736,
+      "content": "Now"
+     },
+     {
+      "begin": 60.863,
+      "end": 60.863,
+      "content": "I'm"
+     }
+    ],
+    "align_score": 0.404
+   },
+   {
+    "begin": 60.863,
+    "end": 63.303,
+    "content": "trapping all off a rub I'm trapping all off",
+    "confidence": 0.797,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 60.863,
+      "end": 61.185,
+      "content": "trapping"
+     },
+     {
+      "begin": 61.306,
+      "end": 61.426,
+      "content": "all"
+     },
+     {
+      "begin": 61.507,
+      "end": 61.627,
+      "content": "off"
+     },
+     {
+      "begin": 61.708,
+      "end": 61.728,
+      "content": "a"
+     },
+     {
+      "begin": 61.808,
+      "end": 62.029,
+      "content": "rub"
+     },
+     {
+      "begin": 62.411,
+      "end": 62.552,
+      "content": "I'm"
+     },
+     {
+      "begin": 62.653,
+      "end": 63.015,
+      "content": "trapping"
+     },
+     {
+      "begin": 63.115,
+      "end": 63.196,
+      "content": "all"
+     },
+     {
+      "begin": 63.303,
+      "end": 63.303,
+      "content": "off"
+     }
+    ],
+    "align_score": 0.474
+   },
+   {
+    "begin": 63.303,
+    "end": 65.224,
+    "content": "a rub I'm the middle man, I'm not the",
+    "confidence": 0.981,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 63.303,
+      "end": 63.323,
+      "content": "a"
+     },
+     {
+      "begin": 63.525,
+      "end": 63.766,
+      "content": "rub"
+     },
+     {
+      "begin": 63.827,
+      "end": 63.948,
+      "content": "I'm"
+     },
+     {
+      "begin": 63.988,
+      "end": 64.048,
+      "content": "the"
+     },
+     {
+      "begin": 64.109,
+      "end": 64.33,
+      "content": "middle"
+     },
+     {
+      "begin": 64.411,
+      "end": 64.672,
+      "content": "man,"
+     },
+     {
+      "begin": 64.773,
+      "end": 64.874,
+      "content": "I'm"
+     },
+     {
+      "begin": 64.954,
+      "end": 65.075,
+      "content": "not"
+     },
+     {
+      "begin": 65.224,
+      "end": 65.224,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.655
+   },
+   {
+    "begin": 65.224,
+    "end": 67.024,
+    "content": "plug But I tell these bitches that I'm the",
+    "confidence": 0.992,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 65.224,
+      "end": 65.466,
+      "content": "plug"
+     },
+     {
+      "begin": 65.546,
+      "end": 65.647,
+      "content": "But"
+     },
+     {
+      "begin": 65.728,
+      "end": 65.748,
+      "content": "I"
+     },
+     {
+      "begin": 65.808,
+      "end": 65.949,
+      "content": "tell"
+     },
+     {
+      "begin": 65.969,
+      "end": 66.11,
+      "content": "these"
+     },
+     {
+      "begin": 66.151,
+      "end": 66.473,
+      "content": "bitches"
+     },
+     {
+      "begin": 66.493,
+      "end": 66.654,
+      "content": "that"
+     },
+     {
+      "begin": 66.734,
+      "end": 66.815,
+      "content": "I'm"
+     },
+     {
+      "begin": 67.024,
+      "end": 67.024,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.588
+   },
+   {
+    "begin": 67.024,
+    "end": 69.04,
+    "content": "plug Got a lot of grub If I eat,",
+    "confidence": 0.962,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 67.024,
+      "end": 67.285,
+      "content": "plug"
+     },
+     {
+      "begin": 67.607,
+      "end": 67.747,
+      "content": "Got"
+     },
+     {
+      "begin": 67.828,
+      "end": 67.848,
+      "content": "a"
+     },
+     {
+      "begin": 67.928,
+      "end": 68.129,
+      "content": "lot"
+     },
+     {
+      "begin": 68.572,
+      "end": 68.632,
+      "content": "of"
+     },
+     {
+      "begin": 68.813,
+      "end": 69.04,
+      "content": "grub"
+     },
+     {
+      "begin": 69.04,
+      "end": 69.04,
+      "content": "If"
+     },
+     {
+      "begin": 69.04,
+      "end": 69.04,
+      "content": "I"
+     },
+     {
+      "begin": 69.04,
+      "end": 69.04,
+      "content": "eat,"
+     }
+    ],
+    "align_score": 0.657
+   },
+   {
+    "begin": 69.04,
+    "end": 72.798,
+    "content": "we all eat, I gotta grub Nigga, gotta grub",
+    "confidence": 0.908,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 69.04,
+      "end": 69.462,
+      "content": "we"
+     },
+     {
+      "begin": 69.784,
+      "end": 69.904,
+      "content": "all"
+     },
+     {
+      "begin": 69.985,
+      "end": 70.065,
+      "content": "eat,"
+     },
+     {
+      "begin": 70.125,
+      "end": 70.145,
+      "content": "I"
+     },
+     {
+      "begin": 70.226,
+      "end": 70.447,
+      "content": "gotta"
+     },
+     {
+      "begin": 70.527,
+      "end": 71.029,
+      "content": "grub"
+     },
+     {
+      "begin": 71.17,
+      "end": 71.451,
+      "content": "Nigga,"
+     },
+     {
+      "begin": 71.974,
+      "end": 72.235,
+      "content": "gotta"
+     },
+     {
+      "begin": 72.335,
+      "end": 72.798,
+      "content": "grub"
+     }
+    ],
+    "align_score": 0.432
+   },
+   {
+    "begin": 72.903,
+    "end": 76.638,
+    "content": "She is massage therapist And she wanna rub I",
+    "confidence": 0.884,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 72.903,
+      "end": 73.064,
+      "content": "She"
+     },
+     {
+      "begin": 73.204,
+      "end": 73.284,
+      "content": "is"
+     },
+     {
+      "begin": 73.405,
+      "end": 73.867,
+      "content": "massage"
+     },
+     {
+      "begin": 73.927,
+      "end": 74.79,
+      "content": "therapist"
+     },
+     {
+      "begin": 74.931,
+      "end": 75.031,
+      "content": "And"
+     },
+     {
+      "begin": 75.112,
+      "end": 75.252,
+      "content": "she"
+     },
+     {
+      "begin": 75.353,
+      "end": 75.674,
+      "content": "wanna"
+     },
+     {
+      "begin": 75.814,
+      "end": 76.196,
+      "content": "rub"
+     },
+     {
+      "begin": 76.618,
+      "end": 76.638,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.661
+   },
+   {
+    "begin": 76.743,
+    "end": 79.664,
+    "content": "said, baby girl, you can get it And these",
+    "confidence": 0.984,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 76.743,
+      "end": 76.924,
+      "content": "said,"
+     },
+     {
+      "begin": 77.025,
+      "end": 77.326,
+      "content": "baby"
+     },
+     {
+      "begin": 77.407,
+      "end": 77.588,
+      "content": "girl,"
+     },
+     {
+      "begin": 77.668,
+      "end": 77.809,
+      "content": "you"
+     },
+     {
+      "begin": 77.989,
+      "end": 78.11,
+      "content": "can"
+     },
+     {
+      "begin": 78.231,
+      "end": 78.612,
+      "content": "get"
+     },
+     {
+      "begin": 78.753,
+      "end": 78.793,
+      "content": "it"
+     },
+     {
+      "begin": 79.095,
+      "end": 79.195,
+      "content": "And"
+     },
+     {
+      "begin": 79.256,
+      "end": 79.664,
+      "content": "these"
+     }
+    ],
+    "align_score": 0.785
+   },
+   {
+    "begin": 79.664,
+    "end": 82.339,
+    "content": "drugs Gotta give me the payment",
+    "confidence": 0.96,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 79.664,
+      "end": 80.147,
+      "content": "drugs"
+     },
+     {
+      "begin": 80.388,
+      "end": 80.77,
+      "content": "Gotta"
+     },
+     {
+      "begin": 80.87,
+      "end": 81.031,
+      "content": "give"
+     },
+     {
+      "begin": 81.072,
+      "end": 81.132,
+      "content": "me"
+     },
+     {
+      "begin": 81.232,
+      "end": 81.293,
+      "content": "the"
+     },
+     {
+      "begin": 81.353,
+      "end": 82.339,
+      "content": "payment"
+     }
+    ],
+    "align_score": 0.701
+   },
+   {
+    "begin": 83.402,
+    "end": 88.743,
+    "content": "I got you proclaiming amen I got you loving",
+    "confidence": 0.816,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 83.402,
+      "end": 83.422,
+      "content": "I"
+     },
+     {
+      "begin": 84.104,
+      "end": 84.445,
+      "content": "got"
+     },
+     {
+      "begin": 84.506,
+      "end": 84.606,
+      "content": "you"
+     },
+     {
+      "begin": 84.786,
+      "end": 85.729,
+      "content": "proclaiming"
+     },
+     {
+      "begin": 86.09,
+      "end": 86.732,
+      "content": "amen"
+     },
+     {
+      "begin": 87.474,
+      "end": 87.494,
+      "content": "I"
+     },
+     {
+      "begin": 87.655,
+      "end": 88.036,
+      "content": "got"
+     },
+     {
+      "begin": 88.116,
+      "end": 88.217,
+      "content": "you"
+     },
+     {
+      "begin": 88.317,
+      "end": 88.743,
+      "content": "loving"
+     }
+    ],
+    "align_score": 0.702
+   },
+   {
+    "begin": 88.743,
+    "end": 91.222,
+    "content": "it, how we doing it?",
+    "confidence": 0.888,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 88.743,
+      "end": 88.884,
+      "content": "it,"
+     },
+     {
+      "begin": 89.327,
+      "end": 89.609,
+      "content": "how"
+     },
+     {
+      "begin": 89.729,
+      "end": 89.81,
+      "content": "we"
+     },
+     {
+      "begin": 89.951,
+      "end": 90.574,
+      "content": "doing"
+     },
+     {
+      "begin": 90.937,
+      "end": 91.222,
+      "content": "it?"
+     }
+    ],
+    "align_score": 0.48
+   },
+   {
+    "begin": 91.222,
+    "end": 95.118,
+    "content": "Baby girl, you love me like an angel I",
+    "confidence": 0.975,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 91.222,
+      "end": 91.704,
+      "content": "Baby"
+     },
+     {
+      "begin": 91.845,
+      "end": 92.326,
+      "content": "girl,"
+     },
+     {
+      "begin": 92.447,
+      "end": 92.587,
+      "content": "you"
+     },
+     {
+      "begin": 92.708,
+      "end": 92.949,
+      "content": "love"
+     },
+     {
+      "begin": 93.049,
+      "end": 93.15,
+      "content": "me"
+     },
+     {
+      "begin": 93.27,
+      "end": 93.471,
+      "content": "like"
+     },
+     {
+      "begin": 93.612,
+      "end": 93.672,
+      "content": "an"
+     },
+     {
+      "begin": 94.174,
+      "end": 94.575,
+      "content": "angel"
+     },
+     {
+      "begin": 95.098,
+      "end": 95.118,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.952
+   },
+   {
+    "begin": 95.243,
+    "end": 98.841,
+    "content": "came to save you and I ain't saving these",
+    "confidence": 0.924,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 95.243,
+      "end": 95.725,
+      "content": "came"
+     },
+     {
+      "begin": 95.805,
+      "end": 95.845,
+      "content": "to"
+     },
+     {
+      "begin": 96.006,
+      "end": 96.628,
+      "content": "save"
+     },
+     {
+      "begin": 96.709,
+      "end": 96.829,
+      "content": "you"
+     },
+     {
+      "begin": 97.05,
+      "end": 97.13,
+      "content": "and"
+     },
+     {
+      "begin": 97.652,
+      "end": 97.692,
+      "content": "I"
+     },
+     {
+      "begin": 97.893,
+      "end": 98.054,
+      "content": "ain't"
+     },
+     {
+      "begin": 98.114,
+      "end": 98.837,
+      "content": "saving"
+     },
+     {
+      "begin": 98.841,
+      "end": 98.841,
+      "content": "these"
+     }
+    ],
+    "align_score": 0.595
+   },
+   {
+    "begin": 98.841,
+    "end": 104.238,
+    "content": "souls I'm trapped, I'm trapped on a road I",
+    "confidence": 0.733,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 98.841,
+      "end": 99.584,
+      "content": "souls"
+     },
+     {
+      "begin": 100.386,
+      "end": 100.466,
+      "content": "I'm"
+     },
+     {
+      "begin": 100.767,
+      "end": 101.209,
+      "content": "trapped,"
+     },
+     {
+      "begin": 101.229,
+      "end": 101.289,
+      "content": "I'm"
+     },
+     {
+      "begin": 101.389,
+      "end": 101.951,
+      "content": "trapped"
+     },
+     {
+      "begin": 102.212,
+      "end": 102.252,
+      "content": "on"
+     },
+     {
+      "begin": 102.412,
+      "end": 102.433,
+      "content": "a"
+     },
+     {
+      "begin": 102.553,
+      "end": 103.376,
+      "content": "road"
+     },
+     {
+      "begin": 104.218,
+      "end": 104.238,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.522
+   },
+   {
+    "begin": 104.322,
+    "end": 109.12,
+    "content": "can't stop it, I'm on go Oh, oh, oh,",
+    "confidence": 0.872,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 104.322,
+      "end": 104.603,
+      "content": "can't"
+     },
+     {
+      "begin": 104.684,
+      "end": 105.145,
+      "content": "stop"
+     },
+     {
+      "begin": 105.326,
+      "end": 105.366,
+      "content": "it,"
+     },
+     {
+      "begin": 105.546,
+      "end": 105.647,
+      "content": "I'm"
+     },
+     {
+      "begin": 105.867,
+      "end": 106.008,
+      "content": "on"
+     },
+     {
+      "begin": 106.148,
+      "end": 107.412,
+      "content": "go"
+     },
+     {
+      "begin": 109.118,
+      "end": 109.12,
+      "content": "Oh,"
+     },
+     {
+      "begin": 109.12,
+      "end": 109.12,
+      "content": "oh,"
+     },
+     {
+      "begin": 109.12,
+      "end": 109.12,
+      "content": "oh,"
+     }
+    ],
+    "align_score": 0.477
+   },
+   {
+    "begin": 109.12,
+    "end": 112.76,
+    "content": "oh, oh, oh, oh, oh, oh, oh,",
+    "confidence": 0.963,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 109.12,
+      "end": 110.12,
+      "content": "oh,"
+     },
+     {
+      "begin": 110.12,
+      "end": 110.38,
+      "content": "oh,"
+     },
+     {
+      "begin": 110.38,
+      "end": 110.8,
+      "content": "oh,"
+     },
+     {
+      "begin": 110.8,
+      "end": 111.58,
+      "content": "oh,"
+     },
+     {
+      "begin": 111.58,
+      "end": 111.6,
+      "content": "oh,"
+     },
+     {
+      "begin": 111.6,
+      "end": 112.76,
+      "content": "oh,"
+     },
+     {
+      "begin": 112.76,
+      "end": 112.76,
+      "content": "oh,"
+     }
+    ],
+    "align_score": 0.097
+   },
+   {
+    "begin": 113.644,
+    "end": 115.401,
+    "content": "oh, oh, oh, oh, oh, oh, oh, oh, oh,",
+    "confidence": 0.989,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 113.644,
+      "end": 113.704,
+      "content": "oh,"
+     },
+     {
+      "begin": 113.805,
+      "end": 113.865,
+      "content": "oh,"
+     },
+     {
+      "begin": 113.946,
+      "end": 114.046,
+      "content": "oh,"
+     },
+     {
+      "begin": 114.268,
+      "end": 114.348,
+      "content": "oh,"
+     },
+     {
+      "begin": 114.449,
+      "end": 114.509,
+      "content": "oh,"
+     },
+     {
+      "begin": 114.751,
+      "end": 114.831,
+      "content": "oh,"
+     },
+     {
+      "begin": 115.401,
+      "end": 115.401,
+      "content": "oh,"
+     },
+     {
+      "begin": 115.401,
+      "end": 115.401,
+      "content": "oh,"
+     },
+     {
+      "begin": 115.401,
+      "end": 115.401,
+      "content": "oh,"
+     }
+    ],
+    "align_score": 0.182
+   },
+   {
+    "begin": 115.401,
+    "end": 118.186,
+    "content": "oh, oh, oh, oh, oh, oh, oh, oh, oh,",
+    "confidence": 0.993,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 115.401,
+      "end": 115.541,
+      "content": "oh,"
+     },
+     {
+      "begin": 115.722,
+      "end": 115.802,
+      "content": "oh,"
+     },
+     {
+      "begin": 116.022,
+      "end": 116.283,
+      "content": "oh,"
+     },
+     {
+      "begin": 116.584,
+      "end": 116.785,
+      "content": "oh,"
+     },
+     {
+      "begin": 117.106,
+      "end": 117.246,
+      "content": "oh,"
+     },
+     {
+      "begin": 117.426,
+      "end": 117.567,
+      "content": "oh,"
+     },
+     {
+      "begin": 117.707,
+      "end": 117.848,
+      "content": "oh,"
+     },
+     {
+      "begin": 118.186,
+      "end": 118.186,
+      "content": "oh,"
+     },
+     {
+      "begin": 118.186,
+      "end": 118.186,
+      "content": "oh,"
+     }
+    ],
+    "align_score": 0.263
+   },
+   {
+    "begin": 118.186,
+    "end": 118.388,
+    "content": "oh, oh,",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 118.186,
+      "end": 118.307,
+      "content": "oh,"
+     },
+     {
+      "begin": 118.348,
+      "end": 118.388,
+      "content": "oh,"
+     }
+    ],
+    "align_score": 0.224
+   }
+  ]
+ }
+}

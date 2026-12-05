@@ -1,0 +1,1787 @@
+{
+ "duration_seconds": 137,
+ "language": "en",
+ "songTitle": "Write a Song",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T21:26:34.000Z",
+  "confidence": 0.921,
+  "mismatched_lines": 0,
+  "sheet_lines": 0,
+  "heard_words": 275,
+  "ctc_aligned_lines": 37,
+  "timing": {
+   "align_seconds": 14.9,
+   "separate_seconds": 74.7,
+   "asr_seconds": 56.8,
+   "map_seconds": 0
+  }
+ },
+ "plain": "I know it's hard to write a song, write\na song We don't got writers block round here,\nwe always are\nBut if your pen is weighed down by your\nproblems We'll show you how to write it off\nlike an audit\nIf it get harder to write songs, we go\nEven harder when we write songs, for sure\nIf you got dollars, it can be tough or\nlow\nIf you got dollars, we should talk, I'm a\ncoach I even write songs by writing songs, yeah\nI unblock writer's block every night and dawn Turn\nnights to dawn cause we're the dawns, yeah\nWrite a song, write a song with us Write\na song, write a song, yeah\nWrite a song, write a song, yeah Write a\nwrong, I write it all in it Write a\nsong to write your wrongs with\nWrite a song, write a song, yeah\nWrite a song, write a song, yeah Write a\nblock, don't get along with it Write so long,\nI'm on this block list Write a song, write\na song quick\nWrite a song, supersonic Write a song and shift\nthe cosmic\nWrite a song just like I did Pick a\ngenre and a topic No matter the genre on\nthe topic Send a deposit, get us locked in\nSend a deposit, get us locked in Send a\ndeposit,\nget us locked in\nLocked in, locked in Send a deposit, get us\nlocked in Ain't no broken smell here Locked in\nI gotta make it crystal clear Locked in Send\nus deposit Get us Locked in I know that\nI'm locked in Locked in\nLocked in",
+ "timed": {
+  "line": [
+   {
+    "begin": 0.181,
+    "end": 2.281,
+    "content": "I know it's hard to write a song, write",
+    "confidence": 0.966,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 0.181,
+      "end": 0.201,
+      "content": "I"
+     },
+     {
+      "begin": 0.302,
+      "end": 0.503,
+      "content": "know"
+     },
+     {
+      "begin": 0.704,
+      "end": 0.865,
+      "content": "it's"
+     },
+     {
+      "begin": 1.006,
+      "end": 1.389,
+      "content": "hard"
+     },
+     {
+      "begin": 1.449,
+      "end": 1.529,
+      "content": "to"
+     },
+     {
+      "begin": 1.61,
+      "end": 1.851,
+      "content": "write"
+     },
+     {
+      "begin": 1.932,
+      "end": 1.952,
+      "content": "a"
+     },
+     {
+      "begin": 2.032,
+      "end": 2.281,
+      "content": "song,"
+     },
+     {
+      "begin": 2.281,
+      "end": 2.281,
+      "content": "write"
+     }
+    ],
+    "align_score": 0.705
+   },
+   {
+    "begin": 2.281,
+    "end": 5.606,
+    "content": "a song We don't got writers block round here,",
+    "confidence": 0.79,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 2.281,
+      "end": 2.301,
+      "content": "a"
+     },
+     {
+      "begin": 2.844,
+      "end": 3.286,
+      "content": "song"
+     },
+     {
+      "begin": 3.668,
+      "end": 3.748,
+      "content": "We"
+     },
+     {
+      "begin": 3.849,
+      "end": 4.01,
+      "content": "don't"
+     },
+     {
+      "begin": 4.05,
+      "end": 4.191,
+      "content": "got"
+     },
+     {
+      "begin": 4.271,
+      "end": 4.613,
+      "content": "writers"
+     },
+     {
+      "begin": 4.673,
+      "end": 4.914,
+      "content": "block"
+     },
+     {
+      "begin": 5.035,
+      "end": 5.296,
+      "content": "round"
+     },
+     {
+      "begin": 5.356,
+      "end": 5.606,
+      "content": "here,"
+     }
+    ],
+    "align_score": 0.825
+   },
+   {
+    "begin": 5.606,
+    "end": 6.736,
+    "content": "we always are",
+    "confidence": 0.964,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 5.606,
+      "end": 5.687,
+      "content": "we"
+     },
+     {
+      "begin": 5.889,
+      "end": 6.211,
+      "content": "always"
+     },
+     {
+      "begin": 6.514,
+      "end": 6.736,
+      "content": "are"
+     }
+    ],
+    "align_score": 0.854
+   },
+   {
+    "begin": 8.266,
+    "end": 10.263,
+    "content": "But if your pen is weighed down by your",
+    "confidence": 0.956,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 8.266,
+      "end": 8.366,
+      "content": "But"
+     },
+     {
+      "begin": 8.427,
+      "end": 8.487,
+      "content": "if"
+     },
+     {
+      "begin": 8.547,
+      "end": 8.688,
+      "content": "your"
+     },
+     {
+      "begin": 8.728,
+      "end": 8.97,
+      "content": "pen"
+     },
+     {
+      "begin": 9.07,
+      "end": 9.131,
+      "content": "is"
+     },
+     {
+      "begin": 9.191,
+      "end": 9.452,
+      "content": "weighed"
+     },
+     {
+      "begin": 9.513,
+      "end": 9.794,
+      "content": "down"
+     },
+     {
+      "begin": 9.895,
+      "end": 10.016,
+      "content": "by"
+     },
+     {
+      "begin": 10.096,
+      "end": 10.263,
+      "content": "your"
+     }
+    ],
+    "align_score": 0.809
+   },
+   {
+    "begin": 10.263,
+    "end": 13.377,
+    "content": "problems We'll show you how to write it off",
+    "confidence": 0.99,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 10.263,
+      "end": 11.147,
+      "content": "problems"
+     },
+     {
+      "begin": 11.81,
+      "end": 11.951,
+      "content": "We'll"
+     },
+     {
+      "begin": 11.991,
+      "end": 12.112,
+      "content": "show"
+     },
+     {
+      "begin": 12.192,
+      "end": 12.292,
+      "content": "you"
+     },
+     {
+      "begin": 12.373,
+      "end": 12.493,
+      "content": "how"
+     },
+     {
+      "begin": 12.574,
+      "end": 12.634,
+      "content": "to"
+     },
+     {
+      "begin": 12.714,
+      "end": 12.935,
+      "content": "write"
+     },
+     {
+      "begin": 13.036,
+      "end": 13.096,
+      "content": "it"
+     },
+     {
+      "begin": 13.277,
+      "end": 13.377,
+      "content": "off"
+     }
+    ],
+    "align_score": 0.868
+   },
+   {
+    "begin": 13.447,
+    "end": 14.438,
+    "content": "like an audit",
+    "confidence": 0.832,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.447,
+      "end": 13.609,
+      "content": "like"
+     },
+     {
+      "begin": 13.67,
+      "end": 13.71,
+      "content": "an"
+     },
+     {
+      "begin": 13.852,
+      "end": 14.438,
+      "content": "audit"
+     }
+    ],
+    "align_score": 0.593
+   },
+   {
+    "begin": 15.325,
+    "end": 17.937,
+    "content": "If it get harder to write songs, we go",
+    "confidence": 0.972,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 15.325,
+      "end": 15.365,
+      "content": "If"
+     },
+     {
+      "begin": 15.486,
+      "end": 15.526,
+      "content": "it"
+     },
+     {
+      "begin": 15.586,
+      "end": 15.787,
+      "content": "get"
+     },
+     {
+      "begin": 15.908,
+      "end": 16.37,
+      "content": "harder"
+     },
+     {
+      "begin": 16.43,
+      "end": 16.511,
+      "content": "to"
+     },
+     {
+      "begin": 16.631,
+      "end": 16.892,
+      "content": "write"
+     },
+     {
+      "begin": 16.973,
+      "end": 17.415,
+      "content": "songs,"
+     },
+     {
+      "begin": 17.495,
+      "end": 17.576,
+      "content": "we"
+     },
+     {
+      "begin": 17.696,
+      "end": 17.937,
+      "content": "go"
+     }
+    ],
+    "align_score": 0.734
+   },
+   {
+    "begin": 18.985,
+    "end": 21.659,
+    "content": "Even harder when we write songs, for sure",
+    "confidence": 0.984,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 18.985,
+      "end": 19.166,
+      "content": "Even"
+     },
+     {
+      "begin": 19.287,
+      "end": 19.689,
+      "content": "harder"
+     },
+     {
+      "begin": 19.749,
+      "end": 19.87,
+      "content": "when"
+     },
+     {
+      "begin": 19.95,
+      "end": 20.01,
+      "content": "we"
+     },
+     {
+      "begin": 20.071,
+      "end": 20.292,
+      "content": "write"
+     },
+     {
+      "begin": 20.372,
+      "end": 20.795,
+      "content": "songs,"
+     },
+     {
+      "begin": 20.835,
+      "end": 20.935,
+      "content": "for"
+     },
+     {
+      "begin": 20.996,
+      "end": 21.659,
+      "content": "sure"
+     }
+    ],
+    "align_score": 0.699
+   },
+   {
+    "begin": 21.944,
+    "end": 24.33,
+    "content": "If you got dollars, it can be tough or",
+    "confidence": 0.846,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 21.944,
+      "end": 21.984,
+      "content": "If"
+     },
+     {
+      "begin": 22.045,
+      "end": 22.125,
+      "content": "you"
+     },
+     {
+      "begin": 22.246,
+      "end": 22.467,
+      "content": "got"
+     },
+     {
+      "begin": 22.608,
+      "end": 23.251,
+      "content": "dollars,"
+     },
+     {
+      "begin": 23.312,
+      "end": 23.352,
+      "content": "it"
+     },
+     {
+      "begin": 23.392,
+      "end": 23.493,
+      "content": "can"
+     },
+     {
+      "begin": 23.553,
+      "end": 23.613,
+      "content": "be"
+     },
+     {
+      "begin": 23.694,
+      "end": 24.056,
+      "content": "tough"
+     },
+     {
+      "begin": 24.33,
+      "end": 24.33,
+      "content": "or"
+     }
+    ],
+    "align_score": 0.546
+   },
+   {
+    "begin": 24.33,
+    "end": 24.634,
+    "content": "low",
+    "confidence": 0.776,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 24.33,
+      "end": 24.634,
+      "content": "low"
+     }
+    ],
+    "align_score": 0.545
+   },
+   {
+    "begin": 25.284,
+    "end": 27.537,
+    "content": "If you got dollars, we should talk, I'm a",
+    "confidence": 0.995,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 25.284,
+      "end": 25.344,
+      "content": "If"
+     },
+     {
+      "begin": 25.405,
+      "end": 25.485,
+      "content": "you"
+     },
+     {
+      "begin": 25.606,
+      "end": 25.807,
+      "content": "got"
+     },
+     {
+      "begin": 25.928,
+      "end": 26.551,
+      "content": "dollars,"
+     },
+     {
+      "begin": 26.611,
+      "end": 26.692,
+      "content": "we"
+     },
+     {
+      "begin": 26.752,
+      "end": 26.933,
+      "content": "should"
+     },
+     {
+      "begin": 26.973,
+      "end": 27.235,
+      "content": "talk,"
+     },
+     {
+      "begin": 27.315,
+      "end": 27.436,
+      "content": "I'm"
+     },
+     {
+      "begin": 27.517,
+      "end": 27.537,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.761
+   },
+   {
+    "begin": 27.623,
+    "end": 30.882,
+    "content": "coach I even write songs by writing songs, yeah",
+    "confidence": 0.943,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 27.623,
+      "end": 27.944,
+      "content": "coach"
+     },
+     {
+      "begin": 28.547,
+      "end": 28.587,
+      "content": "I"
+     },
+     {
+      "begin": 28.768,
+      "end": 28.929,
+      "content": "even"
+     },
+     {
+      "begin": 29.029,
+      "end": 29.25,
+      "content": "write"
+     },
+     {
+      "begin": 29.31,
+      "end": 29.692,
+      "content": "songs"
+     },
+     {
+      "begin": 29.732,
+      "end": 29.833,
+      "content": "by"
+     },
+     {
+      "begin": 29.933,
+      "end": 30.234,
+      "content": "writing"
+     },
+     {
+      "begin": 30.295,
+      "end": 30.777,
+      "content": "songs,"
+     },
+     {
+      "begin": 30.817,
+      "end": 30.882,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.828
+   },
+   {
+    "begin": 30.882,
+    "end": 35.198,
+    "content": "I unblock writer's block every night and dawn Turn",
+    "confidence": 0.852,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 30.882,
+      "end": 30.902,
+      "content": "I"
+     },
+     {
+      "begin": 32.086,
+      "end": 32.528,
+      "content": "unblock"
+     },
+     {
+      "begin": 32.649,
+      "end": 32.97,
+      "content": "writer's"
+     },
+     {
+      "begin": 33.03,
+      "end": 33.291,
+      "content": "block"
+     },
+     {
+      "begin": 33.411,
+      "end": 33.592,
+      "content": "every"
+     },
+     {
+      "begin": 33.692,
+      "end": 33.933,
+      "content": "night"
+     },
+     {
+      "begin": 34.014,
+      "end": 34.094,
+      "content": "and"
+     },
+     {
+      "begin": 34.154,
+      "end": 34.375,
+      "content": "dawn"
+     },
+     {
+      "begin": 34.897,
+      "end": 35.198,
+      "content": "Turn"
+     }
+    ],
+    "align_score": 0.667
+   },
+   {
+    "begin": 35.365,
+    "end": 37.797,
+    "content": "nights to dawn cause we're the dawns, yeah",
+    "confidence": 0.84,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 35.365,
+      "end": 35.666,
+      "content": "nights"
+     },
+     {
+      "begin": 35.726,
+      "end": 35.807,
+      "content": "to"
+     },
+     {
+      "begin": 35.988,
+      "end": 36.37,
+      "content": "dawn"
+     },
+     {
+      "begin": 36.43,
+      "end": 36.551,
+      "content": "cause"
+     },
+     {
+      "begin": 36.611,
+      "end": 36.792,
+      "content": "we're"
+     },
+     {
+      "begin": 36.812,
+      "end": 36.872,
+      "content": "the"
+     },
+     {
+      "begin": 36.993,
+      "end": 37.435,
+      "content": "dawns,"
+     },
+     {
+      "begin": 37.516,
+      "end": 37.797,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.338
+   },
+   {
+    "begin": 38.844,
+    "end": 42.398,
+    "content": "Write a song, write a song with us Write",
+    "confidence": 0.954,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 38.844,
+      "end": 39.105,
+      "content": "Write"
+     },
+     {
+      "begin": 39.185,
+      "end": 39.205,
+      "content": "a"
+     },
+     {
+      "begin": 39.306,
+      "end": 39.868,
+      "content": "song,"
+     },
+     {
+      "begin": 39.928,
+      "end": 40.149,
+      "content": "write"
+     },
+     {
+      "begin": 40.209,
+      "end": 40.229,
+      "content": "a"
+     },
+     {
+      "begin": 40.35,
+      "end": 40.792,
+      "content": "song"
+     },
+     {
+      "begin": 40.832,
+      "end": 41.093,
+      "content": "with"
+     },
+     {
+      "begin": 41.153,
+      "end": 41.193,
+      "content": "us"
+     },
+     {
+      "begin": 42.157,
+      "end": 42.398,
+      "content": "Write"
+     }
+    ],
+    "align_score": 0.654
+   },
+   {
+    "begin": 42.465,
+    "end": 44.618,
+    "content": "a song, write a song, yeah",
+    "confidence": 1,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.465,
+      "end": 42.485,
+      "content": "a"
+     },
+     {
+      "begin": 42.585,
+      "end": 43.048,
+      "content": "song,"
+     },
+     {
+      "begin": 43.169,
+      "end": 43.43,
+      "content": "write"
+     },
+     {
+      "begin": 43.491,
+      "end": 43.511,
+      "content": "a"
+     },
+     {
+      "begin": 43.652,
+      "end": 44.034,
+      "content": "song,"
+     },
+     {
+      "begin": 44.115,
+      "end": 44.618,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.669
+   },
+   {
+    "begin": 45.464,
+    "end": 49.243,
+    "content": "Write a song, write a song, yeah Write a",
+    "confidence": 0.985,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.464,
+      "end": 45.785,
+      "content": "Write"
+     },
+     {
+      "begin": 45.825,
+      "end": 45.845,
+      "content": "a"
+     },
+     {
+      "begin": 45.945,
+      "end": 46.447,
+      "content": "song,"
+     },
+     {
+      "begin": 46.528,
+      "end": 46.769,
+      "content": "write"
+     },
+     {
+      "begin": 46.849,
+      "end": 46.869,
+      "content": "a"
+     },
+     {
+      "begin": 46.969,
+      "end": 47.471,
+      "content": "song,"
+     },
+     {
+      "begin": 47.552,
+      "end": 48.997,
+      "content": "yeah"
+     },
+     {
+      "begin": 49.243,
+      "end": 49.243,
+      "content": "Write"
+     },
+     {
+      "begin": 49.243,
+      "end": 49.243,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.571
+   },
+   {
+    "begin": 49.243,
+    "end": 52.644,
+    "content": "wrong, I write it all in it Write a",
+    "confidence": 0.978,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 49.243,
+      "end": 49.645,
+      "content": "wrong,"
+     },
+     {
+      "begin": 49.785,
+      "end": 49.805,
+      "content": "I"
+     },
+     {
+      "begin": 49.926,
+      "end": 50.187,
+      "content": "write"
+     },
+     {
+      "begin": 50.287,
+      "end": 50.348,
+      "content": "it"
+     },
+     {
+      "begin": 50.629,
+      "end": 50.769,
+      "content": "all"
+     },
+     {
+      "begin": 50.95,
+      "end": 51.01,
+      "content": "in"
+     },
+     {
+      "begin": 51.111,
+      "end": 51.151,
+      "content": "it"
+     },
+     {
+      "begin": 52.216,
+      "end": 52.557,
+      "content": "Write"
+     },
+     {
+      "begin": 52.644,
+      "end": 52.644,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.598
+   },
+   {
+    "begin": 52.644,
+    "end": 54.597,
+    "content": "song to write your wrongs with",
+    "confidence": 0.883,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 52.644,
+      "end": 53.067,
+      "content": "song"
+     },
+     {
+      "begin": 53.107,
+      "end": 53.147,
+      "content": "to"
+     },
+     {
+      "begin": 53.248,
+      "end": 53.49,
+      "content": "write"
+     },
+     {
+      "begin": 53.55,
+      "end": 53.631,
+      "content": "your"
+     },
+     {
+      "begin": 53.711,
+      "end": 54.194,
+      "content": "wrongs"
+     },
+     {
+      "begin": 54.275,
+      "end": 54.597,
+      "content": "with"
+     }
+    ],
+    "align_score": 0.326
+   },
+   {
+    "begin": 55.525,
+    "end": 58.159,
+    "content": "Write a song, write a song, yeah",
+    "confidence": 0.992,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 55.525,
+      "end": 55.747,
+      "content": "Write"
+     },
+     {
+      "begin": 55.807,
+      "end": 55.827,
+      "content": "a"
+     },
+     {
+      "begin": 55.948,
+      "end": 56.45,
+      "content": "song,"
+     },
+     {
+      "begin": 56.591,
+      "end": 56.812,
+      "content": "write"
+     },
+     {
+      "begin": 56.893,
+      "end": 56.913,
+      "content": "a"
+     },
+     {
+      "begin": 57.033,
+      "end": 57.435,
+      "content": "song,"
+     },
+     {
+      "begin": 57.516,
+      "end": 58.159,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.38
+   },
+   {
+    "begin": 58.804,
+    "end": 62.563,
+    "content": "Write a song, write a song, yeah Write a",
+    "confidence": 0.821,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 58.804,
+      "end": 59.065,
+      "content": "Write"
+     },
+     {
+      "begin": 59.145,
+      "end": 59.165,
+      "content": "a"
+     },
+     {
+      "begin": 59.266,
+      "end": 59.707,
+      "content": "song,"
+     },
+     {
+      "begin": 59.848,
+      "end": 60.109,
+      "content": "write"
+     },
+     {
+      "begin": 60.169,
+      "end": 60.189,
+      "content": "a"
+     },
+     {
+      "begin": 60.269,
+      "end": 60.631,
+      "content": "song,"
+     },
+     {
+      "begin": 60.771,
+      "end": 61.434,
+      "content": "yeah"
+     },
+     {
+      "begin": 62.116,
+      "end": 62.357,
+      "content": "Write"
+     },
+     {
+      "begin": 62.563,
+      "end": 62.563,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.633
+   },
+   {
+    "begin": 62.563,
+    "end": 65.8,
+    "content": "block, don't get along with it Write so long,",
+    "confidence": 0.869,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 62.563,
+      "end": 62.844,
+      "content": "block,"
+     },
+     {
+      "begin": 62.964,
+      "end": 63.205,
+      "content": "don't"
+     },
+     {
+      "begin": 63.266,
+      "end": 63.426,
+      "content": "get"
+     },
+     {
+      "begin": 63.547,
+      "end": 64.109,
+      "content": "along"
+     },
+     {
+      "begin": 64.209,
+      "end": 64.571,
+      "content": "with"
+     },
+     {
+      "begin": 64.631,
+      "end": 64.671,
+      "content": "it"
+     },
+     {
+      "begin": 65.434,
+      "end": 65.655,
+      "content": "Write"
+     },
+     {
+      "begin": 65.715,
+      "end": 65.8,
+      "content": "so"
+     },
+     {
+      "begin": 65.8,
+      "end": 65.8,
+      "content": "long,"
+     }
+    ],
+    "align_score": 0.67
+   },
+   {
+    "begin": 65.8,
+    "end": 70.045,
+    "content": "I'm on this block list Write a song, write",
+    "confidence": 0.95,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 65.8,
+      "end": 66.463,
+      "content": "I'm"
+     },
+     {
+      "begin": 66.624,
+      "end": 66.684,
+      "content": "on"
+     },
+     {
+      "begin": 66.724,
+      "end": 66.864,
+      "content": "this"
+     },
+     {
+      "begin": 66.945,
+      "end": 67.306,
+      "content": "block"
+     },
+     {
+      "begin": 67.467,
+      "end": 67.848,
+      "content": "list"
+     },
+     {
+      "begin": 68.832,
+      "end": 69.094,
+      "content": "Write"
+     },
+     {
+      "begin": 69.154,
+      "end": 69.174,
+      "content": "a"
+     },
+     {
+      "begin": 69.294,
+      "end": 69.857,
+      "content": "song,"
+     },
+     {
+      "begin": 69.937,
+      "end": 70.045,
+      "content": "write"
+     }
+    ],
+    "align_score": 0.558
+   },
+   {
+    "begin": 70.045,
+    "end": 71.156,
+    "content": "a song quick",
+    "confidence": 0.972,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 70.045,
+      "end": 70.066,
+      "content": "a"
+     },
+     {
+      "begin": 70.308,
+      "end": 70.671,
+      "content": "song"
+     },
+     {
+      "begin": 70.792,
+      "end": 71.156,
+      "content": "quick"
+     }
+    ],
+    "align_score": 0.659
+   },
+   {
+    "begin": 72.123,
+    "end": 76.698,
+    "content": "Write a song, supersonic Write a song and shift",
+    "confidence": 0.886,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 72.123,
+      "end": 72.384,
+      "content": "Write"
+     },
+     {
+      "begin": 72.444,
+      "end": 72.464,
+      "content": "a"
+     },
+     {
+      "begin": 72.565,
+      "end": 73.066,
+      "content": "song,"
+     },
+     {
+      "begin": 73.187,
+      "end": 74.29,
+      "content": "supersonic"
+     },
+     {
+      "begin": 75.454,
+      "end": 75.695,
+      "content": "Write"
+     },
+     {
+      "begin": 75.755,
+      "end": 75.775,
+      "content": "a"
+     },
+     {
+      "begin": 75.855,
+      "end": 76.277,
+      "content": "song"
+     },
+     {
+      "begin": 76.317,
+      "end": 76.377,
+      "content": "and"
+     },
+     {
+      "begin": 76.477,
+      "end": 76.698,
+      "content": "shift"
+     }
+    ],
+    "align_score": 0.622
+   },
+   {
+    "begin": 76.727,
+    "end": 78.04,
+    "content": "the cosmic",
+    "confidence": 0.906,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 76.727,
+      "end": 76.787,
+      "content": "the"
+     },
+     {
+      "begin": 76.848,
+      "end": 78.04,
+      "content": "cosmic"
+     }
+    ],
+    "align_score": 0.285
+   },
+   {
+    "begin": 78.061,
+    "end": 82.281,
+    "content": "Write a song just like I did Pick a",
+    "confidence": 0.922,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 78.061,
+      "end": 79.005,
+      "content": "Write"
+     },
+     {
+      "begin": 79.065,
+      "end": 79.105,
+      "content": "a"
+     },
+     {
+      "begin": 79.205,
+      "end": 79.667,
+      "content": "song"
+     },
+     {
+      "begin": 79.828,
+      "end": 79.988,
+      "content": "just"
+     },
+     {
+      "begin": 80.029,
+      "end": 80.189,
+      "content": "like"
+     },
+     {
+      "begin": 80.229,
+      "end": 80.249,
+      "content": "I"
+     },
+     {
+      "begin": 80.269,
+      "end": 80.591,
+      "content": "did"
+     },
+     {
+      "begin": 82.116,
+      "end": 82.281,
+      "content": "Pick"
+     },
+     {
+      "begin": 82.281,
+      "end": 82.281,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.675
+   },
+   {
+    "begin": 82.281,
+    "end": 86.742,
+    "content": "genre and a topic No matter the genre on",
+    "confidence": 0.899,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 82.281,
+      "end": 83.064,
+      "content": "genre"
+     },
+     {
+      "begin": 83.225,
+      "end": 83.386,
+      "content": "and"
+     },
+     {
+      "begin": 83.446,
+      "end": 83.466,
+      "content": "a"
+     },
+     {
+      "begin": 83.566,
+      "end": 84.289,
+      "content": "topic"
+     },
+     {
+      "begin": 85.052,
+      "end": 85.172,
+      "content": "No"
+     },
+     {
+      "begin": 85.252,
+      "end": 85.654,
+      "content": "matter"
+     },
+     {
+      "begin": 85.694,
+      "end": 85.754,
+      "content": "the"
+     },
+     {
+      "begin": 85.895,
+      "end": 86.742,
+      "content": "genre"
+     },
+     {
+      "begin": 86.742,
+      "end": 86.742,
+      "content": "on"
+     }
+    ],
+    "align_score": 0.436
+   },
+   {
+    "begin": 86.742,
+    "end": 90.661,
+    "content": "the topic Send a deposit, get us locked in",
+    "confidence": 0.937,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 86.742,
+      "end": 86.803,
+      "content": "the"
+     },
+     {
+      "begin": 86.903,
+      "end": 87.585,
+      "content": "topic"
+     },
+     {
+      "begin": 88.569,
+      "end": 88.79,
+      "content": "Send"
+     },
+     {
+      "begin": 88.89,
+      "end": 88.91,
+      "content": "a"
+     },
+     {
+      "begin": 89.031,
+      "end": 89.793,
+      "content": "deposit,"
+     },
+     {
+      "begin": 89.853,
+      "end": 90.034,
+      "content": "get"
+     },
+     {
+      "begin": 90.134,
+      "end": 90.195,
+      "content": "us"
+     },
+     {
+      "begin": 90.275,
+      "end": 90.661,
+      "content": "locked"
+     },
+     {
+      "begin": 90.661,
+      "end": 90.661,
+      "content": "in"
+     }
+    ],
+    "align_score": 0.441
+   },
+   {
+    "begin": 90.661,
+    "end": 95.6,
+    "content": "Send a deposit, get us locked in Send a",
+    "confidence": 0.984,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 90.661,
+      "end": 91.282,
+      "content": "Send"
+     },
+     {
+      "begin": 92.005,
+      "end": 92.025,
+      "content": "a"
+     },
+     {
+      "begin": 92.266,
+      "end": 93.128,
+      "content": "deposit,"
+     },
+     {
+      "begin": 93.168,
+      "end": 93.329,
+      "content": "get"
+     },
+     {
+      "begin": 93.429,
+      "end": 93.51,
+      "content": "us"
+     },
+     {
+      "begin": 93.59,
+      "end": 93.971,
+      "content": "locked"
+     },
+     {
+      "begin": 95.034,
+      "end": 95.095,
+      "content": "in"
+     },
+     {
+      "begin": 95.235,
+      "end": 95.6,
+      "content": "Send"
+     },
+     {
+      "begin": 95.6,
+      "end": 95.6,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.268
+   },
+   {
+    "begin": 95.6,
+    "end": 97.857,
+    "content": "deposit,",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 95.6,
+      "end": 97.857,
+      "content": "deposit,"
+     }
+    ],
+    "align_score": 0.226
+   },
+   {
+    "begin": 98.584,
+    "end": 100.713,
+    "content": "get us locked in",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 98.584,
+      "end": 99.207,
+      "content": "get"
+     },
+     {
+      "begin": 99.367,
+      "end": 99.468,
+      "content": "us"
+     },
+     {
+      "begin": 100.231,
+      "end": 100.613,
+      "content": "locked"
+     },
+     {
+      "begin": 100.633,
+      "end": 100.713,
+      "content": "in"
+     }
+    ],
+    "align_score": 0.275
+   },
+   {
+    "begin": 106.906,
+    "end": 112.778,
+    "content": "Locked in, locked in Send a deposit, get us",
+    "confidence": 0.934,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 106.906,
+      "end": 107.327,
+      "content": "Locked"
+     },
+     {
+      "begin": 107.507,
+      "end": 107.568,
+      "content": "in,"
+     },
+     {
+      "begin": 107.908,
+      "end": 108.149,
+      "content": "locked"
+     },
+     {
+      "begin": 108.309,
+      "end": 108.369,
+      "content": "in"
+     },
+     {
+      "begin": 108.429,
+      "end": 109.191,
+      "content": "Send"
+     },
+     {
+      "begin": 109.592,
+      "end": 109.612,
+      "content": "a"
+     },
+     {
+      "begin": 110.133,
+      "end": 111.476,
+      "content": "deposit,"
+     },
+     {
+      "begin": 111.556,
+      "end": 111.676,
+      "content": "get"
+     },
+     {
+      "begin": 112.618,
+      "end": 112.778,
+      "content": "us"
+     }
+    ],
+    "align_score": 0.339
+   },
+   {
+    "begin": 113.564,
+    "end": 117.703,
+    "content": "locked in Ain't no broken smell here Locked in",
+    "confidence": 0.835,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 113.564,
+      "end": 113.926,
+      "content": "locked"
+     },
+     {
+      "begin": 114.186,
+      "end": 114.247,
+      "content": "in"
+     },
+     {
+      "begin": 114.909,
+      "end": 115.029,
+      "content": "Ain't"
+     },
+     {
+      "begin": 115.09,
+      "end": 115.15,
+      "content": "no"
+     },
+     {
+      "begin": 115.29,
+      "end": 115.631,
+      "content": "broken"
+     },
+     {
+      "begin": 115.652,
+      "end": 115.892,
+      "content": "smell"
+     },
+     {
+      "begin": 115.953,
+      "end": 116.234,
+      "content": "here"
+     },
+     {
+      "begin": 116.916,
+      "end": 117.357,
+      "content": "Locked"
+     },
+     {
+      "begin": 117.703,
+      "end": 117.703,
+      "content": "in"
+     }
+    ],
+    "align_score": 0.267
+   },
+   {
+    "begin": 117.703,
+    "end": 122.579,
+    "content": "I gotta make it crystal clear Locked in Send",
+    "confidence": 0.919,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 117.703,
+      "end": 117.723,
+      "content": "I"
+     },
+     {
+      "begin": 117.923,
+      "end": 118.184,
+      "content": "gotta"
+     },
+     {
+      "begin": 118.244,
+      "end": 118.405,
+      "content": "make"
+     },
+     {
+      "begin": 118.465,
+      "end": 118.525,
+      "content": "it"
+     },
+     {
+      "begin": 118.586,
+      "end": 118.927,
+      "content": "crystal"
+     },
+     {
+      "begin": 119.067,
+      "end": 119.95,
+      "content": "clear"
+     },
+     {
+      "begin": 120.291,
+      "end": 120.733,
+      "content": "Locked"
+     },
+     {
+      "begin": 120.813,
+      "end": 120.853,
+      "content": "in"
+     },
+     {
+      "begin": 121.877,
+      "end": 122.579,
+      "content": "Send"
+     }
+    ],
+    "align_score": 0.32
+   },
+   {
+    "begin": 122.682,
+    "end": 129.72,
+    "content": "us deposit Get us Locked in I know that",
+    "confidence": 0.776,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 122.682,
+      "end": 122.863,
+      "content": "us"
+     },
+     {
+      "begin": 123.184,
+      "end": 124.426,
+      "content": "deposit"
+     },
+     {
+      "begin": 125.228,
+      "end": 125.669,
+      "content": "Get"
+     },
+     {
+      "begin": 125.99,
+      "end": 126.07,
+      "content": "us"
+     },
+     {
+      "begin": 126.19,
+      "end": 126.451,
+      "content": "Locked"
+     },
+     {
+      "begin": 126.551,
+      "end": 126.672,
+      "content": "in"
+     },
+     {
+      "begin": 129.177,
+      "end": 129.197,
+      "content": "I"
+     },
+     {
+      "begin": 129.318,
+      "end": 129.658,
+      "content": "know"
+     },
+     {
+      "begin": 129.72,
+      "end": 129.72,
+      "content": "that"
+     }
+    ],
+    "align_score": 0.241
+   },
+   {
+    "begin": 129.72,
+    "end": 131.76,
+    "content": "I'm locked in Locked in",
+    "confidence": 0.982,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 129.72,
+      "end": 129.82,
+      "content": "I'm"
+     },
+     {
+      "begin": 129.82,
+      "end": 130.1,
+      "content": "locked"
+     },
+     {
+      "begin": 130.1,
+      "end": 130.22,
+      "content": "in"
+     },
+     {
+      "begin": 130.22,
+      "end": 130.8,
+      "content": "Locked"
+     },
+     {
+      "begin": 130.8,
+      "end": 131.76,
+      "content": "in"
+     }
+    ],
+    "align_score": 0.065
+   },
+   {
+    "begin": 133.589,
+    "end": 134.375,
+    "content": "Locked in",
+    "confidence": 0.893,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 133.589,
+      "end": 134.274,
+      "content": "Locked"
+     },
+     {
+      "begin": 134.335,
+      "end": 134.375,
+      "content": "in"
+     }
+    ],
+    "align_score": 0.203
+   }
+  ]
+ }
+}

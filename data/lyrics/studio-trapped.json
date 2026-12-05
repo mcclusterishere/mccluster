@@ -1,0 +1,1017 @@
+{
+ "duration_seconds": 55,
+ "language": "en",
+ "songTitle": "Studio Trapped",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:41:47.432Z",
+  "confidence": 0.924,
+  "mismatched_lines": 0,
+  "sheet_lines": 0,
+  "heard_words": 151,
+  "ctc_aligned_lines": 23,
+  "timing": {
+   "align_seconds": 7.6,
+   "separate_seconds": 33.9,
+   "asr_seconds": 25,
+   "map_seconds": 0
+  }
+ },
+ "plain": "Studio late night, I don't know why I\nGreed the engineer, this guy's white lie rhymes Can't\nunderstand what he say, he keeps making mistakes Keeps\ndoing take after take and still don't got what\nit takes\nI'm trapped in the studio\nI'm trapped in the studio\nAll he wanna do is punch in, all I\nwanna do is punch him Talkin' ought to shoot\nhim up ish, he won't even shoot from a\nlens Every rapper's studio rich, but half him pay\nthey do's and won't spend Talking about the jewels\non they wrists Acting like they screwing your chick\nI'ma raise my price so it won't come back\nThis is what it's like to be in the\nstudio\nTrapped in the studio, trapped\nTrapped in the studio,\ntrapped\nI'ma raise the price so it won't come back\nThis is what it feels like to be in\nthe studio,\ntrapped",
+ "timed": {
+  "line": [
+   {
+    "begin": 0.724,
+    "end": 3.218,
+    "content": "Studio late night, I don't know why I",
+    "confidence": 0.838,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 0.724,
+      "end": 1.267,
+      "content": "Studio"
+     },
+     {
+      "begin": 1.448,
+      "end": 1.669,
+      "content": "late"
+     },
+     {
+      "begin": 1.709,
+      "end": 1.971,
+      "content": "night,"
+     },
+     {
+      "begin": 1.991,
+      "end": 2.011,
+      "content": "I"
+     },
+     {
+      "begin": 2.031,
+      "end": 2.272,
+      "content": "don't"
+     },
+     {
+      "begin": 2.313,
+      "end": 2.494,
+      "content": "know"
+     },
+     {
+      "begin": 2.554,
+      "end": 2.795,
+      "content": "why"
+     },
+     {
+      "begin": 3.197,
+      "end": 3.218,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.364
+   },
+   {
+    "begin": 4.064,
+    "end": 7.063,
+    "content": "Greed the engineer, this guy's white lie rhymes Can't",
+    "confidence": 0.827,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 4.064,
+      "end": 4.265,
+      "content": "Greed"
+     },
+     {
+      "begin": 4.305,
+      "end": 4.365,
+      "content": "the"
+     },
+     {
+      "begin": 4.446,
+      "end": 4.868,
+      "content": "engineer,"
+     },
+     {
+      "begin": 4.968,
+      "end": 5.109,
+      "content": "this"
+     },
+     {
+      "begin": 5.209,
+      "end": 5.491,
+      "content": "guy's"
+     },
+     {
+      "begin": 5.551,
+      "end": 5.752,
+      "content": "white"
+     },
+     {
+      "begin": 5.832,
+      "end": 6.073,
+      "content": "lie"
+     },
+     {
+      "begin": 6.154,
+      "end": 6.555,
+      "content": "rhymes"
+     },
+     {
+      "begin": 6.656,
+      "end": 7.063,
+      "content": "Can't"
+     }
+    ],
+    "align_score": 0.792
+   },
+   {
+    "begin": 7.063,
+    "end": 9.962,
+    "content": "understand what he say, he keeps making mistakes Keeps",
+    "confidence": 0.931,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 7.063,
+      "end": 7.505,
+      "content": "understand"
+     },
+     {
+      "begin": 7.606,
+      "end": 7.686,
+      "content": "what"
+     },
+     {
+      "begin": 7.746,
+      "end": 7.786,
+      "content": "he"
+     },
+     {
+      "begin": 7.887,
+      "end": 8.068,
+      "content": "say,"
+     },
+     {
+      "begin": 8.148,
+      "end": 8.188,
+      "content": "he"
+     },
+     {
+      "begin": 8.269,
+      "end": 8.53,
+      "content": "keeps"
+     },
+     {
+      "begin": 8.59,
+      "end": 8.871,
+      "content": "making"
+     },
+     {
+      "begin": 8.932,
+      "end": 9.434,
+      "content": "mistakes"
+     },
+     {
+      "begin": 9.962,
+      "end": 9.962,
+      "content": "Keeps"
+     }
+    ],
+    "align_score": 0.903
+   },
+   {
+    "begin": 9.962,
+    "end": 12.328,
+    "content": "doing take after take and still don't got what",
+    "confidence": 0.946,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 9.962,
+      "end": 10.485,
+      "content": "doing"
+     },
+     {
+      "begin": 10.546,
+      "end": 10.767,
+      "content": "take"
+     },
+     {
+      "begin": 10.868,
+      "end": 11.069,
+      "content": "after"
+     },
+     {
+      "begin": 11.149,
+      "end": 11.371,
+      "content": "take"
+     },
+     {
+      "begin": 11.431,
+      "end": 11.492,
+      "content": "and"
+     },
+     {
+      "begin": 11.552,
+      "end": 11.773,
+      "content": "still"
+     },
+     {
+      "begin": 11.793,
+      "end": 11.914,
+      "content": "don't"
+     },
+     {
+      "begin": 11.954,
+      "end": 12.115,
+      "content": "got"
+     },
+     {
+      "begin": 12.176,
+      "end": 12.328,
+      "content": "what"
+     }
+    ],
+    "align_score": 0.66
+   },
+   {
+    "begin": 12.328,
+    "end": 12.753,
+    "content": "it takes",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 12.328,
+      "end": 12.368,
+      "content": "it"
+     },
+     {
+      "begin": 12.449,
+      "end": 12.753,
+      "content": "takes"
+     }
+    ],
+    "align_score": 0.962
+   },
+   {
+    "begin": 13.907,
+    "end": 15.157,
+    "content": "I'm trapped in the studio",
+    "confidence": 0.904,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.907,
+      "end": 13.988,
+      "content": "I'm"
+     },
+     {
+      "begin": 14.089,
+      "end": 14.371,
+      "content": "trapped"
+     },
+     {
+      "begin": 14.432,
+      "end": 14.472,
+      "content": "in"
+     },
+     {
+      "begin": 14.492,
+      "end": 14.553,
+      "content": "the"
+     },
+     {
+      "begin": 14.613,
+      "end": 15.157,
+      "content": "studio"
+     }
+    ],
+    "align_score": 0.769
+   },
+   {
+    "begin": 17.247,
+    "end": 18.416,
+    "content": "I'm trapped in the studio",
+    "confidence": 0.975,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 17.247,
+      "end": 17.348,
+      "content": "I'm"
+     },
+     {
+      "begin": 17.449,
+      "end": 17.731,
+      "content": "trapped"
+     },
+     {
+      "begin": 17.791,
+      "end": 17.831,
+      "content": "in"
+     },
+     {
+      "begin": 17.872,
+      "end": 17.932,
+      "content": "the"
+     },
+     {
+      "begin": 17.972,
+      "end": 18.416,
+      "content": "studio"
+     }
+    ],
+    "align_score": 0.818
+   },
+   {
+    "begin": 19.946,
+    "end": 21.844,
+    "content": "All he wanna do is punch in, all I",
+    "confidence": 0.967,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 19.946,
+      "end": 20.046,
+      "content": "All"
+     },
+     {
+      "begin": 20.107,
+      "end": 20.147,
+      "content": "he"
+     },
+     {
+      "begin": 20.268,
+      "end": 20.489,
+      "content": "wanna"
+     },
+     {
+      "begin": 20.549,
+      "end": 20.63,
+      "content": "do"
+     },
+     {
+      "begin": 20.71,
+      "end": 20.771,
+      "content": "is"
+     },
+     {
+      "begin": 20.871,
+      "end": 21.133,
+      "content": "punch"
+     },
+     {
+      "begin": 21.253,
+      "end": 21.294,
+      "content": "in,"
+     },
+     {
+      "begin": 21.595,
+      "end": 21.696,
+      "content": "all"
+     },
+     {
+      "begin": 21.844,
+      "end": 21.844,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.896
+   },
+   {
+    "begin": 21.844,
+    "end": 23.863,
+    "content": "wanna do is punch him Talkin' ought to shoot",
+    "confidence": 0.847,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 21.844,
+      "end": 22.065,
+      "content": "wanna"
+     },
+     {
+      "begin": 22.146,
+      "end": 22.226,
+      "content": "do"
+     },
+     {
+      "begin": 22.327,
+      "end": 22.367,
+      "content": "is"
+     },
+     {
+      "begin": 22.488,
+      "end": 22.709,
+      "content": "punch"
+     },
+     {
+      "begin": 22.81,
+      "end": 22.95,
+      "content": "him"
+     },
+     {
+      "begin": 23.252,
+      "end": 23.554,
+      "content": "Talkin'"
+     },
+     {
+      "begin": 23.614,
+      "end": 23.715,
+      "content": "ought"
+     },
+     {
+      "begin": 23.735,
+      "end": 23.775,
+      "content": "to"
+     },
+     {
+      "begin": 23.856,
+      "end": 23.863,
+      "content": "shoot"
+     }
+    ],
+    "align_score": 0.706
+   },
+   {
+    "begin": 23.863,
+    "end": 26.064,
+    "content": "him up ish, he won't even shoot from a",
+    "confidence": 0.944,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 23.863,
+      "end": 24.104,
+      "content": "him"
+     },
+     {
+      "begin": 24.245,
+      "end": 24.326,
+      "content": "up"
+     },
+     {
+      "begin": 24.547,
+      "end": 24.648,
+      "content": "ish,"
+     },
+     {
+      "begin": 24.93,
+      "end": 24.99,
+      "content": "he"
+     },
+     {
+      "begin": 25.03,
+      "end": 25.211,
+      "content": "won't"
+     },
+     {
+      "begin": 25.252,
+      "end": 25.372,
+      "content": "even"
+     },
+     {
+      "begin": 25.453,
+      "end": 25.634,
+      "content": "shoot"
+     },
+     {
+      "begin": 25.695,
+      "end": 26.064,
+      "content": "from"
+     },
+     {
+      "begin": 26.064,
+      "end": 26.064,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.757
+   },
+   {
+    "begin": 26.064,
+    "end": 28.604,
+    "content": "lens Every rapper's studio rich, but half him pay",
+    "confidence": 0.864,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 26.064,
+      "end": 26.285,
+      "content": "lens"
+     },
+     {
+      "begin": 26.546,
+      "end": 26.687,
+      "content": "Every"
+     },
+     {
+      "begin": 26.767,
+      "end": 27.069,
+      "content": "rapper's"
+     },
+     {
+      "begin": 27.089,
+      "end": 27.552,
+      "content": "studio"
+     },
+     {
+      "begin": 27.712,
+      "end": 27.893,
+      "content": "rich,"
+     },
+     {
+      "begin": 27.974,
+      "end": 28.054,
+      "content": "but"
+     },
+     {
+      "begin": 28.135,
+      "end": 28.235,
+      "content": "half"
+     },
+     {
+      "begin": 28.275,
+      "end": 28.336,
+      "content": "him"
+     },
+     {
+      "begin": 28.436,
+      "end": 28.604,
+      "content": "pay"
+     }
+    ],
+    "align_score": 0.659
+   },
+   {
+    "begin": 28.604,
+    "end": 30.121,
+    "content": "they do's and won't spend Talking about the jewels",
+    "confidence": 0.697,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 28.604,
+      "end": 28.705,
+      "content": "they"
+     },
+     {
+      "begin": 28.765,
+      "end": 28.946,
+      "content": "do's"
+     },
+     {
+      "begin": 29.007,
+      "end": 29.067,
+      "content": "and"
+     },
+     {
+      "begin": 29.087,
+      "end": 29.228,
+      "content": "won't"
+     },
+     {
+      "begin": 29.288,
+      "end": 29.57,
+      "content": "spend"
+     },
+     {
+      "begin": 29.791,
+      "end": 30.053,
+      "content": "Talking"
+     },
+     {
+      "begin": 30.073,
+      "end": 30.121,
+      "content": "about"
+     },
+     {
+      "begin": 30.121,
+      "end": 30.121,
+      "content": "the"
+     },
+     {
+      "begin": 30.121,
+      "end": 30.121,
+      "content": "jewels"
+     }
+    ],
+    "align_score": 0.69
+   },
+   {
+    "begin": 30.121,
+    "end": 32.977,
+    "content": "on they wrists Acting like they screwing your chick",
+    "confidence": 0.778,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 30.121,
+      "end": 30.221,
+      "content": "on"
+     },
+     {
+      "begin": 30.242,
+      "end": 30.382,
+      "content": "they"
+     },
+     {
+      "begin": 31.006,
+      "end": 31.227,
+      "content": "wrists"
+     },
+     {
+      "begin": 31.509,
+      "end": 31.69,
+      "content": "Acting"
+     },
+     {
+      "begin": 31.73,
+      "end": 31.83,
+      "content": "like"
+     },
+     {
+      "begin": 31.87,
+      "end": 31.971,
+      "content": "they"
+     },
+     {
+      "begin": 32.031,
+      "end": 32.373,
+      "content": "screwing"
+     },
+     {
+      "begin": 32.434,
+      "end": 32.574,
+      "content": "your"
+     },
+     {
+      "begin": 32.735,
+      "end": 32.977,
+      "content": "chick"
+     }
+    ],
+    "align_score": 0.622
+   },
+   {
+    "begin": 33.965,
+    "end": 36.421,
+    "content": "I'ma raise my price so it won't come back",
+    "confidence": 0.939,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 33.965,
+      "end": 34.146,
+      "content": "I'ma"
+     },
+     {
+      "begin": 34.206,
+      "end": 34.427,
+      "content": "raise"
+     },
+     {
+      "begin": 34.487,
+      "end": 34.588,
+      "content": "my"
+     },
+     {
+      "begin": 34.749,
+      "end": 35.09,
+      "content": "price"
+     },
+     {
+      "begin": 35.191,
+      "end": 35.271,
+      "content": "so"
+     },
+     {
+      "begin": 35.352,
+      "end": 35.412,
+      "content": "it"
+     },
+     {
+      "begin": 35.493,
+      "end": 35.714,
+      "content": "won't"
+     },
+     {
+      "begin": 35.794,
+      "end": 35.955,
+      "content": "come"
+     },
+     {
+      "begin": 36.096,
+      "end": 36.421,
+      "content": "back"
+     }
+    ],
+    "align_score": 0.831
+   },
+   {
+    "begin": 36.421,
+    "end": 38.827,
+    "content": "This is what it's like to be in the",
+    "confidence": 0.971,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.421,
+      "end": 37.347,
+      "content": "This"
+     },
+     {
+      "begin": 37.407,
+      "end": 37.468,
+      "content": "is"
+     },
+     {
+      "begin": 37.528,
+      "end": 37.689,
+      "content": "what"
+     },
+     {
+      "begin": 37.79,
+      "end": 37.991,
+      "content": "it's"
+     },
+     {
+      "begin": 38.112,
+      "end": 38.333,
+      "content": "like"
+     },
+     {
+      "begin": 38.393,
+      "end": 38.454,
+      "content": "to"
+     },
+     {
+      "begin": 38.514,
+      "end": 38.615,
+      "content": "be"
+     },
+     {
+      "begin": 38.695,
+      "end": 38.736,
+      "content": "in"
+     },
+     {
+      "begin": 38.827,
+      "end": 38.827,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.736
+   },
+   {
+    "begin": 38.827,
+    "end": 39.617,
+    "content": "studio",
+    "confidence": 0.993,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 38.827,
+      "end": 39.617,
+      "content": "studio"
+     }
+    ],
+    "align_score": 0.414
+   },
+   {
+    "begin": 40.584,
+    "end": 42.958,
+    "content": "Trapped in the studio, trapped",
+    "confidence": 0.88,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 40.584,
+      "end": 40.926,
+      "content": "Trapped"
+     },
+     {
+      "begin": 40.987,
+      "end": 41.027,
+      "content": "in"
+     },
+     {
+      "begin": 41.047,
+      "end": 41.107,
+      "content": "the"
+     },
+     {
+      "begin": 41.127,
+      "end": 42.435,
+      "content": "studio,"
+     },
+     {
+      "begin": 42.636,
+      "end": 42.958,
+      "content": "trapped"
+     }
+    ],
+    "align_score": 0.405
+   },
+   {
+    "begin": 43.907,
+    "end": 44.976,
+    "content": "Trapped in the studio,",
+    "confidence": 0.985,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 43.907,
+      "end": 44.209,
+      "content": "Trapped"
+     },
+     {
+      "begin": 44.29,
+      "end": 44.331,
+      "content": "in"
+     },
+     {
+      "begin": 44.351,
+      "end": 44.411,
+      "content": "the"
+     },
+     {
+      "begin": 44.472,
+      "end": 44.976,
+      "content": "studio,"
+     }
+    ],
+    "align_score": 0.6
+   },
+   {
+    "begin": 45.929,
+    "end": 46.395,
+    "content": "trapped",
+    "confidence": 0.98,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.929,
+      "end": 46.395,
+      "content": "trapped"
+     }
+    ],
+    "align_score": 0.277
+   },
+   {
+    "begin": 47.205,
+    "end": 49.557,
+    "content": "I'ma raise the price so it won't come back",
+    "confidence": 0.989,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 47.205,
+      "end": 47.426,
+      "content": "I'ma"
+     },
+     {
+      "begin": 47.486,
+      "end": 47.727,
+      "content": "raise"
+     },
+     {
+      "begin": 47.808,
+      "end": 47.908,
+      "content": "the"
+     },
+     {
+      "begin": 48.009,
+      "end": 48.351,
+      "content": "price"
+     },
+     {
+      "begin": 48.391,
+      "end": 48.471,
+      "content": "so"
+     },
+     {
+      "begin": 48.612,
+      "end": 48.652,
+      "content": "it"
+     },
+     {
+      "begin": 48.693,
+      "end": 48.894,
+      "content": "won't"
+     },
+     {
+      "begin": 48.974,
+      "end": 49.175,
+      "content": "come"
+     },
+     {
+      "begin": 49.296,
+      "end": 49.557,
+      "content": "back"
+     }
+    ],
+    "align_score": 0.85
+   },
+   {
+    "begin": 50.546,
+    "end": 51.643,
+    "content": "This is what it feels like to be in",
+    "confidence": 0.997,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 50.546,
+      "end": 50.667,
+      "content": "This"
+     },
+     {
+      "begin": 50.728,
+      "end": 50.788,
+      "content": "is"
+     },
+     {
+      "begin": 50.828,
+      "end": 50.929,
+      "content": "what"
+     },
+     {
+      "begin": 50.989,
+      "end": 51.03,
+      "content": "it"
+     },
+     {
+      "begin": 51.07,
+      "end": 51.352,
+      "content": "feels"
+     },
+     {
+      "begin": 51.412,
+      "end": 51.613,
+      "content": "like"
+     },
+     {
+      "begin": 51.643,
+      "end": 51.643,
+      "content": "to"
+     },
+     {
+      "begin": 51.643,
+      "end": 51.643,
+      "content": "be"
+     },
+     {
+      "begin": 51.643,
+      "end": 51.643,
+      "content": "in"
+     }
+    ],
+    "align_score": 0.846
+   },
+   {
+    "begin": 51.643,
+    "end": 52.534,
+    "content": "the studio,",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 51.643,
+      "end": 51.866,
+      "content": "the"
+     },
+     {
+      "begin": 52.109,
+      "end": 52.534,
+      "content": "studio,"
+     }
+    ],
+    "align_score": 0.497
+   },
+   {
+    "begin": 53.509,
+    "end": 53.996,
+    "content": "trapped",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 53.509,
+      "end": 53.996,
+      "content": "trapped"
+     }
+    ],
+    "align_score": 0.446
+   }
+  ]
+ }
+}
