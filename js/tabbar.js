@@ -749,6 +749,8 @@
      "mcc:appbar-admin" event fires whenever this changes. */
   var ADMIN_KEY = "mcc_appbar_admin", ADMIN_TTL = 60000, ADMIN_ON = false, BASE_BAR = null;
   var OS_CACHE_PREFIX = "mcc_os_modules_v1|";
+  var HIDDEN_OS_MODULES = ["song-test"];
+  window.MCC_HIDDEN_OS_MODULES = HIDDEN_OS_MODULES.slice();
   var OS_STATE = { active: false, loaded: false, contract: null, is_admin: false, signed_in: false, pending_sql: false, modules: [], unlocked: [], byKey: {} };
   var osEpoch = 0, osFlight = null, osActiveKey = null;
   function osCacheStorageKey() {
@@ -773,7 +775,8 @@
     if (!data || data.contract !== "mccluster-os-modules/v1" || !Array.isArray(data.modules)) {
       return { active: false, loaded: false, contract: null, is_admin: false, signed_in: false, pending_sql: false, modules: [], unlocked: [], byKey: {} };
     }
-    var list = data.modules.slice().sort(function (a, b) {
+    /* hidden for now, still alive (owner, 2026-12-05): its route and its rows stay; no dock, catalog or list shows it */
+    var list = data.modules.filter(function (m) { return !(m && HIDDEN_OS_MODULES.indexOf(m.module_key) !== -1); }).sort(function (a, b) {
       return (Number(a.sort_order) || 9999) - (Number(b.sort_order) || 9999);
     });
     var byKey = {}, unlocked = [];

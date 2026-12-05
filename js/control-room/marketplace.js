@@ -198,7 +198,7 @@
     }
     var allModules = (os && Array.isArray(os.modules)) ? os.modules : [];
     var modules = allModules.filter(function (m) {
-      return !FOLDED_INTO_HUB[m.module_key];
+      return !FOLDED_INTO_HUB[m.module_key] && (window.MCC_HIDDEN_OS_MODULES || []).indexOf(m.module_key) === -1;
     });
     var q = state.query.trim().toLowerCase();
     var filtered = modules.filter(function (m) {

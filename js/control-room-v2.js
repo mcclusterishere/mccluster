@@ -3420,6 +3420,9 @@
   }
 
   function renderApps() {
+    return '<section class="cro-screen cro-apps-directory">' + renderTodayCategorizedSuite() + '</section>' + renderRegisteredApps();
+  }
+  function renderRegisteredApps() {
     var registered = state.apps.map(function (a) { return appCard(a.name || a.app_key, [a.product_family, a.kind].filter(Boolean).join(" · ") || "Registered application", a.public_url || "#", a.app_key || "registered", true); }).join("") || '<div class="cr-panel__body cr-muted">No registered applications were returned.</div>';
     var specialty = [bridge.whip, bridge.prim3, bridge.halo, bridge.manufacture].map(function (a) { return appCard(a.title, a.subtitle, a.href, "Specialized workspace", a.external); }).join("");
     return (window.CR.productReadiness ? window.CR.productReadiness.render() : '') + '<section class="cr-app-section"><div class="cr-panel__head"><h2>Registered applications</h2><span class="cr-panel__meta">' + state.apps.length + '</span></div><div class="cr-app-grid">' + registered + '</div></section><section class="cr-app-section"><div class="cr-panel__head"><h2>Specialized workspaces</h2></div><div class="cr-app-grid">' + specialty + '</div></section>';
@@ -3555,7 +3558,7 @@
     "#people:clients:deliverables": "Submitted client files, reviews, and handoff approvals"
   };
 
-  function renderMessagingHubHead(entry, right, counts) {
+  function renderMessagingHubHead(entry, right, counts, appTabs) {
     var s = entry.section, it = entry.item;
     var route = (entry.leaf && entry.leaf.route) || state.route || "#people:inbox:conversations";
     var isMsgItem = s && s.id === "people" && (it.id === "inbox" || it.id === "outreach" || it.id === "clients");
@@ -3573,8 +3576,9 @@
       var badge = t[3] > 0 ? ' <span class="cro-tab-badge">' + esc(t[3]) + '</span>' : "";
       return '<a class="cro-pill-tab' + (on ? " is-on" : "") + '" href="' + esc(t[2]) + '" data-nav-route="' + esc(t[2]) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(t[1]) + badge + '</a>';
     }).join("") + '</nav>';
-    var clientSubs = it.id === "clients" && it.views && it.views.length > 1
-      ? '<nav class="cro-pill-tabs cro-pill-tabs--sub" aria-label="Client views">' + it.views.map(function (vw) {
+    /* the Inbox app's own tabs carry Messages, People, Deals and Clients; under them, the tab's views */
+    var clientSubs = it.views && it.views.length > 1
+      ? '<nav class="cro-pill-tabs cro-pill-tabs--sub" aria-label="' + esc(it.label) + ' views">' + it.views.map(function (vw) {
           var on = entry.view && vw.id === entry.view.id;
           return '<a class="cro-pill-tab' + (on ? " is-on" : "") + '" href="' + esc(vw.route) + '" data-nav-route="' + esc(vw.route) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(vw.label) + '</a>';
         }).join("") + '</nav>'
@@ -3583,7 +3587,7 @@
     return '<div class="cro-hero-head">' +
       '<div><h1 class="cro-title">Inbox</h1><p class="cro-sub">' + esc(sub) + '</p></div>' +
       '<div class="cro-head-tools">' + (right || "") + '<button class="cro-btn cro-btn--ghost" type="button" data-action="refresh">Refresh</button></div>' +
-    '</div>' + tabsHtml + clientSubs;
+    '</div>' + (appTabs || tabsHtml) + clientSubs;
   }
 
   function sectionHead(entry, right) {
@@ -3604,21 +3608,28 @@
       var compatInboxCats = s.id === "people"
         ? '<div class="cr-inbox-categories" aria-hidden="true" hidden><div class="cr-inbox-category"></div><div class="cr-inbox-category"></div><div class="cr-inbox-category"></div></div>'
         : "";
-      if (customHero) return compatInboxCats;
-      var msgHead = renderMessagingHubHead(entry, right, counts);
+      /* each section is an app (js/control-room/nav.js): one row of the app's own tabs, under its title */
+      var appTabs = s.items.length > 1
+        ? '<nav class="cro-app-tabs" aria-label="' + esc(s.label) + '">' + s.items.map(function (x) {
+            var on = x.id === it.id;
+            return '<a class="cro-app-tabs__tab' + (on ? " is-on" : "") + '" href="' + esc(x.route) + '" data-nav-route="' + esc(x.route) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(x.label) + (counts[x.id] ? '<b>' + counts[x.id] + '</b>' : "") + '</a>';
+          }).join("") + '</nav>'
+        : "";
+      if (customHero) return compatInboxCats + appTabs;
+      var msgHead = renderMessagingHubHead(entry, right, counts, appTabs);
       if (msgHead) return compatInboxCats + msgHead;
       var osSub = OS_SUBTITLES[route] || s.blurb || "";
       var subViews = (it.views && it.views.length > 1 && it.id !== "orders")
-        ? '<nav class="cro-pill-tabs" aria-label="' + esc(it.label) + ' views">' + it.views.map(function (vw) {
+        ? '<nav class="cro-pill-tabs cro-pill-tabs--sub" aria-label="' + esc(it.label) + ' views">' + it.views.map(function (vw) {
             var on = entry.view && vw.id === entry.view.id;
             return '<a class="cro-pill-tab' + (on ? " is-on" : "") + '" href="' + esc(vw.route) + '" data-nav-route="' + esc(vw.route) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(vw.label) + '</a>';
           }).join("") + '</nav>'
         : "";
       return compatInboxCats +
         '<div class="cro-hero-head">' +
-          '<div><h1 class="cro-title">' + esc(title) + '</h1>' + (osSub ? '<p class="cro-sub">' + esc(osSub) + '</p>' : '') + '</div>' +
+          '<div>' + (s.id !== "home" ? '<p class="cro-eyebrow">' + esc(s.label) + '</p>' : '') + '<h1 class="cro-title">' + esc(title) + '</h1>' + (osSub ? '<p class="cro-sub">' + esc(osSub) + '</p>' : '') + '</div>' +
           '<div class="cro-head-tools">' + (right || "") + '<button class="cro-btn cro-btn--ghost" type="button" data-action="refresh">Refresh</button></div>' +
-        '</div>' + subViews;
+        '</div>' + appTabs + subViews;
     }
 
     var tabs = '<nav class="cr-tabs" aria-label="' + esc(s.label) + ' views">' + s.items.map(function (x) {
@@ -3787,12 +3798,7 @@
     var shown = typed.filter(function (o) { return phase === "open" ? o.open : phase === "done" ? !o.open && orderStateKind(o) !== "bad" : orderStateKind(o) === "bad"; });
     var totalCents = orderRevenueCents();
     var openCount = all.filter(function (o) { return o.open; }).length;
-    var sellSwitch = '<div class="cro-pill-tabs" role="navigation" aria-label="Sell workspaces">' +
-      '<a class="cro-pill-tab is-on" href="#sell:orders:all" data-nav-route="#sell:orders:all">Orders</a>' +
-      '<a class="cro-pill-tab" href="#sell:payments:payments" data-nav-route="#sell:payments:payments">Payments</a>' +
-      '<a class="cro-pill-tab" href="#sell:store:marketplace" data-nav-route="#sell:store:marketplace">Store</a>' +
-      '<a class="cro-pill-tab" href="#sell:music:catalog" data-nav-route="#sell:music:catalog">Music</a>' +
-    '</div>';
+    var sellSwitch = ""; /* the Sell app's own tabs (sectionHead) lead to Payments and Store */
     var chips = '<div class="cr-chips cro-pill-tabs" role="group" aria-label="Order type">' + ORDER_TYPES.map(function (t) {
       var n = t[0] === "all" ? all.length : all.filter(function (o) { return o.type === t[0]; }).length;
       return '<button class="cr-chip cro-pill-tab' + (type === t[0] ? " is-on" : "") + '" type="button" data-order-type="' + t[0] + '" aria-pressed="' + (type === t[0]) + '">' + esc(t[1]) + ' <b>' + n + '</b></button>';
@@ -3947,7 +3953,6 @@
       { id: "music-catalog", cat: "music", os: "music-catalog", icon: "disc", title: "Catalog Admin", sub: "Release queue & distribution lanes", route: "#sell:music:catalog" },
       { id: "lyrics-stems", cat: "music", os: "lyrics-stems", icon: "note", title: "Lyrics & Stems", sub: "Stem separation & lyric timing review", route: "#sell:music:lyrics" },
       { id: "artists", cat: "music", os: "artists", icon: "people", title: "Artists & Roster", sub: "Roster profiles & acting-as switcher", route: "#sell:music:artists" },
-      { id: "song-test", cat: "music", os: "song-test", icon: "check", title: "Song Test", sub: "Listener feedback & listen verdicts", route: "#create:song-test" },
       { id: "direct-sales", cat: "music", os: "direct-sales", icon: "card", title: "Direct Sales", sub: "Direct digital sales & bundles", route: "#sell:store:direct" },
 
       { id: "media-studio", cat: "production", os: "media-studio", icon: "frame", title: "Media Studio", sub: "AI image, video & campaign creative runs", route: "#create:projects:projects" },
@@ -4055,6 +4060,23 @@
       { id: "module-controls", cat: "system", os: "module-controls", icon: "system", title: "Switchboard", sub: "Per-user OS toggles & pricing", route: "#system:modules" }
     ];
   }
+  /* TODAY'S APPS (owner, 2026-12-05: "simpler… each one of these sections should be their own app"): one tile per
+     app, Control's own sections, with what is waiting in it. The whole tool directory is System → Apps. */
+  var APP_ACCENT = { people: "#5aa9ff", sell: "#45e292", music: "#ff5b6b", create: "#b98cff", insights: "#ffb547", uprise: "#ff8a3d", system: "#a3acbb" };
+  function renderTodayApps(waitingCount, openCount) {
+    var badges = { people: waitingCount, sell: openCount };
+    var tiles = NAVI.NAV.filter(function (s) { return s.id !== "home"; }).map(function (s) {
+      var n = badges[s.id] || 0;
+      return '<a class="cro-app-tile" href="' + esc(s.route) + '" data-nav-route="' + esc(s.route) + '" style="--app-accent:' + (APP_ACCENT[s.id] || "#ff5b6b") + '">' +
+        '<span class="cro-app-tile__ico">' + NAVI.icon(s.icon) + '</span>' +
+        (n ? '<span class="cro-app-tile__badge" aria-label="' + n + ' waiting">' + n + '</span>' : '') +
+        '<span class="cro-app-tile__name">' + esc(s.label) + '</span>' +
+        '<span class="cro-app-tile__sub">' + esc(s.blurb) + '</span>' +
+      '</a>';
+    }).join("");
+    return '<div class="cro-sec-head"><h2>Apps</h2><a href="#system:apps" data-nav-route="#system:apps">All tools →</a></div>' +
+      '<nav class="cro-app-grid" aria-label="Apps">' + tiles + '</nav>';
+  }
   function renderTodayCategorizedSuite() {
     var os = window.MCC_BAR && window.MCC_BAR.os ? window.MCC_BAR.os() : null;
     var activeCat = state.homeCategory || "all";
@@ -4088,7 +4110,7 @@
       }).join("");
       return '<div class="cro-suite-group"><h3 class="cro-suite-group__title">' + esc(catLabel) + ' <span>' + list.length + '</span></h3><div class="cro-suite-grid">' + cards + '</div></div>';
     }).join("");
-    return '<div class="cro-sec-head"><h2>Apps by Category</h2><span>' + allEntries.length + ' tools</span></div>' +
+    return '<div class="cro-sec-head"><h2>All tools</h2><span>' + allEntries.length + '</span></div>' +
       '<div class="cro-pill-tabs" role="tablist" aria-label="Tool categories">' +
         HOME_CATEGORIES.map(function (catPair) {
           var on = activeCat === catPair[0];
@@ -4157,15 +4179,7 @@
           '<button class="cro-btn cro-btn--primary" type="button" data-action="hero-command">' + navIcon("spark", ' width="16" height="16"') + 'Go</button>' +
         '</div>' +
         needsHtml +
-        '<div class="cro-sec-head"><h2>Quick Actions</h2><a href="#sell:store:marketplace" data-nav-route="#sell:store:marketplace">Marketplace →</a></div>' +
-        '<div class="cro-qa-grid">' +
-          '<a class="cro-qa-btn" href="#create:projects:projects" data-nav-route="#create:projects:projects">' + navIcon("frame") + '<span>Create</span></a>' +
-          '<a class="cro-qa-btn" href="#sell:orders:all" data-nav-route="#sell:orders:all">' + navIcon("bag") + '<span>Orders</span></a>' +
-          '<a class="cro-qa-btn" href="#people:inbox:conversations" data-nav-route="#people:inbox:conversations">' +
-            (waiting.length ? '<span class="cro-qa-badge">' + waiting.length + '</span>' : '') + navIcon("chat") + '<span>Inbox</span></a>' +
-          '<a class="cro-qa-btn cro-qa-btn--ruby" href="#home:ask" data-nav-route="#home:ask">' + navIcon("spark") + '<span>Ask AI</span></a>' +
-        '</div>' +
-        renderTodayCategorizedSuite() +
+        renderTodayApps(waiting.length, openOrd.length) +
         '<div class="cro-sec-head"><h2>Recent Activity</h2><a href="#system:observability" data-nav-route="#system:observability">See All →</a></div>' +
         activityHtml +
         '<details class="cro-details"><summary>System Pulse · ' + (state.health && state.health.ok ? "Operational" : "Inspect") + ' (' + working.length + ' running)</summary>' +

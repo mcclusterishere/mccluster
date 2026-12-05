@@ -13,8 +13,8 @@
   const dock = document.querySelector('.appbar');
   const get = id => document.getElementById(id);
   let coreReady, panel, profile, installed = false, group = 'All', opening = 0, lastControlTap = null;
-  // The six Control sections come from NAV (js/control-room/nav.js); Products are the product doors.
-  const groups = ['All', 'Home', 'Music & Studio', 'Action Network', 'Screens & HQ', 'Inbox', 'Sell', 'Create', 'Analytics', 'System', 'Products'];
+  // The Control apps come from NAV (js/control-room/nav.js); Products are the product doors.
+  const groups = ['All', 'Home', 'Music & Studio', 'Action Network', 'Screens & HQ', 'Inbox', 'Sell', 'Create', 'Analytics', 'Uprise', 'System', 'Products'];
   const OS_ORDER = [
     'play', 'home', 'inbox', 'here', 'analytics', 'world', 'games', 'marketplace', 'ai',
     'orders', 'bookings', 'payments', 'renewals', 'shop',
@@ -36,13 +36,21 @@
     'missions': 'Missions', 'funding': 'Funding', 'code-build': 'Build',
     'system-health': 'System', 'module-controls': 'Switchboard'
   };
+  /* ONE TAB PER APP (owner, 2026-12-05: "way too many tabs… each one of these sections should be their own app").
+     A module folds into its app's host, and the host's tab is named for the app; inside, Control's own tabs reach
+     the rest (js/control-room/nav.js). A locked host still shows when any module of its app is open. */
+  const OS_APP_LABEL = {
+    'inbox': 'Inbox', 'orders': 'Sell', 'music-catalog': 'Music', 'media-studio': 'Create',
+    'missions': 'Uprise', 'system-health': 'System'
+  };
   const OS_DOCK_FOLD = {
-    'ai-reply': 'inbox',
-    'outreach': 'inbox',
-    'clients': 'inbox',
-    'bookings': 'orders',
-    'renewals': 'payments',
-    'library': 'media-studio'
+    'ai': 'home',
+    'ai-reply': 'inbox', 'outreach': 'inbox', 'clients': 'inbox', 'crm': 'inbox', 'deals': 'inbox',
+    'bookings': 'orders', 'payments': 'orders', 'renewals': 'orders', 'shop': 'orders', 'marketplace': 'orders', 'direct-sales': 'orders',
+    'lyrics-stems': 'music-catalog', 'artists': 'music-catalog', 'song-test': 'music-catalog',
+    'library': 'media-studio', 'social-publish': 'media-studio', 'instagram': 'media-studio', 'site-builder': 'media-studio', 'clipping': 'media-studio',
+    'eup': 'missions', 'funding': 'missions',
+    'code-build': 'system-health', 'module-controls': 'system-health'
   };
   const OS_LEGACY_APPNAV = {
     'play': 'music', 'inbox': 'admin-inbox', 'home': 'admin-home',
@@ -570,7 +578,7 @@
       unlocked.forEach((mod, idx) => {
         const key = mod.module_key;
         const appnav = OS_LEGACY_APPNAV[key] || ('os-' + key);
-        const label = OS_SHORT[key] || mod.title || key;
+        const label = OS_APP_LABEL[key] || OS_SHORT[key] || mod.title || key;
         const cat = mod.category || 'core';
         const isCatStart = idx > 8 && prevCat && cat !== prevCat;
         prevCat = cat;
@@ -609,7 +617,7 @@
           bindPlayHold(a);
         } else {
           a.className = 'appbar__tab appbar__tab--os' + (key === 'world' ? ' appbar__world' : '');
-          a.setAttribute('aria-label', `${mod.title}${mod.tagline ? ': ' + mod.tagline : ''}`);
+          a.setAttribute('aria-label', OS_APP_LABEL[key] ? `${OS_APP_LABEL[key]} app` : `${mod.title}${mod.tagline ? ': ' + mod.tagline : ''}`);
           a.innerHTML = osIconSvg(mod.icon_key) + `<span>${label}</span>`;
         }
         strip.append(a);
@@ -617,8 +625,7 @@
           studioAdded = true;
           const creatorLink = makeShortcutLink('creator-studio', 'Creator', 'note', page('creator.html'), 'Creator Studio DAW, releases & stems', 'music');
           creatorLink.dataset.osCatStart = '1';
-          const readLink = makeShortcutLink('table-read', 'Read', 'frame', page('table-read.html'), 'Table Read phone script reader & takes', 'music');
-          strip.append(creatorLink, readLink);
+          strip.append(creatorLink);
         }
       });
     }

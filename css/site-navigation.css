@@ -289,3 +289,6 @@ html body[data-os-dock="ready"] .appbar.appbar--os .appbar__tab[data-os-cat-star
   width:1px;
   background:rgba(255,255,255,.14);
 }
+
+/* One tab per app (owner, 2026-12-05): on a desktop every app fits in the bar, no scroll hints; a phone still scrolls it. */
+@media (min-width:1180px){body[data-admin-navigation] .appbar--admin{max-width:74rem}html body[data-os-dock="ready"] .appbar.appbar--os{max-width:min(74rem,calc(100vw - 112px))}}

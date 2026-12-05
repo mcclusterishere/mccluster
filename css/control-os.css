@@ -2087,3 +2087,168 @@ body.cr:not([data-cr-surface="analytics"]) .cr-topology__edge {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* TODAY'S APPS (owner, 2026-12-05): one tile per app, each in its own accent. Phone first: two across; wider
+   screens add columns, never take a tile away. */
+.cro-app-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cro-app-tile {
+  --app-accent: #ff5b6b;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  min-height: 118px;
+  padding: 14px;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--app-accent) 22%, rgba(255, 255, 255, 0.06));
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--app-accent) 20%, transparent), transparent 62%),
+    var(--os-surface);
+  color: #fff;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.cro-app-tile:hover,
+.cro-app-tile:focus-visible {
+  border-color: color-mix(in srgb, var(--app-accent) 55%, transparent);
+  transform: translateY(-1px);
+}
+
+.cro-app-tile:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+.cro-app-tile__ico {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  border-radius: 13px;
+  color: var(--app-accent);
+  background: color-mix(in srgb, var(--app-accent) 16%, rgba(0, 0, 0, 0.35));
+  border: 1px solid color-mix(in srgb, var(--app-accent) 34%, transparent);
+  box-shadow: 0 6px 18px -8px var(--app-accent);
+}
+
+.cro-app-tile__ico svg {
+  width: 21px;
+  height: 21px;
+}
+
+.cro-app-tile__name {
+  font: 700 16px/1.15 system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.cro-app-tile__sub {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font: 500 12px/1.3 system-ui, -apple-system, sans-serif;
+  color: var(--os-muted);
+}
+
+.cro-app-tile__badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 99px;
+  background: var(--app-accent);
+  color: #0b0a0e;
+  font: 800 12px/22px system-ui, -apple-system, sans-serif;
+  text-align: center;
+}
+
+/* an odd last app takes the whole row on a phone, rather than sitting alone in half of it */
+.cro-app-tile:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 96px; }
+
+@media (min-width: 768px) {
+  .cro-app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cro-app-tile:last-child:nth-child(odd) { grid-column: auto; min-height: 118px; }
+}
+
+@media (min-width: 1100px) {
+  .cro-app-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* AN APP'S OWN TABS (owner, 2026-12-05): one quiet row under the title, the place you are lit. It scrolls
+   sideways on a phone rather than wrapping into a wall of buttons. */
+.cro-app-tabs {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px;
+  border-radius: 16px;
+  border: 1px solid var(--os-line);
+  background: rgba(255, 255, 255, 0.03);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cro-app-tabs::-webkit-scrollbar { display: none; }
+
+.cro-app-tabs__tab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  color: var(--os-muted);
+  font: 600 14px/1 system-ui, -apple-system, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cro-app-tabs__tab:hover { color: #fff; }
+
+.cro-app-tabs__tab.is-on {
+  color: #fff;
+  background: linear-gradient(180deg, rgba(229, 46, 61, 0.28), rgba(229, 46, 61, 0.14));
+  box-shadow: inset 0 0 0 1px rgba(255, 96, 112, 0.42);
+}
+
+.cro-app-tabs__tab b {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: #ff2e42;
+  color: #fff;
+  font: 800 11px/20px system-ui, -apple-system, sans-serif;
+  text-align: center;
+}
+
+/* views inside a tab: a smaller second row, so the app's tabs stay the one obvious choice */
+.cro-pill-tabs--sub .cro-pill-tab {
+  min-height: 36px;
+  font-size: 13px;
+}
+
+/* chip rows (Missions' campaigns and the like) stay one line of chips, never stretched to the row's height */
+body.cr .cro-chips { align-items: center; }
+body.cr .cro-chips .cro-chip {
+  height: auto;
+  min-height: 44px;
+  padding: 8px 14px;
+  font: 600 13px/1.2 system-ui, -apple-system, sans-serif;
+}
+
+/* a short screen keeps its rows their own height (the surface's grid stretched them to fill, which made heads,
+   tab rows and chips tall) */
+body.cr:not([data-cr-surface="analytics"]) #crSurface { align-content: start; }
