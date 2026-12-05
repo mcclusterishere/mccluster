@@ -14,7 +14,7 @@
   const get = id => document.getElementById(id);
   let coreReady, panel, profile, installed = false, group = 'All', opening = 0, lastControlTap = null;
   // The Control apps come from NAV (js/control-room/nav.js); Products are the product doors.
-  const groups = ['All', 'Home', 'Music & Studio', 'Action Network', 'Screens & HQ', 'Inbox', 'Sell', 'Create', 'Analytics', 'Uprise', 'System', 'Products'];
+  const groups = ['All', 'Home', 'Music & Studio', 'Action Network', 'Screens & HQ', 'Inbox', 'Sell', 'Create', 'Compute', 'Analytics', 'Uprise', 'System', 'Products'];
   const OS_ORDER = [
     'play', 'home', 'inbox', 'here', 'analytics', 'world', 'games', 'marketplace', 'ai',
     'orders', 'bookings', 'payments', 'renewals', 'shop',
@@ -127,6 +127,7 @@
       case 'flag': return `<svg ${s}><path d="M5 21V4m0 0h12l-2 4 2 4H5"/></svg>`;
       case 'award': return `<svg ${s}><circle cx="12" cy="9" r="5"/><path d="M9 14l-1 7 4-2 4 2-1-7"/></svg>`;
       case 'code': return `<svg ${s}><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>`;
+      case 'chip': return `<svg ${s}><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 9.5h5v5h-5z"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>`;
       case 'sliders': return `<svg ${s}><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>`;
       case 'system':
       default: return `<svg ${s}><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
@@ -153,6 +154,7 @@
     const p = location.pathname.toLowerCase();
     if (/\/creator\.html$/.test(p)) return 'creator-studio';
     if (/\/table-read\.html$/.test(p)) return 'table-read';
+    if (/\/control\.html$/.test(p) && /^#compute(?::|$)/i.test(location.hash || '')) return 'compute';
     if (/\/(?:listen|album|track)\.html$|\/tracks\//.test(p)) return unlockedSet.has('play') ? 'play' : null;
     if (/\/mnet\.html$/.test(p)) return unlockedSet.has('world') ? 'world' : null;
     if (/\/(?:game-hub|prim3.*|city-arcade|fictional-city|equity-uprise-server-lab.*)\.html$/.test(p)) return unlockedSet.has('games') ? 'games' : null;
@@ -626,6 +628,9 @@
           const creatorLink = makeShortcutLink('creator-studio', 'Creator', 'note', page('creator.html'), 'Creator Studio DAW, releases & stems', 'music');
           creatorLink.dataset.osCatStart = '1';
           strip.append(creatorLink);
+          /* ComputeOS (docs/control-plane/COMPUTEOS-ECONOMICS.md): the owner's door to the Compute app until the
+             module catalog carries it */
+          if (bar.admin()) strip.append(makeShortcutLink('compute', 'Compute', 'chip', controlHref('#compute:earn'), 'earn with your GPU, price a job, see the checks', 'system'));
         }
       });
     }

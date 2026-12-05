@@ -48,6 +48,7 @@
     note: '<path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
     back: '<path d="M15 5 8 12l7 7"/>',
     warn: '<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17v.2"/>',
+    chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 9.5h5v5h-5z"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
     flag: '<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
     globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/>'
   };
@@ -123,6 +124,14 @@
       v("live", "Live", "create.live", ["#create:live", "Live", "RTMPS", "Restream", "Go Live", "Broadcast", "live.html", "golive.html"]),
       v("front-page", "Front page", "create.front-page", ["#create:front-page", "Create · Front page", "homepage", "site"]),
       v("level-forge", "Level Forge", "slot", ["level builder", "level forge", "prim3 levels", "sector editor", "tactical map"], { module: "prim3Levels" })
+    ] },
+    /* ComputeOS, product one of the 2027–2030 plan (docs/control-plane/COMPUTEOS-ECONOMICS.md): contribute GPU
+       time, buy verified compute. Its four tabs are drawn by js/control-room/compute.js from the one engine. */
+    { id: "compute", label: "Compute", icon: "chip", phone: false, blurb: "Earn with your GPU, price a job, and see why cheating loses.", items: [
+      v("earn", "Earn", "slot", ["#compute", "ComputeOS", "gpu earnings", "contribute gpu", "provider earnings", "electricity", "break-even"], { module: "compute" }),
+      v("price", "Price", "slot", ["compute price", "quote", "ncu", "normalized compute unit", "compute credits", "mcc"], { module: "compute" }),
+      v("trust", "Trust", "slot", ["anti-cheat", "audit rate", "verification", "reputation", "holdback", "canary"], { module: "compute" }),
+      v("how", "How it works", "slot", ["compute economics", "roofline", "how compute works"], { module: "compute" })
     ] },
     { id: "insights", label: "Analytics", icon: "insights", phone: false, blurb: "The analytics deck and the Halo globe.", items: [
       v("overview", "Overview", "analytics.overview", ["#analytics", "Analytics", "insights.html", "analytics.html", "traffic", "visitors", "sessions", "page views"]),

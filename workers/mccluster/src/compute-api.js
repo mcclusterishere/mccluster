@@ -1,4 +1,5 @@
 import { fail, reply } from './lib/http.js';
+import * as economics from '../../../js/compute/economics.mjs';
 
 const encoder = new TextEncoder();
 
@@ -204,11 +205,71 @@ async function executeConfiguredProvider(env, route, input) {
   };
 }
 
+/* COMPUTEOS ECONOMICS, PUBLIC AND READ-ONLY (docs/control-plane/COMPUTEOS-ECONOMICS.md). The rates, the unit and
+   the checking rules are published so anyone can recompute a receipt; a quote is pure arithmetic with the same
+   engine Control draws with (js/compute/economics.mjs). Nothing here reads or writes the database or charges
+   anyone; settling a job stays with the credit functions below. */
+const QUOTE_LIMITS = { activeParamsB: 2000, contextTokens: 1e7, kvBytesPerToken: 1e7, paramsB: 2000, bits: 32, tokensIn: 1e8, tokensOut: 1e8, tokens: 1e12, batch: 4096, megapixels: 64, steps: 1000, images: 64, audioSeconds: 864000, referenceSeconds: 8.64e6, flops: 1e21, bytes: 1e18 };
+
+function economicsCatalog() {
+  const { POLICY, REFERENCE, HARDWARE, WORKLOADS, VERIFICATION, VERSION, VERSIONS, OPERATORS, DATA_POLICIES } = economics;
+  return {
+    version: VERSION, versions: VERSIONS, status: 'provisional: pricing pending calibration; no settlement; payouts disabled', unit: '1 NCU = one second of McCluster Reference Device work', reference: REFERENCE,
+    credits: '1000 MCC = $1.00', policy: POLICY,
+    workloads: Object.fromEntries(Object.entries(WORKLOADS).map(([k, w]) => [k, { label: w.label, unit: w.unit, fields: w.fields }])),
+    verification: VERIFICATION, operators: OPERATORS, dataPolicies: DATA_POLICIES,
+    pricingRule: 'retail = ceil(cost / (1 - marginBps/10000)) as compute_retail_microusd; charged in whole credits, max(1, ceil(retail/1000))',
+    ownedHardware: 'Owning the hardware is the credit: work you run on a device enrolled to your own org costs nothing and is not metered. Credits pay for other people\'s hardware, never your own.',
+    hardware: Object.fromEntries(Object.entries(HARDWARE).map(([k, h]) => [k, { ...h, estimatedNcuPerSecond: economics.estimatedSpeed(k) }]))
+  };
+}
+
+async function boundedBody(request, maxBytes = 4096) {
+  const text = await request.text();
+  if (text.length > maxBytes) throw Object.assign(new Error('Request body too large'), { status: 413 });
+  try { const v = text ? JSON.parse(text) : {}; return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+  catch { throw Object.assign(new Error('Invalid JSON'), { status: 400 }); }
+}
+
+export async function handleComputeEconomics(request, env, path) {
+  if (path === '/v1/compute/economics' && request.method === 'GET') {
+    const res = reply(request, env, economicsCatalog());
+    res.headers.set('cache-control', 'public, max-age=300');
+    return res;
+  }
+  if (path === '/v1/compute/quote' && request.method === 'POST') {
+    let body;
+    try { body = await boundedBody(request); } catch (err) { return fail(request, env, err.message, err.status || 400); }
+    const kind = typeof body.kind === 'string' ? body.kind : '';
+    if (!Object.prototype.hasOwnProperty.call(economics.WORKLOADS, kind)) return fail(request, env, 'kind must be one of ' + Object.keys(economics.WORKLOADS).join(', '), 400);
+    const quantities = {};
+    for (const field of economics.WORKLOADS[kind].fields) {
+      if (body.quantities?.[field] == null) continue;
+      const v = Number(body.quantities[field]);
+      if (!Number.isFinite(v) || v < 0 || v > (QUOTE_LIMITS[field] ?? 1e12)) return fail(request, env, field + ' is out of range', 400);
+      quantities[field] = v;
+    }
+    const num = (v, max) => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? Math.min(n, max) : 0; };
+    const dataPolicy = Object.prototype.hasOwnProperty.call(economics.DATA_POLICIES, body.dataPolicy) ? body.dataPolicy : 'confidential';
+    /* `operator: 'self'` asks what the job costs on the caller's own hardware. The answer is nothing; whether a
+       device really is the caller's is decided from its enrollment when a job is leased, never from this request. */
+    const operator = body.operator === 'self' ? 'self' : undefined;
+    const result = economics.quote({ kind, quantities, gbMoved: num(body.gbMoved, 1e5), gbHours: num(body.gbHours, 1e7), utilization: num(body.utilization, 1), dataPolicy, operator });
+    const note = operator === 'self'
+      ? 'A quote, not a charge: on your own hardware this job costs nothing. It applies only to a device enrolled to your own org, which is checked when the job is leased, not from this request.'
+      : 'A quote, not a charge: nothing is charged with ComputeOS pricing yet. Settled jobs would be priced from their verified output.';
+    return reply(request, env, { ...result, ownershipVerified: operator === 'self' ? false : undefined, note });
+  }
+  return null;
+}
+
 export async function handleComputeApi(request, env) {
-  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) return null;
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '') || '/';
   if (!path.startsWith('/v1/compute') && !path.startsWith('/v1/ai/route')) return null;
+  const published = await handleComputeEconomics(request, env, path);
+  if (published) return published;
+  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) return null;
 
   const principal = await apiKeyPrincipal(request, env);
   if (!principal) return fail(request, env, 'Valid McCluster API key required', 401);
