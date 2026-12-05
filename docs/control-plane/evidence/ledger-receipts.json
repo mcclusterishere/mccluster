@@ -6,6 +6,10 @@
     "20261204183258": {
       "name": "os_modules_v1",
       "receipt": "docs/control-plane/evidence/os-modules-applied-2026-12-04.md"
+    },
+    "20261205015304": {
+      "name": "open_platform_live_access_v1",
+      "receipt": "docs/control-plane/evidence/open-platform-live-access-applied-2026-12-05.md"
     }
   }
 }

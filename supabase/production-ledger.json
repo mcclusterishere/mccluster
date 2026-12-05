@@ -2,10 +2,10 @@
   "schema_version": "mccluster-supabase-production-ledger/v1",
   "project_ref": "zmnhbrjyhxzhkxmhkexs",
   "production_sql_cutover_version": "20260919020830",
-  "migration_count": 390,
-  "latest_version": "20261204183258",
-  "latest_name": "os_modules_v1",
-  "ledger_sha256": "1244f8440a068f37bb0440a44798cb95b98defaf0859cc3fb4c9536cf55f1389",
+  "migration_count": 391,
+  "latest_version": "20261205015304",
+  "latest_name": "open_platform_live_access_v1",
+  "ledger_sha256": "af04f6a2d07b0884d49613cf7390136e08873de4cddffc0908307d1eb8c0aa2e",
   "migrations": [
     {
       "version": "0001",
@@ -1566,6 +1566,10 @@
     {
       "version": "20261204183258",
       "name": "os_modules_v1"
+    },
+    {
+      "version": "20261205015304",
+      "name": "open_platform_live_access_v1"
     }
   ]
 }
