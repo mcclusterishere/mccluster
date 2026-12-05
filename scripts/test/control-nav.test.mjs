@@ -129,3 +129,22 @@ test('Inbox display consolidates People without breaking either deep-link vocabu
   assert.equal(N.section('insights').label,'Analytics');
   for(const [route,canonical] of [['#inbox','#people:inbox:conversations'],['#inbox:contacts','#people:contacts'],['#inbox:inbox:ai-reply','#people:inbox:ai-reply']]) assert.equal(N.resolve(route).entry.leaf.route,canonical);
 });
+
+test('unfinished mount points are not offered until their module registers; they stay routable',()=>{
+  const slots=N.leaves().filter(l=>l.leaf.module);
+  assert.equal(slots.length,6,'the six unfinished views');
+  for(const l of slots){
+    assert.equal(N.isShown(l.leaf),false,l.leaf.route+' is hidden while its module is absent');
+    assert.equal(N.resolve(l.leaf.route).entry.leaf.route,l.leaf.route,l.leaf.route+' still resolves');
+    assert.ok(N.search(l.leaf.label)[0],'the palette still finds '+l.leaf.label);
+  }
+  const offered=N.NAV.flatMap(s=>N.shownItems(s).flatMap(it=>it.views?N.shownViews(it):[it]));
+  assert.ok(offered.every(x=>!x.module),'no slot is offered');
+  assert.equal(N.shownViews(N.section('sell').items.find(i=>i.id==='store')).length,1,'Store keeps only Shop & operations');
+  assert.equal(N.shownViews(N.section('sell').items.find(i=>i.id==='music')).length,1,'Music keeps only Review & catalog');
+  assert.equal(N.shownItems(N.section('create')).some(i=>i.id==='level-forge'),false);
+  assert.equal(N.shownItems(N.section('system')).some(i=>i.id==='eup'),false);
+  globalThis.CR.marketplace={};
+  assert.equal(N.shownViews(N.section('sell').items.find(i=>i.id==='store')).length,2,'a registered module appears');
+  delete globalThis.CR.marketplace;
+});
