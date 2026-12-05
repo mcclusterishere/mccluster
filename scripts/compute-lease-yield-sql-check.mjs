@@ -21,7 +21,7 @@ else {
  const {pgcrypto}=await import(pathToFileURL(path.join(path.dirname(modulePath),'contrib/pgcrypto.js')));
  db=new PGlite({extensions:{pgcrypto}});
 }
-const read=(file)=>fs.readFileSync(`${root}/${file}`,'utf8');
+const read=(file)=>fs.readFileSync(`${root}/${file}`,'utf8').replace(/\r\n/g,'\n');
 const identity=async()=>(await db.query("select pg_get_function_identity_arguments(p.oid) as args from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and p.proname='compute_claim_task' order by 1")).rows.map(r=>r.args);
 try {
  await db.exec(`do $$ begin create role anon;create role authenticated;create role service_role;exception when duplicate_object then null;end $$;create schema extensions;create table public.orgs(id uuid primary key);`);

@@ -48,6 +48,7 @@
     note: '<path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
     back: '<path d="M15 5 8 12l7 7"/>',
     warn: '<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17v.2"/>',
+    flag: '<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
     globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5S9.4 5.9 12 3.5z"/>'
   };
 
@@ -57,6 +58,10 @@
     return out;
   }
 
+  /* APPS, NOT TABS (owner, 2026-12-05: "each one of these sections should low-key be their own app… I need it to
+     be simpler"). Eight sections, each an app with a handful of tabs; what used to be its own tab is a view inside
+     one. Every route is the one it always was (route: keeps it where a view moved), so old links, the dock, the
+     module catalog and the Worker's route_hash land unchanged. */
   var NAV = [
     { id: "home", label: "Home", icon: "home", phone: true, blurb: "Today: what needs you, what is running, and McCluster.", items: [
       v("today", "Today", "home.today", ["#home", "Home", "Control Room", "Needs you", "Recent activity", "Public record", "attention", "dashboard"]),
@@ -65,10 +70,13 @@
     { id: "people", label: "Inbox", icon: "chat", phone: true, blurb: "Conversations, people and follow-through in one place.", items: [
       v("inbox", "Messages", null, [], { views: [
         v("conversations", "Conversations", "work.inbox", ["#work:inbox", "Work · Inbox", "messages", "conversations", "reply", "inbox.html"]),
-        v("ai-reply", "AI reply", "work.desk-bot", ["#work:desk-bot", "Desk bot", "knowledge base", "kb", "refusals", "bot spend", "channels", "tools", "approvals", "desk.html"])
+        v("ai-reply", "AI reply", "work.desk-bot", ["#work:desk-bot", "Desk bot", "knowledge base", "kb", "refusals", "bot spend", "channels", "tools", "approvals", "desk.html"]),
+        v("outreach", "Outreach", "work.outreach", ["#work:outreach", "Work · Outreach", "outreach desk", "email campaign", "follow-up", "templates", "unsubscribe"], { route: "#people:outreach" })
       ] }),
-      v("contacts", "Contacts", "work.people", ["#work:people", "Work · People", "people", "person", "customers", "members"]),
-      v("companies", "Companies", "work.companies", ["#work:companies", "Work · Companies", "organizations", "out_companies"]),
+      v("contacts", "People", null, [], { views: [
+        v("contacts", "Contacts", "work.people", ["#work:people", "Work · People", "people", "person", "customers", "members"], { route: "#people:contacts" }),
+        v("companies", "Companies", "work.companies", ["#work:companies", "Work · Companies", "organizations", "out_companies"], { route: "#people:companies" })
+      ] }),
       v("deals", "Deals", null, [], { views: [
         v("pipeline", "Pipeline", "work.pipeline", ["#work:pipeline", "Work · Pipeline", "leads", "crm", "front desk", "opportunities", "crm.html"]),
         v("tasks", "Next actions", "work.tasks", ["#work:tasks", "Work · Tasks", "tasks", "todo"])
@@ -78,16 +86,15 @@
         v("relationships", "Relationships", "work.relationships", ["#work:relationships", "Work · Relationships", "partners", "sponsors", "vendors"]),
         v("projects", "Client projects", "work.projects", ["#work:projects", "Work · Projects", "service projects", "scope"]),
         v("deliverables", "Deliverables", "work.deliverables", ["#work:deliverables", "Work · Deliverables", "handoff", "approval"])
-      ] }),
-      v("outreach", "Outreach", "work.outreach", ["#work:outreach", "Work · Outreach", "outreach desk", "email campaign", "follow-up", "templates", "unsubscribe"])
+      ] })
     ] },
-    { id: "sell", label: "Sell", icon: "sell", phone: true, blurb: "Orders, payments, the store and music.", items: [
+    { id: "sell", label: "Sell", icon: "sell", phone: true, blurb: "Orders, payments and the store.", items: [
       v("orders", "Orders", null, [], { views: [
         v("all", "All orders", "sell.orders", ["Orders & bookings", "print orders", "merch orders", "marketplace orders", "music orders"]),
         v("order-records", "Order records", "work.orders", ["#work:orders", "Work · Orders", "orders"]),
         v("booking-records", "Bookings", "work.bookings", ["#work:bookings", "Work · Bookings", "bookings", "appointments"])
       ] }),
-      v("payments", "Payments & renewals", null, [], { views: [
+      v("payments", "Payments", null, [], { views: [
         v("payments", "Payments", "work.payments", ["#work:payments", "Work · Payments", "invoices", "billing", "revenue"]),
         v("renewals", "Renewals", "work.renewals", ["#work:renewals", "Work · Renewals", "recurring", "hosting", "retainer", "subscription"])
       ] }),
@@ -95,27 +102,27 @@
         v("operations", "Shop & operations", "work.operations", ["#work:operations", "Work · Operations", "back office", "prints", "merch", "walls", "rights", "shop", "admin.html"]),
         v("marketplace", "Marketplace", "slot", ["Marketplace sellers", "seller applications", "listings"], { module: "marketplace" }),
         v("direct", "Direct sales", "slot", ["Direct music sales", "direct checkout", "music downloads", "on sale"], { module: "musicDirect" })
-      ] }),
-      v("music", "Music", null, [], { views: [
-        v("catalog", "Review & catalog", "create.music", ["#create:music", "Create · Music", "music review", "catalogue", "isrc", "distribution", "rights", "vault", "lanes", "music-admin.html", "vault.html", "lanes.html"]),
-        v("lyrics", "Lyrics & stems", "slot", ["Lyrics review", "stems"], { module: "lyrics" }),
-        v("artists", "Artists", "slot", ["Acting as", "label", "artist switcher", "managed artists", "my artists"], { module: "musicLabel" })
       ] })
     ] },
+    { id: "music", label: "Music", icon: "note", phone: false, blurb: "The catalogue, lyrics and stems, and the artists.", items: [
+      v("catalog", "Catalog", "create.music", ["#sell:music", "#create:music", "Create · Music", "music review", "catalogue", "isrc", "distribution", "rights", "vault", "lanes", "music-admin.html", "vault.html", "lanes.html"], { route: "#sell:music:catalog" }),
+      v("lyrics", "Lyrics & stems", "slot", ["Lyrics review", "stems"], { module: "lyrics", route: "#sell:music:lyrics" }),
+      v("artists", "Artists", "slot", ["Acting as", "label", "artist switcher", "managed artists", "my artists"], { module: "musicLabel", route: "#sell:music:artists" })
+    ] },
     { id: "create", label: "Create", icon: "create", phone: true, blurb: "Make it, then publish it.", items: [
-      v("projects", "Projects & library", null, [], { views: [
+      v("projects", "Projects", null, [], { views: [
         v("projects", "Projects", "create.projects", ["#create:projects", "Create · Projects", "studio", "generate", "media", "campaigns", "canvas", "studio.html"]),
         v("library", "Library", "create.library", ["#create:library", "Create · Library", "assets", "files"])
       ] }),
       v("publish", "Publish", null, [], { views: [
         v("channels", "Channels", "create.channels", ["#create:channels", "Create · Channels", "socials", "composer", "social accounts", "management.html"]),
         v("instagram", "Instagram", "create.instagram", ["#create:instagram", "Create · Instagram", "ig", "reels", "social agent"]),
-        v("schedule", "Schedule", "create.schedule", ["#create:schedule", "Create · Schedule", "calendar", "published", "publishing queue"])
+        v("schedule", "Schedule", "create.schedule", ["#create:schedule", "Create · Schedule", "calendar", "published", "publishing queue"]),
+        v("clipping", "Clipping", "create.clipping", ["#create:clipping", "Create · Clipping", "clips"], { route: "#create:clipping" })
       ] }),
+      v("live", "Live", "create.live", ["#create:live", "Live", "RTMPS", "Restream", "Go Live", "Broadcast", "live.html", "golive.html"]),
       v("front-page", "Front page", "create.front-page", ["#create:front-page", "Create · Front page", "homepage", "site"]),
-      v("level-forge", "PRIM3 Level Forge", "slot", ["level builder", "level forge", "prim3 levels", "sector editor", "tactical map"], { module: "prim3Levels" }),
-      v("clipping", "Clipping", "create.clipping", ["#create:clipping", "Create · Clipping", "clips"]),
-      v("song-test", "Song test", "create.song-test", ["#create:song-test", "Create · Song test", "song testing", "listening test"])
+      v("level-forge", "Level Forge", "slot", ["level builder", "level forge", "prim3 levels", "sector editor", "tactical map"], { module: "prim3Levels" })
     ] },
     { id: "insights", label: "Analytics", icon: "insights", phone: false, blurb: "The analytics deck and the Halo globe.", items: [
       v("overview", "Overview", "analytics.overview", ["#analytics", "Analytics", "insights.html", "analytics.html", "traffic", "visitors", "sessions", "page views"]),
@@ -130,34 +137,40 @@
       v("data", "Data explorer", "analytics.inventory", ["data coverage", "dataset health", "inventory"]),
       v("halo", "Halo globe", "insights.halo", ["Hitman's Halo", "halo", "globe", "action globe"])
     ] },
-    { id: "system", label: "System", icon: "system", phone: false, blurb: "Platform, jobs, apps, build and Equity Uprise operations.", items: [
-      v("overview", "Overview", "system.overview", ["#system:overview", "System · Overview", "health", "topology", "ovh", "cloudflare", "supabase", "infrastructure", "deployments"]),
-      v("command", "Command", "system.command", ["#system:command", "System · Command", "capability bus", "objective", "approvals"]),
-      v("workload", "Workload", "system.workload", ["#system:workload", "System · Workload", "jobs", "agents", "runs", "queues", "failures", "core"]),
-      v("observability", "Activity & errors", "system.observability", ["#system:observability", "System · Observability", "logs", "traces", "incidents"]),
-      v("resources", "Resources", "system.resources", ["#system:resources", "System · Resources", "providers", "usage", "spend", "api", "integrations", "ai costs"]),
-      v("apps", "Apps", "apps", ["#apps", "Apps", "whip", "prim3", "manufacture", "specialized workspaces"]),
-      v("build", "Build", "create.build", ["#create:build", "Create · Build", "build code", "code", "draft pull request"]),
-      v("uprise", "Equity Uprise ops", null, [], { views: [
-        v("missions", "Missions & fellows", "create.action-network", ["#create:action-network", "Create · Action network", "missions", "fellows", "identity review", "memos", "uprise", "mobilize", "mission sources", "source page", "project drawdown"]),
-        v("funding", "Funding", "create.funding", ["#create:funding", "Create · Funding", "grants", "opportunity intelligence", "bounties"])
+    /* Owner, 2026-11-09: the deeper E=Up experience is an admin-only product workspace and a mount point
+       (js/control-room/eup.js registers window.CR.eup; its sections are local tabs). With Missions and Funding it is
+       Equity Uprise's own app now, out of System. The old "#products:eup" hash lands here too. */
+    { id: "uprise", label: "Uprise", icon: "flag", phone: false, blurb: "Equity Uprise: missions, funding and E=Up.", items: [
+      v("missions", "Missions", "create.action-network", ["#system:uprise", "#create:action-network", "Create · Action network", "missions", "fellows", "identity review", "memos", "uprise", "mobilize", "mission sources", "source page", "project drawdown"], { route: "#system:uprise:missions" }),
+      v("funding", "Funding", "create.funding", ["#create:funding", "Create · Funding", "grants", "opportunity intelligence", "bounties"], { route: "#system:uprise:funding" }),
+      v("eup", "E=Up", "slot", ["#products:eup", "Products · E=Up", "E=Up", "e up", "equity uprise admin", "environmental justice league", "civic league", "companies & finance", "sources & review", "offices", "legislation", "elections"], { module: "eup", route: "#system:eup" })
+    ] },
+    { id: "system", label: "System", icon: "system", phone: false, blurb: "Platform health, commands, build and the switchboard.", items: [
+      v("overview", "Health", null, [], { views: [
+        v("overview", "Overview", "system.overview", ["#system:overview", "System · Overview", "health", "topology", "ovh", "cloudflare", "supabase", "infrastructure", "deployments"], { route: "#system:overview" }),
+        v("workload", "Workload", "system.workload", ["#system:workload", "System · Workload", "jobs", "agents", "runs", "queues", "failures", "core"], { route: "#system:workload" }),
+        v("observability", "Activity & errors", "system.observability", ["#system:observability", "System · Observability", "logs", "traces", "incidents"], { route: "#system:observability" }),
+        v("resources", "Resources", "system.resources", ["#system:resources", "System · Resources", "providers", "usage", "spend", "api", "integrations", "ai costs"], { route: "#system:resources" })
       ] }),
-      /* Owner, 2026-11-09: the deeper E=Up experience ships first as an
-         admin-only product workspace ("Products → E=Up"). It is a NAV leaf
-         under System (the destination panel lists it with the other owner
-         doors) and a mount point: js/control-room/eup.js registers
-         window.CR.eup; its five sections are local tabs, never six NAV tabs.
-         The old-style "#products:eup" hash lands here too. */
-      v("eup", "E=Up", "slot", ["#products:eup", "Products · E=Up", "E=Up", "e up", "equity uprise admin", "environmental justice league", "civic league", "companies & finance", "sources & review", "offices", "legislation", "elections"], { module: "eup" })
+      v("command", "Command", "system.command", ["#system:command", "System · Command", "capability bus", "objective", "approvals"]),
+      v("build", "Build", "create.build", ["#create:build", "Create · Build", "build code", "code", "draft pull request"]),
+      v("apps", "Apps", "apps", ["#apps", "Apps", "whip", "prim3", "manufacture", "specialized workspaces"]),
+      v("modules", "Switchboard", "system.modules", ["#system:modules", "switchboard", "modules", "mini-apps", "toggles", "os"])
     ] }
+  ];
+
+  /* HIDDEN, STILL ALIVE (owner, 2026-12-05: "Hide it for now. Keep it alive"). A hidden leaf keeps its route and its
+     renderer, so a link or a bookmark still opens it, but no tab, sidebar, palette or app list shows it. */
+  var HIDDEN = [
+    { section: "music", leaf: v("song-test", "Song test", "create.song-test", ["#create:song-test", "Create · Song test", "song testing", "listening test"], { route: "#create:song-test" }) }
   ];
 
   /* Routes. A leaf is an item without views, or one view of an item. */
   NAV.forEach(function (s) {
     s.route = "#" + s.id;
     s.items.forEach(function (it) {
-      it.route = "#" + s.id + ":" + it.id;
-      (it.views || []).forEach(function (vw) { vw.route = it.route + ":" + vw.id; });
+      it.route = it.route || "#" + s.id + ":" + it.id;
+      (it.views || []).forEach(function (vw) { vw.route = vw.route || it.route + ":" + vw.id; });
     });
   });
 
@@ -172,6 +185,11 @@
     return out;
   }
   var LEAVES = leaves();
+  /* every leaf a route can land on: the visible ones, then the hidden ones */
+  var ALL_LEAVES = LEAVES.concat(HIDDEN.map(function (h) {
+    var sec = NAV.filter(function (s) { return s.id === h.section; })[0];
+    return { section: sec, item: h.leaf, view: null, leaf: h.leaf, hidden: true };
+  }));
 
   /* The old router's aliases (normalizeWorkView / normalizeCreateView /
      normalizeSystemView) and the bare surfaces, kept so every old link lands. */
@@ -183,11 +201,11 @@
   var LEGACY_DEFAULT = { work: "#work:inbox", create: "#create:projects", system: "#system:overview" };
 
   function byOldRoute(hash) {
-    for (var i = 0; i < LEAVES.length; i += 1) if (LEAVES[i].leaf.was.indexOf(hash) >= 0) return LEAVES[i];
+    for (var i = 0; i < ALL_LEAVES.length; i += 1) if (ALL_LEAVES[i].leaf.was.indexOf(hash) >= 0) return ALL_LEAVES[i];
     return null;
   }
   function byRoute(hash) {
-    for (var i = 0; i < LEAVES.length; i += 1) if (LEAVES[i].leaf.route === hash) return LEAVES[i];
+    for (var i = 0; i < ALL_LEAVES.length; i += 1) if (ALL_LEAVES[i].leaf.route === hash) return ALL_LEAVES[i];
     return null;
   }
   function firstLeaf(section, item) {
@@ -297,6 +315,8 @@
     ICONS: ICONS,
     icon: icon,
     leaves: function () { return LEAVES.slice(); },
+    /* the visible leaves and the hidden ones (still routable, shown nowhere) */
+    allLeaves: function () { return ALL_LEAVES.slice(); },
     section: section,
     resolve: resolve,
     entries: entries,

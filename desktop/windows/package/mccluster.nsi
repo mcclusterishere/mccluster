@@ -1,11 +1,11 @@
-﻿Unicode True
+Unicode True
 RequestExecutionLevel user
 ManifestDPIAware True
 ; EquityNet (published by McCluster Corp). Compatibility: the install folder, McCluster.exe and the
 ; Uninstall\McClusterDesktop key keep their pre-rename names so this setup upgrades an existing install in place.
 ; PRODUCT_VERSION must match src/Version.cs and the csproj <Version>. check-version.ps1 enforces it.
-!define PRODUCT_VERSION "0.4.0"
-!define PRODUCT_VERSION_QUAD "0.4.0.0"
+!define PRODUCT_VERSION "0.4.2"
+!define PRODUCT_VERSION_QUAD "0.4.2.0"
 Name "EquityNet"
 Caption "EquityNet"
 OutFile "..\dist\EquityNet-Windows-x64-Setup-${PRODUCT_VERSION}.exe"

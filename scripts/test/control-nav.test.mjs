@@ -18,8 +18,8 @@ const OLD={
 const OLD_BARE=['home','ai','analytics','apps'];
 const COMPAT={'inbox.html':'#work:inbox','crm.html':'#work:pipeline','desk.html':'#work:outreach','admin.html':'#work:operations','management.html':'#create:channels','music-admin.html':'#create:music','vault.html':'#create:music','lanes.html':'#create:music','studio.html':'#create:projects','insights.html':'#analytics'};
 
-test('six sections; four on the phone bar, the rest behind More',()=>{
-  assert.deepEqual(N.NAV.map(s=>s.id),['home','people','sell','create','insights','system']);
+test('eight apps; four on the phone bar, the rest behind More',()=>{
+  assert.deepEqual(N.NAV.map(s=>s.id),['home','people','sell','music','create','insights','uprise','system']);
   assert.deepEqual(N.phoneSections().map(s=>s.id),['home','people','sell','create']);
   for(const s of N.NAV){assert.ok(s.label&&s.icon&&N.ICONS[s.icon],s.id+' needs a label and a drawn icon');assert.ok(s.items.length,s.id+' has no items');}
 });
@@ -35,7 +35,8 @@ test('every route is unique, canonical, and resolves to itself',()=>{
 
 test('no orphaned route: every old view id and bare surface is claimed by exactly one leaf',()=>{
   const claims={};
-  for(const l of N.leaves())for(const w of l.leaf.was.filter(x=>x.startsWith('#'))){assert.ok(!claims[w],w+' is claimed twice');claims[w]=l.leaf.route;}
+  /* a hidden leaf (Song test, owner 2026-12-05) still claims its old routes: hidden is not gone */
+  for(const l of N.allLeaves())for(const w of l.leaf.was.filter(x=>x.startsWith('#'))){assert.ok(!claims[w],w+' is claimed twice');claims[w]=l.leaf.route;}
   for(const [surface,views] of Object.entries(OLD))for(const v of views){
     const old='#'+surface+':'+v;
     assert.ok(claims[old],old+' has no new home in NAV');

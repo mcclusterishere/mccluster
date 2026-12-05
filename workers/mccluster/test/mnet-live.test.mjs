@@ -148,8 +148,12 @@ function fake({
     if (u.endsWith('/network_posts') && m === 'POST') return ok([{ id: 'post1' }], 201);
 
     if (u.startsWith('https://api.cloudflare.com/')) {
-      if (m === 'POST') return ok({ success: true, result: { uid: 'in1', webRTC: { url: WHIP }, webRTCPlayback: { url: WHEP } } });
-      if (m === 'GET') return ok({ success: true, result: { uid: 'in1', webRTC: { url: WHIP } } });
+      if (u.includes('/outputs/') && m === 'PUT') return ok({ success: true, result: { uid: 'out1', url: 'rtmps://a.rtmp.youtube.com/live2', enabled: !!body?.enabled } });
+      if (u.includes('/outputs/') && m === 'DELETE') return ok({ success: true, result: null });
+      if (u.endsWith('/outputs') && m === 'POST') return ok({ success: true, result: { uid: 'out1', url: body.url, streamKey: body.streamKey, enabled: body.enabled !== false } });
+      if (u.endsWith('/outputs') && m === 'GET') return ok({ success: true, result: [{ uid: 'out1', url: 'rtmps://a.rtmp.youtube.com/live2', streamKey: 'secret-yt-key', enabled: true }] });
+      if (m === 'POST') return ok({ success: true, result: { uid: 'in1', webRTC: { url: WHIP }, webRTCPlayback: { url: WHEP }, rtmps: { url: 'rtmps://live.cloudflare.com:443/live/', streamKey: 'SECRET-RTMP-KEY' } } });
+      if (m === 'GET') return ok({ success: true, result: { uid: 'in1', webRTC: { url: WHIP }, rtmps: { url: 'rtmps://live.cloudflare.com:443/live/', streamKey: 'SECRET-RTMP-KEY' } } });
       return ok({ success: true, result: null });
     }
 
@@ -424,4 +428,45 @@ test('offline Core refuses new invitations but still permits pause',async()=>{
  assert.equal(r.status,503);assert.match((await r.json()).error,/offline/);
  assert.equal(calls.some(c=>c.u.includes('ops_live_actor_config')),false);
  assert.equal((await call('/v1/mnet/live/'+SESSION+'/actors','POST',{actor_keys:[]})).status,200);
+});
+
+test('RTMPS ingest credentials are returned on start and publish without entering Postgres', async () => {
+  const calls = fake();
+  const created = await call('/v1/mnet/live', 'POST', { title: 'Restream studio', room_kind: 'home', category_key: 'build' });
+  assert.equal(created.status, 201);
+  const cd = await created.json();
+  assert.equal(cd.rtmps.url, 'rtmps://live.cloudflare.com:443/live/');
+  assert.equal(cd.rtmps.stream_key, 'SECRET-RTMP-KEY');
+  const insert = calls.find((c) => c.u.endsWith('/network_live_sessions') && c.m === 'POST');
+  assert.ok(!insert.raw.includes('SECRET-RTMP-KEY'), 'RTMPS stream key never enters the database');
+  const pub = await (await call(`/v1/mnet/live/${SESSION}/publish`)).json();
+  assert.equal(pub.rtmps.stream_key, 'SECRET-RTMP-KEY');
+});
+
+test('Restream outputs validate public rtmp/rtmps targets, mask stream keys on read, toggle, and delete', async () => {
+  fake({ me: OTHER, status: 'live' });
+  assert.equal((await call(`/v1/mnet/live/${SESSION}/outputs`)).status, 404);
+
+  fake({ status: 'live' });
+  assert.equal((await call(`/v1/mnet/live/${SESSION}/outputs`, 'POST', { url: 'http://example.com/rtmp', stream_key: 'k' })).status, 400);
+  assert.equal((await call(`/v1/mnet/live/${SESSION}/outputs`, 'POST', { url: 'rtmps://127.0.0.1/live', stream_key: 'k' })).status, 400);
+  assert.equal((await call(`/v1/mnet/live/${SESSION}/outputs`, 'POST', { url: 'rtmps://user:pw@live.twitch.tv/app', stream_key: 'k' })).status, 400);
+  assert.equal((await call(`/v1/mnet/live/${SESSION}/outputs`, 'POST', { url: 'rtmps://live.twitch.tv/app', stream_key: '' })).status, 400);
+
+  const added = await call(`/v1/mnet/live/${SESSION}/outputs`, 'POST', { url: 'rtmps://a.rtmp.youtube.com/live2', stream_key: 'secret-yt-key' });
+  assert.equal(added.status, 201);
+  const addData = await added.json();
+  assert.equal(addData.output.uid, 'out1');
+  assert.equal(Object.hasOwn(addData.output, 'streamKey'), false);
+
+  const list = await (await call(`/v1/mnet/live/${SESSION}/outputs`)).json();
+  assert.equal(list.outputs.length, 1);
+  assert.equal(Object.hasOwn(list.outputs[0], 'streamKey'), false);
+  assert.equal(Object.hasOwn(list.outputs[0], 'stream_key'), false);
+
+  const toggled = await (await call(`/v1/mnet/live/${SESSION}/outputs/out1`, 'PUT', { enabled: false })).json();
+  assert.equal(toggled.output.enabled, false);
+
+  const del = await (await call(`/v1/mnet/live/${SESSION}/outputs/out1`, 'DELETE')).json();
+  assert.equal(del.deleted, true);
 });

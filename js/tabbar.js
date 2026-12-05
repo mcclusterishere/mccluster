@@ -27,6 +27,57 @@
     return;
   }
 
+  // Only our exact retained same-origin frame inherits the existing transport.
+  let retainedMusicRoom = false;
+  try {
+    retainedMusicRoom = parent !== window && !!parent.MCC_MUSIC_JOURNEYS?.attach(window);
+  } catch (_) { /* unrelated/cross-origin embeds retain their own contract */ }
+  const journeyPaths = /^\/(?:listen|game-hub|control|prim3-transit|prim3|prim3-world|city-arcade|fictional-city|equity-uprise-server-lab-3d)\.html$|^\/screens\/terminal\.html$/;
+  // Reloading/bookmarking a retained room opens its canonical page normally.
+  if (location.hash.startsWith('#mcc_music_room=')) {
+    try {
+      const destination = new URL(decodeURIComponent(location.hash.slice(16)), location.href);
+      if (destination.origin === location.origin && journeyPaths.test(destination.pathname) && !destination.hash.includes('mcc_handoff=')) {
+        location.replace(destination.href); return;
+      }
+    } catch (_) { /* malformed fragment is not navigation */ }
+  }
+  let journeyModule;
+  function musicJourney(href) {
+    if (retainedMusicRoom) return false;
+    let u; try { u = new URL(href, location.href); } catch (_) { return false; }
+    if (u.origin !== location.origin || !journeyPaths.test(u.pathname) ||
+        !(window.MCC_MUSIC?.current() || window.MCC_MUSIC_JOURNEYS?.active())) return false;
+    /* On a music page the music shell (js/music-shell.js) owns its own routes: Listen, an artist and the account open
+       as views over the one player, or reveal it again. A journey room is for what the shell does not hold, or once
+       a journey is already open. */
+    try {
+      const shell = window.MCC_MUSIC_SHELL;
+      if (shell?.active() && !window.MCC_MUSIC_JOURNEYS?.active() && /^(?:view|reveal)$/.test(shell.route(u.href).action)) return false;
+    } catch (_) { /* the shell decides nothing it cannot read */ }
+    if (window.MCC_MUSIC_JOURNEYS) return window.MCC_MUSIC_JOURNEYS.navigate(u.href);
+    journeyModule ||= import(ROOT + 'js/music-journeys.mjs?v=__STAMP__');
+    journeyModule.then(m => m.installMusicJourneys({ root: ROOT }).navigate(u.href)).catch(() => {
+      // Never silently unload a playing document after a failed helper load.
+      journeyModule = null;
+      let notice = document.getElementById('mccMusicJourneyRetry');
+      if (!notice) {
+        notice = document.createElement('button'); notice.id = 'mccMusicJourneyRetry';
+        notice.type = 'button'; notice.textContent = 'Page could not open. Retry';
+        notice.style.cssText = 'position:fixed;top:64px;left:12px;z-index:10000;min-height:44px;font:16px system-ui';
+        document.body.append(notice);
+      }
+      notice.onclick = () => { notice.remove(); musicJourney(u.href); };
+    });
+    return true;
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest?.('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
+        a.hasAttribute('download') || a.target && a.target !== '_self' || a.closest('.appbar, #mccDestinations')) return;
+    if (musicJourney(a.href)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+
   // Loaded on the globe's embedded document too: its first trusted touch can
   // reach the same-origin World soundtrack without an asynchronous message.
   var worldAudioReady = null, worldAudioPending = null, worldAudioNotice = null, worldCancelTap = null;
@@ -57,17 +108,19 @@
     });
     return worldAudioReady;
   }
-  loadWorldAudio();
-  /* ONE PLAYER ACROSS MUSIC PAGES (music slice M5). A music page loaded as the top document (it says which on
-     <html data-music-view>) may stay the one document that plays while the other music pages open over it as
-     views (js/music-shell.js, which holds the routes and their one switch). */
-  if (window.parent === window && document.documentElement.hasAttribute("data-music-view") && !window.MCC_MUSIC_SHELL &&
-      !document.querySelector("script[data-mcc-music-shell]")) {
-    var musicShell = document.createElement("script");
-    musicShell.src = ROOT + "js/music-shell.js?v=__STAMP__";
-    musicShell.async = false;
-    musicShell.setAttribute("data-mcc-music-shell", "");
-    document.head.appendChild(musicShell);
+  if (!retainedMusicRoom) {
+    loadWorldAudio();
+    /* ONE PLAYER ACROSS MUSIC PAGES (music slice M5). A music page loaded as the top document (it says which on
+       <html data-music-view>) may stay the one document that plays while the other music pages open over it as
+       views (js/music-shell.js, which holds the routes and their one switch). */
+    if (window.parent === window && document.documentElement.hasAttribute("data-music-view") && !window.MCC_MUSIC_SHELL &&
+        !document.querySelector("script[data-mcc-music-shell]")) {
+      var musicShell = document.createElement("script");
+      musicShell.src = ROOT + "js/music-shell.js?v=__STAMP__";
+      musicShell.async = false;
+      musicShell.setAttribute("data-mcc-music-shell", "");
+      document.head.appendChild(musicShell);
+    }
   }
 
   /* ---------- THE SITE'S HOSTS, ONE BAR (SPEC-PLATFORM 2.2 and 4) ----------
@@ -695,6 +748,92 @@
      and lives under Home instead (the Control Room's account menu links the Desk: mnet.html?view=feed&desk). The
      "mcc:appbar-admin" event fires whenever this changes. */
   var ADMIN_KEY = "mcc_appbar_admin", ADMIN_TTL = 60000, ADMIN_ON = false, BASE_BAR = null;
+  var OS_CACHE_PREFIX = "mcc_os_modules_v1|";
+  var HIDDEN_OS_MODULES = ["song-test"];
+  window.MCC_HIDDEN_OS_MODULES = HIDDEN_OS_MODULES.slice();
+  var OS_STATE = { active: false, loaded: false, contract: null, is_admin: false, signed_in: false, pending_sql: false, modules: [], unlocked: [], byKey: {} };
+  var osEpoch = 0, osFlight = null, osActiveKey = null;
+  function osCacheStorageKey() {
+    var session = readAuthSession();
+    var token = session && session.access_token ? String(session.access_token) : "";
+    var sub = token ? String(jwtPayload(token).sub || "member") : "guest";
+    return OS_CACHE_PREFIX + API_ORIGIN + "|" + sub;
+  }
+  function hydrateOsCache() {
+    try {
+      var raw = sessionStorage.getItem(osCacheStorageKey());
+      if (!raw) return false;
+      var parsed = normalizeOsModules(JSON.parse(raw));
+      if (!parsed.active) return false;
+      parsed.loaded = false;
+      OS_STATE = parsed;
+      window.MCC_OS_STATE = OS_STATE;
+      return true;
+    } catch (e) { return false; }
+  }
+  function normalizeOsModules(data) {
+    if (!data || data.contract !== "mccluster-os-modules/v1" || !Array.isArray(data.modules)) {
+      return { active: false, loaded: false, contract: null, is_admin: false, signed_in: false, pending_sql: false, modules: [], unlocked: [], byKey: {} };
+    }
+    /* hidden for now, still alive (owner, 2026-12-05): its route and its rows stay; no dock, catalog or list shows it */
+    var list = data.modules.filter(function (m) { return !(m && HIDDEN_OS_MODULES.indexOf(m.module_key) !== -1); }).sort(function (a, b) {
+      return (Number(a.sort_order) || 9999) - (Number(b.sort_order) || 9999);
+    });
+    var byKey = {}, unlocked = [];
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if (!m || !m.module_key) continue;
+      byKey[m.module_key] = m;
+      if (m.unlocked) unlocked.push(m);
+    }
+    return {
+      active: true,
+      loaded: true,
+      contract: data.contract,
+      is_admin: !!data.is_admin,
+      signed_in: !!data.signed_in,
+      pending_sql: !!data.pending_sql,
+      modules: list,
+      unlocked: unlocked,
+      byKey: byKey
+    };
+  }
+  function applyOsState(nextState, rawPayload) {
+    OS_STATE = nextState;
+    window.MCC_OS_STATE = OS_STATE;
+    if (nextState && nextState.active && rawPayload) {
+      try { sessionStorage.setItem(osCacheStorageKey(), JSON.stringify(rawPayload)); } catch (e) {}
+    }
+    try { window.dispatchEvent(new CustomEvent("mcc:os-modules", { detail: OS_STATE })); } catch (e) {}
+  }
+  function fetchOsModules(force) {
+    var session = readAuthSession();
+    var token = session && session.access_token ? String(session.access_token) : "";
+    var cacheKey = token || "guest";
+    if (!force && osFlight && osFlight.key === cacheKey && osFlight.epoch === osEpoch) return osFlight.promise;
+    if (!force && osActiveKey === cacheKey && OS_STATE.loaded) return Promise.resolve(OS_STATE);
+    var attempt = ++osEpoch;
+    var controller = new AbortController(), timeout = setTimeout(function () { controller.abort(); }, 6000);
+    var headers = token ? { authorization: "Bearer " + token } : {};
+    var flight = { key: cacheKey, epoch: attempt, promise: null };
+    osFlight = flight;
+    flight.promise = fetch(API_ORIGIN + "/v1/os/modules", { headers: headers, cache: "no-store", signal: controller.signal })
+      .then(function (r) { return r.ok ? r.json().catch(function () { return null; }) : null; })
+      .then(function (data) {
+        if (attempt !== osEpoch) return OS_STATE;
+        osActiveKey = cacheKey;
+        var normalized = normalizeOsModules(data);
+        applyOsState(normalized, data);
+        return OS_STATE;
+      })
+      .catch(function () { return OS_STATE; })
+      .finally(function () {
+        clearTimeout(timeout);
+        if (osFlight === flight) osFlight = null;
+      });
+    return flight.promise;
+  }
+  hydrateOsCache();
   var navPermissionReady = false, navPresentationReady = false;
   function revealNavigation() {
     if (navPermissionReady && navPresentationReady) window.MCC_SHELL?.navigationReady();
@@ -708,7 +847,8 @@
   // every destination retains its existing server gate.
   var ADMIN_GAME_PAGES = ['city-arcade.html','fictional-city.html','game-hub.html','prim3.html','prim3-world.html','prim3-transit.html','prim3-range.html','prim3-courtyard.html','prim3-tactics-preview.html','equity-uprise-server-lab-3d.html'];
   function adminHere() {
-    if (ADMIN_GAME_PAGES.indexOf(PAGE_KEY) !== -1) return "games";
+    const location = window.MCC_MUSIC_JOURNEYS?.location() || window.location;
+    if (ADMIN_GAME_PAGES.indexOf(location.pathname.split("/").pop()) !== -1) return "games";
     /* the owner's globe is Hitman's Halo: lit while Halo is on screen */
     if (/action-globe\.html$/.test(location.pathname) && new URLSearchParams(location.search).has("games")) return "games";
     if (/action-globe\.html$/.test(location.pathname) && new URLSearchParams(location.search).has("halo")) return "halo";
@@ -730,7 +870,7 @@
     if (!ADMIN_ON) return;
     var here = adminHere();
     Array.prototype.forEach.call(dock.querySelectorAll("[data-appnav]"), function (t) {
-      var k = t.getAttribute("data-appnav"), on = here ? k === here : (k === (PAGE_WING[PAGE_KEY] || ""));
+      var k = t.getAttribute("data-appnav"), on = here ? k === here : (k === (PAGE_WING[(window.MCC_MUSIC_JOURNEYS?.location() || location).pathname.split("/").pop()] || ""));
       t.classList.toggle("is-here", on);
       if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
     });
@@ -760,7 +900,8 @@
   function checkAdmin(force) {
     var session = readAuthSession();
     var token = session && session.access_token, sub = token ? jwtPayload(token).sub : null;
-    if (!AUTH_STATE.signed_in || !token || !sub) { ++adminEpoch; adminSession = null; adminFlight = null; try { sessionStorage.removeItem(ADMIN_KEY); } catch (e) {} paintAdmin(false); return Promise.resolve(false); }
+    if (!AUTH_STATE.signed_in || !token || !sub) { ++adminEpoch; adminSession = null; adminFlight = null; try { sessionStorage.removeItem(ADMIN_KEY); } catch (e) {} paintAdmin(false); if (typeof fetchOsModules === "function") fetchOsModules(force); return Promise.resolve(false); }
+    if (typeof fetchOsModules === "function") fetchOsModules(force);
     // Independent owner panels may verify together. Share only an in-flight
     // check for this exact session and epoch; never reuse a completed grant.
     if (adminFlight && adminFlight.token === token && adminFlight.epoch === adminEpoch) return adminFlight.promise;
@@ -794,6 +935,7 @@
     return flight.promise;
   }
   window.addEventListener("hashchange", markAdminHere);
+  window.addEventListener("mcc:journey-route", markAdminHere);
   function loadCanonicalAuth() {
     if (window.MCC && typeof window.MCC.user === "function") return Promise.resolve(window.MCC);
     if (authLoader) return authLoader;
@@ -865,6 +1007,7 @@
       lastVerifiedSubject=""; storePerspective(null);
       paintAuthState(false, null, true);
       paintAdmin(false);
+      if (typeof fetchOsModules === "function") fetchOsModules(false);
       return Promise.resolve(AUTH_STATE);
     }
     var payload = jwtPayload(session.access_token);
@@ -903,6 +1046,7 @@
       storePerspective(null);
       paintAuthState(false, null, true);
       paintAdmin(false);
+      if (typeof fetchOsModules === "function") fetchOsModules(false);
       return AUTH_STATE;
     });
     function landed() { if (authFlight === flight) authFlight = null; }
@@ -1474,6 +1618,8 @@
   }
 
   function sail(dest, wait) {
+    if (retainedMusicRoom) { parent.MCC_BAR.navigation.go(dest); return; }
+    if (musicJourney(dest)) { veilOff(); revert(); return; }
     cancelWorldAudio();
     if (dest === MAP) { if (openMap()) return; dest = pageHref("index.html"); }
     unpeek();
@@ -1616,6 +1762,7 @@
     clearTimeout(lpTimer);
     lpTimer = setTimeout(function () {
       lpFired = true;
+      if (a.hasAttribute("data-os-module")) return;
       var key = a.getAttribute("data-appnav");
       var slot = a.getAttribute("data-dock");
       if (key && WINGS[key]) { if (wingOn === key) revert(); else morph(key); }
@@ -1657,6 +1804,7 @@
        A held press never reaches this line (the lpFired gate above swallows
        it), so hold-to-open-the-music-wing is untouched. */
     var dest = w ? w.home : (slot || a.getAttribute("href"));
+    if (a.hasAttribute("data-os-module")) dest = a.getAttribute("href");
     if (key === "profile") dest = AUTH_STATE.signed_in ? worldAt("?view=profile") : sessionRoom("account.html");
 
     /* This column used to open the desk widget in place instead of sailing
@@ -1691,6 +1839,10 @@
     ownPerspective: function(){return SELF_PROFILE;},
     admin: function () { return ADMIN_ON; },
     verifyAdmin: function () { return checkAdmin(true); },
+    os: function () { return OS_STATE; },
+    refreshOs: function () { return fetchOsModules(true); },
+    osUnlocked: function (key) { return !!(OS_STATE.byKey && OS_STATE.byKey[key] && OS_STATE.byKey[key].unlocked); },
+    apiOrigin: API_ORIGIN,
     /* house: the installed dock's house (Listen's base: Matthew's host until P3 there, the P1 amendment); page: where the
        table serves any other page, for js/site-navigation.js's Control and product doors (review V2-1) */
     navigation: Object.freeze({root: ROOT, house: pageBase("listen.html"), page: pageHref, world: worldAt("?view=feed"), go: function (href) { sail(href, 0); },

@@ -193,15 +193,20 @@
         return rows;
       });
     }
+    function validState(d) {
+      return d && typeof d === "object" && !Array.isArray(d) && (typeof d.creator === "boolean" || typeof d.error === "string");
+    }
     function state() {
-      return rpc("music_creator_state").then(function (out) { return out.missingRpc ? ownRows().then(fallbackState) : out.data; });
+      return rpc("music_creator_state").then(function (out) {
+        return !out.missingRpc && validState(out.data) ? out.data : ownRows().then(fallbackState);
+      });
     }
     function become(input) {
       input = input || {};
       return rpc("music_become_creator", {
         p_handle: input.handle || null, p_artist_name: input.artist_name || null, p_accept_terms: true
       }).then(function (out) {
-        if (!out.missingRpc) return out.data;
+        if (!out.missingRpc && validState(out.data)) return out.data;
         /* fallback: the same rules in the browser, then the same two writes */
         return ownRows({ input: input }).then(function (rows) {
           var plan = fallbackState(rows);

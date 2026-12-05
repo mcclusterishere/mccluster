@@ -3,7 +3,7 @@
 (function(){
   "use strict";
   window.CR=window.CR||{};
-  var M={supa:null,rerender:null,section:"review",loading:false,error:null,loaded:false,
+  var M={supa:null,rerender:null,section:"review",loading:false,error:null,vaultError:null,lanesError:null,loaded:false,
     review:{tracks:[],creators:[],offers:[],prepared:{},busy:{},messages:{},refresh:{}},reviewReceipt:"",
     vault:{assets:[],people:[]},
     lanes:{rows:[],gates:[],creds:{},house:{},open:{},filter:"all"}};
@@ -28,7 +28,7 @@
     var now=account();if(now===principal)return false;
     var held=M.loaded||M.loading;principal=now;generation++;clearReview(true);
     M.vault={assets:[],people:[]};M.lanes={rows:[],gates:[],creds:{},house:{},open:{},filter:"all"};
-    M.reviewReceipt="";M.loading=false;M.loaded=held;M.error=held?new Error("Account changed. Reload Music to continue."):null;
+    M.reviewReceipt="";M.loading=false;M.loaded=held;M.error=held?new Error("Account changed. Reload Music to continue."):null;M.vaultError=null;M.lanesError=null;
     redraw();return true;
   }
   function scope(){reconcileAccount();return{account:principal,generation:generation};}
@@ -49,7 +49,7 @@
   }
   function note(t,bad){return'<div class="cro-note'+(bad?" cro-note--bad":"")+'">'+e(t)+'</div>';}
   function load(){
-    var s=scope();if(M.loading)return Promise.resolve();M.loading=true;M.error=null;
+    var s=scope();if(M.loading)return Promise.resolve();M.loading=true;M.error=null;M.vaultError=null;M.lanesError=null;
     stopReviewAudio();M.review.prepared={};reviewEpoch++;redraw();
     return Promise.allSettled([
       musicCall("operator-dashboard",{},s),
@@ -69,7 +69,10 @@
       if(out[4].status==="fulfilled")M.lanes.gates=out[4].value||[];
       if(out[5].status==="fulfilled"){M.lanes.creds={};(out[5].value||[]).forEach(function(c){M.lanes.creds[c.target_id]=c;});}
       if(out[6].status==="fulfilled")M.lanes.house=(out[6].value||[])[0]||{};
-      var failed=out.find(function(x){return x.status==="rejected";});M.error=failed&&failed.reason||null;M.loading=false;M.loaded=true;if(M.rerender)M.rerender();
+      M.error=out[0].status==="rejected"?out[0].reason:null;
+      M.vaultError=(out[1].status==="rejected"&&out[1].reason)||(out[2].status==="rejected"&&out[2].reason)||null;
+      M.lanesError=[out[3],out[4],out[5],out[6]].reduce(function(acc,x){return acc||(x.status==="rejected"?x.reason:null);},null);
+      M.loading=false;M.loaded=true;if(M.rerender)M.rerender();
     });
   }
   function reviewTrack(id){return M.review.tracks.find(function(t){return String(t.id)===String(id);});}
@@ -171,6 +174,7 @@
     return'<details class="cro-details" data-crom-asset="'+e(a.id)+'"><summary><span class="cro-media">'+(a.preview_url?'<img src="'+e(a.preview_url)+'" alt="">':'<span class="cro-media__ph">asset</span>')+'<span><b>'+e(a.catalog_id||a.master_name||a.id)+'</b><small class="cro-meta">'+e(a.status||"new")+' · '+e(a.license||"")+' · '+(a.release_clear?"release clear":"release not clear")+'</small></span></span></summary><div class="cro-details__body"><div class="cro-grid cro-grid--2"><div class="cro-card"><h3>Capture</h3><div class="cro-meta">Shot '+e(a.shot_at||"—")+'<br>'+e([a.camera,a.lens].filter(Boolean).join(" · ")||"—")+'<br>'+e([a.iso?"ISO "+a.iso:"",a.aperture,a.shutter].filter(Boolean).join(" · ")||"—")+'<br>'+e(a.event_id||"loose")+'</div></div><div class="cro-card"><h3>Machine read</h3><div class="cro-meta">'+e(ai.caption||"No machine caption")+(ai.scene?"<br>"+e(ai.scene):"")+'</div></div></div>'+(people.length?'<div class="cro-card" style="margin-top:8px"><h3>People · confirm guesses</h3><div class="cro-list">'+people.map(function(p){return'<div class="cro-row"><div>'+e(p.description||"person")+(p.guess?" · guess <b>"+e(p.guess)+"</b>":"")+'</div>'+(p.guess?'<button class="cr-btn" type="button" data-crom-face="'+e(p.guess)+'" data-asset="'+e(a.id)+'">Confirm</button>':"")+'</div>';}).join("")+(confirmed.length?'<div class="cro-meta">'+e(confirmed.length)+' confirmed face link'+(confirmed.length===1?"":"s")+'</div>':"")+'</div></div>':"")+'<div class="cro-actions" style="margin-top:8px"><button class="cr-btn cr-btn--primary" type="button" data-crom-asset-status="reviewed" data-id="'+e(a.id)+'">Mark reviewed</button><button class="cr-btn" type="button" data-crom-clear="'+e(a.id)+'" data-next="'+(a.release_clear?"0":"1")+'">'+(a.release_clear?"Un-clear release":"Clear release")+'</button><button class="cr-btn" type="button" data-crom-asset-status="archived" data-id="'+e(a.id)+'">Archive</button></div></div></details>';
   }
   function catalog(){
+    if(M.vaultError)return note("Catalog vault tables are not provisioned in this workspace ("+(M.vaultError.message||M.vaultError)+").");
     var assets=M.vault.assets||[],reviewed=assets.filter(function(a){return a.status==="reviewed";}).length,clear=assets.filter(function(a){return a.release_clear;}).length;
     return'<div class="cro-statgrid"><div class="cro-stat"><b>'+e(assets.length)+'</b><span>assets</span></div><div class="cro-stat"><b>'+e(reviewed)+'</b><span>reviewed</span></div><div class="cro-stat"><b>'+e(clear)+'</b><span>release clear</span></div><div class="cro-stat"><b>'+e(M.vault.people.length)+'</b><span>people</span></div></div><div class="cro-list" style="margin-top:10px">'+(assets.length?assets.map(assetCard).join(""):note("No vault assets returned."))+'</div>';
   }
@@ -179,13 +183,30 @@
     return'<details class="cro-details" data-crom-lane="'+e(l.id)+'"'+(open?" open":"")+'><summary><div class="cro-item__head"><div><strong>'+e(l.label||l.id)+'</strong><div class="cro-meta">'+e(l.lane||"")+" · "+e(l.rail||"")+" · "+e(l.your_cut||"")+(l.has_credentials?" · wired":"")+'</div></div><span class="cro-pill">'+e(l.onboarded?"onboarded":l.unlocked?"unlocked":"locked")+' · '+e(l.pct||0)+'%</span></div><div class="cro-progress" style="margin-top:8px"><i style="--pct:'+Math.max(0,Math.min(100,Number(l.pct)||0))+'%"></i></div></summary><div class="cro-details__body">'+(l.wants?'<p><b>Wants:</b> '+e(l.wants)+'</p>':"")+(l.avoid?'<p><b>Watch:</b> '+e(l.avoid)+'</p>':"")+(gs.length?'<div class="cro-list">'+gs.map(function(g){return'<div class="cro-row"><span>'+e(g.label)+(g.detail?" · "+e(g.detail):"")+'</span><b>'+e(g.met?"met":(g.pct||0)+"%")+'</b></div>';}).join("")+'</div>':"")+'<div class="cro-form cro-form--3" style="margin-top:8px"><label>Protocol<select data-crom-cred="protocol" data-target="'+e(l.id)+'">'+["","sftp","ftp","ftps","https","none"].map(function(p){return'<option value="'+p+'"'+(c.protocol===p?" selected":"")+'>'+(p||"·")+'</option>';}).join("")+'</select></label><label>Host<input data-crom-cred="host" data-target="'+e(l.id)+'" value="'+e(c.host||"")+'"></label><label>Username<input data-crom-cred="username" data-target="'+e(l.id)+'" value="'+e(c.username||"")+'"></label><label>Secret name<input data-crom-cred="secret_ref" data-target="'+e(l.id)+'" value="'+e(c.secret_ref||"")+'"></label><label>Account email<input data-crom-cred="account_email" data-target="'+e(l.id)+'" value="'+e(c.account_email||"")+'"></label><label>Remote dir<input data-crom-cred="remote_dir" data-target="'+e(l.id)+'" value="'+e(c.remote_dir||"/")+'"></label></div><div class="cro-actions" style="margin-top:8px"><button class="cr-btn cr-btn--primary" type="button" data-crom-savecred="'+e(l.id)+'">Save credentials</button><button class="cr-btn" type="button" data-crom-toggle="'+e(l.id)+'">'+(l.onboarded?"Mark not onboarded":"Mark onboarded")+'</button></div></div></details>';
   }
   function distribution(){
+    if(M.lanesError)return note("Distribution lane tables are not provisioned in this workspace ("+(M.lanesError.message||M.lanesError)+").");
     var rows=M.lanes.rows.filter(function(l){var f=M.lanes.filter;if(f==="all")return true;if(f==="locked")return!l.unlocked;if(f==="ready")return l.unlocked&&!l.onboarded;return l.lane===f;}).sort(function(a,b){return(a.priority||99)-(b.priority||99);}),h=M.lanes.house||{};
     return'<section class="cro-card"><h2>House facts</h2><div class="cro-form cro-form--2"><label>Published bylines<input id="cromBylines" type="number" min="0" value="'+e(h.bylines||0)+'"></label><label>Portfolio URL<input id="cromPortfolio" value="'+e(h.portfolio_url||"")+'"></label><label>PLUS ID<input id="cromPlus" value="'+e(h.plus_id||"")+'"></label><label>Copyright filed<select id="cromCopyright"><option value="false"'+(h.copyright_filed?"":" selected")+'>Not yet</option><option value="true"'+(h.copyright_filed?" selected":"")+'>Filed</option></select></label></div><div class="cro-actions" style="margin-top:8px"><button class="cr-btn cr-btn--primary" type="button" data-crom-savehouse>Save house facts</button></div></section><div class="cro-chips">'+["all","ready","locked","editorial","microstock","premium","aggregator"].map(function(f){return'<button class="cro-chip'+(M.lanes.filter===f?" is-on":"")+'" type="button" data-crom-filter="'+f+'">'+e(f)+'</button>';}).join("")+'</div><div class="cro-list">'+(rows.length?rows.map(laneCard).join(""):note("No lanes match this filter."))+'</div>';
+  }
+  function pageHrefFor(p, useHouse){
+    var nav=window.MCC_BAR&&window.MCC_BAR.navigation;
+    if(useHouse&&nav&&nav.house){try{return new URL(p,new URL(nav.house,location.href)).href;}catch(_){}}
+    if(nav&&nav.page){try{return nav.page(p);}catch(_){}}
+    return p;
+  }
+  function studioStrip(){
+    return'<div class="cro-suite-strip" aria-label="Music and Creator workspaces">'+
+      '<a class="cro-pill-tab" href="'+e(pageHrefFor("listen.html",true))+'">Listen Engine</a>'+
+      '<a class="cro-pill-tab" href="'+e(pageHrefFor("creator.html",false))+'">Creator Studio DAW</a>'+
+      '<a class="cro-pill-tab" href="'+e(pageHrefFor("table-read.html",false))+'">Table Read</a>'+
+      '<a class="cro-pill-tab" href="'+e(pageHrefFor("album.html",true))+'">I AM HERE Deck</a>'+
+      '<a class="cro-pill-tab" href="'+e(pageHrefFor("music-videos.html",false))+'">Music Videos</a>'+
+      '<a class="cro-pill-tab" href="'+e(pageHrefFor("catalogue.html",false))+'">Public Catalogue</a>'+
+    '</div>';
   }
   function render(){
     reconcileAccount();
     if(!M.loaded&&!M.loading)load();
-    return'<div class="cro"><div class="cro-tabs">'+[["review","Review"],["direct","Direct sales"],["lyrics","Lyrics"],["stems","Stems"],["catalog","Catalog"],["distribution","Distribution"]].map(function(t){return'<button class="cro-tab'+(M.section===t[0]?" is-on":"")+'" type="button" data-crom-section="'+t[0]+'">'+t[1]+'</button>';}).join("")+'</div>'+(M.loading&&!M.loaded?note("Loading music operations…"):M.error?note("Some music sources failed: "+(M.error.message||M.error),true):"")+(M.section==="stems"?(window.CR.stemsPanel?window.CR.stemsPanel.render():note("Stems did not load.",true)):M.section==="lyrics"?(window.CR.lyricsReview?window.CR.lyricsReview.render():note("Lyrics review did not load.",true)):M.section==="direct"?(window.CR.musicDirect?window.CR.musicDirect.render():note("Direct sales did not load.",true)):M.section==="catalog"?catalog():M.section==="distribution"?distribution():review())+'</div>';
+    return'<div class="cro">'+studioStrip()+'<div class="cro-tabs">'+[["review","Review"],["direct","Direct sales"],["lyrics","Lyrics"],["stems","Stems"],["catalog","Catalog"],["distribution","Distribution"]].map(function(t){return'<button class="cro-tab'+(M.section===t[0]?" is-on":"")+'" type="button" data-crom-section="'+t[0]+'">'+t[1]+'</button>';}).join("")+'</div>'+(M.loading&&!M.loaded?note("Loading music operations…"):M.error?note("Some music sources failed: "+(M.error.message||M.error),true):"")+(M.section==="stems"?(window.CR.stemsPanel?window.CR.stemsPanel.render():note("Stems did not load.",true)):M.section==="lyrics"?(window.CR.lyricsReview?window.CR.lyricsReview.render():note("Lyrics review did not load.",true)):M.section==="direct"?(window.CR.musicDirect?window.CR.musicDirect.render():note("Direct sales did not load.",true)):M.section==="catalog"?catalog():M.section==="distribution"?distribution():review())+'</div>';
   }
   function reloadSection(){return load();}
   function bind(root){

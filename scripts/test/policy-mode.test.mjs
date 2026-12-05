@@ -51,7 +51,7 @@ test('consumer integration has three local actions, retains fellowship and has n
   assert.doesNotMatch(js,/fetch\(|localStorage|\/api\/evidence|whpd|Supabase/i);
   assert.match(html,/js\/member-desk\.js/);assert.match(html,/js\/policy-mode\.js/);
   assert.doesNotMatch(css,/@media[^{]*max-width/);assert.match(css,/repeat\(3,minmax\(0,1fr\)\)/);
-  assert.match(read('js/site-navigation.js'),/href:world \+ '&policy=1'/);
+  assert.match(read('js/site-navigation.js'),/\{label:'Policy', group:'Products', href:(?:world \+ '&|resolvedWorldHref\(\) \+ \(resolvedWorldHref\(\)\.includes\('\?'\) \? '&' : '\?'\) \+ ')policy=1'/);
 });
 function liveMethod(grant,guard=()=>true){
   const src=read('js/mnet-live.js'),start=src.indexOf('    studio: function (canOpen)'),end=src.indexOf('\n  };',start);

@@ -1,0 +1,42 @@
+{
+  "stage": "P1",
+  "captured_at": "2026-11-29T04:27:50.519Z",
+  "path": "/face-studio.html",
+  "rows": [
+    {
+      "url": "https://matthew.mccluster.org/face-studio.html",
+      "status": 404
+    },
+    {
+      "url": "https://here.mccluster.org/face-studio.html",
+      "status": 301,
+      "location": "https://matthew.mccluster.org/face-studio.html"
+    },
+    {
+      "url": "https://humanuprise.com/face-studio.html",
+      "dns": {
+        "google": {
+          "A": "NODATA",
+          "AAAA": "NODATA"
+        },
+        "cloudflare": {
+          "A": "NODATA",
+          "AAAA": "NODATA"
+        }
+      }
+    },
+    {
+      "url": "https://www.humanuprise.com/face-studio.html",
+      "dns": {
+        "google": {
+          "A": "NXDOMAIN",
+          "AAAA": "NXDOMAIN"
+        },
+        "cloudflare": {
+          "A": "NXDOMAIN",
+          "AAAA": "NXDOMAIN"
+        }
+      }
+    }
+  ]
+}

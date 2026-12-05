@@ -15,7 +15,7 @@
    core/capabilities/catalog.json) for a Core that honours images and the browser flag, and the schemas of the
    Core on OVH at build eb942248 for one that does not. Against that older Core, at 390 and 1280, the owner
    sees no attach control and no switch, one honest line in place of each, and a turn sent carries neither
-   images nor allow_browser; a member sees the images line and nothing about the browser. When the tool list cannot be read
+   images nor allow_browser; a member sees the owner-only workspace gate. When the tool list cannot be read
    at all (the bridge answers 503), nothing is known about the Core: the controls stay off and each line says it is not
    known, never that the Core refuses (review LDR-F3, 2026-11-18).
 
@@ -39,7 +39,13 @@ const TOOLS = ['core.resume', 'ai.chat', 'compute.task.get', 'core.ai.turn.submi
 /* The input schemas the bridge's tools/list carries. 'current': this checkout's Core, as the broker lists it (raw tools
    from core/src/tools/control.mjs, capabilities from core/capabilities/catalog.json). 'eb942248': the Core on OVH at that
    build, copied from its two files: no images and no allow_browser on the durable turn, ai.chat's messages a bare array. */
+/* This N2 fixture represents the existing automatic vision path. The new
+   device-routing rollout has its own owner-ai-workspace acceptance tests. */
+const previousOwnerWorkspaceFlag = process.env.CORE_OWNER_AI_WORKSPACE_ENABLED;
+process.env.CORE_OWNER_AI_WORKSPACE_ENABLED = '0';
 const { CONTROL_TOOLS } = await import(pathToFileURL(join(ROOT, 'core/src/tools/control.mjs')).href);
+if (previousOwnerWorkspaceFlag === undefined) delete process.env.CORE_OWNER_AI_WORKSPACE_ENABLED;
+else process.env.CORE_OWNER_AI_WORKSPACE_ENABLED = previousOwnerWorkspaceFlag;
 const CATALOG = JSON.parse(await readFile(join(ROOT, 'core/capabilities/catalog.json'), 'utf8'));
 const SCHEMAS = {
   current: Object.fromEntries([
@@ -52,6 +58,9 @@ const SCHEMAS = {
     'core.ai.turn.get': { type: 'object', required: ['org_id', 'turn_id'], properties: { org_id: { type: 'string' }, turn_id: { type: 'string' } }, additionalProperties: false }
   }
 };
+/* This case isolates the client capability and layout; model streaming is tested at the Core boundary. */
+SCHEMAS.prim2 = structuredClone(SCHEMAS.current);
+SCHEMAS.prim2['core.ai.turn.submit'].properties.route = { type: 'object', properties: { mode: { enum: ['prim2'] } } };
 const results = [];
 function check(scope, name, ok, detail) { results.push({ scope, name, pass: !!ok }); console.log((ok ? 'PASS ' : 'FAIL ') + '[' + scope + '] ' + name + (ok ? '' : ' ' + JSON.stringify(detail ?? null))); }
 const json = (route, body, status = 200, headers = {}) => route.fulfill({ status, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-expose-headers': 'content-range', ...headers }, body: JSON.stringify(body) }).catch(() => {});
@@ -214,6 +223,7 @@ try {
     check(S, 'no horizontal overflow with the thread rendered', (await overflow(page)) === 0, await overflow(page));
     await page.screenshot({ path: join(OUT, `ask-thread-${vp.width}.png`) });
     /* the owner's switch, honest about readiness, off by default */
+    await page.locator('#crAiComposeTools > summary').click();
     const sw = page.locator('[data-action="ai-browser-toggle"]');
     check(S, 'the owner sees the "Use the browser" switch, off, with the readiness line from the last browser turn', (await sw.count()) === 1 && (await sw.getAttribute('aria-checked')) === 'false' && (await sw.getAttribute('role')) === 'switch' && (await page.locator('[data-ai-browser-ready="ready"]').count()) === 1);
     /* attach the big PNG: downscaled on the client */
@@ -282,7 +292,8 @@ try {
     /* the tool list could not be read (review LDR-F3): the page does not know what the Core accepts, and says so */
     const S = '390px owner, tool list unreadable';
     const app = await setup({ width: 390, height: 844 }, { core: 'down' }); const { page, submits } = app;
-    await page.waitForSelector('[data-ai-capability="images"]', { timeout: 30000 });
+    await page.waitForSelector('[data-ai-capability="images"]', { timeout: 30000, state: 'attached' });
+    await page.locator('#crAiComposeTools > summary').click();
     await page.waitForSelector('.cr-source', { timeout: 15000 }).catch(() => {});
     const off = await composer(page);
     const basis = await page.evaluate(() => [...document.querySelectorAll('[data-ai-capability]')].map((l) => l.getAttribute('data-ai-capability-basis') + ' ' + l.getAttribute('title')));
@@ -304,22 +315,70 @@ try {
   {
     const S = '390px member, Core eb942248';
     const app = await setup({ width: 390, height: 844 }, { owner: false, core: 'eb942248' }); const { page } = app;
-    await page.waitForSelector('#crAiComposer', { timeout: 30000 });
+    await page.waitForSelector('.cr-ai-owner-gate', { timeout: 30000 });
     await page.waitForTimeout(1500);
     const off = await composer(page);
-    check(S, 'a member sees the images line and nothing about the owner\'s browser', off.attach === 0 && !!off.images && off.switch === 0 && !off.browser, off);
+    check(S, 'a member sees no owner composer or private controls', off.attach === 0 && !off.images && off.switch === 0 && !off.browser && await page.locator('#crAiComposer').count() === 0, off);
     await app.ctx.close();
   }
   {
     const S = '390px member';
     const app = await setup({ width: 390, height: 844 }, { owner: false }); const { page, submits } = app;
-    await page.waitForSelector('#crAiComposer', { timeout: 30000 });
+    await page.waitForSelector('.cr-ai-owner-gate', { timeout: 30000 });
     await page.waitForTimeout(1500);
     check(S, 'a member never sees the browser switch', (await page.locator('[data-action="ai-browser-toggle"]').count()) === 0);
-    check(S, 'the attach control is still there (images are not owner-only)', (await page.locator('[data-action="ai-attach"]').count()) === 1);
+    check(S, 'the owner workspace hides the composer and attachments', (await page.locator('[data-action="ai-attach"]').count()) === 0 && (await page.locator('#crAiComposer').count()) === 0);
     check(S, 'nothing was submitted', submits.length === 0);
     check(S, 'no horizontal overflow', (await overflow(page)) === 0, await overflow(page));
     await page.screenshot({ path: join(OUT, 'ask-member-390.png') });
+    await app.ctx.close();
+  }
+  for (const width of [390, 1280]) {
+    const S = width + 'px owner, PRIM II capability';
+    const app = await setup({ width, height: 844 }, { core: 'prim2' }); const { page, submits } = app;
+    await page.locator('#crAiDevice option[value="prim2"]').waitFor({ state: 'attached' });
+    const composerAtRest = () => page.evaluate(() => {
+      const docks = [...document.querySelectorAll('.appbar,.cr-sections')].map(el => {
+        const style = getComputedStyle(el), rect = el.getBoundingClientRect();
+        return { name: el.className, top: rect.top, bottom: rect.bottom, height: rect.height,
+          fixed: style.position === 'fixed' && style.display !== 'none' && style.visibility !== 'hidden' };
+      }).filter(d => d.fixed && d.height && d.top > innerHeight / 2);
+      const limit = Math.min(innerHeight, ...docks.map(d => d.top));
+      const controls = Object.fromEntries(Object.entries({
+        input: '#crAiComposer', talk: '[data-action="ai-voice-toggle"]', send: '[data-action="ai-send"]',
+      }).map(([key, selector]) => {
+        const el = document.querySelector(selector), rect = el?.getBoundingClientRect();
+        if (!rect?.width || !rect?.height) return [key, null];
+        const x = (rect.left + rect.right) / 2, y = (rect.top + rect.bottom) / 2;
+        const hit = document.elementFromPoint(x, y);
+        return [key, { x, y, top: rect.top, bottom: rect.bottom, hit: el.contains(hit), edgeHit: key !== 'send' || el.contains(document.elementFromPoint(rect.right - 5, y)), target: hit?.className }];
+      }));
+      return { fit: docks.some(d => String(d.name).includes('appbar')) &&
+        Object.values(controls).every(c => c && c.hit && c.edgeHit && c.top >= 0 && c.bottom <= limit),
+        docks, limit, controls, pageScroll: scrollY };
+    });
+    const initialComposer = await composerAtRest();
+    check(S, 'input, Talk and Send are full and unobstructed above the actual fixed dock on load', initialComposer.fit && initialComposer.pageScroll === 0, initialComposer);
+    check(S, 'Fast chat is opt-in', await page.locator('#crAiDevice').inputValue() !== 'prim2');
+    await page.locator('#crAiDevice').selectOption('prim2');
+    await page.getByText('Quick private reply', { exact: false }).waitFor();
+    check(S, 'Fast omits the job model picker and browser switch', await page.locator('#crAiModel,[data-action="ai-browser-toggle"]').count() === 0);
+    const fastComposer = await composerAtRest();
+    check(S, 'input, Talk and Send remain clear of the dock and the Send button right edge is reachable in Fast chat', fastComposer.fit && fastComposer.pageScroll === 0, fastComposer);
+    check(S, 'no horizontal overflow in Fast chat', (await overflow(page)) === 0, await overflow(page));
+    await page.screenshot({ path: join(OUT, `ask-prim2-${width}.png`) });
+    check(S, 'choosing Fast alone dispatches no job', submits.length === 0);
+    if (fastComposer.fit) {
+      await page.locator('#crAiComposer').fill('Send this fixture through Fast chat.');
+      const center = fastComposer.controls.send;
+      if (width < 1000) await page.touchscreen.tap(center.x, center.y);
+      else await page.mouse.click(center.x, center.y);
+      await page.waitForRequest(req => req.url().endsWith('/v1/core/mcp') && req.method() === 'POST' &&
+        req.postDataJSON()?.params?.name === 'core.ai.turn.get', { timeout: 5000 });
+      check(S, 'a real pointer or touch at the visible Send center submits the typed Fast route exactly once',
+        submits.length === 1 && submits[0].content === 'Send this fixture through Fast chat.' && submits[0].route?.mode === 'prim2',
+        submits.map(s => ({ mode: s.route?.mode })));
+    }
     await app.ctx.close();
   }
 } catch (error) {

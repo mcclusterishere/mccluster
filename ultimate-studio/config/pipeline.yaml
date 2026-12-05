@@ -1,0 +1,177 @@
+# Ultimate Studio pipeline config: every setting lives here.
+# Pick a preset and a track at run time with --preset / --track, or change the defaults below.
+#
+# Resolution note: "420p" is not a broadcast standard. At 16:9, height 420 gives 746x420 (width rounded to even).
+# The nearest standard first pass is 480p (854x480). Both are presets below.
+
+preset: poc-420
+track: commercial
+
+presets:
+  poc-420:
+    height: 420
+    aspect: 1.7777778
+    fps: 24
+    engine: eevee
+    engine_fallback: workbench
+    eevee_samples: 8
+    cycles_samples: 16
+    crf: 28
+    x264_preset: veryfast
+    face_track_fps: 12
+    lipsync_recognizer: phonetic
+    max_seconds: 60
+  480p:
+    height: 480
+    aspect: 1.7777778
+    fps: 24
+    engine: eevee
+    engine_fallback: workbench
+    eevee_samples: 16
+    cycles_samples: 32
+    crf: 26
+    x264_preset: faster
+    face_track_fps: 24
+    lipsync_recognizer: phonetic
+    max_seconds: 120
+  720p:
+    height: 720
+    aspect: 1.7777778
+    fps: 24
+    engine: eevee
+    engine_fallback: workbench
+    eevee_samples: 32
+    cycles_samples: 64
+    crf: 23
+    x264_preset: medium
+    face_track_fps: 24
+    lipsync_recognizer: pocketSphinx
+    max_seconds: 300
+  1080p:
+    height: 1080
+    aspect: 1.7777778
+    fps: 24
+    engine: cycles
+    engine_fallback: eevee
+    eevee_samples: 64
+    cycles_samples: 128
+    crf: 20
+    x264_preset: slow
+    face_track_fps: 30
+    lipsync_recognizer: pocketSphinx
+    max_seconds: 600
+
+# Which tool fills each slot. The two tracks share the script, the capture, the face tracking and the
+# Blender scene inputs, and diverge at the character / animation / render stage.
+tracks:
+  commercial:
+    character: procedural-head
+    face_recon: none
+    lipsync: rhubarb
+    face_tracker: mediapipe-face-landmarker
+    video_model: none
+    stamp: "COMMERCIAL"
+  research:
+    character: procedural-head
+    face_recon: none
+    lipsync: rhubarb
+    face_tracker: mediapipe-face-landmarker
+    video_model: none
+    stamp: "RESEARCH - NOT FOR RELEASE"
+
+# Mixing of the two animation sources for the mouth: max | visemes | blendshapes
+mix:
+  mouth: max
+  blendshape_mouth_weight: 0.8
+  head_pose_gain: 1.0
+
+# Tool registry. "tracks" lists where a tool may be used. The commercial track refuses anything not listed for it.
+# license_verified: false forces research-only regardless of "tracks".
+tools:
+  procedural-head:
+    kind: character
+    license: "project code (built in Blender at render time)"
+    license_verified: true
+    tracks: [commercial, research]
+  prim3-hitman:
+    kind: character
+    path: "C:/Users/Mattm/prim3/character/mccluster_hitman.blend"
+    license: "TripoSR MIT (code+weights); background removal by rembg isnet-general-use (DIS code Apache-2.0, weights trained on DIS5K, weight terms not stated)"
+    license_verified: false
+    tracks: [research]
+  3ddfa-v3:
+    kind: face_recon
+    license: "code MIT; Basel Face Model (BFM) data non-commercial"
+    license_verified: true
+    tracks: [research]
+  smirk:
+    kind: face_recon
+    license: "code MIT; needs FLAME 2020 model (MPI non-commercial)"
+    license_verified: true
+    tracks: [research]
+  mica:
+    kind: face_recon
+    license: "MPI non-commercial"
+    license_verified: true
+    tracks: [research]
+  flame-2023-open:
+    kind: face_recon
+    license: "FLAME 2023 Open model CC-BY-4.0 (attribution)"
+    license_verified: true
+    tracks: [commercial, research]
+  mpfb2:
+    kind: character
+    license: "add-on GPL-3.0; MakeHuman assets CC0"
+    license_verified: true
+    tracks: [commercial, research]
+  triposr:
+    kind: face_recon
+    license: "MIT (code and stabilityai/TripoSR weights)"
+    license_verified: true
+    tracks: [commercial, research]
+  facefusion:
+    kind: video_model
+    license: "code OpenRAIL-AS; inswapper / InsightFace weights non-commercial"
+    license_verified: true
+    tracks: [research]
+  wan-vace-1.3b:
+    kind: video_model
+    license: "Apache-2.0 (Wan2.1-VACE-1.3B)"
+    license_verified: true
+    tracks: [commercial, research]
+    needs_gpu: true
+  photomaker-v1:
+    kind: face_recon
+    license: "Apache-2.0 (TencentARC/PhotoMaker); SDXL base OpenRAIL++"
+    license_verified: true
+    tracks: [commercial, research]
+    needs_gpu: true
+  rhubarb:
+    kind: lipsync
+    license: "MIT (Rhubarb Lip Sync 1.14)"
+    license_verified: true
+    tracks: [commercial, research]
+  energy:
+    kind: lipsync
+    license: "project code (audio loudness to jaw, fallback when Rhubarb is missing)"
+    license_verified: true
+    tracks: [commercial, research]
+  mediapipe-face-landmarker:
+    kind: face_tracker
+    license: "Apache-2.0 (MediaPipe and face_landmarker.task)"
+    license_verified: true
+    tracks: [commercial, research]
+  none:
+    kind: any
+    license: "slot unused"
+    license_verified: true
+    tracks: [commercial, research]
+
+paths:
+  # Relative paths resolve from this folder's parent (the ultimate-studio root). Empty = auto-detect.
+  blender: ""
+  ffmpeg: ""
+  rhubarb: ""
+  face_model: ""
+  takes: "takes"
+  renders: "renders"

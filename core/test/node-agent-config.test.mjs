@@ -186,8 +186,10 @@ test('an invalid or foreign sidecar is ignored with a reason', () => {
   assert.equal(readMeasuredInferenceSidecar(JSON.stringify({ schema: MEASURED_INFERENCE_SCHEMA, measurements: {} })).error, null);
 });
 
-test('node-agent.mjs is wired to the 0.5.0 contract', () => {
+test('node-agent.mjs preserves the 0.4 contract and adds 0.5 contribution guard, scoped enrollment and streaming', () => {
   assert.match(agentSource, /const AGENT_VERSION = '0\.5\.0'/);
+  assert.match(agentSource, /MCCLUSTER_NODE_ENROLL_TOKEN_STDIN/);
+  assert.match(agentSource, /collectAdapterStream/);
   // The contribution guard (pause marker, limits.json, device probe) runs before every claim and
   // feeds the heartbeat labels and the heartbeat file; the claim itself is behind the gate.
   assert.match(agentSource, /createClaimGuard\(\{/);

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ultimate Studio reader</title>
+<style>
+ :root{color-scheme:dark}
+ body{margin:0;font:16px/1.4 system-ui,sans-serif;background:#0d0f12;color:#eee;display:flex;flex-direction:column;min-height:100vh}
+ header{padding:10px 14px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+ #rec{color:#f55;visibility:hidden} #rec.on{visibility:visible}
+ .stage{position:relative;margin:0 auto;width:min(92vw,420px);aspect-ratio:3/4;background:#000;border-radius:14px;overflow:hidden}
+ video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+ .box{position:absolute;left:18%;top:12%;width:64%;height:62%;border:3px solid #3fd47a;border-radius:46% 46% 42% 42%/38% 38% 50% 50%;box-shadow:0 0 0 999px rgba(0,0,0,.45)}
+ .box.warn{border-color:#f5b83f}
+ .hint{position:absolute;bottom:8px;width:100%;text-align:center;font-size:13px;color:#ccc}
+ .script{margin:12px auto;width:min(92vw,560px)}
+ .line{padding:8px 10px;border-radius:8px;color:#888}
+ .line.cur{background:#1d2a22;color:#fff;font-size:20px}
+ .controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px}
+ button{font:inherit;padding:12px 16px;border-radius:10px;border:0;background:#2a3140;color:#fff}
+ button.primary{background:#2f8f55} button.stop{background:#a33}
+ #status{text-align:center;color:#9ab;min-height:1.4em;padding:0 10px 16px}
+</style></head><body>
+<header><span>Ultimate Studio</span><span id="rec">&#9679; REC</span></header>
+<div class="stage"><video id="v" playsinline muted autoplay></video><div class="box" id="box"></div><div class="hint">Keep your face inside the frame</div></div>
+<div class="script" id="script"></div>
+<div class="controls">
+ <button id="cam">Start camera</button>
+ <button id="prev">&#9664; Line</button><button id="next">Line &#9654;</button>
+ <button id="go" class="primary" disabled>Record</button>
+ <button id="render" disabled>Render take</button>
+</div>
+<div id="status">Camera and microphone stay on this network. Nothing is uploaded anywhere else.</div>
+<script>
+const $=id=>document.getElementById(id); let lines=[],cur=0,stream=null,rec=null,chunks=[],lastTake=null;
+function show(){ $('script').innerHTML=lines.map((l,i)=>`<div class="line ${i===cur?'cur':''}">${l.replace(/</g,'&lt;')}</div>`).join(''); const c=document.querySelector('.line.cur'); c&&c.scrollIntoView({block:'center',behavior:'smooth'}); }
+fetch('script.json').then(r=>r.json()).then(d=>{lines=d.lines;show();});
+$('prev').onclick=()=>{cur=Math.max(0,cur-1);show();}; $('next').onclick=()=>{cur=Math.min(lines.length-1,cur+1);show();};
+$('cam').onclick=async()=>{ try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480},frameRate:{ideal:24}},audio:{echoCancellation:true,noiseSuppression:true}});
+  $('v').srcObject=stream; $('go').disabled=false; $('status').textContent='Camera ready. Put your face in the frame, then Record.'; }catch(e){ $('status').textContent='Camera/mic blocked: '+e.message; } };
+function pickType(){ for(const t of ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4']) if(window.MediaRecorder&&MediaRecorder.isTypeSupported(t)) return t; return ''; }
+$('go').onclick=()=>{
+  if(rec&&rec.state==='recording'){ rec.stop(); return; }
+  chunks=[]; const type=pickType(); rec=new MediaRecorder(stream,type?{mimeType:type,videoBitsPerSecond:1200000}:{});
+  rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  rec.onstop=async()=>{ $('rec').classList.remove('on'); $('go').textContent='Record'; $('go').classList.remove('stop');
+    const blob=new Blob(chunks,{type:rec.mimeType||'video/webm'}); $('status').textContent='Saving take ('+Math.round(blob.size/1024)+' KB)…';
+    const r=await fetch('upload',{method:'POST',headers:{'Content-Type':blob.type},body:blob}); const d=await r.json();
+    lastTake=d.take; $('render').disabled=!lastTake; $('status').textContent=lastTake?('Saved '+lastTake+'. Render it, or record again.'):('Upload failed: '+(d.error||r.status)); };
+  rec.start(1000); cur=0; show(); $('rec').classList.add('on'); $('go').textContent='Stop'; $('go').classList.add('stop'); $('status').textContent='Recording. Read the highlighted line; tap Line ▶ to move on.';
+};
+$('render').onclick=async()=>{ $('render').disabled=true; const r=await fetch('render',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({take:lastTake})}); const d=await r.json();
+  $('status').textContent='Rendering '+d.job+'…'; const t=setInterval(async()=>{ const j=await (await fetch('job/'+d.job)).json(); if(j.state!=='running'){ clearInterval(t); $('status').textContent=j.state==='done'?('Done: '+j.result):('Failed: '+j.error); $('render').disabled=false; } },3000); };
+</script></body></html>

@@ -39,11 +39,46 @@
     aiHealth: null,
     aiThreads: [],
     aiMessages: {},
+    aiMessagesHasMore: {},
+    aiThreadOffset: 0,
+    aiThreadHasMore: false,
     selectedAiThreadId: null,
     aiChatPending: false,
     aiChatError: null,
     aiChatTask: null,
     aiChatDraft: "",
+    aiRuns: {},
+    aiDrafts: {},
+    aiHistorySearch: "",
+    aiHistoryHits: {},
+    aiHistorySearchError: false,
+    aiHistoryOpen: false,
+    aiToolsOpen: false,
+    aiPanel: "chat",
+    aiRouteSelection: "auto",
+    aiRouteTarget: "",
+    aiRoutePreferenceKey: null,
+    aiRoutePreferences: {},
+    aiImplementation: "qwen3.8b.local",
+    aiReviewOf: null,
+    aiDevices: [],
+    aiEnrollments: [],
+    aiPairs: [],
+    aiDevicesLoaded: false,
+    aiDeviceError: null,
+    aiPairError: null,
+    aiDeviceNotice: null,
+    aiEnrollmentAvailable: false,
+    aiPrimeEnrollmentAvailable: false,
+    aiSetupRequest: null,
+    aiEnrollment: null,
+    aiEnrollmentReveal: false,
+    aiInstaller: null,
+    aiInstallerLoaded: false,
+    aiAddDeviceOpen: false,
+    aiRenameId: null,
+    aiRevokeId: null,
+    aiCreatePairOpen: false,
     aiVoiceListening: false,
     aiVoiceSpeaking: false,
     aiVoiceError: null,
@@ -85,6 +120,8 @@
     threadFilter: "all",
     jobFilter: "all",
     pipelineStage: "all",
+    inboxQuery: "",
+    homeCategory: "all",
     resources: null,
     observability: null,
     observabilityTrace: null,
@@ -130,6 +167,95 @@
   var src = SRC.src, rowsOf = SRC.rowsOf, dataOf = SRC.dataOf, pickRows = SRC.pickRows;
   var sourceBanner = SRC.sourceBanner, sourceStates = SRC.sourceStates;
   var VOICE = window.CR.voice || null;
+  var OWNER_AI = window.CR.ownerAi;
+
+  function selectedAiRun() { return state.aiRuns[state.selectedAiThreadId] || null; }
+  function setAiRun(threadId, values) {
+    if (!threadId) return;
+    var previous = state.aiRuns[threadId] || {};
+    /* A poll already in flight cannot undo a confirmed stop. A new turn has
+       a new id and explicitly clears these flags when it is submitted. */
+    if (previous.stopped && previous.task && values.task && previous.task.id === values.task.id && ["queued", "running"].indexOf(values.task.status) >= 0) return;
+    state.aiRuns[threadId] = Object.assign({}, previous, values);
+    syncSelectedAiRun();
+  }
+  function syncSelectedAiRun() {
+    var run = selectedAiRun();
+    state.aiChatPending = Boolean(run && run.pending);
+    state.aiChatTask = run && run.task || null;
+  }
+  function aiRouteSupported() { return aiDeclared(aiToolSchema(state.coreTools, "core.ai.turn.submit"), "route"); }
+  function selectedAiRoute() { return OWNER_AI.route(state.aiRouteSelection, state.aiImplementation, state.aiRouteTarget); }
+  function aiPrim2Supported() {
+    var tool = aiToolSchema(state.coreTools, "core.ai.turn.submit"), route = tool && tool.properties && tool.properties.route;
+    var modes = route && route.properties && route.properties.mode;
+    return Boolean(modes && Array.isArray(modes.enum) && modes.enum.indexOf("prim2") !== -1);
+  }
+  function aiTargetSupported(target) {
+    var tool = aiToolSchema(state.coreTools, "core.ai.turn.submit");
+    var schema = tool && tool.properties && tool.properties.route;
+    var choices = schema && schema.properties && schema.properties.target;
+    return Boolean(choices && Array.isArray(choices.enum) && choices.enum.indexOf(target) !== -1);
+  }
+  function aiRouteScope() {
+    if (!aiBrowserOwner(state) || !authority.principal || authority.principal === "opaque") return "";
+    return "mcc.owner-ai.route." + authority.principal + "." + state.org.id;
+  }
+  function rememberAiRoute() {
+    var scope = aiRouteScope();
+    if (!scope) return;
+    var key = scope + "." + (state.selectedAiThreadId || "draft");
+    var saved = { selection: state.aiRouteSelection, implementation: state.aiImplementation, target: state.aiRouteTarget };
+    state.aiRoutePreferences[key] = saved;
+    try { window.sessionStorage.setItem(key, JSON.stringify(saved)); } catch (e) { /* In-memory choices survive chat switches. */ }
+  }
+  function restoreAiRoute() {
+    var scope = aiRouteScope();
+    if (!scope) return;
+    var key = scope + "." + (state.selectedAiThreadId || "draft");
+    if (state.aiRoutePreferenceKey === key) return;
+    state.aiRoutePreferenceKey = key;
+    var saved = state.aiRoutePreferences[key];
+    try {
+      if (!saved) saved = JSON.parse(window.sessionStorage.getItem(key));
+      if (state.selectedAiThreadId) window.sessionStorage.setItem(scope + ".active", state.selectedAiThreadId);
+    } catch (e) { /* Storage is optional. */ }
+    state.aiRouteSelection = saved && typeof saved.selection === "string" ? saved.selection : "auto";
+    state.aiImplementation = saved && typeof saved.implementation === "string" ? saved.implementation : "qwen3.8b.local";
+    state.aiRouteTarget = saved && typeof saved.target === "string" ? saved.target : "";
+    state.aiAllowBrowser = false;
+  }
+  function aiRouteProblem() {
+    if (!aiRouteSupported()) return state.aiRouteSelection !== "auto" ? "This Core does not support choosing a worker yet." : "";
+    var route = selectedAiRoute();
+    if (route.mode === "prim2") {
+      if (!aiPrim2Supported()) return "PRIM II Fast chat is not available on this Core. Choose a Core job or reconnect.";
+      if (state.aiReviewOf || state.aiAttachments.length) return "Fast chat is text-only. Remove attachments or choose a Core job.";
+      return "";
+    }
+    if (state.aiRouteTarget && !aiTargetSupported(state.aiRouteTarget)) return "This Core cannot enforce the selected compute target.";
+    if (route.mode === "unavailable") return "This target has no verified worker selection. Refresh Devices or choose an available worker.";
+    if (state.aiReviewOf) {
+      if (route.mode !== "node") return "Choose a specific second worker to review this saved result.";
+      var reviewed = aiMessagesFor(state.selectedAiThreadId).find(function (message) { return message.role === "assistant" && message.metadata && message.metadata.agent_job_id === state.aiReviewOf; });
+      if (reviewed && OWNER_AI.receipt(reviewed).node_id === route.node_id) return "Choose a different worker from the one that produced this answer.";
+    }
+    if (state.aiAttachments.length && route.mode === "pair") return "The shared-model route currently accepts text only. Remove the images or choose an individual vision worker.";
+    if (state.aiAttachments.length && ["qwen3.8b.local", "qwen3.14b.local"].indexOf(route.implementation) !== -1) return "The selected model handles text. Choose a ready vision model for these images, or remove the attachments.";
+    if (route.mode === "node") {
+      var d = state.aiDevices.find(function (x) { return OWNER_AI.deviceId(x) === route.node_id; });
+      if (state.aiDeviceError) return "Worker readiness could not be refreshed. Open Devices and refresh before using a pinned worker.";
+      if (!d || !d.eligible) return "The selected device is unavailable. Choose another worker or Auto.";
+      if (OWNER_AI.targetRole(d) !== (route.target || "")) return "The selected worker's target has changed. Choose its current entry before sending.";
+      if (route.target && !OWNER_AI.targetReady(d)) return "The selected target no longer has a verified check-in. Refresh Devices before sending.";
+      if (!(d.models || []).some(function (m) { return m.implementation === route.implementation && m.ready === true && (!route.target || m.target_ready === true); })) return "The selected model is not ready on this device. Open Devices to test or prepare it.";
+    }
+    if (route.mode === "pair") {
+      var pair = state.aiPairs.find(function (x) { return String(x.id || x.pair_id) === route.pair_id; });
+      if (state.aiDeviceError || state.aiPairError || !pair || !(pair.ready === true)) return "Deep Reasoning is unavailable until both Macs pass their shared-model benchmark.";
+    }
+    return "";
+  }
 
   function token() { return window.MCC_SUPA && window.MCC_SUPA.token ? window.MCC_SUPA.token() : Promise.resolve(null); }
   function sbBase() { return window.MCC_SUPA && window.MCC_SUPA.url; }
@@ -397,9 +523,10 @@
     var key = "aiMessages:" + threadId;
     if (state.pending[key]) return Promise.resolve([]);
     state.pending[key] = true;
-    return supa("ops_ai_messages?select=*&thread_id=eq." + encodeURIComponent(threadId) + "&order=created_at.asc&limit=200")
+    return supa("ops_ai_messages?select=*&thread_id=eq." + encodeURIComponent(threadId) + "&order=created_at.desc&limit=200")
       .then(function (rows) {
-        state.aiMessages[threadId] = Array.isArray(rows) ? rows : [];
+        state.aiMessages[threadId] = (Array.isArray(rows) ? rows : []).sort(function (a, b) { return new Date(a.created_at || 0) - new Date(b.created_at || 0); });
+        state.aiMessagesHasMore[threadId] = Array.isArray(rows) && rows.length === 200;
         delete state.pending[key];
         delete state.pending[key + ":error"];
         render();
@@ -415,7 +542,30 @@
       });
   }
 
-  function createAiThread() {
+  function loadEarlierAiMessages(threadId) {
+    var key = "aiEarlier:" + threadId;
+    if (!threadId || !aiBrowserOwner(state) || state.pending[key] || !state.aiMessagesHasMore[threadId]) return;
+    var offset = aiMessagesFor(threadId).length;
+    state.pending[key] = true; render();
+    return supa("ops_ai_messages?select=*&thread_id=eq." + encodeURIComponent(threadId) + "&order=created_at.desc&limit=200&offset=" + offset).then(function (rows) {
+      rows = Array.isArray(rows) ? rows : [];
+      rows.forEach(aiMergeMessage);
+      state.aiMessages[threadId].sort(function (a, b) { return new Date(a.created_at || 0) - new Date(b.created_at || 0); });
+      state.aiMessagesHasMore[threadId] = rows.length === 200;
+    }).catch(function (error) { if (state.selectedAiThreadId === threadId) state.aiChatError = "Earlier messages could not be read: " + (error.message || "Reconnect and try again."); }).then(function () { delete state.pending[key]; render(); });
+  }
+
+  function loadMoreAiThreads() {
+    if (!aiBrowserOwner(state) || state.pending.aiMoreThreads || !state.aiThreadHasMore) return;
+    state.pending.aiMoreThreads = true; render();
+    return supa("ops_ai_threads?select=*&org_id=eq." + encodeURIComponent(state.org.id) + "&status=eq.active&order=last_message_at.desc&limit=100&offset=" + state.aiThreadOffset).then(function (rows) {
+      rows = Array.isArray(rows) ? rows : [];
+      state.aiThreadOffset += rows.length; state.aiThreadHasMore = rows.length === 100;
+      rows.forEach(function (thread) { if (!aiThreadById(thread.id)) state.aiThreads.push(thread); });
+    }).catch(function (error) { state.aiChatError = "Earlier conversations could not be read: " + (error.message || "Reconnect and try again."); }).then(function () { delete state.pending.aiMoreThreads; render(); });
+  }
+
+  function createAiThread(carryDraftRoute) {
     if (!state.org || !state.org.id) return Promise.reject(new Error("McCluster organization is unavailable"));
     if (state.pending.aiThreadCreate) return Promise.reject(new Error("A new chat is already being created"));
     state.pending.aiThreadCreate = true;
@@ -428,8 +578,10 @@
       if (!thread || !thread.id) throw new Error("Chat thread was not created");
       state.aiThreads.unshift(thread);
       state.selectedAiThreadId = thread.id;
+      if (carryDraftRoute === true) rememberAiRoute();
       state.aiMessages[thread.id] = [];
       state.aiChatDraft = "";
+      syncSelectedAiRun();
       delete state.pending.aiThreadCreate;
       render();
       return thread;
@@ -629,9 +781,20 @@
       return m.role === "user" &&
         meta.execution_kind === "resident_ai_turn" &&
         meta.agent_job_id &&
+        ["failed", "canceled"].indexOf(meta.task_status) < 0 &&
         !assistantJobIds.has(String(meta.agent_job_id));
     });
-    if (!unresolved.length) return Promise.resolve(messages);
+    if (!unresolved.length) {
+      var savedRun = state.aiRuns[thread.id];
+      if (savedRun && savedRun.task && assistantJobIds.has(String(savedRun.task.id))) {
+        setAiRun(thread.id, { pending: false, progress: null, error: null, task: Object.assign({}, savedRun.task, { status: "done" }) });
+        render();
+      } else if (savedRun && savedRun.task) {
+        var terminalUser = messages.find(function (message) { var meta = message.metadata || {}; return message.role === "user" && String(meta.agent_job_id) === String(savedRun.task.id) && ["failed", "canceled"].indexOf(meta.task_status) >= 0; });
+        if (terminalUser) { setAiRun(thread.id, { pending: false, progress: null, stopped: terminalUser.metadata.task_status === "canceled", task: Object.assign({}, savedRun.task, { status: terminalUser.metadata.task_status }) }); render(); }
+      }
+      return Promise.resolve(messages);
+    }
 
     var key = "aiResidentRecover:" + thread.id;
     if (state.pending[key]) return Promise.resolve(messages);
@@ -654,8 +817,11 @@
         if (!turn) throw new Error("Saved McCluster turn disappeared: " + turnId);
         if (payload.user_message) replaceMessage(payload.user_message);
         if (payload.assistant_message) replaceMessage(payload.assistant_message);
-        if (turn.status === "queued" || turn.status === "running") pending = true;
-        if (turn.status === "failed" || turn.status === "canceled") {
+        if (turn.status === "queued" || turn.status === "running") {
+          setAiRun(thread.id, { pending: true, task: turn, progress: payload.progress || null });
+          pending = Boolean(state.aiRuns[thread.id] && state.aiRuns[thread.id].pending);
+        }
+        if (turn.status === "failed") {
           failures.push(turn.last_error || ("Saved McCluster turn " + turn.status));
         }
       }).catch(function (error) {
@@ -664,33 +830,41 @@
     })).then(function () {
       delete state.pending[key];
       state.aiMessages[thread.id].sort(function (a, b) { return new Date(a.created_at || 0) - new Date(b.created_at || 0); });
-      if (failures.length) state.aiChatError = "Saved McCluster turn recovery: " + failures.join(" | ");
-      state.aiChatPending = pending;
-      state.aiChatTask = null;
+      if (failures.length) {
+        setAiRun(thread.id, { error: "Saved McCluster turn recovery: " + failures.join(" | ") });
+        if (String(state.selectedAiThreadId) === String(thread.id)) state.aiChatError = state.aiRuns[thread.id].error;
+      }
+      setAiRun(thread.id, { pending: pending, progress: pending ? (state.aiRuns[thread.id] || {}).progress : null });
       render();
       if (pending && state.surface === "ai" && String(state.selectedAiThreadId) === String(thread.id)) {
-        setTimeout(function () { loadAiMessages(thread.id, true); }, 2500);
+        var snapshot = authoritySnapshot();
+        setTimeout(function () { if (authorityHolds(snapshot)) loadAiMessages(thread.id, true); }, 2500);
       }
       return state.aiMessages[thread.id];
     }, function (error) {
       delete state.pending[key];
-      state.aiChatPending = false;
-      state.aiChatTask = null;
+      setAiRun(thread.id, { pending: false, task: null });
       state.aiChatError = "Saved McCluster turn recovery failed: " + (error.message || String(error));
       render();
       return state.aiMessages[thread.id] || messages;
     });
   }
 
-  function waitForResidentAiTurn(turnId, attempts) {
+  function waitForResidentAiTurn(turnId, attempts, threadId) {
     attempts = attempts || 330;
+    threadId = threadId || state.selectedAiThreadId;
     if (!turnId || !state.org || !state.org.id) return Promise.reject(new Error("Resident AI turn identity unavailable"));
     function poll(left) {
       return callCoreTool("core.ai.turn.get", { org_id: state.org.id, turn_id: turnId }).then(function (payload) {
         var turn = payload && payload.turn;
         if (!turn) throw new Error("Resident McCluster turn disappeared");
-        state.aiChatTask = turn;
+        var currentRun = state.aiRuns[threadId];
+        if (currentRun && currentRun.stopped && currentRun.task && currentRun.task.id === turnId && turn.status !== "done") {
+          var stoppedError = new Error("Stopped"); stoppedError.turn = currentRun.task; throw stoppedError;
+        }
+        if (!currentRun || !currentRun.task || currentRun.task.id === turnId) setAiRun(threadId, { task: turn, pending: turn.status === "queued" || turn.status === "running", progress: payload.progress || null });
         if (payload.user_message) aiMergeMessage(payload.user_message);
+        if (payload.assistant_message) aiMergeMessage(payload.assistant_message);
         render();
         if (turn.status === "done") {
           if (!payload.assistant_message) throw new Error("McCluster turn completed without a persisted assistant message");
@@ -706,7 +880,8 @@
           timeoutError.turn = turn;
           throw timeoutError;
         }
-        return sleep(2000).then(function () { return poll(left - 1); });
+        var route = payload.user_message && payload.user_message.metadata && payload.user_message.metadata.workspace_route;
+        return sleep(route && route.mode === "prim2" ? 700 : payload.progress ? 750 : 2000).then(function () { return poll(left - 1); });
       });
     }
     return poll(attempts);
@@ -747,9 +922,17 @@
 
   function sendAiMessage(value, opts) {
     opts = opts || {};
+    syncSelectedAiRun();
     var content = String(value || "").trim();
     if (!content || state.aiChatPending) return Promise.resolve();
     state.aiChatError = null;
+    if (!aiBrowserOwner(state)) { state.aiChatError = "Sign in as the house owner to use this workspace."; render(); return Promise.resolve(); }
+    var routeProblem = aiRouteProblem();
+    if (routeProblem) { state.aiChatError = routeProblem; render(); return Promise.resolve(); }
+    var requestedRoute = aiRouteSupported() ? selectedAiRoute() : null;
+    var reviewOf = opts.reviewOfTurnId || state.aiReviewOf;
+    if (reviewOf && (!requestedRoute || requestedRoute.mode !== "node")) { state.aiChatError = "Choose a specific second worker for this review."; render(); return Promise.resolve(); }
+    if (reviewOf && !aiDeclared(aiToolSchema(state.coreTools, "core.ai.turn.submit"), "review_of_turn_id")) { state.aiChatError = "This Core does not support review jobs yet."; render(); return Promise.resolve(); }
     /* The Core's word on images and the browser, read before anything is
        created or shown as sent: a turn it would strip is refused here, with
        the attachments kept so they can be removed. */
@@ -760,9 +943,16 @@
       return Promise.resolve();
     }
     var inputMode = opts.inputMode === "voice" ? "voice" : "text";
+    var attachments = state.aiAttachments.slice();
+    var allowBrowser = state.aiAllowBrowser === true && support.turnBrowser;
+    if (requestedRoute && (requestedRoute.target || requestedRoute.mode === "prim2")) allowBrowser = false;
+    if (requestedRoute && requestedRoute.mode === "prim2" && content.length > 2800) {
+      state.aiChatError = "Fast chat accepts up to 2,800 characters. Shorten this message or choose a Core job.";
+      render(); return Promise.resolve();
+    }
     var threadPromise = state.selectedAiThreadId
       ? Promise.resolve(aiThreadById(state.selectedAiThreadId))
-      : createAiThread();
+      : createAiThread(true);
 
     return threadPromise.then(function (thread) {
       if (!thread) throw new Error("Select or create a chat first");
@@ -773,11 +963,10 @@
       var messageId = newAiTurnId();
       var submittedAt = new Date().toISOString();
       var keepPendingAfterRecovery = false;
+      var accepted = false;
       /* The attachments and the switch belong to this turn: taken now, so a
          second send cannot carry them twice. A switch left on while the Core
          stopped declaring the flag sends nothing. */
-      var attachments = state.aiAttachments.slice();
-      var allowBrowser = state.aiAllowBrowser === true && support.turnBrowser;
       var optimistic = {
         id: messageId,
         thread_id: thread.id,
@@ -793,15 +982,18 @@
           agent_job_id: messageId,
           task_status: "submitting",
           images: aiAttachmentImages(attachments),
-          allow_browser: allowBrowser
+          allow_browser: allowBrowser,
+          route: requestedRoute,
+          review_of_turn_id: reviewOf || null
         },
         created_at: submittedAt
       };
 
-      state.aiChatPending = true;
-      state.aiChatTask = null;
+      setAiRun(thread.id, { pending: true, task: { id: messageId, status: "submitting" }, progress: null, error: null, stopRequested: false, stopped: false });
       state.aiChatDraft = "";
+      state.aiDrafts[thread.id] = "";
       state.aiAttachments = [];
+      state.aiReviewOf = null;
       var messages = aiMessagesFor(thread.id);
       messages.push(optimistic);
       state.aiMessages[thread.id] = messages;
@@ -809,18 +1001,22 @@
       thread.last_message_at = submittedAt;
       render();
 
-      return callCoreTool("core.ai.turn.submit", aiTurnSubmission({
+      var submission = aiTurnSubmission({
         org_id: thread.org_id,
         thread_id: thread.id,
         message_id: messageId,
         content: content,
         input_mode: inputMode
-      }, attachments, allowBrowser, support)).then(function (queued) {
+      }, attachments, allowBrowser, support);
+      if (requestedRoute) submission.route = requestedRoute;
+      if (reviewOf) submission.review_of_turn_id = reviewOf;
+      return callCoreTool("core.ai.turn.submit", submission).then(function (queued) {
         if (!queued || !queued.turn_id) throw new Error("McCluster did not return a durable turn id");
+        accepted = true;
         optimistic.metadata.task_status = queued.job_status || "queued";
-        state.aiChatTask = { id: queued.turn_id, status: queued.job_status || "queued", job_type: "resident_ai_turn" };
+        setAiRun(thread.id, { task: { id: queued.turn_id, status: queued.job_status || "queued", job_type: "resident_ai_turn" } });
         render();
-        return waitForResidentAiTurn(queued.turn_id, 330);
+        return waitForResidentAiTurn(queued.turn_id, 880, thread.id);
       }).then(function (payload) {
         var list = state.aiMessages[thread.id] || [];
         if (payload.user_message) {
@@ -841,17 +1037,27 @@
           return new Date(b.last_message_at || b.updated_at || 0) - new Date(a.last_message_at || a.updated_at || 0);
         });
       }).catch(function (error) {
-        state.aiChatError = error.message || String(error);
+        var canceled = error.turn && error.turn.status === "canceled";
+        var stillCurrent = state.aiRuns[thread.id] && state.aiRuns[thread.id].task && state.aiRuns[thread.id].task.id === messageId;
+        if (stillCurrent) setAiRun(thread.id, { error: canceled ? null : error.message || String(error) });
+        if (stillCurrent && String(state.selectedAiThreadId) === String(thread.id)) state.aiChatError = canceled ? null : error.message || String(error);
         return sleep(1000).then(function () {
           return loadAiMessages(thread.id, true).catch(function () { return []; });
         }).then(function (rows) {
-          keepPendingAfterRecovery = state.aiChatPending === true;
+          /* An explicit submit failure must not leave an unsent optimistic
+             message spinning forever. If the save did succeed before a lost
+             response, the canonical row and turn recovery take precedence. */
+          if (!accepted && stillCurrent && !rows.some(function (m) { return String(m.id) === messageId; })) {
+            optimistic.metadata.task_status = "failed";
+            aiMergeMessage(optimistic);
+            setAiRun(thread.id, { pending: false, task: { id: messageId, status: "failed" }, progress: null });
+          }
+          keepPendingAfterRecovery = Boolean(state.aiRuns[thread.id] && state.aiRuns[thread.id].pending);
           return rows;
         });
       }).then(function () {
-        if (!keepPendingAfterRecovery) {
-          state.aiChatPending = false;
-          state.aiChatTask = null;
+        if (!keepPendingAfterRecovery && state.aiRuns[thread.id] && state.aiRuns[thread.id].task && state.aiRuns[thread.id].task.id === messageId) {
+          setAiRun(thread.id, { pending: false, progress: null });
         }
         render();
       });
@@ -1400,101 +1606,456 @@
     if (idx >= 0) list[idx] = message; else list.push(message);
   }
 
+  function loadOwnerDevices(force) {
+    if (!aiBrowserOwner(state) || !coreToolAvailable("core.compute.devices.list") || state.pending.aiDevices || (!force && state.aiDevicesLoaded)) return Promise.resolve();
+    state.pending.aiDevices = true;
+    loadAiInstaller();
+    var snapshot = authoritySnapshot();
+    return Promise.all([
+      callCoreTool("core.compute.devices.list", { org_id: state.org.id }),
+      coreToolAvailable("core.compute.pairs.list") ? callCoreTool("core.compute.pairs.list", { org_id: state.org.id }).catch(function (error) { return { pairs: [], error: error.message || "Pair readiness could not be read." }; }) : Promise.resolve({ pairs: [] })
+    ]).then(function (values) {
+      if (!authorityHolds(snapshot)) return;
+      state.aiDevices = Array.isArray(values[0].devices) ? values[0].devices : [];
+      state.aiEnrollments = Array.isArray(values[0].enrollments) ? values[0].enrollments : [];
+      state.aiEnrollmentAvailable = values[0].enrollment_available === true;
+      state.aiPrimeEnrollmentAvailable = values[0].prime_enrollment_available === true;
+      state.aiPairs = Array.isArray(values[1].pairs) ? values[1].pairs : [];
+      state.aiPairError = values[1].error || null;
+      state.aiDeviceError = null;
+    }).catch(function (error) {
+      if (authorityHolds(snapshot)) {
+        state.aiPrimeEnrollmentAvailable = false;
+        state.aiDeviceError = error.message || "Devices could not be read. Try Refresh devices.";
+      }
+    }).then(function () {
+      if (!authorityHolds(snapshot)) return;
+      state.aiDevicesLoaded = true; delete state.pending.aiDevices; render();
+      if (state.surface === "ai" && state.aiPanel === "devices") {
+        clearTimeout(state.pending.aiDeviceTimer);
+        state.pending.aiDeviceTimer = setTimeout(function () {
+          if (authorityHolds(snapshot) && state.surface === "ai" && state.aiPanel === "devices") loadOwnerDevices(true);
+        }, 5000);
+      }
+    });
+  }
+  function loadAiInstaller() {
+    if (state.aiInstallerLoaded || state.pending.aiInstaller) return;
+    state.pending.aiInstaller = true;
+    var snapshot = authoritySnapshot();
+    /* Public package metadata, never enrollment material. A missing package
+       keeps the reviewed-checkout instructions visible instead of a dead link. */
+    fetch("downloads/mccluster-macos-worker.manifest.json", { cache: "no-store", credentials: "same-origin", referrerPolicy: "no-referrer" }).then(function (response) {
+      if (!response.ok) throw new Error("Mac package unavailable");
+      return response.json();
+    }).then(function (manifest) {
+      if (!authorityHolds(snapshot)) return;
+      if (manifest.schema !== "mccluster-macos-worker-package/1" || manifest.filename !== "mccluster-macos-worker.zip" || manifest.archive_root !== "mccluster-macos-worker" || !/^[a-f0-9]{64}$/.test(manifest.sha256 || "") || manifest.credential_input !== "hidden-terminal-stdin") throw new Error("Mac package manifest unverified");
+      state.aiInstaller = { sha256: manifest.sha256, bytes: manifest.bytes, physical_mac_verified: manifest.physical_mac_verified === true };
+    }).catch(function () { if (authorityHolds(snapshot)) state.aiInstaller = null; }).then(function () {
+      if (!authorityHolds(snapshot)) return;
+      state.aiInstallerLoaded = true; delete state.pending.aiInstaller;
+      if (state.surface === "ai" && state.aiPanel === "devices") render();
+    });
+  }
+  function aiCopyText(value, button) {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) { state.aiDeviceNotice = "Clipboard is unavailable here. Select and copy the displayed text."; render(); return; }
+    navigator.clipboard.writeText(String(value || "")).then(function () {
+      if (button && button.isConnected) button.textContent = "Copied";
+    }).catch(function () { state.aiDeviceNotice = "Clipboard access was refused. Select and copy the displayed text."; render(); });
+  }
+  function aiSetupDownload() {
+    if (!state.aiEnrollment || !state.aiEnrollment.setup) return;
+    /* A fixed allowlist prevents any future credential field from entering the file. */
+    var source = state.aiEnrollment.setup, setup = {};
+    if (source.profile === "prime") return;
+    ["org_id", "compute_url", "enrollment_id", "display_name", "platform", "implementation", "model", "context", "max_leases"].forEach(function (key) { if (source[key] !== undefined) setup[key] = source[key]; });
+    var blob = new Blob([JSON.stringify(setup, null, 2) + "\n"], { type: "application/json" });
+    var url = URL.createObjectURL(blob), anchor = document.createElement("a");
+    anchor.href = url; anchor.download = "mccluster-device-setup.json"; anchor.click();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+  function primeEnrollmentAvailable() {
+    var schema = aiToolSchema(state.coreTools, "core.compute.enrollment.create");
+    var profile = schema && schema.properties && schema.properties.profile;
+    return state.aiEnrollmentAvailable && state.aiPrimeEnrollmentAvailable && profile && Array.isArray(profile.enum) && profile.enum.indexOf("prime") >= 0;
+  }
+  function closeAiSetup() {
+    state.aiSetupRequest = null; state.aiEnrollment = null; state.aiEnrollmentReveal = false; state.aiAddDeviceOpen = false;
+  }
+  function issueAiEnrollment(enrollmentId) {
+    if (state.pending.aiDeviceMutation || !aiBrowserOwner(state)) return;
+    var snapshot = authoritySnapshot();
+    var existing = enrollmentId && state.aiEnrollments.find(function (e) { return String(e.enrollment_id || e.id) === String(enrollmentId); });
+    if (enrollmentId && !existing) return;
+    var prime = existing ? existing.profile === "prime" : state.aiAddDeviceOpen === "prime";
+    if (existing && existing.platform !== (prime ? "win32" : "darwin")) return;
+    if (prime && !primeEnrollmentAvailable()) return;
+    var nameInput = $(prime ? "crAiPrimeName" : "crAiDeviceName");
+    var name = existing ? existing.display_name : nameInput && nameInput.value.trim();
+    if (prime && !existing && (!$("crAiPrimeProfile") || $("crAiPrimeProfile").value !== "prime")) {
+      state.aiDeviceError = "Choose the Windows 4B profile."; render(); return;
+    }
+    if (prime && !/^[a-zA-Z0-9._-]{1,64}$/.test(name || "")) {
+      state.aiDeviceError = "Enter the configured Windows node name (1–64 letters, digits, dots, hyphens or underscores)."; render(); return;
+    }
+    if (!name) { state.aiDeviceError = "Give this Mac a name so you can recognize it in chat."; render(); return; }
+    var args = { org_id: state.org.id, display_name: name, platform: prime ? "win32" : "darwin" };
+    if (prime) args.profile = "prime";
+    if (enrollmentId) args.enrollment_id = enrollmentId;
+    var request = {}; state.aiSetupRequest = request;
+    state.pending.aiDeviceMutation = true; state.aiDeviceError = null; state.aiEnrollment = null; render();
+    return callCoreTool("core.compute.enrollment.create", args).then(function (result) {
+      if (!authorityHolds(snapshot) || state.aiSetupRequest !== request || state.surface !== "ai" || state.aiPanel !== "devices") return;
+      if (!result.credential || !result.enrollment_id || !result.setup || !Number.isFinite(Date.parse(result.expires_at))) throw new Error("Core did not return a complete enrollment. Try again.");
+      if (prime && (result.setup.profile !== "prime" || result.setup.platform !== "win32" || result.setup.implementation !== "qwen3-vl.4b.local" || result.setup.model !== "qwen3-vl:4b" || result.setup.max_leases !== 1)) throw new Error("Core returned a different worker profile. Check the Prime enrollment service.");
+      state.aiEnrollment = result; state.aiEnrollmentReveal = false; state.aiAddDeviceOpen = prime ? "prime" : true;
+      var id = result.enrollment_id;
+      setTimeout(function () {
+        if (authorityHolds(snapshot) && state.aiEnrollment && state.aiEnrollment.enrollment_id === id && Date.parse(state.aiEnrollment.expires_at) <= Date.now()) {
+          state.aiEnrollment.credential = null; state.aiEnrollmentReveal = false; render();
+        }
+      }, Math.max(0, Date.parse(result.expires_at) - Date.now()) + 50);
+      return loadOwnerDevices(true);
+    }).catch(function (error) { if (authorityHolds(snapshot) && state.aiSetupRequest === request) state.aiDeviceError = error.message || "Enrollment could not be created."; }).then(function () { if (authorityHolds(snapshot)) { delete state.pending.aiDeviceMutation; render(); } });
+  }
+  function mutateAiDevice(nodeId, action) {
+    if (state.pending.aiDeviceMutation || !aiBrowserOwner(state)) return;
+    var args = { org_id: state.org.id, node_id: nodeId, action: action };
+    if (action === "rename") { args.display_name = $("crAiRename") && $("crAiRename").value.trim(); if (!args.display_name) return; }
+    state.pending.aiDeviceMutation = true; state.aiDeviceError = null; render();
+    callCoreTool("core.compute.device.update", args).then(function (result) {
+      state.aiRenameId = null; state.aiRevokeId = null;
+      state.aiDeviceNotice = action === "revoke" ? "Device revoked. New leases are blocked. " + (result.in_flight_policy || "Active work follows the existing lease rules.") : (action === "rename" ? "Device renamed." : action === "pause" ? "Device paused. It will not take new work." : "Device resumed. Waiting for a healthy heartbeat.");
+      return loadOwnerDevices(true);
+    }).catch(function (error) { state.aiDeviceError = error.message || "Device action failed."; }).then(function () { delete state.pending.aiDeviceMutation; render(); });
+  }
+  function testAiDevice(nodeId) {
+    if (state.pending.aiDeviceMutation) return;
+    state.pending.aiDeviceMutation = true; state.aiDeviceError = null; render();
+    callCoreTool("core.compute.device.test", { org_id: state.org.id, node_id: nodeId }).then(function (result) {
+      state.aiDeviceNotice = "Test queued on this device. Its status will update when the real job finishes.";
+      return loadOwnerDevices(true);
+    }).catch(function (error) { state.aiDeviceError = error.message || "The device test could not start."; }).then(function () { delete state.pending.aiDeviceMutation; render(); });
+  }
+  function createAiPair() {
+    if (state.pending.aiDeviceMutation) return;
+    var first = $("crAiPairFirst") && $("crAiPairFirst").value, second = $("crAiPairSecond") && $("crAiPairSecond").value;
+    var name = $("crAiPairName") && $("crAiPairName").value.trim();
+    if (!first || !second || first === second || !name) { state.aiDeviceError = "Name the pair and choose two different enrolled Macs."; render(); return; }
+    state.pending.aiDeviceMutation = true; state.aiDeviceError = null; render();
+    callCoreTool("core.compute.pair.create", { org_id: state.org.id, name: name, node_ids: [first, second] }).then(function () {
+      state.aiCreatePairOpen = false;
+      state.aiDeviceNotice = "Pair created. Deep Reasoning stays unavailable until a supported local runtime passes the shared-model benchmark.";
+      return loadOwnerDevices(true);
+    }).catch(function (error) { state.aiDeviceError = error.message || "The pair could not be created."; }).then(function () { delete state.pending.aiDeviceMutation; render(); });
+  }
+  function benchmarkAiPair(pairId) {
+    if (state.pending.aiDeviceMutation) return;
+    state.pending.aiDeviceMutation = true; state.aiDeviceError = null; render();
+    callCoreTool("core.compute.pair.benchmark", { org_id: state.org.id, pair_id: pairId }).then(function (result) {
+      state.aiDeviceNotice = result.queued ? "Shared-model benchmark queued. Both Macs must be available on the local network." : "No benchmark was queued. Check the pair's readiness details.";
+      return loadOwnerDevices(true);
+    }).catch(function (error) { state.aiDeviceError = error.message || "A supported distributed runtime is not ready on these Macs."; }).then(function () { delete state.pending.aiDeviceMutation; render(); });
+  }
+  function renderAiCredential(enrollment) {
+    var ae = OWNER_AI.esc;
+    return enrollment.credential ? '<div class="cr-ai-credential"><input id="crAiCredential" type="' + (state.aiEnrollmentReveal ? "text" : "password") + '" value="' + ae(enrollment.credential) + '" readonly autocomplete="off" spellcheck="false" aria-label="Single-use enrollment credential"><button class="cr-btn" type="button" data-action="ai-reveal-credential">' + (state.aiEnrollmentReveal ? "Hide" : "Reveal") + '</button><button class="cr-btn" type="button" data-action="ai-copy-credential">Copy credential</button></div>' : '<p class="cr-ai-capability">Credential expired or cleared. Choose Finish setup to issue a new one.</p>';
+  }
+  function renderPrimeSetup(enrollment, busy) {
+    var ae = OWNER_AI.esc;
+    var command = ".\\core\\windows\\mccluster-node.ps1 -Enroll";
+    var prompt = "Enrolment token (shown once by the owner's Core)";
+    var controls = enrollment ? '<p>Single use · expires ' + ae(formatDate(enrollment.expires_at)) + '.</p>' + renderAiCredential(enrollment) :
+      '<label>Worker profile<select id="crAiPrimeProfile" class="cr-select" data-ai-preserve><option value="">Choose a profile</option><option value="prime">Windows 4B · Qwen3-VL 4B</option></select></label>' +
+      '<label>Configured Windows node name<input id="crAiPrimeName" class="cr-input" data-ai-preserve placeholder="Configured node name" maxlength="64" autocomplete="off" spellcheck="false"></label><p>Enter <code>node_name</code> from <code>node.config.json</code> in your worker’s state directory. The default is <code>%ProgramData%\\mccluster-node</code>.</p>' +
+      '<button class="cr-btn cr-btn--primary" type="button" data-action="ai-prime-enroll"' + (busy || !primeEnrollmentAvailable() ? ' disabled' : '') + '>Create pairing credential</button>';
+    return '<section class="cr-ai-setup" aria-label="Pair Prime"><div class="cr-ai-sectionhead"><h3>' + (enrollment ? 'Pair ' + ae(enrollment.display_name) : 'Pair Prime') + '</h3><button class="cr-ai-textbtn" type="button" data-action="ai-forget-enrollment">Close setup</button></div>' + controls +
+      '<ol class="cr-ai-setup__steps"><li><b>On the configured Prime PC</b><p>From the reviewed checkout, run this in PowerShell. If the worker uses a custom state directory, append <code>-StateRoot</code> and its quoted path.</p><pre class="cr-ai-setup__command"><code id="crAiSetupCommand">' + ae(command) + '</code></pre><button class="cr-btn" type="button" data-action="ai-copy-setup-command">Copy setup command</button></li>' +
+      '<li><b>Paste the credential at this masked prompt</b><pre class="cr-ai-setup__command"><code>' + ae(prompt) + '</code></pre><p>Press Enter. If Core recognizes the existing signing identity, the worker reconnects under its current binding and leaves the new credential unused. Prime becomes selectable after Core verifies the signed heartbeat, GPU and model.</p></li></ol></section>';
+  }
+  function renderAiDevices() {
+    var ae = OWNER_AI.esc, busy = state.pending.aiDeviceMutation ? " disabled" : "";
+    var available = coreToolAvailable("core.compute.devices.list");
+    if (!available) return '<section class="cr-ai-devices"><h2>Devices</h2><p class="cr-ai-capability">Device management is unavailable on the running Core. The owner device tools must be deployed before setup can begin.</p></section>';
+    var enrollment = state.aiEnrollment;
+    if (enrollment && Date.parse(enrollment.expires_at) <= Date.now()) enrollment.credential = null;
+    var add = "";
+    if (state.aiAddDeviceOpen === "prime") add = renderPrimeSetup(enrollment, busy);
+    else if (state.aiAddDeviceOpen) {
+      if (!enrollment) add = '<section class="cr-ai-setup"><h3>Add a Mac</h3><p>Use this Mac, or start here and finish on another Mac. The worker runs only after you explicitly install it. Wi-Fi is enough.</p><label>Device name<input id="crAiDeviceName" class="cr-input" data-ai-preserve autocomplete="off" maxlength="80" placeholder="Studio iMac"></label><button class="cr-btn cr-btn--primary" type="button" data-action="ai-enroll"' + busy + '>Create setup</button><p class="cr-muted">Starting on your laptop? Create setup now, then sign in to this workspace on the target Mac and choose Finish setup below.</p></section>';
+      else {
+        var command = 'node ' + (state.aiInstaller ? 'mccluster-macos-worker/' : '') + 'core/macos/mccluster-node.mjs install --setup-file ./mccluster-device-setup.json';
+        var packageStep = state.aiInstaller ? '<p>Download and unzip the reviewed worker package on this Mac. Install Node 20 or newer and Ollama, then run <code>ollama pull qwen3:8b</code>. Keep Ollama local.</p><a class="cr-btn" href="downloads/mccluster-macos-worker.zip" download>Download Mac worker</a><details class="cr-ai-receipt"><summary>Package checksum</summary><span>SHA-256 ' + ae(state.aiInstaller.sha256) + '</span></details>' + (state.aiInstaller.physical_mac_verified ? '' : '<p class="cr-muted">Installer tests pass in the test environment. Installation on a physical Mac still needs verification.</p>') : '<p>The downloadable package is unavailable on this deployment. Use the reviewed McCluster worker checkout. Install Node 20 or newer and Ollama, then run <code>ollama pull qwen3:8b</code>. Keep Ollama local.</p>';
+        add = '<section class="cr-ai-setup" aria-label="Mac setup"><div class="cr-ai-sectionhead"><h3>Set up ' + ae(enrollment.display_name) + '</h3><button class="cr-ai-textbtn" type="button" data-action="ai-forget-enrollment">Close setup</button></div><ol class="cr-ai-setup__steps"><li><b>On the target Mac</b>' + packageStep + '</li><li><b>Save the setup file beside the worker folder</b><p>This file contains the coordinator address and device settings. It contains no credential.</p><button class="cr-btn" type="button" data-action="ai-download-setup">Download setup file</button></li><li><b>Install the worker</b><pre class="cr-ai-setup__command"><code id="crAiSetupCommand">' + ae(command) + '</code></pre><button class="cr-btn" type="button" data-action="ai-copy-setup-command">Copy setup command</button></li><li><b>Paste the credential only at the installer’s private prompt</b><p>Single use · expires ' + ae(formatDate(enrollment.expires_at)) + '. It must never go into a command or address bar.</p>' +
+          renderAiCredential(enrollment) +
+          '</li></ol><p class="cr-muted">One active job · Qwen3 8B · 4K test context. The installer creates and protects this Mac’s own signing key. Open this workspace on the Mac to finish there; no credential is carried in the link.</p></section>';
+      }
+    }
+    var cards = state.aiDevices.map(function (device) {
+      var id = OWNER_AI.deviceId(device), s = OWNER_AI.deviceState(device), canUse = s !== "revoked" && s !== "offline";
+      var memory = Number(device.memory_bytes) > 0 ? Math.round(Number(device.memory_bytes) / 1073741824) + " GB" : "Memory not reported";
+      var details = [device.platform || "Platform not reported", device.arch, memory, (Number(device.active_jobs) || 0) + " active job" + (Number(device.active_jobs) === 1 ? "" : "s")].filter(Boolean).join(" · ");
+      var rename = state.aiRenameId === id ? '<div class="cr-ai-inlineform"><label>Device name<input id="crAiRename" class="cr-input" data-ai-preserve maxlength="80" value="' + ae(OWNER_AI.deviceName(device)) + '"></label><button class="cr-btn" type="button" data-action="ai-device-save-name" data-id="' + ae(id) + '"' + busy + '>Save name</button></div>' : "";
+      var revoke = state.aiRevokeId === id ? '<div class="cr-ai-revoke"><p>Revoke ' + ae(OWNER_AI.deviceName(device)) + '? New leases stop immediately. Active work follows the existing lease rules. Returning this device requires a fresh enrollment.</p><button class="cr-btn cr-btn--danger" type="button" data-action="ai-device-confirm-revoke" data-id="' + ae(id) + '"' + busy + '>Revoke device</button> <button class="cr-btn" type="button" data-action="ai-device-cancel-revoke">Keep device</button></div>' : "";
+      var models = (device.models || []).map(function (m) { return ae(m.model || m.implementation) + (m.ready ? " · ready" : " · not ready"); }).join(", ");
+      var cleanup = device.cleanup_required ? '<details class="cr-ai-receipt"><summary>Local model cleanup is required</summary><p>On this Mac, use its paired-runtime checkout and existing private configuration. The repair verifies an idle runtime and sends a signed receipt; then click Resume here.</p>' + (OWNER_AI.cleanupCommand(device) ? '<pre class="cr-ai-setup__command"><code>' + ae(OWNER_AI.cleanupCommand(device)) + '</code></pre><button class="cr-btn" type="button" data-action="ai-copy-cleanup" data-id="' + ae(id) + '">Copy local repair command</button>' : '<p>The coordinator has not supplied a cleanup reservation. Refresh devices before repairing.</p>') + '</details>' : '';
+      return '<article class="cr-ai-device" data-ai-device="' + ae(id) + '"><div class="cr-ai-sectionhead"><h3>' + ae(OWNER_AI.deviceName(device)) + '</h3><span class="cr-ai-state cr-ai-state--' + ae(s) + '">' + ae(OWNER_AI.stateLabel(device)) + '</span></div><p class="cr-ai-device__spec">' + ae(details) + '</p><p>' + ae(OWNER_AI.recovery(device)) + '</p><p class="cr-ai-device__models">' + (models || "No model reported yet") + '</p><small>Last seen ' + ae(ago(device.last_seen_at)) + '</small>' +
+        (device.test && device.test.status && device.test.status !== "done" ? '<p class="cr-ai-device__test">Device test: ' + ae(device.test.status) + '</p>' : "") + cleanup + rename + revoke +
+        '<div class="cr-ai-device__actions"><button class="cr-btn" type="button" data-action="ai-device-rename" data-id="' + ae(id) + '"' + busy + '>Rename</button>' +
+        (s !== "revoked" ? '<button class="cr-btn" type="button" data-action="ai-device-' + (s === "paused" ? "resume" : "pause") + '" data-id="' + ae(id) + '"' + (busy || s === 'paused' && device.resume_available === false ? ' disabled' : '') + '>' + (s === "paused" ? "Resume" : "Pause") + '</button><button class="cr-btn" type="button" data-action="ai-device-test" data-id="' + ae(id) + '"' + (busy || !canUse || s === "paused" ? " disabled" : "") + '>Test device</button><button class="cr-ai-textbtn" type="button" data-action="ai-device-revoke" data-id="' + ae(id) + '"' + busy + '>Revoke</button>' : "") + '</div></article>';
+    }).join("");
+    var pending = state.aiEnrollments.map(function (item) {
+      var isPrime = item.profile === "prime";
+      var canFinish = isPrime ? item.platform === "win32" && primeEnrollmentAvailable() : item.platform === "darwin";
+      return '<article class="cr-ai-device cr-ai-device--pending"><div class="cr-ai-sectionhead"><h3>' + ae(item.display_name || (isPrime ? "Prime" : "New Mac")) + '</h3><span class="cr-ai-state">Pending</span></div><p>' + ae(item.recovery || (isPrime ? "Finish pairing on the configured Prime PC." : "Sign in on the target Mac to finish installing its worker.")) + '</p><small>' + (item.expired ? "Previous credential expired" : "Credential expires " + ae(formatDate(item.expires_at))) + '</small><button class="cr-btn" type="button" data-action="ai-finish-enrollment" data-id="' + ae(item.enrollment_id || item.id) + '"' + (busy || !canFinish ? ' disabled' : '') + '>Finish setup</button></article>';
+    }).join("");
+    var macs = state.aiDevices.filter(function (d) { return d.platform === "darwin" && d.state !== "revoked"; });
+    var macOptions = '<option value="">Choose a Mac</option>' + macs.map(function (d) { return '<option value="' + ae(OWNER_AI.deviceId(d)) + '">' + ae(OWNER_AI.deviceName(d)) + '</option>'; }).join("");
+    var pairForm = state.aiCreatePairOpen ? '<div class="cr-ai-setup"><h3>Create a pair</h3><label>Pair name<input id="crAiPairName" class="cr-input" data-ai-preserve maxlength="80" placeholder="Studio pair"></label><div class="cr-ai-formrow"><label>First Mac<select id="crAiPairFirst" class="cr-select" data-ai-preserve>' + macOptions + '</select></label><label>Second Mac<select id="crAiPairSecond" class="cr-select" data-ai-preserve>' + macOptions + '</select></label></div><p>Creating a pair does not combine memory by itself. A supported distributed runtime must see both Macs locally and pass a shared-model test.</p><button class="cr-btn cr-btn--primary" type="button" data-action="ai-pair-save"' + busy + '>Create pair</button></div>' : "";
+    var pairCards = state.aiPairs.map(function (pair) {
+      var ready = pair.ready === true, benchmark = pair.benchmark || {};
+      var pairLabel = ready ? "Ready" : ({ testing: "Testing", reserved: "Reserved", draining: "Waiting for current jobs", running: "Running", cleanup: "Freeing model memory" })[pair.state] || "Unavailable";
+      var peaks = (benchmark.devices || []).map(function (measured) { var named = state.aiDevices.find(function (device) { return OWNER_AI.deviceId(device) === measured.node_id; }); return '<li>' + ae(named ? OWNER_AI.deviceName(named) : measured.node_id) + ': peak ' + ae(measured.peak_memory_bytes != null ? (Number(measured.peak_memory_bytes) / 1073741824).toFixed(2) + ' GB' : 'not reported') + '</li>'; }).join('');
+      return '<article class="cr-ai-device"><div class="cr-ai-sectionhead"><h3>' + ae(pair.name || "Mac pair") + '</h3><span class="cr-ai-state' + (ready ? ' cr-ai-state--test_passed' : '') + '">' + ae(pairLabel) + '</span></div><p>' + ae(pair.unavailable_reason || pair.reason || pair.recovery || (ready ? "Shared-model benchmark passed. Both workers are reserved together for Deep Reasoning." : "Exact hardware and model setup is unverified. Install a supported runtime on both Macs, then run the benchmark.")) + '</p><p class="cr-ai-device__spec">' + ae(benchmark.model_id || pair.model_id || "Qwen3.5 27B · MLX 4-bit candidate") + '</p>' +
+        (benchmark.model_revision ? '<p class="cr-ai-device__spec">Model revision: ' + ae(benchmark.model_revision) + '</p>' : '') +
+        (benchmark.time_to_first_token_ms != null ? '<p>First token ' + ae(benchmark.time_to_first_token_ms) + ' ms · ' + ae(benchmark.output_tokens_per_second || "not reported") + ' tok/s</p>' + (peaks ? '<ul class="cr-ai-device__metrics">' + peaks + '</ul>' : '<p class="cr-muted">Per-device peak memory not reported.</p>') + (benchmark.runtime ? '<p class="cr-ai-device__spec">' + ae([benchmark.runtime.name, benchmark.runtime.version, benchmark.runtime.commit].filter(Boolean).join(' · ')) + '</p>' : '') : '<p class="cr-muted">No real-device performance measurements yet.</p>') +
+        '<button class="cr-btn" type="button" data-action="ai-pair-benchmark" data-id="' + ae(pair.id || pair.pair_id) + '"' + (busy || !coreToolAvailable("core.compute.pair.benchmark") ? " disabled" : "") + '>Run shared-model benchmark</button></article>';
+    }).join("");
+    return '<section class="cr-ai-devices"><div class="cr-ai-sectionhead"><div><h2>Your workers</h2><p>McCluster Core on OVH coordinates the queue. Each device connects outward; Ollama stays local.</p></div><button class="cr-btn cr-btn--primary" type="button" data-action="ai-add-device"' + (busy || !state.aiEnrollmentAvailable ? " disabled" : "") + '>Add this device</button><button class="cr-btn" type="button" data-action="ai-pair-prime"' + (busy || !primeEnrollmentAvailable() ? ' disabled' : '') + '>Pair Prime</button><button class="cr-btn" type="button" data-action="ai-refresh-devices"' + (state.pending.aiDevices ? " disabled" : "") + '>Refresh devices</button></div>' +
+      (state.aiDeviceError ? '<p class="cr-fail" role="alert">' + ae(state.aiDeviceError) + '</p>' : '') + (state.aiDeviceNotice ? '<p class="cr-ai-notice" role="status">' + ae(state.aiDeviceNotice) + '</p>' : '') +
+      (!state.aiEnrollmentAvailable ? '<p class="cr-ai-capability">Enrollment is unavailable on this Core. Its enrollment service must be configured before a worker can be added.</p>' : '') +
+      (state.aiDevicesLoaded && state.aiEnrollmentAvailable && !primeEnrollmentAvailable() ? '<p class="cr-ai-capability">Prime pairing is unavailable on this Core.</p>' : '') + add +
+      '<div class="cr-ai-devicegrid">' + cards + pending + (!cards && !pending ? '<div class="cr-ai-blank"><h3>' + (state.pending.aiDevices ? "Reading devices…" : "Add your first worker") + '</h3><p>A browser session is your remote control. Install the worker explicitly on each Mac that should do the work.</p></div>' : '') + '</div>' +
+      '<section class="cr-ai-pairs"><div class="cr-ai-sectionhead"><div><h2>Deep Reasoning pairs</h2><p>Two enrolled Macs, one verified shared-model runtime. Model traffic stays on their local network.</p></div><button class="cr-btn" type="button" data-action="ai-pair-create"' + (busy || macs.length < 2 || !coreToolAvailable("core.compute.pair.create") ? " disabled" : "") + '>Create pair</button></div>' + (state.aiPairError ? '<p class="cr-ai-capability">Pair readiness unavailable: ' + ae(state.aiPairError) + '</p>' : '') + pairForm +
+      '<div class="cr-ai-devicegrid">' + (pairCards || '<div class="cr-ai-blank"><h3>Not verified on your Macs yet</h3><p>Start with two independent Qwen3 8B workers. A pair becomes ready only after local discovery, memory checks and a shared-model benchmark pass. A 27B model is a candidate, not a fit guarantee.</p></div>') + '</div></section></section>';
+  }
+
+  function renderAiRuns() {
+    var ae = OWNER_AI.esc, rows = [];
+    Object.keys(state.aiMessages).forEach(function (threadId) {
+      var messages = state.aiMessages[threadId] || [], thread = aiThreadById(threadId);
+      messages.filter(function (m) { return m.role === "user" && m.metadata && m.metadata.agent_job_id; }).forEach(function (m) {
+        var id = m.metadata.agent_job_id;
+        var reply = messages.find(function (a) { return a.role === "assistant" && a.metadata && a.metadata.agent_job_id === id; });
+        var run = state.aiRuns[threadId], task = run && run.task && run.task.id === id ? run.task : null;
+        var status = task && task.status || m.metadata.task_status || (reply ? "done" : "unknown");
+        rows.push({ threadId: threadId, title: thread && thread.title || "Conversation", when: m.created_at, status: status, prompt: m.content, receipt: reply ? OWNER_AI.receipt(reply) : null });
+      });
+    });
+    rows.sort(function (a, b) { return new Date(b.when || 0) - new Date(a.when || 0); });
+    return '<section class="cr-ai-runs"><h2>Run history</h2><p>Saved runs from the conversations you have opened. Open an older conversation to load its runs.</p>' + (rows.length ? rows.map(function (run) {
+      return '<article class="cr-ai-run"><div class="cr-ai-sectionhead"><button type="button" class="cr-ai-textbtn" data-action="ai-select-thread" data-id="' + ae(run.threadId) + '">' + ae(run.title) + '</button><span class="cr-ai-state">' + ae(run.status === "canceled" ? "Stopped" : titleCase(run.status)) + '</span></div><p>' + ae(String(run.prompt || "").slice(0, 180)) + '</p><small>' + ae(ago(run.when)) + (run.receipt ? ' · ' + ae(run.receipt.label) : ' · Device not yet reported') + '</small>' + (run.receipt && run.receipt.fallback ? '<p class="cr-ai-fallback">Fallback: ' + ae(run.receipt.fallback) + '</p>' : '') + '</article>';
+    }).join("") : '<div class="cr-ai-blank"><h3>Your work will appear here</h3><p>Each accepted message is saved with its durable run. Returning to a conversation reconnects to its progress.</p></div>') + '</section>';
+  }
+
+  /* One Core job, drawn the same way while it runs and after it is saved. `facts` is
+     [label, value, isId]; empty values are left out rather than shown as blanks. */
+  function aiJobCardHtml(status, facts, inner, showSteps) {
+    var ae = OWNER_AI.esc, key = String(status || "queued").toLowerCase();
+    var word = key === "canceled" ? "Stopped" : key === "leased" ? "Worker reserved" : key === "submitting" ? "Saving" : titleCase(key);
+    var order = ["submitting", "queued", "leased", "running"], at = order.indexOf(key);
+    var steps = showSteps && at >= 0 ? '<ol class="cr-ai-job__steps" aria-label="Job progress">' + [["Saved", 0], ["Queued", 1], ["Worker", 2], ["Running", 3]].map(function (step) {
+      return '<li class="' + (step[1] < at ? 'is-done' : step[1] === at ? 'is-now' : '') + '"' + (step[1] === at ? ' aria-current="step"' : '') + '>' + step[0] + '</li>';
+    }).join("") + '</ol>' : '';
+    var rows = facts.filter(function (fact) { return fact[1]; }).map(function (fact) {
+      return '<div><dt>' + ae(fact[0]) + '</dt><dd>' + (fact[2] ? '<code>' + ae(fact[1]) + '</code>' : ae(fact[1])) + '</dd></div>';
+    }).join("");
+    return '<section class="cr-ai-job" data-status="' + ae(key) + '" aria-label="Core job"><div class="cr-ai-job__head"><span class="cr-ai-job__title">Core job</span><span class="cr-ai-job__status">' + ae(word) + '</span></div>' + steps + (rows ? '<dl class="cr-ai-job__facts">' + rows + '</dl>' : '') + (inner || '') + '</section>';
+  }
+
+  /* History search. Typing filters what is already loaded at once; the saved messages are then
+     searched on the server (owner-scoped by RLS) so a conversation that was never opened in this
+     session is still found. Results are applied in place, so the field keeps its focus. */
+  var aiHistorySearchTimer = 0, aiHistorySearchSeq = 0;
+  function aiHistorySnippet(content, query) {
+    var text = String(content || "").replace(/\s+/g, " "), at = text.toLowerCase().indexOf(query);
+    if (at < 0) return text.slice(0, 90);
+    var from = Math.max(0, at - 30);
+    return (from ? "…" : "") + text.slice(from, at + query.length + 50) + (at + query.length + 50 < text.length ? "…" : "");
+  }
+  function applyAiHistoryFilter() {
+    var query = String(state.aiHistorySearch || "").trim().toLowerCase(), shown = 0, total = 0;
+    document.querySelectorAll("[data-ai-history-search]").forEach(function (item) {
+      var id = item.getAttribute("data-id"), hit = query && state.aiHistoryHits[id];
+      var local = !query || item.getAttribute("data-ai-history-search").indexOf(query) >= 0;
+      item.hidden = !(local || hit); total += 1; if (!item.hidden) shown += 1;
+      var line = item.querySelector(".cr-ai-thread__hit");
+      if (line) { line.hidden = !hit; line.textContent = hit ? hit : ""; }
+    });
+    var none = $("crAiHistoryNone");
+    if (none) {
+      none.hidden = !query || shown > 0 || !total;
+      none.textContent = state.pending.aiHistorySearch ? "Searching saved messages…" : state.aiHistorySearchError ? "Saved messages could not be searched. Loaded conversations were checked." : "No conversation matches “" + state.aiHistorySearch.trim() + "”.";
+    }
+  }
+  function searchAiHistory() {
+    var query = String(state.aiHistorySearch || "").trim().toLowerCase(), seq = ++aiHistorySearchSeq;
+    state.aiHistoryHits = {}; state.aiHistorySearchError = false; delete state.pending.aiHistorySearch;
+    clearTimeout(aiHistorySearchTimer);
+    applyAiHistoryFilter();
+    if (query.length < 2 || !aiBrowserOwner(state)) return;
+    state.pending.aiHistorySearch = true; applyAiHistoryFilter();
+    aiHistorySearchTimer = setTimeout(function () {
+      var term = query.replace(/[*%_\\(),]/g, " ").replace(/\s+/g, " ").trim();
+      if (!term) { delete state.pending.aiHistorySearch; applyAiHistoryFilter(); return; }
+      supa("ops_ai_messages?select=thread_id,content,created_at&content=ilike." + encodeURIComponent("*" + term + "*") + "&order=created_at.desc&limit=60").then(function (rows) {
+        if (seq !== aiHistorySearchSeq) return;
+        var missing = [];
+        (Array.isArray(rows) ? rows : []).forEach(function (row) {
+          if (!row || !row.thread_id || state.aiHistoryHits[row.thread_id]) return;
+          state.aiHistoryHits[row.thread_id] = aiHistorySnippet(row.content, term);
+          if (!aiThreadById(row.thread_id)) missing.push(row.thread_id);
+        });
+        if (!missing.length) return;
+        return supa("ops_ai_threads?select=*&id=in.(" + missing.map(encodeURIComponent).join(",") + ")&status=eq.active").then(function (threads) {
+          if (seq !== aiHistorySearchSeq) return;
+          (Array.isArray(threads) ? threads : []).forEach(function (thread) { if (!aiThreadById(thread.id)) state.aiThreads.push(thread); });
+          delete state.pending.aiHistorySearch;
+          render();
+          var field = $("crAiHistorySearch");
+          if (field) { field.focus(); try { field.setSelectionRange(field.value.length, field.value.length); } catch (e) {} }
+        });
+      }).catch(function () { if (seq === aiHistorySearchSeq) state.aiHistorySearchError = true; }).then(function () {
+        if (seq !== aiHistorySearchSeq) return;
+        delete state.pending.aiHistorySearch; applyAiHistoryFilter();
+      });
+    }, 320);
+  }
+
   function renderAi() {
+    if (!OWNER_AI) return empty("AI workspace unavailable", "Reload the page to load the workspace controls.");
+    if (!aiBrowserOwner(state)) return '<section class="cr-ai-owner-gate"><h2>Owner AI workspace</h2><p>Sign in as the McCluster house owner to chat with your models and manage your devices.</p><p>The server verifies this access on every request.</p></section>';
+    var ae = OWNER_AI.esc;
     if (!state.selectedAiThreadId && state.aiThreads.length) state.selectedAiThreadId = state.aiThreads[0].id;
-    var selected = aiThreadById(state.selectedAiThreadId);
-    var messages = selected ? aiMessagesFor(selected.id) : [];
+    restoreAiRoute();
+    syncSelectedAiRun();
+    var selected = aiThreadById(state.selectedAiThreadId), messages = selected ? aiMessagesFor(selected.id) : [];
     var messageError = selected && state.pending["aiMessages:" + selected.id + ":error"];
-    var ready = coreToolAvailable("ai.chat");
-    var voiceCaps = aiVoiceCapabilities();
-
-    var threads = state.aiThreads.length
-      ? state.aiThreads.map(function (thread) {
-          return '<button class="cr-ai-thread' + (selected && String(selected.id) === String(thread.id) ? " is-on" : "") +
-            '" type="button" data-action="ai-select-thread" data-id="' + esc(thread.id) + '">' +
-            '<b>' + esc(thread.title || "New chat") + '</b><small>' + esc(ago(thread.last_message_at || thread.updated_at || thread.created_at)) + '</small></button>';
-        }).join("")
-      : '<p class="cr-muted" style="padding:4px 6px">No chats yet.</p>';
-
-    var body;
-    if (selected && state.pending["aiMessages:" + selected.id] && !messages.length) {
-      body = '<div class="cr-ai-chat__empty"><strong>Loading this conversation…</strong><span>Reading durable messages from McCluster.</span></div>';
-    } else if (!messages.length) {
-      body = '<div class="cr-ai-chat__empty"><strong>Talk to your own AI.</strong><span>This conversation runs through McCluster Core to your self-hosted model and is stored in your own Supabase.</span></div>';
-    } else {
-      body = messages.map(function (message) {
-        var mine = message.role === "user";
-        var label = mine ? "You" : (message.role === "assistant" ? "McCluster AI" : titleCase(message.role));
-        var detail = !mine && (message.model || message.implementation)
-          ? " · " + [message.model, message.implementation].filter(Boolean).join(" · ")
-          : "";
-        var speakControl = !mine && voiceCaps.synthesis
-          ? '<button class="cr-ai-voice-replay" type="button" data-action="ai-speak-message" data-id="' + esc(message.id) + '" aria-label="Speak this McCluster AI reply">Speak</button>'
-          : "";
-        return '<div class="cr-ai-message cr-ai-message--' + (mine ? "user" : "assistant") + '">' +
-          '<div class="cr-ai-message__meta"><span>' + esc(label) + '</span><span>' + esc(ago(message.created_at)) + detail + '</span>' + (mine ? "" : aiNodeBadgeHtml(message)) + speakControl + '</div>' +
-          (mine ? aiUserImagesHtml(message) : "") +
-          '<div class="cr-ai-message__body">' + esc(message.content || "") + '</div>' + (mine ? "" : aiErrorHtml(message)) + (mine ? "" : aiResearchHtml(message)) + (mine ? "" : aiBrowserHtml(message)) + '</div>';
-      }).join("");
-    }
-    if (state.aiChatPending) {
-      var taskStatus = state.aiChatTask && state.aiChatTask.status || "queued";
-      var pendingCopy = taskStatus === "running"
-        ? "Thinking on your compute…"
-        : taskStatus === "leased"
-          ? "Local compute reserved. Starting inference…"
-          : "Queued for local compute. Your message is saved and has not been lost.";
-      var lastUser = messages.filter(function (m) { return m.role === "user"; }).pop();
-      body += '<div class="cr-ai-message cr-ai-message--assistant cr-ai-message--pending"><div class="cr-ai-message__meta"><span>McCluster AI</span><span>' + esc(taskStatus) + '</span></div><div class="cr-ai-message__body"><span class="cr-spin"></span> ' + esc(pendingCopy) + aiReceiptStepsHtml(lastUser) + '</div></div>';
-    }
-    /* Each control only when the running Core declares what it sends; one
-       honest line in its place otherwise. Thumbnails stay while any image is
-       attached, so one attached before the Core changed can still be removed. */
+    var ready = coreToolAvailable("core.ai.turn.submit") && coreToolAvailable("core.ai.turn.get");
     var support = aiCoreWord();
-    var attachRow = (support.turnImages ? '<div class="cr-ai-attach">' +
-      '<button class="cr-btn cr-ai-attach__btn" type="button" data-action="ai-attach"' + (!ready || state.aiChatPending || state.aiAttachments.length >= AI_IMAGE_MAX ? " disabled" : "") + ' aria-describedby="crAiAttachHint">Attach image</button>' +
-      '<input id="crAiAttach" type="file" accept="image/*" multiple class="cr-ai-attach__input" aria-label="Attach up to two images" tabindex="-1">' +
-      '<span class="cr-ai-attach__hint" id="crAiAttachHint">' + esc(state.aiAttachments.length + "/" + AI_IMAGE_MAX + " · downscaled here to " + AI_IMAGE_MAX_SIDE + " px JPEG, at most " + Math.round(AI_IMAGE_MAX_BYTES / 1000) + " KB each · a turn with an image goes to a vision model or says that none is live") + '</span></div>' : aiCapabilityLine("images", support)) +
-      (state.aiAttachments.length ? '<div class="cr-ai-thumbs">' + state.aiAttachments.map(function (a, i) {
-        return '<div class="cr-ai-thumb"><img src="' + esc(a.preview) + '" alt="' + esc(a.name || ("Attached image " + (i + 1))) + '">' +
-          '<button class="cr-ai-thumb__remove" type="button" data-action="ai-remove-attachment" data-index="' + i + '" aria-label="Remove ' + esc(a.name || "this image") + '">×</button>' +
-          '<span class="cr-ai-thumb__meta">' + esc(a.width + "×" + a.height + " · " + aiKb(a.bytes)) + '</span></div>';
-      }).join("") + '</div>' : "");
-    var browserSwitch = "";
-    if (aiBrowserSwitchVisible(state, support)) {
-      var readiness = aiBrowserReadiness(messages);
-      browserSwitch = '<div class="cr-ai-browser-switch"><span class="cr-ai-browser-switch__text"><b>Use the browser</b><span>' +
-        esc(state.aiAllowBrowser ? "On: each turn you send may drive the node's own browser on its allowed sites (owner-only; the Core checks again)." : "Off: your turns run without the node's browser.") + '</span>' +
-        '<span class="cr-ai-browser-switch__ready" data-ai-browser-ready="' + esc(readiness.state) + '">' + esc(readiness.text) + '</span></span>' +
-        '<button class="cr-switch' + (state.aiAllowBrowser ? " is-on" : "") + '" type="button" role="switch" aria-checked="' + (state.aiAllowBrowser ? "true" : "false") + '" aria-label="Use the browser for this turn" data-action="ai-browser-toggle"' + (!ready || state.aiChatPending ? " disabled" : "") + '></button></div>';
-    } else if (aiBrowserOwner(state)) browserSwitch = aiCapabilityLine("browser", support);
+    var voiceCaps = aiVoiceCapabilities(), run = selectedAiRun(), problem = aiRouteProblem();
+    var fastSelected = selectedAiRoute().mode === "prim2";
+    var runningCount = Object.keys(state.aiRuns).filter(function (id) { return state.aiRuns[id].pending; }).length;
+    var tabs = '<div class="cr-ai-localnav" aria-label="AI workspace views">' + [["chat", "Chat"], ["devices", "Devices"], ["runs", "Run history"]].map(function (item) {
+      return '<button class="cr-ai-localnav__tab' + (state.aiPanel === item[0] ? ' is-on' : '') + '" type="button" data-action="ai-panel" data-panel="' + item[0] + '" aria-pressed="' + (state.aiPanel === item[0]) + '">' + item[1] + '</button>';
+    }).join("") + '</div>';
+    var workspaceHead = '<header class="cr-ai-workspace__head"><div class="cr-ai-workspace__title"><h1>McCluster AI</h1><span class="cr-ai-state' + (ready ? ' cr-ai-state--connected' : '') + '">' + (ready ? 'Connected' : 'Core unavailable') + '</span>' + (runningCount ? '<span class="cr-ai-state cr-ai-state--running">' + runningCount + ' active</span>' : '') + '</div>' + tabs + '</header>';
+    var banners = sourceBanner(state.sources.coreBridge, "Core bridge") + sourceBanner(state.sources.coreTools, "AI execution path") + sourceBanner(state.sources.aiThreads, "AI conversations");
+    if (state.aiPanel === "devices") return '<div class="cr-ai-workspace">' + workspaceHead + banners + renderAiDevices() + '</div>';
+    if (state.aiPanel === "runs") return '<div class="cr-ai-workspace">' + workspaceHead + banners + renderAiRuns() + '</div>';
 
-    return sourceBanner(state.sources.coreBridge, "Core bridge") +
-      sourceBanner(state.sources.coreTools, "AI execution path") +
-      sourceBanner(state.sources.aiThreads, "AI conversations") +
-      '<div class="cr-ai-chat">' +
-        '<aside class="cr-ai-chat__sidebar"><div class="cr-ai-chat__sidehead">' +
-          '<button class="cr-btn cr-btn--primary" type="button" data-action="ai-new-thread"' + (state.pending.aiThreadCreate ? " disabled" : "") + '>+ New chat</button>' +
-          '<span class="cr-ai-local">' + (ready ? "LOCAL READY" : "AI OFFLINE") + '</span></div>' +
-          '<div class="cr-ai-chat__threads">' + threads + '</div></aside>' +
-        '<section class="cr-ai-chat__main">' +
-          '<header class="cr-ai-chat__head"><div><b>' + esc(selected ? selected.title : "McCluster AI") + '</b><p>ai.chat → McCluster compute fabric → self-hosted model</p></div><span class="cr-ai-local">' + (ready ? "QWEN LOCAL" : "CHECK CORE") + '</span></header>' +
-          '<div class="cr-ai-chat__messages">' + (messageError ? sourceBanner(messageError, "Conversation") : "") + body + '</div>' +
-          '<footer class="cr-ai-chat__composer">' +
-            (state.aiChatError ? '<p class="cr-fail">' + esc(state.aiChatError) + '</p>' : "") +
-            (state.aiVoiceError ? '<p class="cr-fail cr-ai-voice-error">' + esc(state.aiVoiceError) + '</p>' : "") +
-            attachRow + browserSwitch +
-            '<div class="cr-ai-chat__composerbox"><textarea class="cr-textarea" id="crAiComposer" rows="2" placeholder="' + (state.aiVoiceListening ? "Listening…" : "Message McCluster AI…") + '" aria-label="Message McCluster AI"' + (!ready || state.aiChatPending || state.aiVoiceListening ? " disabled" : "") + '></textarea>' +
-            '<button class="cr-btn cr-btn--voice' + (state.aiVoiceListening ? " is-listening" : "") + '" type="button" data-action="ai-voice-toggle"' + (!ready || state.aiChatPending || !voiceCaps.recognition ? " disabled" : "") + ' aria-pressed="' + (state.aiVoiceListening ? "true" : "false") + '">' + (state.aiVoiceListening ? "Stop" : "Talk") + '</button>' +
-            '<button class="cr-btn cr-btn--primary" type="button" data-action="ai-send"' + (!ready || state.aiChatPending || state.aiVoiceListening ? " disabled" : "") + '>Send</button></div>' +
-            '<div class="cr-ai-voice-status" role="status" aria-live="polite">' +
-              '<span>' + (voiceCaps.recognition ? (state.aiVoiceListening ? "Listening now" : "Mic ready") : "Mic unavailable") + '</span>' +
-              '<span>' + (voiceCaps.synthesis ? (state.aiVoiceSpeaking ? "Speaking reply" : "Voice reply ready") : "Speech playback unavailable") + '</span>' +
-              (state.aiVoiceSpeaking ? '<button class="cr-ai-voice-stop" type="button" data-action="ai-stop-speaking">Stop voice</button>' : "") +
-              (state.aiVoiceTranscript ? '<span class="cr-ai-voice-transcript">Heard: ' + esc(state.aiVoiceTranscript) + '</span>' : "") +
-            '</div>' +
-            '<p class="cr-ai-chat__hint">Talk sends one voice turn and reads that reply aloud. Voice recognition is provided by your browser/device; the resulting text uses the same durable McCluster conversation. Enter sends text · Shift+Enter adds a line.</p>' +
-          '</footer></section></div>';
+    var threads = state.aiThreads.length ? state.aiThreads.map(function (thread) {
+      var active = state.aiRuns[thread.id] && state.aiRuns[thread.id].pending;
+      var search = [thread.title || "", (state.aiMessages[thread.id] || []).map(function (m) { return m.content || ""; }).join(" ")].join(" ").toLowerCase();
+      var historyQuery = String(state.aiHistorySearch || "").trim().toLowerCase(), historyHit = historyQuery && state.aiHistoryHits[thread.id];
+      var hidden = historyQuery && search.indexOf(historyQuery) < 0 && !historyHit;
+      return '<button class="cr-ai-thread' + (selected && String(selected.id) === String(thread.id) ? " is-on" : "") + '" type="button" data-action="ai-select-thread" data-id="' + ae(thread.id) + '" data-ai-history-search="' + ae(search.slice(0, 6000)) + '"' + (hidden ? ' hidden' : '') + '><b>' + ae(thread.title || "New chat") + '</b><small>' + (active ? '<span class="cr-ai-running-dot"></span> Working · ' : '') + ae(ago(thread.last_message_at || thread.updated_at || thread.created_at)) + '</small><span class="cr-ai-thread__hit"' + (historyHit ? '' : ' hidden') + '>' + ae(historyHit || "") + '</span></button>';
+    }).join("") : '<p class="cr-muted">No conversations yet.</p>';
+    var body;
+    if (selected && state.pending["aiMessages:" + selected.id] && !messages.length) body = '<div class="cr-ai-chat__empty"><strong>Opening your conversation…</strong><span>Restoring saved messages and run status.</span></div>';
+    else if (!messages.length) body = '<div class="cr-ai-chat__empty"><img class="cr-ai-empty-mark" src="assets/img/equity-uprise-mark-white.png" alt=""><span class="cr-ai-eyebrow">One workspace, wherever you are</span><strong>What are we working on?</strong><span>Choose a model and a worker, or let Auto find an available machine. Your accepted work continues when you close this window.</span><div class="cr-ai-starters"><button class="cr-btn" type="button" data-action="ai-starter" data-prompt="Help me plan the next steps for my project.">Plan a project</button><button class="cr-btn" type="button" data-action="ai-starter" data-prompt="Help me work through this problem step by step.">Work through a problem</button></div></div>';
+    else body = messages.map(function (message) {
+      var mine = message.role === "user", meta = message.metadata || {}, receipt = OWNER_AI.receipt(message);
+      var label = mine ? "You" : meta.requested_route && meta.requested_route.mode === "prim2" ? "PRIM II" : message.role === "assistant" ? "McCluster AI" : titleCase(message.role);
+      var status = mine && ["failed", "canceled"].indexOf(meta.task_status) >= 0 ? ' · ' + (meta.task_status === 'canceled' ? 'Stopped' : 'Failed') : '';
+      var speak = !mine && voiceCaps.synthesis ? '<button class="cr-ai-textbtn" type="button" data-action="ai-speak-message" data-id="' + ae(message.id) + '" aria-label="Speak this McCluster AI reply">Speak</button>' : '';
+      var controls = !mine ? '<div class="cr-ai-message__actions"><button class="cr-ai-textbtn" type="button" data-action="ai-copy-message" data-id="' + ae(message.id) + '">Copy</button>' + speak + '<button class="cr-ai-textbtn" type="button" data-action="ai-retry" data-id="' + ae(message.id) + '"' + (state.aiChatPending ? ' disabled' : '') + '>Retry with current selection</button>' + (receipt.turn_id && aiDeclared(aiToolSchema(state.coreTools, "core.ai.turn.submit"), "review_of_turn_id") ? '<button class="cr-ai-textbtn" type="button" data-action="ai-review" data-id="' + ae(message.id) + '"' + (state.aiChatPending ? ' disabled' : '') + '>Review on another worker</button>' : '') + '</div>' : (status ? '<button class="cr-ai-textbtn" type="button" data-action="ai-retry" data-id="' + ae(message.id) + '"' + (state.aiChatPending ? ' disabled' : '') + '>Retry with current selection</button>' : '');
+      var runReceipt = !mine ? '<details class="cr-ai-receipt"><summary class="cr-ai-receipt-line">' + ae(receipt.label) + '</summary>' +
+        '<span>Selected: ' + ae(OWNER_AI.requestedTarget(receipt.requested)) + '</span>' +
+        (receipt.requested && receipt.requested.node_id ? '<span>Selected worker ' + ae(receipt.requested.node_id) + '</span>' : '') +
+        (receipt.requested && receipt.requested.implementation ? '<span>Requested implementation ' + ae(receipt.requested.implementation) + '</span>' : '') +
+        '<span>Served by: ' + ae(receipt.served) + (receipt.model ? ' · ' + ae(receipt.model) : '') + '</span>' +
+        (receipt.backend ? '<span>Backend: ' + ae(receipt.backend) + '</span>' : '') +
+        (receipt.turn_id ? '<span>Run ' + ae(receipt.turn_id) + '</span>' : '<span>This older reply has no durable run receipt.</span>') +
+        (receipt.task_id ? '<span>Compute task ' + ae(receipt.task_id) + '</span>' : '') +
+        (receipt.node_ids.length ? '<span>Workers ' + ae(receipt.node_ids.join(", ")) + '</span>' : receipt.node_id ? '<span>Worker ' + ae(receipt.node_id) + '</span>' : '') + '</details>' +
+        (receipt.fallback ? '<p class="cr-ai-fallback">Fallback: ' + ae(receipt.fallback) + '</p>' : '') : '';
+      /* A reply that came back from a Core job shows the job as a card: what ran, where, and its
+         durable run id. The receipt details stay inside it, unchanged. */
+      if (!mine && label !== "PRIM II" && (receipt.turn_id || receipt.task_id)) {
+        runReceipt = aiJobCardHtml(meta.task_status || (meta.error ? "failed" : "done"), [
+          ["Worker", receipt.served], ["Model", receipt.model], ["Run", receipt.turn_id || receipt.task_id, true]
+        ], runReceipt, false);
+      }
+      return '<article class="cr-ai-message cr-ai-message--' + (mine ? "user" : "assistant") + '" data-ai-message="' + ae(message.id) + '"><div class="cr-ai-message__meta"><span>' + ae(label) + '</span><span>' + ae(ago(message.created_at) + status) + '</span>' + (mine ? '' : aiNodeBadgeHtml(message)) + '</div>' + (mine ? aiUserImagesHtml(message) : '') + '<div class="cr-ai-message__body' + (mine ? '' : ' cr-ai-markdown') + '">' + (mine ? ae(message.content || "") : OWNER_AI.markdown(message.content || "")) + '</div>' + (mine ? '' : aiErrorHtml(message) + aiResearchHtml(message) + aiBrowserHtml(message)) + runReceipt + controls + '</article>';
+    }).join("");
+    if (selected && state.aiMessagesHasMore[selected.id]) body = '<div class="cr-ai-earlier"><button class="cr-btn" type="button" data-action="ai-earlier-messages"' + (state.pending['aiEarlier:' + selected.id] || state.aiChatPending ? ' disabled' : '') + '>Load earlier messages</button></div>' + body;
+    if (state.aiChatPending) {
+      var progress = run && run.progress || {}, taskStatus = progress.status || state.aiChatTask && state.aiChatTask.status || "queued";
+      var pendingCopy = taskStatus === "running" ? "Working on your request…" : taskStatus === "leased" ? "Worker reserved. Loading the model…" : taskStatus === "submitting" ? "Saving your message…" : "Queued. Your message is saved.";
+      var lastUser = messages.filter(function (m) { return m.role === "user"; }).pop();
+      var pendingRoute = lastUser && lastUser.metadata && (lastUser.metadata.workspace_route || lastUser.metadata.route) || selectedAiRoute();
+      var pendingFast = pendingRoute.mode === "prim2";
+      var pendingId = state.aiChatTask && state.aiChatTask.id;
+      body += '<article class="cr-ai-message cr-ai-message--assistant cr-ai-message--pending"><div class="cr-ai-message__meta" role="status"><span>' + (pendingFast ? 'PRIM II' : 'Core job') + '</span><span>' + ae(taskStatus) + '</span>' + (progress.node ? '<span class="cr-ai-node">' + ae(OWNER_AI.nodeLabel(progress.node)) + '</span>' : '') + '</div><div class="cr-ai-message__body cr-ai-markdown' + (progress.content ? ' is-streaming' : '') + '" id="crAiProgress" aria-live="polite">' + (progress.content ? OWNER_AI.markdown(progress.content) : '<span class="cr-spin"></span> ' + ae(pendingCopy)) + '</div>' + (!pendingFast ? aiJobCardHtml(taskStatus, [["Selected", OWNER_AI.requestedTarget(pendingRoute)], ["Worker", progress.node ? OWNER_AI.nodeLabel(progress.node) : ""], ["Run", taskStatus !== 'submitting' ? pendingId : "", true]], pendingId && taskStatus !== 'submitting' ? '<details class="cr-ai-receipt"><summary>Saved job details</summary><span>Run ' + ae(pendingId) + '</span><span>Selected: ' + ae(OWNER_AI.requestedTarget(pendingRoute)) + '</span></details>' : '', true) : '') + (progress.fallback_reason ? '<p class="cr-ai-fallback">Fallback: ' + ae(progress.fallback_reason) + '</p>' : '') + aiReceiptStepsHtml(lastUser) + '</article>';
+    }
+    var modelOptions = [{ implementation: "qwen3.8b.local", model: "qwen3:8b" }];
+    state.aiDevices.forEach(function (device) { (device.models || []).forEach(function (model) { if (model.implementation && !modelOptions.some(function (x) { return x.implementation === model.implementation; })) modelOptions.push(model); }); });
+    var pairSelected = selectedAiRoute().mode === 'pair';
+    if (pairSelected) modelOptions = [{ implementation: 'qwen3.5.27b.pair', model: 'Qwen3.5 27B · MLX 4-bit' }];
+    if (!pairSelected && !modelOptions.some(function (m) { return m.implementation === state.aiImplementation; })) {
+      modelOptions.push({ implementation: state.aiImplementation, model: state.aiImplementation + " · unavailable" });
+    }
+    var modelSelect = '<label class="cr-ai-picker"><span>Model</span><select id="crAiModel" aria-label="Model"' + (!aiRouteSupported() || state.aiChatPending || pairSelected ? ' disabled' : '') + '>' + modelOptions.map(function (model) { return '<option value="' + ae(model.implementation) + '"' + (state.aiImplementation === model.implementation || pairSelected ? ' selected' : '') + '>' + ae(model.model || model.implementation) + '</option>'; }).join("") + '</select></label>';
+    var supportedFamilies = OWNER_AI.familyStatus(state.aiDevices, state.aiDevicesLoaded && !state.aiDeviceError);
+    var families = supportedFamilies.map(function (family) {
+      return aiTargetSupported(family.key) ? family : Object.assign({}, family, { status: "Not confirmed" });
+    });
+    var options = [{ value: "auto", label: "Auto · healthy worker" }];
+    if (aiPrim2Supported() || fastSelected) options.unshift({ value: "prim2", label: aiPrim2Supported() ? "PRIM II · Fast chat" : "PRIM II · Unavailable" });
+    families.forEach(function (family) {
+      var members = state.aiDevices.filter(function (d) { return OWNER_AI.targetRole(d) === family.key; });
+      if (!members.length || !aiTargetSupported(family.key)) {
+        options.push({ value: "missing:" + family.key, label: family.label + " · " + family.status });
+        return;
+      }
+      members.forEach(function (device) {
+        var label = family.label;
+        if (family.key === "connected" || members.length > 1) label += " · " + OWNER_AI.deviceName(device);
+        if (!OWNER_AI.targetReady(device)) label += " · " + (device.state === "offline" ? "Offline" : "Unavailable");
+        else if (Number(device.active_jobs) > 0) label += " · busy";
+        options.push({ value: "node:" + OWNER_AI.deviceId(device), label: label });
+      });
+    });
+    state.aiDevices.filter(function (d) { return !OWNER_AI.targetRole(d); }).forEach(function (device) {
+      var suffix = !device.eligible ? " · " + OWNER_AI.stateLabel(device) : Number(device.active_jobs) > 0 ? " · busy" : "";
+      options.push({ value: "node:" + OWNER_AI.deviceId(device), label: OWNER_AI.deviceName(device) + suffix });
+    });
+    state.aiPairs.forEach(function (pair) {
+      options.push({ value: "pair:" + (pair.id || pair.pair_id), label: "Deep Reasoning · " + (pair.name || "Mac pair") + (pair.ready === true ? "" : " · unavailable") });
+    });
+    if (!options.some(function (option) { return option.value === state.aiRouteSelection; })) {
+      options.push({ value: state.aiRouteSelection, label: OWNER_AI.requestedTarget(selectedAiRoute()) + " · unavailable" });
+    }
+    var deviceOptions = options.map(function (option) {
+      return '<option value="' + ae(option.value) + '"' + (option.value === state.aiRouteSelection ? ' selected' : '') + '>' + ae(option.label) + '</option>';
+    }).join("");
+    var deviceSelect = '<label class="cr-ai-picker"><span>Run on</span><select id="crAiDevice" aria-label="Run on"' + (state.aiChatPending ? ' disabled' : '') + '>' + deviceOptions + '</select></label>';
+    var familyStatus = '<ul class="cr-ai-targets" aria-label="Compute readiness">' + families.map(function (f) {
+      return '<li><b>' + ae(f.label) + '</b><span' + (f.status === "Ready" ? ' class="cr-ai-targets__ready"' : '') + '>' + ae(f.status) + '</span></li>';
+    }).join("") + '</ul>';
+    var attachRow = (support.turnImages ? '<div class="cr-ai-attach"><button class="cr-btn cr-ai-attach__btn" type="button" data-action="ai-attach"' + (!ready || state.aiChatPending || state.aiAttachments.length >= AI_IMAGE_MAX ? ' disabled' : '') + '>Attach image</button><input id="crAiAttach" type="file" accept="image/*" multiple class="cr-ai-attach__input" aria-label="Attach up to two images" tabindex="-1"><span class="cr-ai-attach__hint" id="crAiAttachHint">' + state.aiAttachments.length + '/2 images · resized on this device</span></div>' : aiCapabilityLine('images', support)) +
+      (state.aiAttachments.length ? '<div class="cr-ai-thumbs">' + state.aiAttachments.map(function (a, i) { return '<div class="cr-ai-thumb"><img src="' + ae(a.preview) + '" alt="' + ae(a.name || 'Attached image') + '"><button class="cr-ai-thumb__remove" type="button" data-action="ai-remove-attachment" data-index="' + i + '" aria-label="Remove image">×</button><span class="cr-ai-thumb__meta">' + ae((a.width && a.height ? a.width + '×' + a.height + ' · ' : '') + aiKb(a.bytes)) + '</span></div>'; }).join('') + '</div>' : '');
+    var browserSwitch = '';
+    if (fastSelected) {
+      browserSwitch = '<p class="cr-ai-capability">Fast chat uses a short private reply. Images, browser access and job execution are off.</p>';
+    } else if (state.aiRouteTarget) {
+      browserSwitch = '<p class="cr-ai-capability">This target answers directly with the selected model. Browser and agent tools are off.</p>';
+    } else if (aiBrowserSwitchVisible(state, support)) {
+      var readiness = aiBrowserReadiness(messages);
+      browserSwitch = '<div class="cr-ai-browser-switch"><span class="cr-ai-browser-switch__text"><b>Use the browser</b><span>' + (state.aiAllowBrowser ? 'Enabled for this turn on an allowed device.' : 'Off for this turn.') + '</span><span class="cr-ai-browser-switch__ready" data-ai-browser-ready="' + ae(readiness.state) + '">' + ae(readiness.text) + '</span></span><button class="cr-switch' + (state.aiAllowBrowser ? ' is-on' : '') + '" type="button" role="switch" aria-checked="' + state.aiAllowBrowser + '" aria-label="Use the browser for this turn" data-action="ai-browser-toggle"' + (!ready || state.aiChatPending ? ' disabled' : '') + '></button></div>';
+    } else browserSwitch = aiCapabilityLine('browser', support);
+    return '<div class="cr-ai-workspace">' + workspaceHead + banners + '<div class="cr-ai-chat"><details class="cr-ai-chat__sidebar" id="crAiHistory"' + (state.aiHistoryOpen ? ' open' : '') + '><summary>Conversations <span>' + state.aiThreads.length + '</span></summary><div class="cr-ai-chat__sidehead"><button class="cr-btn cr-btn--primary" type="button" data-action="ai-new-thread"' + (state.pending.aiThreadCreate ? ' disabled' : '') + '>+ New chat</button><label class="sr-only" for="crAiHistorySearch">Search loaded conversations</label><input id="crAiHistorySearch" class="cr-input" type="search" placeholder="Search chats" value="' + ae(state.aiHistorySearch) + '"></div><div class="cr-ai-chat__threads">' + threads + '</div><p class="cr-ai-history__none" id="crAiHistoryNone" role="status" hidden></p>' + (state.aiThreadHasMore ? '<button class="cr-ai-textbtn" type="button" data-action="ai-more-threads"' + (state.pending.aiMoreThreads ? ' disabled' : '') + '>Load earlier conversations</button>' : '') + '<div class="cr-ai-history__foot"><span>Search covers loaded titles and your saved messages.</span><a href="#create:projects" data-nav-route="#create:projects">Open projects</a><span>Linking projects to chats needs implementation.</span></div></details><section class="cr-ai-chat__main"><header class="cr-ai-chat__head"><div><b>' + ae(selected ? selected.title : 'New conversation') + '</b><p>' + (state.aiChatPending ? 'You can start another conversation while this job runs.' : 'Saved across devices through your owner account.') + '</p></div><button class="cr-ai-textbtn" type="button" data-action="ai-refresh-thread">Reconnect</button></header><div class="cr-ai-chat__messages" id="crAiMessages">' + (messageError ? sourceBanner(messageError, 'Conversation') : '') + body + '</div><footer class="cr-ai-chat__composer">' +
+      (state.aiChatError ? '<p class="cr-fail" role="alert">' + ae(state.aiChatError) + '</p>' : '') + (state.aiVoiceError ? '<p class="cr-fail cr-ai-voice-error">' + ae(state.aiVoiceError) + '</p>' : '') +
+      (state.aiReviewOf ? '<div class="cr-ai-notice">Reviewing a saved result. Choose a different worker below.<button class="cr-ai-textbtn" type="button" data-action="ai-cancel-review">Cancel review</button></div>' : '') +
+      /* The message and Send come first; where it runs sits underneath as secondary options. */
+      '<div class="cr-ai-chat__composerbox"><textarea class="cr-textarea" id="crAiComposer" rows="1" placeholder="Message McCluster…" aria-label="Message McCluster AI"' + (!ready || state.aiChatPending || state.aiVoiceListening ? ' disabled' : '') + '></textarea><div class="cr-ai-composer__actions cr-ai-composer__send"><button class="cr-btn cr-btn--voice' + (state.aiVoiceListening ? ' is-listening' : '') + '" type="button" data-action="ai-voice-toggle"' + (!ready || state.aiChatPending || !voiceCaps.recognition ? ' disabled' : '') + ' aria-pressed="' + state.aiVoiceListening + '">' + (state.aiVoiceListening ? 'Stop mic' : 'Talk') + '</button>' +
+      (state.aiChatPending ? '<button class="cr-btn cr-btn--danger" type="button" data-action="ai-stop"' + (!coreToolAvailable('core.ai.turn.stop') || !state.aiChatTask || state.aiChatTask.status === 'submitting' || run && run.stopRequested ? ' disabled' : '') + '>' + (run && run.stopRequested ? 'Stopping…' : 'Stop') + '</button>' : '<button class="cr-btn cr-btn--primary" type="button" data-action="ai-send"' + (!ready || state.aiVoiceListening || problem ? ' disabled' : '') + '>Send</button>') + '</div></div>' +
+      '<div class="cr-ai-composer__options"><div class="cr-ai-routing">' + deviceSelect + (fastSelected ? '' : modelSelect) + '</div>' + (fastSelected ? '' : '<details class="cr-ai-compute-note"><summary>Worker readiness</summary>' + familyStatus + '</details>') + '<details class="cr-ai-compose-tools" id="crAiComposeTools"><summary>Attachments &amp; tools</summary><div>' + attachRow + browserSwitch + '<p class="cr-muted">Document uploads and project knowledge need implementation. Images use a compatible vision model.</p></div></details></div>' +
+      (fastSelected ? '<p class="cr-ai-mode-note">Quick private reply. Choose a Core worker in “Run on” to run a job.</p>' : '') + (problem ? '<p class="cr-ai-route-error" role="status">' + ae(problem) + '</p>' : '') + (!aiRouteSupported() ? '<p class="cr-ai-capability">This Core supports automatic routing only.</p>' : '') +
+      (state.aiVoiceListening || state.aiVoiceSpeaking || state.aiVoiceTranscript ? '<div class="cr-ai-voice-status" role="status"><span>' + (state.aiVoiceListening ? 'Listening…' : state.aiVoiceSpeaking ? 'Speaking reply' : '') + '</span>' + (state.aiVoiceTranscript ? '<span>' + ae(state.aiVoiceTranscript) + '</span>' : '') + (state.aiVoiceSpeaking ? '<button class="cr-ai-textbtn" type="button" data-action="ai-stop-speaking">Stop voice</button>' : '') + '</div>' : '') +
+      '<p class="cr-ai-chat__hint">Enter sends · Shift+Enter adds a line · Accepted work keeps running if you close this page.</p></footer></section></div></div>';
   }
 
   function publicRecordLink(title, subtitle, href, value, external) {
@@ -1639,29 +2200,46 @@
   function renderWorkInbox() {
     var threadsResult = state.sources.threads;
     var banners = sourceStates([["Conversations", threadsResult], ["Leads", state.sources.leads], ["Site requests", state.sources.siteRequests]]);
-    var visible = state.threads.filter(function (t) { return threadInQueue(t, state.threadFilter); });
+    var iq = String(state.inboxQuery || "").trim().toLowerCase();
+    var visible = state.threads.filter(function (t) {
+      if (!threadInQueue(t, state.threadFilter)) return false;
+      if (!iq) return true;
+      var hay = (threadLabel(t) + " " + (t.channel || "") + " " + (t.last_message_preview || t.last_body || "")).toLowerCase();
+      return hay.indexOf(iq) >= 0;
+    });
     var selected = state.threads.find(function (t) { return String(t.id) === String(state.selectedThreadId); }) || null;
     var other = unifiedInbox().filter(function (it) { return it.action !== "inspect-thread"; });
 
     var list = visible.length
       ? visible.map(function (t) {
-          return '<button type="button" class="cr-thread' + (String(t.id) === String(state.selectedThreadId) ? " is-on" : "") + '" data-action="select-thread" data-id="' + esc(t.id) + '">' +
-            '<span class="cr-thread__top"><b>' + esc(threadLabel(t)) + '</b><time>' + esc(ago(t.updated_at)) + '</time></span>' +
-            '<span class="cr-thread__sub">' + ownerPill(t) + '<em>' + esc(t.channel || "sms") + '</em></span></button>';
+          var name = threadLabel(t);
+          var initial = (name.trim().charAt(0) || "M").toUpperCase();
+          var unread = threadInQueue(t, "inbound");
+          var preview = t.last_message_preview || t.last_body || ((threadOwned(t) ? "You have it" : "Assistant") + " · " + (t.channel || "message"));
+          return '<button type="button" class="cr-thread' + (String(t.id) === String(state.selectedThreadId) ? " is-on" : "") + (unread ? " is-unread" : "") + '" data-action="select-thread" data-id="' + esc(t.id) + '">' +
+            '<span class="cro-avatar" aria-hidden="true">' + esc(initial) + '</span>' +
+            '<span class="cro-thread-main">' +
+              '<span class="cro-thread-row1"><b>' + esc(name) + '</b><time>' + esc(ago(t.updated_at)) + '</time></span>' +
+              '<span class="cro-thread-row2"><span>' + esc(preview) + '</span>' + (unread ? '<span class="cro-unread-dot" aria-label="Needs reply"></span>' : '') + '</span>' +
+            '</span></button>';
         }).join("")
       : (threadsResult && threadsResult.ok
-          ? '<div class="cr-board__empty">No conversations in this queue.</div>'
-          : '<div class="cr-board__empty">Conversations could not be read.</div>');
+          ? '<div class="cr-board__empty cro-empty">No conversations match this filter.</div>'
+          : '<div class="cr-board__empty cro-empty">Conversations could not be read.</div>');
 
-    return banners + '<div class="cr-inbox">' +
-      '<div class="cr-inbox__list"><div class="cr-filterchips cr-filterchips--inbox">' +
-      THREAD_QUEUES.map(function (q) {
-        var n = state.threads.filter(function (t) { return threadInQueue(t, q[0]); }).length;
-        return '<button class="cr-chip' + (state.threadFilter === q[0] ? " is-on" : "") + '" type="button" data-thread-filter="' + q[0] + '">' + esc(q[1]) + ' <b>' + n + '</b></button>';
-      }).join("") + '</div><div class="cr-threadlist">' + list + '</div>' +
-      (other.length ? '<div class="cr-inbox__other"><h3>Other incoming work</h3><div class="cr-list">' +
-        other.slice(0, 40).map(function (it) { return row(it.title, it.sub, ago(it.when), it.kind, it.action, { id: it.id, badge: it.type }); }).join("") + '</div></div>' : "") +
-      '</div>' + renderConversation(selected) + '</div>';
+    return banners + '<section class="cro-screen cro-inbox-screen">' +
+      '<div class="cro-search-compose">' +
+        '<input id="crInboxSearch" class="cro-input" type="search" value="' + esc(state.inboxQuery || "") + '" placeholder="Search messages, channels, or threads…" aria-label="Search conversations">' +
+      '</div>' +
+      '<div class="cr-inbox">' +
+        '<div class="cr-inbox__list"><div class="cr-filterchips cr-filterchips--inbox cro-pill-tabs">' +
+        THREAD_QUEUES.map(function (q) {
+          var n = state.threads.filter(function (t) { return threadInQueue(t, q[0]); }).length;
+          return '<button class="cr-chip cro-pill-tab' + (state.threadFilter === q[0] ? " is-on" : "") + '" type="button" data-thread-filter="' + q[0] + '">' + esc(q[1]) + ' <b>' + n + '</b></button>';
+        }).join("") + '</div><div class="cr-threadlist">' + list + '</div>' +
+        (other.length ? '<details class="cro-details"><summary>Other incoming work (' + other.length + ')</summary><div class="cr-list">' +
+          other.slice(0, 40).map(function (it) { return row(it.title, it.sub, ago(it.when), it.kind, it.action, { id: it.id, badge: it.type }); }).join("") + '</div></details>' : "") +
+        '</div>' + renderConversation(selected) + '</div></section>';
   }
 
   /* Loads a transcript once per selection and re-renders when it lands.
@@ -1855,12 +2433,21 @@
   function renderTable(columns, rows, emptyText) {
     if (!rows.length) return '<div class="cr-canvas">' + empty(emptyText || "No records", "Nothing was returned by the canonical source for this view.") + '</div>';
     return '<div class="cr-table-wrap"><table class="cr-data-table"><thead><tr>' + columns.map(function (c) { return '<th>' + esc(c.label) + '</th>'; }).join("") + '</tr></thead><tbody>' +
-      rows.map(function (r) { return '<tr' + (r.action ? ' data-action="' + esc(r.action) + '" data-id="' + esc(r.id) + '" tabindex="0"' : "") + '>' + columns.map(function (c) { return '<td>' + (c.html ? c.html(r) : esc(text(r[c.key], ""))) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
+      rows.map(function (r) { return '<tr' + (r.action ? ' data-action="' + esc(r.action) + '" data-id="' + esc(r.id) + '" tabindex="0"' : "") + '>' + columns.map(function (c) { return '<td data-label="' + esc(c.label) + '">' + (c.html ? c.html(r) : esc(text(r[c.key], ""))) + '</td>'; }).join("") + '</tr>'; }).join("") + '</tbody></table></div>';
+  }
+
+  function isOsLive() {
+    return !!(window.MCC_BAR && window.MCC_BAR.os && window.MCC_BAR.os().active) || document.body.getAttribute("data-os-dock") === "ready";
   }
 
   /* States a view's real backing rather than letting a derived view imply a
      first-class record type that does not exist yet. */
-  function derivedNote(text) { return '<p class="cr-derived">' + esc(text) + '</p>'; }
+  function derivedNote(text) {
+    if (isOsLive()) {
+      return '<details class="cro-about-note"><summary>Source &amp; data notes</summary><p class="cr-derived">' + esc(text) + '</p></details>';
+    }
+    return '<p class="cr-derived">' + esc(text) + '</p>';
+  }
 
   function renderPeople() {
     var people = personRows();
@@ -1986,6 +2573,25 @@
      selection, submission, and following each job to a terminal state. */
   function renderGenerator() { return window.CR.media.renderPanel(); }
 
+  function studioLaunchStrip() {
+    var pageUrl = function (p) {
+      var nav = window.MCC_BAR && window.MCC_BAR.navigation;
+      if (nav && nav.page) { try { return nav.page(p); } catch (_) {} }
+      return p;
+    };
+    var houseUrl = function (p) {
+      var nav = window.MCC_BAR && window.MCC_BAR.navigation;
+      if (nav && nav.house) { try { return new URL(p, new URL(nav.house, location.href)).href; } catch (_) {} }
+      return pageUrl(p);
+    };
+    return '<div class="cro-suite-strip" aria-label="Studio applications">' +
+      '<a class="cro-pill-tab" href="' + esc(pageUrl("creator.html")) + '">Creator Studio DAW</a>' +
+      '<a class="cro-pill-tab" href="' + esc(pageUrl("table-read.html")) + '">Table Read</a>' +
+      '<a class="cro-pill-tab" href="' + esc(pageUrl("mccluster-creator-studio.html")) + '">Website Studio</a>' +
+      '<a class="cro-pill-tab" href="' + esc(pageUrl("hq/index.html")) + '">HQ Stations</a>' +
+      '<a class="cro-pill-tab" href="' + esc(houseUrl("listen.html")) + '">Listen Engine</a>' +
+    '</div>';
+  }
   function renderProjects() {
     if (state.selectedProjectId) {
       var project = projectById(state.selectedProjectId);
@@ -1993,7 +2599,7 @@
       state.selectedProjectId = null;
     }
     var banner = sourceStates([["Projects", state.sources.campaigns], ["Variants", state.sources.variants]]);
-    var generator = '<div class="cr-grid">' + renderGenerator() + '</div>';
+    var generator = studioLaunchStrip() + '<div class="cr-grid">' + renderGenerator() + '</div>';
     if (!state.campaigns.length) {
       return banner + generator + '<div class="cr-canvas">' + empty(
         state.sources.campaigns && state.sources.campaigns.ok ? "No creative projects yet" : "Projects not readable",
@@ -2081,6 +2687,8 @@
         ? (window.CR.buildCode ? window.CR.buildCode.render() : empty("Build unavailable", "The native Control module did not load."))
       : state.createView === "front-page"
         ? (window.CR.frontPage ? window.CR.frontPage.render() : empty("Front page unavailable", "The native Control module did not load."))
+      : state.createView === "live"
+        ? (window.CR.liveStudio ? window.CR.liveStudio.render() : empty("Live studio unavailable", "The native Control module did not load."))
         : renderSchedule();
     return body;
   }
@@ -2791,7 +3399,9 @@
   }
 
   function renderSystem() {
-    var body = state.systemView === "command" ? renderCommandCenter()
+    var body = state.systemView === "modules"
+      ? (window.CR.moduleControls ? window.CR.moduleControls.render() : empty("Switchboard unavailable", "The OS Switchboard module did not load."))
+      : state.systemView === "command" ? renderCommandCenter()
       : (state.systemView === "overview" ? renderSystemOverview()
       : (state.systemView === "workload" ? renderWorkload()
       : (state.systemView === "observability" ? renderObservability() : renderResources())));
@@ -2810,6 +3420,9 @@
   }
 
   function renderApps() {
+    return '<section class="cro-screen cro-apps-directory">' + renderTodayCategorizedSuite() + '</section>' + renderRegisteredApps();
+  }
+  function renderRegisteredApps() {
     var registered = state.apps.map(function (a) { return appCard(a.name || a.app_key, [a.product_family, a.kind].filter(Boolean).join(" · ") || "Registered application", a.public_url || "#", a.app_key || "registered", true); }).join("") || '<div class="cr-panel__body cr-muted">No registered applications were returned.</div>';
     var specialty = [bridge.whip, bridge.prim3, bridge.halo, bridge.manufacture].map(function (a) { return appCard(a.title, a.subtitle, a.href, "Specialized workspace", a.external); }).join("");
     return (window.CR.productReadiness ? window.CR.productReadiness.render() : '') + '<section class="cr-app-section"><div class="cr-panel__head"><h2>Registered applications</h2><span class="cr-panel__meta">' + state.apps.length + '</span></div><div class="cr-app-grid">' + registered + '</div></section><section class="cr-app-section"><div class="cr-panel__head"><h2>Specialized workspaces</h2></div><div class="cr-app-grid">' + specialty + '</div></section>';
@@ -2893,10 +3506,132 @@
     sheet.hidden = true; sheet.classList.remove("is-open"); sheet.innerHTML = "";
     var more = $("crMore"); if (more) { more.setAttribute("aria-expanded", "false"); }
   }
+  var OS_SUBTITLES = {
+    "#people:inbox:ai-reply": "Knowledge base, channel limits, and refusal guards",
+    "#people:contacts": "People directory from conversations and leads",
+    "#people:companies": "Organizations and linked contacts",
+    "#people:deals:pipeline": "Track leads and opportunities by stage",
+    "#people:deals:tasks": "Open follow-ups and resolved failures",
+    "#people:clients:clients": "Booked work and active client site requests",
+    "#people:clients:relationships": "Partners, sponsors, clients, and vendors",
+    "#people:clients:projects": "Active client scope, milestones, and status",
+    "#people:clients:deliverables": "Submitted client files and approvals",
+    "#people:outreach": "Campaign outreach sequences and replies",
+    "#sell:orders:order-records": "Structured fulfillment and custom order records",
+    "#sell:orders:booking-records": "Confirmed sessions, calls, and schedules",
+    "#sell:payments:payments": "Invoices, service payments, and receipts",
+    "#sell:payments:renewals": "Retainers, subscriptions, and renewals",
+    "#sell:store:operations": "Inventory, print rights, and store operations",
+    "#sell:store:direct": "Direct digital downloads and bundles",
+    "#sell:music:catalog": "Tracks, ISRCs, release lanes, and vault",
+    "#sell:music:lyrics": "Stem isolation and timed lyric editing",
+    "#sell:music:artists": "Manage roster artists and active profile scope",
+    "#create:projects:projects": "Generate creatives and track social campaigns",
+    "#create:projects:library": "Media assets, uploads, and generated renders",
+    "#create:publish:channels": "Connected social targets and campaign queue",
+    "#create:publish:instagram": "Instagram reels, drafts, and account health",
+    "#create:publish:schedule": "Queued posts and published feed history",
+    "#create:front-page": "Edit your public homepage sections live",
+    "#create:level-forge": "PRIM3 Sector & tactical mission level editor",
+    "#create:clipping": "Paid clip campaigns and creator submissions",
+    "#create:song-test": "Track listener verdicts and completion notes",
+    "#insights:halo": "Owner-only four-screen Hitman's Halo globe",
+    "#system:overview": "Live status across Cloudflare, Supabase, and Core",
+    "#system:command": "Dispatch durable objectives and review approvals",
+    "#system:workload": "Queued, running, and completed Core agent jobs",
+    "#system:observability": "Retained request logs, traces, and error events",
+    "#system:resources": "Compute balance, media spend caps, and APIs",
+    "#system:apps": "Registered platform apps and product doors",
+    "#system:build": "Scoped Core code patches and draft PRs",
+    "#system:uprise:missions": "Mission pitches, fellows, and verifications",
+    "#system:uprise:funding": "Grant opportunities and funding readiness",
+    "#system:eup": "Environmental Justice League, civic governance, and sources"
+  };
+
+  var MESSAGING_SUBTITLES = {
+    "#people:inbox:conversations": "Unified messaging: live replies, Desk Bot, Outreach, and Client work",
+    "#people:inbox:ai-reply": "Desk Bot rules, knowledge base, channel limits, and refusals",
+    "#people:outreach": "Email campaigns, outreach templates, sequences, and unsubscribes",
+    "#people:clients:clients": "Booked client threads, site change requests, and approvals",
+    "#people:clients:relationships": "Partners, sponsors, clients, and linked company records",
+    "#people:clients:projects": "Active client service projects, milestones, and status",
+    "#people:clients:deliverables": "Submitted client files, reviews, and handoff approvals"
+  };
+
+  function renderMessagingHubHead(entry, right, counts, appTabs) {
+    var s = entry.section, it = entry.item;
+    var route = (entry.leaf && entry.leaf.route) || state.route || "#people:inbox:conversations";
+    var isMsgItem = s && s.id === "people" && (it.id === "inbox" || it.id === "outreach" || it.id === "clients");
+    if (!isMsgItem) return null;
+    var activeTab = it.id === "outreach" ? "outreach" : (it.id === "clients" ? "clients" : ((entry.view && entry.view.id === "ai-reply") ? "ai-reply" : "inbox"));
+    var unread = Number(counts && counts.inbox) || 0;
+    var mainTabs = [
+      ["inbox", "Inbox", "#people:inbox:conversations", unread],
+      ["ai-reply", "Desk Bot", "#people:inbox:ai-reply", 0],
+      ["outreach", "Outreach", "#people:outreach", 0],
+      ["clients", "Clients", "#people:clients:clients", 0]
+    ];
+    var tabsHtml = '<nav class="cro-pill-tabs" aria-label="Messaging views">' + mainTabs.map(function (t) {
+      var on = activeTab === t[0];
+      var badge = t[3] > 0 ? ' <span class="cro-tab-badge">' + esc(t[3]) + '</span>' : "";
+      return '<a class="cro-pill-tab' + (on ? " is-on" : "") + '" href="' + esc(t[2]) + '" data-nav-route="' + esc(t[2]) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(t[1]) + badge + '</a>';
+    }).join("") + '</nav>';
+    /* the Inbox app's own tabs carry Messages, People, Deals and Clients; under them, the tab's views */
+    var clientSubs = it.views && it.views.length > 1
+      ? '<nav class="cro-pill-tabs cro-pill-tabs--sub" aria-label="' + esc(it.label) + ' views">' + it.views.map(function (vw) {
+          var on = entry.view && vw.id === entry.view.id;
+          return '<a class="cro-pill-tab' + (on ? " is-on" : "") + '" href="' + esc(vw.route) + '" data-nav-route="' + esc(vw.route) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(vw.label) + '</a>';
+        }).join("") + '</nav>'
+      : "";
+    var sub = MESSAGING_SUBTITLES[route] || OS_SUBTITLES[route] || "Your conversations, bots, outreach, and client work";
+    return '<div class="cro-hero-head">' +
+      '<div><h1 class="cro-title">Inbox</h1><p class="cro-sub">' + esc(sub) + '</p></div>' +
+      '<div class="cro-head-tools">' + (right || "") + '<button class="cro-btn cro-btn--ghost" type="button" data-action="refresh">Refresh</button></div>' +
+    '</div>' + (appTabs || tabsHtml) + clientSubs;
+  }
+
   function sectionHead(entry, right) {
     var s = entry.section, it = entry.item;
-    var title = entry.view && it.views && it.views.length > 1 ? it.label : (entry.leaf.label || it.label);
+    var route = (entry.leaf && entry.leaf.route) || state.route || "";
+    var title = entry.view && it.views && it.views.length > 1
+      ? (it.views.length <= 3 ? (entry.leaf.label || it.label) : it.label)
+      : (entry.leaf.label || it.label);
+    if (route === "#create:level-forge") title = "Level Forge";
+    if (route === "#system:uprise:missions") title = "Missions";
+    if (route === "#system:observability") title = "Activity & Errors";
+    if (route === "#system:overview") title = "System";
+
     var counts = { inbox: state.threads.filter(function (t) { return threadInQueue(t, "inbound"); }).length, orders: openOrders().length };
+    if (isOsLive()) {
+      var customHero = route === "#sell:store:marketplace" || route === "#system:modules" ||
+        entry.leaf.renderer === "home.ask" || entry.leaf.renderer === "sell.orders";
+      var compatInboxCats = s.id === "people"
+        ? '<div class="cr-inbox-categories" aria-hidden="true" hidden><div class="cr-inbox-category"></div><div class="cr-inbox-category"></div><div class="cr-inbox-category"></div></div>'
+        : "";
+      /* each section is an app (js/control-room/nav.js): one row of the app's own tabs, under its title */
+      var appTabs = s.items.length > 1
+        ? '<nav class="cro-app-tabs" aria-label="' + esc(s.label) + '">' + s.items.map(function (x) {
+            var on = x.id === it.id;
+            return '<a class="cro-app-tabs__tab' + (on ? " is-on" : "") + '" href="' + esc(x.route) + '" data-nav-route="' + esc(x.route) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(x.label) + (counts[x.id] ? '<b>' + counts[x.id] + '</b>' : "") + '</a>';
+          }).join("") + '</nav>'
+        : "";
+      if (customHero) return compatInboxCats + appTabs;
+      var msgHead = renderMessagingHubHead(entry, right, counts, appTabs);
+      if (msgHead) return compatInboxCats + msgHead;
+      var osSub = OS_SUBTITLES[route] || s.blurb || "";
+      var subViews = (it.views && it.views.length > 1 && it.id !== "orders")
+        ? '<nav class="cro-pill-tabs cro-pill-tabs--sub" aria-label="' + esc(it.label) + ' views">' + it.views.map(function (vw) {
+            var on = entry.view && vw.id === entry.view.id;
+            return '<a class="cro-pill-tab' + (on ? " is-on" : "") + '" href="' + esc(vw.route) + '" data-nav-route="' + esc(vw.route) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(vw.label) + '</a>';
+          }).join("") + '</nav>'
+        : "";
+      return compatInboxCats +
+        '<div class="cro-hero-head">' +
+          '<div>' + (s.id !== "home" ? '<p class="cro-eyebrow">' + esc(s.label) + '</p>' : '') + '<h1 class="cro-title">' + esc(title) + '</h1>' + (osSub ? '<p class="cro-sub">' + esc(osSub) + '</p>' : '') + '</div>' +
+          '<div class="cro-head-tools">' + (right || "") + '<button class="cro-btn cro-btn--ghost" type="button" data-action="refresh">Refresh</button></div>' +
+        '</div>' + appTabs + subViews;
+    }
+
     var tabs = '<nav class="cr-tabs" aria-label="' + esc(s.label) + ' views">' + s.items.map(function (x) {
       var on = x.id === it.id;
       return '<a class="cr-tab' + (on ? " is-on" : "") + '" href="' + esc(x.route) + '" data-nav-route="' + esc(x.route) + '"' + (on ? ' aria-current="page"' : "") + '>' + esc(x.label) + (counts[x.id] ? '<b>' + counts[x.id] + '</b>' : "") + '</a>';
@@ -2917,6 +3652,9 @@
       var on = entry.view && vw.id === entry.view.id;
       return '<a href="' + esc(vw.route) + '" data-nav-route="' + esc(vw.route) + '"' + (on ? ' class="is-on" aria-current="page"' : "") + '>' + esc(vw.label) + '</a>';
     }).join("") + '</nav>' : "";
+    /* The conversation workspace owns its one page heading. Keep the Home
+       tabs from the shared navigation without a second title above it. */
+    if (entry.leaf.renderer === "home.ask") return tabs + views;
     return '<header class="cr-head"><div class="cr-head__titles"><p class="cr-eyebrow">' + esc(s.label) + '</p><h1 class="cr-h1">' + esc(title) + '</h1></div>' +
       '<div class="cr-head__tools">' + (right || "") + '<button class="cr-btn cr-btn--ghost cr-btn--sm" type="button" data-action="refresh">Refresh</button></div></header>' + tabs + views;
   }
@@ -3018,40 +3756,85 @@
     if (/new|open|pending|proposed|in_production|replied/.test(s)) return "warn";
     return "info";
   }
+  function salesSparklineSvg(orders) {
+    var now = Date.now(), day = 86400000, buckets = [0, 0, 0, 0, 0, 0, 0];
+    (orders || []).forEach(function (o) {
+      var ts = new Date(o.when || 0).getTime();
+      if (!isFinite(ts) || ts <= 0) return;
+      var age = Math.floor((now - ts) / day);
+      if (age >= 0 && age < 7) buckets[6 - age] += 1;
+    });
+    var max = Math.max.apply(null, buckets.concat([1]));
+    var pts = buckets.map(function (v, idx) {
+      var x = 4 + idx * 18;
+      var y = 40 - Math.round((v / max) * 28);
+      return x + "," + y;
+    }).join(" ");
+    var area = "4,44 " + pts + " 112,44";
+    return '<svg class="cro-sparkline" viewBox="0 0 118 50" aria-hidden="true">' +
+      '<defs><linearGradient id="croSparkGrad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#ff3d4f" stop-opacity="0.38"/><stop offset="100%" stop-color="#ff3d4f" stop-opacity="0"/></linearGradient></defs>' +
+      '<polygon points="' + area + '" fill="url(#croSparkGrad)"/>' +
+      '<polyline points="' + pts + '" fill="none" stroke="#ff3d4f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  function orderRevenueCents() {
+    var total = 0;
+    workRows("orders").forEach(function (o) { if (Number(o.amount_cents) > 0) total += Number(o.amount_cents); });
+    rowsOf(state.musicOrders || okResult([])).forEach(function (m) {
+      var st = String(m.status || "").toLowerCase();
+      if (st !== "cancelled" && st !== "refunded" && st !== "failed" && Number(m.amount_cents) > 0) total += Number(m.amount_cents);
+    });
+    var mk = window.CR.marketplace;
+    if (mk && typeof mk.orders === "function") {
+      try { (mk.orders() || []).forEach(function (o) { if (Number(o.amount_cents) > 0) total += Number(o.amount_cents); }); } catch (e) {}
+    }
+    return total;
+  }
   function renderSellOrders() {
     ensureWork(["orders", "bookings", "companies"]); loadMusicOrders();
     var all = allOrders();
     var type = state.orderType || "all", phase = state.orderPhase || "open";
     var typed = all.filter(function (o) { return type === "all" || o.type === type; });
     var shown = typed.filter(function (o) { return phase === "open" ? o.open : phase === "done" ? !o.open && orderStateKind(o) !== "bad" : orderStateKind(o) === "bad"; });
-    var week = Date.now() - 7 * 86400000;
-    var chips = '<div class="cr-chips" role="group" aria-label="Order type">' + ORDER_TYPES.map(function (t) {
+    var totalCents = orderRevenueCents();
+    var openCount = all.filter(function (o) { return o.open; }).length;
+    var sellSwitch = ""; /* the Sell app's own tabs (sectionHead) lead to Payments and Store */
+    var chips = '<div class="cr-chips cro-pill-tabs" role="group" aria-label="Order type">' + ORDER_TYPES.map(function (t) {
       var n = t[0] === "all" ? all.length : all.filter(function (o) { return o.type === t[0]; }).length;
-      return '<button class="cr-chip' + (type === t[0] ? " is-on" : "") + '" type="button" data-order-type="' + t[0] + '" aria-pressed="' + (type === t[0]) + '">' + esc(t[1]) + ' <b>' + n + '</b></button>';
+      return '<button class="cr-chip cro-pill-tab' + (type === t[0] ? " is-on" : "") + '" type="button" data-order-type="' + t[0] + '" aria-pressed="' + (type === t[0]) + '">' + esc(t[1]) + ' <b>' + n + '</b></button>';
     }).join("") + '</div>';
     var seg = '<div class="cr-seg" role="group" aria-label="Order state">' + [["open", "Open"], ["done", "Done"], ["problems", "Problems"]].map(function (p) {
       return '<button type="button" data-order-phase="' + p[0] + '"' + (phase === p[0] ? ' class="is-on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + p[1] + '</button>';
     }).join("") + '</div>';
     var rows = shown.length ? shown.slice(0, 200).map(function (o) {
       var act = o.action ? ' data-action="' + esc(o.action) + '" data-id="' + esc(o.id) + '"' : ' data-nav-route="' + esc(o.route) + '"';
-      return '<li><button class="cr-order" type="button"' + act + '><span class="cr-ico cr-ico--order">' + navIcon(ORDER_ICON[o.type] || "bag") + '</span>' +
-        '<span class="cr-order__main">' + esc(o.title) + '</span>' +
-        '<span class="cr-order__meta">' + esc([titleCase(o.type), o.who, ago(o.when)].filter(Boolean).join(" · ")) + '</span>' +
-        '<span class="cr-order__type">' + esc(titleCase(o.type)) + '</span><span class="cr-order__cust">' + esc(o.who || "—") + '</span><span class="cr-order__when">' + esc(ago(o.when)) + '</span>' +
-        '<span class="cr-order__state">' + pill(orderStateKind(o), titleCase(o.status)) + '</span><span class="cr-order__val">' + esc(o.total || "—") + '</span></button></li>';
-    }).join("") : '<li class="cr-empty-row">' + esc(all.length ? "Nothing " + (phase === "open" ? "open" : phase === "done" ? "finished" : "failed or refunded") + " in this type." : "No orders came back from any source yet.") + '</li>';
-    var problems = all.filter(function (o) { return orderStateKind(o) === "bad"; }).length;
-    return sourceStates([["Leads", state.sources.leads], ["Music orders", state.musicOrders]]) +
-      '<div class="cr-kpis2">' +
-        kpi2("Open", String(all.filter(function (o) { return o.open; }).length), "across all types") +
-        kpi2("New · 7 days", String(all.filter(function (o) { return new Date(o.when || 0).getTime() > week; }).length), "every source") +
-        kpi2("Bookings", String(all.filter(function (o) { return o.type === "bookings" && o.open; }).length), "open") +
-        kpi2("Problems", String(problems), problems ? "failed, cancelled or refunded" : "none") +
-      '</div>' + chips +
-      '<section class="cr-panel2"><header class="cr-panel2__head"><h2>' + esc(type === "all" ? "All orders" : titleCase(type)) + '</h2>' + seg + '</header>' +
-      '<div class="cr-ohead" aria-hidden="true"><span></span><span>Order</span><span>Type</span><span>Customer</span><span>When</span><span>Status</span><span>Total</span></div>' +
-      '<ul class="cr-orders">' + rows + '</ul></section>' +
-      derivedNote("One list over the existing order sources: print and merch shop leads, Work order and booking records, your music orders and, once it ships, the marketplace. Each row opens where that order lives; the tables are not merged.");
+      return '<li><button class="cr-order cro-order-card" type="button"' + act + '>' +
+        '<span class="cro-order-card__left">' +
+          '<span class="cro-order-card__thumb">' + navIcon(ORDER_ICON[o.type] || "bag") + '</span>' +
+          '<span class="cro-order-card__main"><strong>' + esc(o.title) + '</strong><small>' + esc([titleCase(o.type), o.who, ago(o.when)].filter(Boolean).join(" · ")) + '</small></span>' +
+        '</span>' +
+        '<span class="cro-order-card__right">' +
+          '<span class="cro-order-card__price">' + esc(o.total || "—") + '</span>' +
+          '<span class="cr-order__state">' + pill(orderStateKind(o), titleCase(o.status)) + '</span>' +
+          '<span class="cro-order-card__cta">View Details →</span>' +
+        '</span></button></li>';
+    }).join("") : '<li class="cr-empty-row cro-empty">' + esc(all.length ? "Nothing " + (phase === "open" ? "open" : phase === "done" ? "finished" : "failed or refunded") + " in this filter." : "No orders returned yet.") + '</li>';
+
+    return '<section class="cro-screen cro-sell-orders">' +
+      sourceStates([["Leads", state.sources.leads], ["Music orders", state.musicOrders]]) +
+      '<div class="cro-hero-head"><div><h1 class="cro-title">Sell</h1><p class="cro-sub">Manage your business</p></div>' +
+      '<button class="cro-btn cro-btn--ghost" type="button" data-action="refresh">Refresh</button></div>' +
+      sellSwitch +
+      '<div class="cro-sales-hero">' +
+        '<div><span class="cro-sales-hero__label">Recorded Total Sales</span>' +
+        '<div class="cro-sales-hero__amount"><strong>' + esc(moneyOf(totalCents, "usd") || "$0.00") + '</strong>' +
+        '<span class="cro-pill ' + (openCount ? "cro-pill--accent" : "cro-pill--ok") + '">' + openCount + ' open · ' + all.length + ' total</span></div></div>' +
+        salesSparklineSvg(all) +
+      '</div>' +
+      chips +
+      '<div class="cr-panel2__head"><h2>' + esc(type === "all" ? "Orders" : titleCase(type)) + '</h2>' + seg + '</div>' +
+      '<ul class="cr-orders cro-order-list">' + rows + '</ul>' +
+    '</section>';
   }
   function kpi2(label, value, sub) { return '<div class="cr-kpi2"><div class="cr-kpi2__label">' + esc(label) + '</div><div class="cr-kpi2__value">' + esc(value) + '</div><div class="cr-kpi2__sub">' + esc(sub || "") + '</div></div>'; }
 
@@ -3104,60 +3887,307 @@
     });
     return items;
   }
+  function aiSummaryHtml(raw, maxLen) {
+    var clean = String(raw || "")
+      .replace(/\r\n?/g, "\n")
+      .replace(/```[\s\S]*?```/g, " [code] ")
+      .replace(/^\s{0,3}#{1,6}\s+/gm, "")
+      .replace(/^\s*[-*+]\s+/gm, "")
+      .replace(/\[([^\]]+)\]\((?:[^)]+)\)/g, "$1")
+      .replace(/\n+/g, " ")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+    var limit = maxLen || 260;
+    var clipped = clean.length > limit;
+    var slice = clipped ? clean.slice(0, limit).replace(/\*\*?[^*]*$/, "").trim() : clean;
+    if (!slice && clipped) slice = clean.slice(0, limit).trim();
+    var html = esc(slice)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>");
+    return html.replace(/\*\*/g, "") + (clipped ? "…" : "");
+  }
   function lastAiReply() {
     var id = state.selectedAiThreadId; if (!id) return null;
     var list = aiMessagesFor(id).filter(function (m) { return m.role === "assistant" && m.content; });
     return list.length ? list[list.length - 1] : null;
   }
+  function heroFirstName() {
+    var op = state.status && state.status.operator;
+    if (op && op.display_name) return String(op.display_name).split(/\s+/)[0];
+    var email = (op && op.email) || "";
+    if (/^matthew|^matt/i.test(email)) return "Matthew";
+    if (email && email.indexOf("@") > 0) return titleCase(email.split("@")[0].replace(/[._-]+/g, " ").split(" ")[0]);
+    return (state.org && state.org.name) ? state.org.name : "McCluster";
+  }
+  var HOME_CATEGORIES = [
+    ["all", "All"],
+    ["music", "Music & Studio"],
+    ["production", "Production & Screens"],
+    ["talent", "Action Network"],
+    ["comms", "Comms & CRM"],
+    ["commerce", "Commerce"],
+    ["create", "Create & Media"],
+    ["world", "Equity Uprise"],
+    ["games", "PRIM3 & 3D"],
+    ["system", "Whip & Core"]
+  ];
+  function homeSuiteEntries() {
+    var nav = window.MCC_BAR && window.MCC_BAR.navigation;
+    var pageUrl = function (p) {
+      if (nav && nav.page) { try { return nav.page(p); } catch (_) {} }
+      return p;
+    };
+    var houseUrl = function (p) {
+      if (nav && nav.house) { try { return new URL(p, new URL(nav.house, location.href)).href; } catch (_) {} }
+      return pageUrl(p);
+    };
+    var worldUrl = (nav && nav.world) ? nav.world : "mnet.html?view=feed";
+    return [
+      { id: "listen", cat: "music", os: "play", icon: "note", title: "Listen Engine", sub: "Streaming player · Albums · All tracks", href: houseUrl("listen.html") },
+      { id: "creator-studio", cat: "music", os: "play", icon: "waves", title: "Creator Studio DAW", sub: "Record · Arrange · Mix · Releases & Licenses", href: pageUrl("creator.html") },
+      { id: "table-read", cat: "music", os: "play", icon: "frame", title: "Table Read", sub: "Phone-facing script teleprompter · Consent takes", href: pageUrl("table-read.html") },
+      { id: "album-deck", cat: "music", os: "play", icon: "disc", title: "I AM HERE Deck", sub: "6-track album deck & lock-screen player", href: houseUrl("album.html") },
+      { id: "music-videos", cat: "music", os: "play", icon: "film", title: "Music Videos", sub: "Vertical lyric-video swipe feed", href: pageUrl("music-videos.html") },
+      { id: "catalogue", cat: "music", os: "play", icon: "note", title: "Registered Catalogue", sub: "Public ISRC discography & sync", href: pageUrl("catalogue.html") },
+      { id: "creator-profile", cat: "music", os: "play", icon: "people", title: "Artist Profile View", sub: "Public music creator page & terms", href: pageUrl("music-creator.html") },
+      { id: "music-catalog", cat: "music", os: "music-catalog", icon: "disc", title: "Catalog Admin", sub: "Release queue & distribution lanes", route: "#sell:music:catalog" },
+      { id: "lyrics-stems", cat: "music", os: "lyrics-stems", icon: "note", title: "Lyrics & Stems", sub: "Stem separation & lyric timing review", route: "#sell:music:lyrics" },
+      { id: "artists", cat: "music", os: "artists", icon: "people", title: "Artists & Roster", sub: "Roster profiles & acting-as switcher", route: "#sell:music:artists" },
+      { id: "direct-sales", cat: "music", os: "direct-sales", icon: "card", title: "Direct Sales", sub: "Direct digital sales & bundles", route: "#sell:store:direct" },
+
+      { id: "media-studio", cat: "production", os: "media-studio", icon: "frame", title: "Media Studio", sub: "AI image, video & campaign creative runs", route: "#create:projects:projects" },
+      { id: "library", cat: "production", os: "library", icon: "folder", title: "Asset Library", sub: "Media renders & production vault", route: "#create:projects:library" },
+      { id: "hq-tour", cat: "production", os: "here", icon: "globe", title: "HQ Tour & Labs", sub: "Equity Uprise HQ Floor 1–6 & diagnosis lab", href: pageUrl("hq/index.html") },
+      { id: "hq-station", cat: "production", os: "here", icon: "sliders", title: "HQ Floor 4 Stations", sub: "Private DAW & workstation stations", href: pageUrl("hq/station.html") },
+      { id: "website-studio", cat: "production", os: "media-studio", icon: "layout", title: "Website Studio", sub: "Branded creator profile & site studio", href: pageUrl("mccluster-creator-studio.html") },
+      { id: "face-studio", cat: "production", os: "media-studio", icon: "frame", title: "Face Capture Studio", sub: "Owner 3D face calibration, range & ARKit export", href: pageUrl("face-studio.html") },
+      { id: "ultimate-reader", cat: "production", os: "media-studio", icon: "frame", title: "Ultimate Studio · Script Reader", sub: "Phone-facing two-track script teleprompter & cue deck", href: pageUrl("ultimate-studio/web/reader.html") },
+      { id: "mccluster-creator", cat: "production", os: "media-studio", icon: "layout", title: "McCluster Creator Hub", sub: "Creator role templates & publishing", href: pageUrl("mccluster-creator.html") },
+      { id: "front-studio", cat: "production", os: "site-builder", icon: "layout", title: "Front Studio", sub: "Motion front-page layout builder", href: pageUrl("front-studio.html") },
+      { id: "films", cat: "production", os: "media-studio", icon: "frame", title: "Films & Reels", sub: "Directed visual productions", href: pageUrl("films.html") },
+      { id: "shots", cat: "production", os: "media-studio", icon: "camera", title: "Photography", sub: "Editorial shoots & gallery", href: pageUrl("shots.html") },
+      { id: "scr-building", cat: "production", os: "system-health", icon: "system", title: "Screen · Building", sub: "HQ building status display", href: pageUrl("screens/building.html") },
+      { id: "scr-noc", cat: "production", os: "system-health", icon: "system", title: "Screen · NOC", sub: "Network operations wall monitor", href: pageUrl("screens/noc.html") },
+      { id: "scr-studio", cat: "production", os: "media-studio", icon: "frame", title: "Screen · Studio", sub: "Production suite monitor", href: pageUrl("screens/studio.html") },
+      { id: "scr-vms", cat: "production", os: "system-health", icon: "system", title: "Screen · VMS", sub: "Virtual machine & node wall", href: pageUrl("screens/vms.html") },
+      { id: "scr-evidence", cat: "production", os: "system-health", icon: "system", title: "Screen · Evidence", sub: "Verification & evidence stream wall", href: pageUrl("screens/evidence.html") },
+      { id: "scr-departures", cat: "production", os: "system-health", icon: "system", title: "Screen · Departures", sub: "Schedule & transport board", href: pageUrl("screens/departures.html") },
+      { id: "scr-kiosk", cat: "production", os: "here", icon: "layout", title: "Screen · Kiosk", sub: "Interactive lobby check-in kiosk", href: pageUrl("screens/kiosk.html") },
+      { id: "scr-terminal", cat: "production", os: "system-health", icon: "system", title: "Screen · Terminal", sub: "Live system command monitor", href: pageUrl("screens/terminal.html") },
+      { id: "scr-wall", cat: "production", os: "media-studio", icon: "frame", title: "Screen · Media Wall", sub: "Large-format gallery & video wall", href: pageUrl("screens/wall.html") },
+
+      { id: "an-artist", cat: "talent", os: "artists", icon: "note", title: "Role · Artist", sub: "Action Network recording artist lane", href: pageUrl("action-network-artist.html") },
+      { id: "an-audio", cat: "talent", os: "lyrics-stems", icon: "note", title: "Role · Audio Engineer", sub: "Mixing, stems & engineering desk", href: pageUrl("action-network-audio-engineer.html") },
+      { id: "an-producer", cat: "talent", os: "artists", icon: "note", title: "Role · Producer", sub: "Beats, arrangements & production lane", href: pageUrl("action-network-producer.html") },
+      { id: "an-videog", cat: "talent", os: "media-studio", icon: "camera", title: "Role · Videographer", sub: "Camera production & field shoots", href: pageUrl("action-network-videographer.html") },
+      { id: "an-editor", cat: "talent", os: "media-studio", icon: "frame", title: "Role · Video Editor", sub: "Cut assembly, reels & motion edits", href: pageUrl("action-network-video-editor.html") },
+      { id: "an-clippers", cat: "talent", os: "clipping", icon: "scissors", title: "Role · Clippers", sub: "Paid short-form clipping network", href: pageUrl("action-network-clippers.html") },
+      { id: "an-influencers", cat: "talent", os: "social-publish", icon: "people", title: "Role · Influencers", sub: "Creator campaigns & distribution", href: pageUrl("action-network-influencers.html") },
+      { id: "an-cohorts", cat: "talent", os: "missions", icon: "people", title: "Action Cohorts", sub: "Creator cohorts & group programs", href: pageUrl("action-network-cohorts.html") },
+      { id: "an-discovery", cat: "talent", os: "world", icon: "globe", title: "Creator Discovery", sub: "Discover verified talent & roles", href: pageUrl("action-network-discovery.html") },
+      { id: "an-hire", cat: "talent", os: "here", icon: "briefcase", title: "Action Hire Desk", sub: "Book vetted creative crew", href: pageUrl("action-network-hire.html") },
+
+      { id: "inbox", cat: "comms", os: "inbox", icon: "chat", title: "Inbox", sub: "Unified customer & social messages", route: "#people:inbox:conversations" },
+      { id: "ai-reply", cat: "comms", os: "ai-reply", icon: "spark", title: "Desk Bot", sub: "Automated replies, KB & channel safety", route: "#people:inbox:ai-reply" },
+      { id: "outreach", cat: "comms", os: "outreach", icon: "chat", title: "Outreach", sub: "Campaigns, templates & reply tracking", route: "#people:outreach" },
+      { id: "clients", cat: "comms", os: "clients", icon: "briefcase", title: "Clients", sub: "Client portals, requests & approvals", route: "#people:clients:clients" },
+      { id: "crm", cat: "comms", os: "crm", icon: "people", title: "Contacts", sub: "People & company directory", route: "#people:contacts" },
+      { id: "deals", cat: "comms", os: "deals", icon: "kanban", title: "Deals Pipeline", sub: "Leads & stage follow-ups", route: "#people:deals:pipeline" },
+
+      { id: "marketplace", cat: "commerce", os: "marketplace", icon: "store", title: "Marketplace", sub: "Modular mini-apps & storefronts", route: "#sell:store:marketplace" },
+      { id: "orders", cat: "commerce", os: "orders", icon: "bag", title: "Orders", sub: "Fulfillment for prints, merch & records", route: "#sell:orders:all" },
+      { id: "bookings", cat: "commerce", os: "bookings", icon: "cal", title: "Bookings", sub: "Studio & service scheduling", route: "#sell:orders:booking-records" },
+      { id: "payments", cat: "commerce", os: "payments", icon: "card", title: "Payments", sub: "Client billing & receipts", route: "#sell:payments:payments" },
+      { id: "renewals", cat: "commerce", os: "renewals", icon: "repeat", title: "Renewals", sub: "Recurring retainers & hosting", route: "#sell:payments:renewals" },
+      { id: "shop", cat: "commerce", os: "shop", icon: "shirt", title: "Shop Ops", sub: "Inventory, merch & print operations", route: "#sell:store:operations" },
+      { id: "prints", cat: "commerce", os: "shop", icon: "frame", title: "Prints Shop", sub: "Fine art prints & drops", href: pageUrl("prints.html") },
+      { id: "merch", cat: "commerce", os: "shop", icon: "shirt", title: "Merch Store", sub: "Official apparel & drops", href: pageUrl("merch.html") },
+      { id: "closet", cat: "commerce", os: "shop", icon: "shirt", title: "Closet Commissions", sub: "Custom garment commissions", href: pageUrl("closet/commission.html") },
+      { id: "hire", cat: "commerce", os: "here", icon: "briefcase", title: "Hire & Agency", sub: "Production, web & strategy engagements", href: pageUrl("hire.html") },
+      { id: "brand", cat: "commerce", os: "here", icon: "store", title: "Brand & Identity", sub: "Design system & house identity", href: pageUrl("brand.html") },
+      { id: "portfolio", cat: "commerce", os: "here", icon: "frame", title: "Portfolio & Case Studies", sub: "Flagship client & design work", href: pageUrl("portfolio.html") },
+
+      { id: "social-publish", cat: "create", os: "social-publish", icon: "send", title: "Social Publish", sub: "Composer, schedule & channel queue", route: "#create:publish:channels" },
+      { id: "instagram", cat: "create", os: "instagram", icon: "camera", title: "Instagram", sub: "Reels publishing & metrics", route: "#create:publish:instagram" },
+      { id: "site-builder", cat: "create", os: "site-builder", icon: "layout", title: "Front Page Editor", sub: "Visual homepage editor", route: "#create:front-page" },
+      { id: "clipping", cat: "create", os: "clipping", icon: "scissors", title: "Clipping", sub: "Paid clip campaigns & review", route: "#create:clipping" },
+      { id: "sites", cat: "create", os: "site-builder", icon: "globe", title: "Hosted Sites", sub: "Client properties directory", href: pageUrl("sites.html") },
+      { id: "live", cat: "create", os: "media-studio", icon: "frame", title: "Live", sub: "RTMPS · WHIP · Multi-destination Restream studio", route: "#create:live" },
+      { id: "live-studio", cat: "create", os: "media-studio", icon: "frame", title: "Live · Standalone Deck", sub: "Full-screen camera, OBS RTMPS ingest & watch room", href: pageUrl("live.html") },
+      { id: "shiloh-portal", cat: "create", os: "site-builder", icon: "globe", title: "Client Site · Shiloh", sub: "Hosted client church portal", href: pageUrl("demos/shiloh/index.html") },
+      { id: "walls", cat: "create", os: "media-studio", icon: "frame", title: "Gallery Walls", sub: "Interactive event & art walls", href: pageUrl("walls.html") },
+      { id: "archive", cat: "create", os: "library", icon: "folder", title: "Studio Archive", sub: "Historical works & releases", href: pageUrl("archive.html") },
+
+      { id: "world", cat: "world", os: "world", icon: "globe", title: "Equity Uprise World", sub: "Live global feed & mission map", href: worldUrl },
+      { id: "halo", cat: "world", os: "world", icon: "globe", title: "Hitman’s Halo", sub: "Owner 4-screen globe workspace", href: pageUrl("action-globe.html?explore=1&halo=1") },
+      { id: "equiquant", cat: "world", os: "world", icon: "spark", title: "EquiQuant", sub: "Quantitative civic & market research lab", href: pageUrl("research.html") },
+      { id: "eu-portal", cat: "world", os: "world", icon: "globe", title: "Equity Uprise Portal", sub: "Movement overview & participation", href: pageUrl("equity-uprise.html") },
+      { id: "ej-league", cat: "world", os: "eup", icon: "shield", title: "EJ League", sub: "Environmental Justice League hub", href: pageUrl("action/league.html") },
+      { id: "fellowship", cat: "world", os: "missions", icon: "award", title: "EU Fellowship", sub: "Fellowship cohorts & community tracks", href: pageUrl("fellowship.html") },
+      { id: "live-mission", cat: "world", os: "missions", icon: "flag", title: "Live Missions", sub: "Field mission briefings & proof", href: pageUrl("live-mission.html") },
+      { id: "docket-516", cat: "world", os: "eup", icon: "flag", title: "Docket 516 / Cohort", sub: "Civic filings & released action audio", href: pageUrl("docket-516.html") },
+      { id: "world-news", cat: "world", os: "world", icon: "globe", title: "World News Desk", sub: "Global news feed & verification", href: pageUrl("world-news.html") },
+      { id: "weather-desk", cat: "world", os: "world", icon: "globe", title: "Weather & Climate Desk", sub: "Regional environmental weather intel", href: pageUrl("weather-desk.html") },
+      { id: "action-policy", cat: "world", os: "eup", icon: "shield", title: "Action Policy", sub: "Civic policy & DNA governance memo", href: pageUrl("action-policy.html") },
+      { id: "eup", cat: "world", os: "eup", icon: "shield", title: "E=Up Governance", sub: "Civic league, companies & sources", route: "#system:eup" },
+      { id: "missions", cat: "world", os: "missions", icon: "flag", title: "Missions Ops", sub: "Fellows, verification & field memos", route: "#system:uprise:missions" },
+      { id: "funding", cat: "world", os: "funding", icon: "award", title: "Funding", sub: "Grants, bounties & intelligence", route: "#system:uprise:funding" },
+
+      { id: "games", cat: "games", os: "games", icon: "games", title: "Game Hub", sub: "Course mini-games & spatial worlds", href: pageUrl("game-hub.html") },
+      { id: "prim3", cat: "games", os: "games", icon: "award", title: "PRIM3", sub: "Interactive learning workspace", href: pageUrl("prim3.html") },
+      { id: "prim3-world", cat: "games", os: "missions", icon: "globe", title: "PRIM3 World", sub: "Owner mission globe & world builder", href: pageUrl("prim3-world.html") },
+      { id: "prim3-tactics", cat: "games", os: "games", icon: "games", title: "PRIM3 City Tactics", sub: "Turn-based hex tactical simulation", href: pageUrl("prim3-city-tactics.html") },
+      { id: "prim3-builder", cat: "games", os: "games", icon: "layout", title: "PRIM3 Level Builder", sub: "3D tactical map & level authoring", href: pageUrl("prim3-level-builder/index.html") },
+      { id: "prim3-courtyard", cat: "games", os: "games", icon: "globe", title: "PRIM3 Courtyard", sub: "Interactive 3D courtyard scene", href: pageUrl("prim3-courtyard.html") },
+      { id: "prim3-mission", cat: "games", os: "games", icon: "flag", title: "PRIM3 Missions", sub: "Released missions & range drills", href: pageUrl("prim3-mission.html") },
+      { id: "arcade", cat: "games", os: "games", icon: "games", title: "City Arcade", sub: "3D city arcade exploration", href: pageUrl("city-arcade.html") },
+      { id: "fictional-city", cat: "games", os: "games", icon: "globe", title: "Fictional City", sub: "Bridgeport & fictional city explorer", href: pageUrl("fictional-city.html") },
+      { id: "server-lab", cat: "games", os: "games", icon: "system", title: "3D Server Lab", sub: "Interactive 3D infrastructure walkthrough", href: pageUrl("equity-uprise-server-lab-3d.html") },
+      { id: "mission-lab", cat: "games", os: "games", icon: "system", title: "PRIM3 Mission Lab", sub: "Tactical city grid & mission tooling", href: pageUrl("tools/prim3-mission-lab.html") },
+
+      { id: "ai", cat: "system", os: "ai", icon: "spark", title: "McCluster AI", sub: "Resident chat, voice & hardware routing", route: "#home:ask" },
+      { id: "here", cat: "system", os: "here", icon: "home", title: "HERE Front Door", sub: "Public showcase & flagship landing", href: pageUrl("index.html") },
+      { id: "analytics", cat: "system", os: "analytics", icon: "insights", title: "Analytics", sub: "Traffic, attention & globe telemetry", route: "#insights:overview" },
+      { id: "whip", cat: "system", os: "here", icon: "bag", title: "Whip Equipped", sub: "Mobility platform & fleet hub", href: pageUrl("whip.html") },
+      { id: "whip-rentals", cat: "system", os: "here", icon: "bag", title: "Whip · Rentals", sub: "Vehicle rental storefront", href: pageUrl("whip/rentals/index.html") },
+      { id: "whip-rider", cat: "system", os: "here", icon: "people", title: "Whip · Rider App", sub: "Passenger ride request interface", href: pageUrl("whip/rider/index.html") },
+      { id: "whip-driver", cat: "system", os: "here", icon: "bag", title: "Whip · Driver App", sub: "Driver intake & dispatch portal", href: pageUrl("whip/driver/index.html") },
+      { id: "whip-ops", cat: "system", os: "here", icon: "sliders", title: "Whip · Operator", sub: "Fleet & dispatch operator view", href: pageUrl("whip/rider/operator.html") },
+      { id: "we-manufacture", cat: "system", os: "here", icon: "system", title: "WE Manufacture", sub: "Manufacturing operations", href: pageUrl("we-manufacture.html") },
+      { id: "engineering", cat: "system", os: "system-health", icon: "system", title: "Engineering & IPC", sub: "Infrastructure, data center & platform specs", href: pageUrl("engineering/index.html") },
+      { id: "code-build", cat: "system", os: "code-build", icon: "system", title: "Code Build", sub: "Core code jobs & draft PRs", route: "#system:build" },
+      { id: "system-health", cat: "system", os: "system-health", icon: "system", title: "System & Core", sub: "Worker, Supabase, OVH & GPUs", route: "#system:overview" },
+      { id: "module-controls", cat: "system", os: "module-controls", icon: "system", title: "Switchboard", sub: "Per-user OS toggles & pricing", route: "#system:modules" }
+    ];
+  }
+  /* TODAY'S APPS (owner, 2026-12-05: "simpler… each one of these sections should be their own app"): one tile per
+     app, Control's own sections, with what is waiting in it. The whole tool directory is System → Apps. */
+  var APP_ACCENT = { people: "#5aa9ff", sell: "#45e292", music: "#ff5b6b", create: "#b98cff", insights: "#ffb547", uprise: "#ff8a3d", system: "#a3acbb" };
+  function renderTodayApps(waitingCount, openCount) {
+    var badges = { people: waitingCount, sell: openCount };
+    var tiles = NAVI.NAV.filter(function (s) { return s.id !== "home"; }).map(function (s) {
+      var n = badges[s.id] || 0;
+      return '<a class="cro-app-tile" href="' + esc(s.route) + '" data-nav-route="' + esc(s.route) + '" style="--app-accent:' + (APP_ACCENT[s.id] || "#ff5b6b") + '">' +
+        '<span class="cro-app-tile__ico">' + NAVI.icon(s.icon) + '</span>' +
+        (n ? '<span class="cro-app-tile__badge" aria-label="' + n + ' waiting">' + n + '</span>' : '') +
+        '<span class="cro-app-tile__name">' + esc(s.label) + '</span>' +
+        '<span class="cro-app-tile__sub">' + esc(s.blurb) + '</span>' +
+      '</a>';
+    }).join("");
+    return '<div class="cro-sec-head"><h2>Apps</h2><a href="#system:apps" data-nav-route="#system:apps">All tools →</a></div>' +
+      '<nav class="cro-app-grid" aria-label="Apps">' + tiles + '</nav>';
+  }
+  function renderTodayCategorizedSuite() {
+    var os = window.MCC_BAR && window.MCC_BAR.os ? window.MCC_BAR.os() : null;
+    var activeCat = state.homeCategory || "all";
+    var allEntries = homeSuiteEntries().filter(function (entry) {
+      if (!os || !os.active || os.is_admin) return true;
+      var mod = os.byKey && os.byKey[entry.os];
+      if (!mod) return true;
+      if (mod.access_mode === "admin_only") return Boolean(mod.unlocked);
+      return true;
+    });
+    var visible = activeCat === "all"
+      ? allEntries
+      : allEntries.filter(function (entry) { return entry.cat === activeCat; });
+    var groupedHtml = "";
+    var catsToRender = activeCat === "all" ? HOME_CATEGORIES.slice(1) : HOME_CATEGORIES.filter(function (c) { return c[0] === activeCat; });
+    groupedHtml = catsToRender.map(function (catPair) {
+      var catId = catPair[0], catLabel = catPair[1];
+      var list = visible.filter(function (item) { return item.cat === catId; });
+      if (!list.length) return "";
+      var cards = list.map(function (item) {
+        var mod = os && os.byKey ? os.byKey[item.os] : null;
+        var parentKey = OS_PARENT_MODULE[item.os];
+        var locked = Boolean(os && os.active && !os.is_admin && mod && !mod.unlocked && !(parentKey && os.byKey[parentKey] && os.byKey[parentKey].unlocked));
+        var href = locked ? "#sell:store:marketplace" : (item.route || item.href);
+        var routeAttr = locked ? ' data-nav-route="#sell:store:marketplace"' : (item.route ? ' data-nav-route="' + esc(item.route) + '"' : "");
+        var iconKey = ({ home: "home", people: "people", sell: "sell", create: "create", insights: "insights", system: "system", spark: "spark", check: "check", bag: "bag", chat: "chat", store: "store", card: "card", frame: "frame", shirt: "shirt", cal: "cal", note: "note", globe: "globe" })[item.icon] || "frame";
+        return '<a class="cro-suite-card' + (locked ? " is-locked" : "") + '" href="' + esc(href) + '"' + routeAttr + '>' +
+          '<span class="cro-suite-card__ico">' + navIcon(iconKey) + '</span>' +
+          '<span class="cro-suite-card__body"><strong>' + esc(item.title) + (locked ? ' <em class="cro-pill">Unlock</em>' : "") + '</strong><small>' + esc(item.sub) + '</small></span>' +
+        '</a>';
+      }).join("");
+      return '<div class="cro-suite-group"><h3 class="cro-suite-group__title">' + esc(catLabel) + ' <span>' + list.length + '</span></h3><div class="cro-suite-grid">' + cards + '</div></div>';
+    }).join("");
+    return '<div class="cro-sec-head"><h2>All tools</h2><span>' + allEntries.length + '</span></div>' +
+      '<div class="cro-pill-tabs" role="tablist" aria-label="Tool categories">' +
+        HOME_CATEGORIES.map(function (catPair) {
+          var on = activeCat === catPair[0];
+          return '<button class="cro-pill-tab' + (on ? " is-on" : "") + '" type="button" data-action="home-category" data-category="' + esc(catPair[0]) + '">' + esc(catPair[1]) + '</button>';
+        }).join("") +
+      '</div>' + groupedHtml;
+  }
   function renderToday() {
     ensureWork(["orders", "bookings", "renewals", "payments"]); loadMusicOrders();
-    var now = new Date();
-    var eyebrow = now.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" });
     var needs = needsYou(), working = workingNow();
     var waiting = state.threads.filter(function (t) { return threadInQueue(t, "inbound"); });
-    var oldest = waiting.map(function (t) { return t.last_inbound_at || t.updated_at; }).sort()[0];
-    var reply = lastAiReply();
-    var ready = coreToolAvailable("ai.chat");
-    var ask = '<section class="cr-ask cr-full" aria-label="Ask McCluster">' +
-      '<div class="cr-ask__row"><input id="crHeroInput" autocomplete="off" placeholder="Ask McCluster, or tell it what to do…" aria-label="Ask McCluster, search, or give it an objective">' +
-      '<button class="cr-btn cr-btn--primary" type="button" data-action="hero-command">' + navIcon("spark", ' width="16" height="16"') + 'Go</button></div>' +
-      '<div class="cr-ask__chips">' +
-        (waiting.length ? '<button class="cr-chip" type="button" data-action="goto-waiting">Open the ' + waiting.length + ' unanswered</button>' : "") +
-        '<button class="cr-chip" type="button" data-nav-route="#sell:orders:all">Orders to fill</button>' +
-        '<button class="cr-chip" type="button" data-action="goto-failed">Show failed work</button>' +
-        '<button class="cr-chip" type="button" data-nav-route="#home:ask">Open the chat</button>' +
-        '<button class="cr-chip" type="button" data-nav-route="#create:publish:schedule">What is scheduled?</button></div>' +
-      '<div class="cr-answer"><span class="cr-dot-ai">' + navIcon("spark", ' width="13" height="13"') + '</span><span>' +
-        (reply ? '<b>McCluster:</b> ' + esc(String(reply.content).slice(0, 280)) + (String(reply.content).length > 280 ? "…" : "")
-          : '<b>McCluster</b> ' + esc(ready ? "is ready. Ask a question here, or open the chat for the full thread." : "is offline on this deployment; commands still route and queue.")) +
-      '</span></div></section>';
-    var kpis = '<div class="cr-kpis2 cr-full">' +
-      kpi2("Needs you", String(needs.length), needs.length ? "items below" : "all clear") +
-      kpi2("Open orders", String(openOrders().length), "every source") +
-      kpi2("Unanswered", String(waiting.length), oldest ? "oldest " + ago(oldest) : "none waiting") +
-      kpi2("Running now", String(working.length), "jobs and publishing") + '</div>';
+    var openOrd = openOrders();
+    var revCents = orderRevenueCents();
+    var orgName = (state.org && state.org.name) || "McCluster";
+    var roleText = (state.workspace && state.workspace.role ? titleCase(state.workspace.role) : "Workspace") + " · " + (state.health && state.health.ok ? "Active" : "Checking");
+    var activityItems = recentActivity();
+    /* Needs you is its own list, whole: a lapsed renewal or a failed payment must not fall behind three new orders */
+    var needsHtml = needs.length ? '<div class="cro-sec-head"><h2>Needs you</h2><span class="cr-muted">' + needs.length + '</span></div>' +
+      '<ul class="cr-rows cro-needs" aria-label="Needs you">' + needs.join("") + '</ul>' : '';
+    var activityHtml = (activityItems.length ? '<div class="cro-activity-list">' + activityItems.slice(0, 4).map(function (a) {
+        var actAttr = a.action ? ' data-action="' + esc(a.action) + '"' + (a.id ? ' data-id="' + esc(a.id) + '"' : '') : ' data-nav-route="#home:activity"';
+        return '<button class="cro-act-row" type="button"' + actAttr + '>' +
+          '<span class="cro-act-ico">' + navIcon(a.kind === "order" ? "bag" : a.kind === "ai" ? "spark" : "chat") + '</span>' +
+          '<span class="cro-act-body"><strong>' + esc(a.title) + '</strong><small>' + esc([a.sub, ago(a.when)].filter(Boolean).join(" · ")) + '</small></span>' +
+        '</button>';
+      }).join("") + '</div>' : '<div class="cro-empty">No recent activity recorded yet.</div>');
+
     var pulse = [
       rowi("system", "order", "API Worker", "api.mccluster.org", state.health && state.health.ok ? "Edge responding" : "Edge health unavailable", pill(state.health && state.health.ok ? "ok" : "bad", state.health && state.health.ok ? "Healthy" : "Check")),
       rowi("system", "order", "Database", "Canonical Supabase", state.status && state.status.database && state.status.database.reachable ? "Reachable" : "Not confirmed", pill(state.status && state.status.database && state.status.database.reachable ? "ok" : "warn", state.status && state.status.database && state.status.database.reachable ? "Healthy" : "Check")),
       rowi("system", "order", "Core", "OVH McCluster Core", "ai_context-v4", pill(state.ai && state.ai.ok ? "ok" : "warn", state.ai && state.ai.ok ? "Healthy" : "Inspect"))
     ].join("");
-    return '<header class="cr-head"><div class="cr-head__titles"><p class="cr-eyebrow">' + esc(eyebrow) + '</p><h1 class="cr-h1">Today</h1></div><div class="cr-head__tools"><button class="cr-btn cr-btn--ghost cr-btn--sm" type="button" data-action="refresh">Refresh</button></div></header>' +
-      sectionTabsOnly() +
-      '<div class="cr-today">' + ask + kpis +
-        '<section class="cr-panel2"><header class="cr-panel2__head"><h2>Needs you</h2><span class="cr-panel2__meta">' + (needs.length ? needs.length + " item" + (needs.length === 1 ? "" : "s") : "clear") + '</span></header>' +
-          (needs.length ? '<ul class="cr-rows">' + needs.join("") + '</ul>' : '<div class="cr-panel2__body">' + pill("ok", "All clear") + '<p class="cr-muted">Nothing instrumented needs you right now.</p></div>') + '</section>' +
-        '<div class="cr-col">' +
-          '<section class="cr-panel2"><header class="cr-panel2__head"><h2>Working now</h2><span class="cr-panel2__meta">' + working.length + ' active</span></header>' +
-            (working.length ? '<ul class="cr-rows">' + working.join("") + '</ul>' : '<div class="cr-panel2__body cr-muted">No queued or running work.</div>') + '</section>' +
-          '<section class="cr-panel2"><header class="cr-panel2__head"><h2>System pulse</h2><span class="cr-panel2__meta">' + (state.health && state.health.ok ? "operational" : "check") + '</span></header><ul class="cr-rows">' + pulse + '</ul></section>' +
+
+    return sectionTabsOnly() +
+      '<section class="cro-screen cro-today">' +
+        '<div class="cro-hero-head">' +
+          '<div><p class="cro-eyebrow">Welcome Back,</p><h1 class="cro-title">' + esc(heroFirstName()) + '</h1><p class="cro-sub">One platform · Modular OS</p></div>' +
+          '<button class="cro-btn cro-btn--ghost" type="button" data-action="refresh">Refresh</button>' +
         '</div>' +
-        '<div class="cr-grid cr-full">' +
-          panel("Recent activity", "last change per surface", '<div class="cr-list">' + recentActivity().map(function (a) {
-            return row(a.title, a.sub, ago(a.when), a.kind, a.action, a.id ? { id: a.id, badge: a.badge } : { badge: a.badge });
-          }).join("") + '</div>', "cr-span-6") +
-          panel("Public record", "canonical search authority", renderPublicRecord(), "cr-span-12") +
+        '<a class="cro-ws-card" href="#system:overview" data-nav-route="#system:overview">' +
+          '<span class="cro-ws-card__left"><span class="cro-ws-badge"><img src="assets/img/m-mark.png" alt=""></span>' +
+          '<span><span class="cro-ws-card__title">' + esc(orgName) + '</span><span class="cro-ws-card__meta">' + esc(roleText) + '</span></span></span>' +
+          '<span aria-hidden="true">›</span>' +
+        '</a>' +
+        '<div class="cro-stats-grid">' +
+          '<a class="cro-stat-card" href="#sell:orders:all" data-nav-route="#sell:orders:all">' +
+            '<span class="cro-stat-card__ico">' + navIcon("bag") + '</span>' +
+            '<span><span class="cro-stat-card__val">' + openOrd.length + '</span><span class="cro-stat-card__label">Orders</span></span>' +
+          '</a>' +
+          '<a class="cro-stat-card" href="#people:inbox:conversations" data-nav-route="#people:inbox:conversations">' +
+            (waiting.length ? '<span class="cro-stat-dot" aria-label="' + waiting.length + ' unanswered"></span>' : '') +
+            '<span class="cro-stat-card__ico">' + navIcon("chat") + '</span>' +
+            '<span><span class="cro-stat-card__val">' + waiting.length + '</span><span class="cro-stat-card__label">Inbox</span></span>' +
+          '</a>' +
+          '<a class="cro-stat-card cro-stat-card--accent" href="#sell:orders:all" data-nav-route="#sell:orders:all">' +
+            '<span class="cro-stat-card__ico">' + navIcon("card") + '</span>' +
+            '<span><span class="cro-stat-card__val">' + esc(moneyOf(revCents, "usd") || "$0") + '</span><span class="cro-stat-card__label">Total Sales</span></span>' +
+          '</a>' +
+          '<a class="cro-stat-card" href="#home:ask" data-nav-route="#home:ask">' +
+            '<span class="cro-stat-card__ico">' + navIcon("system") + '</span>' +
+            '<span><span class="cro-stat-card__val">' + working.length + '</span><span class="cro-stat-card__label">Active Jobs</span></span>' +
+          '</a>' +
         '</div>' +
-      '</div>';
+        '<div class="cro-hero-command">' +
+          '<input id="crHeroInput" autocomplete="off" placeholder="Ask McCluster anything…" aria-label="Ask McCluster, search, or give it an objective">' +
+          '<button class="cro-btn cro-btn--primary" type="button" data-action="hero-command">' + navIcon("spark", ' width="16" height="16"') + 'Go</button>' +
+        '</div>' +
+        needsHtml +
+        renderTodayApps(waiting.length, openOrd.length) +
+        '<div class="cro-sec-head"><h2>Recent Activity</h2><a href="#system:observability" data-nav-route="#system:observability">See All →</a></div>' +
+        activityHtml +
+        '<details class="cro-details"><summary>System Pulse · ' + (state.health && state.health.ok ? "Operational" : "Inspect") + ' (' + working.length + ' running)</summary>' +
+          '<ul class="cr-rows">' + pulse + '</ul>' +
+          (working.length ? '<ul class="cr-rows">' + working.join("") + '</ul>' : '') +
+          '<div style="margin-top:10px">' + renderPublicRecord() + '</div>' +
+        '</details>' +
+      '</section>';
   }
   function sectionTabsOnly() {
     var entry = state.leaf; if (!entry) return "";
@@ -3200,7 +4230,88 @@
   function workChrome() {
     return '<div class="cr-workbar"><input class="cr-workbar__search" id="crWorkSearch" type="search" placeholder="Filter this view…" aria-label="Filter this view"><button class="cr-btn cr-btn--primary" type="button" data-action="new-work">+ New</button></div>' + (window.CR.work ? window.CR.work.renderForm() : "");
   }
+  var ROUTE_OS_MODULE = {
+    "#home:today": "home",
+    "#home:activity": "home",
+    "#home:actions": "ai",
+    "#home:ask": "ai",
+    "#people:inbox:conversations": "inbox",
+    "#people:inbox:desk-bot": "ai-reply",
+    "#people:inbox:ai-reply": "ai-reply",
+    "#people:contacts": "crm",
+    "#people:companies": "crm",
+    "#people:deals:pipeline": "deals",
+    "#people:deals:tasks": "deals",
+    "#people:clients:clients": "clients",
+    "#people:clients:relationships": "clients",
+    "#people:clients:projects": "clients",
+    "#people:clients:deliverables": "clients",
+    "#people:outreach": "outreach",
+    "#sell:orders:all": "orders",
+    "#sell:orders:order-records": "orders",
+    "#sell:orders:booking-records": "bookings",
+    "#sell:payments:payments": "payments",
+    "#sell:payments:renewals": "renewals",
+    "#sell:store:operations": "shop",
+    "#sell:store:direct": "direct-sales",
+    "#sell:music:catalog": "music-catalog",
+    "#sell:music:lyrics": "lyrics-stems",
+    "#sell:music:artists": "artists",
+    "#create:projects:projects": "media-studio",
+    "#create:projects:library": "library",
+    "#create:publish:channels": "social-publish",
+    "#create:publish:instagram": "instagram",
+    "#create:publish:schedule": "social-publish",
+    "#create:front-page": "site-builder",
+    "#create:clipping": "clipping",
+    "#create:song-test": "song-test",
+    "#create:level-forge": "games",
+    "#insights:overview": "analytics",
+    "#system:modules": "module-controls",
+    "#system:eup": "eup",
+    "#system:uprise:missions": "missions",
+    "#system:uprise:funding": "funding",
+    "#system:build": "code-build",
+    "#system:overview": "system-health"
+  };
+  var OS_PARENT_MODULE = {
+    "ai-reply": "inbox",
+    "outreach": "inbox",
+    "clients": "inbox",
+    "bookings": "orders",
+    "renewals": "payments",
+    "library": "media-studio"
+  };
+  function osLockedModule(entry) {
+    var os = window.MCC_BAR && window.MCC_BAR.os ? window.MCC_BAR.os() : null;
+    if (!os || !os.active || os.is_admin) return null;
+    var route = (entry && entry.leaf && entry.leaf.route) || "";
+    if (route === "#sell:store:marketplace") return null;
+    var key = ROUTE_OS_MODULE[route];
+    if (!key || !os.byKey || !os.byKey[key]) return null;
+    var mod = os.byKey[key];
+    if (mod.unlocked) return null;
+    if (mod.entitlement_source === "admin_override") return mod;
+    var parentKey = OS_PARENT_MODULE[key];
+    if (parentKey && os.byKey[parentKey] && os.byKey[parentKey].unlocked) return null;
+    return mod;
+  }
+  function renderOsLockedGate(mod) {
+    var canBuy = mod.pricing_model === "subscription" || mod.pricing_model === "one_time" || mod.pricing_model === "both";
+    var cta = canBuy
+      ? '<a class="cro-btn cro-btn--primary" href="#sell:store:marketplace" data-nav-route="#sell:store:marketplace">Unlock in Marketplace →</a>'
+      : '<a class="cro-btn cro-btn--primary" href="#sell:store:marketplace" data-nav-route="#sell:store:marketplace">Browse Marketplace</a>';
+    return '<section class="cro-lock-card">' +
+      '<span class="cro-pill cro-pill--accent">Module Locked</span>' +
+      '<h2>' + esc(mod.title) + ' is not unlocked on this account</h2>' +
+      '<p>' + esc(mod.description || "Unlock this mini-app in Marketplace or ask your workspace owner to enable it in Switchboard.") + '</p>' +
+      '<div class="cro-lock-card__actions">' + cta +
+        '<a class="cro-btn cro-btn--ghost" href="#home:today" data-nav-route="#home:today">Back Home</a>' +
+      '</div></section>';
+  }
   function leafBody(entry) {
+    var locked = osLockedModule(entry);
+    if (locked) return renderOsLockedGate(locked);
     var r = entry.leaf.renderer || "";
     if (r === "home.ask") return renderAi();
     if (r === "sell.orders") return renderSellOrders();
@@ -3214,6 +4325,7 @@
   }
   function renderLeaf() {
     var entry = state.leaf || NAVI.resolve(state.route).entry;
+    if (osLockedModule(entry)) return renderOsLockedGate(osLockedModule(entry));
     if (state.surface === "home") return renderToday();
     return sectionHead(entry) + '<div class="cr-leaf" data-cr-leaf="' + esc(entry.leaf.route) + '">' + leafBody(entry) + '</div>';
   }
@@ -3240,9 +4352,58 @@
       (n.reload || authority.reloading ? '<button class="cr-btn cr-btn--primary cr-btn--sm" type="button" data-action="reload-control">Reload Admin Home</button>' : "");
     return '<div class="cr-gap" role="status" data-cr-notice><b>' + esc(n.text) + '</b>' + (buttons ? '<span>' + buttons + '</span>' : "") + '</div>';
   }
+  function fitAiChat() {
+    var messages = $("crAiMessages");
+    var panel = messages && messages.parentElement;
+    if (!panel || !panel.getBoundingClientRect || !panel.style || !panel.style.setProperty) return;
+    var bounds = panel.getBoundingClientRect();
+    var pageOffset = window.scrollY || 0;
+    var bottom = window.innerHeight;
+    if (window.getComputedStyle) [".appbar", ".cr-sections"].forEach(function (selector) {
+      var nav = document.querySelector(selector);
+      if (!nav || !nav.getBoundingClientRect) return;
+      var style = window.getComputedStyle(nav), navBox = nav.getBoundingClientRect();
+      if (style.position === "fixed" && style.visibility !== "hidden" && navBox.height && navBox.top > window.innerHeight / 2) {
+        bottom = Math.min(bottom, navBox.top);
+      }
+    });
+    if (!Number.isFinite(bottom)) return;
+    /* Desktop: the pane takes the room left under the page chrome, so its composer ends above
+       the dock. Phone: the page scrolls and the composer is pinned above the dock instead, at
+       the clearance published here (the stylesheet decides which of the two applies). */
+    panel.style.setProperty("--cr-ai-chat-height", Math.floor(bottom - bounds.top - pageOffset - 12) + "px");
+    panel.style.setProperty("--cr-ai-dock-clear", Math.max(8, Math.ceil(window.innerHeight - bottom + 8)) + "px");
+    /* Phone: the composer is fixed above the dock, so the conversation keeps that much room at its
+       end and the last message is never hidden behind it. */
+    var composer = panel.querySelector && panel.querySelector(".cr-ai-chat__composer");
+    if (composer && composer.getBoundingClientRect) panel.style.setProperty("--cr-ai-composer-h", Math.ceil(composer.getBoundingClientRect().height) + "px");
+  }
+  window.addEventListener("resize", fitAiChat);
+  /* The first measurement can run before fonts, banners and the restored scroll position have
+     settled, which left the panel short of the dock. Measure again once the frame has laid out. */
+  var fitAiChatQueued = false;
+  function fitAiChatSoon() {
+    if (fitAiChatQueued) return;
+    fitAiChatQueued = true;
+    var run = function () { fitAiChatQueued = false; fitAiChat(); };
+    if (window.requestAnimationFrame) window.requestAnimationFrame(function () { setTimeout(run, 60); }); else setTimeout(run, 80);
+  }
+  window.addEventListener("load", fitAiChatSoon);
+  window.addEventListener("scroll", fitAiChatSoon, { passive: true });
+
   function render() {
     renderNav(); renderTopStatus();
     var root = $("crSurface"); if (!root) return;
+    /* Progress paints must preserve the draft, focus, setup fields, and the
+       reader's scroll position. Credentials are deliberately excluded. */
+    var aiFields = [], aiFocus = null, aiScroll = null;
+    if (state.surface === "ai" && aiBrowserOwner(state) && !authority.reloading) {
+      root.querySelectorAll("[data-ai-preserve]").forEach(function (input) { aiFields.push({ id: input.id, value: input.value }); });
+      var active = document.activeElement;
+      if (active && active.id && root.contains(active) && /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(active.tagName) && active.id !== "crAiCredential") aiFocus = { id: active.id, start: active.selectionStart, end: active.selectionEnd };
+      var oldMessages = $("crAiMessages");
+      if (oldMessages) aiScroll = { thread: oldMessages.getAttribute("data-thread-id"), top: oldMessages.scrollTop, atEnd: oldMessages.scrollHeight - oldMessages.clientHeight - oldMessages.scrollTop < 80 };
+    }
     var section = state.leaf ? state.leaf.section.id : "home";
     /* A page being replaced shows only why (and a way to reload by hand if
        the browser held the reload back). */
@@ -3261,8 +4422,35 @@
     /* the page knows its surface: Analytics runs full-bleed on a phone (css/control-analytics.css) */
     document.body.setAttribute("data-cr-surface", state.surface);
     document.body.setAttribute("data-cr-section", section);
+    var curRoute = (state.leaf && state.leaf.leaf && state.leaf.leaf.route) || state.route || "";
+    var heroName = curRoute === "#sell:store:marketplace" ? "marketplace"
+      : curRoute === "#system:modules" ? "modules"
+      : (state.leaf && state.leaf.leaf && state.leaf.leaf.renderer === "home.ask") ? "ai"
+      : (state.leaf && state.leaf.leaf && state.leaf.leaf.renderer === "sell.orders") ? "orders"
+      : (state.surface === "work" && state.workView === "inbox") ? "inbox"
+      : state.surface === "home" ? "home"
+      : (state.leaf && state.leaf.item && state.leaf.item.id) || section;
+    document.body.setAttribute("data-cr-hero", heroName);
     bindNavLinks(root);
     bindSurfaceControls();
+    aiFields.forEach(function (field) { var input = $(field.id); if (input && input.hasAttribute("data-ai-preserve")) input.value = field.value; });
+    if (aiFocus) {
+      var focus = $(aiFocus.id);
+      if (focus && !focus.disabled) { focus.focus({ preventScroll: true }); if (typeof aiFocus.start === "number" && focus.setSelectionRange && !/^(search|email|number)$/.test(focus.type)) { try { focus.setSelectionRange(aiFocus.start, aiFocus.end); } catch (_) {} } }
+    }
+    var messagesMount = $("crAiMessages");
+    if (messagesMount) {
+      fitAiChat();
+      fitAiChatSoon();
+      messagesMount.setAttribute("data-thread-id", state.selectedAiThreadId || "");
+      messagesMount.scrollTop = !aiScroll || aiScroll.thread !== String(state.selectedAiThreadId || "") || aiScroll.atEnd ? messagesMount.scrollHeight : aiScroll.top;
+      /* On a phone the page is the scroller. While a reply is arriving, follow it, but only when
+         the owner is already near the end (or has just sent), never when they scrolled up to read. */
+      if (state.aiChatPending && window.scrollTo && window.matchMedia && !window.matchMedia("(min-width:960px)").matches) {
+        var pageDoc = document.documentElement, pageGap = pageDoc.scrollHeight - (window.scrollY || 0) - window.innerHeight;
+        if (pageGap < 320 || state.aiChatTask && state.aiChatTask.status === "submitting") window.scrollTo(0, pageDoc.scrollHeight);
+      }
+    }
     if (state.surface === "analytics" && window.CR.analytics) {
       var analyticsHost = $("crAnalyticsMount");
       if (analyticsHost) {
@@ -3289,9 +4477,10 @@
     /* Create's own sources load when Create is opened, the same way the
        inbox loads a transcript — not behind a button the operator has to
        find first. */
-    if (state.surface === "ai" && state.selectedAiThreadId && !state.aiMessages[state.selectedAiThreadId] && !state.pending["aiMessages:" + state.selectedAiThreadId]) {
+    if (state.surface === "ai" && aiBrowserOwner(state) && state.selectedAiThreadId && !state.aiMessages[state.selectedAiThreadId] && !state.pending["aiMessages:" + state.selectedAiThreadId]) {
       loadAiMessages(state.selectedAiThreadId);
     }
+    if (state.surface === "ai" && aiBrowserOwner(state) && !state.aiDevicesLoaded) loadOwnerDevices(false);
     if (state.surface === "create" && !state.socialAccounts && !state.pending.socialAccounts) {
       state.pending.socialAccounts = true;
       loadSocialAccounts().then(function () { delete state.pending.socialAccounts; });
@@ -3299,6 +4488,9 @@
     if (state.surface === "create" && state.createView === "projects" && !state.pending.mediaModels && !window.CR.media.state.catalog) {
       state.pending.mediaModels = true;
       window.CR.media.loadCatalog().then(function () { delete state.pending.mediaModels; });
+    }
+    if (state.surface === "create" && state.createView === "live" && window.CR.liveStudio) {
+      window.CR.liveStudio.ensureLoaded();
     }
     if (state.surface === "work" && state.workView === "inbox" && state.selectedThreadId && !state.transcripts[state.selectedThreadId] && !state.pending["transcript:" + state.selectedThreadId]) {
       state.pending["transcript:" + state.selectedThreadId] = true;
@@ -3745,8 +4937,90 @@
   function openPalette() { var p = $("crPalette"); p.classList.add("is-open"); p.setAttribute("aria-hidden", "false"); var input = $("crPaletteInput"); input.value = ""; renderPalette(""); setTimeout(function () { input.focus(); }, 0); }
   function closePalette() { var p = $("crPalette"); p.classList.remove("is-open"); p.setAttribute("aria-hidden", "true"); }
 
+  function handleOwnerAiAction(action, el) {
+    var id = el && el.getAttribute("data-id");
+    if (action === "ai-panel") {
+      state.aiPanel = el.getAttribute("data-panel");
+      if (state.aiPanel !== "devices") closeAiSetup();
+      render(); if (state.aiPanel === "devices") loadOwnerDevices(true);
+    } else if (action === "ai-new-thread") {
+      stopAiVoiceListening(true); stopAiVoiceSpeech(); state.aiPanel = "chat"; state.aiChatError = null; state.aiReviewOf = null; state.aiAttachments = [];
+      createAiThread().catch(function () {});
+    } else if (action === "ai-select-thread") {
+      stopAiVoiceListening(true); stopAiVoiceSpeech();
+      if (state.selectedAiThreadId) state.aiDrafts[state.selectedAiThreadId] = state.aiChatDraft;
+      state.selectedAiThreadId = id; state.aiPanel = "chat"; state.aiChatDraft = state.aiDrafts[id] || "";
+      state.aiChatError = state.aiRuns[id] && state.aiRuns[id].error || null;
+      state.aiVoiceError = null; state.aiReviewOf = null; state.aiAttachments = []; syncSelectedAiRun(); render();
+    } else if (action === "ai-refresh-thread") {
+      if (state.selectedAiThreadId) loadAiMessages(state.selectedAiThreadId, true);
+      loadOwnerDevices(true);
+    } else if (action === "ai-earlier-messages") {
+      loadEarlierAiMessages(state.selectedAiThreadId);
+    } else if (action === "ai-more-threads") {
+      loadMoreAiThreads();
+    } else if (action === "ai-starter") {
+      state.aiChatDraft = el.getAttribute("data-prompt") || ""; render(); if ($("crAiComposer")) $("crAiComposer").focus();
+    } else if (action === "ai-copy-code") {
+      var code = el.closest(".cr-ai-code"); aiCopyText(code && code.querySelector("code").textContent, el);
+    } else if (action === "ai-copy-message") {
+      var copied = aiMessageById(id); if (copied) aiCopyText(copied.content, el);
+    } else if (action === "ai-retry") {
+      var original = aiMessageById(id), all = aiMessagesFor(state.selectedAiThreadId), user = original;
+      if (original && original.role !== "user") {
+        var turnId = original.metadata && original.metadata.agent_job_id;
+        user = all.find(function (m) { return m.role === "user" && m.metadata && m.metadata.agent_job_id === turnId; });
+        if (!user) user = all.slice(0, all.indexOf(original)).filter(function (m) { return m.role === "user"; }).pop();
+      }
+      if (user) {
+        state.aiAttachments = ((user.metadata && user.metadata.images) || []).filter(aiBase64Valid).map(function (b64) { return { base64: b64, preview: "data:image/jpeg;base64," + b64, bytes: aiBase64Bytes(b64), name: "Retried image" }; });
+        sendAiMessage(user.content, { inputMode: "text", speakReply: false });
+      }
+    } else if (action === "ai-review") {
+      var reviewed = aiMessageById(id); if (!reviewed) return true;
+      state.aiReviewOf = reviewed.metadata && reviewed.metadata.agent_job_id;
+      state.aiChatDraft = "Review this saved answer for accuracy, missing evidence and practical improvements. Explain any corrections clearly.";
+      render(); if ($("crAiDevice")) $("crAiDevice").focus();
+    } else if (action === "ai-cancel-review") {
+      state.aiReviewOf = null; render();
+    } else if (action === "ai-stop") {
+      var threadId = state.selectedAiThreadId, run = selectedAiRun(), task = run && run.task;
+      if (!task || !task.id || !coreToolAvailable("core.ai.turn.stop")) return true;
+      setAiRun(threadId, { stopRequested: true }); render();
+      callCoreTool("core.ai.turn.stop", { org_id: state.org.id, turn_id: task.id }).then(function () {
+        setAiRun(threadId, { pending: false, task: Object.assign({}, task, { status: "canceled" }), progress: null, stopped: true });
+        render(); return loadAiMessages(threadId, true);
+      }).catch(function (error) { setAiRun(threadId, { stopRequested: false }); if (state.selectedAiThreadId === threadId) state.aiChatError = error.message || "Stop was not confirmed. Reconnect to check the run."; render(); });
+    } else if (action === "ai-refresh-devices") loadOwnerDevices(true);
+    else if (action === "ai-add-device") { closeAiSetup(); state.aiAddDeviceOpen = true; state.aiDeviceError = null; render(); }
+    else if (action === "ai-pair-prime" && aiBrowserOwner(state) && primeEnrollmentAvailable()) { closeAiSetup(); state.aiAddDeviceOpen = "prime"; state.aiDeviceError = null; render(); }
+    else if (action === "ai-prime-enroll" && state.aiAddDeviceOpen === "prime") issueAiEnrollment(null);
+    else if (action === "ai-enroll") issueAiEnrollment(null);
+    else if (action === "ai-finish-enrollment") issueAiEnrollment(id);
+    else if (action === "ai-forget-enrollment") { closeAiSetup(); render(); }
+    else if (action === "ai-reveal-credential") { state.aiEnrollmentReveal = !state.aiEnrollmentReveal; render(); }
+    else if (action === "ai-copy-credential") { if (state.aiEnrollment && state.aiEnrollment.credential) aiCopyText(state.aiEnrollment.credential, el); }
+    else if (action === "ai-copy-setup-command") aiCopyText($("crAiSetupCommand") && $("crAiSetupCommand").textContent, el);
+    else if (action === "ai-download-setup") aiSetupDownload();
+    else if (action === "ai-copy-cleanup") { var heldDevice = state.aiDevices.find(function (device) { return OWNER_AI.deviceId(device) === id; }); aiCopyText(OWNER_AI.cleanupCommand(heldDevice), el); }
+    else if (action === "ai-device-rename") { state.aiRenameId = id; render(); }
+    else if (action === "ai-device-save-name") mutateAiDevice(id, "rename");
+    else if (action === "ai-device-pause") mutateAiDevice(id, "pause");
+    else if (action === "ai-device-resume") mutateAiDevice(id, "resume");
+    else if (action === "ai-device-test") testAiDevice(id);
+    else if (action === "ai-device-revoke") { state.aiRevokeId = id; render(); }
+    else if (action === "ai-device-cancel-revoke") { state.aiRevokeId = null; render(); }
+    else if (action === "ai-device-confirm-revoke") mutateAiDevice(id, "revoke");
+    else if (action === "ai-pair-create") { state.aiCreatePairOpen = true; render(); }
+    else if (action === "ai-pair-save") createAiPair();
+    else if (action === "ai-pair-benchmark") benchmarkAiPair(id);
+    else return false;
+    return true;
+  }
+
   function runAction(action, el) {
     if (!action) return;
+    if (action.indexOf("ai-") === 0 && handleOwnerAiAction(action, el)) return;
     if (action.indexOf("open-bridge:") === 0) { openBridge(action.split(":")[1]); return; }
     /* Generation owns its own actions; everything else falls through. */
     if (window.CR.media.handleAction(action, el)) return;
@@ -3758,7 +5032,7 @@
     else if (action === "ai-send") { var aiInput = $("crAiComposer"); sendAiMessage(aiInput && aiInput.value, { inputMode: "text", speakReply: false }); }
     else if (action === "ai-attach") { var picker = $("crAiAttach"); if (picker) picker.click(); }
     else if (action === "ai-remove-attachment") { var at = Number(el && el.getAttribute("data-index")); if (Number.isInteger(at) && at >= 0) state.aiAttachments.splice(at, 1); render(); }
-    else if (action === "ai-browser-toggle") { state.aiAllowBrowser = !state.aiAllowBrowser; render(); }
+    else if (action === "ai-browser-toggle" && !state.aiRouteTarget) { state.aiAllowBrowser = !state.aiAllowBrowser; render(); }
     else if (action === "ai-voice-toggle") { if (state.aiVoiceListening) { stopAiVoiceListening(false); render(); } else startAiVoiceTurn(); }
     else if (action === "ai-stop-speaking") { stopAiVoiceSpeech(); render(); }
     else if (action === "ai-speak-message") { var voiceMessage = aiMessageById(el && el.getAttribute("data-id")); if (voiceMessage && voiceMessage.role === "assistant") speakAiText(voiceMessage.content); }
@@ -3854,6 +5128,7 @@
       setSurface("work", "inbox");
     }
     else if (action === "refresh") load(true);
+    else if (action === "home-category") { state.homeCategory = (el && el.getAttribute("data-category")) || "all"; render(); }
     else if (action === "dismiss-notice") { state.notice = null; render(); }
     else if (action === "reload-control") location.reload();
     else if (action === "hero-command") handleCommand($("crHeroInput") && $("crHeroInput").value);
@@ -4270,6 +5545,21 @@
     if (window.CR.songTest) window.CR.songTest.bind($("crSurface"));
     if (window.CR.buildCode) window.CR.buildCode.bind($("crSurface"));
     if (window.CR.frontPage) window.CR.frontPage.bind($("crSurface"));
+    if (window.CR.liveStudio) window.CR.liveStudio.bind($("crSurface"));
+    if (state.systemView === "modules" && window.CR.moduleControls) window.CR.moduleControls.bind($("crSurface"));
+    var inboxSearch = $("crInboxSearch");
+    if (inboxSearch) {
+      inboxSearch.addEventListener("input", function () {
+        state.inboxQuery = inboxSearch.value;
+        var pos = inboxSearch.selectionStart;
+        render();
+        var next = $("crInboxSearch");
+        if (next) {
+          next.focus();
+          try { if (pos !== null) next.setSelectionRange(pos, pos); } catch (e) {}
+        }
+      });
+    }
     /* a NAV mount point whose module has registered binds its own view */
     var slotMod = state.leaf && state.leaf.leaf.renderer === "slot" && window.CR[state.leaf.leaf.module];
     if (slotMod && typeof slotMod.bind === "function") slotMod.bind($("crSurface"), { request: request, orgId: state.org && state.org.id });
@@ -4343,12 +5633,39 @@
     }
     var aiAttach = $("crAiAttach");
     if (aiAttach) aiAttach.addEventListener("change", function () { addAiAttachments(aiAttach.files); });
+    var aiHistory = $("crAiHistory");
+    if (aiHistory) aiHistory.addEventListener("toggle", function () { if (aiHistory.isConnected) state.aiHistoryOpen = aiHistory.open; });
+    var aiTools = $("crAiComposeTools");
+    if (aiTools) { aiTools.open = state.aiToolsOpen; aiTools.addEventListener("toggle", function () { if (aiTools.isConnected) state.aiToolsOpen = aiTools.open; }); }
+    var aiSearch = $("crAiHistorySearch");
+    if (aiSearch) aiSearch.addEventListener("input", function () {
+      state.aiHistorySearch = aiSearch.value;
+      searchAiHistory();
+    });
+    if (aiSearch && state.aiHistorySearch) applyAiHistoryFilter();
+    /* The composer grows with the message, up to a third of the screen. */
+    var aiBox = $("crAiComposer");
+    if (aiBox && aiBox.style) {
+      var growAiBox = function () { aiBox.style.height = "auto"; aiBox.style.height = Math.min(aiBox.scrollHeight || 0, Math.round((window.innerHeight || 800) * .33)) + "px"; };
+      aiBox.addEventListener("input", growAiBox);
+      if (aiBox.value) growAiBox();
+    }
+    var aiModel = $("crAiModel");
+    if (aiModel) aiModel.addEventListener("change", function () { state.aiImplementation = aiModel.value; rememberAiRoute(); render(); });
+    var aiDevice = $("crAiDevice");
+    if (aiDevice) aiDevice.addEventListener("change", function () {
+      state.aiRouteSelection = aiDevice.value;
+      var device = state.aiDevices.find(function (item) { return "node:" + OWNER_AI.deviceId(item) === aiDevice.value; });
+      state.aiRouteTarget = device ? OWNER_AI.targetRole(device) : aiDevice.value.indexOf("missing:") === 0 ? aiDevice.value.slice(8) : "";
+      if (state.aiRouteTarget || aiDevice.value === "prim2") state.aiAllowBrowser = false;
+      state.aiChatError = null; rememberAiRoute(); render();
+    });
     var aiComposerInput = $("crAiComposer");
     if (aiComposerInput) {
       aiComposerInput.value = state.aiChatDraft || "";
-      aiComposerInput.addEventListener("input", function () { state.aiChatDraft = aiComposerInput.value; });
+      aiComposerInput.addEventListener("input", function () { state.aiChatDraft = aiComposerInput.value; if (state.selectedAiThreadId) state.aiDrafts[state.selectedAiThreadId] = aiComposerInput.value; });
       aiComposerInput.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" && !e.shiftKey) {
+        if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
           e.preventDefault();
           var send = document.querySelector('[data-action="ai-send"]');
           if (send && !send.disabled) send.click();
@@ -4547,6 +5864,7 @@
   /* The shell's place survives an account change; nothing else in `state`. */
   var SHELL_KEYS = ["route", "leaf", "section", "surface", "workView", "createView", "systemView", "analyticsSection", "analyticsApplied", "health", "publicRecord"];
   function concealPrivateState() {
+    if (ownerDesktop) ownerDesktop.clear();
     if (authority.abort) { try { authority.abort.abort(); } catch (e) {} authority.abort = null; }
     if (authority.scope) { try { authority.scope.abort(); } catch (e) {} authority.scope = null; }
     stopAiVoiceListening(true); stopAiVoiceSpeech();
@@ -4733,8 +6051,13 @@
       if (state.sources.leads.ok) state.sources.leads = okResult(state.leads);
       state.siteRequests = rowsOf(state.sources.siteRequests); state.jobs = rowsOf(state.sources.jobs);
       state.aiThreads = rowsOf(state.sources.aiThreads);
+      state.aiThreadOffset = state.aiThreads.length; state.aiThreadHasMore = state.aiThreads.length === 100;
       if (state.selectedAiThreadId && !aiThreadById(state.selectedAiThreadId)) state.selectedAiThreadId = null;
-      if (!state.selectedAiThreadId && state.aiThreads.length) state.selectedAiThreadId = state.aiThreads[0].id;
+      if (!state.selectedAiThreadId && state.aiThreads.length) {
+        var scope = aiRouteScope(), previous = null;
+        try { if (scope) previous = window.sessionStorage.getItem(scope + ".active"); } catch (e) {}
+        state.selectedAiThreadId = previous && aiThreadById(previous) ? previous : state.aiThreads[0].id;
+      }
       state.mediaAssets = rowsOf(state.sources.mediaAssets); state.mediaJobs = rowsOf(state.sources.mediaJobs);
       state.campaigns = rowsOf(state.sources.campaigns); state.variants = rowsOf(state.sources.variants);
       state.publishJobs = rowsOf(state.sources.publishJobs); state.posts = rowsOf(state.sources.posts);
@@ -4779,13 +6102,34 @@
     document.addEventListener("keydown", function (e) { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openPalette(); } if (e.key === "Escape") { if ($("crPalette").classList.contains("is-open")) closePalette(); else if ($("crMoreSheet") && !$("crMoreSheet").hidden) { closeMore(); if ($("crMore")) $("crMore").focus(); } else closeInspector(); } });
     window.addEventListener("hashchange", function () {
       if (location.hash === state.route) return;
-      var before = state.surface;
-      readHash(); setHash(true);
-      if (before === "ai" && state.surface !== "ai") { stopAiVoiceListening(true); stopAiVoiceSpeech(); }
-      state.selectedProjectId = null; closeInspector(); closeMore(); render();
+      token().then(function (t) {
+        if (authority.principal !== undefined && principalOf(t) !== authority.principal) {
+          if (reconcileAuthority(null)) return;
+        }
+        if (!t && String(location.hash || "").toLowerCase().indexOf("#sell:store:marketplace") !== 0) {
+          $("crApp").hidden = true;
+          $("cpGate").hidden = false;
+          return;
+        }
+        if (!t && $("crApp").hidden) {
+          $("cpGate").hidden = true;
+          $("crApp").hidden = false;
+        }
+        var before = state.surface;
+        readHash(); setHash(true);
+        if (before === "ai" && state.surface !== "ai") { stopAiVoiceListening(true); stopAiVoiceSpeech(); closeAiSetup(); }
+        state.selectedProjectId = null; closeInspector(); closeMore(); render();
+      });
     });
   }
-  function tryResume() { token().then(function (t) { if (t && $("crApp").hidden) boot(); }); }
+  function tryResume() {
+    token().then(function (t) {
+      if (t && $("crApp").hidden) { boot(); return; }
+      if (!t && $("crApp").hidden && String(location.hash || "").toLowerCase().indexOf("#sell:store:marketplace") === 0) {
+        $("cpGate").hidden = true; $("crApp").hidden = false; readHash(); setHash(true); render();
+      }
+    });
+  }
   /* The media module renders into the Create canvas and needs the shell's
      request client, panel chrome and render loop. It owns nothing else. */
   if (window.CR.analytics) window.CR.analytics.init({ request: request, supa: supa });
@@ -4810,6 +6154,34 @@
   if (window.CR.songTest) window.CR.songTest.init({ supa: supa, render: render });
   if (window.CR.buildCode) window.CR.buildCode.init({ request: request, render: render, orgId: function () { return state.org && state.org.id; } });
   if (window.CR.frontPage) window.CR.frontPage.init({ request: request, render: render });
+  if (window.CR.liveStudio) window.CR.liveStudio.init({ request: request, render: render });
+  if (window.CR.marketplace) window.CR.marketplace.init({
+    request: request,
+    render: render,
+    apiBase: API,
+    token: token,
+    openGate: function () {
+      var app = $("crApp"), gate = $("cpGate");
+      if (app) app.hidden = true;
+      if (gate) gate.hidden = false;
+    }
+  });
+  if (window.CR.moduleControls) window.CR.moduleControls.init({ request: request, render: render });
+  if ((window.CR.lyricsReview || window.CR.stemsPanel) && !window.CR.lyrics) {
+    window.CR.lyrics = {
+      render: function () {
+        return (window.CR.stemsPanel ? window.CR.stemsPanel.render() : "") +
+          (window.CR.lyricsReview ? window.CR.lyricsReview.render() : "");
+      },
+      bind: function (root) {
+        if (window.CR.stemsPanel) window.CR.stemsPanel.bind(root);
+        if (window.CR.lyricsReview) window.CR.lyricsReview.bind(root);
+      }
+    };
+  }
+  window.addEventListener("mcc:os-modules", function () {
+    if ($("crApp") && !$("crApp").hidden) render();
+  });
 
   window.CR.media.init({
     request: request,
@@ -4830,6 +6202,55 @@
     }
   });
 
-  function init() { bindAuthorityLifecycle(); bindAuth(); bindShell(); bindActions(document); tryResume(); setTimeout(tryResume, 700); }
+  /* The native desktop bridge exists on one origin. That is production, except on the isolated
+     staging page: that page carries the marker the staging server renders into it (production
+     control.html has none), and only a loopback http origin is accepted, so the bridge can be
+     exercised by a staging build of the desktop app without touching production. */
+  var ownerDesktopOrigin = (window.MCC_SITE && window.MCC_SITE.platform && window.MCC_SITE.platform.origin) || "";
+  var ownerStagingMarker = document.querySelector && document.querySelector('meta[name="mccluster-staging"]');
+  if (ownerStagingMarker && ownerStagingMarker.content === "owner-ai-isolated-runtime" && location.protocol === "http:" && /^(127\.0\.0\.1|\[::1\])$/.test(location.hostname) && location.port) ownerDesktopOrigin = location.origin;
+  var ownerDesktopRoom = ownerDesktopOrigin + "/control.html#home:ask";
+  var ownerDesktop = null;
+  if (window.CR.ownerDesktop && location.origin === ownerDesktopOrigin && location.pathname === "/control.html") {
+    ownerDesktop = window.CR.ownerDesktop.install({
+      uuid: newAiTurnId,
+      access: function () {
+        if (location.href !== ownerDesktopRoom || window.top !== window ||
+            state.surface !== "ai" || authority.reloading || authority.spent || !aiBrowserOwner(state) ||
+            !state.workspace.enabled || state.workspace.org_id !== state.org.id || !state.sources.workspace?.ok ||
+            !authority.principal || authority.principal === "opaque" || storedPrincipal() !== authority.principal) return null;
+        return { gen: authority.gen, principal: authority.principal, org: state.org.id };
+      },
+      schema: async function () {
+        var tools = (await coreMcp("tools/list", {}))?.tools;
+        return { submit: aiToolSchema(tools, "core.ai.turn.submit"), canStop: Boolean(aiToolSchema(tools, "core.ai.turn.stop")) };
+      },
+      devices: function (org) { return callCoreTool("core.compute.devices.list", { org_id: org }); },
+      ready: OWNER_AI.targetReady,
+      thread: function (org, id) {
+        return supa("ops_ai_threads?select=id,org_id,created_by,status&org_id=eq." + encodeURIComponent(org) + "&id=eq." + encodeURIComponent(id) + "&limit=1");
+      },
+      threads: function (org, subject) {
+        return supa("ops_ai_threads?select=id,org_id,created_by,status,title&org_id=eq." + encodeURIComponent(org) +
+          "&created_by=eq." + encodeURIComponent(subject) + "&status=eq.active&order=last_message_at.desc,id.desc&limit=40");
+      },
+      turns: function (org, subject, id) {
+        return supa("ops_ai_messages?select=id,org_id,thread_id,role,content,route:metadata->workspace_route,actor:metadata->>actor_user_id," +
+          "actor_kind:metadata->>actor_kind,job:metadata->>agent_job_id,status:metadata->>task_status&role=eq.user&org_id=eq." +
+          encodeURIComponent(org) + "&thread_id=eq." + encodeURIComponent(id) + "&metadata->>actor_user_id=eq." + encodeURIComponent(subject) +
+          "&metadata->>actor_kind=eq.owner&metadata->workspace_route->>target=in.(ovh,prime,connected)&order=created_at.desc,id.desc&limit=40");
+      },
+      createThread: function (org, id) {
+        return supa("ops_ai_threads?on_conflict=id", { method: "POST", body: { id: id, org_id: org, title: "New chat" },
+          prefer: "resolution=ignore-duplicates,return=minimal" });
+      },
+      submit: function (args) { return callCoreTool("core.ai.turn.submit", args); },
+      get: function (args) { return callCoreTool("core.ai.turn.get", args); },
+      stop: function (args) { return callCoreTool("core.ai.turn.stop", args); }
+    });
+    Object.defineProperty(window, "McClusterOwnerChatV1", { value: ownerDesktop.api });
+  }
+
+  function init() { state.aiHistoryOpen = Boolean(window.matchMedia && window.matchMedia("(min-width:960px)").matches); bindAuthorityLifecycle(); bindAuth(); bindShell(); bindActions(document); tryResume(); setTimeout(tryResume, 700); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

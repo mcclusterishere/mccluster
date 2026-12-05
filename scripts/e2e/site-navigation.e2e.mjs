@@ -5,6 +5,8 @@ import {readFile, mkdir, writeFile} from 'node:fs/promises';
 import {resolve, join, extname, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
+/* the owner's bar: seven shared doors and the Control apps after Home, Inbox and Analytics (Sell, Music, Create, Uprise, System) */
+const OWNER_TABS=12;
 const ROOT=fileURLToPath(new URL('../../',import.meta.url));
 const OUT=process.argv[2]||'/tmp/site-navigation-proof';
 const {chromium}=createRequire(join(process.env.PLAYWRIGHT_DIR||'/opt/node-tools/node_modules','x'))('playwright');
@@ -73,7 +75,7 @@ try{
     const {ctx,page,auth,errors}=await setup(width);
     await page.goto(BASE+'/control.html?org=o1#home');
     await page.waitForSelector('body[data-admin-navigation][data-site-navigation]');
-    check(width+' owner never sees the guest three-tab bar during entry',await page.evaluate(()=>__navFrames.every(n=>n===10)),await page.evaluate(()=>__navFrames));
+    check(width+' owner never sees the guest three-tab bar during entry',await page.evaluate(n=>__navFrames.every(x=>x===n),OWNER_TABS),await page.evaluate(()=>__navFrames));
     check(width+' profile is top right',await topRight(page));
     const keys=await page.locator('.appbar [data-appnav]').evaluateAll(nodes=>nodes.map(n=>n.dataset.appnav));
     check(width+' Inbox is directly left of Home and Games directly right of World',keys.indexOf('admin-inbox')+1===keys.indexOf('admin-home')&&keys.indexOf('world')+1===keys.indexOf('games'));
@@ -130,14 +132,14 @@ try{
 
     for(const path of ['/license.html','/brief.html','/music-admin.html','/member-front.html?handle=qa-member','/city-arcade.html','/game-hub.html','/prim3-tactics-preview.html','/equity-uprise.html','/control.html?org=o1#analytics','/control.html?org=o1#home']){
       await page.goto(BASE+path);await page.waitForSelector('body[data-admin-navigation][data-site-navigation]');
-      check(width+' consistent owner bar on '+path,await page.evaluate(()=>document.querySelectorAll('.appbar [data-appnav]').length===10&&__navFrames.every(n=>n===10)));
+      check(width+' consistent owner bar on '+path,await page.evaluate(n=>document.querySelectorAll('.appbar [data-appnav]').length===n&&__navFrames.every(x=>x===n),OWNER_TABS));
       check(width+' one ordered accessible dock on '+path,await page.evaluate(()=>{
         const bars=document.querySelectorAll('.appbar'),tabs=[...bars[0].querySelectorAll('[data-appnav]')];
-        return bars.length===1&&tabs.map(x=>x.dataset.appnav).join(',')==='music,admin-inbox,admin-home,home,analytics,world,games,admin-sell,admin-create,admin-system'&&tabs.every(x=>{const r=x.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.bottom<=innerHeight;});
+        return bars.length===1&&tabs.map(x=>x.dataset.appnav).join(',')==='music,admin-inbox,admin-home,home,analytics,world,games,admin-sell,admin-music,admin-create,admin-uprise,admin-system'&&tabs.every(x=>{const r=x.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.bottom<=innerHeight;});
       }));
     }
     const routes=await page.evaluate(()=>CR.workspaceCore.routes.map(r=>r.hash));
-    for(const hash of routes){await page.evaluate(h=>{location.hash=h;},hash);await page.waitForFunction(h=>location.hash===h&&document.getElementById('crSurface')?.childElementCount>0,hash);check(width+' owner navigation stable at '+hash,await page.evaluate(()=>document.querySelectorAll('.appbar [data-appnav]').length===10&&!document.querySelector('#crInspector')?.classList.contains('is-open')));}
+    for(const hash of routes){await page.evaluate(h=>{location.hash=h;},hash);await page.waitForFunction(h=>location.hash===h&&document.getElementById('crSurface')?.childElementCount>0,hash);check(width+' owner navigation stable at '+hash,await page.evaluate(n=>document.querySelectorAll('.appbar [data-appnav]').length===n&&!document.querySelector('#crInspector')?.classList.contains('is-open'),OWNER_TABS));}
     // Permission withdrawal is checked when opening, not trusted from an old UI.
     auth.status=403;await page.click('#mccControlToggle');
     await page.waitForFunction(()=>!window.MCC_BAR.admin());
@@ -329,7 +331,7 @@ try{
     await page.screenshot({path:join(OUT,'globe-owner-'+width+'.png')});
     await page.locator('.appbar [data-appnav="admin-inbox"]').click();await page.waitForURL('**/control.html#people:inbox:conversations');
     await page.waitForSelector('body[data-admin-navigation]');
-    check(width+' globe to Inbox retains ten destinations',await page.locator('.appbar [data-appnav]').count()===10);
+    check(width+' globe to Inbox retains every owner destination',await page.locator('.appbar [data-appnav]').count()===OWNER_TABS);
     await ctx.close();
   }
   {
@@ -344,7 +346,7 @@ try{
      await page.goto(BASE+path);await page.waitForFunction(()=>window.MCC_BAR?.auth().verified);
      await page.waitForFunction(()=>document.body.dataset.siteNavigation==='ready');
      if(persona==='owner')await page.waitForSelector('body[data-admin-navigation]');
-     check(width+' '+persona+' direct entry '+path,await page.locator('.appbar').count()===1&&await page.locator('.appbar [data-appnav]').count()===(persona==='owner'?10:3));
+     check(width+' '+persona+' direct entry '+path,await page.locator('.appbar').count()===1&&await page.locator('.appbar [data-appnav]').count()===(persona==='owner'?OWNER_TABS:3));
      if(path.includes('#create:front-page')&&persona==='owner'){await page.locator('[data-cfp-root]').waitFor();check(width+' actual editor remains mounted',await page.locator('[data-cfp-form]').isVisible());}
      if(path.startsWith('/action-globe')&&persona!=='guest'){
        // Mount the actual legacy shortcuts to exercise the duplication seen
@@ -380,7 +382,7 @@ try{
   const scroll=async n=>{await dock.evaluate((el,n)=>{el.style.scrollSnapType='none';el.scrollLeft=n;},n);await page.waitForFunction(()=>{const d=document.querySelector('.appbar'),b=document.querySelectorAll('#mccDockHints button');return b[0].hidden===(d.scrollLeft<=2)&&b[1].hidden===(d.scrollLeft>=d.scrollWidth-d.clientWidth-2);});};
   const visible=async()=>dock.evaluate(el=>{const a=el.querySelector(':focus')||el.querySelector('[aria-current="page"]'),r=a?.getBoundingClientRect(),d=el.getBoundingClientRect();return !!r&&r.left>=d.left-1&&r.right<=d.right+1;});
   check(width+' dock has no script errors',errors.length===0,errors);
-  check(width+' registry adds Sell Create System once',await dock.locator('[data-dock-section]').count()===3);
+  check(width+' registry adds Sell, Music, Create, Uprise and System once',await dock.locator('[data-dock-section]').count()===5);
   await scroll(0);
   if(width===390){
     check('phone initial hint only right',await left.isHidden()&&await right.isVisible(),await dock.evaluate(el=>({left:el.scrollLeft,width:el.clientWidth,scroll:el.scrollWidth,hints:document.getElementById('mccDockHints').outerHTML})));
@@ -415,7 +417,7 @@ try{
   auth.status=403;await page.evaluate(()=>MCC_BAR.verifyAdmin());
   check(width+' member role removes extra destinations and hints',await dock.locator('[data-appnav]').count()===3&&await page.locator('#mccDockHints').isHidden());
   auth.status=200;await page.evaluate(()=>MCC_BAR.verifyAdmin());await page.waitForSelector('body[data-admin-navigation]');
-  check(width+' owner role restores registry without duplicates',await dock.locator('[data-appnav]').count()===10&&await page.locator('#mccDockHints').count()===1);
+  check(width+' owner role restores registry without duplicates',await dock.locator('[data-appnav]').count()===OWNER_TABS&&await page.locator('#mccDockHints').count()===1);
   await ctx.close();
  }
 }finally{await writeFile(join(OUT,'results.json'),JSON.stringify(results,null,2));await browser.close();}

@@ -27,12 +27,12 @@ test('the operator registry has one physical admin destination',async()=>{
   }
 });
 
-test('Control is six sections from one NAV definition, and the old views are derived from it',async()=>{
+test('Control is eight apps from one NAV definition, and the old views are derived from it',async()=>{
   const [html,js,nav]=await Promise.all([read('control.html'),read('js/control-room-v2.js'),read('js/control-room/nav.js')]);
   const scope={window:{}};
   new Function('window',nav.replace('typeof window === "undefined" ? globalThis : window','window'))(scope.window);
   const N=scope.window.CR.nav;
-  assert.deepEqual(N.NAV.map(s=>s.id),['home','people','sell','create','insights','system']);
+  assert.deepEqual(N.NAV.map(s=>s.id),['home','people','sell','music','create','insights','uprise','system']);
   /* one nav element in the page, drawn from NAV; no hand-written rail or bottom bar */
   assert.match(html,/<nav class="cr-sections" id="crSections"/);
   assert.doesNotMatch(html,/data-surface=|class="cr-rail|class="cr-bottom/);
@@ -110,7 +110,7 @@ test('mobile Control navigation stays five primary destinations',async()=>{
   const N=scope.window.CR.nav;
   /* four phone sections plus More: the bar never becomes a room directory */
   assert.deepEqual(N.phoneSections().map(s=>s.id),['home','people','sell','create']);
-  assert.deepEqual(N.moreSections().map(s=>s.id),['insights','system']);
+  assert.deepEqual(N.moreSections().map(s=>s.id),['music','insights','uprise','system']);
   assert.match(js,/id="crMore" aria-haspopup="dialog"/);
 });
 
@@ -199,7 +199,7 @@ test('Home public record reads the canonical SEO authority files and exposes ope
   ]){
     assert.ok(js.includes(path),path+' is not wired into the public record source');
   }
-  assert.match(js,/panel\("Public record", "canonical search authority", renderPublicRecord\(\), "cr-span-12"\)/);
+  assert.match(js,/<details class="cro-details">[\s\S]*?renderPublicRecord\(\)/);
   assert.match(js,/verification_status === "verified" && item\.publish === true/);
   for(const href of [
     'newsroom.html',
@@ -376,7 +376,7 @@ test('AI replies show what the resident turn checked on the web', async()=>{
   assert.doesNotMatch(grounded,/javascript:/);
   assert.match(render({metadata:{current_research:{attempted:true,ok:false,sources:[]}}}),/Web check failed · answer may be out of date/);
   assert.match(render({metadata:{current_research:{attempted:true,ok:true,sources:[]}}}),/no results · answer may be out of date/);
-  assert.match(js,/\(mine \? "" : aiResearchHtml\(message\)\)/,'assistant messages render their research line');
+  assert.match(js,/\(mine \? ['"]{2} : (?:aiErrorHtml\(message\) \+ )?aiResearchHtml\(message\)/,'assistant messages render their research line');
 });
 
 test('Work carries the post-sale graph as stored records, with honest payment verification', async()=>{

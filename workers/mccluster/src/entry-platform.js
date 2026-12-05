@@ -19,6 +19,7 @@ import { handleCreatorCheckout } from './creator-billing.js';
 import { handleActionConnect } from './action-connect.js';
 import { handleCreatorBillingWebhook } from './creator-billing-webhook.js';
 import { handleCreatorEntitlement } from './creator-entitlement.js';
+import { handleOsModules, handleOsWebhook } from './os/modules.js';
 import { handleCreatorPublish } from './creator-site-publish.js';
 import { handleCreatorSiteView } from './creator-site-view.js';
 import { handleLiveMissions, runLiveMaintenance } from './live/index.js';
@@ -92,6 +93,8 @@ export default {
 
       const billingWebhook = await handleCreatorBillingWebhook(request, env);
       if (billingWebhook) return billingWebhook;
+      const osWebhook = await handleOsWebhook(request, env);
+      if (osWebhook) return osWebhook;
       /* live missions (./live/index.js): flagged off with LIVE_MISSIONS_ENABLED;
          its Cloudflare webhooks authenticate themselves, so it sits before the key gate */
       const live = await handleLiveMissions(request, env);
@@ -123,6 +126,8 @@ export default {
       if (actionConnect) return actionConnect;
       const creatorCheckout = await handleCreatorCheckout(request, env);
       if (creatorCheckout) return creatorCheckout;
+      const osModulesResponse = await handleOsModules(request, env);
+      if (osModulesResponse) return osModulesResponse;
       const computeResponse = await handleComputeApi(request, env);
       if (computeResponse) return computeResponse;
       const planResponse = await handlePlatformPlanApi(request, env);

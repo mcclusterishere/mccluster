@@ -1080,6 +1080,14 @@ async function handleMnet(req,env,path,url){
     const liveAdmin=async()=>(await userRpc(req,env,'eu_is_admin',{}))===true;
     const cleanCategory=(v)=>String(v||'').toLowerCase().trim();
     const cleanKind=(v)=>String(v||'').toLowerCase().trim();
+    const validRtmpTarget=(raw)=>{
+      const txt=String(raw||'').trim();if(!txt||txt.length>300)return null;
+      let u;try{u=new URL(txt);}catch{return null;}
+      if(!['rtmp:','rtmps:'].includes(u.protocol)||u.username||u.password||!u.hostname)return null;
+      const h=u.hostname.toLowerCase();
+      if(h==='localhost'||h.endsWith('.local')||h.endsWith('.internal')||/^(127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|0\.|\[?::)/.test(h)||/^\d{1,3}(?:\.\d{1,3}){3}$/.test(h))return null;
+      return u.href;
+    };
     const roomSlug=(title)=>{const root=String(title||'room').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,62)||'room';return `${root}-${crypto.randomUUID().slice(0,6)}`};
 
     if(path==='/v1/mnet/live/eligibility'&&req.method==='GET'){
@@ -1231,10 +1239,11 @@ async function handleMnet(req,env,path,url){
       for(const o of open||[])await endLiveSession(env,o,user.id,'replaced');
       const input=await cfStream(env,'POST','/live_inputs',{meta:{name:`action-network-live ${room.slug} ${muid}`},recording:{mode:'off'}});
       const whip=input?.webRTC?.url,whep=input?.webRTCPlayback?.url;
+      const rtmps=input?.rtmps?.url?{url:input.rtmps.url,stream_key:input.rtmps.streamKey||''}:null;
       if(!input?.uid||!whip||!whep){if(input?.uid)await cfStream(env,'DELETE',`/live_inputs/${input.uid}`).catch(()=>{});return fail(req,env,'Cloudflare did not return a live input.',502);}
       const rows=await service(env,'network_live_sessions',{method:'POST',headers:{prefer:'return=representation'},body:JSON.stringify({host_m_uid:muid,host_user_id:user.id,title,status:'starting',cf_input_uid:input.uid,whep_url:whep,room_id:room.id,room_kind:room.room_kind,category_key:room.category_key,action_mission_id:room.action_mission_id,cohort_id:room.cohort_id,music_object_id:room.music_object_id,seat_limit:room.seat_limit,support_enabled:false,...(liveCountry?{country_code:liveCountry}:{})})});
       const sess=rows?.[0];
-      return reply(req,env,{session:{id:sess.id,title:sess.title,whep_url:whep,status:sess.status,room_id:room.id,room_kind:room.room_kind,category_key:room.category_key,action_mission_id:room.action_mission_id,music_object_id:room.music_object_id,seat_limit:room.seat_limit},room,whip_url:whip,stage:{transport:'single_host_stream',multi_seat_ready:false}},201);
+      return reply(req,env,{session:{id:sess.id,title:sess.title,whep_url:whep,status:sess.status,room_id:room.id,room_kind:room.room_kind,category_key:room.category_key,action_mission_id:room.action_mission_id,music_object_id:room.music_object_id,seat_limit:room.seat_limit},room,whip_url:whip,rtmps,stage:{transport:'single_host_stream',transports:['whip',...(rtmps?['rtmps']:[])],multi_seat_ready:false}},201);
     }
 
     const watch=path.match(/^\/v1\/mnet\/live\/([0-9a-f-]{36})\/watch$/i);
@@ -1301,7 +1310,41 @@ async function handleMnet(req,env,path,url){
       if(act==='publish'&&req.method==='GET'){
         const input=await cfStream(env,'GET',`/live_inputs/${sess.cf_input_uid}`);
         if(!input?.webRTC?.url)return fail(req,env,'The live input is gone. Start a new broadcast.',410);
-        return reply(req,env,{whip_url:input.webRTC.url,whep_url:sess.whep_url});
+        const rtmps=input?.rtmps?.url?{url:input.rtmps.url,stream_key:input.rtmps.streamKey||''}:null;
+        return reply(req,env,{whip_url:input.webRTC.url,whep_url:sess.whep_url,rtmps});
+      }
+    }
+    const outRoute=path.match(/^\/v1\/mnet\/live\/([0-9a-f-]{36})\/outputs(?:\/([a-z0-9_-]{3,80}))?$/i);
+    if(outRoute){
+      const rows=await service(env,`network_live_sessions?id=eq.${outRoute[1]}&select=*&limit=1`),sess=rows?.[0];
+      if(!sess||sess.host_user_id!==user.id)return fail(req,env,'Broadcast not found',404);
+      if(sess.status==='ended')return fail(req,env,'This broadcast has ended.',410);
+      if(!sess.cf_input_uid||!liveEnabled(env))return fail(req,env,'Live video is not switched on yet.',503);
+      const outId=outRoute[2]||null;
+      const sanitizeOutput=(o)=>({uid:o?.uid||null,url:o?.url||'',enabled:o?.enabled!==false});
+      if(!outId&&req.method==='GET'){
+        const list=await cfStream(env,'GET',`/live_inputs/${sess.cf_input_uid}/outputs`);
+        return reply(req,env,{outputs:(Array.isArray(list)?list:[]).map(sanitizeOutput)});
+      }
+      if(!outId&&req.method==='POST'){
+        const b=await json(req);
+        const target=validRtmpTarget(b.url);
+        const streamKey=typeof b.stream_key==='string'?b.stream_key.trim():'';
+        if(!target)return fail(req,env,'Enter a public rtmps:// or rtmp:// ingest URL',400);
+        if(!streamKey||streamKey.length>512)return fail(req,env,'Enter the destination stream key',400);
+        const current=await cfStream(env,'GET',`/live_inputs/${sess.cf_input_uid}/outputs`);
+        if(Array.isArray(current)&&current.length>=8)return fail(req,env,'Maximum 8 restream destinations per session',409);
+        const created=await cfStream(env,'POST',`/live_inputs/${sess.cf_input_uid}/outputs`,{url:target,streamKey,enabled:b.enabled!==false});
+        return reply(req,env,{output:sanitizeOutput(created||{url:target,enabled:b.enabled!==false})},201);
+      }
+      if(outId&&req.method==='PUT'){
+        const b=await json(req);
+        const updated=await cfStream(env,'PUT',`/live_inputs/${sess.cf_input_uid}/outputs/${outId}`,{enabled:Boolean(b.enabled)});
+        return reply(req,env,{output:sanitizeOutput(updated||{uid:outId,enabled:Boolean(b.enabled)})});
+      }
+      if(outId&&req.method==='DELETE'){
+        await cfStream(env,'DELETE',`/live_inputs/${sess.cf_input_uid}/outputs/${outId}`);
+        return reply(req,env,{deleted:true,uid:outId});
       }
     }
     return fail(req,env,'Not found',404);

@@ -10,6 +10,10 @@
 (function (root) {
   "use strict";
 
+  if (root.MCC_MUSIC) return;
+  try {
+    if (root.parent !== root && root.parent.MCC_MUSIC_JOURNEYS?.attachEngine(root)) return;
+  } catch (_) { /* no transport access through unrelated/cross-origin embeds */ }
   var doc = root.document;
   /* IN A VIEW (music slice M5, js/music-shell.js): this document is a music page shown over the one that plays.
      It makes no Audio, no mini player, no Now sheet and no Now Playing, and banks and restores nothing: its
@@ -489,14 +493,7 @@
       }
     }
 
-    doc.querySelectorAll("[data-music-play]").forEach(function (b) {
-      var creatorId = b.getAttribute("data-creator-track");
-      var same = creatorId
-        ? current && String(current.creatorTrackId || "") === String(creatorId)
-        : current && key(b.getAttribute("data-album"), b.getAttribute("data-track")) === key(current.albumSlug, current.title);
-      b.classList.toggle("is-playing", same && wanted);
-      b.setAttribute("aria-pressed", same && wanted ? "true" : "false");
-    });
+    paintSurface(doc, wanted);
     root.dispatchEvent(new CustomEvent("mcc:music-state", {detail:{title:current.title, access:currentAccess, playing:wanted}}));
     tellBar(current, wanted);
   }
@@ -1340,22 +1337,43 @@
     if (had) { var to = doc.getElementById(next); if (to && to.focus) to.focus(); }
   }
 
-  doc.addEventListener("click", function (e) {
-    var b = e.target && e.target.closest ? e.target.closest("[data-music-play]") : null;
-    if (!b) return;
-    e.preventDefault();
-    e.stopPropagation();
-    var creatorId = b.getAttribute("data-creator-track");
-    if (creatorId) openCreatorTrack(creatorId).catch(function () {});
-    else openTrack(b.getAttribute("data-album"), b.getAttribute("data-track")).catch(function () {});
-  }, true);
-  doc.addEventListener("keydown", function (e) {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    var b = e.target && e.target.closest ? e.target.closest('[data-music-play][role="button"]') : null;
-    if (!b) return;
-    e.preventDefault();
-    b.click();
-  });
+  function bindSurface(surface) {
+    function click(e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-music-play]") : null;
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      var creatorId = b.getAttribute("data-creator-track");
+      if (creatorId) openCreatorTrack(creatorId).catch(function () {});
+      else openTrack(b.getAttribute("data-album"), b.getAttribute("data-track")).catch(function () {});
+    }
+    function keyboard(e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var b = e.target.closest?.('[data-music-play][role="button"]');
+      if (b) { e.preventDefault(); b.click(); }
+    }
+    var repaint = function () { paintSurface(surface); };
+    surface.addEventListener("click", click, true);
+    surface.addEventListener("keydown", keyboard);
+    root.addEventListener("mcc:music-state", repaint);
+    repaint();
+    return function () {
+      surface.removeEventListener("click", click, true); surface.removeEventListener("keydown", keyboard);
+      root.removeEventListener("mcc:music-state", repaint);
+    };
+  }
+  bindSurface(doc);
+
+  function paintSurface(surface, wantedOverride) {
+    var active = typeof wantedOverride === "boolean" ? wantedOverride : intendsPlay();
+    surface.querySelectorAll("[data-music-play]").forEach(function (b) {
+      var creatorId = b.getAttribute("data-creator-track");
+      var same = creatorId
+        ? current && String(current.creatorTrackId || "") === String(creatorId)
+        : current && key(b.getAttribute("data-album"), b.getAttribute("data-track")) === key(current.albumSlug, current.title);
+      b.classList.toggle("is-playing", same && active);
+      b.setAttribute("aria-pressed", same && active ? "true" : "false");
+    });
+  }
 
   /* RESUME WHERE YOU LEFT OFF, ON ANY DEVICE (decision D-8, a default pending Matthew). The record this
      engine plays is banked where the album and the pocket bank theirs (js/pip.js: this device, and for a
@@ -1444,6 +1462,7 @@
   if (!hookGate()) root.addEventListener("mcc:gated-ready", hookGate, { once: true });
 
   root.MCC_MUSIC = {
+    bindSurface: bindSurface,
     play: openTrack,
     playCreator: openCreatorTrack,
     registerCreatorTrack: registerCreatorTrack,

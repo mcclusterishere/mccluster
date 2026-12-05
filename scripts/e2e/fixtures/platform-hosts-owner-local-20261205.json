@@ -1,0 +1,42 @@
+{
+  "stage": "P1",
+  "captured_at": "2026-12-05T02:53:16.633Z",
+  "path": "/auth/owner-local.html",
+  "rows": [
+    {
+      "url": "https://matthew.mccluster.org/auth/owner-local.html",
+      "status": 404
+    },
+    {
+      "url": "https://here.mccluster.org/auth/owner-local.html",
+      "status": 301,
+      "location": "https://matthew.mccluster.org/auth/owner-local.html"
+    },
+    {
+      "url": "https://humanuprise.com/auth/owner-local.html",
+      "dns": {
+        "google": {
+          "A": "NODATA",
+          "AAAA": "NODATA"
+        },
+        "cloudflare": {
+          "A": "NODATA",
+          "AAAA": "NODATA"
+        }
+      }
+    },
+    {
+      "url": "https://www.humanuprise.com/auth/owner-local.html",
+      "dns": {
+        "google": {
+          "A": "NXDOMAIN",
+          "AAAA": "NXDOMAIN"
+        },
+        "cloudflare": {
+          "A": "NXDOMAIN",
+          "AAAA": "NXDOMAIN"
+        }
+      }
+    }
+  ]
+}

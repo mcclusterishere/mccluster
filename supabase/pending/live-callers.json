@@ -849,7 +849,48 @@
       ]
     }
   },
-  "applied_awaiting_evidence": {},
+  "applied_awaiting_evidence": {
+    "os_module_events": {
+      "kind": "table",
+      "migration": "20261204183258_os_modules_v1.sql",
+      "receipt": "docs/control-plane/evidence/os-modules-applied-2026-12-04.md",
+      "callers": [
+        "workers/mccluster/src/os/modules.js"
+      ]
+    },
+    "os_modules": {
+      "kind": "table",
+      "migration": "20261204183258_os_modules_v1.sql",
+      "receipt": "docs/control-plane/evidence/os-modules-applied-2026-12-04.md",
+      "callers": [
+        "workers/mccluster/src/os/modules.js"
+      ]
+    },
+    "os_resolve_user_modules": {
+      "kind": "function",
+      "migration": "20261204183258_os_modules_v1.sql",
+      "receipt": "docs/control-plane/evidence/os-modules-applied-2026-12-04.md",
+      "callers": [
+        "workers/mccluster/src/os/modules.js"
+      ]
+    },
+    "os_user_has_module": {
+      "kind": "function",
+      "migration": "20261204183258_os_modules_v1.sql",
+      "receipt": "docs/control-plane/evidence/os-modules-applied-2026-12-04.md",
+      "callers": [
+        "workers/mccluster/src/os/modules.js"
+      ]
+    },
+    "os_user_modules": {
+      "kind": "table",
+      "migration": "20261204183258_os_modules_v1.sql",
+      "receipt": "docs/control-plane/evidence/os-modules-applied-2026-12-04.md",
+      "callers": [
+        "workers/mccluster/src/os/modules.js"
+      ]
+    }
+  },
   "missing_everywhere": {
     "crm_contacts": {
       "kind": "table",

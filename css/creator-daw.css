@@ -104,3 +104,11 @@
 /* Creator Studio page: the DAW replaces the profile editor while a project is open */
 body.studio-daw-mode #creatorGate, body.studio-daw-mode #creatorApp, body.studio-daw-mode #creatorOnboard { display: none !important; }
 .studio-daw { margin: 0 0 24px; }
+.studio-create-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 12px 0; }
+.studio-create-form input { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: inherit; font-size: max(16px, 1rem); box-sizing: border-box; }
+.studio-project-list { display: grid; gap: 8px; list-style: none; padding: 0; margin: 12px 0 0; }
+.studio-project-list li { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); }
+.studio-project-links { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+@media (min-width: 640px) {
+  .studio-create-form { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}

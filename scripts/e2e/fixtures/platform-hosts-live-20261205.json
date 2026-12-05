@@ -1,0 +1,42 @@
+{
+  "stage": "P1",
+  "captured_at": "2026-12-05T02:53:17.552Z",
+  "path": "/live.html",
+  "rows": [
+    {
+      "url": "https://matthew.mccluster.org/live.html",
+      "status": 404
+    },
+    {
+      "url": "https://here.mccluster.org/live.html",
+      "status": 301,
+      "location": "https://matthew.mccluster.org/live.html"
+    },
+    {
+      "url": "https://humanuprise.com/live.html",
+      "dns": {
+        "google": {
+          "A": "NODATA",
+          "AAAA": "NODATA"
+        },
+        "cloudflare": {
+          "A": "NODATA",
+          "AAAA": "NODATA"
+        }
+      }
+    },
+    {
+      "url": "https://www.humanuprise.com/live.html",
+      "dns": {
+        "google": {
+          "A": "NXDOMAIN",
+          "AAAA": "NXDOMAIN"
+        },
+        "cloudflare": {
+          "A": "NXDOMAIN",
+          "AAAA": "NXDOMAIN"
+        }
+      }
+    }
+  ]
+}
