@@ -138,3 +138,68 @@ test('credits are the platform\'s existing credit: 1,000 MCC = $1', () => {
 test('every workload names how its results are checked', () => {
   for (const k of Object.keys(E.WORKLOADS)) assert.ok(E.VERIFICATION[k]?.method && E.VERIFICATION[k]?.threshold, k);
 });
+
+/* ---------- v1.1 review (owner, 2026-12-05) ---------- */
+
+test('v1.1: the audit rate is a probability, capped at 1, however little is held back', () => {
+  for (const e of [1, 1000, 1e6]) for (const L of [0, 1, e / 10]) {
+    const { rate, deterrenceFloor } = E.auditRate({ verifiedJobs: 500, reputation: 0.9, jobPayoutMicroUsd: e, heldBackMicroUsd: L });
+    assert.ok(rate >= 0 && rate <= 1, JSON.stringify({ e, L, rate }));
+    assert.ok(deterrenceFloor <= 1);
+  }
+});
+
+test('v1.1: batching amortises weight reads in the prompt phase too, not only in generation', () => {
+  const q = { paramsB: 70, bits: 4, tokensIn: 4000, tokensOut: 1 };
+  const solo = E.workNcu('llm', q).phases[0], batched = E.workNcu('llm', { ...q, batch: 8 }).phases[0];
+  assert.equal(batched.bytes, solo.bytes / 8);
+  assert.equal(batched.flops, solo.flops, 'the prompt\'s own FLOPs are not shared');
+});
+
+test('v1.1: a likelihood audit is a provisional screen, never conclusive proof of the model', () => {
+  const v = E.VERIFICATION.llm;
+  assert.equal(v.conclusive, false);
+  assert.equal(v.provisional, true);
+  assert.match(v.method, /re-runs/);
+  assert.match(v.method, /canaries/);
+  assert.match(v.threshold, /^provisional/);
+});
+
+test('v1.1: speed is kept per workload class, precision and batch, never pooled', () => {
+  const runs = [
+    { kind: 'llm', precision: 'int4', batch: 1, ncu: 10, wallSeconds: 10 },
+    { kind: 'llm', precision: 'int4', batch: 16, ncu: 40, wallSeconds: 10 },
+    { kind: 'diffusion', precision: 'fp16', batch: 1, ncu: 25, wallSeconds: 10 },
+    { kind: 'diffusion', precision: 'fp16', batch: 1, ncu: 999, wallSeconds: 1, verified: false }
+  ];
+  const p = E.speedProfile(runs);
+  assert.deepEqual(Object.keys(p).sort(), ['diffusion|fp16|1', 'llm|int4|1', 'llm|int4|8-31']);
+  assert.equal(p['llm|int4|1'].speed, 1);
+  assert.equal(p['llm|int4|8-31'].speed, 4);
+  assert.equal(p['diffusion|fp16|1'].speed, 2.5);
+  /* a job is judged against its own key: fast for single-stream decode is normal for batched decode */
+  const key = E.benchmarkKey({ kind: 'llm', precision: 'int4', batch: 16 });
+  assert.equal(E.plausibility({ ncu: 50, wallSeconds: 10, profile: p, key }).plausible, true);
+  assert.equal(E.plausibility({ ncu: 50, wallSeconds: 10, profile: p, key: 'llm|int4|1' }).plausible, false);
+  assert.equal(E.batchBucket(0), '1');
+  assert.equal(E.batchBucket(64), '32+');
+});
+
+test('v1.1: every quote and receipt carries all five versions, a quote id and a settlement id', () => {
+  const q = E.quote({ kind: 'llm', quantities: LLM });
+  for (const k of ['engine', 'pricing', 'referenceDevice', 'benchmark', 'auditPolicy']) assert.ok(q.versions[k], k);
+  const s = E.settle({ jobId: 'lease-1', quoteResult: q, holdback: 0.3 });
+  const r = E.receipt({ quoteId: 'q_1', settlementId: 's_1', leaseId: 'lease-1', attempt: 2, quoteResult: q, settlement: s, measuredNcu: q.work.ncu, benchmark: 'llm|int4|1' });
+  for (const k of ['engine_version', 'pricing_version', 'reference_device_version', 'benchmark_version', 'audit_policy_version', 'quote_id', 'settlement_id'])
+    assert.ok(r[k], k);
+  assert.equal(r.idempotency_key, 'lease-1:2');
+  assert.equal(r.entries.reduce((a, e) => a + e.amount, 0), 0);
+  assert.throws(() => E.receipt({ settlementId: 's', leaseId: 'l', quoteResult: q, settlement: s }), /quote_id/);
+  assert.throws(() => E.receipt({ quoteId: 'q', settlementId: 's', leaseId: 'l', quoteResult: q, settlement: { balanced: false } }), /balanced/);
+});
+
+test('v1.1: a receipt keeps the versions it was priced with, even after the defaults change', () => {
+  const old = { ...E.quote({ kind: 'llm', quantities: LLM }), versions: { ...E.VERSIONS, pricing: 'pricing/2026-01-01' } };
+  const r = E.receipt({ quoteId: 'q', settlementId: 's', leaseId: 'l', quoteResult: old, settlement: E.settle({ jobId: 'l', quoteResult: old }) });
+  assert.equal(r.pricing_version, 'pricing/2026-01-01');
+});

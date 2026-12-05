@@ -212,9 +212,9 @@ async function executeConfiguredProvider(env, route, input) {
 const QUOTE_LIMITS = { paramsB: 2000, bits: 32, tokensIn: 1e8, tokensOut: 1e8, tokens: 1e12, batch: 4096, megapixels: 64, steps: 1000, images: 64, audioSeconds: 864000, referenceSeconds: 8.64e6, flops: 1e21, bytes: 1e18 };
 
 function economicsCatalog() {
-  const { POLICY, REFERENCE, HARDWARE, WORKLOADS, VERIFICATION, VERSION } = economics;
+  const { POLICY, REFERENCE, HARDWARE, WORKLOADS, VERIFICATION, VERSION, VERSIONS } = economics;
   return {
-    version: VERSION, unit: '1 NCU = one second of McCluster Reference Device work', reference: REFERENCE,
+    version: VERSION, versions: VERSIONS, status: 'provisional: pricing pending calibration; no settlement; payouts disabled', unit: '1 NCU = one second of McCluster Reference Device work', reference: REFERENCE,
     credits: '1000 MCC = $1.00', policy: POLICY,
     workloads: Object.fromEntries(Object.entries(WORKLOADS).map(([k, w]) => [k, { label: w.label, unit: w.unit, fields: w.fields }])),
     verification: VERIFICATION,

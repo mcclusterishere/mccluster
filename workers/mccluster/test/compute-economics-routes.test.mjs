@@ -14,6 +14,9 @@ test('the economics are published without a key or a database, and say what a cr
   assert.equal(body.credits, '1000 MCC = $1.00');
   assert.equal(body.hardware['rtx-4090'].estimatedNcuPerSecond, 1);
   assert.ok(body.verification.llm.method);
+  assert.deepEqual(body.versions, economics.VERSIONS);
+  assert.equal(body.verification.llm.conclusive, false);
+  assert.match(body.status, /provisional/);
 });
 
 test('a quote is the engine\'s quote, to the micro-dollar', async () => {

@@ -22,7 +22,19 @@
    compute_credits_for_microusd counts them (supabase/migrations/20260913032256). Prepaid service credits: not a
    token, not tradable, not an investment. */
 
-export const VERSION = 'computeos-economics/v1';
+export const VERSION = 'computeos-economics/v1.1';
+
+/* ECONOMIC VERSIONING (owner, 2026-12-05: mandatory). Every quote and every receipt carries all five, so a later
+   change to any rule never rewrites what a contributor earned or a customer was charged. Bump the one that
+   changed: pricing for POLICY's money constants, reference device for REFERENCE or CALIBRATION, benchmark for how
+   speed is measured, audit policy for reputation, holdback, audit rate or VERIFICATION. */
+export const VERSIONS = Object.freeze({
+  engine: VERSION,
+  pricing: 'pricing/2026-12-05-provisional',
+  referenceDevice: 'MRD-1',
+  benchmark: 'benchmark/v1-per-class',
+  auditPolicy: 'audit/v1.1'
+});
 
 /* ---------- 1. THE REFERENCE DEVICE ----------
    The McCluster Reference Device (MRD) is defined by two sustained rates, not by a product name, so the unit
@@ -153,14 +165,39 @@ export function ceilingNcuPerSecond(hardwareKey, bound = 'compute') {
   return bound === 'memory' ? m : bound === 'compute' ? f : Math.max(f, m);
 }
 
+/* SPEED IS PER WORKLOAD, NOT ONE NUMBER (v1.1). A card that is fast on compute-bound work can be slow on
+   memory-bound work, and precision and batch change both. So a device's speed is stored per benchmark key:
+   workload class × precision × batch bucket (1, 2–7, 8–31, 32+). A plausibility check compares a job against the
+   key it ran under; a key never benchmarked has no speed and the job is fully audited. */
+export function batchBucket(batch) {
+  const b = Math.max(1, Math.floor(pos(batch, 1)));
+  return b === 1 ? '1' : b < 8 ? '2-7' : b < 32 ? '8-31' : '32+';
+}
+export function benchmarkKey({ kind, precision = 'fp16', batch = 1 } = {}) {
+  return [String(kind || 'generic'), String(precision || 'fp16'), batchBucket(batch)].join('|');
+}
+
+/* S over one set of runs (verified only, over server-observed time) */
 export function measuredSpeed(runs = []) {
   let ncu = 0, seconds = 0;
   for (const r of runs) if (r && r.verified !== false && pos(r.ncu) && pos(r.wallSeconds)) { ncu += r.ncu; seconds += r.wallSeconds; }
   return seconds > 0 ? round(ncu / seconds, 6) : 0;
 }
 
-/* plausible = not faster than physics allows (spec ceiling × margin) and not much faster than its own benchmark */
-export function plausibility({ ncu, wallSeconds, hardwareKey, bound, benchmarkSpeed }, policy = POLICY) {
+/* the device's profile: S per benchmark key, never pooled across keys */
+export function speedProfile(runs = []) {
+  const groups = {};
+  for (const r of runs) { const k = benchmarkKey(r || {}); (groups[k] = groups[k] || []).push(r); }
+  const out = {};
+  for (const k of Object.keys(groups)) { const sp = measuredSpeed(groups[k]); if (sp > 0) out[k] = { speed: sp, runs: groups[k].filter(r => r && r.verified !== false).length }; }
+  return out;
+}
+
+/* plausible = not faster than physics allows (spec ceiling × margin) and not much faster than its own benchmark
+   for the same key (workload class × precision × batch bucket: pass `profile` and `key`, or a `benchmarkSpeed`
+   already looked up for that key) */
+export function plausibility({ ncu, wallSeconds, hardwareKey, bound, benchmarkSpeed, profile, key }, policy = POLICY) {
+  if (!pos(benchmarkSpeed) && profile && key && profile[key]) benchmarkSpeed = profile[key].speed;
   const speed = pos(wallSeconds) ? ncu / wallSeconds : Infinity;
   const ceiling = ceilingNcuPerSecond(hardwareKey, bound);
   const reasons = [];
@@ -218,7 +255,7 @@ export function quote({ kind, quantities, gbMoved = 0, gbHours = 0, utilization 
   /* the margin takes the rounding, so the lines always add up to the price, to the micro-dollar */
   lines.margin = total - lines.provider - lines.verification - lines.network - lines.storage - lines.reserve;
   return {
-    version: VERSION, kind, work, surge: round(mu, 4), auditRate: rho,
+    version: VERSION, versions: VERSIONS, kind, work, surge: round(mu, 4), auditRate: rho,
     microUsd: total, mcc: round(total / policy.microUsdPerMcc, 4), usd: round(total / 1e6, 6),
     lines,
     split: Object.fromEntries(Object.entries(lines).map(([k, v]) => [k, round(v / total, 4)]))
@@ -300,7 +337,7 @@ export function cheatValue({ rate, jobPayoutMicroUsd, heldBackMicroUsd }) {
    be copied from another job. Audited jobs are re-run by a different owner on a different network (or a
    McCluster node); canaries are jobs whose answer McCluster already knows, indistinguishable from real work. */
 export const VERIFICATION = Object.freeze({
-  llm: { method: 'likelihood audit', detail: 'the auditor scores the returned tokens under the claimed model in one prompt pass (far cheaper than generating them); a substitute or smaller model reads as unlikely', threshold: 'mean token log-likelihood within 0.15 nats of the auditor\'s own sample' },
+  llm: { method: 'likelihood audit + re-runs + canaries', provisional: true, conclusive: false, detail: 'the auditor scores the returned tokens under the claimed model in one prompt pass, far cheaper than generating them. A substitute model can sometimes write plausible text, so a likelihood score is a screen, never proof of which model ran: a low score sends the job to a full re-run, and re-runs and canaries keep running alongside it', threshold: 'provisional: mean token log-likelihood within 0.15 nats of the auditor\'s own sample, to be calibrated per model family, tokenizer, quantization and sampling setting before it decides anything' },
   embedding: { method: 're-run and compare', detail: 'cosine similarity of every vector against the auditor\'s', threshold: 'cosine ≥ 0.999' },
   diffusion: { method: 're-run with the same seed', detail: 'structural similarity of the two images', threshold: 'SSIM ≥ 0.97' },
   transcription: { method: 're-run and compare', detail: 'word error rate between the two transcripts', threshold: 'WER ≤ 2%' },
@@ -332,6 +369,27 @@ export function settle({ jobId, quoteResult, holdback = 0.5, auditPassed = null 
   const balance = entries.reduce((a, e) => a + e.amount, 0);
   if (balance !== 0) throw new Error('unbalanced settlement for ' + jobId + ': ' + balance);
   return { jobId, entries, balanced: true };
+}
+
+/* ---------- 11. RECEIPT: WHAT A SETTLED JOB KEEPS FOREVER ----------
+   One receipt per lease attempt. It carries the quote it was priced from, the settlement's balanced entries and
+   every version, so it can be recomputed exactly years later. `settlementId` is the unique accounting
+   transaction; `idempotencyKey` (lease id : attempt) is what the ledger must hold unique, so the same attempt can
+   never settle twice. The engine stamps; it does not store. */
+export function receipt({ quoteId, settlementId, leaseId, attempt = 1, quoteResult, settlement, measuredNcu, benchmark, audit = null }) {
+  if (!quoteId || !settlementId) throw new Error('a receipt needs its quote_id and settlement_id');
+  if (!leaseId) throw new Error('a receipt needs the lease it settles');
+  if (!settlement || !settlement.balanced) throw new Error('a receipt needs a balanced settlement');
+  const v = quoteResult && quoteResult.versions ? quoteResult.versions : VERSIONS;
+  return {
+    quote_id: String(quoteId), settlement_id: String(settlementId),
+    idempotency_key: String(leaseId) + ':' + Math.max(1, Math.floor(pos(attempt, 1))),
+    engine_version: v.engine, pricing_version: v.pricing, reference_device_version: v.referenceDevice,
+    benchmark_version: v.benchmark, audit_policy_version: v.auditPolicy,
+    kind: quoteResult.kind, quoted_ncu: quoteResult.work.ncu, measured_ncu: measuredNcu == null ? null : round(pos(measuredNcu), 6),
+    benchmark_key: benchmark || null, price_micro_usd: quoteResult.microUsd, lines: quoteResult.lines,
+    entries: settlement.entries, audit
+  };
 }
 
 /* ---------- helpers ---------- */

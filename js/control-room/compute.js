@@ -164,10 +164,10 @@
     function card(title, body, formula) { return '<article class="cx-card"><h3>' + esc(title) + '</h3><p>' + esc(body) + '</p>' + (formula ? '<code class="cx-formula">' + esc(formula) + '</code>' : "") + '</article>'; }
     return '<div class="cx-cards">' +
       card("Paid for work, not time", "1 NCU is one second of the McCluster reference device's work. A job's NCU comes from what it produced, so it is the same number on any machine. A slow card takes longer and earns the same per job.", "NCU = Σ max(FLOPs ÷ 82.6 T, bytes ÷ 705.6 G)") +
-      card("Speed is measured, never declared", "McCluster sends benchmark jobs with fresh inputs and times them itself. A result faster than the card's physics allows is flagged.", "S = verified NCU ÷ server-observed seconds") +
+      card("Speed is measured, never declared", "McCluster sends benchmark jobs with fresh inputs and times them itself, separately for each kind of work, precision and batch size. A result faster than the card's physics allows is flagged.", "S[class | precision | batch] = verified NCU ÷ server-observed seconds") +
       card("The price is itemised", "Provider pay, the cost of checking, network and storage, then a stated reserve and McCluster's margin. Every receipt shows the split.", "P = (Cₚ + Cᵥ + Cₙ + Cₛ)(1 + " + P.reserveRate + " + " + P.marginRate + ")") +
       card("Cheating loses money", "A share of jobs is re-run by someone else; some are canaries with known answers. A failed audit forfeits what is held back. The audit rate never drops below the point where faking pays.", "ρ ≥ 2·e ÷ (e + L)") +
-      card("Language models checked cheaply", "Instead of generating the answer again, the auditor scores the returned tokens under the claimed model in one pass. A smaller or substituted model reads as unlikely.", "") +
+      card("Language models screened cheaply", "The auditor scores the returned tokens under the claimed model in one pass instead of generating them again. It is a screen, not proof: a low score triggers a full re-run, and re-runs and canary jobs keep running alongside it. The threshold is provisional until calibrated.", "") +
       card("Credits are the platform's", "1,000 MCC = $1, the credits McCluster already sells. Prepaid service credits: not a token, not tradable, not an investment.", "") +
     '</div>';
   }

@@ -1,6 +1,34 @@
-# ComputeOS economics v1
+# ComputeOS economics v1.1
 
-**Status:** engine and tests in the repo. Every economic parameter is **provisional** until one calibration and financial review. Production settlement is **not approved**. Real-money payouts are **disabled**. Ledger tables are proposed, not written or applied.
+**Status:** proposed canonical economics for McCluster's 2027–2030 compute economy. Engine and tests are in the repo. Every economic parameter is **provisional** until one calibration and financial review. Production settlement is **not approved**. Real-money payouts are **disabled**. Ledger tables are proposed, not written or applied.
+
+**Approval boundaries (owner, 2026-12-05):**
+
+| Component | Decision |
+| --- | --- |
+| NCU architecture | Approved as a concept |
+| Shared economics engine | Approved |
+| Worker quote API | Approved |
+| Control Compute app | Approved |
+| Contributor earnings calculator | Approved |
+| Ledger schema | Review before any migration |
+| Automated settlement | Pending |
+| External contributor enrollment | Pending |
+| Real-money payouts | Disabled |
+| Production economic parameters | Pending calibration |
+
+**What this does and doesn't prove.** The engine and calculator demonstrate the economic model. They do not yet show that every workload can be independently verified, or that every contributor can reliably earn the projected amounts. Proving that is the next engineering milestone.
+
+**v1.1 changes (from the owner's review):**
+1. The audit rate is written as a probability, capped at 1.
+2. Batching is shown to apply to the prompt phase as well as generation.
+3. The likelihood audit is a provisional screen, not proof.
+4. Device speed is stored per workload class, precision and batch.
+5. Every quote and receipt carries five versions plus a quote ID and a settlement ID.
+
+ComputeOS should become **an exchange for verified computational work, not a marketplace for GPU-hours**:
+- A contributor enrolls a device, lets McCluster benchmark it, chooses when it's available, and sees transparent earnings. They don't need to know CUDA or model architecture.
+- A customer buys a computational outcome, without needing to know which machine produced it.
 **Engine:** `js/compute/economics.mjs` is the one copy of the math. The Worker prices with it, and Control's Compute app draws with it.
 **Tests:** `scripts/test/compute-economics.test.mjs`.
 
@@ -27,7 +55,7 @@ t_ref(phase) = max( FLOPs / F_ref ,  bytes / B_ref )          NCU(job) = Σ t_re
 
 | Workload | FLOPs and bytes | Proven by |
 | --- | --- | --- |
-| Language model | Prompt: 2·N·tokens_in FLOPs, one read of the weights. Each output token: 2·N FLOPs and (N·bits/8)/batch bytes. | The tokens in the result |
+| Language model | Prompt: 2·N·tokens_in FLOPs and (N·bits/8)/batch bytes (one read of the weights, shared by the batch). Each output token: 2·N FLOPs and (N·bits/8)/batch bytes. | The tokens in the result |
 | Embeddings | 2·N·tokens FLOPs | The vectors |
 | Diffusion | 0.096 reference-seconds per (B params · megapixel · step), calibrated | The image's pixels and the step count |
 | Speech to text | 0.013 reference-seconds per (B params · audio second), calibrated | The audio length |
@@ -48,8 +76,12 @@ N is the model's parameter count.
 A device's speed `S` (NCU per second) is measured, never declared. McCluster sends benchmark jobs with fresh inputs:
 
 ```
-S = verified NCU ÷ server-observed wall time (lease handed out → proven result received)
+S[key] = verified NCU ÷ server-observed wall time, over that key's runs     key = workload class | precision | batch bucket
 ```
+
+**Speed is a profile, not one number (v1.1).** A card that is fast on compute-bound work can be slow on memory-bound work, and precision and batch change both. So `speedProfile` stores a separate S for each benchmark key. Batch buckets are 1, 2–7, 8–31 and 32+.
+
+A job is judged against the speed for its own key. A key that has never been benchmarked has no speed, so that job is fully audited. The single figure the Earn tab shows is an estimate from the spec sheet, labelled simulated.
 
 Its ceiling comes from its spec sheet. A device can beat the reference by at most its FLOP ratio on compute-bound work and its bandwidth ratio on memory-bound work:
 
@@ -144,10 +176,10 @@ h = 0.10 + 0.40·(1 − r)
 **Audit rate.** Every job is checked for the first 20 jobs, and for 50 jobs after any failure. Otherwise:
 
 ```
-ρ = max( 0.03 + 0.22·(1 − r) ,  2 · e / (e + L) )
+ρ = min( 1 ,  max( 0.03 + 0.22·(1 − r) ,  2 · e / (e + L) ) )
 ```
 
-Here `e` is what one job pays and `L` is the held-back balance at stake.
+Here `e` is what one job pays and `L` is the held-back balance at stake. ρ is a probability, so it is capped at 1. When little is held back against a large job, the deterrence term passes 1 and every such job is audited. That is what the engine does (`auditRate`), and a test pins it.
 
 The second term is the **deterrence floor**. Faking a job is worth `(1 − ρ)·e` if it escapes, and costs `ρ·L` if caught. That expected value is negative whenever `ρ > e/(e + L)`, and the factor 2 is a safety margin. The test suite checks across reputations, job sizes and balances that faking is never profitable at the engine's own rate.
 
@@ -163,7 +195,7 @@ The second term is the **deterrence floor**. Faking a job is worth `(1 − ρ)·
 
 | Workload | Method | Pass |
 | --- | --- | --- |
-| Language model | **Likelihood audit.** The auditor scores the returned tokens under the claimed model in one prompt pass, which is far cheaper than generating them. Output from a substitute or smaller model reads as unlikely. | Mean token log-likelihood within 0.15 nats of the auditor's own sample |
+| Language model | **Likelihood audit + re-runs + canaries.** The auditor scores the returned tokens under the claimed model in one prompt pass, which is far cheaper than generating them. A low score sends the job to a full re-run. | Provisional: mean token log-likelihood within 0.15 nats of the auditor's own sample. Not yet calibrated. |
 | Embeddings | Re-run | Cosine ≥ 0.999 |
 | Diffusion | Re-run with the same seed | SSIM ≥ 0.97 |
 | Speech to text | Re-run | WER ≤ 2% |
@@ -171,7 +203,9 @@ The second term is the **deterrence floor**. Faking a job is worth `(1 − ρ)·
 | Rendering | Re-render a tile the provider could not predict | PSNR ≥ 40 dB |
 | Custom | Re-run | Equal hashes |
 
-The likelihood audit is what makes verifying language models affordable. Re-generating costs as much as the job. Scoring costs one prompt pass.
+The likelihood audit is what makes screening language models affordable: re-generating costs as much as the job, while scoring costs one prompt pass. **It is a screen, not proof of which model ran.** A substitute model can sometimes write statistically plausible text, so independent re-runs and canary jobs keep running alongside it.
+
+The 0.15-nat threshold is provisional. It must be calibrated across model families, tokenizers, quantization levels and sampling settings before it decides anything on its own.
 
 ## 7. Settlement: double entry
 
@@ -223,7 +257,17 @@ Three kinds of numbers appear in ComputeOS. They are never mixed up.
 Pricing defaults are provisional, production settlement is not approved and payouts stay disabled. Before settlement is approved:
 
 1. **Estimates vs measurements:** documented above (section 10). The provider statement and receipts must say which they show.
-2. **Versioned pricing:** every receipt records the engine `VERSION` and the policy it was priced with. A historical job keeps its original economics when the defaults change.
+2. **Economic versioning (mandatory).** Every receipt preserves the fields below, so a later change never rewrites what a contributor earned or a customer was charged. The engine already stamps them: `VERSIONS` on every quote, and `receipt()`, which refuses a receipt without a quote ID, a settlement ID or a balanced settlement.
+
+   | Field | Purpose |
+   | --- | --- |
+   | `engine_version` | The exact economics implementation |
+   | `pricing_version` | Provider rate and pricing parameters |
+   | `reference_device_version` | NCU calibration |
+   | `benchmark_version` | How device performance is measured |
+   | `audit_policy_version` | Verification and deterrence rules |
+   | `quote_id` | The original customer quote |
+   | `settlement_id` | The unique accounting transaction |
 3. **Provider profitability threshold:** devices whose electricity-adjusted net falls below a minimum share of gross are not offered work by default. The owner of the device can see why.
 4. **Failed, interrupted and disputed jobs:**
    - A failed job is not charged.
