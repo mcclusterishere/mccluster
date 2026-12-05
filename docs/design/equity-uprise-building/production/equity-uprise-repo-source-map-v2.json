@@ -686,6 +686,13 @@
       "rationale": "Stylesheet carries Equity Uprise presentation/navigation tokens only; no independent program function."
     },
     {
+      "path": "css/music-system-v2.css",
+      "classification": "incidental_text_match",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Music listening-room stylesheet; a comment and class names describe the Equity Uprise verified credit badge (the supplied mark, scaled). No building geometry, floor program, access or capability."
+    },
+    {
       "path": "css/offers.css",
       "classification": "presentation_support",
       "capability_ids": [],
@@ -5057,6 +5064,20 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Pending, never auto-applied: DAW session versions, project assets, review notes, credits and release requests behind member RLS; reuses the HQ stations project, membership and takes and defines no building geometry."
+    },
+    {
+      "path": "supabase/pending/20261205230000_scar_stories_catalog_object.rollback.sql",
+      "classification": "incidental_text_match",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Rollback for the pending Scar Stories music catalog row; music catalogue data only. No building geometry, floor program, access or capability."
+    },
+    {
+      "path": "supabase/pending/20261205230000_scar_stories_catalog_object.sql",
+      "classification": "incidental_text_match",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Pending music catalog row for Scar Stories on the Equity Uprise (Docket 516R) album; music catalogue data only. No building geometry, floor program, access or capability."
     },
     {
       "path": "supabase/pending/PROMOTION-ORDER.md",
