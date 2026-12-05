@@ -602,11 +602,25 @@
       "rationale": "Example executor config for the owner's render node: names the committed HQ interior v2 .blend and its two render scripts as pinned render recipes (blob placeholders the owner fills after review); it renders existing files and adds no spatial or program capability."
     },
     {
+      "path": "core/src/prim3/writers-room.mjs",
+      "classification": "incidental_text_match",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "PRIM3 writers-room story tooling: the text names the Equity Uprise HQ as the show setting and Equity Uprise as a story era (Docket 516R flashbacks); no building geometry, floor program, access or capability."
+    },
+    {
       "path": "core/test/helpers/production-fixtures.mjs",
       "classification": "test_support",
       "capability_ids": [],
       "support_only": true,
       "rationale": "Production pipeline test fixture: names the approved Floor 6 Core V2 set export as a registered render asset for the s31 shot; no spatial or program capability is added."
+    },
+    {
+      "path": "core/test/prim3-writers-room.test.mjs",
+      "classification": "incidental_text_match",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Tests for the PRIM3 writers-room story tooling; asserts the Equity Uprise story era of catalogue songs. No building geometry, floor program, access or capability."
     },
     {
       "path": "core/test/production-blend-render.test.mjs",

@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 841,
+  "candidate_count": 843,
   "capability_source_count": 107,
-  "support_only_count": 734,
-  "checks_total": 3259,
-  "checks_passed": 3259,
+  "support_only_count": 736,
+  "checks_total": 3267,
+  "checks_passed": 3267,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -85,7 +85,9 @@
     "core/data/fictional-city/places.v1.json",
     "core/ontology/graph-v2.json",
     "core/production-executor.prime.example.json",
+    "core/src/prim3/writers-room.mjs",
     "core/test/helpers/production-fixtures.mjs",
+    "core/test/prim3-writers-room.test.mjs",
     "core/test/production-blend-render.test.mjs",
     "create.html",
     "creator.html",
@@ -855,7 +857,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "841 entries"
+      "detail": "843 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -2298,6 +2300,26 @@
       "detail": ""
     },
     {
+      "name": "core/src/prim3/writers-room.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/src/prim3/writers-room.mjs classified",
+      "passed": true,
+      "detail": "classification='incidental_text_match'"
+    },
+    {
+      "name": "core/src/prim3/writers-room.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "core/src/prim3/writers-room.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "core/test/helpers/production-fixtures.mjs capability ids known",
       "passed": true,
       "detail": ""
@@ -2314,6 +2336,26 @@
     },
     {
       "name": "core/test/helpers/production-fixtures.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/prim3-writers-room.test.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/prim3-writers-room.test.mjs classified",
+      "passed": true,
+      "detail": "classification='incidental_text_match'"
+    },
+    {
+      "name": "core/test/prim3-writers-room.test.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "core/test/prim3-writers-room.test.mjs support rationale present",
       "passed": true,
       "detail": ""
     },
