@@ -675,7 +675,7 @@ export async function handleHq(request, env, options = {}) {
       return withCache(fail(request, env, 'HQ stations are not configured', 503, { state: 'not_provisioned' }));
     }
     const out = await route(request, env, options, path);
-    const res = withCache(reply(request, env, out.body), out.cache);
+    const res = withCache(reply(request, env, out.body, out.status || 200), out.cache);
     if (out.vary) res.headers.append('vary', out.vary);
     return res;
   } catch (error) {

@@ -84,6 +84,27 @@ async function projectList(request, env, options) {
   const projects = ids.length ? ((await db(env, `creator_studio_projects?id=in.(${ids.map(q).join(',')})&archived_at=is.null&select=id,title,synthetic,created_at&order=created_at.desc`)) || []) : [];
   return { ok: true, projects: projects.map((p) => ({ ...p, role: rows.find((r) => r.project_id === p.id)?.role })) };
 }
+async function createProject(request, env, options) {
+  const user = await signedIn(request, env, options);
+  const body = await readJson(request);
+  const title = text(body.title, 'Project title', 3, 120);
+  const id = crypto.randomUUID();
+  const row = one(await db(env, 'creator_studio_projects', {
+    method: 'POST',
+    prefer: 'return=representation',
+    body: { id, title, visibility: 'private', synthetic: false, created_by: user.id }
+  }));
+  await db(env, 'creator_studio_project_members', {
+    method: 'POST',
+    body: { project_id: id, user_id: user.id, role: 'owner', granted_by: user.id }
+  });
+  const audited = await audit(env, user, 'studio.project.created', 'creator_studio_project', id, { title });
+  return {
+    ok: true,
+    project: { id, title, synthetic: false, created_at: row?.created_at || new Date().toISOString(), role: 'owner' },
+    audit: audited
+  };
+}
 async function latestSession(env, projectId) {
   return one(await db(env, `creator_studio_sessions?project_id=eq.${q(projectId)}&select=version,session,saved_at,saved_by,note&order=version.desc&limit=1`));
 }
@@ -355,7 +376,11 @@ export async function routeStudio(request, env, options, rest) {
     throw bad('HQ route not found', 404);
   }
   if (rest[1] !== 'projects') throw bad('HQ route not found', 404);
-  if (rest.length === 2) { only(m, 'GET'); return { body: await projectList(request, env, options) }; }
+  if (rest.length === 2) {
+    if (m === 'GET') return { body: await projectList(request, env, options) };
+    if (m === 'POST') return { body: await createProject(request, env, options), status: 201 };
+    only(m, 'GET');
+  }
   const ctx = await member(request, env, options, rest[2]);
   const a = rest.slice(3);
   if (!a.length) { only(m, 'GET'); return { body: { ok: true, view: await projectView(env, ctx) } }; }

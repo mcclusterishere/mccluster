@@ -194,3 +194,37 @@ test('the owner cannot approve a release once a recorder has withdrawn release c
   const declined = await handleHq(req('POST', `/v1/hq/studio/release-control/${REQ}/decide`, { decision: 'declined' }), env, owner);
   assert.equal(declined.status, 200, 'declining is always possible');
 });
+
+test('signed-in creator can create a private DAW project directly from Creator Studio', async () => {
+  globalThis.fetch = async () => { throw new Error('no db call'); };
+  assert.equal((await handleHq(req('POST', '/v1/hq/studio/projects', { title: 'My Session' }, false), env, as(null))).status, 401);
+
+  const writes = [];
+  globalThis.fetch = async (input, init = {}) => {
+    const url = new URL(typeof input === 'string' ? input : input.url);
+    const path = url.pathname.replace('/rest/v1/', '');
+    const method = init.method || 'GET';
+    const j = (b, status = 200) => new Response(JSON.stringify(b), { status, headers: { 'content-type': 'application/json' } });
+    if (method !== 'GET') {
+      writes.push({ path, method, body: init.body && JSON.parse(init.body) });
+      return j([{ id: 'x', created_at: '2026-12-05T00:00:00Z' }], 201);
+    }
+    if (path === 'orgs') return j([{ id: '99999999-9999-4999-8999-999999999999' }]);
+    return j([]);
+  };
+
+  assert.equal((await handleHq(req('POST', '/v1/hq/studio/projects', { title: 'ab' }), env, as(MEMBER))).status, 400);
+
+  const created = await handleHq(req('POST', '/v1/hq/studio/projects', { title: 'Night Session' }), env, as(MEMBER));
+  assert.equal(created.status, 201);
+  const body = await created.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.project.title, 'Night Session');
+  assert.equal(body.project.role, 'owner');
+  assert.match(body.project.id, /^[0-9a-f-]{36}$/i);
+  const projRow = writes.find((w) => w.path === 'creator_studio_projects')?.body;
+  const memRow = writes.find((w) => w.path === 'creator_studio_project_members')?.body;
+  assert.equal(projRow?.created_by, MEMBER);
+  assert.equal(memRow?.user_id, MEMBER);
+  assert.equal(memRow?.role, 'owner');
+});

@@ -352,8 +352,17 @@
     });
   }
 
+  /* Both the Studio and Restream tabs show this, so it lives outside either renderer. */
+  function streamOffWarning() {
+    var el = S.eligibility || {};
+    return el.enabled === false
+      ? '<div class="ls-status ls-status--err">Live streaming is currently switched off on the API Worker (CF_ACCOUNT_ID / CF_STREAM_TOKEN secrets are unset). Camera/screen preview and saving Restream presets still work locally.</div>'
+      : "";
+  }
+
   function renderStudioTab() {
     var el = S.eligibility || {};
+    var streamWarn = streamOffWarning();
     var cats = S.categories.length ? S.categories : [
       { key: "build", label: "Build" }, { key: "music", label: "Music" },
       { key: "learn", label: "Learn" }, { key: "field", label: "Field" }, { key: "forum", label: "Forum" }
@@ -372,7 +381,7 @@
       ) : '<div class="ls-status">Session created (WHIP active); RTMPS ingest URL not returned by upstream Stream response.</div>'
     ) : "";
 
-    return '<div class="ls-grid ls-grid--two">' +
+    return streamWarn + '<div class="ls-grid ls-grid--two">' +
       '<section class="ls-card">' +
         '<h2>Stage &amp; Camera / Screen Capture</h2>' +
         '<div class="ls-stage"><video id="lsCamVideo" playsinline muted autoplay></video>' +
@@ -407,7 +416,7 @@
 
   function renderRestreamTab() {
     var list = S.session ? S.outputs : S.drafts;
-    return '<div class="ls-grid ls-grid--two">' +
+    return streamOffWarning() + '<div class="ls-grid ls-grid--two">' +
       '<section class="ls-card">' +
         '<h2>Add Simulcast / Restream Output</h2>' +
         '<p class="ls-muted">' + (S.session ? "Attaches straight to your active Cloudflare Stream live input for zero-latency multi-platform fan-out." : "Save platform destinations now; they sync automatically when you create a Live input.") + '</p>' +
