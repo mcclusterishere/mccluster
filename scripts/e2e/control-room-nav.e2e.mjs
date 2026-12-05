@@ -129,7 +129,7 @@ try{
     /* every section renders, without overflow, and is screenshotted */
     for(const s of SECTIONS){
       await goto(page,'#'+s);
-      const ok=await page.evaluate(sec=>{const root=document.getElementById('crSurface');return root.getAttribute('data-cr-surface')===sec&&(sec==='insights'?!!document.getElementById('crAnalyticsMount'):!!root.querySelector('.cr-h1'));},s);
+      const ok=await page.evaluate(sec=>{const root=document.getElementById('crSurface');return root.getAttribute('data-cr-surface')===sec&&(sec==='insights'?!!document.getElementById('crAnalyticsMount'):!!root.querySelector('.cr-h1, .cro-title'));},s);
       check(scope,s+' renders',ok);
       if(s==='insights')await page.waitForTimeout(1500);
       check(scope,s+' has no horizontal overflow',await overflow(page)===0,await overflow(page));
@@ -148,8 +148,11 @@ try{
     const orders=await page.evaluate(()=>[...document.querySelectorAll('.cr-orders .cr-order')].length);
     check(scope,'Sell → Orders lists every source in one list',orders>=4,orders);
     /* Work rows are read by `state`: a fulfilled order is done, a cancelled one is a problem, a confirmed booking is open */
-    const kpis=await page.evaluate(()=>[...document.querySelectorAll('.cr-kpi2')].map(k=>[k.querySelector('.cr-kpi2__label').textContent,k.querySelector('.cr-kpi2__value').textContent]));
-    check(scope,'Problems counts the cancelled order record',JSON.stringify(kpis).includes('["Problems","1"]'),kpis);
+    /* the Problems tab is the count: only the cancelled order record is in it */
+    await page.locator('[data-order-phase="problems"]').click();await page.waitForTimeout(200);
+    const problems=await page.locator('.cr-orders .cr-order').allTextContents();
+    check(scope,'Problems holds the cancelled order record',problems.length===1&&/cancel/i.test(problems[0]),problems);
+    await page.locator('[data-order-phase="open"]').click();await page.waitForTimeout(200);
     check(scope,'open list carries the confirmed booking and the paid order',/Confirmed/.test(await page.locator('.cr-orders').textContent())&&/Paid/.test(await page.locator('.cr-orders').textContent()));
     await page.locator('[data-order-phase="done"]').click();await page.waitForTimeout(200);
     const done=await page.locator('.cr-orders').textContent();
@@ -172,13 +175,13 @@ try{
     await page.locator('[data-order-type="music"]').click();await page.waitForTimeout(200);
     check(scope,'type chips filter the one list',await page.locator('[data-order-type="music"].is-on').count()===1);
     await goto(page,'#sell:store:marketplace');
-    check(scope,'a mount point renders "not available yet"',/not available yet/i.test(await page.locator('[data-cr-slot="marketplace"]').textContent()));
+    check(scope,'Sell → Store → Marketplace renders the registered OS module catalog, not a placeholder',await page.locator('[data-cr-slot]').count()===0&&(await page.locator('#crSurface .cr-h1').textContent())==='Marketplace');
     await goto(page,'#sell:store:direct');
     check(scope,'Sell → Store → Direct sales renders the registered module (#678), not a placeholder',await page.locator('[data-cr-slot]').count()===0&&/Direct sales/.test(await page.locator('.cr-leaf').textContent()));
     await goto(page,'#sell:music:lyrics');
-    check(scope,'Lyrics & stems mount point exists',await page.locator('[data-cr-slot="lyrics"]').count()===1);
+    check(scope,'Sell → Music → Lyrics & stems renders its registered module, not a placeholder',await page.locator('[data-cr-slot]').count()===0&&(await page.locator('#crSurface .cr-h1').textContent())==='Lyrics & stems');
     await goto(page,'#home:today');
-    const needs=await page.locator('.cr-today .cr-panel2').first().textContent();
+    const needs=await page.locator('.cro-today .cro-needs').first().textContent();
     check(scope,'Needs you aggregates orders, unanswered, failed renewals and payments',/New order/i.test(needs)&&/Unanswered/i.test(needs)&&/Renewal lapsed/i.test(needs)&&/Payment failed/i.test(needs),needs.slice(0,300));
     /* exactly the lapsed renewal and the failed payment, read from `state`: not the upcoming renewal or the paid payment */
     check(scope,'Needs you lists one lapsed renewal and one failed payment by state',(needs.match(/Renewal lapsed/g)||[]).length===1&&(needs.match(/Payment failed/g)||[]).length===1&&/Sample member 07/.test(needs)&&/Site retainer/.test(needs)&&!/Hosting \(sample\)|Logo work/.test(needs));
@@ -195,14 +198,14 @@ try{
     check(scope,'a cold load of an old route is replaced, not stacked',await page.evaluate(()=>location.hash)==='#people:deals:pipeline');
 
     /* owner, 2026-11-02: always a way back to Control's home from the top bar */
-    const crumb=page.locator('#crTopTitle a.cr-crumb__home');
-    check(scope,'the top bar reads Control › People away from home',(await page.locator('#crTopTitle').innerText()).replace(/\s+/g,' ').trim()==='Home › Inbox',await page.locator('#crTopTitle').innerText());
+    /* the OS top bar's way home is the McCluster brand (control.html), which replaced the Control › section crumb */
+    const crumb=page.locator('.cr-topbar a.cr-topbar__brand');
+    check(scope,'the top bar carries a link home',(await crumb.getAttribute('href'))==='#home:today');
     const cb=await crumb.boundingBox();
-    check(scope,'the Control crumb is visible and at least 44px tall',!!cb&&cb.height>=44&&cb.width>0,cb);
+    check(scope,'the home link is visible and at least 44px tall',!!cb&&cb.height>=44&&cb.width>0,cb);
     await crumb.click();await page.waitForTimeout(400);
-    check(scope,'the Control crumb goes to Home → Today',await page.evaluate(()=>location.hash)==='#home:today');
-    check(scope,'at home the crumb is plain Control, not a link',await page.evaluate(()=>{const t=document.getElementById('crTopTitle');return !t.querySelector('a')&&t.textContent.trim()==='Home';}));
-    check(scope,'no horizontal overflow with the crumb',await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth));
+    check(scope,'the home link goes to Home → Today',await page.evaluate(()=>location.hash)==='#home:today');
+    check(scope,'no horizontal overflow with the top bar',await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth));
 
     /* palette entries come from NAV and find old names */
     await page.locator('#crCommandOpen').click();await page.waitForTimeout(200);

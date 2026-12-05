@@ -48,6 +48,13 @@
     let u; try { u = new URL(href, location.href); } catch (_) { return false; }
     if (u.origin !== location.origin || !journeyPaths.test(u.pathname) ||
         !(window.MCC_MUSIC?.current() || window.MCC_MUSIC_JOURNEYS?.active())) return false;
+    /* On a music page the music shell (js/music-shell.js) owns its own routes: Listen, an artist and the account open
+       as views over the one player, or reveal it again. A journey room is for what the shell does not hold, or once
+       a journey is already open. */
+    try {
+      const shell = window.MCC_MUSIC_SHELL;
+      if (shell?.active() && !window.MCC_MUSIC_JOURNEYS?.active() && /^(?:view|reveal)$/.test(shell.route(u.href).action)) return false;
+    } catch (_) { /* the shell decides nothing it cannot read */ }
     if (window.MCC_MUSIC_JOURNEYS) return window.MCC_MUSIC_JOURNEYS.navigate(u.href);
     journeyModule ||= import(ROOT + 'js/music-journeys.mjs?v=__STAMP__');
     journeyModule.then(m => m.installMusicJourneys({ root: ROOT }).navigate(u.href)).catch(() => {

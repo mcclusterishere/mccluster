@@ -4105,8 +4105,10 @@
     var orgName = (state.org && state.org.name) || "McCluster";
     var roleText = (state.workspace && state.workspace.role ? titleCase(state.workspace.role) : "Workspace") + " · " + (state.health && state.health.ok ? "Active" : "Checking");
     var activityItems = recentActivity();
-    var activityHtml = (needs.length ? '<ul class="cr-rows">' + needs.slice(0, 3).join("") + '</ul>' : '') +
-      (activityItems.length ? '<div class="cro-activity-list">' + activityItems.slice(0, 4).map(function (a) {
+    /* Needs you is its own list, whole: a lapsed renewal or a failed payment must not fall behind three new orders */
+    var needsHtml = needs.length ? '<div class="cro-sec-head"><h2>Needs you</h2><span class="cr-muted">' + needs.length + '</span></div>' +
+      '<ul class="cr-rows cro-needs" aria-label="Needs you">' + needs.join("") + '</ul>' : '';
+    var activityHtml = (activityItems.length ? '<div class="cro-activity-list">' + activityItems.slice(0, 4).map(function (a) {
         var actAttr = a.action ? ' data-action="' + esc(a.action) + '"' + (a.id ? ' data-id="' + esc(a.id) + '"' : '') : ' data-nav-route="#home:activity"';
         return '<button class="cro-act-row" type="button"' + actAttr + '>' +
           '<span class="cro-act-ico">' + navIcon(a.kind === "order" ? "bag" : a.kind === "ai" ? "spark" : "chat") + '</span>' +
@@ -4154,6 +4156,7 @@
           '<input id="crHeroInput" autocomplete="off" placeholder="Ask McCluster anything…" aria-label="Ask McCluster, search, or give it an objective">' +
           '<button class="cro-btn cro-btn--primary" type="button" data-action="hero-command">' + navIcon("spark", ' width="16" height="16"') + 'Go</button>' +
         '</div>' +
+        needsHtml +
         '<div class="cro-sec-head"><h2>Quick Actions</h2><a href="#sell:store:marketplace" data-nav-route="#sell:store:marketplace">Marketplace →</a></div>' +
         '<div class="cro-qa-grid">' +
           '<a class="cro-qa-btn" href="#create:projects:projects" data-nav-route="#create:projects:projects">' + navIcon("frame") + '<span>Create</span></a>' +

@@ -94,6 +94,9 @@ body.cr:not([data-cr-surface="analytics"]) .cr-topbar__brand {
   text-decoration: none;
   color: #fff;
   flex: none;
+  /* the top bar's way home is a touch target */
+  height: auto;
+  min-height: 44px;
 }
 
 body.cr:not([data-cr-surface="analytics"]) .cr-topbar__brand img {
