@@ -17,6 +17,8 @@ test('the economics are published without a key or a database, and say what a cr
   assert.deepEqual(body.versions, economics.VERSIONS);
   assert.equal(body.verification.llm.conclusive, false);
   assert.match(body.status, /provisional/);
+  assert.ok(body.operators.contributor && body.dataPolicies.confidential);
+  assert.match(body.pricingRule, /compute_retail_microusd/);
 });
 
 test('a quote is the engine\'s quote, to the micro-dollar', async () => {
@@ -27,6 +29,9 @@ test('a quote is the engine\'s quote, to the micro-dollar', async () => {
   const expected = economics.quote({ kind: 'llm', quantities, utilization: 0.4 });
   assert.equal(body.microUsd, expected.microUsd);
   assert.deepEqual(body.lines, expected.lines);
+  assert.equal(body.live, false);
+  assert.equal(body.dataPolicy, 'confidential', 'confidential unless the customer chooses public');
+  assert.equal((await (await post({ kind: 'llm', quantities, dataPolicy: '__proto__' })).json()).dataPolicy, 'confidential');
 });
 
 test('a quote refuses unknown kinds, inherited names and out-of-range quantities', async () => {

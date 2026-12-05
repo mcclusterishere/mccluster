@@ -1,6 +1,12 @@
-# ComputeOS economics v1.1
+# ComputeOS economics v1.2
 
-**Status:** proposed canonical economics for McCluster's 2027–2030 compute economy. Engine and tests are in the repo. Every economic parameter is **provisional** until one calibration and financial review. Production settlement is **not approved**. Real-money payouts are **disabled**. Ledger tables are proposed, not written or applied.
+**Status:** this is the proposed canonical economics for McCluster's 2027–2030 compute economy. The engine and tests are in the repo.
+
+- **Nothing is live.** No ComputeOS price charges anyone. Quotes are published read-only. The settlement functions build ledger entries but nothing posts them.
+- **Every economic parameter is provisional** until one calibration and financial review.
+- **Production settlement is not approved.**
+- **Real-money payouts are disabled.**
+- **Ledger tables** are proposed only, not written or applied.
 
 **Approval boundaries (owner, 2026-12-05):**
 
@@ -19,22 +25,40 @@
 
 **What this does and doesn't prove.** The engine and calculator demonstrate the economic model. They do not yet show that every workload can be independently verified, or that every contributor can reliably earn the projected amounts. Proving that is the next engineering milestone.
 
-**v1.1 changes (from the owner's review):**
-1. The audit rate is written as a probability, capped at 1.
-2. Batching is shown to apply to the prompt phase as well as generation.
-3. The likelihood audit is a provisional screen, not proof.
-4. Device speed is stored per workload class, precision and batch.
-5. Every quote and receipt carries five versions plus a quote ID and a settlement ID.
+**The goal is one economic system** that accounts for McCluster-hosted compute (OVH Core), the owner's own machines and, later, independently operated contributor GPUs, without losing financial or execution integrity.
 
-ComputeOS should become **an exchange for verified computational work, not a marketplace for GPU-hours**:
+ComputeOS should be **an exchange for verified computational work, not a marketplace for GPU-hours**:
 - A contributor enrolls a device, lets McCluster benchmark it, chooses when it's available, and sees transparent earnings. They don't need to know CUDA or model architecture.
 - A customer buys a computational outcome, without needing to know which machine produced it.
-**Engine:** `js/compute/economics.mjs` is the one copy of the math. The Worker prices with it, and Control's Compute app draws with it.
-**Tests:** `scripts/test/compute-economics.test.mjs`.
 
-ComputeOS is product one of the 2027–2030 plan. Anyone can contribute GPU time. Anyone can buy verified compute with the credits the platform already sells. McCluster runs the scheduling, accounting, verification and payouts.
+**Engine:** `js/compute/economics.mjs` is the one copy of the math. The Worker quotes with it, and Control's Compute app draws with it.
+**Tests:** `scripts/test/compute-economics.test.mjs` (35 property tests) and `workers/mccluster/test/compute-economics-routes.test.mjs`.
 
-This document is the economics: what a unit of compute is, what it costs, what a contributor earns, and why cheating loses money. It builds only on what exists (section 8). It adds no second scheduler, credit system or ledger.
+## Revision history
+
+**v1.1 (owner review):**
+- The audit rate is a probability, capped at 1.
+- Batching applies to both language-model phases.
+- The likelihood audit is a screen, not proof.
+- Speed is stored per workload.
+- Five economic versions on every quote and receipt.
+
+**v1.2 (Gemini audit, reviewed and reproduced; owner direction):**
+
+| # | Change | Section |
+| --- | --- | --- |
+| 1 | An unbenchmarked kind of work is audited at 100%. v1.1 claimed this but the code didn't do it. | §5 |
+| 2 | Pricing goes through the gateway's existing rule and whole credits, not a parallel 1.65× multiplier. | §3 |
+| 3 | Verification is priced at one pooled network rate, so a new device never surcharges a customer. | §3, §5 |
+| 4 | Reputation and probation weigh verified value, not job count. | §5 |
+| 5 | The deterrence floor counts everything a provider has in flight, and exposure is capped. | §5 |
+| 6 | Settlement has three outcomes: settle, void and clawback. Auditors are paid from the verification pool. | §7 |
+| 7 | One economy, three operators (hosted, owner, contributor), and data-policy routing. | §6 |
+| 8 | Auditors must be independent of the provider and are chosen after submission. | §5 |
+| 9 | Work fixes: zero means zero, mixture-of-experts active parameters, KV-cache traffic. | §1 |
+| 10 | Earnings fixes: utilization-independent break-even, idle power, the measured vs estimated source, and a viability threshold. | §4 |
+| 11 | Hardware ceilings use one stated basis, and Core's GPU names map to the table. | §2 |
+| 12 | Corrected two overclaims: what the result hash proves, and which payout path exists. | §8, §9 |
 
 ## 1. The unit: NCU
 
@@ -47,7 +71,7 @@ This document is the economics: what a unit of compute is, what it costs, what a
 
 These are what an RTX 4090 sustains in practice: about 50% of its FP32-accumulate tensor peak and about 70% of its bandwidth. The unit never drifts when a card is discontinued.
 
-A job's NCU is computed from the work it proves it did, with the roofline model. A phase lasts as long as its slower limit:
+A job's NCU comes from the work it proves it did, using the roofline model. A phase lasts as long as its slower limit, and a phase with nothing to do costs nothing:
 
 ```
 t_ref(phase) = max( FLOPs / F_ref ,  bytes / B_ref )          NCU(job) = Σ t_ref(phase)
@@ -55,147 +79,225 @@ t_ref(phase) = max( FLOPs / F_ref ,  bytes / B_ref )          NCU(job) = Σ t_re
 
 | Workload | FLOPs and bytes | Proven by |
 | --- | --- | --- |
-| Language model | Prompt: 2·N·tokens_in FLOPs and (N·bits/8)/batch bytes (one read of the weights, shared by the batch). Each output token: 2·N FLOPs and (N·bits/8)/batch bytes. | The tokens in the result |
+| Language model | See below. | The tokens in the result |
 | Embeddings | 2·N·tokens FLOPs | The vectors |
-| Diffusion | 0.096 reference-seconds per (B params · megapixel · step), calibrated | The image's pixels and the step count |
+| Diffusion | 0.096 reference-seconds per (B params · megapixel · step · image), calibrated | The image's pixels and the step count |
 | Speech to text | 0.013 reference-seconds per (B params · audio second), calibrated | The audio length |
 | Training | 6·N·tokens FLOPs (forward + backward) | Checkpoint spot-check |
 | Rendering | The scene's cost, measured once on a reference device | Tile re-render |
 | Custom | Declared FLOPs and bytes | Redundant run |
 
-N is the model's parameter count.
+**Language models:**
 
-**Why this answer and not GPU-hours.** A GPU-hour pays for claimed time. A Quadro K2200 hour and an RTX 5090 hour are not the same thing, and a provider can always claim more time. NCU pays for output. A slow card takes longer for the same NCU and earns the same per job, so it cannot earn more by working "longer."
+| Phase | FLOPs | Bytes |
+| --- | --- | --- |
+| Prompt (only if there is one) | 2·Nₐ·tokens_in | min(all weights, active weights · tokens_in) / batch |
+| Each output token | 2·Nₐ | active weights / batch + context · KV bytes per token |
 
-**Why language models are split into two phases.** Reading the prompt is compute-bound: one parallel pass. Generating is memory-bound: every token reads every weight. Pricing both by FLOPs would undercharge generation by about 10× on a single stream.
+- **N and Nₐ.** N is the whole model. Nₐ is the part each token activates. A mixture-of-experts model activates only some of its experts per token; for a dense model Nₐ = N. Without this, a 235B model that activates 22B per token would be charged as if every token used all 235B.
+- **Batch.** `batch` is set by McCluster's scheduler and recorded on the lease, never by the provider. The weight read of each step is shared by the batch, in both phases.
+- **KV cache.** A request's KV cache is its own, so its reads are never divided by the batch. Long contexts pay for them.
+- **Zero means zero.** Zero tokens, zero images or zero seconds cost nothing. A missing images count still means one image.
 
-`batch` is set by McCluster's scheduler and recorded on the lease, never by the provider. Serving 16 requests together reads the weights once for all 16, so each request carries 1/16 of that traffic.
+**Why this answer and not GPU-hours.** A GPU-hour pays for claimed time, and a provider can always claim more time. NCU pays for output. A slow card takes longer for the same NCU and earns the same per job.
 
-## 2. Devices: measured speed and physical ceilings
+## 2. Devices: measured performance, physical ceilings
 
-A device's speed `S` (NCU per second) is measured, never declared. McCluster sends benchmark jobs with fresh inputs:
+**Speed is measured, never declared, and kept per workload:**
 
 ```
 S[key] = verified NCU ÷ server-observed wall time, over that key's runs     key = workload class | precision | batch bucket
 ```
 
-**Speed is a profile, not one number (v1.1).** A card that is fast on compute-bound work can be slow on memory-bound work, and precision and batch change both. So `speedProfile` stores a separate S for each benchmark key. Batch buckets are 1, 2–7, 8–31 and 32+.
+Batch buckets are 1, 2–7, 8–31 and 32+. A card that is fast on compute-bound work can be slow on memory-bound work, and precision and batch change both. So one number would hide what matters.
 
-A job is judged against the speed for its own key. A key that has never been benchmarked has no speed, so that job is fully audited. The single figure the Earn tab shows is an estimate from the spec sheet, labelled simulated.
+A job is judged against the speed for its own key. A key the device has never been benchmarked on has no speed, and that job is audited at 100% (§5).
 
-Its ceiling comes from its spec sheet. A device can beat the reference by at most its FLOP ratio on compute-bound work and its bandwidth ratio on memory-bound work:
+**The hardware table is a ceiling, never a price input.** It answers one question: is a claimed speed physically impossible? It uses one basis for every card:
+
+- The highest dense FP16 tensor rate the card allows in any accumulate mode (FP32 where it has no tensor cores).
+- Peak memory bandwidth, memory size and board power, from public spec sheets.
+
+On GeForce cards, FP16-accumulate is twice the FP32-accumulate rate. Data-centre cards run both at full rate. So an RTX 4090 (330) sits above an A100 (312) in this table: at FP16-accumulate peak it really can, briefly. Halving GeForce figures would flag honest cards. These are deliberately the highest numbers, because they exist to rule out the impossible.
 
 ```
 S_max(compute) = TFLOPs_device / F_ref        S_max(memory) = GB/s_device / B_ref
 ```
 
-A result faster than 1.25 × the ceiling, or 1.5 × the device's own benchmark, is flagged as physically implausible. That is how a spoofed GPU model or a faked timing shows itself.
+A result faster than 1.25 × the ceiling, or 1.5 × the device's own benchmark for that key, is flagged.
 
-The hardware table (`HARDWARE`) holds generous public peaks. It decides only what is impossible, never what anyone earns. An unknown device has no ceiling and stays in probation.
+**Core's names map to the table.** `hardwareKeyFor()` maps the vendor names in Core's inventory (`core/src/compute/hardware.mjs`) to rows. An unmapped card, such as an RTX 5070 Ti, any AMD card today, or a "Ti" variant of a listed card, is never guessed at. It has no ceiling and no estimate, and is fully audited until its own benchmarks exist.
 
-Before its first benchmark, a known card is estimated at 0.35 · min(compute ceiling, 2 × memory ceiling). That puts the reference card at 1.0. The estimate is shown in the calculator and never sets pay.
+**Before its first benchmark,** a known card is estimated at 0.35 · min(compute ceiling, 2 × memory ceiling), which puts the reference card at 1.0. The estimate is labelled `estimated` and never sets pay.
 
-## 3. Price
+## 3. Price, through the gateway's existing rule
 
-Customers already buy credits: 1,000 MCC = $1 (`compute_credits_for_microusd`). The ledger counts integer micro-dollars (µ$).
+**The platform already prices compute one way.** `compute_retail_microusd` (`supabase/migrations/20260913032256`) is the rule:
 
 ```
-C_p = NCU · r_p · μ              provider pay          r_p = 100 µ$/NCU  ($0.36 per reference-hour)
-C_v = ρ · C_p                    verification          the expected cost of re-running audited jobs
-C_n = GB moved · $0.01           network
-C_s = GB-hours · $0.00005        storage
-S   = C_p + C_v + C_n + C_s
-P   = S · (1 + θ + m)            θ = 0.15 reserve, m = 0.50 margin
+retail  = ceil( upstream_cost / (1 − margin_bps / 10,000) )
+credits = max(1, ceil(retail / 1000))                   charged by compute_reserve_credits / compute_settle_request
 ```
 
-Every quote lists all six lines. They add up to the price to the micro-dollar, because the margin absorbs rounding.
+ComputeOS uses that same rule. It does not add a second formula. A job McCluster runs itself supplies the gateway's "upstream cost" as its own cost lines:
 
-**Two different things, not interchangeable:**
+```
+C_p  = NCU · r_p · μ             provider pay           r_p = 100 µ$/NCU  ($0.36 per reference-hour)
+C_v  = ρ_pool · C_p              verification           ρ_pool = 5%: one pooled network rate
+C_n  = GB moved · $0.01          network
+C_s  = GB-hours · $0.00005       storage
+cost = C_p + C_v + C_n + C_s
+retail  = ceil( cost / (1 − marginBps/10,000) )         = compute_retail_microusd(cost, marginBps)
+credits = max(1, ceil(retail / 1000))
+charged = credits · 1000 µ$                             what the customer actually pays
+```
 
-- **The cost multipliers** are what the formula applies. θ = 15% and m = 50% are percentages *of the cost subtotal S*. They are how the price is built.
-- **The revenue allocation** is the result: each line's share *of the price P the customer pays*. With the defaults it comes to about **59% provider, 2–3% verification, 9% reserve and 30% McCluster**.
+The margin pool is `charged − cost`. The **reserve** is a stated share of that pool (θ/(θ+m) = 23.08%), and the **platform** keeps the rest, including the credit rounding. Every line adds up to `charged`, to the micro-dollar.
 
-So "50% margin" means McCluster adds half of the cost on top, which is about 30% of the customer's dollar. "15% reserve" is about 9% of it. The 60/30/10 in the blueprint is a *target allocation*. The multipliers are set to land near it, and the receipt reports the allocation that actually happened.
+**Reconciling with live pricing.** These are the decisions before ComputeOS pricing touches any customer transaction:
 
-**Surge** applies only to a busy workload class:
+| | Gateway today (resold models) | ComputeOS (provisional) |
+| --- | --- | --- |
+| Formula | `ceil(cost / (1 − bps))` | The same |
+| Margin | `target_margin_bps` default 2500 (25% of price, 1.33× cost) | `marginBps` 3939 (39.4% of price, 1.65× cost, which reproduces v1) |
+| Credits | Whole credits, ceil, minimum 1 | The same, so a 980 µ$ job is charged 1 credit = 1000 µ$ |
+| Reserve | None | Carved from the margin, not added on top |
+
+**Allocation vs multipliers.** The margin is the *mechanism*: 3939 bps of the price. The **revenue allocation** is the *result*, each line's share of what the customer pays. On a large language-model job that is about **57% provider, 3% verification, 9% reserve and 31% McCluster**, near the blueprint's 60/30/10 *target*. The receipt records the allocation that actually happened. On very small jobs the 1-credit minimum dominates the split.
+
+**Verification is pooled.** v1.1 priced checking at the node's own audit rate, so landing on a device in probation (audited at 100%) nearly doubled the customer's price (980 → 1,903 µ$). v1.2 prices it at one network-wide rate, ρ_pool = 5% of provider pay. The pool pays every audit, including probation and post-failure audits (§7). Whether the pool covers its costs is reported (§11, "no silent subsidy"), never passed to an unlucky customer.
+
+**Surge** applies only to a busy workload class, and the provider's pay rises with it. It is bounded between 1 and 1.5:
 
 ```
 μ = 1 + 0.5 · max(0, U − 0.7) / 0.3
 ```
 
-It is bounded between 1 and 1.5, and the provider's pay rises with it.
+**Example.** An 8B model at 4-bit, with 500 tokens in and 1,000 out on one stream:
 
-**Example.** An 8B model at 4-bit, 500 tokens in and 1,000 out, one stream:
-
-- 5.77 NCU, memory-bound
-- 0.98 MCC, about $0.00098
-- Provider 577 µ$, verification 17, reserve 89, McCluster 297
+- **Work:** 5.77 NCU, memory-bound.
+- **Cost:** 606 µ$ (provider 577 and verification 29).
+- **Retail:** 1,000 µ$, so the charge is **1 credit = $0.001**.
+- **Allocation:** reserve 91 µ$ and McCluster 303 µ$.
 
 ## 4. What a contributor earns, net of electricity
 
+Pay comes from measured speed: an explicit measured S, or the device's per-key profile weighted by the workload mix it serves. Without either, a known card gets the spec-sheet estimate, flagged `estimated`.
+
 ```
-gross/hour  = S · 3600 · r_p · utilization
-energy/hour = watts · utilization / 1000 · $/kWh
-net         = gross − energy           break-even $/kWh = gross / (kW drawn)
+gross/hour  = S · 3600 · r_p · μ · u
+energy/hour = (W_work · u + W_idle · (1 − u)) / 1000 · $/kWh          the machine is on for the network the whole hour
+net         = gross − energy
+break-even $/kWh = (S · 3600 · r_p · μ) / (W_work / 1000)             independent of utilization
+viable      = net ≥ 20% of gross
 ```
+
+A device that is not viable is not offered work by default, and its owner can see why.
 
 At $0.30/kWh (Connecticut-like), running full time on spec-sheet estimates:
 
-| Card | S (NCU/s) | Net per 30 days | Break-even $/kWh |
-| --- | --- | --- | --- |
-| RTX 5090 | 1.78 | ≈ $336 | 1.11 |
-| RTX 4090 | 1.00 | ≈ $162 | 0.80 |
-| RTX 3060 12 GB | 0.22 | ≈ $19 | 0.46 |
-| Quadro K2200 | 0.006 | **loses ≈ $13** | 0.03 |
+| Card | S (NCU/s) | Net per 30 days | Break-even $/kWh | Viable |
+| --- | --- | --- | --- | --- |
+| RTX 5090 | 1.78 | ≈ $336 | 1.11 | Yes |
+| RTX 4090 | 1.00 | ≈ $162 | 0.80 | Yes |
+| RTX 3060 12 GB | 0.22 | ≈ $19 | 0.46 | Yes |
+| Quadro K2200 | 0.006 | **loses ≈ $13** | 0.03 | No |
 
-The calculator states the loss rather than hide it. Most marketplaces show gross per hour. Showing net per device, at the owner's own electricity price, is one of the things this offers that others don't.
+Only independent contributors are paid out. McCluster-hosted and owner machines are internal cost (§6).
 
 ## 5. Why cheating loses money
 
 | What a cheater tries | What stops it |
 | --- | --- |
 | Claim more time | Pay is per verified output, not time. |
-| Claim a faster or different GPU | Speed is measured by the server. A speed above physics or above the device's own benchmark is flagged. |
-| Return made-up or cheaper output | Audits re-run a share of jobs on a different owner's machine on a different network. Canaries are jobs with a known answer, indistinguishable from real work. |
-| Run a smaller model and claim a bigger one | Likelihood audit (section 6). |
-| Copy another job's answer | Each result is bound to its job: SHA-256(job id ‖ nonce ‖ output). |
-| Many fake identities | New devices start in probation with every job checked. Payouts need a verified payout identity. Holdback starts at 50%. |
+| Claim a faster or different GPU | Speed is measured per workload by the server. A speed above physics, or above the device's own benchmark for that key, is flagged. |
+| Run work the device was never benchmarked on | That job is audited at 100%. |
+| Return made-up or cheaper output | Audits re-run a share of jobs on an independent machine. Canaries are jobs with known answers, indistinguishable from real work. |
+| Run a smaller model and claim a bigger one | The likelihood screen, then a full re-run (§8). |
+| Farm reputation with tiny jobs | Reputation and probation weigh verified value, not job count. |
+| Take many leases at once, then cheat on all of them | The deterrence floor counts everything in flight, and the scheduler caps exposure. |
+| Audit yourself, or a friend | Auditors must be independent and are chosen after submission. |
+| Many fake identities | Probation with every job checked until 20 jobs *and* one reference-hour of work pass. Holdback starts at 50%. Payouts need a verified payout identity. |
 
-**Reputation** is the mean of a Beta posterior, with a failed audit weighing ten passes:
+**Reputation weighs verified value.** A pass counts in proportion to the work it verified: min(1, NCU/60), one per reference-minute and at most one per job. A failed audit always weighs ten:
 
 ```
-r = (2 + passes) / (4 + passes + 10·fails)
+r = (2 + p) / (4 + p + 10·fails)          p = Σ min(1, NCU_job / 60)
 ```
 
-**Holdback** is the share of each payout that waits 7 days before it can be paid out. It is exactly what a cheater forfeits:
+Twenty penny jobs now buy reputation ≈ 0.50, not 0.92.
+
+**Holdback** is the share of each payout that waits 7 days. It is what a cheater forfeits:
 
 ```
 h = 0.10 + 0.40·(1 − r)
 ```
 
-**Audit rate.** Every job is checked for the first 20 jobs, and for 50 jobs after any failure. Otherwise:
+**Audit rate**, a probability:
 
 ```
-ρ = min( 1 ,  max( 0.03 + 0.22·(1 − r) ,  2 · e / (e + L) ) )
+ρ = min( 1 , max( 0.03 + 0.22·(1 − r) ,  2 · E / (E + L) ) )
 ```
 
-Here `e` is what one job pays and `L` is the held-back balance at stake. ρ is a probability, so it is capped at 1. When little is held back against a large job, the deterrence term passes 1 and every such job is audited. That is what the engine does (`auditRate`), and a test pins it.
+- **E** is the provider's whole exposure: this job's pay plus every payout still unsettled in flight.
+- **L** is the held-back balance it would forfeit.
 
-The second term is the **deterrence floor**. Faking a job is worth `(1 − ρ)·e` if it escapes, and costs `ρ·L` if caught. That expected value is negative whenever `ρ > e/(e + L)`, and the factor 2 is a safety margin. The test suite checks across reputations, job sizes and balances that faking is never profitable at the engine's own rate.
+Faking everything in flight is worth (1 − ρ)·E and costs ρ·L, which is negative whenever ρ > E/(E + L). The factor 2 is a safety margin. The tests check across reputations, job sizes, in-flight amounts and balances that faking is never profitable at the engine's own rate.
 
-**Compounding.** The chance of being caught at least once in n fakes is `1 − (1 − ρ)^n`. At 5% audits, 60 fakes are caught 95% of the time.
+**ρ = 1** during probation, for 50 jobs after a failure, and for any job on a benchmark key the device has never been measured on. `benchmarked` must be stated explicitly; it is never assumed.
 
-**On a failed audit:**
-- The customer is refunded from the reserve.
-- The provider's held-back balance moves to the reserve.
-- Reputation drops and the provider goes back to full audits.
-- Three strikes suspend the device.
+**Exposure cap.** The scheduler stops leasing to a provider once its unsettled exposure would push ρ above the base rate:
 
-## 6. How a result is checked
+```
+E_max = ρ · L / (2 − ρ)
+```
+
+At ρ = 3% and 200 MCC held back, that is about 3 MCC in flight.
+
+**Auditor independence.** An auditor must differ from the provider in owner, payout identity, network operator (ASN), /24 subnet and device. McCluster picks it only after the provider has submitted its result, so a provider cannot know in advance whether a job will be checked, or by whom. McCluster-hosted machines are the referees for disputes.
+
+**Compounding.** The chance of being caught at least once in n fakes is `1 − (1 − ρ)^n`. At 5%, 60 fakes are caught 95% of the time.
+
+## 6. One economy: operators and data
+
+The same ledger entries settle a job on any machine. The operator decides only who is paid, what is held back, whether probation applies, and what data the machine may see.
+
+| Operator | Paid out | Holdback | Probation | Role |
+| --- | --- | --- | --- | --- |
+| McCluster-hosted (OVH Core) | No: internal cost | No | No (sampled at 3%) | Dispute referee |
+| The owner's own machines | No: internal cost | No | No (sampled at 3%) | |
+| Independent contributor | Yes, once payouts are approved | Yes | Yes | |
+
+**Data policy decides where a job may run.** `confidential` is the default and runs only on McCluster-hosted and owner machines. A customer must choose `public` before a job can reach an independent contributor's GPU. Private prompts never go to third-party machines unless the customer chooses that.
+
+## 7. Settlement: three outcomes, always balanced
+
+| Outcome | When | Entries |
+| --- | --- | --- |
+| `settle` | A verified job | See the table below |
+| `voidJob` | Rejected or failed **before** settlement | None. The customer's reserved credits are released, which is what `compute_settle_request` with status failed/rejected already does. |
+| `clawback` | A settled job that **later** fails an audit | Every line of its settlement is reversed exactly, so the customer is made whole. The provider's held-back balance is forfeited to the reserve. A reversed `provider:available` that was already paid becomes what the provider owes. |
+
+**A settled job's entries:**
+
+| Account | Gets |
+| --- | --- |
+| `customer` | −charged |
+| `provider:available` / `provider:held` (contributor) or `cost:hosted` / `cost:owner` | C_p, split by holdback for contributors |
+| `verification:pool` | C_v |
+| `network` | C_n + C_s |
+| `reserve` | The stated share of the margin pool |
+| `platform` | The rest of the margin |
+
+**Auditors** are paid from the verification pool when they run an audit (`payAuditor`): the pool goes down by the amount, and the auditor's account (or internal cost) goes up by the same amount.
+
+Every function refuses to return an unbalanced entry set. `realized()` reports each job's actual margin. A job whose actual cost exceeds its charge is flagged as needing approval, because McCluster never subsidizes silently.
+
+## 8. How a result is checked
 
 | Workload | Method | Pass |
 | --- | --- | --- |
-| Language model | **Likelihood audit + re-runs + canaries.** The auditor scores the returned tokens under the claimed model in one prompt pass, which is far cheaper than generating them. A low score sends the job to a full re-run. | Provisional: mean token log-likelihood within 0.15 nats of the auditor's own sample. Not yet calibrated. |
+| Language model | **Likelihood screen + re-runs + canaries.** The auditor scores the returned tokens under the claimed model in one prompt pass. A low score sends the job to a full re-run. | Provisional: mean token log-likelihood within 0.15 nats of the auditor's own sample. Not yet calibrated. |
 | Embeddings | Re-run | Cosine ≥ 0.999 |
 | Diffusion | Re-run with the same seed | SSIM ≥ 0.97 |
 | Speech to text | Re-run | WER ≤ 2% |
@@ -203,85 +305,48 @@ The second term is the **deterrence floor**. Faking a job is worth `(1 − ρ)·
 | Rendering | Re-render a tile the provider could not predict | PSNR ≥ 40 dB |
 | Custom | Re-run | Equal hashes |
 
-The likelihood audit is what makes screening language models affordable: re-generating costs as much as the job, while scoring costs one prompt pass. **It is a screen, not proof of which model ran.** A substitute model can sometimes write statistically plausible text, so independent re-runs and canary jobs keep running alongside it.
+- **The likelihood score is a screen, never proof of which model ran.** A substitute model can sometimes write plausible text. Re-runs and canaries keep running alongside it, and the threshold must be calibrated per model family, tokenizer, quantization level and sampling setting before it decides anything.
+- **The result hash proves integrity, not freshness.** SHA-256(job id ‖ nonce ‖ output) proves a result was not altered after submission, and nothing more: anyone can hash a copied answer. Freshness comes from per-job nonces and seeds baked into the job's inputs, from canaries, and from independent audits.
 
-The 0.15-nat threshold is provisional. It must be calibrated across model families, tokenizers, quantization levels and sampling settings before it decides anything on its own.
+## 9. What it builds on, and what it doesn't yet
 
-## 7. Settlement: double entry
-
-Each settled job moves the customer's reserved credit into accounts that sum to exactly what was charged:
-
-| Account | Gets |
-| --- | --- |
-| `customer` | −P |
-| `provider:available` | C_p · (1 − h) |
-| `provider:held` | C_p · h |
-| `verification` | C_v |
-| `network` | C_n + C_s |
-| `reserve` | θ·S |
-| `platform` | the margin |
-
-`settle()` refuses to return an unbalanced entry set.
-
-## 8. What it builds on (nothing parallel)
-
-- **Devices:** `ops_compute_nodes`. Ed25519-enrolled, with inventory (GPU model, VRAM, driver) and `measured_inference`. Core: `core/src/compute/`.
-- **Jobs:** `ops_compute_tasks` and `ops_compute_leases`. Claim, start, heartbeat, complete and fail all go through `compute_transition_lease_v2`, with attempt fencing and lease-token hashes. Server-observed lease timing is where `S` comes from.
-- **Credits:** `compute_credits_for_microusd`, `compute_reserve_credits`, `compute_settle_request`, `api_credit_ledger`, and the Worker's `/v1/compute/*` (`workers/mccluster/src/compute-api.js`).
-- **Payouts:** Stripe Connect onboarding (`action-connect.js`) and payout intents (`action_creator_payout_intents`).
-
-## 9. What is still needed (needs owner approval to apply)
-
-1. **Ledger tables**, as one pending migration (not written yet; this is its shape):
-   - `compute_provider_accounts`: a contributor ↔ their nodes ↔ a payout identity.
-   - `compute_work_receipts`: per completed lease, its NCU, the quote's lines, the audit outcome and the engine version.
-   - `compute_ledger_entries`: double entry, one row per account line, with a check that each receipt sums to zero.
-   - `compute_node_trust`: passes, fails, measured speed per class, holdback balance.
-2. **Settlement on lease completion:** `compute_transition_lease_v2` `complete` writes the receipt and the entries in one transaction.
-3. **Audits:** an audited lease enqueues a twin task, constrained to a different owner, and compares the two with the class's method.
-4. **Benchmarks:** a benchmark capability that nodes run on enrollment and at random intervals.
-5. **Opening to outside contributors:** nodes are owner-trusted and org-scoped today. A contributor model needs the accounts in item 1 and the pending device-enrollment SQL (PROMOTION-ORDER 26.1 and 26.2).
+- **Devices:** `ops_compute_nodes`, Ed25519-enrolled with inventory. Core: `core/src/compute/`.
+- **Jobs:** `ops_compute_tasks` and `ops_compute_leases` through `compute_transition_lease_v2`, with attempt fencing and lease-token hashes. Server-observed lease timing is where S comes from.
+- **Credits and pricing:** `compute_retail_microusd`, `compute_credits_for_microusd`, `compute_reserve_credits`, `compute_settle_request`, `api_credit_ledger`, and the Worker's `/v1/compute/*`.
+- **Payouts: none yet for compute.** Stripe Connect onboarding (`action-connect.js`) is the existing rail. The only payout-intent table, `action_creator_payout_intents` (`20261010011154`), requires an `action_clip_earnings` row, so it is for clip campaigns only. Compute needs its own payout path. That is part of the ledger schema review, not something to bend an existing table into.
 
 ## 10. Estimates, measurements and money
 
-Three kinds of numbers appear in ComputeOS. They are never mixed up.
-
 | Kind | What it is | Where it appears |
 | --- | --- | --- |
-| **Estimate** | From a spec sheet, before any measurement: `estimatedSpeed`, and every figure in Control's Earn tab | Labelled "simulated"; never sets pay |
-| **Measurement** | A device's verified benchmark speed and each job's verified NCU | Receipts, trust records, the plausibility check |
-| **Money** | Ledger lines in µ$, only after settlement is approved | Nowhere yet: settlement is off and nothing is withdrawable |
+| **Estimate** | From a spec sheet: `estimatedSpeed`, and every figure in the Earn tab unless the device has measurements | Labelled "simulated" / `estimated`. Never sets pay. |
+| **Measurement** | Verified benchmark speed per key, and each job's verified NCU | Receipts, trust records, plausibility |
+| **Money** | Ledger lines in µ$, only once settlement is approved | Nowhere yet: everything is `live: false` |
 
 ## 11. Before this goes to production (owner, 2026-12-05)
 
-Pricing defaults are provisional, production settlement is not approved and payouts stay disabled. Before settlement is approved:
-
-1. **Estimates vs measurements:** documented above (section 10). The provider statement and receipts must say which they show.
-2. **Economic versioning (mandatory).** Every receipt preserves the fields below, so a later change never rewrites what a contributor earned or a customer was charged. The engine already stamps them: `VERSIONS` on every quote, and `receipt()`, which refuses a receipt without a quote ID, a settlement ID or a balanced settlement.
-
-   | Field | Purpose |
-   | --- | --- |
-   | `engine_version` | The exact economics implementation |
-   | `pricing_version` | Provider rate and pricing parameters |
-   | `reference_device_version` | NCU calibration |
-   | `benchmark_version` | How device performance is measured |
-   | `audit_policy_version` | Verification and deterrence rules |
-   | `quote_id` | The original customer quote |
-   | `settlement_id` | The unique accounting transaction |
-3. **Provider profitability threshold:** devices whose electricity-adjusted net falls below a minimum share of gross are not offered work by default. The owner of the device can see why.
-4. **Failed, interrupted and disputed jobs:**
-   - A failed job is not charged.
-   - An interrupted job is charged only for verified checkpointed work.
-   - A disputed result is held, not paid, until a McCluster node referees it.
-5. **No double settlement:** one receipt per lease attempt, enforced by a unique key, alongside the existing attempt fencing. Settlement is idempotent.
-6. **Provider earnings statement:** gross, deductions (electricity is the owner's estimate; verification and fees are McCluster's), held back, and available.
-7. **Simulated vs withdrawable:** simulated figures and real balances are shown in different places and labelled differently. Nothing is withdrawable while payouts are disabled.
-8. **No silent subsidy:** McCluster never covers a job whose actual cost (infrastructure plus verification, for example a probation device checked at 100%) exceeds its price unless that subsidy is explicitly approved. Every receipt reports its realized margin.
+| # | Requirement | Engine status |
+| --- | --- | --- |
+| 1 | Estimates vs measurements, shown and labelled | Done: `source`, `estimated` |
+| 2 | Economic versioning: `engine_version`, `pricing_version`, `reference_device_version`, `benchmark_version`, `audit_policy_version`, `quote_id`, `settlement_id` | Done in `receipt()`. Ledger columns pending schema review. |
+| 3 | Provider profitability threshold | Done: `viable`, net ≥ 20% of gross |
+| 4 | Failed, interrupted and disputed jobs | Failed: `voidJob`. Settled then failed: `clawback`. Interrupted: charge only verified checkpointed work (pending). Disputed: held until a hosted referee decides (pending). |
+| 5 | No double settlement | `idempotency_key` = lease : attempt. The ledger must hold it unique (pending). |
+| 6 | Provider earnings statement: gross, deductions, held, available | Inputs exist. The statement view is pending. |
+| 7 | Simulated vs withdrawable | Done in the UI, and `live: false` everywhere |
+| 8 | No silent subsidy | Done: `realized()` flags it |
+| 9 | Reconcile with live pricing | Done in method (§3). The margin decision is pending (§12). |
+| 10 | Calibration and financial review | Pending |
 
 ## 12. Open decisions for the owner
 
-- **Provider rate.** `r_p` = 100 µ$/NCU ($0.36 per reference-hour). Market rents for a 4090 class card run roughly $0.30–0.70/hour, so this pays at the low-to-middle of that range and prices the customer at about $0.62.
-- **Margin and reserve.** m = 50% and θ = 15% of cost give about 30% and 9% of the customer's dollar.
-- **Holdback length.** 7 days.
-- **Payout identity.** Stripe Connect is the existing rail. Payouts stay off until the contributor model and its legal review exist.
-- **Calibration.** The diffusion and speech constants should be re-measured on the actual reference machine before launch. The engine keeps them in one object for that reason.
+- **Margin for native compute:** 2500 bps (the gateway's default, 1.33× cost) or 3939 bps (v1's 1.65×). Until then 3939 is provisional and charges no one.
+- **Provider rate:** `r_p` = 100 µ$/NCU, or $0.36 per reference-hour.
+- **Pooled verification rate:** 5% of provider pay.
+- **Viability threshold:** net ≥ 20% of gross.
+- **Holdback:** 7 days.
+- **Payout path and identity:** a compute payout path on Stripe Connect. Payouts stay off until the contributor model and its legal review exist.
+- **Calibration:**
+  - Diffusion and speech constants, on the reference machine.
+  - The likelihood threshold, per model family.
+  - Idle-power figures, per card.

@@ -209,15 +209,16 @@ async function executeConfiguredProvider(env, route, input) {
    the checking rules are published so anyone can recompute a receipt; a quote is pure arithmetic with the same
    engine Control draws with (js/compute/economics.mjs). Nothing here reads or writes the database or charges
    anyone; settling a job stays with the credit functions below. */
-const QUOTE_LIMITS = { paramsB: 2000, bits: 32, tokensIn: 1e8, tokensOut: 1e8, tokens: 1e12, batch: 4096, megapixels: 64, steps: 1000, images: 64, audioSeconds: 864000, referenceSeconds: 8.64e6, flops: 1e21, bytes: 1e18 };
+const QUOTE_LIMITS = { activeParamsB: 2000, contextTokens: 1e7, kvBytesPerToken: 1e7, paramsB: 2000, bits: 32, tokensIn: 1e8, tokensOut: 1e8, tokens: 1e12, batch: 4096, megapixels: 64, steps: 1000, images: 64, audioSeconds: 864000, referenceSeconds: 8.64e6, flops: 1e21, bytes: 1e18 };
 
 function economicsCatalog() {
-  const { POLICY, REFERENCE, HARDWARE, WORKLOADS, VERIFICATION, VERSION, VERSIONS } = economics;
+  const { POLICY, REFERENCE, HARDWARE, WORKLOADS, VERIFICATION, VERSION, VERSIONS, OPERATORS, DATA_POLICIES } = economics;
   return {
     version: VERSION, versions: VERSIONS, status: 'provisional: pricing pending calibration; no settlement; payouts disabled', unit: '1 NCU = one second of McCluster Reference Device work', reference: REFERENCE,
     credits: '1000 MCC = $1.00', policy: POLICY,
     workloads: Object.fromEntries(Object.entries(WORKLOADS).map(([k, w]) => [k, { label: w.label, unit: w.unit, fields: w.fields }])),
-    verification: VERIFICATION,
+    verification: VERIFICATION, operators: OPERATORS, dataPolicies: DATA_POLICIES,
+    pricingRule: 'retail = ceil(cost / (1 - marginBps/10000)) as compute_retail_microusd; charged in whole credits, max(1, ceil(retail/1000))',
     hardware: Object.fromEntries(Object.entries(HARDWARE).map(([k, h]) => [k, { ...h, estimatedNcuPerSecond: economics.estimatedSpeed(k) }]))
   };
 }
@@ -248,8 +249,9 @@ export async function handleComputeEconomics(request, env, path) {
       quantities[field] = v;
     }
     const num = (v, max) => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? Math.min(n, max) : 0; };
-    const result = economics.quote({ kind, quantities, gbMoved: num(body.gbMoved, 1e5), gbHours: num(body.gbHours, 1e7), utilization: num(body.utilization, 1) });
-    return reply(request, env, { ...result, note: 'A quote, not a charge. Settled jobs are priced from their verified output.' });
+    const dataPolicy = Object.prototype.hasOwnProperty.call(economics.DATA_POLICIES, body.dataPolicy) ? body.dataPolicy : 'confidential';
+    const result = economics.quote({ kind, quantities, gbMoved: num(body.gbMoved, 1e5), gbHours: num(body.gbHours, 1e7), utilization: num(body.utilization, 1), dataPolicy });
+    return reply(request, env, { ...result, note: 'A quote, not a charge: nothing is charged with ComputeOS pricing yet. Settled jobs would be priced from their verified output.' });
   }
   return null;
 }

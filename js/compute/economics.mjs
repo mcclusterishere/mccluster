@@ -1,82 +1,101 @@
-/* McCLUSTER COMPUTEOS · COMPUTE ECONOMICS v1 — one engine, two callers.
+/* McCLUSTER COMPUTEOS · COMPUTE ECONOMICS v1.2 — one engine, two callers.
 
-   The Worker (`workers/mccluster/src/compute/`) prices, settles and audits with it; Control's Compute app draws
-   the same numbers with it. There is no second copy of this math anywhere. Pure functions, no I/O, no clock, no
-   randomness: every answer is reproducible from its inputs, so a receipt can be recomputed by anyone.
+   The Worker (`workers/mccluster/src/compute-api.js`) quotes with it; Control's Compute app draws the same numbers
+   with it. There is no second copy of this math anywhere. Pure functions, no I/O, no clock, no randomness: every
+   answer is reproducible from its inputs, so a receipt can be recomputed by anyone.
    The spec, with the reasoning behind every constant: docs/control-plane/COMPUTEOS-ECONOMICS.md.
 
-   THE THREE IDEAS
-   1. Pay for verified useful work, never for claimed time. A job's size is measured in NCU (normalized compute
-      units): 1 NCU = one second of the McCluster reference device's work. A job's NCU comes from what it actually
-      produced (tokens, megapixel-steps, audio seconds…), through a roofline model of its FLOPs and bytes, so it
-      is the same number whichever machine ran it. A slow card takes longer and earns the same per job; it cannot
-      earn more by saying it worked longer.
-   2. Price is itemised, not a mystery margin: provider pay + verification + network + storage, then a stated
-      reserve and a stated platform margin. Every receipt shows the split.
-   3. Cheating has negative expected value. Audits re-run a random share of jobs (or score them for likelihood,
-      for language models); a failed audit forfeits held-back earnings. The audit rate is set so that, for every
-      provider, (chance of audit × what they lose) > (chance of escape × what one fake job pays).
+   NOT LIVE. Nothing here charges anyone. The quote is published read-only; settlement functions build entries
+   but nothing posts them; payouts are disabled. Pricing is provisional until calibration and financial review.
 
-   UNITS. Money is integer micro-dollars (µ$, 1 µ$ = $0.000001) in every ledger line. MCC (McCluster Compute
-   Credits) are the credits the platform already sells: 1,000 MCC = $1, so 1 MCC = 1,000 µ$, exactly as
-   compute_credits_for_microusd counts them (supabase/migrations/20260913032256). Prepaid service credits: not a
-   token, not tradable, not an investment. */
+   THE IDEAS
+   1. Pay for verified useful work, never for claimed time. 1 NCU = one second of the McCluster reference device's
+      work; a job's NCU comes from what it produced, through a roofline model of its FLOPs and bytes, so it is the
+      same number whichever machine ran it.
+   2. Price through the platform's existing gateway rule, not a second one: the job's costs (provider pay,
+      pooled verification, network, storage) are the gateway's "upstream cost", retail is
+      ceil(cost / (1 − margin_bps/10,000)) exactly as compute_retail_microusd computes it, and the charge is whole
+      credits, max(1, ceil(retail / 1000)), exactly as compute_reserve_credits / compute_settle_request charge it.
+   3. Pay from measurement, never from a spec sheet. The hardware table is a physical ceiling for spotting fakes;
+      what a device earns comes from its verified, sustained, per-workload benchmarks.
+   4. One economy, three kinds of operator: McCluster-hosted (OVH Core), the owner's own machines and independent
+      contributors settle through the same entries, differing only in who is paid, what is held back and what
+      data they may see.
+   5. Cheating has negative expected value, against everything a provider has in flight, not one job.
 
-export const VERSION = 'computeos-economics/v1.1';
+   UNITS. Money is integer micro-dollars (µ$) in every ledger line. MCC are the credits the platform already sells:
+   1,000 MCC = $1, 1 MCC = 1,000 µ$ (compute_credits_for_microusd, supabase/migrations/20260913032256). Prepaid
+   service credits: not a token, not tradable, not an investment. */
+
+export const VERSION = 'computeos-economics/v1.2';
 
 /* ECONOMIC VERSIONING (owner, 2026-12-05: mandatory). Every quote and every receipt carries all five, so a later
    change to any rule never rewrites what a contributor earned or a customer was charged. Bump the one that
    changed: pricing for POLICY's money constants, reference device for REFERENCE or CALIBRATION, benchmark for how
-   speed is measured, audit policy for reputation, holdback, audit rate or VERIFICATION. */
+   speed is measured, audit policy for reputation, holdback, audit rate, operators or VERIFICATION. */
 export const VERSIONS = Object.freeze({
   engine: VERSION,
-  pricing: 'pricing/2026-12-05-provisional',
+  pricing: 'pricing/2026-12-05-provisional-gateway-bps',
   referenceDevice: 'MRD-1',
   benchmark: 'benchmark/v1-per-class',
-  auditPolicy: 'audit/v1.1'
+  auditPolicy: 'audit/v1.2'
 });
 
 /* ---------- 1. THE REFERENCE DEVICE ----------
-   The McCluster Reference Device (MRD) is defined by two sustained rates, not by a product name, so the unit
-   never drifts when a card is discontinued: 82.6 TFLOP/s of dense half-precision tensor work and 705.6 GB/s of
-   memory traffic. (They are what an RTX 4090 sustains in practice, ~50% of its FP32-accumulate tensor peak and
-   ~70% of its 1008 GB/s bandwidth; that is where the numbers came from, not what they mean.) */
+   Defined by two sustained rates, not a product name, so the unit never drifts when a card is discontinued:
+   82.6 TFLOP/s of dense half-precision tensor work and 705.6 GB/s of memory traffic. (What an RTX 4090 sustains in
+   practice: ~50% of its FP32-accumulate tensor peak, ~70% of its bandwidth. That is where they came from, not what
+   they mean.) */
 export const REFERENCE = Object.freeze({
   name: 'McCluster Reference Device (MRD-1)',
   flopsPerSecond: 82.6e12,
   bytesPerSecond: 705.6e9
 });
 
-/* ---------- 2. KNOWN HARDWARE (CEILINGS, NOT RATES) ----------
-   Public spec-sheet peaks: dense FP16 tensor TFLOP/s (or FP32 where a card has no tensor cores), memory GB/s,
-   memory GB and board power W. They are used for one thing: the fastest a device could possibly be, so a claimed
-   speed above it is flagged. They are generous on purpose (peaks, not sustained) so an honest card is never
-   flagged; what a device earns comes from its own measured benchmark, never from this table. An unknown device
-   simply has no ceiling and stays in probation longer. Values marked approx should be confirmed against the
-   vendor's sheet before they decide anything on their own. */
+/* ---------- 2. KNOWN HARDWARE: PHYSICAL CEILINGS, NEVER PRICES ----------
+   One basis for every card: the highest dense FP16 tensor rate the card allows in any accumulate mode (FP32 where
+   it has no tensor cores), peak memory bandwidth, memory and board power, from public spec sheets. On GeForce
+   cards FP16-accumulate is twice FP32-accumulate; data-centre cards run both at full rate. That is why an RTX 4090
+   (330) sits above an A100 (312) here: at FP16-accumulate peak it really can, briefly. These numbers decide one
+   thing only, whether a claimed speed is physically impossible, and they are deliberately the highest so an
+   honest card is never flagged. They are not authoritative for anything else: pay and pricing come from verified,
+   sustained, per-workload measurements (section 4). Values marked approx are to be confirmed against the vendor's
+   sheet; an unknown card simply has no ceiling and is fully audited until benchmarked. */
 export const HARDWARE = Object.freeze({
-  'rtx-5090':     { label: 'NVIDIA RTX 5090',          tflops: 419,  gbps: 1792, vramGb: 32,  watts: 575 },
-  'rtx-4090':     { label: 'NVIDIA RTX 4090',          tflops: 330,  gbps: 1008, vramGb: 24,  watts: 450 },
-  'rtx-4080':     { label: 'NVIDIA RTX 4080',          tflops: 195,  gbps: 717,  vramGb: 16,  watts: 320 },
-  'rtx-3090':     { label: 'NVIDIA RTX 3090',          tflops: 142,  gbps: 936,  vramGb: 24,  watts: 350 },
-  'rtx-3080':     { label: 'NVIDIA RTX 3080 (10 GB)',  tflops: 119,  gbps: 760,  vramGb: 10,  watts: 320 },
-  'rtx-3060':     { label: 'NVIDIA RTX 3060 (12 GB)',  tflops: 51,   gbps: 360,  vramGb: 12,  watts: 170 },
-  'a100-80gb':    { label: 'NVIDIA A100 80 GB',        tflops: 312,  gbps: 2039, vramGb: 80,  watts: 400 },
-  'h100-sxm':     { label: 'NVIDIA H100 SXM',          tflops: 989,  gbps: 3350, vramGb: 80,  watts: 700 },
-  'l4':           { label: 'NVIDIA L4',                tflops: 121,  gbps: 300,  vramGb: 24,  watts: 72 },
-  't4':           { label: 'NVIDIA T4',                tflops: 65,   gbps: 320,  vramGb: 16,  watts: 70 },
-  'quadro-k2200': { label: 'NVIDIA Quadro K2200',      tflops: 1.4,  gbps: 80,   vramGb: 4,   watts: 68 },
-  'apple-m4-max': { label: 'Apple M4 Max (40-core GPU)', tflops: 34, gbps: 546,  vramGb: 128, watts: 120, approx: true }
+  'rtx-5090':     { label: 'NVIDIA RTX 5090',            tflops: 419, gbps: 1792, vramGb: 32,  watts: 575, idleWatts: 30 },
+  'rtx-4090':     { label: 'NVIDIA RTX 4090',            tflops: 330, gbps: 1008, vramGb: 24,  watts: 450, idleWatts: 25 },
+  'rtx-4080':     { label: 'NVIDIA RTX 4080',            tflops: 195, gbps: 717,  vramGb: 16,  watts: 320, idleWatts: 20 },
+  'rtx-3090':     { label: 'NVIDIA RTX 3090',            tflops: 142, gbps: 936,  vramGb: 24,  watts: 350, idleWatts: 25 },
+  'rtx-3080':     { label: 'NVIDIA RTX 3080 (10 GB)',    tflops: 119, gbps: 760,  vramGb: 10,  watts: 320, idleWatts: 20 },
+  'rtx-3060':     { label: 'NVIDIA RTX 3060 (12 GB)',    tflops: 51,  gbps: 360,  vramGb: 12,  watts: 170, idleWatts: 15 },
+  'a100-80gb':    { label: 'NVIDIA A100 80 GB',          tflops: 312, gbps: 2039, vramGb: 80,  watts: 400, idleWatts: 50 },
+  'h100-sxm':     { label: 'NVIDIA H100 SXM',            tflops: 989, gbps: 3350, vramGb: 80,  watts: 700, idleWatts: 70 },
+  'l4':           { label: 'NVIDIA L4',                  tflops: 121, gbps: 300,  vramGb: 24,  watts: 72,  idleWatts: 16 },
+  't4':           { label: 'NVIDIA T4',                  tflops: 65,  gbps: 320,  vramGb: 16,  watts: 70,  idleWatts: 10 },
+  'quadro-k2200': { label: 'NVIDIA Quadro K2200',        tflops: 1.4, gbps: 80,   vramGb: 4,   watts: 68,  idleWatts: 8 },
+  'apple-m4-max': { label: 'Apple M4 Max (40-core GPU)', tflops: 34,  gbps: 546,  vramGb: 128, watts: 120, idleWatts: 10, approx: true }
 });
 
+/* Core's inventory names a GPU in the vendor's words (core/src/compute/hardware.mjs). This maps a name to a row
+   above, or to null: an unmapped card (an RTX 5070 Ti, any AMD card today) is never guessed at; it has no ceiling,
+   no estimate, and is fully audited until its own benchmarks exist. */
+const HARDWARE_NAMES = [
+  [/rtx\s*5090/i, 'rtx-5090'], [/rtx\s*4090/i, 'rtx-4090'], [/rtx\s*4080(?!\s*super)/i, 'rtx-4080'],
+  [/rtx\s*3090(?!\s*ti)/i, 'rtx-3090'], [/rtx\s*3080(?!\s*ti)/i, 'rtx-3080'], [/rtx\s*3060(?!\s*ti)/i, 'rtx-3060'],
+  [/a100.*80\s*gb|a100[-\s]*80/i, 'a100-80gb'], [/h100.*sxm/i, 'h100-sxm'], [/\bl4\b/i, 'l4'], [/\bt4\b/i, 't4'],
+  [/quadro\s*k2200/i, 'quadro-k2200'], [/m4\s*max/i, 'apple-m4-max']
+];
+export function hardwareKeyFor(name) {
+  const s = String(name || '');
+  for (const [re, key] of HARDWARE_NAMES) if (re.test(s)) return key;
+  return null;
+}
+
 /* ---------- 3. WORK: WHAT A JOB COSTS, IN NCU ----------
-   Roofline: a phase takes as long as its slower limit, compute or memory.
+   Roofline: a phase takes as long as its slower limit.
        t_ref(phase) = max( FLOPs / F_ref , bytes / B_ref )          NCU(job) = Σ t_ref(phase)
-   Language models have two phases with different limits: the prompt is read in one compute-bound pass
-   (2·N FLOPs per token); each generated token reads every weight once (N·bits/8 bytes), which on one stream is
-   memory-bound. Image and audio models are calibrated: the measured reference seconds for a known model and size,
-   scaled by parameters, pixels, steps or seconds. Every quantity is something the result itself proves (the
-   tokens are in the output, the image has its pixels), never something a provider reports about itself. */
+   A phase with nothing to do costs nothing: zero tokens, zero images, zero seconds are zero work. Every quantity is
+   something the result proves (the tokens are in the output, the image has its pixels), never a provider's word. */
 const B = 1e9;
 
 function phase(flops, bytes) {
@@ -87,14 +106,17 @@ function sum(parts) {
   const out = { ncu: 0, flops: 0, bytes: 0, phases: parts };
   for (const p of parts) { out.ncu += p.ncu; out.flops += p.flops; out.bytes += p.bytes; }
   const c = parts.filter(p => p.bound === 'compute').reduce((a, p) => a + p.ncu, 0);
-  out.bound = c >= out.ncu / 2 ? 'compute' : 'memory';
+  out.bound = out.ncu === 0 ? 'none' : c >= out.ncu / 2 ? 'compute' : 'memory';
   return out;
 }
+/* a positive amount, or the default when absent or invalid */
 const pos = (v, d = 0) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : d; };
+/* a count where zero means zero: the default applies only when the field is missing */
+const count = (v, d) => (v === undefined || v === null || v === '') ? d : Math.max(0, Number.isFinite(Number(v)) ? Number(v) : 0);
 
-/* calibration: reference seconds per (billion params · megapixel · step) for diffusion, and per
-   (billion params · audio second) for transcription, both measured on the reference class of device */
 export const CALIBRATION = Object.freeze({
+  /* reference seconds per (billion params · megapixel · step), and per (billion params · audio second); provisional
+     until re-measured on the reference machine */
   diffusionSecondsPerBParamMpStep: 0.096,
   transcriptionSecondsPerBParamAudioSecond: 0.013
 });
@@ -102,62 +124,68 @@ export const CALIBRATION = Object.freeze({
 export const WORKLOADS = Object.freeze({
   llm: {
     label: 'Language model (generation)', unit: 'tokens',
-    fields: ['paramsB', 'bits', 'tokensIn', 'tokensOut', 'batch'],
-    /* batch: how many requests McCluster's scheduler runs together on one device. Each decode step reads the
-       weights once for the whole batch, so a request's share of that traffic is weights / batch. The scheduler
-       sets it and records it on the lease; a provider cannot raise its own pay by claiming a smaller batch. */
+    fields: ['paramsB', 'activeParamsB', 'bits', 'tokensIn', 'tokensOut', 'batch', 'contextTokens', 'kvBytesPerToken'],
+    /* paramsB is the whole model; activeParamsB the part each token uses (a mixture-of-experts model activates only
+       some experts per token; dense models leave it empty). batch is set by McCluster's scheduler and recorded on
+       the lease: the weight read of a step is shared by the batch, in the prompt phase and in generation alike.
+       The KV cache is not shared: each generated token reads its own request's cache, contextTokens ×
+       kvBytesPerToken (both from the model and the request, both optional). */
     work(q) {
-      const N = pos(q.paramsB) * B, bits = pos(q.bits, 4), tin = pos(q.tokensIn), tout = pos(q.tokensOut);
-      const batch = Math.max(1, Math.floor(pos(q.batch, 1))), weights = N * bits / 8;
-      return sum([phase(2 * N * tin, weights / batch), phase(2 * N * tout, weights * tout / batch)]);
+      const N = pos(q.paramsB) * B, Na = Math.min(N, pos(q.activeParamsB, pos(q.paramsB)) * B);
+      const bits = pos(q.bits, 4), tin = count(q.tokensIn, 0), tout = count(q.tokensOut, 0);
+      const batch = Math.max(1, Math.floor(pos(q.batch, 1)));
+      const weightsAll = N * bits / 8, weightsActive = Na * bits / 8;
+      const kv = count(q.contextTokens, tin) * count(q.kvBytesPerToken, 0);
+      const parts = [];
+      if (tin > 0) parts.push(phase(2 * Na * tin, Math.min(weightsAll, weightsActive * tin) / batch));
+      if (tout > 0) parts.push(phase(2 * Na * tout, tout * (weightsActive / batch + kv)));
+      return sum(parts);
     }
   },
   embedding: {
     label: 'Embeddings', unit: 'tokens', fields: ['paramsB', 'tokens'],
-    work(q) { const N = pos(q.paramsB) * B; return sum([phase(2 * N * pos(q.tokens), N * 2)]); }
+    work(q) { const N = pos(q.paramsB) * B, t = count(q.tokens, 0); return sum(t > 0 ? [phase(2 * N * t, N * 2)] : []); }
   },
   diffusion: {
     label: 'Image generation (diffusion)', unit: 'megapixel-steps', fields: ['paramsB', 'megapixels', 'steps', 'images'],
     work(q) {
-      const s = CALIBRATION.diffusionSecondsPerBParamMpStep * pos(q.paramsB) * pos(q.megapixels) * pos(q.steps) * pos(q.images, 1);
-      return sum([phase(s * REFERENCE.flopsPerSecond, 0)]);
+      const s = CALIBRATION.diffusionSecondsPerBParamMpStep * pos(q.paramsB) * count(q.megapixels, 0) * count(q.steps, 0) * count(q.images, 1);
+      return sum(s > 0 ? [phase(s * REFERENCE.flopsPerSecond, 0)] : []);
     }
   },
   transcription: {
     label: 'Speech to text', unit: 'audio seconds', fields: ['paramsB', 'audioSeconds'],
     work(q) {
-      const s = CALIBRATION.transcriptionSecondsPerBParamAudioSecond * pos(q.paramsB) * pos(q.audioSeconds);
-      return sum([phase(s * REFERENCE.flopsPerSecond, 0)]);
+      const s = CALIBRATION.transcriptionSecondsPerBParamAudioSecond * pos(q.paramsB) * count(q.audioSeconds, 0);
+      return sum(s > 0 ? [phase(s * REFERENCE.flopsPerSecond, 0)] : []);
     }
   },
   training: {
     label: 'Training / fine-tuning', unit: 'tokens', fields: ['paramsB', 'tokens'],
     /* forward + backward ≈ 6·N FLOPs per token (the standard estimate); compute-bound */
-    work(q) { return sum([phase(6 * pos(q.paramsB) * B * pos(q.tokens), 0)]); }
+    work(q) { const f = 6 * pos(q.paramsB) * B * count(q.tokens, 0); return sum(f > 0 ? [phase(f, 0)] : []); }
   },
   render: {
     label: '3D rendering', unit: 'reference render seconds', fields: ['referenceSeconds'],
-    /* a scene's cost is measured once on a reference device; the job states it and redundancy checks it */
-    work(q) { return sum([phase(pos(q.referenceSeconds) * REFERENCE.flopsPerSecond, 0)]); }
+    work(q) { const s = count(q.referenceSeconds, 0); return sum(s > 0 ? [phase(s * REFERENCE.flopsPerSecond, 0)] : []); }
   },
   generic: {
     label: 'Custom (FLOPs and bytes)', unit: 'FLOPs', fields: ['flops', 'bytes'],
-    work(q) { return sum([phase(pos(q.flops), pos(q.bytes))]); }
+    work(q) { const f = count(q.flops, 0), b = count(q.bytes, 0); return sum(f + b > 0 ? [phase(f, b)] : []); }
   }
 });
 
 export function workNcu(kind, quantities = {}) {
-  const w = WORKLOADS[kind];
-  if (!w) throw new Error(`unknown workload "${kind}"`);
-  const out = w.work(quantities || {});
+  if (!Object.prototype.hasOwnProperty.call(WORKLOADS, kind)) throw new Error(`unknown workload "${kind}"`);
+  const out = WORKLOADS[kind].work(quantities || {});
   return { kind, ...out, ncu: round(out.ncu, 6) };
 }
 
-/* ---------- 4. DEVICES: HOW FAST, AND HOW FAST IS POSSIBLE ----------
-   A device's speed S (NCU per second) is measured, never declared: McCluster sends benchmark jobs with fresh
-   inputs, and S = verified NCU ÷ the wall time the server saw between handing out the lease and receiving the
-   proven result. Its ceiling is the roofline of its spec sheet: it can beat the reference by at most its FLOP
-   ratio on compute-bound work and its bandwidth ratio on memory-bound work. */
+/* ---------- 4. DEVICES: MEASURED, PER WORKLOAD ----------
+   A device's speed is measured, never declared: McCluster sends benchmark jobs with fresh inputs and S = verified
+   NCU ÷ the wall time the server saw. It is kept per benchmark key, workload class × precision × batch bucket
+   (1, 2–7, 8–31, 32+), because one number hides the difference between compute-bound and memory-bound work. A job
+   is judged against its own key; a key never benchmarked has no speed, and auditRate checks that job at 100%. */
 export function ceilingNcuPerSecond(hardwareKey, bound = 'compute') {
   const h = HARDWARE[hardwareKey];
   if (!h) return null;
@@ -165,10 +193,6 @@ export function ceilingNcuPerSecond(hardwareKey, bound = 'compute') {
   return bound === 'memory' ? m : bound === 'compute' ? f : Math.max(f, m);
 }
 
-/* SPEED IS PER WORKLOAD, NOT ONE NUMBER (v1.1). A card that is fast on compute-bound work can be slow on
-   memory-bound work, and precision and batch change both. So a device's speed is stored per benchmark key:
-   workload class × precision × batch bucket (1, 2–7, 8–31, 32+). A plausibility check compares a job against the
-   key it ran under; a key never benchmarked has no speed and the job is fully audited. */
 export function batchBucket(batch) {
   const b = Math.max(1, Math.floor(pos(batch, 1)));
   return b === 1 ? '1' : b < 8 ? '2-7' : b < 32 ? '8-31' : '32+';
@@ -177,14 +201,12 @@ export function benchmarkKey({ kind, precision = 'fp16', batch = 1 } = {}) {
   return [String(kind || 'generic'), String(precision || 'fp16'), batchBucket(batch)].join('|');
 }
 
-/* S over one set of runs (verified only, over server-observed time) */
 export function measuredSpeed(runs = []) {
   let ncu = 0, seconds = 0;
   for (const r of runs) if (r && r.verified !== false && pos(r.ncu) && pos(r.wallSeconds)) { ncu += r.ncu; seconds += r.wallSeconds; }
   return seconds > 0 ? round(ncu / seconds, 6) : 0;
 }
 
-/* the device's profile: S per benchmark key, never pooled across keys */
 export function speedProfile(runs = []) {
   const groups = {};
   for (const r of runs) { const k = benchmarkKey(r || {}); (groups[k] = groups[k] || []).push(r); }
@@ -193,9 +215,8 @@ export function speedProfile(runs = []) {
   return out;
 }
 
-/* plausible = not faster than physics allows (spec ceiling × margin) and not much faster than its own benchmark
-   for the same key (workload class × precision × batch bucket: pass `profile` and `key`, or a `benchmarkSpeed`
-   already looked up for that key) */
+export function isBenchmarked(profile, key) { return !!(profile && key && profile[key] && pos(profile[key].speed)); }
+
 export function plausibility({ ncu, wallSeconds, hardwareKey, bound, benchmarkSpeed, profile, key }, policy = POLICY) {
   if (!pos(benchmarkSpeed) && profile && key && profile[key]) benchmarkSpeed = profile[key].speed;
   const speed = pos(wallSeconds) ? ncu / wallSeconds : Infinity;
@@ -203,108 +224,168 @@ export function plausibility({ ncu, wallSeconds, hardwareKey, bound, benchmarkSp
   const reasons = [];
   if (ceiling != null && speed > ceiling * policy.plausibility.ceilingMargin) reasons.push('faster than the hardware can physically run');
   if (pos(benchmarkSpeed) && speed > benchmarkSpeed * policy.plausibility.benchmarkMargin) reasons.push('much faster than this device benchmarks');
-  return { speed: round(speed, 6), ceiling, plausible: reasons.length === 0, reasons };
+  return { speed: round(speed, 6), ceiling, benchmarked: pos(benchmarkSpeed) > 0, plausible: reasons.length === 0, reasons };
 }
 
-/* ---------- 5. POLICY (the constants a reviewer can argue with, in one place) ---------- */
+/* ---------- 5. OPERATORS AND DATA ----------
+   One economy. The same entries settle a job on any machine; the operator decides only who is paid, whether pay
+   is held back, whether probation applies and what data the machine may see. */
+export const OPERATORS = Object.freeze({
+  hosted:      { label: 'McCluster-hosted (OVH Core)', payable: false, holdback: false, probation: false, referee: true },
+  owner:       { label: 'The owner\'s own machines',   payable: false, holdback: false, probation: false, referee: false },
+  contributor: { label: 'Independent contributor',     payable: true,  holdback: true,  probation: true,  referee: false }
+});
+/* a customer's data policy decides which operators may run the job; confidential is the default, so a private
+   prompt never reaches a third party's machine unless the customer chose public */
+export const DATA_POLICIES = Object.freeze({
+  confidential: { label: 'Confidential (default)', operators: ['hosted', 'owner'] },
+  public:       { label: 'Public data',            operators: ['hosted', 'owner', 'contributor'] }
+});
+export function routeAllowed({ dataPolicy = 'confidential', operator }) {
+  const p = Object.prototype.hasOwnProperty.call(DATA_POLICIES, dataPolicy) ? DATA_POLICIES[dataPolicy] : DATA_POLICIES.confidential;
+  return p.operators.includes(operator);
+}
+function op(operator) { return Object.prototype.hasOwnProperty.call(OPERATORS, operator) ? OPERATORS[operator] : OPERATORS.contributor; }
+
+/* ---------- 6. POLICY (provisional; one place to argue with) ---------- */
 export const POLICY = Object.freeze({
   /* what a provider is paid per verified NCU: 100 µ$ = $0.36 per reference-hour at full use */
   providerMicroUsdPerNcu: 100,
-  networkMicroUsdPerGb: 10000,      // $0.01 per GB moved
-  storageMicroUsdPerGbHour: 50,     // $0.00005 per GB-hour kept
-  reserveRate: 0.15,                // θ: network reliability & refund reserve, on the cost subtotal
-  marginRate: 0.5,                  // m: McCluster's platform margin, on the cost subtotal
-  surge: { target: 0.7, strength: 0.5 }, // μ = 1 + γ·max(0, U − U*)/(1 − U*), between 1 and 1 + γ
-  audit: { base: 0.03, newcomer: 0.25, probationJobs: 20, safety: 2, afterFailureJobs: 50 },
+  networkMicroUsdPerGb: 10000,
+  storageMicroUsdPerGbHour: 50,
+  /* the gateway's margin, as compute_retail_microusd takes it. 3939 bps reproduces v1's (1 + 0.15 + 0.50) = 1.65×;
+     the gateway's own default for resold models is 2500. Which applies to native compute is the owner's call
+     (spec §12); until then this is provisional and nothing charges with it. */
+  marginBps: 3939,
+  /* the reserve is carved out of the margin, not added on top: 0.15 / (0.15 + 0.50) of it */
+  reserveShareOfMargin: 0.2308,
+  minimumChargeCredits: 1,
+  surge: { target: 0.7, strength: 0.5 },
+  /* verification is priced at one pooled network rate, the expected audit share across the whole network, so a
+     customer never pays extra for landing on a new device; the pool absorbs probation and post-failure audits */
+  audit: { pooledRate: 0.05, base: 0.03, newcomer: 0.25, probationJobs: 20, probationNcu: 3600, safety: 2, afterFailureJobs: 50 },
   holdback: { min: 0.1, max: 0.5, days: 7 },
-  reputation: { priorPass: 2, priorFail: 2, failWeight: 10, strikes: 3 },
+  /* a pass counts in proportion to the value it verified: one full pass per reference-minute (60 NCU) of verified
+     work, at most one per job; a failed audit always weighs ten */
+  reputation: { priorPass: 2, priorFail: 2, failWeight: 10, ncuPerPass: 60, strikes: 3 },
   plausibility: { ceilingMargin: 1.25, benchmarkMargin: 1.5 },
-  microUsdPerMcc: 1000              // 1 MCC = $0.001: the existing credit (1,000 credits = $1)
+  /* a device whose electricity-adjusted net is below this share of its gross is not offered work by default */
+  viability: { minNetShare: 0.2 },
+  microUsdPerMcc: 1000
 });
 
-/* ---------- 6. PRICE ----------
-       C_p = NCU · r_p · μ                      provider pay (μ: surge on busy classes; the provider gets it too)
-       C_v = ρ · C_p                            verification: the expected cost of re-running audited jobs
-       C_n = GB_moved · r_net    C_s = GB·h · r_store
-       S   = C_p + C_v + C_n + C_s              cost subtotal
-       P   = S · (1 + θ + m)                    customer price: subtotal + reserve θ·S + margin m·S
-   θ and m are multipliers on the cost subtotal S, not shares of the price. What they produce is the revenue
-   allocation, each line's share of P: with the defaults (ρ = 3–5%) about 59% provider, ~3% verification, ~9%
-   reserve and ~29% McCluster, landing near the blueprint's 60/30/10 target. The receipt reports the allocation
-   that actually happened. All defaults are provisional (docs/control-plane/COMPUTEOS-ECONOMICS.md §11). */
+/* ---------- 7. PRICE, THROUGH THE GATEWAY'S RULE ----------
+       cost  = C_p + C_v + C_n + C_s     provider pay · pooled verification · network · storage   (the gateway's
+                                         "upstream cost" for a job McCluster itself runs)
+       retail = ceil( cost / (1 − marginBps/10,000) )                 = compute_retail_microusd(cost, marginBps)
+       credits = max(1, ceil(retail / 1000))                          = what compute_settle_request charges
+       charged = credits · 1000 µ$                                    what the customer actually pays
+   The difference charged − cost is the margin pool; the reserve is its stated share, the platform keeps the rest
+   (which also absorbs the credit rounding). Every line adds up to `charged`, to the micro-dollar. */
+export function retailMicroUsd(costMicroUsd, marginBps) {
+  const c = Math.max(0, Math.round(Number(costMicroUsd) || 0));
+  if (c <= 0) return 0;
+  const bps = Number(marginBps);
+  if (!(bps >= 0 && bps < 10000)) throw new Error('invalid margin');
+  return Math.ceil(c / (1 - bps / 10000));
+}
+export function creditsForMicroUsd(microUsd, minimum = POLICY.minimumChargeCredits) {
+  return Math.max(minimum, Math.ceil(Math.max(0, Number(microUsd) || 0) / POLICY.microUsdPerMcc));
+}
+
 export function surgeMultiplier(utilization, policy = POLICY) {
   const U = Math.min(1, Math.max(0, Number(utilization) || 0)), { target, strength } = policy.surge;
   return 1 + strength * Math.max(0, U - target) / (1 - target);
 }
 
-export function quote({ kind, quantities, gbMoved = 0, gbHours = 0, utilization = 0, auditRate } = {}, policy = POLICY) {
+export function quote({ kind, quantities, gbMoved = 0, gbHours = 0, utilization = 0, dataPolicy = 'confidential' } = {}, policy = POLICY) {
   const work = workNcu(kind, quantities);
   const mu = surgeMultiplier(utilization, policy);
-  const rho = auditRate == null ? policy.audit.base : clamp(auditRate, 0, 1);
-  const provider = work.ncu * policy.providerMicroUsdPerNcu * mu;
-  const verification = rho * provider;
-  const network = pos(gbMoved) * policy.networkMicroUsdPerGb;
-  const storage = pos(gbHours) * policy.storageMicroUsdPerGbHour;
-  const subtotal = provider + verification + network + storage;
   const lines = {
-    provider: Math.round(provider), verification: Math.round(verification),
-    network: Math.round(network), storage: Math.round(storage),
-    reserve: Math.round(subtotal * policy.reserveRate)
+    provider: Math.round(work.ncu * policy.providerMicroUsdPerNcu * mu),
+    verification: 0,
+    network: Math.round(pos(gbMoved) * policy.networkMicroUsdPerGb),
+    storage: Math.round(pos(gbHours) * policy.storageMicroUsdPerGbHour)
   };
-  const total = Math.max(1, Math.round(subtotal * (1 + policy.reserveRate + policy.marginRate)));
-  /* the margin takes the rounding, so the lines always add up to the price, to the micro-dollar */
-  lines.margin = total - lines.provider - lines.verification - lines.network - lines.storage - lines.reserve;
+  lines.verification = Math.round(lines.provider * policy.audit.pooledRate);
+  const cost = lines.provider + lines.verification + lines.network + lines.storage;
+  const retail = retailMicroUsd(cost, policy.marginBps);
+  const credits = creditsForMicroUsd(retail, policy.minimumChargeCredits);
+  const charged = credits * policy.microUsdPerMcc;
+  lines.reserve = Math.round((charged - cost) * policy.reserveShareOfMargin);
+  lines.margin = charged - cost - lines.reserve;
   return {
-    version: VERSION, versions: VERSIONS, kind, work, surge: round(mu, 4), auditRate: rho,
-    microUsd: total, mcc: round(total / policy.microUsdPerMcc, 4), usd: round(total / 1e6, 6),
+    version: VERSION, versions: VERSIONS, live: false, kind, work, surge: round(mu, 4), dataPolicy,
+    verificationRate: policy.audit.pooledRate, marginBps: policy.marginBps,
+    costMicroUsd: cost, retailMicroUsd: retail, credits, microUsd: charged, mcc: credits, usd: round(charged / 1e6, 6),
+    minimumApplied: retail <= policy.microUsdPerMcc * policy.minimumChargeCredits && charged > retail,
     lines,
-    split: Object.fromEntries(Object.entries(lines).map(([k, v]) => [k, round(v / total, 4)]))
+    split: Object.fromEntries(Object.entries(lines).map(([k, v]) => [k, round(v / charged, 4)]))
   };
 }
 
-/* ---------- 7. WHAT A DEVICE EARNS, HONESTLY ----------
-   Gross per hour = S · 3600 · r_p · utilization; energy per hour = watts · utilization / 1000 · $/kWh. Most
-   marketplaces show the gross. This shows the net after the owner's own electricity, and says plainly when a
-   device costs more to run than it earns. */
-export function providerEarnings({ hardwareKey, speed, watts, kwhPriceUsd = 0.3, utilization = 1, reputation = 0.5, surge = 1 } = {}, policy = POLICY) {
+/* ---------- 8. WHAT A DEVICE EARNS ----------
+   Pay comes from measured speed: an explicit measured S, or the device's per-workload profile weighted by the
+   workload mix it serves. Without either, a known card gets a spec-sheet estimate, flagged `estimated` and never
+   used for pay. Energy counts the hours the machine is on for the network: working at full power, waiting at idle
+   power. Break-even is the electricity price at which full-time work earns nothing, independent of utilization. */
+export function providerEarnings({ hardwareKey, speed, profile, mix, watts, idleWatts, kwhPriceUsd = 0.3, utilization = 1, reputation = 0.5, surge = 1, operator = 'contributor' } = {}, policy = POLICY) {
   const h = HARDWARE[hardwareKey];
-  const S = pos(speed) || (h ? estimatedSpeed(hardwareKey) : 0);
-  const W = pos(watts) || (h ? h.watts : 0);
-  const u = clamp(utilization, 0, 1);
-  const grossPerHour = S * 3600 * policy.providerMicroUsdPerNcu * u * surge / 1e6;
-  const energyPerHour = W * u / 1000 * pos(kwhPriceUsd);
-  const hold = holdbackFraction(reputation, policy);
+  let S = pos(speed), source = S ? 'measured' : null;
+  if (!S && profile && mix) {
+    let w = 0, s = 0;
+    for (const [k, share] of Object.entries(mix)) if (isBenchmarked(profile, k) && pos(share)) { s += share * profile[k].speed; w += share; }
+    if (w > 0) { S = s / w; source = 'measured'; }
+  }
+  if (!S && h) { S = estimatedSpeed(hardwareKey); source = 'estimated'; }
+  const W = pos(watts) || (h ? h.watts : 0), Wi = idleWatts == null ? (h ? h.idleWatts : 0) : count(idleWatts, 0);
+  const u = clamp(utilization, 0, 1), price = pos(kwhPriceUsd);
+  const grossFull = S * 3600 * policy.providerMicroUsdPerNcu * surge / 1e6;
+  const grossPerHour = grossFull * u;
+  const energyPerHour = (W * u + Wi * (1 - u)) / 1000 * price;
   const net = grossPerHour - energyPerHour;
+  const o = op(operator);
+  const netShare = grossPerHour > 0 ? net / grossPerHour : null;
   return {
-    speed: round(S, 4), watts: W, utilization: u,
+    source, estimated: source === 'estimated', operator, payable: o.payable,
+    speed: round(S || 0, 4), watts: W, idleWatts: Wi, utilization: u,
     grossPerHourUsd: round(grossPerHour, 4), energyPerHourUsd: round(energyPerHour, 4),
     netPerHourUsd: round(net, 4), netPer30DaysUsd: round(net * 24 * 30, 2),
-    heldBackShare: hold, profitable: net > 0,
-    breakEvenKwhUsd: W > 0 ? round(grossPerHour / (W * u / 1000 || 1), 4) : null,
-    ncuPerJoule: W > 0 ? round(S / W, 6) : null
+    heldBackShare: o.holdback ? holdbackFraction(reputation, policy) : 0,
+    profitable: net > 0,
+    viable: netShare != null && netShare >= policy.viability.minNetShare,
+    netShare: netShare == null ? null : round(netShare, 4),
+    breakEvenKwhUsd: W > 0 && grossFull > 0 ? round(grossFull / (W / 1000), 4) : null,
+    ncuPerJoule: W > 0 && S ? round(S / W, 6) : null
   };
 }
 
-/* before its first benchmark, a known card is estimated from its spec sheet: 35% of the lesser of its compute
-   ceiling and twice its bandwidth ceiling, the factor that puts the reference card itself at ~1.0 NCU/s. The
-   measured number replaces it after the first verified benchmark; an estimate never sets anyone's pay. */
+/* a spec-sheet guess for a known card before its first benchmark: 35% of the lesser of its compute ceiling and
+   twice its bandwidth ceiling, which puts the reference card at 1.0. Shown, labelled estimated, never paid on. */
 export function estimatedSpeed(hardwareKey) {
   const c = ceilingNcuPerSecond(hardwareKey, 'compute'), m = ceilingNcuPerSecond(hardwareKey, 'memory');
   return c == null ? 0 : round(0.35 * Math.min(c, m * 2), 4);
 }
 
-/* ---------- 8. TRUST: REPUTATION, AUDITS, HOLDBACK ----------
-   Reputation r is the mean of a Beta posterior over "this provider's results are honest", with a failed audit
-   weighing ten passes:  r = (α₀ + passes) / (α₀ + β₀ + passes + w·fails).
-   Holdback h = h_min + (h_max − h_min)(1 − r) of each payout waits `days` before it can be paid out; it is what a
-   cheater loses. Audit rate ρ: everything is checked during probation and after a failure; otherwise
-       ρ = max( ρ_base + (ρ_new − ρ_base)(1 − r) ,  k · e / (e + L) )
-   where e is what one job pays, L is what is forfeited if caught (the held-back balance) and k a safety factor.
-   The second term is the deterrence floor: faking a job is worth (1 − ρ)·e and costs ρ·L, which is negative
-   whenever ρ > e / (e + L). */
-export function reputation({ passes = 0, fails = 0 } = {}, policy = POLICY) {
+/* ---------- 9. TRUST ----------
+   Reputation weighs verified value, not job count: a pass counts min(1, NCU/60), so twenty penny jobs buy almost
+   nothing, and a failed audit always weighs ten.
+       r = (α₀ + p) / (α₀ + β₀ + p + 10·fails)        p = Σ min(1, NCU_job / 60)  (pass `passValue` = p)
+   Probation ends only after both 20 verified jobs and one reference-hour (3,600 NCU) of verified work.
+   Audit rate, a probability:
+       ρ = min( 1 , max( ρ_base + (ρ_new − ρ_base)(1 − r) ,  k · E / (E + L) ) )
+   where E is the provider's whole exposure, this job's pay plus every payout still unsettled in flight, and L the
+   held-back balance that would be forfeited. A burst of concurrent leases raises E, and with it ρ. ρ is 1 during
+   probation, after a failure, and for any job on a benchmark key the device has never been measured on.
+   McCluster-hosted and owner machines skip probation and holdback but are still sampled at ρ_base. */
+export function reputation({ passValue, fails = 0 } = {}, policy = POLICY) {
   const { priorPass, priorFail, failWeight } = policy.reputation;
-  return round((priorPass + pos(passes)) / (priorPass + priorFail + pos(passes) + failWeight * pos(fails)), 4);
+  const p = pos(passValue);
+  return round((priorPass + p) / (priorPass + priorFail + p + failWeight * pos(fails)), 4);
+}
+/* the value a list of passed jobs contributes: Σ min(1, NCU / ncuPerPass) */
+export function passValue(passedJobsNcu = [], policy = POLICY) {
+  return round(passedJobsNcu.reduce((a, n) => a + Math.min(1, pos(n) / policy.reputation.ncuPerPass), 0), 6);
 }
 
 export function holdbackFraction(r, policy = POLICY) {
@@ -312,30 +393,53 @@ export function holdbackFraction(r, policy = POLICY) {
   return round(min + (max - min) * (1 - clamp(r, 0, 1)), 4);
 }
 
-export function auditRate({ reputation: r = 0.5, verifiedJobs = 0, jobsSinceFailure = Infinity, jobPayoutMicroUsd = 0, heldBackMicroUsd = 0 } = {}, policy = POLICY) {
-  const a = policy.audit;
-  if (verifiedJobs < a.probationJobs) return { rate: 1, reason: 'probation: every job is checked until ' + a.probationJobs + ' have passed' };
+export function auditRate({ reputation: r = 0.5, operator = 'contributor', verifiedJobs = 0, verifiedNcu = 0, jobsSinceFailure = Infinity, benchmarked = false, jobPayoutMicroUsd = 0, inFlightMicroUsd = 0, heldBackMicroUsd = 0 } = {}, policy = POLICY) {
+  const a = policy.audit, o = op(operator);
+  if (benchmarked !== true) return { rate: 1, reason: 'unbenchmarked: this device has no verified speed for this kind of work' };
+  if (o.probation && (verifiedJobs < a.probationJobs || pos(verifiedNcu) < a.probationNcu))
+    return { rate: 1, reason: 'probation: every job is checked until ' + a.probationJobs + ' jobs and ' + a.probationNcu + ' NCU have passed' };
   if (jobsSinceFailure < a.afterFailureJobs) return { rate: 1, reason: 'after a failed audit: every job is checked for ' + a.afterFailureJobs + ' jobs' };
-  const byTrust = a.base + (a.newcomer - a.base) * (1 - clamp(r, 0, 1));
-  const e = pos(jobPayoutMicroUsd), L = pos(heldBackMicroUsd);
-  const floor = e > 0 ? Math.min(1, a.safety * e / (e + L)) : 0;
-  const rate = clamp(Math.max(byTrust, floor), 0, 1);
-  return { rate: round(rate, 4), byTrust: round(byTrust, 4), deterrenceFloor: round(floor, 4), reason: floor > byTrust ? 'deterrence floor: little is held back against this job' : 'trust' };
+  const byTrust = o.probation ? a.base + (a.newcomer - a.base) * (1 - clamp(r, 0, 1)) : a.base;
+  const E = pos(jobPayoutMicroUsd) + pos(inFlightMicroUsd), L = o.holdback ? pos(heldBackMicroUsd) : 0;
+  const floor = o.holdback && E > 0 ? Math.min(1, a.safety * E / (E + L)) : 0;
+  const rate = Math.min(1, Math.max(byTrust, floor));
+  return { rate: round(rate, 4), byTrust: round(byTrust, 4), deterrenceFloor: round(floor, 4), exposureMicroUsd: E,
+    reason: floor > byTrust ? 'deterrence floor: too little is held back against what is in flight' : 'trust' };
 }
 
-/* the chance a provider faking n jobs is caught at least once */
+/* the most a provider may have unsettled in flight so its audit rate stays at `targetRate`: the scheduler stops
+   leasing past it.   k·E/(E + L) = ρ  ⇔  E = ρ·L / (k − ρ) */
+export function exposureLimit({ heldBackMicroUsd = 0, targetRate = POLICY.audit.base }, policy = POLICY) {
+  const k = policy.audit.safety, p = clamp(targetRate, 0, 1);
+  return p >= k ? Infinity : Math.floor(p * pos(heldBackMicroUsd) / (k - p));
+}
+
 export function catchProbability(rate, n) { return round(1 - Math.pow(1 - clamp(rate, 0, 1), Math.max(0, n)), 6); }
 
-/* expected value of faking one job (negative = cheating loses money) */
-export function cheatValue({ rate, jobPayoutMicroUsd, heldBackMicroUsd }) {
-  const p = clamp(rate, 0, 1);
-  return Math.round((1 - p) * pos(jobPayoutMicroUsd) - p * pos(heldBackMicroUsd));
+/* expected value of faking everything in flight at once (negative = cheating loses money) */
+export function cheatValue({ rate, jobPayoutMicroUsd = 0, inFlightMicroUsd = 0, heldBackMicroUsd = 0 }) {
+  const p = clamp(rate, 0, 1), E = pos(jobPayoutMicroUsd) + pos(inFlightMicroUsd);
+  return Math.round((1 - p) * E - p * pos(heldBackMicroUsd));
 }
 
-/* ---------- 9. HOW A RESULT IS CHECKED ----------
-   Every result is bound to its job: the provider returns SHA-256(job id ‖ nonce ‖ output), so an answer cannot
-   be copied from another job. Audited jobs are re-run by a different owner on a different network (or a
-   McCluster node); canaries are jobs whose answer McCluster already knows, indistinguishable from real work. */
+/* an auditor must be independent of the provider it checks: a different owner, payout identity, network (ASN and
+   /24), and device. It is chosen only after the provider has submitted its result, by McCluster, so a provider
+   cannot know in advance whether a job will be checked, or by whom. */
+export function auditorEligible({ provider = {}, auditor = {} }) {
+  const reasons = [];
+  const same = (k) => provider[k] != null && auditor[k] != null && String(provider[k]) === String(auditor[k]);
+  if (same('ownerId')) reasons.push('same owner');
+  if (same('payoutId')) reasons.push('same payout identity');
+  if (same('asn')) reasons.push('same network operator (ASN)');
+  if (same('subnet24')) reasons.push('same /24 subnet');
+  if (same('deviceId')) reasons.push('same device');
+  return { eligible: reasons.length === 0, reasons };
+}
+
+/* ---------- 10. HOW A RESULT IS CHECKED ----------
+   Integrity, not freshness: each result is committed as SHA-256(job id ‖ nonce ‖ output), which proves it was not
+   altered after submission, nothing more (anyone can hash a copied answer). Freshness comes from the job's own
+   inputs (per-job nonces and seeds baked into the input, canaries with known answers) and from independent audits. */
 export const VERIFICATION = Object.freeze({
   llm: { method: 'likelihood audit + re-runs + canaries', provisional: true, conclusive: false, detail: 'the auditor scores the returned tokens under the claimed model in one prompt pass, far cheaper than generating them. A substitute model can sometimes write plausible text, so a likelihood score is a screen, never proof of which model ran: a low score sends the job to a full re-run, and re-runs and canaries keep running alongside it', threshold: 'provisional: mean token log-likelihood within 0.15 nats of the auditor\'s own sample, to be calibrated per model family, tokenizer, quantization and sampling setting before it decides anything' },
   embedding: { method: 're-run and compare', detail: 'cosine similarity of every vector against the auditor\'s', threshold: 'cosine ≥ 0.999' },
@@ -346,37 +450,71 @@ export const VERIFICATION = Object.freeze({
   generic: { method: 're-run and compare', detail: 'exact output hash for deterministic jobs', threshold: 'hashes equal' }
 });
 
-/* ---------- 10. SETTLEMENT: A BALANCED LEDGER ----------
-   Double entry in µ$: every settled job moves the customer's reserved credit into accounts that add back to
-   exactly what was charged. The provider's pay splits into available and held back; a failed audit sends the
-   held-back balance to the reserve and refunds the customer from it. */
-export function settle({ jobId, quoteResult, holdback = 0.5, auditPassed = null }) {
-  const q = quoteResult, held = Math.round(q.lines.provider * clamp(holdback, 0, 1));
-  const entries = auditPassed === false
-    ? [
-        { account: 'customer', amount: q.microUsd },                     // refunded in full
-        { account: 'reserve', amount: -q.microUsd }
-      ]
-    : [
-        { account: 'customer', amount: -q.microUsd },
-        { account: 'provider:available', amount: q.lines.provider - held },
-        { account: 'provider:held', amount: held },
-        { account: 'verification', amount: q.lines.verification },
-        { account: 'network', amount: q.lines.network + q.lines.storage },
-        { account: 'reserve', amount: q.lines.reserve },
-        { account: 'platform', amount: q.lines.margin }
-      ];
+/* ---------- 11. SETTLEMENT: BALANCED, AND ONLY ONE WAY OUT OF EACH STATE ----------
+   Three outcomes, never mixed:
+   - settle: a verified job. The customer's charge goes to the provider (contributors: available + held back;
+     McCluster-hosted and owner machines: an internal cost line, nothing payable), the verification pool, network,
+     reserve and platform.
+   - voidJob: a job rejected or failed before settlement. Nothing is posted; the customer's reserved credits are
+     released (compute_settle_request with status failed / rejected already does that).
+   - clawback: a settled job that later fails an audit. Every line of its settlement is reversed exactly (the
+     customer is refunded in full), and the provider's held-back balance is forfeited to the reserve. A reversed
+     `provider:available` that was already paid becomes what the provider owes.
+   Auditors are paid from the verification pool when they run an audit (payAuditor). Nothing here is posted. */
+function balanced(jobId, entries, extra) {
   const balance = entries.reduce((a, e) => a + e.amount, 0);
   if (balance !== 0) throw new Error('unbalanced settlement for ' + jobId + ': ' + balance);
-  return { jobId, entries, balanced: true };
+  return { jobId, entries, balanced: true, ...extra };
 }
 
-/* ---------- 11. RECEIPT: WHAT A SETTLED JOB KEEPS FOREVER ----------
-   One receipt per lease attempt. It carries the quote it was priced from, the settlement's balanced entries and
-   every version, so it can be recomputed exactly years later. `settlementId` is the unique accounting
-   transaction; `idempotencyKey` (lease id : attempt) is what the ledger must hold unique, so the same attempt can
-   never settle twice. The engine stamps; it does not store. */
-export function receipt({ quoteId, settlementId, leaseId, attempt = 1, quoteResult, settlement, measuredNcu, benchmark, audit = null }) {
+export function settle({ jobId, quoteResult, holdback = 0.5, operator = 'contributor' }) {
+  const q = quoteResult, o = op(operator);
+  const held = o.holdback ? Math.round(q.lines.provider * clamp(holdback, 0, 1)) : 0;
+  const providerEntries = o.payable
+    ? [{ account: 'provider:available', amount: q.lines.provider - held }, { account: 'provider:held', amount: held }]
+    : [{ account: 'cost:' + operator, amount: q.lines.provider }];
+  return balanced(jobId, [
+    { account: 'customer', amount: -q.microUsd },
+    ...providerEntries,
+    { account: 'verification:pool', amount: q.lines.verification },
+    { account: 'network', amount: q.lines.network + q.lines.storage },
+    { account: 'reserve', amount: q.lines.reserve },
+    { account: 'platform', amount: q.lines.margin }
+  ], { outcome: 'settled', operator, live: false });
+}
+
+export function voidJob({ jobId, quoteResult, reason = 'failed before settlement' }) {
+  return { jobId, entries: [], balanced: true, outcome: 'void', reason, releaseCredits: quoteResult ? quoteResult.credits : 0, live: false };
+}
+
+export function clawback({ jobId, settlement, forfeitHeldMicroUsd = 0 }) {
+  if (!settlement || settlement.outcome !== 'settled') throw new Error('only a settled job can be clawed back');
+  const reversed = settlement.entries.map(e => ({ account: e.account, amount: -e.amount }));
+  const F = Math.max(0, Math.round(Number(forfeitHeldMicroUsd) || 0));
+  const forfeiture = F ? [{ account: 'provider:held', amount: -F }, { account: 'reserve', amount: F }] : [];
+  return balanced(jobId, [...reversed, ...forfeiture], { outcome: 'clawed back', live: false });
+}
+
+export function payAuditor({ auditId, amountMicroUsd, operator = 'contributor' }) {
+  const a = Math.max(0, Math.round(Number(amountMicroUsd) || 0)), o = op(operator);
+  return balanced(auditId, [
+    { account: 'verification:pool', amount: -a },
+    { account: o.payable ? 'provider:available' : 'cost:' + operator, amount: a }
+  ], { outcome: 'audit paid', live: false });
+}
+
+/* NO SILENT SUBSIDY: what a job really cost McCluster against what it was charged. When the actual cost (for
+   example a probation device audited at 100%) exceeds the charge, the job needs an explicit approval. */
+export function realized({ quoteResult, actualCostMicroUsd }) {
+  const margin = quoteResult.microUsd - Math.max(0, Math.round(Number(actualCostMicroUsd) || 0));
+  return { chargedMicroUsd: quoteResult.microUsd, actualCostMicroUsd: Math.round(Number(actualCostMicroUsd) || 0), marginMicroUsd: margin, subsidy: margin < 0, requiresApproval: margin < 0 };
+}
+
+/* ---------- 12. RECEIPT: WHAT A SETTLED JOB KEEPS FOREVER ----------
+   One receipt per lease attempt, with the quote it was priced from, the balanced entries and every version.
+   `settlement_id` is the unique accounting transaction; `idempotency_key` (lease id : attempt) is what the ledger
+   must hold unique, so the same attempt can never settle twice. The engine stamps; it does not store. */
+export function receipt({ quoteId, settlementId, leaseId, attempt = 1, quoteResult, settlement, measuredNcu, benchmark, audit = null, operator = 'contributor' }) {
   if (!quoteId || !settlementId) throw new Error('a receipt needs its quote_id and settlement_id');
   if (!leaseId) throw new Error('a receipt needs the lease it settles');
   if (!settlement || !settlement.balanced) throw new Error('a receipt needs a balanced settlement');
@@ -386,9 +524,10 @@ export function receipt({ quoteId, settlementId, leaseId, attempt = 1, quoteResu
     idempotency_key: String(leaseId) + ':' + Math.max(1, Math.floor(pos(attempt, 1))),
     engine_version: v.engine, pricing_version: v.pricing, reference_device_version: v.referenceDevice,
     benchmark_version: v.benchmark, audit_policy_version: v.auditPolicy,
+    outcome: settlement.outcome || 'settled', operator, data_policy: quoteResult.dataPolicy || 'confidential',
     kind: quoteResult.kind, quoted_ncu: quoteResult.work.ncu, measured_ncu: measuredNcu == null ? null : round(pos(measuredNcu), 6),
-    benchmark_key: benchmark || null, price_micro_usd: quoteResult.microUsd, lines: quoteResult.lines,
-    entries: settlement.entries, audit
+    benchmark_key: benchmark || null, credits: quoteResult.credits, price_micro_usd: quoteResult.microUsd,
+    lines: quoteResult.lines, entries: settlement.entries, audit, live: false
   };
 }
 

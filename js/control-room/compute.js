@@ -9,7 +9,7 @@
     E: null, failed: false, rerender: null,
     earn: { hw: "rtx-4090", kwh: 0.3, util: 60 },
     price: { kind: "llm", util: 40, q: {} },
-    trust: { passes: 180, fails: 0, jobs: 200, payout: 1, held: 200 }
+    trust: { jobs: 200, value: 12000, fails: 0, payout: 1, inflight: 10, held: 200 }
   };
   var DEFAULTS = {
     llm: { paramsB: 8, bits: 4, tokensIn: 500, tokensOut: 1000, batch: 1 },
@@ -21,7 +21,7 @@
     generic: { flops: 1e15, bytes: 1e12 }
   };
   var FIELD = {
-    paramsB: ["Model size", "billion parameters"], bits: ["Weight precision", "bits"], tokensIn: ["Prompt", "tokens"],
+    paramsB: ["Model size", "billion parameters"], activeParamsB: ["Active per token", "billion, mixture-of-experts only"], contextTokens: ["Context length", "tokens"], kvBytesPerToken: ["KV cache", "bytes per context token"], bits: ["Weight precision", "bits"], tokensIn: ["Prompt", "tokens"],
     tokensOut: ["Output", "tokens"], batch: ["Batch", "requests served together"], tokens: ["Tokens", ""],
     megapixels: ["Image size", "megapixels"], steps: ["Steps", ""], images: ["Images", ""], audioSeconds: ["Audio", "seconds"],
     referenceSeconds: ["Scene cost", "reference seconds"], flops: ["FLOPs", ""], bytes: ["Bytes moved", ""]
@@ -75,12 +75,13 @@
     return '<div class="cx-hero' + (r.profitable ? " is-good" : " is-loss") + '">' +
         '<span class="cx-hero__label"><b class="cx-sim">Simulated</b> ' + (r.profitable ? "Earns, after your electricity" : "Costs more to run than it earns") + '</span>' +
         '<span class="cx-hero__value">' + money(r.netPer30DaysUsd) + '<small> / 30 days</small></span>' +
-        '<span class="cx-hero__sub">' + money(r.netPerHourUsd) + ' an hour on average · break-even at ' + money(r.breakEvenKwhUsd) + '/kWh</span>' +
+        '<span class="cx-hero__sub">' + money(r.netPerHourUsd) + ' an hour on average · break-even at ' + money(r.breakEvenKwhUsd) + '/kWh' +
+          (r.profitable && !r.viable ? ' · below the minimum margin, so not offered work by default' : '') + '</span>' +
       '</div>' +
       '<div class="cx-stats">' +
-        stat("Speed", num(r.speed, 3) + " NCU/s", "estimated from its spec until its first verified benchmark") +
+        stat("Speed", num(r.speed, 3) + " NCU/s", r.estimated ? "a spec-sheet estimate; pay uses verified benchmarks" : "measured") +
         stat("Paid for work", money(r.grossPerHourUsd) + "/h", "verified output × $0.36 per reference-hour") +
-        stat("Your electricity", money(r.energyPerHourUsd) + "/h", r.watts + " W while working") +
+        stat("Your electricity", money(r.energyPerHourUsd) + "/h", r.watts + " W working, " + r.idleWatts + " W waiting") +
         stat("Held back", pct(r.heldBackShare, 0), "waits 7 days; falls to 10% as audits pass") +
       '</div>' +
       '<h3 class="cx-h3">Every card, at your electricity price</h3><ol class="cx-bars">' + rows + '</ol>' +
@@ -115,11 +116,12 @@
     var v = E.VERIFICATION[kind];
     return '<div class="cx-hero is-good">' +
         '<span class="cx-hero__label">' + esc(E.WORKLOADS[kind].label) + '</span>' +
-        '<span class="cx-hero__value">' + num(r.mcc, r.mcc < 10 ? 2 : 0) + '<small> MCC · ' + money(r.usd) + '</small></span>' +
-        '<span class="cx-hero__sub">' + num(r.work.ncu, 3) + ' NCU · ' + (r.work.bound === "memory" ? "memory-bound" : "compute-bound") + (r.surge > 1 ? " · busy ×" + r.surge : "") + '</span>' +
+        '<span class="cx-hero__value">' + num(r.credits, 0) + '<small> MCC · ' + money(r.usd) + '</small></span>' +
+        '<span class="cx-hero__sub">' + num(r.work.ncu, 3) + ' NCU · ' + (r.work.bound === "memory" ? "memory-bound" : r.work.bound === "compute" ? "compute-bound" : "no work") + (r.surge > 1 ? " · busy ×" + r.surge : "") +
+          (r.minimumApplied ? " · the 1-credit minimum applies" : r.retailMicroUsd < r.microUsd ? " · rounded up to whole credits" : "") + '</span>' +
       '</div>' +
       '<div class="cx-split" role="img" aria-label="Where the price goes">' + bar + '</div><ul class="cx-legend">' + legend + '</ul>' +
-      '<p class="cx-fine">Shares of the price the customer pays. They come from cost multipliers, which are a different thing: a ' + Math.round(E.POLICY.reserveRate * 100) + '% reserve and a ' + Math.round(E.POLICY.marginRate * 100) + '% margin, both on the cost subtotal. Rates are provisional.</p>' +
+      '<p class="cx-fine">Shares of what the customer pays. The price comes through the gateway\'s existing rule: cost ÷ (1 − ' + (E.POLICY.marginBps / 100).toFixed(2) + '% margin), charged in whole credits; the reserve is part of the margin. Verification is one pooled network rate (' + pct(E.POLICY.audit.pooledRate, 0) + ' of provider pay). Provisional, and nothing is charged with it yet.</p>' +
       '<div class="cx-note"><strong>How it is checked:</strong> ' + esc(v.method) + ' — ' + esc(v.detail) + '. Pass: ' + esc(v.threshold) + '.</div>';
   }
 
@@ -127,31 +129,36 @@
   function trustControls() {
     var t = C.trust;
     return '<div class="cx-controls">' +
-      field("cxPass", "Audits passed", numberInput("cxPass", "trust.passes", t.passes, "1")) +
+      field("cxJobs", "Jobs verified", numberInput("cxJobs", "trust.jobs", t.jobs, "1")) +
+      field("cxVal", "Work verified", numberInput("cxVal", "trust.value", t.value, "1"), "NCU") +
       field("cxFail", "Audits failed", numberInput("cxFail", "trust.fails", t.fails, "1")) +
-      field("cxJobs", "Jobs verified so far", numberInput("cxJobs", "trust.jobs", t.jobs, "1")) +
-      field("cxPay", "What one job pays", numberInput("cxPay", "trust.payout", t.payout, "any"), "MCC") +
-      field("cxHeld", "Held back right now", numberInput("cxHeld", "trust.held", t.held, "any"), "MCC") +
+      field("cxPay", "This job pays", numberInput("cxPay", "trust.payout", t.payout, "any"), "MCC") +
+      field("cxFly", "Others in flight", numberInput("cxFly", "trust.inflight", t.inflight, "any"), "MCC unsettled") +
+      field("cxHeld", "Held back", numberInput("cxHeld", "trust.held", t.held, "any"), "MCC") +
     '</div>';
   }
   function trustOut() {
     var E = C.E, t = C.trust, mcc = E.POLICY.microUsdPerMcc;
-    var rep = E.reputation({ passes: t.passes, fails: t.fails });
-    var a = E.auditRate({ reputation: rep, verifiedJobs: t.jobs, jobPayoutMicroUsd: t.payout * mcc, heldBackMicroUsd: t.held * mcc });
-    var ev = E.cheatValue({ rate: a.rate, jobPayoutMicroUsd: t.payout * mcc, heldBackMicroUsd: t.held * mcc }) / mcc;
+    /* value-weighted passes: one per reference-minute of verified work, at most one per job */
+    var pv = Math.min(t.jobs, t.value / E.POLICY.reputation.ncuPerPass);
+    var rep = E.reputation({ passValue: pv, fails: t.fails });
+    var args = { reputation: rep, benchmarked: true, verifiedJobs: t.jobs, verifiedNcu: t.value, jobPayoutMicroUsd: t.payout * mcc, inFlightMicroUsd: t.inflight * mcc, heldBackMicroUsd: t.held * mcc };
+    var a = E.auditRate(args);
+    var ev = E.cheatValue({ rate: a.rate, jobPayoutMicroUsd: t.payout * mcc, inFlightMicroUsd: t.inflight * mcc, heldBackMicroUsd: t.held * mcc }) / mcc;
+    var cap = E.exposureLimit({ heldBackMicroUsd: t.held * mcc, targetRate: E.POLICY.audit.base }) / mcc;
     var pts = [], W = 300, H = 110;
     for (var n = 0; n <= 100; n += 2) pts.push((n / 100 * W).toFixed(1) + "," + (H - E.catchProbability(a.rate, n) * H).toFixed(1));
     var c20 = E.catchProbability(a.rate, 20), c100 = E.catchProbability(a.rate, 100);
     return '<div class="cx-hero' + (ev <= 0 ? " is-good" : " is-loss") + '">' +
-        '<span class="cx-hero__label">Faking one job is worth</span>' +
+        '<span class="cx-hero__label">Faking everything in flight is worth</span>' +
         '<span class="cx-hero__value">' + (ev > 0 ? "+" : "") + num(ev, 2) + '<small> MCC on average</small></span>' +
         '<span class="cx-hero__sub">' + (ev <= 0 ? "Cheating loses money at this audit rate." : "Not deterred: raise the audit rate or the holdback.") + '</span>' +
       '</div>' +
       '<div class="cx-stats">' +
         stat("Audit rate", pct(a.rate), a.reason) +
-        stat("Reputation", num(rep, 3), "a failed audit weighs ten passes") +
+        stat("Reputation", num(rep, 3), "weighted by verified work; a failure weighs ten") +
         stat("Held back", pct(E.holdbackFraction(rep), 0), "of each payout, for 7 days") +
-        stat("Deterrence floor", a.deterrenceFloor == null ? "—" : pct(a.deterrenceFloor), "2 × payout ÷ (payout + held back)") +
+        stat("Most in flight", num(cap, 0) + " MCC", "past this the scheduler stops leasing, so audits stay at " + pct(E.POLICY.audit.base, 0)) +
       '</div>' +
       '<h3 class="cx-h3">Chance a cheater is caught, by how many jobs they fake</h3>' +
       '<figure class="cx-curve"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,' + H + ' ' + pts.join(" ") + ' ' + W + ',' + H + '" class="cx-curve__area"/><polyline points="' + pts.join(" ") + '" class="cx-curve__line"/></svg>' +
@@ -165,8 +172,8 @@
     return '<div class="cx-cards">' +
       card("Paid for work, not time", "1 NCU is one second of the McCluster reference device's work. A job's NCU comes from what it produced, so it is the same number on any machine. A slow card takes longer and earns the same per job.", "NCU = Σ max(FLOPs ÷ 82.6 T, bytes ÷ 705.6 G)") +
       card("Speed is measured, never declared", "McCluster sends benchmark jobs with fresh inputs and times them itself, separately for each kind of work, precision and batch size. A result faster than the card's physics allows is flagged.", "S[class | precision | batch] = verified NCU ÷ server-observed seconds") +
-      card("The price is itemised", "Provider pay, the cost of checking, network and storage, then a stated reserve and McCluster's margin. Every receipt shows the split.", "P = (Cₚ + Cᵥ + Cₙ + Cₛ)(1 + " + P.reserveRate + " + " + P.marginRate + ")") +
-      card("Cheating loses money", "A share of jobs is re-run by someone else; some are canaries with known answers. A failed audit forfeits what is held back. The audit rate never drops below the point where faking pays.", "ρ ≥ 2·e ÷ (e + L)") +
+      card("The price is itemised", "Provider pay, the cost of checking, network and storage, then a stated reserve and McCluster's margin. Every receipt shows the split.", "retail = ⌈cost ÷ (1 − " + (P.marginBps / 10000) + ")⌉ · charged in whole credits") +
+      card("Cheating loses money", "A share of jobs is re-run by someone else; some are canaries with known answers. A failed audit forfeits what is held back. The audit rate never drops below the point where faking pays.", "ρ = min(1, max(trust, 2·E ÷ (E + L))), E = all in flight") +
       card("Language models screened cheaply", "The auditor scores the returned tokens under the claimed model in one pass instead of generating them again. It is a screen, not proof: a low score triggers a full re-run, and re-runs and canary jobs keep running alongside it. The threshold is provisional until calibrated.", "") +
       card("Credits are the platform's", "1,000 MCC = $1, the credits McCluster already sells. Prepaid service credits: not a token, not tradable, not an investment.", "") +
     '</div>';
