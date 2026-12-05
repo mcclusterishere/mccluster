@@ -451,6 +451,9 @@ test("the artist view renders an artist's appearances, grouped by role, playable
   assert.equal(who("hitmanbenji", ""), "hitman-benji", "a handle is its slug without the punctuation");
   assert.equal(who("hb.official", "Hitman Benji"), "hitman-benji", "or the same name");
   assert.equal(who("benjichase", ""), null, "Benji Chase is no separate artist: he is Hitman Benji");
+  assert.equal(window.MCC_ARTIST_VIEW.current("benji-chase"), "hitman-benji", "his former address opens Hitman Benji");
+  assert.equal(window.MCC_ARTIST_VIEW.current("ocho"), "ocho", "every other address is itself");
+  assert.equal(window.MCC_ARTIST_VIEW.current("constructor"), "constructor");
   assert.equal(who("royce.r01", "Royce"), null, "a creator the catalogue does not credit gets no line");
   assert.equal(who("", ""), null);
   assert.equal(who("another-account", "Ocho"), null, "a chosen account display name cannot claim release verification");

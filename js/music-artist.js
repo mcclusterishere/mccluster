@@ -95,6 +95,11 @@
 
   root.MCC_ARTIST_VIEW.artistFor = artistFor;
 
+  /* AN ARTIST'S FORMER ADDRESS keeps working: Benji Chase is Hitman Benji, one person (owner, 2026-12-05), so a link
+     shared as artist=benji-chase opens Hitman Benji instead of "no artist by that name" */
+  var FORMER = { "benji-chase": "hitman-benji" };
+  root.MCC_ARTIST_VIEW.current = function (slug) { return Object.prototype.hasOwnProperty.call(FORMER, slug) ? FORMER[slug] : slug; };
+
   /* THE SAME LIST ON A CREATOR'S OWN FRONT PAGE, in that page's own rows (css/music-artist.css .ap-track): every
      track the catalogue credits them on, in the view's order, each one playable and linked to its album, with what
      they did there said when the record is not their own. The cover is shown whole (contain), never cropped. */
@@ -174,6 +179,10 @@
   if (!el("artistSections")) return;
   var slug = "";
   try { slug = String(new URLSearchParams(root.location.search).get("artist") || "").toLowerCase(); } catch (e) { slug = ""; }
+  if (root.MCC_ARTIST_VIEW.current(slug) !== slug) {
+    slug = root.MCC_ARTIST_VIEW.current(slug);
+    try { root.history.replaceState(null, "", "artist.html?artist=" + encodeURIComponent(slug) + root.location.hash); } catch (e) { /* the view still opens */ }
+  }
 
   function missing() {
     el("artistName").textContent = "No artist by that name";
