@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 863,
+  "candidate_count": 864,
   "capability_source_count": 107,
-  "support_only_count": 756,
-  "checks_total": 3347,
-  "checks_passed": 3347,
+  "support_only_count": 757,
+  "checks_total": 3351,
+  "checks_passed": 3351,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -343,6 +343,7 @@
     "js/control-room/profile-edit-review.js",
     "js/control-room/social-compose.js",
     "js/create.js",
+    "js/creator-daw/creator-entry.mjs",
     "js/creator-daw/daw.mjs",
     "js/crm.js",
     "js/docket-cohort-showcase.js",
@@ -877,7 +878,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "863 entries"
+      "detail": "864 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -7356,6 +7357,26 @@
     },
     {
       "name": "js/creator-daw/daw.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "js/creator-daw/creator-entry.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "js/creator-daw/creator-entry.mjs classified",
+      "passed": true,
+      "detail": "classification='shared_frontend_support'"
+    },
+    {
+      "name": "js/creator-daw/creator-entry.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "js/creator-daw/creator-entry.mjs support rationale present",
       "passed": true,
       "detail": ""
     },
