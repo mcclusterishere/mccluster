@@ -72,6 +72,8 @@ export const ADDED_PAGE_FIXTURES = [
   'scripts/e2e/fixtures/platform-hosts-hq-20261129.json',
   'scripts/e2e/fixtures/platform-hosts-hq-station-20261129.json',
   'scripts/e2e/fixtures/platform-hosts-face-studio-20261129.json',
+  'scripts/e2e/fixtures/platform-hosts-owner-local-20261205.json',
+  'scripts/e2e/fixtures/platform-hosts-live-20261205.json',
 ];
 
 /* The frozen fixture plus every added page's capture, in order; each is checked by withAddedPage. */

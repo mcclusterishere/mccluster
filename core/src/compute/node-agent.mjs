@@ -27,7 +27,8 @@ const GPU_EVIDENCE_PATH = path.join(STATE_DIR, 'gpu-evidence.json');
 // measured-inference.json beside the manifest: the doctor's benchmark writes it, the agent only reads it.
 const MEASURED_INFERENCE_PATH = path.join(path.dirname(MANIFEST_PATH), 'measured-inference.json');
 // The owner's contribution controls: the doctor writes the pause marker and limits.json, the agent
-// honours them before every claim and writes last-heartbeat.json.
+// honours them before every claim and writes last-heartbeat.json. (Contract:
+// docs/control-plane/COMPUTE-CONTRIBUTION-LEDGER.md on branch prime/contribution-ledger, not in this tree.)
 const CONTRIBUTION_PATHS = contributionPaths({ platform: process.platform, env: process.env, nodePaths: NODE_PATHS });
 const DEVICE_PROBE_MS = deviceProbeMs(process.env);
 const AGENT_VERSION = '0.5.0';

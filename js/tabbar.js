@@ -171,15 +171,6 @@
     return onWorldHost() ? location.origin + S.world.root : S.platform.world_url;
   }
   function worldAt(query) { return worldBase() + (query || ""); }
-  /* In an interactive browser preview on a non-site host (e.g. 127.0.0.1 staging),
-     keep Globe / World links inside this preview server rather than escaping to live mccluster.org. */
-  function previewWorldAt(query) {
-    if (typeof document !== "undefined") {
-      var S = window.MCC_SITE;
-      if (!S || !S.hostRole(location.hostname)) return ROOT + "mnet.html" + (query || "");
-    }
-    return worldAt(query);
-  }
   /* the house's root with the World's query is the World: on to mnet.html on this origin, query and fragment (an old
      link's carried sign-in) intact (once his host is routed, P3, the Worker answers it with a 301 to the platform) */
   if (!onWorldHost() && /(?:^\?|&)view=/.test(location.search)) {
@@ -310,7 +301,7 @@
   worldTab.setAttribute("aria-label", "Open the World globe");
   var worldLabel = worldTab.querySelector("span:last-child");
   if (worldLabel) worldLabel.textContent = "Globe";
-  worldTab.href = previewWorldAt("?view=feed");
+  worldTab.href = worldAt("?view=feed");
 
   /* the page tail clears the bar; the padding rule existed in the
      stylesheet for months while nothing ever applied the class */
@@ -371,7 +362,7 @@
      The map is not a room, so it never takes a path. */
   function resolveRoom(wing, path) {
     if (path === MAP) return MAP;
-    if (path.indexOf("mnet.html") === 0) return previewWorldAt(path.slice("mnet.html".length));
+    if (path.indexOf("mnet.html") === 0) return worldAt(path.slice("mnet.html".length));
     return wing === "world" ? sessionRoom(path) : pageOrHere(path);
   }
   /* a page of the site, seen from that very page: the tab is this page (a tap goes back to the top, and on Listen it is
@@ -680,8 +671,8 @@
     AUTH_STATE = { signed_in: !!signedIn, verified: !!verified, user: user || null };
     /* one World, signed in or not: the same screen, read-only for guests */
     var worldDoor = dock.querySelector('[data-appnav="world"]');
-    if (worldDoor) worldDoor.href = previewWorldAt("?view=feed");
-    WINGS.world.home = previewWorldAt("?view=feed");
+    if (worldDoor) worldDoor.href = worldAt("?view=feed");
+    WINGS.world.home = worldAt("?view=feed");
     var body = document.body;
     body.classList.toggle("mcc-auth-in", !!signedIn);
     body.classList.toggle("mcc-auth-out", !signedIn);
@@ -702,7 +693,7 @@
       var label = tab.querySelector("span:last-child");
       var svg = tab.querySelector(":scope > svg");
       var av = tab.querySelector(".appbar__auth-avatar");
-      tab.href = signedIn ? previewWorldAt("?view=profile") : sessionRoom("account.html");
+      tab.href = signedIn ? worldAt("?view=profile") : sessionRoom("account.html");
       tab.setAttribute("aria-label", signedIn ? "Open your member workspace" : "Sign in or create an account");
       tab.classList.toggle("is-authenticated", !!signedIn);
       if (label) label.textContent = signedIn ? "Me" : "Sign in";
@@ -728,7 +719,7 @@
       chipNav.appendChild(chip);
       document.body.appendChild(chipNav);
     }
-    chip.href = signedIn ? previewWorldAt("?view=profile") : sessionRoom("account.html");
+    chip.href = signedIn ? worldAt("?view=profile") : sessionRoom("account.html");
     chip.querySelector(".mcc-auth-chip__text").textContent = signedIn ? "Profile" : "Sign in";
     chip.setAttribute("aria-label", signedIn ? "Profile and account: " + name : "Sign in or create an account");
     window.MCC_AUTH_STATE = AUTH_STATE;
@@ -880,11 +871,7 @@
     if (!on) revealNavigation();
     if (on === ADMIN_ON) { markAdminHere(); return; }
     if (wingOn) revert();
-    if (on) {
-      BASE_BAR = barMarkup(); barMarkup(adminBar());
-      var adminWorld = dock.querySelector('[data-appnav="world"]');
-      if (adminWorld) adminWorld.href = previewWorldAt("?view=feed");
-    }
+    if (on) { BASE_BAR = barMarkup(); barMarkup(adminBar()); }
     else if (BASE_BAR !== null) { barMarkup(BASE_BAR); BASE_BAR = null; }
     ADMIN_ON = on;
     dock.classList.toggle("appbar--admin", on);
@@ -903,8 +890,8 @@
   function checkAdmin(force) {
     var session = readAuthSession();
     var token = session && session.access_token, sub = token ? jwtPayload(token).sub : null;
-    if (!AUTH_STATE.signed_in || !token || !sub) { ++adminEpoch; adminSession = null; adminFlight = null; try { sessionStorage.removeItem(ADMIN_KEY); } catch (e) {} paintAdmin(false); fetchOsModules(force); return Promise.resolve(false); }
-    fetchOsModules(force);
+    if (!AUTH_STATE.signed_in || !token || !sub) { ++adminEpoch; adminSession = null; adminFlight = null; try { sessionStorage.removeItem(ADMIN_KEY); } catch (e) {} paintAdmin(false); if (typeof fetchOsModules === "function") fetchOsModules(force); return Promise.resolve(false); }
+    if (typeof fetchOsModules === "function") fetchOsModules(force);
     // Independent owner panels may verify together. Share only an in-flight
     // check for this exact session and epoch; never reuse a completed grant.
     if (adminFlight && adminFlight.token === token && adminFlight.epoch === adminEpoch) return adminFlight.promise;
@@ -1010,7 +997,7 @@
       lastVerifiedSubject=""; storePerspective(null);
       paintAuthState(false, null, true);
       paintAdmin(false);
-      fetchOsModules(false);
+      if (typeof fetchOsModules === "function") fetchOsModules(false);
       return Promise.resolve(AUTH_STATE);
     }
     var payload = jwtPayload(session.access_token);
@@ -1049,7 +1036,7 @@
       storePerspective(null);
       paintAuthState(false, null, true);
       paintAdmin(false);
-      fetchOsModules(false);
+      if (typeof fetchOsModules === "function") fetchOsModules(false);
       return AUTH_STATE;
     });
     function landed() { if (authFlight === flight) authFlight = null; }
@@ -1806,8 +1793,9 @@
 
        A held press never reaches this line (the lpFired gate above swallows
        it), so hold-to-open-the-music-wing is untouched. */
-    var dest = a.hasAttribute("data-os-module") ? a.getAttribute("href") : (w ? w.home : (slot || a.getAttribute("href")));
-    if (key === "profile") dest = AUTH_STATE.signed_in ? previewWorldAt("?view=profile") : sessionRoom("account.html");
+    var dest = w ? w.home : (slot || a.getAttribute("href"));
+    if (a.hasAttribute("data-os-module")) dest = a.getAttribute("href");
+    if (key === "profile") dest = AUTH_STATE.signed_in ? worldAt("?view=profile") : sessionRoom("account.html");
 
     /* This column used to open the desk widget in place instead of sailing
        anywhere, because the tab WAS Chat. It is the Closet now, and a tab
@@ -1847,7 +1835,7 @@
     apiOrigin: API_ORIGIN,
     /* house: the installed dock's house (Listen's base: Matthew's host until P3 there, the P1 amendment); page: where the
        table serves any other page, for js/site-navigation.js's Control and product doors (review V2-1) */
-    navigation: Object.freeze({root: ROOT, house: pageBase("listen.html"), page: pageHref, world: previewWorldAt("?view=feed"), go: function (href) { sail(href, 0); },
+    navigation: Object.freeze({root: ROOT, house: pageBase("listen.html"), page: pageHref, world: worldAt("?view=feed"), go: function (href) { sail(href, 0); },
       // The retained Music document uses the existing, origin-bound sign-in
       // handoff for its real World frame. Credentials never enter its messages.
       handoff: handoffHref})

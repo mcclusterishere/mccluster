@@ -271,6 +271,8 @@ test('post-P0 artist observations preserve the original baseline and enforce eac
   assert.ok(actual.added.includes(SITE.profile.origin + path));
   assert.ok(actual.added.includes(SITE.profile.origin + '/table-read.html'), 'Table Read: published here, 404 in its own dated capture');
   assert.ok(actual.added.includes(SITE.profile.origin + '/face-studio.html'), 'Face Capture Studio: published here, 404 in its own dated capture');
+  assert.ok(actual.added.includes(SITE.profile.origin + '/auth/owner-local.html'), 'Owner Local Auth: published here, 404 in its own dated capture');
+  assert.ok(actual.added.includes(SITE.profile.origin + '/live.html'), 'Live Standalone Studio: published here, 404 in its own dated capture');
   assert.equal(ADDED_PAGE_FIXTURES.length, new Set(ADDED_PAGE_FIXTURES).size);
   const change = (host, patch) => {
     const url = `https://${host}${path}`;

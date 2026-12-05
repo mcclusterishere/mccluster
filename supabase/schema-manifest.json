@@ -9,7 +9,7 @@
    ["private","postgres","anon=U;authenticated=U"],
    ["public","pg_database_owner","PUBLIC=U;anon=U;authenticated=U"]
   ]},
-  "relations": {"md5": "08b000da54b9a5c7fa30fdce59d78ea7", "rows": [
+  "relations": {"md5": "9a6a0e86c4d5b40a3d52dc01d30a4d3d", "rows": [
    ["ai_context","artifact_links","r",true,false,"",13,"b774fceb642e","b3b16d106caf","ff696abe0b16","",""],
    ["ai_context","context_snapshots","r",true,false,"",11,"5a3dd3b31e14","763fdc6a8354","bbf14d876094","",""],
    ["ai_context","conversations","r",true,false,"",13,"73aa22ced17b","882731ea3d27","e574df182ad5","",""],
@@ -467,6 +467,9 @@
    ["public","org_members","r",true,false,"",4,"3827fdf37ce5","e8e13df334fb","d369b0a661d9","","authenticated=darw"],
    ["public","org_stripe_accounts","r",true,false,"",12,"c1cb900141a8","4d15bed0fc38","682940f07bd1","","anon=mr;authenticated=mr"],
    ["public","orgs","r",true,false,"",7,"14bf61399f5a","459ca48d14b4","f97934302b72","","authenticated=r"],
+   ["public","os_module_events","r",true,true,"",7,"c3a3000c479a","e6f4b6b6235a","e6a05ce98e61","",""],
+   ["public","os_modules","r",true,true,"",20,"bbe534ae194d","a1a029e070b0","acc2c1d7ee9b","","anon=r;authenticated=r"],
+   ["public","os_user_modules","r",true,true,"",16,"1dfe14d2245d","9257512584bf","a5c772100356","","authenticated=r"],
    ["public","out_campaigns","r",true,false,"",15,"9bf1a0b976a4","2868b680a2a7","ae60e61c6e7b","","anon=damrw;authenticated=damrw"],
    ["public","out_companies","r",true,false,"",11,"3a98748ce645","475deac483ff","f2d10c0b7bba","","anon=mr;authenticated=mr"],
    ["public","out_contacts","r",true,false,"",11,"f4234f997b7f","f4faf07c86dd","96b12ea515a1","","anon=damrw;authenticated=damrw"],
@@ -578,7 +581,7 @@
    ["public","world_news_pairs","r",true,false,"",14,"5de761fbdc0f","76b13db8ea63","55500d48ba73","",""],
    ["public","world_region_sharing","r",true,true,"",5,"4b843b55af0a","24a36f9e1660","42bce73daf3b","",""]
   ]},
-  "functions": {"md5": "00b87d513766996f078b02748d2f29f9", "rows": [
+  "functions": {"md5": "e568a854f3fe71df75c19991736acb03", "rows": [
    ["ai_context","workstream_ceiling","p_provenance jsonb","integer",false,"i","search_path=\"\"","5b2fc2cd3474",""],
    ["ai_context","workstream_event_json","p_row ai_context.workstream_events, p_text_max integer","jsonb",false,"s","search_path=\"\"","0ab76a249587",""],
    ["ai_context","workstream_events_append_only","","trigger",false,"v","search_path=\"\"","12ed201a041e",""],
@@ -963,7 +966,7 @@
    ["public","learning_touch_updated_at","","trigger",false,"v","search_path=\"\"","602fd0db8728","PUBLIC=X"],
    ["public","learning_user_is_reviewer","p_user uuid","boolean",true,"s","search_path=\"\"","73236685211e",""],
    ["public","live_can_host","","boolean",true,"s","search_path=\"\"","68f5a628f20b","authenticated=X"],
-   ["public","live_host_context","","jsonb",true,"s","search_path=\"\"","70048eefa670","authenticated=X"],
+   ["public","live_host_context","","jsonb",true,"s","search_path=\"\"","f754ee2ad878","authenticated=X"],
    ["public","m_auth_user_after_insert","","trigger",true,"v","search_path=pg_catalog, public","545ec7b722ba",""],
    ["public","m_merge_people","p_keep uuid, p_merge uuid","void",true,"v","search_path=pg_catalog, public","c8eb82a99cc7",""],
    ["public","m_my_identities","","jsonb",true,"s","search_path=pg_catalog, public, auth","d87b5b82320e","authenticated=X"],
@@ -1144,6 +1147,8 @@
    ["public","ops_ontology_schema_service","p_org uuid","jsonb",false,"s","search_path=\"\"","a01b923342ea",""],
    ["public","ops_queue_company_rescore","","trigger",false,"v","search_path=public, pg_temp","f8bf6a83acac",""],
    ["public","ops_recompute_lead_scores","p_org_id uuid","integer",false,"v","search_path=public, pg_temp","1db0b0310f9b",""],
+   ["public","os_resolve_user_modules","p_user_id uuid, p_is_admin boolean","TABLE(module_key text, title text, tagline text, description text, category text, icon_key text, route_hash text, external_page text, sort_order integer, pinned_default boolean, access_mode text, pricing_model text, monthly_price_cents integer, one_time_price_cents integer, currency text, unlocked boolean, entitlement_source text, billing_mode text, status text, current_period_end timestamp with time zone)",false,"s","search_path=public","3951b3405c50",""],
+   ["public","os_user_has_module","p_user_id uuid, p_module_key text, p_is_admin boolean","boolean",false,"s","search_path=public","ac1e04cab431",""],
    ["public","out_lower_address","","trigger",false,"v","search_path=public, pg_temp","ebc602d6c7e1",""],
    ["public","platform_assign_mccluster_id","","trigger",true,"v","search_path=public","176d512d64a2",""],
    ["public","platform_sync_profile_from_auth","","trigger",true,"v","search_path=pg_catalog, public, auth","c12f1b087537",""],
@@ -1201,7 +1206,7 @@
    ["public","world_region_sharing_get","","TABLE(country_code text, subdivision_code text, consented_at timestamp with time zone)",true,"s","search_path=\"\"","8abf5cf315e3","authenticated=X"],
    ["public","world_region_sharing_set","p_country_code text, p_subdivision_code text","TABLE(country_code text, subdivision_code text, consented_at timestamp with time zone)",true,"v","search_path=\"\"","f4b7eb59636b","authenticated=X"]
   ]},
-  "policies": {"md5": "60187ad95a48c113538c88c66c067e48", "rows": [
+  "policies": {"md5": "7382aeb30b549f0f344c4d48b3b02855", "rows": [
    ["private","eu_platform_artist_bindings","eu_platform_artist_self","PERMISSIVE","SELECT","authenticated","cf9d8b109599",""],
    ["private","eu_platform_release_checks","eu_platform_checks_service","PERMISSIVE","SELECT","service_role","b326b5062b2f",""],
    ["public","action_antisocial_levels","owner reads own antisocial levels","PERMISSIVE","SELECT","authenticated","65f25830dac2",""],
@@ -1582,6 +1587,8 @@
    ["public","org_stripe_accounts","org_stripe_accounts_member_read","PERMISSIVE","SELECT","public","e5ca54a5b73d",""],
    ["public","orgs","orgs_admin","PERMISSIVE","ALL","public","50a64cfa6870","50a64cfa6870"],
    ["public","orgs","orgs_mine","PERMISSIVE","SELECT","public","e585786cf5c8",""],
+   ["public","os_modules","os_modules_public_select","PERMISSIVE","SELECT","anon,authenticated","327373b8fcf7",""],
+   ["public","os_user_modules","os_user_modules_self_select","PERMISSIVE","SELECT","authenticated","6a6b7c2a3a52",""],
    ["public","out_campaigns","out_campaigns_org","PERMISSIVE","ALL","authenticated","e5ca54a5b73d","e5ca54a5b73d"],
    ["public","out_companies","out_companies_org","PERMISSIVE","ALL","authenticated","e5ca54a5b73d","e5ca54a5b73d"],
    ["public","out_contacts","out_contacts_org","PERMISSIVE","ALL","authenticated","e5ca54a5b73d","e5ca54a5b73d"],

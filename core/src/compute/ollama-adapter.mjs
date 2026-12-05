@@ -244,8 +244,10 @@ async function execute(body, queuedAt, callerSignal, onProgress) {
       status: 502, code: 'AI_ROUTE_HARDWARE_MISMATCH', retryable: false,
     });
   }
-  // Metering: the digest of the model that served this execution and the
-  // daemon's version, read from the same daemon (GET /api/tags, GET /api/version)
+  // Metering (the contract is docs/control-plane/COMPUTE-CONTRIBUTION-LEDGER.md
+  // on branch prime/contribution-ledger, not in this tree): the digest of the
+  // model that served this execution and the daemon's version, read from the
+  // same daemon (GET /api/tags, GET /api/version)
   // right after the generation, while this execution still holds the adapter's
   // single slot, and returned with the result rather than taken from an earlier
   // /health probe. Ollama's /api/chat answer carries no digest, so this is a
