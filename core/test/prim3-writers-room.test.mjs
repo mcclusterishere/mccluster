@@ -25,7 +25,7 @@ const review = (over, opts = {}) => reviewSuggestions(pitch(over), { week, arc, 
 test('the eras the owner placed by name win over the shelf', () => {
   assert.equal(era('Jet Pass'), 'whip');
   assert.equal(era('Parking Lot'), 'whip');
-  assert.equal(era('So Long'), 'hitman');
+  assert.equal(era('So Long'), 'college', 'the first song he ever made, right before Hitman');
   assert.equal(era('Mr. Rogers'), 'finale');
   assert.equal(era('Recipe'), 'hitman', 'Tinderfessions is the Hitman Benji era');
   assert.equal(era('Salvage Title (B-Side)'), 'whip');
