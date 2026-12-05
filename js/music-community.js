@@ -47,8 +47,8 @@
     /* the badge is the owner's supplied Equity Uprise mark, scaled only, nothing drawn around it (owner, 2026-12-05:
        "badges with the logo, not those ugly blocky boxes"); the words live in the accessible name, never beside it */
     return on ? '<span class="artist__credit-badge" role="img" aria-label="Equity Uprise verified" title="Equity Uprise verified">' +
-      '<img class="artist__credit-mark artist__credit-mark--white" src="assets/img/equity-uprise-mark-white.png" alt="" width="18" height="18">' +
-      '<img class="artist__credit-mark artist__credit-mark--dark" src="assets/img/equity-uprise-mark.png" alt="" width="18" height="18"></span>' : "";
+      '<img class="artist__credit-mark artist__credit-mark--white" src="assets/img/equity-uprise-mark-white.png" alt="" width="13" height="13">' +
+      '<img class="artist__credit-mark artist__credit-mark--dark" src="assets/img/equity-uprise-mark.png" alt="" width="13" height="13"></span>' : "";
   }
   var PROFILES = [];
   function same(x) { return String(x || "").toLowerCase().replace(/[^a-z0-9À-ɏ]+/g, ""); }

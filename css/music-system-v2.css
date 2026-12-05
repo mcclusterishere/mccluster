@@ -746,8 +746,8 @@ body.music-v2 .appbar__tab.is-active{color:#fff}
   vertical-align: middle;
 }
 .artist__credit-badge[hidden] { display: none; }
-.artist__credit-mark { display: block; width: 18px; height: 18px; object-fit: contain; }
-#artistCreditBadge .artist__credit-mark { width: 24px; height: 24px; }
+.artist__credit-mark { display: block; width: 13px; height: 13px; object-fit: contain; opacity: .85; }
+#artistCreditBadge .artist__credit-mark { width: 16px; height: 16px; }
 .artist__credit-mark--dark { display: none; }
 html[data-daylight="day"] .artist__credit-mark--white { display: none; }
 html[data-daylight="day"] .artist__credit-mark--dark { display: block; }
