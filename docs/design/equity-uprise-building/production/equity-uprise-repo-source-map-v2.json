@@ -2486,6 +2486,13 @@
       "rationale": "The Creator Studio DAW interface mounted by the Floor 4 stations and Creator Studio; points at its contract in the building docs; no building geometry or program."
     },
     {
+      "path": "js/creator-daw/creator-entry.mjs",
+      "classification": "shared_frontend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Creator Studio's entry to the same DAW: lists and creates the member's private DAW projects and opens daw.mjs for one; shared frontend/app code; no building geometry or program."
+    },
+    {
       "path": "js/crm.js",
       "classification": "capability_source",
       "capability_ids": [
