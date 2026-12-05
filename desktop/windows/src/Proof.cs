@@ -18,8 +18,8 @@ namespace McClusterDesktop
     // What the signature proves: the receipt is unmodified since the holder of key_id signed it.
     // What binds it to THIS device: comparing key_id with a key id obtained separately (the
     // device's own key store, or --device-key output pinned by a verifier elsewhere).
-    // Algorithm note: .NET Framework 4.8 has no Ed25519, so local receipts are ECDSA P-256 over
-    // SHA-256; a Core receipt stays Ed25519 and is verified by the Core's reference verifier.
+    // Algorithm note: local receipts are ECDSA P-256 over SHA-256. A Core receipt is Ed25519
+    // and is checked by Ed25519.cs, because .NET Framework 4.8 has no Ed25519 of its own.
     internal static class Canonical
     {
         // RFC 8785 for well-formed input: keys sorted by UTF-16 code units, no whitespace,
@@ -374,17 +374,20 @@ namespace McClusterDesktop
         }
 
         // Sourced public data with timestamps: the live revision, the local runtime, the model identity.
-        public static async Task<List<object>> PublicSources(OllamaStatus ollama, string model)
+        public static async Task<List<object>> PublicSources(OllamaStatus ollama, string model, bool includeSite = true)
         {
             var list = new List<object>();
-            ProbeResult api = await LocalRuntime.GetJson(LocalRuntime.ApiHealth).ConfigureAwait(false);
-            var site = new Dictionary<string, object>();
-            site["source"] = LocalRuntime.ApiHealth;
-            site["deployment_sha"] = api.Body == null ? null : McClusterDesktop.Json.Str(api.Body, "deployment_sha");
-            site["checked_at"] = api.Body == null ? null : McClusterDesktop.Json.Str(api.Body, "checked_at");
-            site["observed_at"] = api.CheckedAt.ToString("o", CultureInfo.InvariantCulture);
-            site["reachable"] = api.Reachable;
-            list.Add(site);
+            if (includeSite)
+            {
+                ProbeResult api = await LocalRuntime.GetJson(LocalRuntime.ApiHealth).ConfigureAwait(false);
+                var site = new Dictionary<string, object>();
+                site["source"] = LocalRuntime.ApiHealth;
+                site["deployment_sha"] = api.Body == null ? null : McClusterDesktop.Json.Str(api.Body, "deployment_sha");
+                site["checked_at"] = api.Body == null ? null : McClusterDesktop.Json.Str(api.Body, "checked_at");
+                site["observed_at"] = api.CheckedAt.ToString("o", CultureInfo.InvariantCulture);
+                site["reachable"] = api.Reachable;
+                list.Add(site);
+            }
             var rt = new Dictionary<string, object>();
             rt["source"] = ollama.Url + "/api/version";
             rt["ollama_version"] = ollama.Version;

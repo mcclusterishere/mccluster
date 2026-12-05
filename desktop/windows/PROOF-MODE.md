@@ -134,12 +134,14 @@ document says so. A missing profile, an unreadable or empty token file and an un
 never refusals. The document carries no absolute local path: a missing profile is named by its file name
 and a placeholder for its folder, and any error text is scrubbed of this device's folders.
 
-**What is verified, and what is not.** .NET Framework 4.8 has no Ed25519, so the desktop does not verify
-the Core's receipt signature and does not claim to: `verification.receipt_signature_checked` is always
-`false`, with `receipt_signature_reason` and `receipt_signature_verify_command`, the exact command that
-runs the repository's verifier (`verifyReceipt` in `core/src/compute/jobs.mjs`) on the output file from
-the root of a checkout that carries #823. The command names the output file by its file name inside a
-placeholder (`"<path to core-submit.json>"`), never by where it was written; put the path in:
+**What is verified, and what is not.** The desktop verifies a Core receipt with Ed25519 (`Ed25519.cs`)
+over the canonical JSON of the receipt with `signature` set to null and the `signed` flag omitted.
+`verification.receipt_signature_checked` is true only when that check succeeds. When the receipt is
+unsigned or the key is missing, the field stays false and the sentence says the signature was not
+checked. `receipt_signature_verify_command` is still the exact command that runs the repository's
+verifier (`verifyReceipt` in `core/src/compute/jobs.mjs`) on the output file from the root of a checkout
+that carries #823. The command names the output file by its file name inside a placeholder
+(`"<path to core-submit.json>"`), never by where it was written; put the path in:
 
 ```
 node --input-type=module -e "import fs from 'node:fs'; import { verifyReceipt } from './core/src/compute/jobs.mjs'; const o = JSON.parse(fs.readFileSync(process.argv[1], 'utf8')); const v = verifyReceipt(o.receipt, o.receipt_key ? o.receipt_key.public_key_pem : null); console.log(JSON.stringify(v)); process.exit(v.ok ? 0 : 1);" "<the file --core-submit wrote>"
@@ -231,8 +233,8 @@ What `McCluster.exe --verify-receipt <job.json>` proves, and reports as separate
 performed failed. A check that could not be performed is reported as `null`, not as a pass in disguise: a
 bare receipt without its job file has no result or input to hash, and a failed job's receipt carries no
 `output_sha256`. The algorithm differs from the Core's Ed25519 on purpose:
-.NET Framework 4.8 has no Ed25519, and a Core receipt is verified by the Core's own reference verifier,
-not re-implemented here.
+.NET Framework 4.8 has no Ed25519. A local receipt stays ECDSA P-256. A Core receipt is checked by
+`Ed25519.cs` in this program.
 
 ## Metering: `receipt.metering`
 

@@ -27,7 +27,9 @@ if ($Sign -or $AllowUntimestamped) { throw 'Release verification requires timest
 if (-not $Dist) { $Dist = Join-Path $here 'dist' }
 if (-not $AppDir) { $AppDir = Join-Path $Dist 'app' }
 . (Join-Path $here 'release-payload.ps1')
-. (Join-Path $here 'check-version.ps1')
+# check-version.ps1 declares its own -Dist/-AppDir parameters. Dot-sourcing it bare rebinds
+# them to empty strings in this scope, so pass ours through.
+. (Join-Path $here 'check-version.ps1') -Dist $Dist -AppDir $AppDir
 $sourceVersion = Get-EquityNetSourceVersion -Root $here
 $setups = @(Get-ChildItem -LiteralPath $Dist -File -Filter 'EquityNet-Windows-x64-Setup-*.exe')
 if ($setups.Count -ne 1) { throw "Expected exactly one setup in $Dist; run build-inbox.ps1 -Installer first" }

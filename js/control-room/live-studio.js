@@ -463,7 +463,7 @@
     var badgeText = S.onAir ? "ON AIR · RTMPS + WHIP"
       : el.error ? "Sign in required"
       : el.can_host ? ("Eligible (" + esc(el.basis || "member") + ")" + (el.enabled === false ? " · CF Stream offline" : ""))
-      : "Viewer mode · Host grant required in live_host_context()";
+      : "Complete your M Account profile to go live";
     var badgeCls = S.onAir ? "ls-badge ls-badge--live" : (el.can_host && el.enabled !== false) ? "ls-badge ls-badge--ok" : "ls-badge";
 
     var body = S.tab === "restream" ? renderRestreamTab() : S.tab === "rooms" ? renderRoomsTab() : renderStudioTab();

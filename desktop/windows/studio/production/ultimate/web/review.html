@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Take review</title>
+<link rel="stylesheet" href="/s/room.css">
+</head>
+<body>
+<div class="bar"><h1 class="grow">Ultimate Studio · Review after table read</h1><a href="/director">Director room</a></div>
+<main class="wrap">
+  <div class="panel row">
+    <label for="takeSel" class="muted">Take</label>
+    <select id="takeSel" style="max-width:320px"></select>
+    <span id="takeState"></span>
+  </div>
+  <p id="takeWhy" class="small" style="color:var(--rec)"></p>
+
+  <div class="lanes" id="lanes"></div>
+
+  <div class="panel">
+    <div class="row">
+      <button id="back10" aria-label="Back ten frames">-10f</button>
+      <button id="back1" aria-label="Back one frame">-1f</button>
+      <button class="primary" id="play">Play</button>
+      <button id="fwd1" aria-label="Forward one frame">+1f</button>
+      <button id="fwd10" aria-label="Forward ten frames">+10f</button>
+      <span class="tc" id="tc">0:00.00 · f0</span>
+    </div>
+    <div class="scrub" id="scrub"><input type="range" id="pos" min="0" max="1000" step="1" value="0" aria-label="Scrub the take"></div>
+    <p class="small muted">Cue markers come from the director's cue changes during this take. Keys: J/L one frame, I in, O out, space play.</p>
+  </div>
+
+  <div class="grid two">
+    <section class="panel">
+      <h2>Mark a reaction</h2>
+      <div class="grid two">
+        <label>Actor<select id="selActor"></select></label>
+        <label>Cue<select id="selCue"></select></label>
+        <label>Target shot<select id="selShot"></select></label>
+        <label>Note<input type="text" id="selNote" maxlength="200"></label>
+      </div>
+      <div class="row" style="margin-top:.6rem">
+        <button id="markIn">Mark in</button><button id="markOut">Mark out</button>
+        <span class="tc" id="inout">in -- · out --</span>
+      </div>
+      <div class="row" style="margin-top:.6rem">
+        <button id="preview">Preview against the other actor's line</button>
+        <button class="primary" id="save">Save selection</button>
+      </div>
+      <p id="selMsg" class="small"></p>
+    </section>
+    <section class="panel">
+      <h2>Selections by shot</h2>
+      <div id="selections" class="tablewrap small"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Jobs on this PC</h2>
+    <div id="jobs" class="tablewrap small"></div>
+  </section>
+</main>
+<script src="/s/common.js"></script>
+<script src="/s/review.js"></script>
+</body>
+</html>

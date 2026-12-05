@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 860,
+  "candidate_count": 863,
   "capability_source_count": 107,
-  "support_only_count": 753,
-  "checks_total": 3335,
-  "checks_passed": 3335,
+  "support_only_count": 756,
+  "checks_total": 3347,
+  "checks_passed": 3347,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -138,6 +138,7 @@
     "desktop/windows/src/equity-uprise-mark-white.png",
     "desktop/windows/src/equity-uprise-mark.png",
     "desktop/windows/src/equity-uprise.ico",
+    "desktop/windows/studio/production/README.md",
     "docket-516.html",
     "docket-516r-cohort.html",
     "docs/ACTION-NETWORK-REWARD-SYSTEM.md",
@@ -503,6 +504,7 @@
     "scripts/export-equity-environment.mjs",
     "scripts/funding/validate-register-db.mjs",
     "scripts/kb-build.mjs",
+    "scripts/open-platform-live-access-sql-check.mjs",
     "scripts/owner-workspace-native-check.mjs",
     "scripts/prim3/blind-the-floor-sim.mjs",
     "scripts/prim3/build-equity-uprise-package.mjs",
@@ -695,6 +697,7 @@
     "supabase/migrations/20261124164851_equity_uprise_clipping_sources.sql",
     "supabase/migrations/20261124164904_action_bounty_claim_existing_row_guard_v1.sql",
     "supabase/migrations/20261204183258_os_modules_v1.sql",
+    "supabase/migrations/20261205015304_open_platform_live_access_v1.sql",
     "supabase/pending/20261013180000_qt6kv_creator_isrc_ledger.sql",
     "supabase/pending/20261014170000_action_mission_curated_catalog_resources.sql",
     "supabase/pending/20261015230000_action_mission_pins_arcs_black_business.sql",
@@ -874,7 +877,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "860 entries"
+      "detail": "863 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -3293,6 +3296,26 @@
     },
     {
       "name": "desktop/windows/src/equity-uprise.ico support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop/windows/studio/production/README.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop/windows/studio/production/README.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "desktop/windows/studio/production/README.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "desktop/windows/studio/production/README.md support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -10442,6 +10465,26 @@
       "detail": "support-only sources must not also claim capability ownership"
     },
     {
+      "name": "scripts/open-platform-live-access-sql-check.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/open-platform-live-access-sql-check.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/open-platform-live-access-sql-check.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/open-platform-live-access-sql-check.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "scripts/owner-workspace-native-check.mjs capability ids known",
       "passed": true,
       "detail": ""
@@ -14178,6 +14221,26 @@
     },
     {
       "name": "supabase/migrations/20261204183258_os_modules_v1.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/migrations/20261205015304_open_platform_live_access_v1.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/migrations/20261205015304_open_platform_live_access_v1.sql classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "supabase/migrations/20261205015304_open_platform_live_access_v1.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/migrations/20261205015304_open_platform_live_access_v1.sql support rationale present",
       "passed": true,
       "detail": ""
     },

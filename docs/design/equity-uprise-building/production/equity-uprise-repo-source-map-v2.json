@@ -1009,6 +1009,13 @@
       "rationale": "Proportionally scaled Windows window icon built directly from owner-supplied equity-uprise-mark.png; no building geometry or capability ownership changes."
     },
     {
+      "path": "desktop/windows/studio/production/README.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Studio drama-production server documentation merged from PR #909; describes the Studio production workflow only and adds no building capability."
+    },
+    {
       "path": "docket-516.html",
       "classification": "capability_source",
       "capability_ids": [
@@ -3653,6 +3660,13 @@
       "rationale": "Repo-wide content audit found direct Equity Uprise program semantics in this source."
     },
     {
+      "path": "scripts/open-platform-live-access-sql-check.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Disposable PGlite verification for 20261205015304_open_platform_live_access_v1.sql testing fail-closed anon/no-M-UID checks, owner/grant preservation, and member live_host_context(); adds no building capability."
+    },
+    {
       "path": "scripts/owner-workspace-native-check.mjs",
       "classification": "test_support",
       "capability_ids": [],
@@ -5029,6 +5043,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Applied McCluster OS module registry, per-user entitlement kill switches, and Stripe billing state migration (20261204183258_os_modules_v1.sql); seeds the World (Equity Uprise) navigation entry as data only and adds no building capability."
+    },
+    {
+      "path": "supabase/migrations/20261205015304_open_platform_live_access_v1.sql",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Applied migration opening public.live_host_context() to signed-in M-Account members with fail-closed anon/missing-M-UID checks while preserving owner and explicit grant overrides; adds no building capability."
     },
     {
       "path": "supabase/pending/20261013180000_qt6kv_creator_isrc_ledger.sql",

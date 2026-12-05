@@ -23,8 +23,9 @@ Install and open
 
 Sign-in
   The window opens the live site and does not add a separate account.
-  Social sign-in opens the website in your normal browser instead. That
-  browser session does not unlock the desktop window.
+  Google, Apple, X, and Facebook sign-in stay in this window, so the
+  site session sticks. Other websites still open in your normal browser
+  after you confirm. The window does not read the page or its cookies.
 
 Proof Mode
   Local jobs run on this computer only (a node adapter or Ollama on
