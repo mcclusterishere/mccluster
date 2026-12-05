@@ -1034,7 +1034,7 @@
   {
    "slug": "tinderfessions",
    "name": "Tinderfessions",
-   "artist": "Benji Chase",
+   "artist": "Hitman Benji",
    "tag": "The album · 2020",
    "art": "assets/img/tinderfessions-cover.jpg",
    "by": "",
@@ -1055,10 +1055,10 @@
    "tracks": [
     {
      "title": "Rolling With Me",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/rolling-with-me.m4a",
@@ -1067,10 +1067,10 @@
     },
     {
      "title": "Tinderella",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/tinderella.m4a",
@@ -1079,10 +1079,10 @@
     },
     {
      "title": "Alquifina (New Chick)",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/alquifina-new-chick.mp3",
@@ -1091,10 +1091,10 @@
     },
     {
      "title": "Bussin' Juggs",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/bussin-juggs.mp3",
@@ -1103,11 +1103,11 @@
     },
     {
      "title": "One Gon' Ride (feat. Jiddy)",
-     "sub": "Benji Chase ft. Jiddy",
-     "credit": "Benji Chase ft. Jiddy",
+     "sub": "Hitman Benji ft. Jiddy",
+     "credit": "Hitman Benji ft. Jiddy",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ],
       "featured": [
        "jiddy"
@@ -1119,10 +1119,10 @@
     },
     {
      "title": "Recipe",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/recipe.mp3",
@@ -1131,10 +1131,10 @@
     },
     {
      "title": "Spell",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/spell.mp3",
@@ -1143,10 +1143,10 @@
     },
     {
      "title": "Fire",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/fire.mp3",
@@ -1155,10 +1155,10 @@
     },
     {
      "title": "Promises",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/promises.mp3",
@@ -1167,10 +1167,10 @@
     },
     {
      "title": "Drunk Driving",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/drunk-driving.mp3",
@@ -1179,10 +1179,10 @@
     },
     {
      "title": "No Friend",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/no-friend.mp3",
@@ -1191,10 +1191,10 @@
     },
     {
      "title": "Numb",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/numb.mp3",
@@ -1206,17 +1206,17 @@
   {
    "slug": "in-hot-pursuit",
    "name": "In Hot Pursuit",
-   "artist": "Benji Chase",
+   "artist": "Hitman Benji",
    "tag": "The album",
    "art": "assets/img/in-hot-pursuit-cover.jpg",
    "by": "",
    "tracks": [
     {
      "title": "HitShake",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/hitshake.m4a",
@@ -1225,10 +1225,10 @@
     },
     {
      "title": "Hitlist",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/hitlist.mp3",
@@ -1237,10 +1237,10 @@
     },
     {
      "title": "Hit Mode",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/hit-mode.m4a",
@@ -1249,10 +1249,10 @@
     },
     {
      "title": "See Me Up",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/see-me-up.mp3",
@@ -1261,10 +1261,10 @@
     },
     {
      "title": "Other Side",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/other-side.mp3",
@@ -1273,10 +1273,10 @@
     },
     {
      "title": "New Phone",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/new-phone.mp3",
@@ -1285,10 +1285,10 @@
     },
     {
      "title": "Block So Hot",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/block-so-hot.mp3",
@@ -1297,10 +1297,10 @@
     },
     {
      "title": "Up For Days",
-     "credit": "Benji Chase",
+     "credit": "Hitman Benji",
      "credits": {
       "primary": [
-       "benji-chase"
+       "hitman-benji"
       ]
      },
      "src": "assets/audio/up-for-days.mp3",
@@ -1465,11 +1465,6 @@
    "slug": "kkk",
    "name": "KKK",
    "kind": "act"
-  },
-  {
-   "slug": "benji-chase",
-   "name": "Benji Chase",
-   "kind": "person"
   },
   {
    "slug": "jiddy",
