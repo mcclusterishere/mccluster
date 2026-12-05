@@ -1,4 +1,4 @@
-/* McCLUSTER COMPUTEOS · COMPUTE ECONOMICS v1.2 — one engine, two callers.
+/* McCLUSTER COMPUTEOS · COMPUTE ECONOMICS v1.3 — one engine, two callers.
 
    The Worker (`workers/mccluster/src/compute-api.js`) quotes with it; Control's Compute app draws the same numbers
    with it. There is no second copy of this math anywhere. Pure functions, no I/O, no clock, no randomness: every
@@ -22,12 +22,14 @@
       contributors settle through the same entries, differing only in who is paid, what is held back and what
       data they may see.
    5. Cheating has negative expected value, against everything a provider has in flight, not one job.
+   6. Owning the hardware is the credit (owner, 2026-12-05): work a customer runs on a device enrolled to their own
+      org costs nothing and is never metered for billing. Credits pay for other people's hardware, never your own.
 
    UNITS. Money is integer micro-dollars (µ$) in every ledger line. MCC are the credits the platform already sells:
    1,000 MCC = $1, 1 MCC = 1,000 µ$ (compute_credits_for_microusd, supabase/migrations/20260913032256). Prepaid
    service credits: not a token, not tradable, not an investment. */
 
-export const VERSION = 'computeos-economics/v1.2';
+export const VERSION = 'computeos-economics/v1.3';
 
 /* ECONOMIC VERSIONING (owner, 2026-12-05: mandatory). Every quote and every receipt carries all five, so a later
    change to any rule never rewrites what a contributor earned or a customer was charged. Bump the one that
@@ -35,10 +37,10 @@ export const VERSION = 'computeos-economics/v1.2';
    speed is measured, audit policy for reputation, holdback, audit rate, operators or VERIFICATION. */
 export const VERSIONS = Object.freeze({
   engine: VERSION,
-  pricing: 'pricing/2026-12-05-provisional-gateway-bps',
+  pricing: 'pricing/2026-12-05-provisional-gateway-bps+owned-hardware-free',
   referenceDevice: 'MRD-1',
   benchmark: 'benchmark/v1-per-class',
-  auditPolicy: 'audit/v1.2'
+  auditPolicy: 'audit/v1.3'
 });
 
 /* ---------- 1. THE REFERENCE DEVICE ----------
@@ -229,23 +231,53 @@ export function plausibility({ ncu, wallSeconds, hardwareKey, bound, benchmarkSp
 
 /* ---------- 5. OPERATORS AND DATA ----------
    One economy. The same entries settle a job on any machine; the operator decides only who is paid, whether pay
-   is held back, whether probation applies and what data the machine may see. */
+   is held back, whether probation applies and what data the machine may see. `self` is the customer's own
+   hardware (5b): nothing is metered, so it has no pay, holdback, probation or audit at all. */
 export const OPERATORS = Object.freeze({
-  hosted:      { label: 'McCluster-hosted (OVH Core)', payable: false, holdback: false, probation: false, referee: true },
-  owner:       { label: 'The owner\'s own machines',   payable: false, holdback: false, probation: false, referee: false },
-  contributor: { label: 'Independent contributor',     payable: true,  holdback: true,  probation: true,  referee: false }
+  hosted:      { label: 'McCluster-hosted (OVH Core)', payable: false, holdback: false, probation: false, referee: true,  metered: true },
+  owner:       { label: 'The owner\'s own machines',   payable: false, holdback: false, probation: false, referee: false, metered: true },
+  contributor: { label: 'Independent contributor',     payable: true,  holdback: true,  probation: true,  referee: false, metered: true },
+  self:        { label: 'Your own hardware',           payable: false, holdback: false, probation: false, referee: false, metered: false }
 });
 /* a customer's data policy decides which operators may run the job; confidential is the default, so a private
-   prompt never reaches a third party's machine unless the customer chose public */
+   prompt never reaches a third party's machine unless the customer chose public. Your own hardware may always
+   run your own job: it is not a third party. */
 export const DATA_POLICIES = Object.freeze({
-  confidential: { label: 'Confidential (default)', operators: ['hosted', 'owner'] },
-  public:       { label: 'Public data',            operators: ['hosted', 'owner', 'contributor'] }
+  confidential: { label: 'Confidential (default)', operators: ['self', 'hosted', 'owner'] },
+  public:       { label: 'Public data',            operators: ['self', 'hosted', 'owner', 'contributor'] }
 });
 export function routeAllowed({ dataPolicy = 'confidential', operator }) {
   const p = Object.prototype.hasOwnProperty.call(DATA_POLICIES, dataPolicy) ? DATA_POLICIES[dataPolicy] : DATA_POLICIES.confidential;
   return p.operators.includes(operator);
 }
 function op(operator) { return Object.prototype.hasOwnProperty.call(OPERATORS, operator) ? OPERATORS[operator] : OPERATORS.contributor; }
+
+/* ---------- 5b. OWNED HARDWARE IS THE CREDIT (owner, 2026-12-05) ----------
+   "When you buy your own hardware and install this OS onto it, it's literally gonna be unlimited credits. The fact
+   that you own this is the credit."
+   A job whose customer owns the device that runs it costs nothing and is never metered for billing: no credits
+   reserved or charged, no minimum charge, no margin, reserve or verification, no payout and no audit (nothing is
+   sold and nobody is paid). Its NCU is still counted, so the owner can see what their own machine did.
+   Ownership is proven by enrollment, never claimed by the caller: the device joined through a one-time credential
+   issued to the customer's org (compute_enroll_once), which stamped the node's org_id and
+   labels.enrolled_trust = 'owned'. A quarantined or revoked device owns nothing. Anything the device asks of
+   someone else's hardware (McCluster-hosted models, another person's GPU) is that operator's job, priced as usual:
+   credits pay for other people's hardware, never your own. */
+const NOT_OWNED_STATES = new Set(['quarantined', 'revoked']);
+export function ownsDevice({ customerOrgId, node } = {}) {
+  if (!customerOrgId || !node || node.org_id == null) return false;
+  const labels = node.labels && typeof node.labels === 'object' ? node.labels : {};
+  return String(node.org_id) === String(customerOrgId)
+    && labels.enrolled_trust === 'owned'
+    && !NOT_OWNED_STATES.has(String(node.state || '').toLowerCase());
+}
+/* which operator a job is, given who asked and the node that would run it: the customer's own enrolled device is
+   `self`; anything else is the scheduler's classification (`otherwise`), which can never itself be `self` and falls
+   back to the strictest, an independent contributor */
+export function operatorFor({ customerOrgId, node, otherwise = 'contributor' } = {}) {
+  if (ownsDevice({ customerOrgId, node })) return 'self';
+  return otherwise !== 'self' && Object.prototype.hasOwnProperty.call(OPERATORS, otherwise) ? otherwise : 'contributor';
+}
 
 /* ---------- 6. POLICY (provisional; one place to argue with) ---------- */
 export const POLICY = Object.freeze({
@@ -298,8 +330,9 @@ export function surgeMultiplier(utilization, policy = POLICY) {
   return 1 + strength * Math.max(0, U - target) / (1 - target);
 }
 
-export function quote({ kind, quantities, gbMoved = 0, gbHours = 0, utilization = 0, dataPolicy = 'confidential' } = {}, policy = POLICY) {
+export function quote({ kind, quantities, gbMoved = 0, gbHours = 0, utilization = 0, dataPolicy = 'confidential', operator } = {}, policy = POLICY) {
   const work = workNcu(kind, quantities);
+  if (operator === 'self') return ownedQuote({ kind, work, dataPolicy });
   const mu = surgeMultiplier(utilization, policy);
   const lines = {
     provider: Math.round(work.ncu * policy.providerMicroUsdPerNcu * mu),
@@ -321,6 +354,18 @@ export function quote({ kind, quantities, gbMoved = 0, gbHours = 0, utilization 
     minimumApplied: retail <= policy.microUsdPerMcc * policy.minimumChargeCredits && charged > retail,
     lines,
     split: Object.fromEntries(Object.entries(lines).map(([k, v]) => [k, round(v / charged, 4)]))
+  };
+}
+
+/* the quote for a job on the customer's own hardware (5b): the work is counted, nothing is priced */
+function ownedQuote({ kind, work, dataPolicy }) {
+  const lines = { provider: 0, verification: 0, network: 0, storage: 0, reserve: 0, margin: 0 };
+  return {
+    version: VERSION, versions: VERSIONS, live: false, kind, work, surge: 1, dataPolicy, operator: 'self',
+    owned: true, metered: false, unlimited: true, verificationRate: 0, marginBps: 0,
+    costMicroUsd: 0, retailMicroUsd: 0, credits: 0, microUsd: 0, mcc: 0, usd: 0, minimumApplied: false,
+    lines, split: Object.fromEntries(Object.keys(lines).map(k => [k, 0])),
+    reason: 'your own hardware: owning it is the credit, so nothing is reserved, charged or metered for billing'
   };
 }
 
@@ -395,6 +440,7 @@ export function holdbackFraction(r, policy = POLICY) {
 
 export function auditRate({ reputation: r = 0.5, operator = 'contributor', verifiedJobs = 0, verifiedNcu = 0, jobsSinceFailure = Infinity, benchmarked = false, jobPayoutMicroUsd = 0, inFlightMicroUsd = 0, heldBackMicroUsd = 0 } = {}, policy = POLICY) {
   const a = policy.audit, o = op(operator);
+  if (operator === 'self') return { rate: 0, reason: 'your own hardware: nothing is sold and nobody is paid, so there is nothing to audit' };
   if (benchmarked !== true) return { rate: 1, reason: 'unbenchmarked: this device has no verified speed for this kind of work' };
   if (o.probation && (verifiedJobs < a.probationJobs || pos(verifiedNcu) < a.probationNcu))
     return { rate: 1, reason: 'probation: every job is checked until ' + a.probationJobs + ' jobs and ' + a.probationNcu + ' NCU have passed' };
@@ -469,6 +515,11 @@ function balanced(jobId, entries, extra) {
 
 export function settle({ jobId, quoteResult, holdback = 0.5, operator = 'contributor' }) {
   const q = quoteResult, o = op(operator);
+  /* a priced job can never be settled as owned hardware, and an owned job never pays anyone */
+  if ((operator === 'self') !== (q && q.owned === true)) {
+    throw new Error('operator and quote disagree for ' + jobId + ': only an owned-hardware quote settles as self, and only as self');
+  }
+  if (operator === 'self') return balanced(jobId, [], { outcome: 'owned', operator, usageNcu: q.work.ncu, credits: 0, live: false });
   const held = o.holdback ? Math.round(q.lines.provider * clamp(holdback, 0, 1)) : 0;
   const providerEntries = o.payable
     ? [{ account: 'provider:available', amount: q.lines.provider - held }, { account: 'provider:held', amount: held }]
@@ -496,6 +547,7 @@ export function clawback({ jobId, settlement, forfeitHeldMicroUsd = 0 }) {
 }
 
 export function payAuditor({ auditId, amountMicroUsd, operator = 'contributor' }) {
+  if (operator === 'self') throw new Error('your own hardware is never an auditor: an audit checks someone else\'s work');
   const a = Math.max(0, Math.round(Number(amountMicroUsd) || 0)), o = op(operator);
   return balanced(auditId, [
     { account: 'verification:pool', amount: -a },

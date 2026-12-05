@@ -1,4 +1,4 @@
-# ComputeOS economics v1.2
+# ComputeOS economics v1.3
 
 **Status:** this is the proposed canonical economics for McCluster's 2027–2030 compute economy. The engine and tests are in the repo.
 
@@ -22,6 +22,7 @@
 | External contributor enrollment | Pending |
 | Real-money payouts | Disabled |
 | Production economic parameters | Pending calibration |
+| Owned hardware is the credit (§6b) | Owner direction, 2026-12-05. Engine and quote API done; enforcing it on real leases waits for compute enrollment (`supabase/pending/compute_owner_enrollment_v1.sql`) |
 
 **What this does and doesn't prove.** The engine and calculator demonstrate the economic model. They do not yet show that every workload can be independently verified, or that every contributor can reliably earn the projected amounts. Proving that is the next engineering milestone.
 
@@ -32,7 +33,7 @@ ComputeOS should be **an exchange for verified computational work, not a marketp
 - A customer buys a computational outcome, without needing to know which machine produced it.
 
 **Engine:** `js/compute/economics.mjs` is the one copy of the math. The Worker quotes with it, and Control's Compute app draws with it.
-**Tests:** `scripts/test/compute-economics.test.mjs` (35 property tests) and `workers/mccluster/test/compute-economics-routes.test.mjs`.
+**Tests:** `scripts/test/compute-economics.test.mjs` (40 property tests) and `workers/mccluster/test/compute-economics-routes.test.mjs`.
 
 ## Revision history
 
@@ -59,6 +60,19 @@ ComputeOS should be **an exchange for verified computational work, not a marketp
 | 10 | Earnings fixes: utilization-independent break-even, idle power, the measured vs estimated source, and a viability threshold. | §4 |
 | 11 | Hardware ceilings use one stated basis, and Core's GPU names map to the table. | §2 |
 | 12 | Corrected two overclaims: what the result hash proves, and which payout path exists. | §8, §9 |
+
+**v1.3 (owner direction, 2026-12-05): owning the hardware is the credit.**
+
+> "When you buy your own hardware and install this OS onto it, it's literally gonna be unlimited credits. … The fact
+> that you own this is the credit."
+
+| # | Change | Section |
+| --- | --- | --- |
+| 1 | A fourth operator, `self`: work a customer runs on a device enrolled to their own org costs nothing and is never metered for billing. | §6b |
+| 2 | Ownership comes from enrollment (`org_id` and `labels.enrolled_trust = 'owned'`, stamped by `compute_enroll_once`), never from the caller. A quarantined or revoked device owns nothing. | §6b |
+| 3 | An owned job settles with no money moving. A priced job can never settle as owned, and an owned job never pays anyone. | §7 |
+| 4 | Own hardware is never audited and is never an auditor. Confidential data may always run on it. | §5, §6 |
+| 5 | The quote API answers `operator: "self"` with a zero quote and says that ownership is checked when the job is leased. | §6b |
 
 ## 1. The unit: NCU
 
@@ -267,8 +281,30 @@ The same ledger entries settle a job on any machine. The operator decides only w
 | McCluster-hosted (OVH Core) | No: internal cost | No | No (sampled at 3%) | Dispute referee |
 | The owner's own machines | No: internal cost | No | No (sampled at 3%) | |
 | Independent contributor | Yes, once payouts are approved | Yes | Yes | |
+| Your own hardware (`self`, §6b) | Nothing to pay: nothing is charged | No | No | Never audited, never an auditor |
 
-**Data policy decides where a job may run.** `confidential` is the default and runs only on McCluster-hosted and owner machines. A customer must choose `public` before a job can reach an independent contributor's GPU. Private prompts never go to third-party machines unless the customer chooses that.
+**Data policy decides where a job may run.** `confidential` is the default and runs only on the customer's own hardware, McCluster-hosted machines and owner machines. A customer must choose `public` before a job can reach an independent contributor's GPU. Private prompts never go to third-party machines unless the customer chooses that.
+
+## 6b. Owning the hardware is the credit
+
+Credits pay for other people's hardware, never your own. When the customer owns the device that runs their job, the job is `self`:
+
+- **Price:** 0 credits. No minimum charge, margin, reserve, verification, network or storage line.
+- **Metering:** none for billing. The work is still counted in NCU so the owner can see what their machine did.
+- **Settlement:** no entries. The outcome is `owned`, with the usage recorded.
+- **Audit:** none. Nothing is sold and nobody is paid.
+
+**Ownership is proven, never claimed.** A device is the customer's own only when all of these hold (`ownsDevice()` in the engine):
+
+1. Its `org_id` is the customer's org.
+2. `labels.enrolled_trust` is `owned`. That label is stamped when the device enrolls with a one-time credential issued to that org (`compute_enroll_once`).
+3. Its state is not `quarantined` or `revoked`.
+
+The scheduler's own classification can never declare `self` (`operatorFor()`). A public quote with `operator: "self"` shows the price as zero but verifies nothing. Ownership is checked when a job is leased.
+
+**What stays priced:** anything the device asks of someone else's hardware. That includes McCluster-hosted models, another person's GPU, and hosted storage or egress. These are that operator's jobs, priced as in §3.
+
+**Not yet wired to real leases.** The engine and the quote API implement the rule. Applying it to real leases waits for compute enrollment (`supabase/pending/compute_owner_enrollment_v1.sql`) and the scheduler change that calls `operatorFor()`. Both need owner approval before they reach production.
 
 ## 7. Settlement: three outcomes, always balanced
 
@@ -346,6 +382,7 @@ Every function refuses to return an unbalanced entry set. `realized()` reports e
 - **Viability threshold:** net ≥ 20% of gross.
 - **Holdback:** 7 days.
 - **Payout path and identity:** a compute payout path on Stripe Connect. Payouts stay off until the contributor model and its legal review exist.
+- **Owned devices and the network (v1.3):** should an owner's device earn credits for the network jobs it runs while idle, so that owning hardware also pays for the work it can't do itself? This would go through the contributor path, so it waits on external contributor enrollment.
 - **Calibration:**
   - Diffusion and speech constants, on the reference machine.
   - The likelihood threshold, per model family.

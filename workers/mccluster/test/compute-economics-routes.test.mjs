@@ -34,6 +34,22 @@ test('a quote is the engine\'s quote, to the micro-dollar', async () => {
   assert.equal((await (await post({ kind: 'llm', quantities, dataPolicy: '__proto__' })).json()).dataPolicy, 'confidential');
 });
 
+test('v1.3: a quote on your own hardware costs nothing, and says ownership is checked at lease time', async () => {
+  const quantities = { paramsB: 8, bits: 4, tokensIn: 500, tokensOut: 1000 };
+  const body = await (await post({ kind: 'llm', quantities, operator: 'self' })).json();
+  assert.equal(body.credits, 0);
+  assert.equal(body.microUsd, 0);
+  assert.equal(body.metered, false);
+  assert.equal(body.ownershipVerified, false);
+  assert.match(body.note, /enrolled to your own org/);
+  assert.equal(body.work.ncu, economics.workNcu('llm', quantities).ncu, 'the work is still counted');
+  const other = await (await post({ kind: 'llm', quantities, operator: 'owner' })).json();
+  assert.ok(other.credits >= 1, 'only "self" is free; any other operator name prices normally');
+  const catalog = await (await call('/v1/compute/economics')).json();
+  assert.match(catalog.ownedHardware, /Owning the hardware is the credit/);
+  assert.equal(catalog.operators.self.metered, false);
+});
+
 test('a quote refuses unknown kinds, inherited names and out-of-range quantities', async () => {
   for (const body of [{ kind: 'mining' }, { kind: '__proto__' }, { kind: 'constructor' }, { kind: 'llm', quantities: { paramsB: 1e9 } }, { kind: 'llm', quantities: { tokensOut: -1 } }]) {
     assert.equal((await post(body)).status, 400, JSON.stringify(body));

@@ -1,4 +1,4 @@
-/* ComputeOS economics v1.2: the properties the money depends on, not just sample numbers.
+/* ComputeOS economics v1.3: the properties the money depends on, not just sample numbers.
    js/compute/economics.mjs; spec docs/control-plane/COMPUTEOS-ECONOMICS.md. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -298,6 +298,72 @@ test('no silent subsidy: a job that costs more than it charged needs approval', 
   const r = q();
   assert.equal(E.realized({ quoteResult: r, actualCostMicroUsd: r.costMicroUsd }).requiresApproval, false);
   assert.equal(E.realized({ quoteResult: r, actualCostMicroUsd: r.microUsd + 1 }).requiresApproval, true);
+});
+
+/* ---------- v1.3: owning the hardware is the credit ---------- */
+
+const ORG = 'org-keith';
+const NODE = { id: 'n1', org_id: ORG, state: 'online', labels: { trust: 'owned', enrolled_trust: 'owned' } };
+
+test('v1.3: work on your own enrolled device costs nothing and is never metered, however big', () => {
+  for (const quantities of [LLM, { paramsB: 405, tokensIn: 1e6, tokensOut: 1e6 }]) {
+    const r = E.quote({ kind: 'llm', quantities, gbMoved: 50, gbHours: 1000, utilization: 1, operator: 'self' });
+    assert.equal(r.credits, 0, 'no minimum charge either');
+    assert.equal(r.microUsd, 0);
+    assert.equal(r.metered, false);
+    assert.equal(r.unlimited, true);
+    assert.ok(Object.values(r.lines).every(v => v === 0));
+    assert.ok(r.work.ncu > 0, 'the work is still counted for the owner');
+    assert.equal(r.work.ncu, E.workNcu('llm', quantities).ncu);
+  }
+});
+
+test('v1.3: ownership comes from enrollment, never from the caller', () => {
+  assert.equal(E.ownsDevice({ customerOrgId: ORG, node: NODE }), true);
+  assert.equal(E.operatorFor({ customerOrgId: ORG, node: NODE }), 'self');
+  assert.equal(E.ownsDevice({ customerOrgId: 'org-other', node: NODE }), false, 'someone else\'s device');
+  assert.equal(E.ownsDevice({ customerOrgId: ORG, node: { ...NODE, labels: { trust: 'owned' } } }), false, 'not enrolled as owned');
+  assert.equal(E.ownsDevice({ customerOrgId: ORG, node: { ...NODE, labels: null } }), false);
+  for (const state of ['revoked', 'quarantined', 'REVOKED']) assert.equal(E.ownsDevice({ customerOrgId: ORG, node: { ...NODE, state } }), false, state);
+  assert.equal(E.ownsDevice({ customerOrgId: '', node: NODE }), false);
+  assert.equal(E.ownsDevice({ customerOrgId: ORG }), false);
+  assert.equal(E.operatorFor({ customerOrgId: 'org-other', node: NODE }), 'contributor', 'strictest by default');
+  assert.equal(E.operatorFor({ customerOrgId: 'org-other', node: NODE, otherwise: 'hosted' }), 'hosted');
+  assert.equal(E.operatorFor({ customerOrgId: 'org-other', node: NODE, otherwise: 'self' }), 'contributor', 'the scheduler can never declare self');
+});
+
+test('v1.3: an owned job settles with no money moving, and a priced job can never settle as owned', () => {
+  const owned = E.quote({ kind: 'llm', quantities: LLM, operator: 'self' });
+  const s = E.settle({ jobId: 'own-1', quoteResult: owned, operator: 'self' });
+  assert.deepEqual(s.entries, []);
+  assert.equal(s.balanced, true);
+  assert.equal(s.outcome, 'owned');
+  assert.equal(s.usageNcu, owned.work.ncu);
+  assert.throws(() => E.settle({ jobId: 'x', quoteResult: q(), operator: 'self' }), /disagree/, 'a paid job cannot be zeroed');
+  assert.throws(() => E.settle({ jobId: 'x', quoteResult: owned, operator: 'contributor' }), /disagree/, 'an owned job pays nobody');
+  assert.throws(() => E.clawback({ jobId: 'own-1', settlement: s }), /settled/, 'nothing to claw back');
+  const rc = E.receipt({ quoteId: 'q', settlementId: 's', leaseId: 'local-1', quoteResult: owned, settlement: s, measuredNcu: owned.work.ncu });
+  assert.equal(rc.credits, 0);
+  assert.equal(rc.price_micro_usd, 0);
+  assert.equal(rc.outcome, 'owned');
+});
+
+test('v1.3: your own hardware is never audited, paid as an auditor, or kept from your own data', () => {
+  assert.equal(E.auditRate({ operator: 'self', benchmarked: false }).rate, 0);
+  assert.throws(() => E.payAuditor({ auditId: 'a', amountMicroUsd: 10, operator: 'self' }), /never an auditor/);
+  assert.equal(E.routeAllowed({ dataPolicy: 'confidential', operator: 'self' }), true);
+  assert.equal(E.routeAllowed({ operator: 'contributor' }), false, 'confidential still never reaches a stranger');
+  assert.equal(E.OPERATORS.self.payable, false);
+  assert.equal(E.OPERATORS.self.metered, false);
+  for (const k of ['hosted', 'owner', 'contributor']) assert.equal(E.OPERATORS[k].metered, true, k);
+});
+
+test('v1.3: every other operator still prices exactly as before', () => {
+  for (const operator of [undefined, 'hosted', 'owner', 'contributor']) {
+    const r = E.quote({ kind: 'llm', quantities: LLM, gbMoved: 0.2, operator });
+    assert.deepEqual(r.lines, q().lines, String(operator));
+    assert.ok(r.credits >= 1);
+  }
 });
 
 /* ---------- versioning ---------- */

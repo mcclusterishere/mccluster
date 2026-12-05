@@ -219,6 +219,7 @@ function economicsCatalog() {
     workloads: Object.fromEntries(Object.entries(WORKLOADS).map(([k, w]) => [k, { label: w.label, unit: w.unit, fields: w.fields }])),
     verification: VERIFICATION, operators: OPERATORS, dataPolicies: DATA_POLICIES,
     pricingRule: 'retail = ceil(cost / (1 - marginBps/10000)) as compute_retail_microusd; charged in whole credits, max(1, ceil(retail/1000))',
+    ownedHardware: 'Owning the hardware is the credit: work you run on a device enrolled to your own org costs nothing and is not metered. Credits pay for other people\'s hardware, never your own.',
     hardware: Object.fromEntries(Object.entries(HARDWARE).map(([k, h]) => [k, { ...h, estimatedNcuPerSecond: economics.estimatedSpeed(k) }]))
   };
 }
@@ -250,8 +251,14 @@ export async function handleComputeEconomics(request, env, path) {
     }
     const num = (v, max) => { const n = Number(v); return Number.isFinite(n) && n >= 0 ? Math.min(n, max) : 0; };
     const dataPolicy = Object.prototype.hasOwnProperty.call(economics.DATA_POLICIES, body.dataPolicy) ? body.dataPolicy : 'confidential';
-    const result = economics.quote({ kind, quantities, gbMoved: num(body.gbMoved, 1e5), gbHours: num(body.gbHours, 1e7), utilization: num(body.utilization, 1), dataPolicy });
-    return reply(request, env, { ...result, note: 'A quote, not a charge: nothing is charged with ComputeOS pricing yet. Settled jobs would be priced from their verified output.' });
+    /* `operator: 'self'` asks what the job costs on the caller's own hardware. The answer is nothing; whether a
+       device really is the caller's is decided from its enrollment when a job is leased, never from this request. */
+    const operator = body.operator === 'self' ? 'self' : undefined;
+    const result = economics.quote({ kind, quantities, gbMoved: num(body.gbMoved, 1e5), gbHours: num(body.gbHours, 1e7), utilization: num(body.utilization, 1), dataPolicy, operator });
+    const note = operator === 'self'
+      ? 'A quote, not a charge: on your own hardware this job costs nothing. It applies only to a device enrolled to your own org, which is checked when the job is leased, not from this request.'
+      : 'A quote, not a charge: nothing is charged with ComputeOS pricing yet. Settled jobs would be priced from their verified output.';
+    return reply(request, env, { ...result, ownershipVerified: operator === 'self' ? false : undefined, note });
   }
   return null;
 }
