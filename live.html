@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme-lock="dark">
+<head><script src="js/shell-boot.js?v=__STAMP__"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Live · McCluster</title>
+  <link rel="canonical" href="https://matthew.mccluster.org/live.html">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="RTMPS, WHIP, and multi-destination Restream live studio on the McCluster platform.">
+  <meta name="theme-color" content="#070709">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" href="assets/img/m-mark.png">
+  <link rel="stylesheet" href="css/style.css?v=__STAMP__">
+  <link rel="stylesheet" href="css/live-studio.css?v=__STAMP__">
+  <script src="js/theme.js?v=__STAMP__"></script>
+</head>
+<body class="ls-page has-appbar">
+  <header class="ls-head">
+    <a class="ls-head__mark" href="mnet.html" aria-label="Open Equity Uprise"><img src="assets/img/equity-uprise-mark-white.png" alt="" width="32" height="32"></a>
+    <div class="ls-head__titles">
+      <h1>Live</h1>
+      <p>RTMPS · WHIP · Multi-destination Restream</p>
+    </div>
+    <a class="ls-head__ctrl" href="control.html#create:live">Control Tab</a>
+  </header>
+  <main class="ls-main">
+    <div id="liveStudioRoot"></div>
+  </main>
+  <script src="js/mcc-auth.js?v=__STAMP__"></script>
+  <script src="js/tabbar.js?v=__STAMP__"></script>
+  <script src="js/control-room/live-studio.js?v=__STAMP__"></script>
+  <script>
+    (function () {
+      var el = document.getElementById("liveStudioRoot");
+      if (el && window.CR && window.CR.liveStudio) window.CR.liveStudio.mountPage(el);
+    })();
+  </script>
+</body>
+</html>

@@ -92,7 +92,12 @@ $refs = $refNames | ForEach-Object {
 $exe = Join-Path $OutDir 'McCluster.exe'
 # The in-box compiler predates /deterministic; the SDK project keeps <Deterministic>true</Deterministic>.
 $cscArgs = @('/nologo','/noconfig','/nostdlib+','/warnaserror+','/optimize+','/target:winexe','/platform:x64','/langversion:5',
-  "/win32manifest:$(Join-Path $src 'app.manifest')", "/out:$exe") + $refs + @("/r:$wvCore","/r:$wvForms") + $sources
+  "/win32manifest:$(Join-Path $src 'app.manifest')",
+  "/win32icon:$(Join-Path $src 'equity-uprise.ico')",
+  "/resource:$(Join-Path $src 'equity-uprise-mark.png'),McClusterDesktop.equity-uprise-mark.png",
+  "/resource:$(Join-Path $src 'equity-uprise-mark-white.png'),McClusterDesktop.equity-uprise-mark-white.png",
+  "/resource:$(Join-Path $src 'equity-uprise.ico'),McClusterDesktop.equity-uprise.ico",
+  "/out:$exe") + $refs + @("/r:$wvCore","/r:$wvForms") + $sources
 Write-Host "csc $(Split-Path $csc -Leaf) $((Get-Item $csc).VersionInfo.FileVersion) -> $exe"
 & $csc @cscArgs
 if ($LASTEXITCODE -ne 0) { throw "csc failed with exit $LASTEXITCODE" }

@@ -9,6 +9,7 @@ namespace McClusterDesktop
     internal static class NavigationPolicy
     {
         internal const string Home = "https://mccluster.org/";
+        internal const string World = "https://mccluster.org/mnet.html";
         internal const string OwnerChat = "https://mccluster.org/control.html#home:ask";
 
         private static readonly HashSet<string> FirstParty = new HashSet<string>(StringComparer.OrdinalIgnoreCase)

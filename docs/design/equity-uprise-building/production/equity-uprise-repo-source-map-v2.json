@@ -585,7 +585,7 @@
       "classification": "building_projection_support",
       "capability_ids": [],
       "support_only": true,
-      "rationale": "McCluster City geography/placement authority places the existing HQ on its island with a documented 180\u00b0 placement of the 72 ft plate and the existing doorway anchor; city parcels and streets only, no building geometry, floor program, access policy or capability."
+      "rationale": "McCluster City geography/placement authority places the existing HQ on its island with a documented 180° placement of the 72 ft plate and the existing doorway anchor; city parcels and streets only, no building geometry, floor program, access policy or capability."
     },
     {
       "path": "core/ontology/graph-v2.json",
@@ -634,7 +634,7 @@
       "classification": "shared_frontend_support",
       "capability_ids": [],
       "support_only": true,
-      "rationale": "Music's Creator Studio page; adds the Studio projects list and the DAW over a project (?project=\u2026), the same project Floor 4 opens; no building geometry or program."
+      "rationale": "Music's Creator Studio page; adds the Studio projects list and the DAW over a project (?project=…), the same project Floor 4 opens; no building geometry or program."
     },
     {
       "path": "css/daylight.css",
@@ -986,6 +986,27 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Shared site/page/navigation content references Equity Uprise but does not define a distinct program capability."
+    },
+    {
+      "path": "desktop/windows/src/equity-uprise-mark-white.png",
+      "classification": "platform_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Owner-supplied dark-ground Equity Uprise emblem embedded proportionally into EquityNet desktop UI; no building geometry or capability ownership changes."
+    },
+    {
+      "path": "desktop/windows/src/equity-uprise-mark.png",
+      "classification": "platform_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Owner-supplied light-ground Equity Uprise emblem embedded proportionally into EquityNet desktop toolbar; no building geometry or capability ownership changes."
+    },
+    {
+      "path": "desktop/windows/src/equity-uprise.ico",
+      "classification": "platform_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Proportionally scaled Windows window icon built directly from owner-supplied equity-uprise-mark.png; no building geometry or capability ownership changes."
     },
     {
       "path": "docket-516.html",
@@ -2420,7 +2441,7 @@
       "classification": "shared_frontend_support",
       "capability_ids": [],
       "support_only": true,
-      "rationale": "Control \u00b7 Sell \u00b7 Music \u00b7 Artists, the label's 'Acting as' switcher. The label model (owner, 2026-11-02: one account, several music artists). It names Equity Uprise only as the house owner's second managed music act (its MusicGroup, catalogue.html#artist-equity-uprise), beside PRIM3. No building, spatial or program capability is added."
+      "rationale": "Control · Sell · Music · Artists, the label's 'Acting as' switcher. The label model (owner, 2026-11-02: one account, several music artists). It names Equity Uprise only as the house owner's second managed music act (its MusicGroup, catalogue.html#artist-equity-uprise), beside PRIM3. No building, spatial or program capability is added."
     },
     {
       "path": "js/control-room/nav.js",
@@ -2808,7 +2829,14 @@
         "music-catalogue"
       ],
       "support_only": false,
-      "rationale": "Resolves the catalogue\u2019s release credits, producer roles and group membership."
+      "rationale": "Resolves the catalogue’s release credits, producer roles and group membership."
+    },
+    {
+      "path": "js/music-journeys.mjs",
+      "classification": "platform_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Retained shared music navigation includes the existing server training page; no building geometry, program or capability ownership changes."
     },
     {
       "path": "js/now-playing.js",
@@ -3034,6 +3062,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Names Equity Uprise as the public brand of McCluster Corp's movement platform (owner, 2026-10-28: the public brand is Equity Uprise, not Human Uprise; formerly Human Uprise) in public-facing copy, metadata or labels; shared site page; adds no distinct program capability."
+    },
+    {
+      "path": "live.html",
+      "classification": "platform_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Standalone RTMPS/WHIP Restream broadcaster page referencing the existing /v1/mnet/live endpoints and Equity Uprise header emblem; no building geometry or capability ownership changes."
     },
     {
       "path": "llms.txt",
@@ -3294,7 +3329,7 @@
       "classification": "shared_site_support",
       "capability_ids": [],
       "support_only": true,
-      "rationale": "Role-tailored cut of the r\u00e9sum\u00e9 (matthew-mccluster.html); references Equity Uprise as the founder's fellowship but does not define a program capability."
+      "rationale": "Role-tailored cut of the résumé (matthew-mccluster.html); references Equity Uprise as the founder's fellowship but does not define a program capability."
     },
     {
       "path": "screens/building.html",
@@ -3424,7 +3459,7 @@
       "classification": "test_support",
       "capability_ids": [],
       "support_only": true,
-      "rationale": "Captures actual canonical B1\u2013L7 WebGL views and checks authored device identity, isolation and unavailable state using local test assets."
+      "rationale": "Captures actual canonical B1–L7 WebGL views and checks authored device identity, isolation and unavailable state using local test assets."
     },
     {
       "path": "scripts/e2e/eu-screens.e2e.mjs",
@@ -3509,6 +3544,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Verifies music accounts and listener navigation between groups, members and producers."
+    },
+    {
+      "path": "scripts/e2e/music-journeys.e2e.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Fixture browser coverage of retained music and denied access to the existing server training room; no building geometry or capability ownership changes."
     },
     {
       "path": "scripts/e2e/prim3-artist.e2e.mjs",
@@ -4043,6 +4085,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Tests Matthew McCluster's direct music checkout (bound fulfilment, download limits, buy buttons); mentions Equity Uprise only to assert the purchase page is not company-branded. Not a building capability."
+    },
+    {
+      "path": "scripts/test/music-journeys.test.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Retained shared music navigation includes the existing server training page; no building geometry, program or capability ownership changes."
     },
     {
       "path": "scripts/test/music-label.test.mjs",

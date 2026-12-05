@@ -12,6 +12,7 @@
     <Description>EquityNet: the McCluster compute network client for Windows</Description>
     <Product>EquityNet</Product>
     <Company>McCluster Corp</Company>
+    <ApplicationIcon>equity-uprise.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Deterministic>true</Deterministic>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
@@ -32,5 +33,10 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="All" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4022.49" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="equity-uprise-mark.png" LogicalName="McClusterDesktop.equity-uprise-mark.png" />
+    <EmbeddedResource Include="equity-uprise-mark-white.png" LogicalName="McClusterDesktop.equity-uprise-mark-white.png" />
+    <EmbeddedResource Include="equity-uprise.ico" LogicalName="McClusterDesktop.equity-uprise.ico" />
   </ItemGroup>
 </Project>

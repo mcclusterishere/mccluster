@@ -69,6 +69,24 @@ body.cr[data-site-navigation]:not([data-cr-surface="analytics"]) .cr-topbar {
   padding-right: 112px;
 }
 
+body.cr:not([data-cr-surface="analytics"]) .cr-topbar__eup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  text-decoration: none;
+}
+
+body.cr:not([data-cr-surface="analytics"]) .cr-topbar__eup img,
+.cr-gate__eup {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+}
+
 body.cr:not([data-cr-surface="analytics"]) .cr-topbar__brand {
   display: inline-flex;
   align-items: center;

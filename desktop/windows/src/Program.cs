@@ -247,6 +247,7 @@ namespace McClusterDesktop
     {
         private readonly WebView2 view = new WebView2();
         private readonly ToolStrip bar = new ToolStrip();
+        private readonly ToolStripButton equityUprise = new ToolStripButton();
         private readonly ToolStripButton back = new ToolStripButton("Back");
         private readonly ToolStripButton forward = new ToolStripButton("Forward");
         private readonly ToolStripButton reload = new ToolStripButton("Reload");
@@ -258,9 +259,35 @@ namespace McClusterDesktop
         private readonly StatusPanel panel;
         private bool noticePending;
 
+        private static Image LoadEmbeddedImage(string resourceName)
+        {
+            try
+            {
+                using (Stream s = typeof(DesktopWindow).Assembly.GetManifestResourceStream(resourceName))
+                {
+                    if (s == null) return null;
+                    using (Image img = Image.FromStream(s))
+                        return new Bitmap(img);
+                }
+            }
+            catch (Exception) { return null; }
+        }
+
+        private static Icon LoadEmbeddedIcon(string resourceName)
+        {
+            try
+            {
+                using (Stream s = typeof(DesktopWindow).Assembly.GetManifestResourceStream(resourceName))
+                    return s == null ? null : new Icon(s);
+            }
+            catch (Exception) { return null; }
+        }
+
         internal DesktopWindow()
         {
             Text = "EquityNet";
+            Icon embeddedIcon = LoadEmbeddedIcon("McClusterDesktop.equity-uprise.ico");
+            if (embeddedIcon != null) Icon = embeddedIcon;
             Width = 1350;
             Height = 870;
             MinimumSize = new Size(520, 570);
@@ -269,9 +296,15 @@ namespace McClusterDesktop
             view.DefaultBackgroundColor = Color.FromArgb(11, 9, 8);
             bar.Dock = DockStyle.Top;
             bar.GripStyle = ToolStripGripStyle.Hidden;
+            equityUprise.AccessibleName = "Open Equity Uprise";
+            equityUprise.ToolTipText = "Open Equity Uprise";
+            equityUprise.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            equityUprise.ImageScaling = ToolStripItemImageScaling.SizeToFit;
+            equityUprise.Image = LoadEmbeddedImage("McClusterDesktop.equity-uprise-mark.png");
+            equityUprise.Click += delegate { Navigate(NavigationPolicy.World); };
             compute.CheckOnClick = true;
             compute.Checked = true;
-            bar.Items.AddRange(new ToolStripItem[] { back, forward, reload, home, new ToolStripSeparator(), browser, compute, new ToolStripSeparator(), origin });
+            bar.Items.AddRange(new ToolStripItem[] { equityUprise, new ToolStripSeparator(), back, forward, reload, home, new ToolStripSeparator(), browser, compute, new ToolStripSeparator(), origin });
             panel = new StatusPanel(store, Navigate);
             Controls.Add(view);
             Controls.Add(panel);

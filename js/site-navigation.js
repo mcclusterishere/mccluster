@@ -273,7 +273,9 @@
       {label:'PRIM3 City Tactics', group:'Products', href:page('prim3-city-tactics.html'), context:'Turn-based hex tactical simulator', osKey:'games'},
       {label:'PRIM3 Level Builder', group:'Products', href:page('prim3-level-builder/index.html'), context:'3D tactical level authoring tool', osKey:'games'},
       {label:'Server Lab 3D', group:'Products', href:page('equity-uprise-server-lab-3d.html'), context:'3D facility & server rack walkthrough', osKey:'games'},
-      {label:'Shiloh · Live Portal', group:'Products', href:page('demos/shiloh/index.html'), context:'Client live streaming & broadcast hub', osKey:'site-builder'},
+      {label:'Live', group:'Create', href:controlHref('#create:live'), hash:'#create:live', context:'RTMPS · WHIP · Multi-destination Restream', osKey:'media-studio'},
+      {label:'Live · Standalone Studio', group:'Create', href:page('live.html'), context:'Browser WebRTC & OBS RTMPS broadcaster', osKey:'media-studio'},
+      {label:'Client Site · Shiloh', group:'Create', href:page('demos/shiloh/index.html'), context:'Hosted client church portal', osKey:'site-builder'},
       {label:'World News Desk', group:'Products', href:page('world-news.html'), context:'Global news verification desk', osKey:'world'},
       {label:'Weather & Climate Desk', group:'Products', href:page('weather-desk.html'), context:'Regional climate intelligence desk', osKey:'world'},
       {label:'Docket 516 / League', group:'Products', href:page('docket-516.html'), context:'EJ League filings & action audio', osKey:'eup'},
@@ -281,6 +283,7 @@
       {label:'Whip · Rider App', group:'Products', href:page('whip/rider/index.html'), context:'Rider booking app', osKey:'here'},
       {label:'Whip · Driver App', group:'Products', href:page('whip/driver/index.html'), context:'Driver intake & dispatch', osKey:'here'},
       {label:'World', group:'Products', href:resolvedWorldHref(), context:'Equity Uprise', osKey:'world'},
+      {label:'EquiQuant', group:'Products', href:page('research.html'), context:'Equity Uprise · Quantitative civic & market research', osKey:'world'},
       {label:'Policy', group:'Products', href:resolvedWorldHref() + (resolvedWorldHref().includes('?') ? '&' : '?') + 'policy=1', context:'Owner preview · Go Live · Globe · Feed', osKey:'missions'},
       {label:'Your desk', group:'Inbox', href:new URL('mnet.html?view=feed&desk', root).href, context:'Personal work', osKey:'inbox'},
       /* ONE HALO (owner, 2026-10-22: "it takes you to multiple different places. Not everything is consolidated"): every
@@ -296,6 +299,7 @@
          expression range and the Floor 6 phone call, tracked in the browser and saved to the owner's own disk; the page
          repeats the owner check itself before it shows anything */
       {label:'Face Capture Studio', group:'Create', href:page('face-studio.html'), context:'Owner only · Neutral · Range · Floor 6 call', osKey:'media-studio'},
+      {label:'Ultimate Studio · Script Reader', group:'Create', href:page('ultimate-studio/web/reader.html'), context:'Two-track teleprompter & cue deck', osKey:'media-studio'},
       /* the admin-only E=Up product workspace (owner, 2026-11-09: "an admin only experience … the E=Up tab in the admin
          experience"): Control › System › E=Up; the Worker's /v1/eup routes repeat the owner check on every request */
       {label:'E=Up', group:'Products', href:page('control.html#system:eup'), context:'Admin only · League · Civic · Companies · Sources', osKey:'eup'},
@@ -314,7 +318,7 @@
         '#sell:music:catalog': 'music-catalog', '#sell:music:lyrics': 'lyrics-stems', '#sell:music:artists': 'artists',
         '#create:projects:projects': 'media-studio', '#create:projects:library': 'library',
         '#create:publish:channels': 'social-publish', '#create:publish:instagram': 'instagram',
-        '#create:front-page': 'site-builder', '#create:clipping': 'clipping',
+        '#create:front-page': 'site-builder', '#create:live': 'media-studio', '#create:clipping': 'clipping',
         '#create:song-test': 'song-test', '#create:level-forge': 'games',
         '#insights:overview': 'analytics', '#system:modules': 'module-controls', '#system:eup': 'eup',
         '#system:uprise:missions': 'missions', '#system:uprise:funding': 'funding', '#system:build': 'code-build', '#system:overview': 'system-health'

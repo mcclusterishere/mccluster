@@ -94,6 +94,9 @@ namespace McClusterDesktop
             layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
             Controls.Add(layout);
 
+            Panel brandRow = BuildBrandHeader();
+            if (brandRow != null) layout.Controls.Add(brandRow);
+
             layout.Controls.Add(Heading("Connection"));
             layout.Controls.Add(Prepare(coreLabel));
             layout.Controls.Add(Heading("This device"));
@@ -853,6 +856,41 @@ namespace McClusterDesktop
                 receiptVerdict.ForeColor = (bool)verdict["verified"] ? Color.DarkGreen : Color.Firebrick;
             }
             catch (Exception ex) { receiptVerdict.Text = "Cannot verify: " + ex.Message; receiptVerdict.ForeColor = Color.Firebrick; }
+        }
+
+        private static Panel BuildBrandHeader()
+        {
+            var row = new FlowLayoutPanel();
+            row.AutoSize = true;
+            row.FlowDirection = FlowDirection.LeftToRight;
+            row.WrapContents = false;
+            row.Margin = new Padding(0, 0, 0, 8);
+            try
+            {
+                using (System.IO.Stream s = typeof(StatusPanel).Assembly.GetManifestResourceStream("McClusterDesktop.equity-uprise-mark-white.png"))
+                {
+                    if (s != null)
+                    {
+                        var box = new PictureBox();
+                        box.Width = 28;
+                        box.Height = 28;
+                        box.SizeMode = PictureBoxSizeMode.Zoom;
+                        using (Image img = Image.FromStream(s))
+                            box.Image = new Bitmap(img);
+                        box.Margin = new Padding(0, 0, 8, 0);
+                        row.Controls.Add(box);
+                    }
+                }
+            }
+            catch (Exception) { }
+            var title = new Label();
+            title.AutoSize = true;
+            title.Text = "EquityNet · McCluster";
+            title.Font = new Font("Segoe UI", 10.5f, FontStyle.Bold);
+            title.ForeColor = Color.White;
+            title.Margin = new Padding(0, 5, 0, 0);
+            row.Controls.Add(title);
+            return row;
         }
 
         private static string Gb(long bytes)

@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 853,
+  "candidate_count": 860,
   "capability_source_count": 107,
-  "support_only_count": 746,
-  "checks_total": 3307,
-  "checks_passed": 3307,
+  "support_only_count": 753,
+  "checks_total": 3335,
+  "checks_passed": 3335,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -135,6 +135,9 @@
     "data/seo/sitemap-pages.json",
     "data/sites.json",
     "demos/shiloh/data/impact.json",
+    "desktop/windows/src/equity-uprise-mark-white.png",
+    "desktop/windows/src/equity-uprise-mark.png",
+    "desktop/windows/src/equity-uprise.ico",
     "docket-516.html",
     "docket-516r-cohort.html",
     "docs/ACTION-NETWORK-REWARD-SYSTEM.md",
@@ -387,6 +390,7 @@
     "js/music-community.js",
     "js/music-creator-profile.js",
     "js/music-credits.js",
+    "js/music-journeys.mjs",
     "js/now-playing.js",
     "js/offers.js",
     "js/onboard.js",
@@ -418,6 +422,7 @@
     "js/world-news-globe.js",
     "listen.html",
     "live-mission.html",
+    "live.html",
     "llms.txt",
     "matthew-mccluster.html",
     "mccluster-corp.html",
@@ -483,6 +488,7 @@
     "scripts/e2e/hq-funnel.e2e.mjs",
     "scripts/e2e/hq-stations.e2e.mjs",
     "scripts/e2e/music-accounts.e2e.mjs",
+    "scripts/e2e/music-journeys.e2e.mjs",
     "scripts/e2e/prim3-artist.e2e.mjs",
     "scripts/e2e/prim3-direct-landings.e2e.mjs",
     "scripts/e2e/prim3-hq-stairs.e2e.mjs",
@@ -559,6 +565,7 @@
     "scripts/test/mobile-rule.test.mjs",
     "scripts/test/music-credits.test.mjs",
     "scripts/test/music-direct-sales.test.mjs",
+    "scripts/test/music-journeys.test.mjs",
     "scripts/test/music-label.test.mjs",
     "scripts/test/native-action-network.test.mjs",
     "scripts/test/policy-fellowship-ladder.test.mjs",
@@ -867,7 +874,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "853 entries"
+      "detail": "860 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -3226,6 +3233,66 @@
     },
     {
       "name": "demos/shiloh/data/impact.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop/windows/src/equity-uprise-mark-white.png capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop/windows/src/equity-uprise-mark-white.png classified",
+      "passed": true,
+      "detail": "classification='platform_support'"
+    },
+    {
+      "name": "desktop/windows/src/equity-uprise-mark-white.png support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "desktop/windows/src/equity-uprise-mark-white.png support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop/windows/src/equity-uprise-mark.png capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop/windows/src/equity-uprise-mark.png classified",
+      "passed": true,
+      "detail": "classification='platform_support'"
+    },
+    {
+      "name": "desktop/windows/src/equity-uprise-mark.png support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "desktop/windows/src/equity-uprise-mark.png support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop/windows/src/equity-uprise.ico capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop/windows/src/equity-uprise.ico classified",
+      "passed": true,
+      "detail": "classification='platform_support'"
+    },
+    {
+      "name": "desktop/windows/src/equity-uprise.ico support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "desktop/windows/src/equity-uprise.ico support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -8175,6 +8242,26 @@
       "detail": "support-only sources must not also claim capability ownership"
     },
     {
+      "name": "js/music-journeys.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "js/music-journeys.mjs classified",
+      "passed": true,
+      "detail": "classification='platform_support'"
+    },
+    {
+      "name": "js/music-journeys.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "js/music-journeys.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "js/now-playing.js capability ids known",
       "passed": true,
       "detail": ""
@@ -8771,6 +8858,26 @@
     },
     {
       "name": "live-mission.html support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "live.html capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "live.html classified",
+      "passed": true,
+      "detail": "classification='platform_support'"
+    },
+    {
+      "name": "live.html support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "live.html support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -10036,6 +10143,26 @@
     },
     {
       "name": "scripts/e2e/music-accounts.e2e.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/e2e/music-journeys.e2e.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/e2e/music-journeys.e2e.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/e2e/music-journeys.e2e.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/e2e/music-journeys.e2e.mjs support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -11551,6 +11678,26 @@
     },
     {
       "name": "scripts/test/music-direct-sales.test.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/test/music-journeys.test.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/test/music-journeys.test.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/test/music-journeys.test.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/test/music-journeys.test.mjs support rationale present",
       "passed": true,
       "detail": ""
     },

@@ -2687,6 +2687,8 @@
         ? (window.CR.buildCode ? window.CR.buildCode.render() : empty("Build unavailable", "The native Control module did not load."))
       : state.createView === "front-page"
         ? (window.CR.frontPage ? window.CR.frontPage.render() : empty("Front page unavailable", "The native Control module did not load."))
+      : state.createView === "live"
+        ? (window.CR.liveStudio ? window.CR.liveStudio.render() : empty("Live studio unavailable", "The native Control module did not load."))
         : renderSchedule();
     return body;
   }
@@ -3917,9 +3919,9 @@
     ["production", "Production & Screens"],
     ["talent", "Action Network"],
     ["comms", "Comms & CRM"],
-    ["commerce", "Commerce & Shiloh"],
+    ["commerce", "Commerce"],
     ["create", "Create & Media"],
-    ["world", "World & Civic"],
+    ["world", "Equity Uprise"],
     ["games", "PRIM3 & 3D"],
     ["system", "Whip & Core"]
   ];
@@ -3953,6 +3955,8 @@
       { id: "hq-tour", cat: "production", os: "here", icon: "globe", title: "HQ Tour & Labs", sub: "Equity Uprise HQ Floor 1–6 & diagnosis lab", href: pageUrl("hq/index.html") },
       { id: "hq-station", cat: "production", os: "here", icon: "sliders", title: "HQ Floor 4 Stations", sub: "Private DAW & workstation stations", href: pageUrl("hq/station.html") },
       { id: "website-studio", cat: "production", os: "media-studio", icon: "layout", title: "Website Studio", sub: "Branded creator profile & site studio", href: pageUrl("mccluster-creator-studio.html") },
+      { id: "face-studio", cat: "production", os: "media-studio", icon: "frame", title: "Face Capture Studio", sub: "Owner 3D face calibration, range & ARKit export", href: pageUrl("face-studio.html") },
+      { id: "ultimate-reader", cat: "production", os: "media-studio", icon: "frame", title: "Ultimate Studio · Script Reader", sub: "Phone-facing two-track script teleprompter & cue deck", href: pageUrl("ultimate-studio/web/reader.html") },
       { id: "mccluster-creator", cat: "production", os: "media-studio", icon: "layout", title: "McCluster Creator Hub", sub: "Creator role templates & publishing", href: pageUrl("mccluster-creator.html") },
       { id: "front-studio", cat: "production", os: "site-builder", icon: "layout", title: "Front Studio", sub: "Motion front-page layout builder", href: pageUrl("front-studio.html") },
       { id: "films", cat: "production", os: "media-studio", icon: "frame", title: "Films & Reels", sub: "Directed visual productions", href: pageUrl("films.html") },
@@ -3997,19 +4001,21 @@
       { id: "hire", cat: "commerce", os: "here", icon: "briefcase", title: "Hire & Agency", sub: "Production, web & strategy engagements", href: pageUrl("hire.html") },
       { id: "brand", cat: "commerce", os: "here", icon: "store", title: "Brand & Identity", sub: "Design system & house identity", href: pageUrl("brand.html") },
       { id: "portfolio", cat: "commerce", os: "here", icon: "frame", title: "Portfolio & Case Studies", sub: "Flagship client & design work", href: pageUrl("portfolio.html") },
-      { id: "shiloh-home", cat: "commerce", os: "site-builder", icon: "globe", title: "Shiloh · Live Portal", sub: "Client broadcast & church workspace", href: pageUrl("demos/shiloh/index.html") },
-      { id: "shiloh-live", cat: "commerce", os: "site-builder", icon: "frame", title: "Shiloh · Go Live", sub: "Live broadcast & stream studio", href: pageUrl("demos/shiloh/golive.html") },
-      { id: "shiloh-admin", cat: "commerce", os: "site-builder", icon: "sliders", title: "Shiloh · Admin", sub: "Client admin & stream controls", href: pageUrl("demos/shiloh/admin.html") },
 
       { id: "social-publish", cat: "create", os: "social-publish", icon: "send", title: "Social Publish", sub: "Composer, schedule & channel queue", route: "#create:publish:channels" },
       { id: "instagram", cat: "create", os: "instagram", icon: "camera", title: "Instagram", sub: "Reels publishing & metrics", route: "#create:publish:instagram" },
       { id: "site-builder", cat: "create", os: "site-builder", icon: "layout", title: "Front Page Editor", sub: "Visual homepage editor", route: "#create:front-page" },
       { id: "clipping", cat: "create", os: "clipping", icon: "scissors", title: "Clipping", sub: "Paid clip campaigns & review", route: "#create:clipping" },
       { id: "sites", cat: "create", os: "site-builder", icon: "globe", title: "Hosted Sites", sub: "Client properties directory", href: pageUrl("sites.html") },
+      { id: "live", cat: "create", os: "media-studio", icon: "frame", title: "Live", sub: "RTMPS · WHIP · Multi-destination Restream studio", route: "#create:live" },
+      { id: "live-studio", cat: "create", os: "media-studio", icon: "frame", title: "Live · Standalone Deck", sub: "Full-screen camera, OBS RTMPS ingest & watch room", href: pageUrl("live.html") },
+      { id: "shiloh-portal", cat: "create", os: "site-builder", icon: "globe", title: "Client Site · Shiloh", sub: "Hosted client church portal", href: pageUrl("demos/shiloh/index.html") },
       { id: "walls", cat: "create", os: "media-studio", icon: "frame", title: "Gallery Walls", sub: "Interactive event & art walls", href: pageUrl("walls.html") },
       { id: "archive", cat: "create", os: "library", icon: "folder", title: "Studio Archive", sub: "Historical works & releases", href: pageUrl("archive.html") },
 
       { id: "world", cat: "world", os: "world", icon: "globe", title: "Equity Uprise World", sub: "Live global feed & mission map", href: worldUrl },
+      { id: "halo", cat: "world", os: "world", icon: "globe", title: "Hitman’s Halo", sub: "Owner 4-screen globe workspace", href: pageUrl("action-globe.html?explore=1&halo=1") },
+      { id: "equiquant", cat: "world", os: "world", icon: "spark", title: "EquiQuant", sub: "Quantitative civic & market research lab", href: pageUrl("research.html") },
       { id: "eu-portal", cat: "world", os: "world", icon: "globe", title: "Equity Uprise Portal", sub: "Movement overview & participation", href: pageUrl("equity-uprise.html") },
       { id: "ej-league", cat: "world", os: "eup", icon: "shield", title: "EJ League", sub: "Environmental Justice League hub", href: pageUrl("action/league.html") },
       { id: "fellowship", cat: "world", os: "missions", icon: "award", title: "EU Fellowship", sub: "Fellowship cohorts & community tracks", href: pageUrl("fellowship.html") },
@@ -4023,7 +4029,6 @@
       { id: "funding", cat: "world", os: "funding", icon: "award", title: "Funding", sub: "Grants, bounties & intelligence", route: "#system:uprise:funding" },
 
       { id: "games", cat: "games", os: "games", icon: "games", title: "Game Hub", sub: "Course mini-games & spatial worlds", href: pageUrl("game-hub.html") },
-      { id: "halo", cat: "games", os: "world", icon: "globe", title: "Hitman’s Halo", sub: "Owner 4-screen globe workspace", href: pageUrl("action-globe.html?explore=1&halo=1") },
       { id: "prim3", cat: "games", os: "games", icon: "award", title: "PRIM3", sub: "Interactive learning workspace", href: pageUrl("prim3.html") },
       { id: "prim3-world", cat: "games", os: "missions", icon: "globe", title: "PRIM3 World", sub: "Owner mission globe & world builder", href: pageUrl("prim3-world.html") },
       { id: "prim3-tactics", cat: "games", os: "games", icon: "games", title: "PRIM3 City Tactics", sub: "Turn-based hex tactical simulation", href: pageUrl("prim3-city-tactics.html") },
@@ -4462,6 +4467,9 @@
     if (state.surface === "create" && state.createView === "projects" && !state.pending.mediaModels && !window.CR.media.state.catalog) {
       state.pending.mediaModels = true;
       window.CR.media.loadCatalog().then(function () { delete state.pending.mediaModels; });
+    }
+    if (state.surface === "create" && state.createView === "live" && window.CR.liveStudio) {
+      window.CR.liveStudio.ensureLoaded();
     }
     if (state.surface === "work" && state.workView === "inbox" && state.selectedThreadId && !state.transcripts[state.selectedThreadId] && !state.pending["transcript:" + state.selectedThreadId]) {
       state.pending["transcript:" + state.selectedThreadId] = true;
@@ -5516,6 +5524,7 @@
     if (window.CR.songTest) window.CR.songTest.bind($("crSurface"));
     if (window.CR.buildCode) window.CR.buildCode.bind($("crSurface"));
     if (window.CR.frontPage) window.CR.frontPage.bind($("crSurface"));
+    if (window.CR.liveStudio) window.CR.liveStudio.bind($("crSurface"));
     if (state.systemView === "modules" && window.CR.moduleControls) window.CR.moduleControls.bind($("crSurface"));
     var inboxSearch = $("crInboxSearch");
     if (inboxSearch) {
@@ -6124,6 +6133,7 @@
   if (window.CR.songTest) window.CR.songTest.init({ supa: supa, render: render });
   if (window.CR.buildCode) window.CR.buildCode.init({ request: request, render: render, orgId: function () { return state.org && state.org.id; } });
   if (window.CR.frontPage) window.CR.frontPage.init({ request: request, render: render });
+  if (window.CR.liveStudio) window.CR.liveStudio.init({ request: request, render: render });
   if (window.CR.marketplace) window.CR.marketplace.init({
     request: request,
     render: render,
