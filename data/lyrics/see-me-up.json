@@ -1,0 +1,2552 @@
+{
+ "duration_seconds": 132,
+ "language": "en",
+ "songTitle": "See Me Up",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:27:47.776Z",
+  "confidence": 0.9,
+  "mismatched_lines": 1,
+  "sheet_lines": 0,
+  "heard_words": 410,
+  "ctc_aligned_lines": 47,
+  "timing": {
+   "align_seconds": 15.5,
+   "separate_seconds": 72.4,
+   "asr_seconds": 67.4,
+   "map_seconds": 0
+  }
+ },
+ "plain": "yeah oh yeah yeah\nThey don't want to see me up, no,\nnot running it up, yeah, they don't want to\nsee me six days on a job, they don't\nwant to see me give praise to my God,\nthey don't want to see me Invest in his\npassion They don't want to see me Make bread\nfrom the fashion Brennan helped me Make my first\nvest Then it happened They don't want to see\nme Up, up Now I'm laughing They don't want\nto see me Ha, ha I'm laughing They don't\nwant to see me Up\nThey don't want to see Your brother Take it\nslow Take it, take it slow On my own\nIn the workshop Making all this dough Stitching, sewing\nHim you up Talking on them threads Quit the\ntrolling Cut you off You were loose And woo,\nwoo Fuck all the drama I hit the plaza\nI'm going shopping Uh, yeah, look how I'm styling,\nlook at my fashion, I'm a designer, uh, yeah,\nlive with my passion, fill in your closet, send\nin a pocket, uh, yeah, send in a package\nand I got a shipment on the way, I'm\non a chase, I'm getting to it every day,\nI'm stay to stay, look at everything I made,\nI'm here to stay, if you ain't, get out\nthe way, get out the way,\nI don't need you haters, I'm my own team,\nyeah, I don't need it, you can keep it\nif you own me, yeah, yeah, everybody wanna be\nthe homie, yeah, if you talking how you walk\nit, Gotta show me, yeah, yeah If you talk\nabout it, gotta be about it There's no way\naround it, no, no, no When this first was\nfounded, all of y 'all were doubters Now I'm\nall around the globe, globe, globe Pray to God\nabout it, he say you not about it Gotta\ndo this on my own, own, own On my\nown, own, yeah They don't wanna see me six\ndays on the job They don't wanna see me\ngive praise to my God They don't wanna see\nme invest in his passion They don't want to\nsee me make bread from the fashion Brennan helped\nme make my first vest and it happened They\ndon't want to see me up, up, now I'm\nlaughing They don't want to see me, ha ha,\nI'm laughing They don't want to see me up",
+ "timed": {
+  "line": [
+   {
+    "begin": 0.942,
+    "end": 7.938,
+    "content": "yeah oh yeah yeah",
+    "confidence": 0.456,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 0.942,
+      "end": 1.363,
+      "content": "yeah"
+     },
+     {
+      "begin": 2.345,
+      "end": 2.506,
+      "content": "oh"
+     },
+     {
+      "begin": 3.608,
+      "end": 4.15,
+      "content": "yeah"
+     },
+     {
+      "begin": 7.036,
+      "end": 7.938,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.262
+   },
+   {
+    "begin": 10.164,
+    "end": 14.739,
+    "content": "They don't want to see me up, no,",
+    "confidence": 0.686,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 10.164,
+      "end": 10.284,
+      "content": "They"
+     },
+     {
+      "begin": 10.344,
+      "end": 10.525,
+      "content": "don't"
+     },
+     {
+      "begin": 10.565,
+      "end": 10.706,
+      "content": "want"
+     },
+     {
+      "begin": 10.746,
+      "end": 10.806,
+      "content": "to"
+     },
+     {
+      "begin": 10.866,
+      "end": 10.966,
+      "content": "see"
+     },
+     {
+      "begin": 11.047,
+      "end": 11.087,
+      "content": "me"
+     },
+     {
+      "begin": 11.448,
+      "end": 12.953,
+      "content": "up,"
+     },
+     {
+      "begin": 14.217,
+      "end": 14.739,
+      "content": "no,"
+     }
+    ],
+    "align_score": 0.638
+   },
+   {
+    "begin": 15.982,
+    "end": 21.978,
+    "content": "not running it up, yeah, they don't want to",
+    "confidence": 0.887,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 15.982,
+      "end": 16.143,
+      "content": "not"
+     },
+     {
+      "begin": 16.283,
+      "end": 16.564,
+      "content": "running"
+     },
+     {
+      "begin": 16.644,
+      "end": 16.684,
+      "content": "it"
+     },
+     {
+      "begin": 17.266,
+      "end": 18.97,
+      "content": "up,"
+     },
+     {
+      "begin": 20.314,
+      "end": 20.494,
+      "content": "yeah,"
+     },
+     {
+      "begin": 21.377,
+      "end": 21.497,
+      "content": "they"
+     },
+     {
+      "begin": 21.537,
+      "end": 21.718,
+      "content": "don't"
+     },
+     {
+      "begin": 21.778,
+      "end": 21.898,
+      "content": "want"
+     },
+     {
+      "begin": 21.918,
+      "end": 21.978,
+      "content": "to"
+     }
+    ],
+    "align_score": 0.53
+   },
+   {
+    "begin": 22.044,
+    "end": 24.564,
+    "content": "see me six days on a job, they don't",
+    "confidence": 0.931,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 22.044,
+      "end": 22.184,
+      "content": "see"
+     },
+     {
+      "begin": 22.245,
+      "end": 22.305,
+      "content": "me"
+     },
+     {
+      "begin": 22.446,
+      "end": 22.627,
+      "content": "six"
+     },
+     {
+      "begin": 22.808,
+      "end": 23.129,
+      "content": "days"
+     },
+     {
+      "begin": 23.23,
+      "end": 23.27,
+      "content": "on"
+     },
+     {
+      "begin": 23.371,
+      "end": 23.391,
+      "content": "a"
+     },
+     {
+      "begin": 23.491,
+      "end": 23.934,
+      "content": "job,"
+     },
+     {
+      "begin": 24.215,
+      "end": 24.316,
+      "content": "they"
+     },
+     {
+      "begin": 24.564,
+      "end": 24.564,
+      "content": "don't"
+     }
+    ],
+    "align_score": 0.684
+   },
+   {
+    "begin": 24.564,
+    "end": 26.778,
+    "content": "want to see me give praise to my God,",
+    "confidence": 0.984,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 24.564,
+      "end": 24.705,
+      "content": "want"
+     },
+     {
+      "begin": 24.745,
+      "end": 24.806,
+      "content": "to"
+     },
+     {
+      "begin": 24.886,
+      "end": 25.067,
+      "content": "see"
+     },
+     {
+      "begin": 25.107,
+      "end": 25.148,
+      "content": "me"
+     },
+     {
+      "begin": 25.268,
+      "end": 25.45,
+      "content": "give"
+     },
+     {
+      "begin": 25.611,
+      "end": 25.933,
+      "content": "praise"
+     },
+     {
+      "begin": 26.013,
+      "end": 26.053,
+      "content": "to"
+     },
+     {
+      "begin": 26.134,
+      "end": 26.214,
+      "content": "my"
+     },
+     {
+      "begin": 26.335,
+      "end": 26.778,
+      "content": "God,"
+     }
+    ],
+    "align_score": 0.693
+   },
+   {
+    "begin": 26.984,
+    "end": 29.024,
+    "content": "they don't want to see me Invest in his",
+    "confidence": 0.867,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 26.984,
+      "end": 27.085,
+      "content": "they"
+     },
+     {
+      "begin": 27.165,
+      "end": 27.286,
+      "content": "don't"
+     },
+     {
+      "begin": 27.306,
+      "end": 27.467,
+      "content": "want"
+     },
+     {
+      "begin": 27.487,
+      "end": 27.548,
+      "content": "to"
+     },
+     {
+      "begin": 27.628,
+      "end": 27.769,
+      "content": "see"
+     },
+     {
+      "begin": 27.789,
+      "end": 27.89,
+      "content": "me"
+     },
+     {
+      "begin": 28.071,
+      "end": 28.353,
+      "content": "Invest"
+     },
+     {
+      "begin": 28.735,
+      "end": 28.816,
+      "content": "in"
+     },
+     {
+      "begin": 29.024,
+      "end": 29.024,
+      "content": "his"
+     }
+    ],
+    "align_score": 0.362
+   },
+   {
+    "begin": 29.024,
+    "end": 30.76,
+    "content": "passion They don't want to see me Make bread",
+    "confidence": 0.771,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 29.024,
+      "end": 29.446,
+      "content": "passion"
+     },
+     {
+      "begin": 29.728,
+      "end": 29.828,
+      "content": "They"
+     },
+     {
+      "begin": 29.849,
+      "end": 29.989,
+      "content": "don't"
+     },
+     {
+      "begin": 30.07,
+      "end": 30.211,
+      "content": "want"
+     },
+     {
+      "begin": 30.231,
+      "end": 30.291,
+      "content": "to"
+     },
+     {
+      "begin": 30.392,
+      "end": 30.472,
+      "content": "see"
+     },
+     {
+      "begin": 30.532,
+      "end": 30.613,
+      "content": "me"
+     },
+     {
+      "begin": 30.76,
+      "end": 30.76,
+      "content": "Make"
+     },
+     {
+      "begin": 30.76,
+      "end": 30.76,
+      "content": "bread"
+     }
+    ],
+    "align_score": 0.698
+   },
+   {
+    "begin": 30.76,
+    "end": 33.737,
+    "content": "from the fashion Brennan helped me Make my first",
+    "confidence": 0.898,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 30.76,
+      "end": 31.525,
+      "content": "from"
+     },
+     {
+      "begin": 31.585,
+      "end": 31.645,
+      "content": "the"
+     },
+     {
+      "begin": 31.766,
+      "end": 32.188,
+      "content": "fashion"
+     },
+     {
+      "begin": 32.47,
+      "end": 32.731,
+      "content": "Brennan"
+     },
+     {
+      "begin": 32.812,
+      "end": 32.973,
+      "content": "helped"
+     },
+     {
+      "begin": 33.013,
+      "end": 33.073,
+      "content": "me"
+     },
+     {
+      "begin": 33.154,
+      "end": 33.274,
+      "content": "Make"
+     },
+     {
+      "begin": 33.314,
+      "end": 33.395,
+      "content": "my"
+     },
+     {
+      "begin": 33.516,
+      "end": 33.737,
+      "content": "first"
+     }
+    ],
+    "align_score": 0.572
+   },
+   {
+    "begin": 33.864,
+    "end": 35.601,
+    "content": "vest Then it happened They don't want to see",
+    "confidence": 0.951,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 33.864,
+      "end": 34.085,
+      "content": "vest"
+     },
+     {
+      "begin": 34.186,
+      "end": 34.307,
+      "content": "Then"
+     },
+     {
+      "begin": 34.407,
+      "end": 34.488,
+      "content": "it"
+     },
+     {
+      "begin": 34.588,
+      "end": 35.011,
+      "content": "happened"
+     },
+     {
+      "begin": 35.252,
+      "end": 35.353,
+      "content": "They"
+     },
+     {
+      "begin": 35.413,
+      "end": 35.574,
+      "content": "don't"
+     },
+     {
+      "begin": 35.601,
+      "end": 35.601,
+      "content": "want"
+     },
+     {
+      "begin": 35.601,
+      "end": 35.601,
+      "content": "to"
+     },
+     {
+      "begin": 35.601,
+      "end": 35.601,
+      "content": "see"
+     }
+    ],
+    "align_score": 0.728
+   },
+   {
+    "begin": 35.601,
+    "end": 37.961,
+    "content": "me Up, up Now I'm laughing They don't want",
+    "confidence": 0.939,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 35.601,
+      "end": 36.043,
+      "content": "me"
+     },
+     {
+      "begin": 36.486,
+      "end": 36.526,
+      "content": "Up,"
+     },
+     {
+      "begin": 36.767,
+      "end": 36.868,
+      "content": "up"
+     },
+     {
+      "begin": 36.968,
+      "end": 37.109,
+      "content": "Now"
+     },
+     {
+      "begin": 37.149,
+      "end": 37.21,
+      "content": "I'm"
+     },
+     {
+      "begin": 37.33,
+      "end": 37.733,
+      "content": "laughing"
+     },
+     {
+      "begin": 37.961,
+      "end": 37.961,
+      "content": "They"
+     },
+     {
+      "begin": 37.961,
+      "end": 37.961,
+      "content": "don't"
+     },
+     {
+      "begin": 37.961,
+      "end": 37.961,
+      "content": "want"
+     }
+    ],
+    "align_score": 0.255
+   },
+   {
+    "begin": 37.961,
+    "end": 41.106,
+    "content": "to see me Ha, ha I'm laughing They don't",
+    "confidence": 0.974,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 37.961,
+      "end": 38.584,
+      "content": "to"
+     },
+     {
+      "begin": 38.644,
+      "end": 38.765,
+      "content": "see"
+     },
+     {
+      "begin": 38.805,
+      "end": 38.886,
+      "content": "me"
+     },
+     {
+      "begin": 39.066,
+      "end": 39.147,
+      "content": "Ha,"
+     },
+     {
+      "begin": 39.348,
+      "end": 39.79,
+      "content": "ha"
+     },
+     {
+      "begin": 39.871,
+      "end": 39.931,
+      "content": "I'm"
+     },
+     {
+      "begin": 40.092,
+      "end": 40.494,
+      "content": "laughing"
+     },
+     {
+      "begin": 40.755,
+      "end": 40.856,
+      "content": "They"
+     },
+     {
+      "begin": 40.936,
+      "end": 41.106,
+      "content": "don't"
+     }
+    ],
+    "align_score": 0.534
+   },
+   {
+    "begin": 41.106,
+    "end": 42.115,
+    "content": "want to see me Up",
+    "confidence": 0.814,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 41.106,
+      "end": 41.227,
+      "content": "want"
+     },
+     {
+      "begin": 41.267,
+      "end": 41.328,
+      "content": "to"
+     },
+     {
+      "begin": 41.409,
+      "end": 41.53,
+      "content": "see"
+     },
+     {
+      "begin": 41.57,
+      "end": 41.671,
+      "content": "me"
+     },
+     {
+      "begin": 42.074,
+      "end": 42.115,
+      "content": "Up"
+     }
+    ],
+    "align_score": 0.761
+   },
+   {
+    "begin": 43.486,
+    "end": 44.621,
+    "content": "They don't want to see Your brother Take it",
+    "confidence": 0.837,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 43.486,
+      "end": 43.687,
+      "content": "They"
+     },
+     {
+      "begin": 43.707,
+      "end": 43.808,
+      "content": "don't"
+     },
+     {
+      "begin": 43.828,
+      "end": 43.969,
+      "content": "want"
+     },
+     {
+      "begin": 44.009,
+      "end": 44.05,
+      "content": "to"
+     },
+     {
+      "begin": 44.15,
+      "end": 44.291,
+      "content": "see"
+     },
+     {
+      "begin": 44.311,
+      "end": 44.432,
+      "content": "Your"
+     },
+     {
+      "begin": 44.492,
+      "end": 44.621,
+      "content": "brother"
+     },
+     {
+      "begin": 44.621,
+      "end": 44.621,
+      "content": "Take"
+     },
+     {
+      "begin": 44.621,
+      "end": 44.621,
+      "content": "it"
+     }
+    ],
+    "align_score": 0.637
+   },
+   {
+    "begin": 44.621,
+    "end": 47.577,
+    "content": "slow Take it, take it slow On my own",
+    "confidence": 0.995,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 44.621,
+      "end": 44.721,
+      "content": "slow"
+     },
+     {
+      "begin": 44.822,
+      "end": 45.003,
+      "content": "Take"
+     },
+     {
+      "begin": 45.043,
+      "end": 45.264,
+      "content": "it,"
+     },
+     {
+      "begin": 45.908,
+      "end": 46.069,
+      "content": "take"
+     },
+     {
+      "begin": 46.129,
+      "end": 46.25,
+      "content": "it"
+     },
+     {
+      "begin": 46.551,
+      "end": 46.853,
+      "content": "slow"
+     },
+     {
+      "begin": 47.034,
+      "end": 47.074,
+      "content": "On"
+     },
+     {
+      "begin": 47.135,
+      "end": 47.215,
+      "content": "my"
+     },
+     {
+      "begin": 47.456,
+      "end": 47.577,
+      "content": "own"
+     }
+    ],
+    "align_score": 0.582
+   },
+   {
+    "begin": 47.704,
+    "end": 49.78,
+    "content": "In the workshop Making all this dough Stitching, sewing",
+    "confidence": 0.868,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 47.704,
+      "end": 47.744,
+      "content": "In"
+     },
+     {
+      "begin": 47.824,
+      "end": 47.885,
+      "content": "the"
+     },
+     {
+      "begin": 48.005,
+      "end": 48.568,
+      "content": "workshop"
+     },
+     {
+      "begin": 48.669,
+      "end": 48.91,
+      "content": "Making"
+     },
+     {
+      "begin": 49.071,
+      "end": 49.151,
+      "content": "all"
+     },
+     {
+      "begin": 49.171,
+      "end": 49.272,
+      "content": "this"
+     },
+     {
+      "begin": 49.332,
+      "end": 49.593,
+      "content": "dough"
+     },
+     {
+      "begin": 49.634,
+      "end": 49.78,
+      "content": "Stitching,"
+     },
+     {
+      "begin": 49.78,
+      "end": 49.78,
+      "content": "sewing"
+     }
+    ],
+    "align_score": 0.593
+   },
+   {
+    "begin": 49.78,
+    "end": 52.743,
+    "content": "Him you up Talking on them threads Quit the",
+    "confidence": 0.891,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 49.78,
+      "end": 50.223,
+      "content": "Him"
+     },
+     {
+      "begin": 50.887,
+      "end": 50.967,
+      "content": "you"
+     },
+     {
+      "begin": 51.188,
+      "end": 51.289,
+      "content": "up"
+     },
+     {
+      "begin": 51.389,
+      "end": 51.651,
+      "content": "Talking"
+     },
+     {
+      "begin": 51.771,
+      "end": 51.852,
+      "content": "on"
+     },
+     {
+      "begin": 51.872,
+      "end": 51.952,
+      "content": "them"
+     },
+     {
+      "begin": 52.033,
+      "end": 52.355,
+      "content": "threads"
+     },
+     {
+      "begin": 52.415,
+      "end": 52.616,
+      "content": "Quit"
+     },
+     {
+      "begin": 52.743,
+      "end": 52.743,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.658
+   },
+   {
+    "begin": 52.743,
+    "end": 55.202,
+    "content": "trolling Cut you off You were loose And woo,",
+    "confidence": 0.771,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 52.743,
+      "end": 53.226,
+      "content": "trolling"
+     },
+     {
+      "begin": 53.467,
+      "end": 53.588,
+      "content": "Cut"
+     },
+     {
+      "begin": 53.628,
+      "end": 53.728,
+      "content": "you"
+     },
+     {
+      "begin": 53.95,
+      "end": 54.05,
+      "content": "off"
+     },
+     {
+      "begin": 54.151,
+      "end": 54.251,
+      "content": "You"
+     },
+     {
+      "begin": 54.332,
+      "end": 54.452,
+      "content": "were"
+     },
+     {
+      "begin": 54.492,
+      "end": 54.754,
+      "content": "loose"
+     },
+     {
+      "begin": 54.935,
+      "end": 55.035,
+      "content": "And"
+     },
+     {
+      "begin": 55.196,
+      "end": 55.202,
+      "content": "woo,"
+     }
+    ],
+    "align_score": 0.448
+   },
+   {
+    "begin": 55.202,
+    "end": 56.681,
+    "content": "woo Fuck all the drama I hit the plaza",
+    "confidence": 0.909,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 55.202,
+      "end": 55.645,
+      "content": "woo"
+     },
+     {
+      "begin": 55.867,
+      "end": 55.987,
+      "content": "Fuck"
+     },
+     {
+      "begin": 56.008,
+      "end": 56.088,
+      "content": "all"
+     },
+     {
+      "begin": 56.108,
+      "end": 56.169,
+      "content": "the"
+     },
+     {
+      "begin": 56.209,
+      "end": 56.451,
+      "content": "drama"
+     },
+     {
+      "begin": 56.531,
+      "end": 56.552,
+      "content": "I"
+     },
+     {
+      "begin": 56.652,
+      "end": 56.681,
+      "content": "hit"
+     },
+     {
+      "begin": 56.681,
+      "end": 56.681,
+      "content": "the"
+     },
+     {
+      "begin": 56.681,
+      "end": 56.681,
+      "content": "plaza"
+     }
+    ],
+    "align_score": 0.314
+   },
+   {
+    "begin": 56.681,
+    "end": 59.284,
+    "content": "I'm going shopping Uh, yeah, look how I'm styling,",
+    "confidence": 0.781,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 56.681,
+      "end": 56.842,
+      "content": "I'm"
+     },
+     {
+      "begin": 56.902,
+      "end": 57.446,
+      "content": "going"
+     },
+     {
+      "begin": 57.566,
+      "end": 57.949,
+      "content": "shopping"
+     },
+     {
+      "begin": 58.029,
+      "end": 58.069,
+      "content": "Uh,"
+     },
+     {
+      "begin": 58.311,
+      "end": 58.411,
+      "content": "yeah,"
+     },
+     {
+      "begin": 58.633,
+      "end": 58.915,
+      "content": "look"
+     },
+     {
+      "begin": 58.995,
+      "end": 59.116,
+      "content": "how"
+     },
+     {
+      "begin": 59.284,
+      "end": 59.284,
+      "content": "I'm"
+     },
+     {
+      "begin": 59.284,
+      "end": 59.284,
+      "content": "styling,"
+     }
+    ],
+    "align_score": 0.26
+   },
+   {
+    "begin": 59.284,
+    "end": 61.365,
+    "content": "look at my fashion, I'm a designer, uh, yeah,",
+    "confidence": 0.975,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 59.284,
+      "end": 59.424,
+      "content": "look"
+     },
+     {
+      "begin": 59.465,
+      "end": 59.505,
+      "content": "at"
+     },
+     {
+      "begin": 59.545,
+      "end": 59.606,
+      "content": "my"
+     },
+     {
+      "begin": 59.666,
+      "end": 59.988,
+      "content": "fashion,"
+     },
+     {
+      "begin": 60.029,
+      "end": 60.109,
+      "content": "I'm"
+     },
+     {
+      "begin": 60.169,
+      "end": 60.19,
+      "content": "a"
+     },
+     {
+      "begin": 60.27,
+      "end": 60.794,
+      "content": "designer,"
+     },
+     {
+      "begin": 61.365,
+      "end": 61.365,
+      "content": "uh,"
+     },
+     {
+      "begin": 61.365,
+      "end": 61.365,
+      "content": "yeah,"
+     }
+    ],
+    "align_score": 0.569
+   },
+   {
+    "begin": 61.365,
+    "end": 62.823,
+    "content": "live with my passion, fill in your closet, send",
+    "confidence": 0.86,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 61.365,
+      "end": 61.465,
+      "content": "live"
+     },
+     {
+      "begin": 61.486,
+      "end": 61.606,
+      "content": "with"
+     },
+     {
+      "begin": 61.627,
+      "end": 61.687,
+      "content": "my"
+     },
+     {
+      "begin": 61.747,
+      "end": 62.05,
+      "content": "passion,"
+     },
+     {
+      "begin": 62.11,
+      "end": 62.231,
+      "content": "fill"
+     },
+     {
+      "begin": 62.251,
+      "end": 62.291,
+      "content": "in"
+     },
+     {
+      "begin": 62.332,
+      "end": 62.412,
+      "content": "your"
+     },
+     {
+      "begin": 62.453,
+      "end": 62.654,
+      "content": "closet,"
+     },
+     {
+      "begin": 62.795,
+      "end": 62.823,
+      "content": "send"
+     }
+    ],
+    "align_score": 0.345
+   },
+   {
+    "begin": 62.823,
+    "end": 64.421,
+    "content": "in a pocket, uh, yeah, send in a package",
+    "confidence": 0.882,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 62.823,
+      "end": 62.864,
+      "content": "in"
+     },
+     {
+      "begin": 62.924,
+      "end": 62.944,
+      "content": "a"
+     },
+     {
+      "begin": 63.145,
+      "end": 63.468,
+      "content": "pocket,"
+     },
+     {
+      "begin": 63.568,
+      "end": 63.629,
+      "content": "uh,"
+     },
+     {
+      "begin": 63.85,
+      "end": 63.951,
+      "content": "yeah,"
+     },
+     {
+      "begin": 64.152,
+      "end": 64.273,
+      "content": "send"
+     },
+     {
+      "begin": 64.333,
+      "end": 64.373,
+      "content": "in"
+     },
+     {
+      "begin": 64.421,
+      "end": 64.421,
+      "content": "a"
+     },
+     {
+      "begin": 64.421,
+      "end": 64.421,
+      "content": "package"
+     }
+    ],
+    "align_score": 0.45
+   },
+   {
+    "begin": 64.421,
+    "end": 66.977,
+    "content": "and I got a shipment on the way, I'm",
+    "confidence": 0.93,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 64.421,
+      "end": 65.005,
+      "content": "and"
+     },
+     {
+      "begin": 65.105,
+      "end": 65.126,
+      "content": "I"
+     },
+     {
+      "begin": 65.206,
+      "end": 65.367,
+      "content": "got"
+     },
+     {
+      "begin": 65.447,
+      "end": 65.468,
+      "content": "a"
+     },
+     {
+      "begin": 65.528,
+      "end": 65.91,
+      "content": "shipment"
+     },
+     {
+      "begin": 65.991,
+      "end": 66.051,
+      "content": "on"
+     },
+     {
+      "begin": 66.132,
+      "end": 66.212,
+      "content": "the"
+     },
+     {
+      "begin": 66.272,
+      "end": 66.494,
+      "content": "way,"
+     },
+     {
+      "begin": 66.816,
+      "end": 66.977,
+      "content": "I'm"
+     }
+    ],
+    "align_score": 0.678
+   },
+   {
+    "begin": 67.024,
+    "end": 69.524,
+    "content": "on a chase, I'm getting to it every day,",
+    "confidence": 0.911,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 67.024,
+      "end": 67.125,
+      "content": "on"
+     },
+     {
+      "begin": 67.165,
+      "end": 67.185,
+      "content": "a"
+     },
+     {
+      "begin": 67.306,
+      "end": 67.567,
+      "content": "chase,"
+     },
+     {
+      "begin": 67.829,
+      "end": 67.949,
+      "content": "I'm"
+     },
+     {
+      "begin": 67.99,
+      "end": 68.291,
+      "content": "getting"
+     },
+     {
+      "begin": 68.372,
+      "end": 68.412,
+      "content": "to"
+     },
+     {
+      "begin": 68.533,
+      "end": 68.573,
+      "content": "it"
+     },
+     {
+      "begin": 68.754,
+      "end": 68.935,
+      "content": "every"
+     },
+     {
+      "begin": 69.524,
+      "end": 69.524,
+      "content": "day,"
+     }
+    ],
+    "align_score": 0.448
+   },
+   {
+    "begin": 69.524,
+    "end": 71.66,
+    "content": "I'm stay to stay, look at everything I made,",
+    "confidence": 0.913,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 69.524,
+      "end": 69.584,
+      "content": "I'm"
+     },
+     {
+      "begin": 69.664,
+      "end": 69.805,
+      "content": "stay"
+     },
+     {
+      "begin": 69.865,
+      "end": 69.906,
+      "content": "to"
+     },
+     {
+      "begin": 69.966,
+      "end": 70.328,
+      "content": "stay,"
+     },
+     {
+      "begin": 70.589,
+      "end": 70.831,
+      "content": "look"
+     },
+     {
+      "begin": 70.971,
+      "end": 71.052,
+      "content": "at"
+     },
+     {
+      "begin": 71.132,
+      "end": 71.534,
+      "content": "everything"
+     },
+     {
+      "begin": 71.635,
+      "end": 71.655,
+      "content": "I"
+     },
+     {
+      "begin": 71.66,
+      "end": 71.66,
+      "content": "made,"
+     }
+    ],
+    "align_score": 0.64
+   },
+   {
+    "begin": 71.66,
+    "end": 74.325,
+    "content": "I'm here to stay, if you ain't, get out",
+    "confidence": 0.99,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 71.66,
+      "end": 71.761,
+      "content": "I'm"
+     },
+     {
+      "begin": 72.445,
+      "end": 72.566,
+      "content": "here"
+     },
+     {
+      "begin": 72.606,
+      "end": 72.646,
+      "content": "to"
+     },
+     {
+      "begin": 72.727,
+      "end": 72.968,
+      "content": "stay,"
+     },
+     {
+      "begin": 73.33,
+      "end": 73.391,
+      "content": "if"
+     },
+     {
+      "begin": 73.451,
+      "end": 73.532,
+      "content": "you"
+     },
+     {
+      "begin": 73.652,
+      "end": 73.874,
+      "content": "ain't,"
+     },
+     {
+      "begin": 73.974,
+      "end": 74.115,
+      "content": "get"
+     },
+     {
+      "begin": 74.196,
+      "end": 74.325,
+      "content": "out"
+     }
+    ],
+    "align_score": 0.625
+   },
+   {
+    "begin": 74.325,
+    "end": 76.017,
+    "content": "the way, get out the way,",
+    "confidence": 0.997,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 74.325,
+      "end": 74.405,
+      "content": "the"
+     },
+     {
+      "begin": 74.506,
+      "end": 74.708,
+      "content": "way,"
+     },
+     {
+      "begin": 75.01,
+      "end": 75.131,
+      "content": "get"
+     },
+     {
+      "begin": 75.211,
+      "end": 75.292,
+      "content": "out"
+     },
+     {
+      "begin": 75.352,
+      "end": 75.433,
+      "content": "the"
+     },
+     {
+      "begin": 75.534,
+      "end": 76.017,
+      "content": "way,"
+     }
+    ],
+    "align_score": 0.523
+   },
+   {
+    "begin": 77.606,
+    "end": 80.381,
+    "content": "I don't need you haters, I'm my own team,",
+    "confidence": 0.926,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 77.606,
+      "end": 77.626,
+      "content": "I"
+     },
+     {
+      "begin": 78.007,
+      "end": 78.951,
+      "content": "don't"
+     },
+     {
+      "begin": 78.991,
+      "end": 79.132,
+      "content": "need"
+     },
+     {
+      "begin": 79.172,
+      "end": 79.252,
+      "content": "you"
+     },
+     {
+      "begin": 79.333,
+      "end": 79.594,
+      "content": "haters,"
+     },
+     {
+      "begin": 79.734,
+      "end": 79.814,
+      "content": "I'm"
+     },
+     {
+      "begin": 79.875,
+      "end": 79.935,
+      "content": "my"
+     },
+     {
+      "begin": 80.136,
+      "end": 80.276,
+      "content": "own"
+     },
+     {
+      "begin": 80.377,
+      "end": 80.381,
+      "content": "team,"
+     }
+    ],
+    "align_score": 0.635
+   },
+   {
+    "begin": 80.381,
+    "end": 81.941,
+    "content": "yeah, I don't need it, you can keep it",
+    "confidence": 0.994,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 80.381,
+      "end": 80.724,
+      "content": "yeah,"
+     },
+     {
+      "begin": 81.127,
+      "end": 81.147,
+      "content": "I"
+     },
+     {
+      "begin": 81.207,
+      "end": 81.368,
+      "content": "don't"
+     },
+     {
+      "begin": 81.429,
+      "end": 81.61,
+      "content": "need"
+     },
+     {
+      "begin": 81.671,
+      "end": 81.711,
+      "content": "it,"
+     },
+     {
+      "begin": 81.751,
+      "end": 81.852,
+      "content": "you"
+     },
+     {
+      "begin": 81.892,
+      "end": 81.941,
+      "content": "can"
+     },
+     {
+      "begin": 81.941,
+      "end": 81.941,
+      "content": "keep"
+     },
+     {
+      "begin": 81.941,
+      "end": 81.941,
+      "content": "it"
+     }
+    ],
+    "align_score": 0.748
+   },
+   {
+    "begin": 81.941,
+    "end": 85.082,
+    "content": "if you own me, yeah, yeah, everybody wanna be",
+    "confidence": 0.892,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 81.941,
+      "end": 82.202,
+      "content": "if"
+     },
+     {
+      "begin": 82.584,
+      "end": 82.664,
+      "content": "you"
+     },
+     {
+      "begin": 82.926,
+      "end": 83.086,
+      "content": "own"
+     },
+     {
+      "begin": 83.147,
+      "end": 83.327,
+      "content": "me,"
+     },
+     {
+      "begin": 83.488,
+      "end": 83.75,
+      "content": "yeah,"
+     },
+     {
+      "begin": 83.81,
+      "end": 83.89,
+      "content": "yeah,"
+     },
+     {
+      "begin": 84.252,
+      "end": 84.734,
+      "content": "everybody"
+     },
+     {
+      "begin": 84.855,
+      "end": 85.082,
+      "content": "wanna"
+     },
+     {
+      "begin": 85.082,
+      "end": 85.082,
+      "content": "be"
+     }
+    ],
+    "align_score": 0.519
+   },
+   {
+    "begin": 85.082,
+    "end": 87.737,
+    "content": "the homie, yeah, if you talking how you walk",
+    "confidence": 0.872,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 85.082,
+      "end": 85.263,
+      "content": "the"
+     },
+     {
+      "begin": 85.545,
+      "end": 86.027,
+      "content": "homie,"
+     },
+     {
+      "begin": 86.208,
+      "end": 86.49,
+      "content": "yeah,"
+     },
+     {
+      "begin": 86.59,
+      "end": 86.631,
+      "content": "if"
+     },
+     {
+      "begin": 86.671,
+      "end": 86.751,
+      "content": "you"
+     },
+     {
+      "begin": 86.872,
+      "end": 87.154,
+      "content": "talking"
+     },
+     {
+      "begin": 87.194,
+      "end": 87.274,
+      "content": "how"
+     },
+     {
+      "begin": 87.355,
+      "end": 87.435,
+      "content": "you"
+     },
+     {
+      "begin": 87.576,
+      "end": 87.737,
+      "content": "walk"
+     }
+    ],
+    "align_score": 0.655
+   },
+   {
+    "begin": 87.783,
+    "end": 90.443,
+    "content": "it, Gotta show me, yeah, yeah If you talk",
+    "confidence": 0.753,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 87.783,
+      "end": 87.864,
+      "content": "it,"
+     },
+     {
+      "begin": 87.924,
+      "end": 88.125,
+      "content": "Gotta"
+     },
+     {
+      "begin": 88.246,
+      "end": 88.467,
+      "content": "show"
+     },
+     {
+      "begin": 88.648,
+      "end": 88.768,
+      "content": "me,"
+     },
+     {
+      "begin": 88.969,
+      "end": 89.19,
+      "content": "yeah,"
+     },
+     {
+      "begin": 89.351,
+      "end": 89.612,
+      "content": "yeah"
+     },
+     {
+      "begin": 90.075,
+      "end": 90.115,
+      "content": "If"
+     },
+     {
+      "begin": 90.175,
+      "end": 90.236,
+      "content": "you"
+     },
+     {
+      "begin": 90.396,
+      "end": 90.443,
+      "content": "talk"
+     }
+    ],
+    "align_score": 0.726
+   },
+   {
+    "begin": 90.443,
+    "end": 93.203,
+    "content": "about it, gotta be about it There's no way",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 90.443,
+      "end": 90.885,
+      "content": "about"
+     },
+     {
+      "begin": 90.965,
+      "end": 91.005,
+      "content": "it,"
+     },
+     {
+      "begin": 91.428,
+      "end": 91.649,
+      "content": "gotta"
+     },
+     {
+      "begin": 91.729,
+      "end": 91.83,
+      "content": "be"
+     },
+     {
+      "begin": 91.991,
+      "end": 92.272,
+      "content": "about"
+     },
+     {
+      "begin": 92.332,
+      "end": 92.372,
+      "content": "it"
+     },
+     {
+      "begin": 92.754,
+      "end": 92.935,
+      "content": "There's"
+     },
+     {
+      "begin": 92.976,
+      "end": 93.016,
+      "content": "no"
+     },
+     {
+      "begin": 93.136,
+      "end": 93.203,
+      "content": "way"
+     }
+    ],
+    "align_score": 0.899
+   },
+   {
+    "begin": 93.203,
+    "end": 95.862,
+    "content": "around it, no, no, no When this first was",
+    "confidence": 0.977,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 93.203,
+      "end": 93.605,
+      "content": "around"
+     },
+     {
+      "begin": 93.685,
+      "end": 93.725,
+      "content": "it,"
+     },
+     {
+      "begin": 93.786,
+      "end": 93.926,
+      "content": "no,"
+     },
+     {
+      "begin": 94.147,
+      "end": 94.288,
+      "content": "no,"
+     },
+     {
+      "begin": 94.509,
+      "end": 94.911,
+      "content": "no"
+     },
+     {
+      "begin": 95.594,
+      "end": 95.695,
+      "content": "When"
+     },
+     {
+      "begin": 95.715,
+      "end": 95.836,
+      "content": "this"
+     },
+     {
+      "begin": 95.862,
+      "end": 95.862,
+      "content": "first"
+     },
+     {
+      "begin": 95.862,
+      "end": 95.862,
+      "content": "was"
+     }
+    ],
+    "align_score": 0.813
+   },
+   {
+    "begin": 95.862,
+    "end": 98.577,
+    "content": "founded, all of y 'all were doubters Now I'm",
+    "confidence": 0.997,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 95.862,
+      "end": 96.546,
+      "content": "founded,"
+     },
+     {
+      "begin": 96.968,
+      "end": 97.089,
+      "content": "all"
+     },
+     {
+      "begin": 97.129,
+      "end": 97.189,
+      "content": "of"
+     },
+     {
+      "begin": 97.249,
+      "end": 97.27,
+      "content": "y"
+     },
+     {
+      "begin": 97.31,
+      "end": 97.43,
+      "content": "'all"
+     },
+     {
+      "begin": 97.451,
+      "end": 97.571,
+      "content": "were"
+     },
+     {
+      "begin": 97.611,
+      "end": 97.933,
+      "content": "doubters"
+     },
+     {
+      "begin": 98.295,
+      "end": 98.416,
+      "content": "Now"
+     },
+     {
+      "begin": 98.476,
+      "end": 98.577,
+      "content": "I'm"
+     }
+    ],
+    "align_score": 0.618
+   },
+   {
+    "begin": 98.683,
+    "end": 101.503,
+    "content": "all around the globe, globe, globe Pray to God",
+    "confidence": 0.992,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 98.683,
+      "end": 98.804,
+      "content": "all"
+     },
+     {
+      "begin": 98.904,
+      "end": 99.146,
+      "content": "around"
+     },
+     {
+      "begin": 99.166,
+      "end": 99.226,
+      "content": "the"
+     },
+     {
+      "begin": 99.306,
+      "end": 99.588,
+      "content": "globe,"
+     },
+     {
+      "begin": 99.668,
+      "end": 99.929,
+      "content": "globe,"
+     },
+     {
+      "begin": 100.03,
+      "end": 100.653,
+      "content": "globe"
+     },
+     {
+      "begin": 101.055,
+      "end": 101.296,
+      "content": "Pray"
+     },
+     {
+      "begin": 101.416,
+      "end": 101.503,
+      "content": "to"
+     },
+     {
+      "begin": 101.503,
+      "end": 101.503,
+      "content": "God"
+     }
+    ],
+    "align_score": 0.468
+   },
+   {
+    "begin": 101.503,
+    "end": 104.123,
+    "content": "about it, he say you not about it Gotta",
+    "confidence": 0.857,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 101.503,
+      "end": 101.945,
+      "content": "about"
+     },
+     {
+      "begin": 102.006,
+      "end": 102.046,
+      "content": "it,"
+     },
+     {
+      "begin": 102.247,
+      "end": 102.307,
+      "content": "he"
+     },
+     {
+      "begin": 102.408,
+      "end": 102.529,
+      "content": "say"
+     },
+     {
+      "begin": 102.589,
+      "end": 102.649,
+      "content": "you"
+     },
+     {
+      "begin": 102.83,
+      "end": 102.991,
+      "content": "not"
+     },
+     {
+      "begin": 103.052,
+      "end": 103.333,
+      "content": "about"
+     },
+     {
+      "begin": 103.414,
+      "end": 103.454,
+      "content": "it"
+     },
+     {
+      "begin": 103.816,
+      "end": 104.123,
+      "content": "Gotta"
+     }
+    ],
+    "align_score": 0.786
+   },
+   {
+    "begin": 104.123,
+    "end": 107.537,
+    "content": "do this on my own, own, own On my",
+    "confidence": 0.989,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 104.123,
+      "end": 104.244,
+      "content": "do"
+     },
+     {
+      "begin": 104.304,
+      "end": 104.445,
+      "content": "this"
+     },
+     {
+      "begin": 104.565,
+      "end": 104.605,
+      "content": "on"
+     },
+     {
+      "begin": 104.686,
+      "end": 104.766,
+      "content": "my"
+     },
+     {
+      "begin": 104.967,
+      "end": 105.047,
+      "content": "own,"
+     },
+     {
+      "begin": 105.308,
+      "end": 105.368,
+      "content": "own,"
+     },
+     {
+      "begin": 105.549,
+      "end": 106.895,
+      "content": "own"
+     },
+     {
+      "begin": 107.317,
+      "end": 107.357,
+      "content": "On"
+     },
+     {
+      "begin": 107.457,
+      "end": 107.537,
+      "content": "my"
+     }
+    ],
+    "align_score": 0.541
+   },
+   {
+    "begin": 107.744,
+    "end": 110.897,
+    "content": "own, own, yeah They don't wanna see me six",
+    "confidence": 0.932,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 107.744,
+      "end": 107.844,
+      "content": "own,"
+     },
+     {
+      "begin": 108.085,
+      "end": 108.165,
+      "content": "own,"
+     },
+     {
+      "begin": 108.647,
+      "end": 108.808,
+      "content": "yeah"
+     },
+     {
+      "begin": 109.652,
+      "end": 109.752,
+      "content": "They"
+     },
+     {
+      "begin": 109.792,
+      "end": 109.953,
+      "content": "don't"
+     },
+     {
+      "begin": 110.013,
+      "end": 110.275,
+      "content": "wanna"
+     },
+     {
+      "begin": 110.355,
+      "end": 110.475,
+      "content": "see"
+     },
+     {
+      "begin": 110.516,
+      "end": 110.596,
+      "content": "me"
+     },
+     {
+      "begin": 110.716,
+      "end": 110.897,
+      "content": "six"
+     }
+    ],
+    "align_score": 0.697
+   },
+   {
+    "begin": 111.084,
+    "end": 113.544,
+    "content": "days on the job They don't wanna see me",
+    "confidence": 0.983,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 111.084,
+      "end": 111.386,
+      "content": "days"
+     },
+     {
+      "begin": 111.506,
+      "end": 111.567,
+      "content": "on"
+     },
+     {
+      "begin": 111.607,
+      "end": 111.667,
+      "content": "the"
+     },
+     {
+      "begin": 111.788,
+      "end": 112.19,
+      "content": "job"
+     },
+     {
+      "begin": 112.492,
+      "end": 112.592,
+      "content": "They"
+     },
+     {
+      "begin": 112.813,
+      "end": 113.135,
+      "content": "don't"
+     },
+     {
+      "begin": 113.155,
+      "end": 113.437,
+      "content": "wanna"
+     },
+     {
+      "begin": 113.544,
+      "end": 113.544,
+      "content": "see"
+     },
+     {
+      "begin": 113.544,
+      "end": 113.544,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.422
+   },
+   {
+    "begin": 113.544,
+    "end": 116.084,
+    "content": "give praise to my God They don't wanna see",
+    "confidence": 0.992,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 113.544,
+      "end": 113.745,
+      "content": "give"
+     },
+     {
+      "begin": 113.865,
+      "end": 114.187,
+      "content": "praise"
+     },
+     {
+      "begin": 114.247,
+      "end": 114.328,
+      "content": "to"
+     },
+     {
+      "begin": 114.408,
+      "end": 114.549,
+      "content": "my"
+     },
+     {
+      "begin": 114.67,
+      "end": 115.011,
+      "content": "God"
+     },
+     {
+      "begin": 115.273,
+      "end": 115.394,
+      "content": "They"
+     },
+     {
+      "begin": 115.494,
+      "end": 115.796,
+      "content": "don't"
+     },
+     {
+      "begin": 115.936,
+      "end": 116.084,
+      "content": "wanna"
+     },
+     {
+      "begin": 116.084,
+      "end": 116.084,
+      "content": "see"
+     }
+    ],
+    "align_score": 0.459
+   },
+   {
+    "begin": 116.084,
+    "end": 118.644,
+    "content": "me invest in his passion They don't want to",
+    "confidence": 0.887,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 116.084,
+      "end": 116.204,
+      "content": "me"
+     },
+     {
+      "begin": 116.425,
+      "end": 116.848,
+      "content": "invest"
+     },
+     {
+      "begin": 117.008,
+      "end": 117.069,
+      "content": "in"
+     },
+     {
+      "begin": 117.109,
+      "end": 117.21,
+      "content": "his"
+     },
+     {
+      "begin": 117.35,
+      "end": 117.793,
+      "content": "passion"
+     },
+     {
+      "begin": 118.014,
+      "end": 118.336,
+      "content": "They"
+     },
+     {
+      "begin": 118.356,
+      "end": 118.537,
+      "content": "don't"
+     },
+     {
+      "begin": 118.644,
+      "end": 118.644,
+      "content": "want"
+     },
+     {
+      "begin": 118.644,
+      "end": 118.644,
+      "content": "to"
+     }
+    ],
+    "align_score": 0.28
+   },
+   {
+    "begin": 118.644,
+    "end": 120.862,
+    "content": "see me make bread from the fashion Brennan helped",
+    "confidence": 0.853,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 118.644,
+      "end": 118.764,
+      "content": "see"
+     },
+     {
+      "begin": 118.824,
+      "end": 118.925,
+      "content": "me"
+     },
+     {
+      "begin": 119.046,
+      "end": 119.247,
+      "content": "make"
+     },
+     {
+      "begin": 119.327,
+      "end": 119.609,
+      "content": "bread"
+     },
+     {
+      "begin": 119.669,
+      "end": 119.769,
+      "content": "from"
+     },
+     {
+      "begin": 119.83,
+      "end": 119.91,
+      "content": "the"
+     },
+     {
+      "begin": 120.011,
+      "end": 120.433,
+      "content": "fashion"
+     },
+     {
+      "begin": 120.714,
+      "end": 120.862,
+      "content": "Brennan"
+     },
+     {
+      "begin": 120.862,
+      "end": 120.862,
+      "content": "helped"
+     }
+    ],
+    "align_score": 0.655
+   },
+   {
+    "begin": 120.862,
+    "end": 123.503,
+    "content": "me make my first vest and it happened They",
+    "confidence": 0.906,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 120.862,
+      "end": 120.942,
+      "content": "me"
+     },
+     {
+      "begin": 121.364,
+      "end": 121.505,
+      "content": "make"
+     },
+     {
+      "begin": 121.565,
+      "end": 121.626,
+      "content": "my"
+     },
+     {
+      "begin": 121.726,
+      "end": 121.927,
+      "content": "first"
+     },
+     {
+      "begin": 122.068,
+      "end": 122.37,
+      "content": "vest"
+     },
+     {
+      "begin": 122.511,
+      "end": 122.591,
+      "content": "and"
+     },
+     {
+      "begin": 122.671,
+      "end": 122.712,
+      "content": "it"
+     },
+     {
+      "begin": 122.812,
+      "end": 123.275,
+      "content": "happened"
+     },
+     {
+      "begin": 123.503,
+      "end": 123.503,
+      "content": "They"
+     }
+    ],
+    "align_score": 0.791
+   },
+   {
+    "begin": 123.503,
+    "end": 125.564,
+    "content": "don't want to see me up, up, now I'm",
+    "confidence": 0.969,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 123.503,
+      "end": 123.805,
+      "content": "don't"
+     },
+     {
+      "begin": 123.865,
+      "end": 124.006,
+      "content": "want"
+     },
+     {
+      "begin": 124.067,
+      "end": 124.107,
+      "content": "to"
+     },
+     {
+      "begin": 124.187,
+      "end": 124.288,
+      "content": "see"
+     },
+     {
+      "begin": 124.389,
+      "end": 124.449,
+      "content": "me"
+     },
+     {
+      "begin": 124.731,
+      "end": 124.791,
+      "content": "up,"
+     },
+     {
+      "begin": 125.033,
+      "end": 125.113,
+      "content": "up,"
+     },
+     {
+      "begin": 125.194,
+      "end": 125.375,
+      "content": "now"
+     },
+     {
+      "begin": 125.564,
+      "end": 125.564,
+      "content": "I'm"
+     }
+    ],
+    "align_score": 0.659
+   },
+   {
+    "begin": 125.564,
+    "end": 128.083,
+    "content": "laughing They don't want to see me, ha ha,",
+    "confidence": 0.902,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 125.564,
+      "end": 126.006,
+      "content": "laughing"
+     },
+     {
+      "begin": 126.248,
+      "end": 126.328,
+      "content": "They"
+     },
+     {
+      "begin": 126.388,
+      "end": 126.61,
+      "content": "don't"
+     },
+     {
+      "begin": 126.67,
+      "end": 126.791,
+      "content": "want"
+     },
+     {
+      "begin": 126.831,
+      "end": 126.871,
+      "content": "to"
+     },
+     {
+      "begin": 126.932,
+      "end": 127.052,
+      "content": "see"
+     },
+     {
+      "begin": 127.113,
+      "end": 127.173,
+      "content": "me,"
+     },
+     {
+      "begin": 127.354,
+      "end": 127.475,
+      "content": "ha"
+     },
+     {
+      "begin": 127.616,
+      "end": 128.083,
+      "content": "ha,"
+     }
+    ],
+    "align_score": 0.841
+   },
+   {
+    "begin": 128.083,
+    "end": 130.376,
+    "content": "I'm laughing They don't want to see me up",
+    "confidence": 0.953,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 128.083,
+      "end": 128.204,
+      "content": "I'm"
+     },
+     {
+      "begin": 128.385,
+      "end": 128.807,
+      "content": "laughing"
+     },
+     {
+      "begin": 129.029,
+      "end": 129.129,
+      "content": "They"
+     },
+     {
+      "begin": 129.149,
+      "end": 129.25,
+      "content": "don't"
+     },
+     {
+      "begin": 129.29,
+      "end": 129.511,
+      "content": "want"
+     },
+     {
+      "begin": 129.572,
+      "end": 129.612,
+      "content": "to"
+     },
+     {
+      "begin": 129.692,
+      "end": 129.813,
+      "content": "see"
+     },
+     {
+      "begin": 129.873,
+      "end": 129.954,
+      "content": "me"
+     },
+     {
+      "begin": 130.296,
+      "end": 130.376,
+      "content": "up"
+     }
+    ],
+    "align_score": 0.604
+   }
+  ]
+ }
+}

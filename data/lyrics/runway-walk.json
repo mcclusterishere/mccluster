@@ -1,0 +1,1542 @@
+{
+ "duration_seconds": 115,
+ "language": "en",
+ "songTitle": "Runway Walk",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T21:24:09.897Z",
+  "confidence": 0.89,
+  "mismatched_lines": 1,
+  "sheet_lines": 0,
+  "heard_words": 230,
+  "ctc_aligned_lines": 35,
+  "timing": {
+   "align_seconds": 12.5,
+   "separate_seconds": 64.9,
+   "asr_seconds": 71.3,
+   "map_seconds": 0
+  }
+ },
+ "plain": "Runway walk, stroll, runway talk, if you know, then\nyou know,\nrunway walk, do the runway walk,\ntalk that runway talk, it's that runway talk,\nI do the runway walk, do the runway,\nI talk wrong way, talk, that's a wrong way\nTo a poser, I pose a threat The way\nI shoot the whole set like a loaded tech\nIt used to be so complex To get the\nwhole magazine, now it's so direct\nWe stroll the best, make you do a double\ntake Bet you broke your neck\nYou know what's next Icons and a click stop\nscrolls of death\nThat's a wrong way talk, that's a wrong way\nThat's a wrong way walk, that's a wrong way\nIt's our runway walk It's our runway\nIt's our runway talk It's our runway Kingdom steppers\nsay Have ya\nHave ya\nPut a demon on a shirt High fashion Do\nit in the most high fashion\nMcClussey, Matthew, a corporation So God's assassin\nRunway walk Through the runway walk\nTalk that wrong way, talk, that wrong way, talk.\nI do the wrong way, walk, do the wrong\nway.\nI talk the wrong way, talk, that's that wrong\nway.\nI talk the wrong way, talk, that's that wrong\nway.\nI do the wrong way, walk, do the wrong\nway.\nI talk the wrong way, talk, that's that wrong\nway.\nThank you.",
+ "timed": {
+  "line": [
+   {
+    "begin": 9.082,
+    "end": 15.141,
+    "content": "Runway walk, stroll, runway talk, if you know, then",
+    "confidence": 0.857,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 9.082,
+      "end": 9.423,
+      "content": "Runway"
+     },
+     {
+      "begin": 9.563,
+      "end": 9.804,
+      "content": "walk,"
+     },
+     {
+      "begin": 11.709,
+      "end": 12.23,
+      "content": "stroll,"
+     },
+     {
+      "begin": 13.072,
+      "end": 13.473,
+      "content": "runway"
+     },
+     {
+      "begin": 13.573,
+      "end": 13.854,
+      "content": "talk,"
+     },
+     {
+      "begin": 15.057,
+      "end": 15.117,
+      "content": "if"
+     },
+     {
+      "begin": 15.141,
+      "end": 15.141,
+      "content": "you"
+     },
+     {
+      "begin": 15.141,
+      "end": 15.141,
+      "content": "know,"
+     },
+     {
+      "begin": 15.141,
+      "end": 15.141,
+      "content": "then"
+     }
+    ],
+    "align_score": 0.605
+   },
+   {
+    "begin": 15.141,
+    "end": 15.932,
+    "content": "you know,",
+    "confidence": 0.989,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 15.141,
+      "end": 15.222,
+      "content": "you"
+     },
+     {
+      "begin": 15.283,
+      "end": 15.932,
+      "content": "know,"
+     }
+    ],
+    "align_score": 0.491
+   },
+   {
+    "begin": 17.005,
+    "end": 19.197,
+    "content": "runway walk, do the runway walk,",
+    "confidence": 0.979,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 17.005,
+      "end": 17.367,
+      "content": "runway"
+     },
+     {
+      "begin": 17.487,
+      "end": 17.688,
+      "content": "walk,"
+     },
+     {
+      "begin": 18.211,
+      "end": 18.312,
+      "content": "do"
+     },
+     {
+      "begin": 18.412,
+      "end": 18.473,
+      "content": "the"
+     },
+     {
+      "begin": 18.513,
+      "end": 18.895,
+      "content": "runway"
+     },
+     {
+      "begin": 18.975,
+      "end": 19.197,
+      "content": "walk,"
+     }
+    ],
+    "align_score": 0.652
+   },
+   {
+    "begin": 20.664,
+    "end": 23.88,
+    "content": "talk that runway talk, it's that runway talk,",
+    "confidence": 0.897,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 20.664,
+      "end": 20.825,
+      "content": "talk"
+     },
+     {
+      "begin": 20.845,
+      "end": 20.966,
+      "content": "that"
+     },
+     {
+      "begin": 21.026,
+      "end": 21.347,
+      "content": "runway"
+     },
+     {
+      "begin": 21.428,
+      "end": 21.669,
+      "content": "talk,"
+     },
+     {
+      "begin": 21.95,
+      "end": 22.272,
+      "content": "it's"
+     },
+     {
+      "begin": 22.292,
+      "end": 22.413,
+      "content": "that"
+     },
+     {
+      "begin": 22.453,
+      "end": 22.794,
+      "content": "runway"
+     },
+     {
+      "begin": 23.196,
+      "end": 23.88,
+      "content": "talk,"
+     }
+    ],
+    "align_score": 0.33
+   },
+   {
+    "begin": 24.545,
+    "end": 26.818,
+    "content": "I do the runway walk, do the runway,",
+    "confidence": 0.986,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 24.545,
+      "end": 24.566,
+      "content": "I"
+     },
+     {
+      "begin": 24.646,
+      "end": 24.706,
+      "content": "do"
+     },
+     {
+      "begin": 24.807,
+      "end": 24.867,
+      "content": "the"
+     },
+     {
+      "begin": 24.927,
+      "end": 25.269,
+      "content": "runway"
+     },
+     {
+      "begin": 25.43,
+      "end": 25.631,
+      "content": "walk,"
+     },
+     {
+      "begin": 26.174,
+      "end": 26.255,
+      "content": "do"
+     },
+     {
+      "begin": 26.335,
+      "end": 26.395,
+      "content": "the"
+     },
+     {
+      "begin": 26.436,
+      "end": 26.818,
+      "content": "runway,"
+     }
+    ],
+    "align_score": 0.579
+   },
+   {
+    "begin": 28.525,
+    "end": 30.777,
+    "content": "I talk wrong way, talk, that's a wrong way",
+    "confidence": 0.69,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 28.525,
+      "end": 28.545,
+      "content": "I"
+     },
+     {
+      "begin": 28.666,
+      "end": 28.786,
+      "content": "talk"
+     },
+     {
+      "begin": 28.927,
+      "end": 29.128,
+      "content": "wrong"
+     },
+     {
+      "begin": 29.168,
+      "end": 29.309,
+      "content": "way,"
+     },
+     {
+      "begin": 29.39,
+      "end": 29.57,
+      "content": "talk,"
+     },
+     {
+      "begin": 30.133,
+      "end": 30.254,
+      "content": "that's"
+     },
+     {
+      "begin": 30.294,
+      "end": 30.314,
+      "content": "a"
+     },
+     {
+      "begin": 30.415,
+      "end": 30.596,
+      "content": "wrong"
+     },
+     {
+      "begin": 30.676,
+      "end": 30.777,
+      "content": "way"
+     }
+    ],
+    "align_score": 0.393
+   },
+   {
+    "begin": 31.846,
+    "end": 33.322,
+    "content": "To a poser, I pose a threat The way",
+    "confidence": 0.844,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 31.846,
+      "end": 31.926,
+      "content": "To"
+     },
+     {
+      "begin": 32.047,
+      "end": 32.067,
+      "content": "a"
+     },
+     {
+      "begin": 32.127,
+      "end": 32.51,
+      "content": "poser,"
+     },
+     {
+      "begin": 32.67,
+      "end": 32.691,
+      "content": "I"
+     },
+     {
+      "begin": 32.852,
+      "end": 33.053,
+      "content": "pose"
+     },
+     {
+      "begin": 33.133,
+      "end": 33.153,
+      "content": "a"
+     },
+     {
+      "begin": 33.234,
+      "end": 33.322,
+      "content": "threat"
+     },
+     {
+      "begin": 33.322,
+      "end": 33.322,
+      "content": "The"
+     },
+     {
+      "begin": 33.322,
+      "end": 33.322,
+      "content": "way"
+     }
+    ],
+    "align_score": 0.769
+   },
+   {
+    "begin": 33.322,
+    "end": 35.618,
+    "content": "I shoot the whole set like a loaded tech",
+    "confidence": 0.962,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 33.322,
+      "end": 33.342,
+      "content": "I"
+     },
+     {
+      "begin": 33.745,
+      "end": 33.946,
+      "content": "shoot"
+     },
+     {
+      "begin": 33.986,
+      "end": 34.047,
+      "content": "the"
+     },
+     {
+      "begin": 34.107,
+      "end": 34.268,
+      "content": "whole"
+     },
+     {
+      "begin": 34.349,
+      "end": 34.51,
+      "content": "set"
+     },
+     {
+      "begin": 34.611,
+      "end": 34.731,
+      "content": "like"
+     },
+     {
+      "begin": 34.792,
+      "end": 34.812,
+      "content": "a"
+     },
+     {
+      "begin": 34.872,
+      "end": 35.195,
+      "content": "loaded"
+     },
+     {
+      "begin": 35.235,
+      "end": 35.618,
+      "content": "tech"
+     }
+    ],
+    "align_score": 0.75
+   },
+   {
+    "begin": 36.226,
+    "end": 37.845,
+    "content": "It used to be so complex To get the",
+    "confidence": 0.913,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.226,
+      "end": 36.266,
+      "content": "It"
+     },
+     {
+      "begin": 36.367,
+      "end": 36.468,
+      "content": "used"
+     },
+     {
+      "begin": 36.488,
+      "end": 36.528,
+      "content": "to"
+     },
+     {
+      "begin": 36.568,
+      "end": 36.669,
+      "content": "be"
+     },
+     {
+      "begin": 36.79,
+      "end": 36.89,
+      "content": "so"
+     },
+     {
+      "begin": 37.011,
+      "end": 37.394,
+      "content": "complex"
+     },
+     {
+      "begin": 37.474,
+      "end": 37.535,
+      "content": "To"
+     },
+     {
+      "begin": 37.615,
+      "end": 37.696,
+      "content": "get"
+     },
+     {
+      "begin": 37.756,
+      "end": 37.845,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.7
+   },
+   {
+    "begin": 37.845,
+    "end": 39.376,
+    "content": "whole magazine, now it's so direct",
+    "confidence": 0.933,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 37.845,
+      "end": 38.006,
+      "content": "whole"
+     },
+     {
+      "begin": 38.066,
+      "end": 38.51,
+      "content": "magazine,"
+     },
+     {
+      "begin": 38.55,
+      "end": 38.61,
+      "content": "now"
+     },
+     {
+      "begin": 38.631,
+      "end": 38.731,
+      "content": "it's"
+     },
+     {
+      "begin": 38.812,
+      "end": 38.913,
+      "content": "so"
+     },
+     {
+      "begin": 39.074,
+      "end": 39.376,
+      "content": "direct"
+     }
+    ],
+    "align_score": 0.624
+   },
+   {
+    "begin": 40.546,
+    "end": 42.286,
+    "content": "We stroll the best, make you do a double",
+    "confidence": 0.98,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 40.546,
+      "end": 40.646,
+      "content": "We"
+     },
+     {
+      "begin": 40.747,
+      "end": 41.009,
+      "content": "stroll"
+     },
+     {
+      "begin": 41.049,
+      "end": 41.109,
+      "content": "the"
+     },
+     {
+      "begin": 41.17,
+      "end": 41.391,
+      "content": "best,"
+     },
+     {
+      "begin": 41.512,
+      "end": 41.633,
+      "content": "make"
+     },
+     {
+      "begin": 41.673,
+      "end": 41.753,
+      "content": "you"
+     },
+     {
+      "begin": 41.794,
+      "end": 41.874,
+      "content": "do"
+     },
+     {
+      "begin": 41.935,
+      "end": 41.975,
+      "content": "a"
+     },
+     {
+      "begin": 42.015,
+      "end": 42.286,
+      "content": "double"
+     }
+    ],
+    "align_score": 0.711
+   },
+   {
+    "begin": 42.286,
+    "end": 43.355,
+    "content": "take Bet you broke your neck",
+    "confidence": 0.939,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.286,
+      "end": 42.447,
+      "content": "take"
+     },
+     {
+      "begin": 42.508,
+      "end": 42.588,
+      "content": "Bet"
+     },
+     {
+      "begin": 42.629,
+      "end": 42.709,
+      "content": "you"
+     },
+     {
+      "begin": 42.77,
+      "end": 42.972,
+      "content": "broke"
+     },
+     {
+      "begin": 43.012,
+      "end": 43.133,
+      "content": "your"
+     },
+     {
+      "begin": 43.193,
+      "end": 43.355,
+      "content": "neck"
+     }
+    ],
+    "align_score": 0.649
+   },
+   {
+    "begin": 44.525,
+    "end": 45.98,
+    "content": "You know what's next Icons and a click stop",
+    "confidence": 0.9,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 44.525,
+      "end": 44.626,
+      "content": "You"
+     },
+     {
+      "begin": 44.726,
+      "end": 44.827,
+      "content": "know"
+     },
+     {
+      "begin": 44.887,
+      "end": 45.068,
+      "content": "what's"
+     },
+     {
+      "begin": 45.149,
+      "end": 45.33,
+      "content": "next"
+     },
+     {
+      "begin": 45.591,
+      "end": 45.98,
+      "content": "Icons"
+     },
+     {
+      "begin": 45.98,
+      "end": 45.98,
+      "content": "and"
+     },
+     {
+      "begin": 45.98,
+      "end": 45.98,
+      "content": "a"
+     },
+     {
+      "begin": 45.98,
+      "end": 45.98,
+      "content": "click"
+     },
+     {
+      "begin": 45.98,
+      "end": 45.98,
+      "content": "stop"
+     }
+    ],
+    "align_score": 0.804
+   },
+   {
+    "begin": 45.98,
+    "end": 47.314,
+    "content": "scrolls of death",
+    "confidence": 0.753,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.98,
+      "end": 46.97,
+      "content": "scrolls"
+     },
+     {
+      "begin": 47.031,
+      "end": 47.071,
+      "content": "of"
+     },
+     {
+      "begin": 47.112,
+      "end": 47.314,
+      "content": "death"
+     }
+    ],
+    "align_score": 0.721
+   },
+   {
+    "begin": 48.344,
+    "end": 50.637,
+    "content": "That's a wrong way talk, that's a wrong way",
+    "confidence": 0.93,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 48.344,
+      "end": 48.585,
+      "content": "That's"
+     },
+     {
+      "begin": 48.646,
+      "end": 48.666,
+      "content": "a"
+     },
+     {
+      "begin": 48.766,
+      "end": 48.947,
+      "content": "wrong"
+     },
+     {
+      "begin": 48.988,
+      "end": 49.148,
+      "content": "way"
+     },
+     {
+      "begin": 49.249,
+      "end": 49.39,
+      "content": "talk,"
+     },
+     {
+      "begin": 49.43,
+      "end": 50.033,
+      "content": "that's"
+     },
+     {
+      "begin": 50.094,
+      "end": 50.114,
+      "content": "a"
+     },
+     {
+      "begin": 50.214,
+      "end": 50.415,
+      "content": "wrong"
+     },
+     {
+      "begin": 50.476,
+      "end": 50.637,
+      "content": "way"
+     }
+    ],
+    "align_score": 0.513
+   },
+   {
+    "begin": 52.404,
+    "end": 54.837,
+    "content": "That's a wrong way walk, that's a wrong way",
+    "confidence": 0.984,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 52.404,
+      "end": 52.545,
+      "content": "That's"
+     },
+     {
+      "begin": 52.626,
+      "end": 52.646,
+      "content": "a"
+     },
+     {
+      "begin": 52.726,
+      "end": 52.927,
+      "content": "wrong"
+     },
+     {
+      "begin": 52.967,
+      "end": 53.088,
+      "content": "way"
+     },
+     {
+      "begin": 53.168,
+      "end": 53.369,
+      "content": "walk,"
+     },
+     {
+      "begin": 53.892,
+      "end": 54.033,
+      "content": "that's"
+     },
+     {
+      "begin": 54.113,
+      "end": 54.133,
+      "content": "a"
+     },
+     {
+      "begin": 54.214,
+      "end": 54.395,
+      "content": "wrong"
+     },
+     {
+      "begin": 54.455,
+      "end": 54.837,
+      "content": "way"
+     }
+    ],
+    "align_score": 0.506
+   },
+   {
+    "begin": 56.426,
+    "end": 58.698,
+    "content": "It's our runway walk It's our runway",
+    "confidence": 0.748,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 56.426,
+      "end": 56.506,
+      "content": "It's"
+     },
+     {
+      "begin": 56.567,
+      "end": 56.647,
+      "content": "our"
+     },
+     {
+      "begin": 56.708,
+      "end": 57.069,
+      "content": "runway"
+     },
+     {
+      "begin": 57.17,
+      "end": 57.371,
+      "content": "walk"
+     },
+     {
+      "begin": 57.934,
+      "end": 58.014,
+      "content": "It's"
+     },
+     {
+      "begin": 58.075,
+      "end": 58.175,
+      "content": "our"
+     },
+     {
+      "begin": 58.215,
+      "end": 58.698,
+      "content": "runway"
+     }
+    ],
+    "align_score": 0.505
+   },
+   {
+    "begin": 60.384,
+    "end": 64.286,
+    "content": "It's our runway talk It's our runway Kingdom steppers",
+    "confidence": 0.861,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 60.384,
+      "end": 60.464,
+      "content": "It's"
+     },
+     {
+      "begin": 60.525,
+      "end": 60.585,
+      "content": "our"
+     },
+     {
+      "begin": 60.645,
+      "end": 61.047,
+      "content": "runway"
+     },
+     {
+      "begin": 61.127,
+      "end": 61.307,
+      "content": "talk"
+     },
+     {
+      "begin": 61.89,
+      "end": 61.99,
+      "content": "It's"
+     },
+     {
+      "begin": 62.05,
+      "end": 62.151,
+      "content": "our"
+     },
+     {
+      "begin": 62.191,
+      "end": 62.512,
+      "content": "runway"
+     },
+     {
+      "begin": 63.556,
+      "end": 63.857,
+      "content": "Kingdom"
+     },
+     {
+      "begin": 63.917,
+      "end": 64.286,
+      "content": "steppers"
+     }
+    ],
+    "align_score": 0.501
+   },
+   {
+    "begin": 64.286,
+    "end": 65.356,
+    "content": "say Have ya",
+    "confidence": 0.433,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 64.286,
+      "end": 64.468,
+      "content": "say"
+     },
+     {
+      "begin": 64.629,
+      "end": 65.174,
+      "content": "Have"
+     },
+     {
+      "begin": 65.315,
+      "end": 65.356,
+      "content": "ya"
+     }
+    ],
+    "align_score": 0.639
+   },
+   {
+    "begin": 66.548,
+    "end": 67.699,
+    "content": "Have ya",
+    "confidence": 0.775,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 66.548,
+      "end": 67.194,
+      "content": "Have"
+     },
+     {
+      "begin": 67.577,
+      "end": 67.699,
+      "content": "ya"
+     }
+    ],
+    "align_score": 0.343
+   },
+   {
+    "begin": 70.562,
+    "end": 74.125,
+    "content": "Put a demon on a shirt High fashion Do",
+    "confidence": 0.78,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 70.562,
+      "end": 70.984,
+      "content": "Put"
+     },
+     {
+      "begin": 71.165,
+      "end": 71.185,
+      "content": "a"
+     },
+     {
+      "begin": 71.767,
+      "end": 72.129,
+      "content": "demon"
+     },
+     {
+      "begin": 72.31,
+      "end": 72.37,
+      "content": "on"
+     },
+     {
+      "begin": 72.43,
+      "end": 72.45,
+      "content": "a"
+     },
+     {
+      "begin": 72.49,
+      "end": 72.691,
+      "content": "shirt"
+     },
+     {
+      "begin": 72.792,
+      "end": 72.932,
+      "content": "High"
+     },
+     {
+      "begin": 73.013,
+      "end": 74.125,
+      "content": "fashion"
+     },
+     {
+      "begin": 74.125,
+      "end": 74.125,
+      "content": "Do"
+     }
+    ],
+    "align_score": 0.469
+   },
+   {
+    "begin": 74.125,
+    "end": 75.436,
+    "content": "it in the most high fashion",
+    "confidence": 0.973,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 74.125,
+      "end": 74.246,
+      "content": "it"
+     },
+     {
+      "begin": 74.286,
+      "end": 74.327,
+      "content": "in"
+     },
+     {
+      "begin": 74.367,
+      "end": 74.428,
+      "content": "the"
+     },
+     {
+      "begin": 74.488,
+      "end": 74.69,
+      "content": "most"
+     },
+     {
+      "begin": 74.73,
+      "end": 74.871,
+      "content": "high"
+     },
+     {
+      "begin": 74.992,
+      "end": 75.436,
+      "content": "fashion"
+     }
+    ],
+    "align_score": 0.484
+   },
+   {
+    "begin": 76.344,
+    "end": 79.357,
+    "content": "McClussey, Matthew, a corporation So God's assassin",
+    "confidence": 0.738,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 76.344,
+      "end": 76.886,
+      "content": "McClussey,"
+     },
+     {
+      "begin": 76.967,
+      "end": 77.288,
+      "content": "Matthew,"
+     },
+     {
+      "begin": 77.368,
+      "end": 77.389,
+      "content": "a"
+     },
+     {
+      "begin": 77.469,
+      "end": 78.152,
+      "content": "corporation"
+     },
+     {
+      "begin": 78.313,
+      "end": 78.413,
+      "content": "So"
+     },
+     {
+      "begin": 78.594,
+      "end": 78.815,
+      "content": "God's"
+     },
+     {
+      "begin": 78.835,
+      "end": 79.357,
+      "content": "assassin"
+     }
+    ],
+    "align_score": 0.655
+   },
+   {
+    "begin": 80.485,
+    "end": 82.657,
+    "content": "Runway walk Through the runway walk",
+    "confidence": 0.968,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 80.485,
+      "end": 80.847,
+      "content": "Runway"
+     },
+     {
+      "begin": 80.947,
+      "end": 81.148,
+      "content": "walk"
+     },
+     {
+      "begin": 81.691,
+      "end": 81.872,
+      "content": "Through"
+     },
+     {
+      "begin": 81.892,
+      "end": 81.953,
+      "content": "the"
+     },
+     {
+      "begin": 81.973,
+      "end": 82.355,
+      "content": "runway"
+     },
+     {
+      "begin": 82.455,
+      "end": 82.657,
+      "content": "walk"
+     }
+    ],
+    "align_score": 0.527
+   },
+   {
+    "begin": 84.124,
+    "end": 86.918,
+    "content": "Talk that wrong way, talk, that wrong way, talk.",
+    "confidence": 0.729,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 84.124,
+      "end": 84.285,
+      "content": "Talk"
+     },
+     {
+      "begin": 84.325,
+      "end": 84.426,
+      "content": "that"
+     },
+     {
+      "begin": 84.466,
+      "end": 84.647,
+      "content": "wrong"
+     },
+     {
+      "begin": 84.707,
+      "end": 84.848,
+      "content": "way,"
+     },
+     {
+      "begin": 84.948,
+      "end": 85.129,
+      "content": "talk,"
+     },
+     {
+      "begin": 85.712,
+      "end": 85.873,
+      "content": "that"
+     },
+     {
+      "begin": 85.913,
+      "end": 86.094,
+      "content": "wrong"
+     },
+     {
+      "begin": 86.154,
+      "end": 86.275,
+      "content": "way,"
+     },
+     {
+      "begin": 86.676,
+      "end": 86.918,
+      "content": "talk."
+     }
+    ],
+    "align_score": 0.377
+   },
+   {
+    "begin": 88.005,
+    "end": 90.149,
+    "content": "I do the wrong way, walk, do the wrong",
+    "confidence": 0.984,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 88.005,
+      "end": 88.026,
+      "content": "I"
+     },
+     {
+      "begin": 88.106,
+      "end": 88.207,
+      "content": "do"
+     },
+     {
+      "begin": 88.267,
+      "end": 88.327,
+      "content": "the"
+     },
+     {
+      "begin": 88.388,
+      "end": 88.569,
+      "content": "wrong"
+     },
+     {
+      "begin": 88.649,
+      "end": 88.79,
+      "content": "way,"
+     },
+     {
+      "begin": 88.89,
+      "end": 89.091,
+      "content": "walk,"
+     },
+     {
+      "begin": 89.634,
+      "end": 89.735,
+      "content": "do"
+     },
+     {
+      "begin": 89.795,
+      "end": 89.856,
+      "content": "the"
+     },
+     {
+      "begin": 89.896,
+      "end": 90.149,
+      "content": "wrong"
+     }
+    ],
+    "align_score": 0.344
+   },
+   {
+    "begin": 90.149,
+    "end": 90.311,
+    "content": "way.",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 90.149,
+      "end": 90.311,
+      "content": "way."
+     }
+    ],
+    "align_score": 0.902
+   },
+   {
+    "begin": 91.986,
+    "end": 94.057,
+    "content": "I talk the wrong way, talk, that's that wrong",
+    "confidence": 0.907,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 91.986,
+      "end": 92.006,
+      "content": "I"
+     },
+     {
+      "begin": 92.126,
+      "end": 92.267,
+      "content": "talk"
+     },
+     {
+      "begin": 92.368,
+      "end": 92.428,
+      "content": "the"
+     },
+     {
+      "begin": 92.448,
+      "end": 92.589,
+      "content": "wrong"
+     },
+     {
+      "begin": 92.629,
+      "end": 92.77,
+      "content": "way,"
+     },
+     {
+      "begin": 92.83,
+      "end": 93.051,
+      "content": "talk,"
+     },
+     {
+      "begin": 93.594,
+      "end": 93.735,
+      "content": "that's"
+     },
+     {
+      "begin": 93.755,
+      "end": 93.876,
+      "content": "that"
+     },
+     {
+      "begin": 93.896,
+      "end": 94.057,
+      "content": "wrong"
+     }
+    ],
+    "align_score": 0.335
+   },
+   {
+    "begin": 94.129,
+    "end": 94.271,
+    "content": "way.",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 94.129,
+      "end": 94.271,
+      "content": "way."
+     }
+    ],
+    "align_score": 0.951
+   },
+   {
+    "begin": 99.926,
+    "end": 102.07,
+    "content": "I talk the wrong way, talk, that's that wrong",
+    "confidence": 0.991,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 99.926,
+      "end": 99.946,
+      "content": "I"
+     },
+     {
+      "begin": 100.046,
+      "end": 100.207,
+      "content": "talk"
+     },
+     {
+      "begin": 100.288,
+      "end": 100.348,
+      "content": "the"
+     },
+     {
+      "begin": 100.368,
+      "end": 100.529,
+      "content": "wrong"
+     },
+     {
+      "begin": 100.589,
+      "end": 100.73,
+      "content": "way,"
+     },
+     {
+      "begin": 100.83,
+      "end": 100.991,
+      "content": "talk,"
+     },
+     {
+      "begin": 101.534,
+      "end": 101.675,
+      "content": "that's"
+     },
+     {
+      "begin": 101.695,
+      "end": 101.816,
+      "content": "that"
+     },
+     {
+      "begin": 101.856,
+      "end": 102.07,
+      "content": "wrong"
+     }
+    ],
+    "align_score": 0.257
+   },
+   {
+    "begin": 102.07,
+    "end": 102.191,
+    "content": "way.",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 102.07,
+      "end": 102.191,
+      "content": "way."
+     }
+    ],
+    "align_score": 0.99
+   },
+   {
+    "begin": 103.866,
+    "end": 105.977,
+    "content": "I do the wrong way, walk, do the wrong",
+    "confidence": 0.995,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 103.866,
+      "end": 103.886,
+      "content": "I"
+     },
+     {
+      "begin": 103.966,
+      "end": 104.067,
+      "content": "do"
+     },
+     {
+      "begin": 104.147,
+      "end": 104.207,
+      "content": "the"
+     },
+     {
+      "begin": 104.288,
+      "end": 104.449,
+      "content": "wrong"
+     },
+     {
+      "begin": 104.509,
+      "end": 104.59,
+      "content": "way,"
+     },
+     {
+      "begin": 104.77,
+      "end": 104.972,
+      "content": "walk,"
+     },
+     {
+      "begin": 105.515,
+      "end": 105.615,
+      "content": "do"
+     },
+     {
+      "begin": 105.675,
+      "end": 105.736,
+      "content": "the"
+     },
+     {
+      "begin": 105.796,
+      "end": 105.977,
+      "content": "wrong"
+     }
+    ],
+    "align_score": 0.587
+   },
+   {
+    "begin": 106.029,
+    "end": 106.273,
+    "content": "way.",
+    "confidence": 1,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 106.029,
+      "end": 106.273,
+      "content": "way."
+     }
+    ],
+    "align_score": 0.637
+   },
+   {
+    "begin": 107.865,
+    "end": 110.01,
+    "content": "I talk the wrong way, talk, that's that wrong",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 107.865,
+      "end": 107.885,
+      "content": "I"
+     },
+     {
+      "begin": 108.006,
+      "end": 108.147,
+      "content": "talk"
+     },
+     {
+      "begin": 108.167,
+      "end": 108.227,
+      "content": "the"
+     },
+     {
+      "begin": 108.247,
+      "end": 108.428,
+      "content": "wrong"
+     },
+     {
+      "begin": 108.509,
+      "end": 108.67,
+      "content": "way,"
+     },
+     {
+      "begin": 108.73,
+      "end": 108.931,
+      "content": "talk,"
+     },
+     {
+      "begin": 109.434,
+      "end": 109.595,
+      "content": "that's"
+     },
+     {
+      "begin": 109.615,
+      "end": 109.736,
+      "content": "that"
+     },
+     {
+      "begin": 109.776,
+      "end": 110.01,
+      "content": "wrong"
+     }
+    ],
+    "align_score": 0.296
+   },
+   {
+    "begin": 110.01,
+    "end": 110.131,
+    "content": "way.",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 110.01,
+      "end": 110.131,
+      "content": "way."
+     }
+    ],
+    "align_score": 0.963
+   },
+   {
+    "begin": 112.7,
+    "end": 114.12,
+    "content": "Thank you.",
+    "confidence": 0.611,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 112.7,
+      "end": 113.1,
+      "content": "Thank"
+     },
+     {
+      "begin": 113.1,
+      "end": 114.12,
+      "content": "you."
+     }
+    ],
+    "align_score": 0
+   }
+  ]
+ }
+}

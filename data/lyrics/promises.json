@@ -1,0 +1,2062 @@
+{
+ "duration_seconds": 239,
+ "language": "en",
+ "songTitle": "Promises",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:10:45.665Z",
+  "confidence": 0.905,
+  "mismatched_lines": 0,
+  "sheet_lines": 0,
+  "heard_words": 312,
+  "ctc_aligned_lines": 46,
+  "timing": {
+   "align_seconds": 18.9,
+   "separate_seconds": 124.3,
+   "asr_seconds": 112.7,
+   "map_seconds": 0
+  }
+ },
+ "plain": "Forget facts, forget logic, forget everything that seems real,\nyou just...\nBroken promises\nPromises Promises Broken promises\nPromises Promises\nHow could you Now break these hearts, open scars,\npromises I cannot believe it, word is your bomb\nBut I guess that's broken, I guess I was\nthe one to notice And I'm the only to\nnotice your promises\nCause your actions don't align with your words\nI was supposed to be number one, but you\nput you first Yeah, it hurts\nI got burned\nBut I learned That you can't keep your promises\nYour promises Girl, that's what our only problem is\nWe get along so well Till you break your\npromises\nPromises\nYour promises\nYou knew you wouldn't do that\nFuck you bitch, get back in the kitchen and\nmake my food fast You said you would make\nspaghetti You said you would give me that hattie\nYou said, you said I could fuck your girlfriend,\nyou would let me You said, you said\nAll these broken promises\nAnd I don't got patience for this shit And\nI don't, I don't, I, I, I,\nyou, you and me\nThis is the end of you and me This\nsong is more like a eulogy\nI can't trust you no more\nI wish I didn't love you no more Cause\nloving you hurts so hard Loving you hurts so\ngood And loving you hurt so far Fuck you\nbitch I wish I could keep my promises too\nBut I promise this to you Even though my\nword doesn't mean shit right now Cause I keep\nmy breaking promises to you\nThat's what my problem is I can't keep no\npromises And you can't keep no promises And you\ncan't keep no promises\nI get tired, I've been flying higher now Fuck\nit, buy and dive and skyline diving Wow, promises,\npromises\nPromises Promisers.",
+ "timed": {
+  "line": [
+   {
+    "begin": 11.424,
+    "end": 16.438,
+    "content": "Forget facts, forget logic, forget everything that seems real,",
+    "confidence": 0.936,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 11.424,
+      "end": 11.725,
+      "content": "Forget"
+     },
+     {
+      "begin": 11.845,
+      "end": 12.266,
+      "content": "facts,"
+     },
+     {
+      "begin": 12.908,
+      "end": 13.169,
+      "content": "forget"
+     },
+     {
+      "begin": 13.309,
+      "end": 13.59,
+      "content": "logic,"
+     },
+     {
+      "begin": 14.854,
+      "end": 15.114,
+      "content": "forget"
+     },
+     {
+      "begin": 15.235,
+      "end": 15.596,
+      "content": "everything"
+     },
+     {
+      "begin": 15.616,
+      "end": 15.696,
+      "content": "that"
+     },
+     {
+      "begin": 15.736,
+      "end": 16.017,
+      "content": "seems"
+     },
+     {
+      "begin": 16.157,
+      "end": 16.438,
+      "content": "real,"
+     }
+    ],
+    "align_score": 0.554
+   },
+   {
+    "begin": 16.62,
+    "end": 19.64,
+    "content": "you just...",
+    "confidence": 0.595,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 16.62,
+      "end": 17.9,
+      "content": "you"
+     },
+     {
+      "begin": 17.9,
+      "end": 19.64,
+      "content": "just..."
+     }
+    ],
+    "align_score": 0.047
+   },
+   {
+    "begin": 20.85,
+    "end": 22.619,
+    "content": "Broken promises",
+    "confidence": 0.605,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 20.85,
+      "end": 21.332,
+      "content": "Broken"
+     },
+     {
+      "begin": 21.554,
+      "end": 22.619,
+      "content": "promises"
+     }
+    ],
+    "align_score": 0.822
+   },
+   {
+    "begin": 26.843,
+    "end": 33.26,
+    "content": "Promises Promises Broken promises",
+    "confidence": 0.718,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 26.843,
+      "end": 27.946,
+      "content": "Promises"
+     },
+     {
+      "begin": 29.45,
+      "end": 30.653,
+      "content": "Promises"
+     },
+     {
+      "begin": 31.335,
+      "end": 31.896,
+      "content": "Broken"
+     },
+     {
+      "begin": 32.197,
+      "end": 33.26,
+      "content": "promises"
+     }
+    ],
+    "align_score": 0.824
+   },
+   {
+    "begin": 37.424,
+    "end": 41.62,
+    "content": "Promises Promises",
+    "confidence": 0.895,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 37.424,
+      "end": 38.749,
+      "content": "Promises"
+     },
+     {
+      "begin": 39.914,
+      "end": 41.62,
+      "content": "Promises"
+     }
+    ],
+    "align_score": 0.706
+   },
+   {
+    "begin": 44.603,
+    "end": 53.48,
+    "content": "How could you Now break these hearts, open scars,",
+    "confidence": 0.794,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 44.603,
+      "end": 45.164,
+      "content": "How"
+     },
+     {
+      "begin": 45.946,
+      "end": 46.367,
+      "content": "could"
+     },
+     {
+      "begin": 46.447,
+      "end": 46.707,
+      "content": "you"
+     },
+     {
+      "begin": 47.328,
+      "end": 48.03,
+      "content": "Now"
+     },
+     {
+      "begin": 48.651,
+      "end": 48.971,
+      "content": "break"
+     },
+     {
+      "begin": 49.132,
+      "end": 49.432,
+      "content": "these"
+     },
+     {
+      "begin": 49.913,
+      "end": 50.795,
+      "content": "hearts,"
+     },
+     {
+      "begin": 51.396,
+      "end": 52.157,
+      "content": "open"
+     },
+     {
+      "begin": 52.538,
+      "end": 53.48,
+      "content": "scars,"
+     }
+    ],
+    "align_score": 0.645
+   },
+   {
+    "begin": 53.601,
+    "end": 66.161,
+    "content": "promises I cannot believe it, word is your bomb",
+    "confidence": 0.911,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 53.601,
+      "end": 54.903,
+      "content": "promises"
+     },
+     {
+      "begin": 62.033,
+      "end": 62.053,
+      "content": "I"
+     },
+     {
+      "begin": 62.173,
+      "end": 62.494,
+      "content": "cannot"
+     },
+     {
+      "begin": 62.574,
+      "end": 63.715,
+      "content": "believe"
+     },
+     {
+      "begin": 63.996,
+      "end": 64.056,
+      "content": "it,"
+     },
+     {
+      "begin": 65.618,
+      "end": 65.858,
+      "content": "word"
+     },
+     {
+      "begin": 65.898,
+      "end": 65.958,
+      "content": "is"
+     },
+     {
+      "begin": 65.998,
+      "end": 66.119,
+      "content": "your"
+     },
+     {
+      "begin": 66.161,
+      "end": 66.161,
+      "content": "bomb"
+     }
+    ],
+    "align_score": 0.684
+   },
+   {
+    "begin": 66.161,
+    "end": 71.944,
+    "content": "But I guess that's broken, I guess I was",
+    "confidence": 0.983,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 66.161,
+      "end": 67.906,
+      "content": "But"
+     },
+     {
+      "begin": 67.986,
+      "end": 68.006,
+      "content": "I"
+     },
+     {
+      "begin": 68.127,
+      "end": 68.468,
+      "content": "guess"
+     },
+     {
+      "begin": 68.528,
+      "end": 68.729,
+      "content": "that's"
+     },
+     {
+      "begin": 68.849,
+      "end": 69.33,
+      "content": "broken,"
+     },
+     {
+      "begin": 70.795,
+      "end": 70.815,
+      "content": "I"
+     },
+     {
+      "begin": 70.935,
+      "end": 71.216,
+      "content": "guess"
+     },
+     {
+      "begin": 71.577,
+      "end": 71.597,
+      "content": "I"
+     },
+     {
+      "begin": 71.738,
+      "end": 71.944,
+      "content": "was"
+     }
+    ],
+    "align_score": 0.673
+   },
+   {
+    "begin": 71.944,
+    "end": 73.782,
+    "content": "the one to notice And I'm the only to",
+    "confidence": 0.881,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 71.944,
+      "end": 72.024,
+      "content": "the"
+     },
+     {
+      "begin": 72.205,
+      "end": 72.346,
+      "content": "one"
+     },
+     {
+      "begin": 72.467,
+      "end": 72.668,
+      "content": "to"
+     },
+     {
+      "begin": 72.869,
+      "end": 73.151,
+      "content": "notice"
+     },
+     {
+      "begin": 73.231,
+      "end": 73.312,
+      "content": "And"
+     },
+     {
+      "begin": 73.372,
+      "end": 73.473,
+      "content": "I'm"
+     },
+     {
+      "begin": 73.533,
+      "end": 73.613,
+      "content": "the"
+     },
+     {
+      "begin": 73.782,
+      "end": 73.782,
+      "content": "only"
+     },
+     {
+      "begin": 73.782,
+      "end": 73.782,
+      "content": "to"
+     }
+    ],
+    "align_score": 0.577
+   },
+   {
+    "begin": 73.782,
+    "end": 75.898,
+    "content": "notice your promises",
+    "confidence": 0.992,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 73.782,
+      "end": 74.688,
+      "content": "notice"
+     },
+     {
+      "begin": 74.769,
+      "end": 74.93,
+      "content": "your"
+     },
+     {
+      "begin": 75.071,
+      "end": 75.898,
+      "content": "promises"
+     }
+    ],
+    "align_score": 0.891
+   },
+   {
+    "begin": 87.505,
+    "end": 90.557,
+    "content": "Cause your actions don't align with your words",
+    "confidence": 0.867,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 87.505,
+      "end": 87.685,
+      "content": "Cause"
+     },
+     {
+      "begin": 87.766,
+      "end": 88.047,
+      "content": "your"
+     },
+     {
+      "begin": 88.308,
+      "end": 88.649,
+      "content": "actions"
+     },
+     {
+      "begin": 88.71,
+      "end": 88.931,
+      "content": "don't"
+     },
+     {
+      "begin": 89.031,
+      "end": 89.453,
+      "content": "align"
+     },
+     {
+      "begin": 89.573,
+      "end": 89.714,
+      "content": "with"
+     },
+     {
+      "begin": 89.814,
+      "end": 89.975,
+      "content": "your"
+     },
+     {
+      "begin": 90.075,
+      "end": 90.557,
+      "content": "words"
+     }
+    ],
+    "align_score": 0.838
+   },
+   {
+    "begin": 92.747,
+    "end": 94.863,
+    "content": "I was supposed to be number one, but you",
+    "confidence": 0.981,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 92.747,
+      "end": 92.767,
+      "content": "I"
+     },
+     {
+      "begin": 92.847,
+      "end": 92.968,
+      "content": "was"
+     },
+     {
+      "begin": 92.988,
+      "end": 93.39,
+      "content": "supposed"
+     },
+     {
+      "begin": 93.41,
+      "end": 93.47,
+      "content": "to"
+     },
+     {
+      "begin": 93.531,
+      "end": 93.611,
+      "content": "be"
+     },
+     {
+      "begin": 93.732,
+      "end": 94.053,
+      "content": "number"
+     },
+     {
+      "begin": 94.234,
+      "end": 94.335,
+      "content": "one,"
+     },
+     {
+      "begin": 94.415,
+      "end": 94.556,
+      "content": "but"
+     },
+     {
+      "begin": 94.616,
+      "end": 94.863,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.662
+   },
+   {
+    "begin": 94.863,
+    "end": 99.079,
+    "content": "put you first Yeah, it hurts",
+    "confidence": 0.992,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 94.863,
+      "end": 95.044,
+      "content": "put"
+     },
+     {
+      "begin": 95.144,
+      "end": 95.485,
+      "content": "you"
+     },
+     {
+      "begin": 95.826,
+      "end": 96.288,
+      "content": "first"
+     },
+     {
+      "begin": 97.553,
+      "end": 97.774,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 97.854,
+      "end": 97.935,
+      "content": "it"
+     },
+     {
+      "begin": 98.075,
+      "end": 99.079,
+      "content": "hurts"
+     }
+    ],
+    "align_score": 0.637
+   },
+   {
+    "begin": 100.328,
+    "end": 101.96,
+    "content": "I got burned",
+    "confidence": 0.911,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 100.328,
+      "end": 100.348,
+      "content": "I"
+     },
+     {
+      "begin": 100.489,
+      "end": 100.69,
+      "content": "got"
+     },
+     {
+      "begin": 100.751,
+      "end": 101.96,
+      "content": "burned"
+     }
+    ],
+    "align_score": 0.538
+   },
+   {
+    "begin": 101.96,
+    "end": 108.04,
+    "content": "But I learned That you can't keep your promises",
+    "confidence": 0.853,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 101.96,
+      "end": 102.321,
+      "content": "But"
+     },
+     {
+      "begin": 103.425,
+      "end": 103.445,
+      "content": "I"
+     },
+     {
+      "begin": 103.585,
+      "end": 103.987,
+      "content": "learned"
+     },
+     {
+      "begin": 105.331,
+      "end": 105.472,
+      "content": "That"
+     },
+     {
+      "begin": 105.552,
+      "end": 105.712,
+      "content": "you"
+     },
+     {
+      "begin": 105.913,
+      "end": 106.174,
+      "content": "can't"
+     },
+     {
+      "begin": 106.234,
+      "end": 106.455,
+      "content": "keep"
+     },
+     {
+      "begin": 106.535,
+      "end": 106.716,
+      "content": "your"
+     },
+     {
+      "begin": 106.836,
+      "end": 108.04,
+      "content": "promises"
+     }
+    ],
+    "align_score": 0.82
+   },
+   {
+    "begin": 109.424,
+    "end": 113.398,
+    "content": "Your promises Girl, that's what our only problem is",
+    "confidence": 0.978,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 109.424,
+      "end": 109.545,
+      "content": "Your"
+     },
+     {
+      "begin": 109.585,
+      "end": 110.568,
+      "content": "promises"
+     },
+     {
+      "begin": 110.889,
+      "end": 111.09,
+      "content": "Girl,"
+     },
+     {
+      "begin": 111.11,
+      "end": 111.371,
+      "content": "that's"
+     },
+     {
+      "begin": 111.451,
+      "end": 111.632,
+      "content": "what"
+     },
+     {
+      "begin": 111.752,
+      "end": 111.812,
+      "content": "our"
+     },
+     {
+      "begin": 111.953,
+      "end": 112.154,
+      "content": "only"
+     },
+     {
+      "begin": 112.274,
+      "end": 112.776,
+      "content": "problem"
+     },
+     {
+      "begin": 113.157,
+      "end": 113.398,
+      "content": "is"
+     }
+    ],
+    "align_score": 0.54
+   },
+   {
+    "begin": 114.587,
+    "end": 116.901,
+    "content": "We get along so well Till you break your",
+    "confidence": 0.928,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 114.587,
+      "end": 114.707,
+      "content": "We"
+     },
+     {
+      "begin": 114.908,
+      "end": 115.069,
+      "content": "get"
+     },
+     {
+      "begin": 115.169,
+      "end": 115.53,
+      "content": "along"
+     },
+     {
+      "begin": 115.611,
+      "end": 115.771,
+      "content": "so"
+     },
+     {
+      "begin": 115.932,
+      "end": 116.253,
+      "content": "well"
+     },
+     {
+      "begin": 116.354,
+      "end": 116.594,
+      "content": "Till"
+     },
+     {
+      "begin": 116.675,
+      "end": 116.775,
+      "content": "you"
+     },
+     {
+      "begin": 116.901,
+      "end": 116.901,
+      "content": "break"
+     },
+     {
+      "begin": 116.901,
+      "end": 116.901,
+      "content": "your"
+     }
+    ],
+    "align_score": 0.852
+   },
+   {
+    "begin": 116.901,
+    "end": 118.84,
+    "content": "promises",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 116.901,
+      "end": 118.84,
+      "content": "promises"
+     }
+    ],
+    "align_score": 0.456
+   },
+   {
+    "begin": 120.208,
+    "end": 121.38,
+    "content": "Promises",
+    "confidence": 0.976,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 120.208,
+      "end": 121.38,
+      "content": "Promises"
+     }
+    ],
+    "align_score": 0.572
+   },
+   {
+    "begin": 122.65,
+    "end": 123.999,
+    "content": "Your promises",
+    "confidence": 0.983,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 122.65,
+      "end": 122.791,
+      "content": "Your"
+     },
+     {
+      "begin": 122.871,
+      "end": 123.999,
+      "content": "promises"
+     }
+    ],
+    "align_score": 0.796
+   },
+   {
+    "begin": 126.867,
+    "end": 128.997,
+    "content": "You knew you wouldn't do that",
+    "confidence": 0.946,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 126.867,
+      "end": 126.987,
+      "content": "You"
+     },
+     {
+      "begin": 127.269,
+      "end": 127.449,
+      "content": "knew"
+     },
+     {
+      "begin": 127.57,
+      "end": 127.731,
+      "content": "you"
+     },
+     {
+      "begin": 127.892,
+      "end": 128.113,
+      "content": "wouldn't"
+     },
+     {
+      "begin": 128.193,
+      "end": 128.374,
+      "content": "do"
+     },
+     {
+      "begin": 128.917,
+      "end": 128.997,
+      "content": "that"
+     }
+    ],
+    "align_score": 0.495
+   },
+   {
+    "begin": 130.865,
+    "end": 133.063,
+    "content": "Fuck you bitch, get back in the kitchen and",
+    "confidence": 0.899,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 130.865,
+      "end": 131.187,
+      "content": "Fuck"
+     },
+     {
+      "begin": 131.227,
+      "end": 131.328,
+      "content": "you"
+     },
+     {
+      "begin": 131.569,
+      "end": 131.81,
+      "content": "bitch,"
+     },
+     {
+      "begin": 131.871,
+      "end": 132.052,
+      "content": "get"
+     },
+     {
+      "begin": 132.112,
+      "end": 132.273,
+      "content": "back"
+     },
+     {
+      "begin": 132.373,
+      "end": 132.414,
+      "content": "in"
+     },
+     {
+      "begin": 132.474,
+      "end": 132.534,
+      "content": "the"
+     },
+     {
+      "begin": 132.615,
+      "end": 132.896,
+      "content": "kitchen"
+     },
+     {
+      "begin": 132.977,
+      "end": 133.063,
+      "content": "and"
+     }
+    ],
+    "align_score": 0.647
+   },
+   {
+    "begin": 133.063,
+    "end": 135.802,
+    "content": "make my food fast You said you would make",
+    "confidence": 0.971,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 133.063,
+      "end": 133.224,
+      "content": "make"
+     },
+     {
+      "begin": 133.264,
+      "end": 133.365,
+      "content": "my"
+     },
+     {
+      "begin": 133.505,
+      "end": 133.726,
+      "content": "food"
+     },
+     {
+      "begin": 133.827,
+      "end": 134.289,
+      "content": "fast"
+     },
+     {
+      "begin": 134.912,
+      "end": 135.093,
+      "content": "You"
+     },
+     {
+      "begin": 135.274,
+      "end": 135.555,
+      "content": "said"
+     },
+     {
+      "begin": 135.635,
+      "end": 135.716,
+      "content": "you"
+     },
+     {
+      "begin": 135.756,
+      "end": 135.802,
+      "content": "would"
+     },
+     {
+      "begin": 135.802,
+      "end": 135.802,
+      "content": "make"
+     }
+    ],
+    "align_score": 0.688
+   },
+   {
+    "begin": 135.802,
+    "end": 139.262,
+    "content": "spaghetti You said you would give me that hattie",
+    "confidence": 0.935,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 135.802,
+      "end": 136.766,
+      "content": "spaghetti"
+     },
+     {
+      "begin": 137.128,
+      "end": 137.228,
+      "content": "You"
+     },
+     {
+      "begin": 137.469,
+      "end": 137.71,
+      "content": "said"
+     },
+     {
+      "begin": 137.771,
+      "end": 137.831,
+      "content": "you"
+     },
+     {
+      "begin": 137.851,
+      "end": 138.012,
+      "content": "would"
+     },
+     {
+      "begin": 138.052,
+      "end": 138.192,
+      "content": "give"
+     },
+     {
+      "begin": 138.253,
+      "end": 138.313,
+      "content": "me"
+     },
+     {
+      "begin": 138.393,
+      "end": 138.534,
+      "content": "that"
+     },
+     {
+      "begin": 138.614,
+      "end": 139.262,
+      "content": "hattie"
+     }
+    ],
+    "align_score": 0.537
+   },
+   {
+    "begin": 139.262,
+    "end": 144.619,
+    "content": "You said, you said I could fuck your girlfriend,",
+    "confidence": 0.891,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 139.262,
+      "end": 139.402,
+      "content": "You"
+     },
+     {
+      "begin": 140.245,
+      "end": 140.526,
+      "content": "said,"
+     },
+     {
+      "begin": 141.188,
+      "end": 141.308,
+      "content": "you"
+     },
+     {
+      "begin": 141.549,
+      "end": 141.85,
+      "content": "said"
+     },
+     {
+      "begin": 143.535,
+      "end": 143.555,
+      "content": "I"
+     },
+     {
+      "begin": 143.615,
+      "end": 143.736,
+      "content": "could"
+     },
+     {
+      "begin": 143.776,
+      "end": 143.936,
+      "content": "fuck"
+     },
+     {
+      "begin": 143.977,
+      "end": 144.077,
+      "content": "your"
+     },
+     {
+      "begin": 144.117,
+      "end": 144.619,
+      "content": "girlfriend,"
+     }
+    ],
+    "align_score": 0.55
+   },
+   {
+    "begin": 144.644,
+    "end": 147.357,
+    "content": "you would let me You said, you said",
+    "confidence": 0.988,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 144.644,
+      "end": 144.724,
+      "content": "you"
+     },
+     {
+      "begin": 144.744,
+      "end": 144.865,
+      "content": "would"
+     },
+     {
+      "begin": 144.945,
+      "end": 145.086,
+      "content": "let"
+     },
+     {
+      "begin": 145.166,
+      "end": 145.227,
+      "content": "me"
+     },
+     {
+      "begin": 145.327,
+      "end": 145.468,
+      "content": "You"
+     },
+     {
+      "begin": 145.689,
+      "end": 145.95,
+      "content": "said,"
+     },
+     {
+      "begin": 146.533,
+      "end": 146.674,
+      "content": "you"
+     },
+     {
+      "begin": 146.915,
+      "end": 147.357,
+      "content": "said"
+     }
+    ],
+    "align_score": 0.74
+   },
+   {
+    "begin": 148.548,
+    "end": 149.656,
+    "content": "All these broken promises",
+    "confidence": 0.97,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 148.548,
+      "end": 148.629,
+      "content": "All"
+     },
+     {
+      "begin": 148.669,
+      "end": 148.79,
+      "content": "these"
+     },
+     {
+      "begin": 148.83,
+      "end": 149.092,
+      "content": "broken"
+     },
+     {
+      "begin": 149.153,
+      "end": 149.656,
+      "content": "promises"
+     }
+    ],
+    "align_score": 0.691
+   },
+   {
+    "begin": 153.765,
+    "end": 156.702,
+    "content": "And I don't got patience for this shit And",
+    "confidence": 0.936,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 153.765,
+      "end": 153.825,
+      "content": "And"
+     },
+     {
+      "begin": 153.966,
+      "end": 153.986,
+      "content": "I"
+     },
+     {
+      "begin": 154.046,
+      "end": 154.187,
+      "content": "don't"
+     },
+     {
+      "begin": 154.227,
+      "end": 154.347,
+      "content": "got"
+     },
+     {
+      "begin": 154.448,
+      "end": 154.789,
+      "content": "patience"
+     },
+     {
+      "begin": 154.85,
+      "end": 154.91,
+      "content": "for"
+     },
+     {
+      "begin": 154.97,
+      "end": 155.051,
+      "content": "this"
+     },
+     {
+      "begin": 155.211,
+      "end": 155.412,
+      "content": "shit"
+     },
+     {
+      "begin": 156.477,
+      "end": 156.702,
+      "content": "And"
+     }
+    ],
+    "align_score": 0.783
+   },
+   {
+    "begin": 156.702,
+    "end": 162.158,
+    "content": "I don't, I don't, I, I, I,",
+    "confidence": 0.979,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 156.702,
+      "end": 156.722,
+      "content": "I"
+     },
+     {
+      "begin": 156.762,
+      "end": 156.923,
+      "content": "don't,"
+     },
+     {
+      "begin": 158.427,
+      "end": 158.447,
+      "content": "I"
+     },
+     {
+      "begin": 158.508,
+      "end": 158.648,
+      "content": "don't,"
+     },
+     {
+      "begin": 159.691,
+      "end": 159.711,
+      "content": "I,"
+     },
+     {
+      "begin": 161.175,
+      "end": 161.195,
+      "content": "I,"
+     },
+     {
+      "begin": 162.138,
+      "end": 162.158,
+      "content": "I,"
+     }
+    ],
+    "align_score": 0.781
+   },
+   {
+    "begin": 163.305,
+    "end": 164.735,
+    "content": "you, you and me",
+    "confidence": 0.925,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 163.305,
+      "end": 163.466,
+      "content": "you,"
+     },
+     {
+      "begin": 164.272,
+      "end": 164.393,
+      "content": "you"
+     },
+     {
+      "begin": 164.513,
+      "end": 164.594,
+      "content": "and"
+     },
+     {
+      "begin": 164.634,
+      "end": 164.735,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.787
+   },
+   {
+    "begin": 166.146,
+    "end": 168.505,
+    "content": "This is the end of you and me This",
+    "confidence": 0.904,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 166.146,
+      "end": 166.246,
+      "content": "This"
+     },
+     {
+      "begin": 166.286,
+      "end": 166.347,
+      "content": "is"
+     },
+     {
+      "begin": 166.387,
+      "end": 166.467,
+      "content": "the"
+     },
+     {
+      "begin": 166.588,
+      "end": 166.668,
+      "content": "end"
+     },
+     {
+      "begin": 166.749,
+      "end": 166.789,
+      "content": "of"
+     },
+     {
+      "begin": 166.849,
+      "end": 166.97,
+      "content": "you"
+     },
+     {
+      "begin": 167.05,
+      "end": 167.13,
+      "content": "and"
+     },
+     {
+      "begin": 167.171,
+      "end": 167.251,
+      "content": "me"
+     },
+     {
+      "begin": 168.336,
+      "end": 168.505,
+      "content": "This"
+     }
+    ],
+    "align_score": 0.558
+   },
+   {
+    "begin": 168.505,
+    "end": 170.56,
+    "content": "song is more like a eulogy",
+    "confidence": 0.973,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 168.505,
+      "end": 168.747,
+      "content": "song"
+     },
+     {
+      "begin": 168.807,
+      "end": 168.868,
+      "content": "is"
+     },
+     {
+      "begin": 168.908,
+      "end": 169.089,
+      "content": "more"
+     },
+     {
+      "begin": 169.129,
+      "end": 169.271,
+      "content": "like"
+     },
+     {
+      "begin": 169.311,
+      "end": 169.331,
+      "content": "a"
+     },
+     {
+      "begin": 169.412,
+      "end": 170.56,
+      "content": "eulogy"
+     }
+    ],
+    "align_score": 0.676
+   },
+   {
+    "begin": 173.167,
+    "end": 175.157,
+    "content": "I can't trust you no more",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 173.167,
+      "end": 173.187,
+      "content": "I"
+     },
+     {
+      "begin": 173.347,
+      "end": 173.589,
+      "content": "can't"
+     },
+     {
+      "begin": 173.649,
+      "end": 174.031,
+      "content": "trust"
+     },
+     {
+      "begin": 174.132,
+      "end": 174.413,
+      "content": "you"
+     },
+     {
+      "begin": 174.514,
+      "end": 174.856,
+      "content": "no"
+     },
+     {
+      "begin": 175.077,
+      "end": 175.157,
+      "content": "more"
+     }
+    ],
+    "align_score": 0.223
+   },
+   {
+    "begin": 177.045,
+    "end": 180.223,
+    "content": "I wish I didn't love you no more Cause",
+    "confidence": 0.985,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 177.045,
+      "end": 177.065,
+      "content": "I"
+     },
+     {
+      "begin": 177.165,
+      "end": 177.346,
+      "content": "wish"
+     },
+     {
+      "begin": 177.527,
+      "end": 177.547,
+      "content": "I"
+     },
+     {
+      "begin": 177.647,
+      "end": 177.928,
+      "content": "didn't"
+     },
+     {
+      "begin": 178.049,
+      "end": 178.41,
+      "content": "love"
+     },
+     {
+      "begin": 178.471,
+      "end": 178.571,
+      "content": "you"
+     },
+     {
+      "begin": 178.651,
+      "end": 178.772,
+      "content": "no"
+     },
+     {
+      "begin": 178.892,
+      "end": 179.395,
+      "content": "more"
+     },
+     {
+      "begin": 179.977,
+      "end": 180.223,
+      "content": "Cause"
+     }
+    ],
+    "align_score": 0.853
+   },
+   {
+    "begin": 180.223,
+    "end": 184.363,
+    "content": "loving you hurts so hard Loving you hurts so",
+    "confidence": 0.931,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 180.223,
+      "end": 180.584,
+      "content": "loving"
+     },
+     {
+      "begin": 180.644,
+      "end": 180.725,
+      "content": "you"
+     },
+     {
+      "begin": 180.845,
+      "end": 181.006,
+      "content": "hurts"
+     },
+     {
+      "begin": 181.146,
+      "end": 181.407,
+      "content": "so"
+     },
+     {
+      "begin": 181.548,
+      "end": 181.95,
+      "content": "hard"
+     },
+     {
+      "begin": 182.873,
+      "end": 183.154,
+      "content": "Loving"
+     },
+     {
+      "begin": 183.194,
+      "end": 183.275,
+      "content": "you"
+     },
+     {
+      "begin": 183.395,
+      "end": 183.737,
+      "content": "hurts"
+     },
+     {
+      "begin": 184.363,
+      "end": 184.363,
+      "content": "so"
+     }
+    ],
+    "align_score": 0.711
+   },
+   {
+    "begin": 184.363,
+    "end": 188.578,
+    "content": "good And loving you hurt so far Fuck you",
+    "confidence": 0.777,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 184.363,
+      "end": 184.745,
+      "content": "good"
+     },
+     {
+      "begin": 185.447,
+      "end": 185.527,
+      "content": "And"
+     },
+     {
+      "begin": 185.567,
+      "end": 185.808,
+      "content": "loving"
+     },
+     {
+      "begin": 185.828,
+      "end": 185.929,
+      "content": "you"
+     },
+     {
+      "begin": 186.109,
+      "end": 186.27,
+      "content": "hurt"
+     },
+     {
+      "begin": 186.41,
+      "end": 186.611,
+      "content": "so"
+     },
+     {
+      "begin": 186.812,
+      "end": 187.153,
+      "content": "far"
+     },
+     {
+      "begin": 188.156,
+      "end": 188.357,
+      "content": "Fuck"
+     },
+     {
+      "begin": 188.437,
+      "end": 188.578,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.46
+   },
+   {
+    "begin": 188.702,
+    "end": 193.078,
+    "content": "bitch I wish I could keep my promises too",
+    "confidence": 0.857,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 188.702,
+      "end": 188.883,
+      "content": "bitch"
+     },
+     {
+      "begin": 189.365,
+      "end": 189.385,
+      "content": "I"
+     },
+     {
+      "begin": 189.525,
+      "end": 189.907,
+      "content": "wish"
+     },
+     {
+      "begin": 190.69,
+      "end": 190.71,
+      "content": "I"
+     },
+     {
+      "begin": 190.89,
+      "end": 191.191,
+      "content": "could"
+     },
+     {
+      "begin": 191.452,
+      "end": 191.653,
+      "content": "keep"
+     },
+     {
+      "begin": 191.753,
+      "end": 191.894,
+      "content": "my"
+     },
+     {
+      "begin": 192.034,
+      "end": 192.697,
+      "content": "promises"
+     },
+     {
+      "begin": 192.817,
+      "end": 193.078,
+      "content": "too"
+     }
+    ],
+    "align_score": 0.788
+   },
+   {
+    "begin": 194.265,
+    "end": 197.364,
+    "content": "But I promise this to you Even though my",
+    "confidence": 0.967,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 194.265,
+      "end": 194.385,
+      "content": "But"
+     },
+     {
+      "begin": 194.466,
+      "end": 194.486,
+      "content": "I"
+     },
+     {
+      "begin": 194.606,
+      "end": 195.108,
+      "content": "promise"
+     },
+     {
+      "begin": 195.189,
+      "end": 195.329,
+      "content": "this"
+     },
+     {
+      "begin": 195.43,
+      "end": 195.47,
+      "content": "to"
+     },
+     {
+      "begin": 195.57,
+      "end": 195.691,
+      "content": "you"
+     },
+     {
+      "begin": 196.796,
+      "end": 196.936,
+      "content": "Even"
+     },
+     {
+      "begin": 196.976,
+      "end": 197.338,
+      "content": "though"
+     },
+     {
+      "begin": 197.364,
+      "end": 197.364,
+      "content": "my"
+     }
+    ],
+    "align_score": 0.76
+   },
+   {
+    "begin": 197.364,
+    "end": 199.617,
+    "content": "word doesn't mean shit right now Cause I keep",
+    "confidence": 0.965,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 197.364,
+      "end": 197.686,
+      "content": "word"
+     },
+     {
+      "begin": 197.786,
+      "end": 198.028,
+      "content": "doesn't"
+     },
+     {
+      "begin": 198.068,
+      "end": 198.269,
+      "content": "mean"
+     },
+     {
+      "begin": 198.329,
+      "end": 198.49,
+      "content": "shit"
+     },
+     {
+      "begin": 198.591,
+      "end": 198.752,
+      "content": "right"
+     },
+     {
+      "begin": 198.893,
+      "end": 199.054,
+      "content": "now"
+     },
+     {
+      "begin": 199.215,
+      "end": 199.335,
+      "content": "Cause"
+     },
+     {
+      "begin": 199.375,
+      "end": 199.396,
+      "content": "I"
+     },
+     {
+      "begin": 199.496,
+      "end": 199.617,
+      "content": "keep"
+     }
+    ],
+    "align_score": 0.799
+   },
+   {
+    "begin": 199.685,
+    "end": 201.175,
+    "content": "my breaking promises to you",
+    "confidence": 0.92,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 199.685,
+      "end": 199.745,
+      "content": "my"
+     },
+     {
+      "begin": 199.866,
+      "end": 200.168,
+      "content": "breaking"
+     },
+     {
+      "begin": 200.249,
+      "end": 200.793,
+      "content": "promises"
+     },
+     {
+      "begin": 200.873,
+      "end": 200.974,
+      "content": "to"
+     },
+     {
+      "begin": 201.054,
+      "end": 201.175,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.842
+   },
+   {
+    "begin": 202.585,
+    "end": 205.297,
+    "content": "That's what my problem is I can't keep no",
+    "confidence": 0.994,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 202.585,
+      "end": 202.705,
+      "content": "That's"
+     },
+     {
+      "begin": 202.726,
+      "end": 202.806,
+      "content": "what"
+     },
+     {
+      "begin": 202.866,
+      "end": 202.926,
+      "content": "my"
+     },
+     {
+      "begin": 203.027,
+      "end": 203.489,
+      "content": "problem"
+     },
+     {
+      "begin": 203.69,
+      "end": 203.931,
+      "content": "is"
+     },
+     {
+      "begin": 204.413,
+      "end": 204.433,
+      "content": "I"
+     },
+     {
+      "begin": 204.574,
+      "end": 204.855,
+      "content": "can't"
+     },
+     {
+      "begin": 204.916,
+      "end": 205.096,
+      "content": "keep"
+     },
+     {
+      "begin": 205.197,
+      "end": 205.297,
+      "content": "no"
+     }
+    ],
+    "align_score": 0.75
+   },
+   {
+    "begin": 205.463,
+    "end": 209.638,
+    "content": "promises And you can't keep no promises And you",
+    "confidence": 0.968,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 205.463,
+      "end": 206.466,
+      "content": "promises"
+     },
+     {
+      "begin": 206.767,
+      "end": 206.828,
+      "content": "And"
+     },
+     {
+      "begin": 206.868,
+      "end": 207.008,
+      "content": "you"
+     },
+     {
+      "begin": 207.249,
+      "end": 207.49,
+      "content": "can't"
+     },
+     {
+      "begin": 207.57,
+      "end": 207.751,
+      "content": "keep"
+     },
+     {
+      "begin": 207.851,
+      "end": 207.932,
+      "content": "no"
+     },
+     {
+      "begin": 208.112,
+      "end": 209.076,
+      "content": "promises"
+     },
+     {
+      "begin": 209.417,
+      "end": 209.477,
+      "content": "And"
+     },
+     {
+      "begin": 209.517,
+      "end": 209.638,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.553
+   },
+   {
+    "begin": 209.845,
+    "end": 211.899,
+    "content": "can't keep no promises",
+    "confidence": 1,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 209.845,
+      "end": 210.087,
+      "content": "can't"
+     },
+     {
+      "begin": 210.147,
+      "end": 210.329,
+      "content": "keep"
+     },
+     {
+      "begin": 210.429,
+      "end": 210.55,
+      "content": "no"
+     },
+     {
+      "begin": 210.751,
+      "end": 211.899,
+      "content": "promises"
+     }
+    ],
+    "align_score": 0.794
+   },
+   {
+    "begin": 214.285,
+    "end": 219.779,
+    "content": "I get tired, I've been flying higher now Fuck",
+    "confidence": 0.846,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 214.285,
+      "end": 214.325,
+      "content": "I"
+     },
+     {
+      "begin": 214.526,
+      "end": 214.746,
+      "content": "get"
+     },
+     {
+      "begin": 214.907,
+      "end": 215.608,
+      "content": "tired,"
+     },
+     {
+      "begin": 215.989,
+      "end": 216.19,
+      "content": "I've"
+     },
+     {
+      "begin": 216.25,
+      "end": 216.451,
+      "content": "been"
+     },
+     {
+      "begin": 216.691,
+      "end": 217.333,
+      "content": "flying"
+     },
+     {
+      "begin": 217.573,
+      "end": 218.235,
+      "content": "higher"
+     },
+     {
+      "begin": 218.456,
+      "end": 218.716,
+      "content": "now"
+     },
+     {
+      "begin": 219.298,
+      "end": 219.779,
+      "content": "Fuck"
+     }
+    ],
+    "align_score": 0.647
+   },
+   {
+    "begin": 219.883,
+    "end": 224.999,
+    "content": "it, buy and dive and skyline diving Wow, promises,",
+    "confidence": 0.668,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 219.883,
+      "end": 219.983,
+      "content": "it,"
+     },
+     {
+      "begin": 220.164,
+      "end": 220.485,
+      "content": "buy"
+     },
+     {
+      "begin": 220.826,
+      "end": 220.986,
+      "content": "and"
+     },
+     {
+      "begin": 221.067,
+      "end": 221.528,
+      "content": "dive"
+     },
+     {
+      "begin": 221.649,
+      "end": 221.909,
+      "content": "and"
+     },
+     {
+      "begin": 221.949,
+      "end": 222.692,
+      "content": "skyline"
+     },
+     {
+      "begin": 222.832,
+      "end": 223.454,
+      "content": "diving"
+     },
+     {
+      "begin": 223.735,
+      "end": 223.956,
+      "content": "Wow,"
+     },
+     {
+      "begin": 224.136,
+      "end": 224.999,
+      "content": "promises,"
+     }
+    ],
+    "align_score": 0.543
+   },
+   {
+    "begin": 225.83,
+    "end": 226.859,
+    "content": "promises",
+    "confidence": 0.99,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 225.83,
+      "end": 226.859,
+      "content": "promises"
+     }
+    ],
+    "align_score": 0.639
+   },
+   {
+    "begin": 228.229,
+    "end": 229.236,
+    "content": "Promises Promisers.",
+    "confidence": 0.586,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 228.229,
+      "end": 228.813,
+      "content": "Promises"
+     },
+     {
+      "begin": 228.954,
+      "end": 229.236,
+      "content": "Promisers."
+     }
+    ],
+    "align_score": 0.327
+   }
+  ]
+ }
+}

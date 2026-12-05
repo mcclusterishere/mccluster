@@ -1,0 +1,887 @@
+{
+ "duration_seconds": 96,
+ "language": "en",
+ "songTitle": "Here",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T21:28:37.308Z",
+  "confidence": 0.849,
+  "mismatched_lines": 0,
+  "sheet_lines": 0,
+  "heard_words": 133,
+  "ctc_aligned_lines": 18,
+  "timing": {
+   "align_seconds": 8.6,
+   "separate_seconds": 53.8,
+   "asr_seconds": 54.6,
+   "map_seconds": 0
+  }
+ },
+ "plain": "I have no fear, my cluster is here.\nHe -he -he -he.\nHe -he -he -he.\nI have no fear, my cluster is here.\nHey -he -he -he.\nSince we were born, they tried to kill us,\nbut it pays to be resilient.\nI leave the hatin' to the critics I'm buildin'\nnations from the pillage\nLike a militia on a mission We make it\nkillin' for a livin'\nSavin' our haters for a livin' But they still\npaint us as a villain\nHave no fear, but Cluster is here Have no\nfear, but Cluster is here I have no fear,\nmy cluster is here, I have no fear, my\ncluster is here, I have no fear, I have\nno fear, my class are easy.\nI have no fear, my class are easy.",
+ "timed": {
+  "line": [
+   {
+    "begin": 0.563,
+    "end": 3.478,
+    "content": "I have no fear, my cluster is here.",
+    "confidence": 0.743,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 0.563,
+      "end": 0.583,
+      "content": "I"
+     },
+     {
+      "begin": 0.744,
+      "end": 0.885,
+      "content": "have"
+     },
+     {
+      "begin": 0.965,
+      "end": 1.146,
+      "content": "no"
+     },
+     {
+      "begin": 1.407,
+      "end": 1.729,
+      "content": "fear,"
+     },
+     {
+      "begin": 1.789,
+      "end": 1.85,
+      "content": "my"
+     },
+     {
+      "begin": 1.991,
+      "end": 2.614,
+      "content": "cluster"
+     },
+     {
+      "begin": 2.795,
+      "end": 2.915,
+      "content": "is"
+     },
+     {
+      "begin": 2.956,
+      "end": 3.478,
+      "content": "here."
+     }
+    ],
+    "align_score": 0.452
+   },
+   {
+    "begin": 6.265,
+    "end": 8.305,
+    "content": "He -he -he -he.",
+    "confidence": 0.535,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 6.265,
+      "end": 6.447,
+      "content": "He"
+     },
+     {
+      "begin": 6.728,
+      "end": 6.949,
+      "content": "-he"
+     },
+     {
+      "begin": 7.07,
+      "end": 7.131,
+      "content": "-he"
+     },
+     {
+      "begin": 8.297,
+      "end": 8.305,
+      "content": "-he."
+     }
+    ],
+    "align_score": 0.258
+   },
+   {
+    "begin": 8.305,
+    "end": 10.398,
+    "content": "He -he -he -he.",
+    "confidence": 0.75,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 8.305,
+      "end": 8.586,
+      "content": "He"
+     },
+     {
+      "begin": 9.714,
+      "end": 10.177,
+      "content": "-he"
+     },
+     {
+      "begin": 10.277,
+      "end": 10.318,
+      "content": "-he"
+     },
+     {
+      "begin": 10.358,
+      "end": 10.398,
+      "content": "-he."
+     }
+    ],
+    "align_score": 0.125
+   },
+   {
+    "begin": 13.925,
+    "end": 16.578,
+    "content": "I have no fear, my cluster is here.",
+    "confidence": 0.98,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.925,
+      "end": 13.945,
+      "content": "I"
+     },
+     {
+      "begin": 14.026,
+      "end": 14.146,
+      "content": "have"
+     },
+     {
+      "begin": 14.227,
+      "end": 14.367,
+      "content": "no"
+     },
+     {
+      "begin": 14.588,
+      "end": 14.89,
+      "content": "fear,"
+     },
+     {
+      "begin": 15.01,
+      "end": 15.091,
+      "content": "my"
+     },
+     {
+      "begin": 15.211,
+      "end": 15.774,
+      "content": "cluster"
+     },
+     {
+      "begin": 15.915,
+      "end": 16.196,
+      "content": "is"
+     },
+     {
+      "begin": 16.256,
+      "end": 16.578,
+      "content": "here."
+     }
+    ],
+    "align_score": 0.305
+   },
+   {
+    "begin": 18.88,
+    "end": 20.24,
+    "content": "Hey -he -he -he.",
+    "confidence": 0.699,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 18.88,
+      "end": 19.4,
+      "content": "Hey"
+     },
+     {
+      "begin": 19.4,
+      "end": 19.92,
+      "content": "-he"
+     },
+     {
+      "begin": 19.92,
+      "end": 20.1,
+      "content": "-he"
+     },
+     {
+      "begin": 20.1,
+      "end": 20.24,
+      "content": "-he."
+     }
+    ],
+    "align_score": 0.051
+   },
+   {
+    "begin": 23.026,
+    "end": 24.925,
+    "content": "Since we were born, they tried to kill us,",
+    "confidence": 0.869,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 23.026,
+      "end": 23.227,
+      "content": "Since"
+     },
+     {
+      "begin": 23.288,
+      "end": 23.368,
+      "content": "we"
+     },
+     {
+      "begin": 23.449,
+      "end": 23.61,
+      "content": "were"
+     },
+     {
+      "begin": 23.65,
+      "end": 23.811,
+      "content": "born,"
+     },
+     {
+      "begin": 23.871,
+      "end": 23.952,
+      "content": "they"
+     },
+     {
+      "begin": 23.972,
+      "end": 24.153,
+      "content": "tried"
+     },
+     {
+      "begin": 24.173,
+      "end": 24.233,
+      "content": "to"
+     },
+     {
+      "begin": 24.294,
+      "end": 24.495,
+      "content": "kill"
+     },
+     {
+      "begin": 24.925,
+      "end": 24.925,
+      "content": "us,"
+     }
+    ],
+    "align_score": 0.513
+   },
+   {
+    "begin": 24.925,
+    "end": 26.88,
+    "content": "but it pays to be resilient.",
+    "confidence": 0.933,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 24.925,
+      "end": 25.026,
+      "content": "but"
+     },
+     {
+      "begin": 25.167,
+      "end": 25.207,
+      "content": "it"
+     },
+     {
+      "begin": 25.268,
+      "end": 25.53,
+      "content": "pays"
+     },
+     {
+      "begin": 25.57,
+      "end": 25.61,
+      "content": "to"
+     },
+     {
+      "begin": 25.63,
+      "end": 25.711,
+      "content": "be"
+     },
+     {
+      "begin": 25.771,
+      "end": 26.88,
+      "content": "resilient."
+     }
+    ],
+    "align_score": 0.415
+   },
+   {
+    "begin": 29.746,
+    "end": 31.903,
+    "content": "I leave the hatin' to the critics I'm buildin'",
+    "confidence": 0.882,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 29.746,
+      "end": 29.766,
+      "content": "I"
+     },
+     {
+      "begin": 29.887,
+      "end": 30.088,
+      "content": "leave"
+     },
+     {
+      "begin": 30.148,
+      "end": 30.289,
+      "content": "the"
+     },
+     {
+      "begin": 30.369,
+      "end": 30.53,
+      "content": "hatin'"
+     },
+     {
+      "begin": 30.611,
+      "end": 30.711,
+      "content": "to"
+     },
+     {
+      "begin": 30.771,
+      "end": 30.832,
+      "content": "the"
+     },
+     {
+      "begin": 30.932,
+      "end": 31.234,
+      "content": "critics"
+     },
+     {
+      "begin": 31.354,
+      "end": 31.415,
+      "content": "I'm"
+     },
+     {
+      "begin": 31.515,
+      "end": 31.903,
+      "content": "buildin'"
+     }
+    ],
+    "align_score": 0.72
+   },
+   {
+    "begin": 31.903,
+    "end": 33.575,
+    "content": "nations from the pillage",
+    "confidence": 0.89,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 31.903,
+      "end": 32.205,
+      "content": "nations"
+     },
+     {
+      "begin": 32.265,
+      "end": 32.366,
+      "content": "from"
+     },
+     {
+      "begin": 32.407,
+      "end": 32.507,
+      "content": "the"
+     },
+     {
+      "begin": 32.588,
+      "end": 33.575,
+      "content": "pillage"
+     }
+    ],
+    "align_score": 0.501
+   },
+   {
+    "begin": 36.285,
+    "end": 38.283,
+    "content": "Like a militia on a mission We make it",
+    "confidence": 0.909,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.285,
+      "end": 36.466,
+      "content": "Like"
+     },
+     {
+      "begin": 36.587,
+      "end": 36.607,
+      "content": "a"
+     },
+     {
+      "begin": 36.707,
+      "end": 37.15,
+      "content": "militia"
+     },
+     {
+      "begin": 37.25,
+      "end": 37.351,
+      "content": "on"
+     },
+     {
+      "begin": 37.431,
+      "end": 37.451,
+      "content": "a"
+     },
+     {
+      "begin": 37.532,
+      "end": 37.874,
+      "content": "mission"
+     },
+     {
+      "begin": 37.954,
+      "end": 38.034,
+      "content": "We"
+     },
+     {
+      "begin": 38.155,
+      "end": 38.283,
+      "content": "make"
+     },
+     {
+      "begin": 38.283,
+      "end": 38.283,
+      "content": "it"
+     }
+    ],
+    "align_score": 0.606
+   },
+   {
+    "begin": 38.283,
+    "end": 39.715,
+    "content": "killin' for a livin'",
+    "confidence": 0.953,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 38.283,
+      "end": 38.767,
+      "content": "killin'"
+     },
+     {
+      "begin": 38.929,
+      "end": 39.09,
+      "content": "for"
+     },
+     {
+      "begin": 39.171,
+      "end": 39.191,
+      "content": "a"
+     },
+     {
+      "begin": 39.251,
+      "end": 39.715,
+      "content": "livin'"
+     }
+    ],
+    "align_score": 0.303
+   },
+   {
+    "begin": 42.885,
+    "end": 45.197,
+    "content": "Savin' our haters for a livin' But they still",
+    "confidence": 0.971,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.885,
+      "end": 43.347,
+      "content": "Savin'"
+     },
+     {
+      "begin": 43.468,
+      "end": 43.548,
+      "content": "our"
+     },
+     {
+      "begin": 43.608,
+      "end": 43.89,
+      "content": "haters"
+     },
+     {
+      "begin": 43.93,
+      "end": 44.091,
+      "content": "for"
+     },
+     {
+      "begin": 44.151,
+      "end": 44.172,
+      "content": "a"
+     },
+     {
+      "begin": 44.232,
+      "end": 44.574,
+      "content": "livin'"
+     },
+     {
+      "begin": 44.614,
+      "end": 44.755,
+      "content": "But"
+     },
+     {
+      "begin": 44.815,
+      "end": 44.936,
+      "content": "they"
+     },
+     {
+      "begin": 44.996,
+      "end": 45.197,
+      "content": "still"
+     }
+    ],
+    "align_score": 0.798
+   },
+   {
+    "begin": 45.225,
+    "end": 46.536,
+    "content": "paint us as a villain",
+    "confidence": 0.942,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.225,
+      "end": 45.447,
+      "content": "paint"
+     },
+     {
+      "begin": 45.488,
+      "end": 45.548,
+      "content": "us"
+     },
+     {
+      "begin": 45.689,
+      "end": 45.75,
+      "content": "as"
+     },
+     {
+      "begin": 45.85,
+      "end": 45.871,
+      "content": "a"
+     },
+     {
+      "begin": 45.951,
+      "end": 46.536,
+      "content": "villain"
+     }
+    ],
+    "align_score": 0.485
+   },
+   {
+    "begin": 50.163,
+    "end": 54.118,
+    "content": "Have no fear, but Cluster is here Have no",
+    "confidence": 0.879,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 50.163,
+      "end": 50.444,
+      "content": "Have"
+     },
+     {
+      "begin": 50.505,
+      "end": 50.625,
+      "content": "no"
+     },
+     {
+      "begin": 50.786,
+      "end": 51.027,
+      "content": "fear,"
+     },
+     {
+      "begin": 51.589,
+      "end": 51.729,
+      "content": "but"
+     },
+     {
+      "begin": 51.809,
+      "end": 52.191,
+      "content": "Cluster"
+     },
+     {
+      "begin": 52.231,
+      "end": 52.331,
+      "content": "is"
+     },
+     {
+      "begin": 52.432,
+      "end": 53.275,
+      "content": "here"
+     },
+     {
+      "begin": 53.636,
+      "end": 53.837,
+      "content": "Have"
+     },
+     {
+      "begin": 53.937,
+      "end": 54.118,
+      "content": "no"
+     }
+    ],
+    "align_score": 0.741
+   },
+   {
+    "begin": 54.323,
+    "end": 57.657,
+    "content": "fear, but Cluster is here I have no fear,",
+    "confidence": 0.907,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 54.323,
+      "end": 54.564,
+      "content": "fear,"
+     },
+     {
+      "begin": 54.625,
+      "end": 54.685,
+      "content": "but"
+     },
+     {
+      "begin": 54.906,
+      "end": 55.508,
+      "content": "Cluster"
+     },
+     {
+      "begin": 55.689,
+      "end": 55.89,
+      "content": "is"
+     },
+     {
+      "begin": 55.95,
+      "end": 56.171,
+      "content": "here"
+     },
+     {
+      "begin": 56.754,
+      "end": 56.774,
+      "content": "I"
+     },
+     {
+      "begin": 56.814,
+      "end": 57.055,
+      "content": "have"
+     },
+     {
+      "begin": 57.135,
+      "end": 57.256,
+      "content": "no"
+     },
+     {
+      "begin": 57.416,
+      "end": 57.657,
+      "content": "fear,"
+     }
+    ],
+    "align_score": 0.47
+   },
+   {
+    "begin": 58.221,
+    "end": 64.921,
+    "content": "my cluster is here, I have no fear, my",
+    "confidence": 0.88,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 58.221,
+      "end": 58.342,
+      "content": "my"
+     },
+     {
+      "begin": 58.482,
+      "end": 58.883,
+      "content": "cluster"
+     },
+     {
+      "begin": 58.983,
+      "end": 59.044,
+      "content": "is"
+     },
+     {
+      "begin": 60.968,
+      "end": 61.77,
+      "content": "here,"
+     },
+     {
+      "begin": 62.091,
+      "end": 62.111,
+      "content": "I"
+     },
+     {
+      "begin": 63.395,
+      "end": 63.635,
+      "content": "have"
+     },
+     {
+      "begin": 63.735,
+      "end": 63.876,
+      "content": "no"
+     },
+     {
+      "begin": 64.016,
+      "end": 64.397,
+      "content": "fear,"
+     },
+     {
+      "begin": 64.838,
+      "end": 64.921,
+      "content": "my"
+     }
+    ],
+    "align_score": 0.508
+   },
+   {
+    "begin": 64.921,
+    "end": 81,
+    "content": "cluster is here, I have no fear, I have",
+    "confidence": 0.865,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 64.921,
+      "end": 67.023,
+      "content": "cluster"
+     },
+     {
+      "begin": 67.704,
+      "end": 67.984,
+      "content": "is"
+     },
+     {
+      "begin": 69.966,
+      "end": 72.009,
+      "content": "here,"
+     },
+     {
+      "begin": 72.129,
+      "end": 72.149,
+      "content": "I"
+     },
+     {
+      "begin": 72.269,
+      "end": 73.731,
+      "content": "have"
+     },
+     {
+      "begin": 73.811,
+      "end": 73.971,
+      "content": "no"
+     },
+     {
+      "begin": 74.171,
+      "end": 75.092,
+      "content": "fear,"
+     },
+     {
+      "begin": 80.278,
+      "end": 80.298,
+      "content": "I"
+     },
+     {
+      "begin": 80.979,
+      "end": 81,
+      "content": "have"
+     }
+    ],
+    "align_score": 0.513
+   },
+   {
+    "begin": 81,
+    "end": 82.534,
+    "content": "no fear, my class are easy.",
+    "confidence": 0.585,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 81,
+      "end": 81.061,
+      "content": "no"
+     },
+     {
+      "begin": 81.162,
+      "end": 81.242,
+      "content": "fear,"
+     },
+     {
+      "begin": 81.323,
+      "end": 81.404,
+      "content": "my"
+     },
+     {
+      "begin": 81.525,
+      "end": 81.969,
+      "content": "class"
+     },
+     {
+      "begin": 82.03,
+      "end": 82.272,
+      "content": "are"
+     },
+     {
+      "begin": 82.292,
+      "end": 82.534,
+      "content": "easy."
+     }
+    ],
+    "align_score": 0.296
+   },
+   {
+    "begin": 93.445,
+    "end": 96.038,
+    "content": "I have no fear, my class are easy.",
+    "confidence": 0.964,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 93.445,
+      "end": 93.486,
+      "content": "I"
+     },
+     {
+      "begin": 93.566,
+      "end": 93.687,
+      "content": "have"
+     },
+     {
+      "begin": 93.767,
+      "end": 93.928,
+      "content": "no"
+     },
+     {
+      "begin": 94.129,
+      "end": 94.37,
+      "content": "fear,"
+     },
+     {
+      "begin": 94.511,
+      "end": 94.611,
+      "content": "my"
+     },
+     {
+      "begin": 94.732,
+      "end": 95.114,
+      "content": "class"
+     },
+     {
+      "begin": 95.234,
+      "end": 95.596,
+      "content": "are"
+     },
+     {
+      "begin": 95.877,
+      "end": 96.038,
+      "content": "easy."
+     }
+    ],
+    "align_score": 0.575
+   }
+  ]
+ }
+}

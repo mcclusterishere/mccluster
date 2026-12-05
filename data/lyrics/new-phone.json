@@ -1,0 +1,1482 @@
+{
+ "duration_seconds": 117,
+ "language": "en",
+ "songTitle": "New Phone",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:33:40.470Z",
+  "confidence": 0.804,
+  "mismatched_lines": 2,
+  "sheet_lines": 0,
+  "heard_words": 216,
+  "ctc_aligned_lines": 36,
+  "timing": {
+   "align_seconds": 11.4,
+   "separate_seconds": 66,
+   "asr_seconds": 76.6,
+   "map_seconds": 0
+  }
+ },
+ "plain": "New phone, new bitch, new crib, new whip, who's\nthis?\nUnder, new shit, awesome, new shit, flip ass, flip\nbeats, you do your thing, I'ma do me,\nDo me, I'ma, do me, flip this, flip that,\ntalk shit, step back, get hit, flip that, whoa,\nwhoa, whoa, don't you copy, do you, not me,\ndo you, do you, not me,\nright away, tsunami,\nwhoa,\nwelcome to Uber 2, fuck around and win a\nprize, say I'm in a super mood, zoom in,\nzoom in, zoom in, down the highway, solve in\na Rubik's cube, Last tour I was on, I\nperformed, they applied at the venue I was born\non a job, you're just calling on a cop\non a menu I ain't my way\nI ain't do this shit my own way\nBoy, how you thought of what day\nI flip whips, flip gas, get this, quit cash\nGo skirt, whiplash, ski mask, free task Walk in,\nwho dat, man, bitchy Flip vests, flip beats, I'ma\ndo me\nI'ma do me, yo.\nI'ma do me, yeah, yeah.\nI'ma do me, yeah, yeah.\nWoo!\nWoo!\nWoo!\nFlip this, rip that, new whip, new cash, new\ncrib, new phone.\nLittle bitch, who's this?\nLittle bitch, who's this?\nWho's this?\nNew phone, who's this?\nNew\nHey, what's good?",
+ "timed": {
+  "line": [
+   {
+    "begin": 11.885,
+    "end": 14.949,
+    "content": "New phone, new bitch, new crib, new whip, who's",
+    "confidence": 0.844,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 11.885,
+      "end": 12.005,
+      "content": "New"
+     },
+     {
+      "begin": 12.066,
+      "end": 12.507,
+      "content": "phone,"
+     },
+     {
+      "begin": 12.628,
+      "end": 12.748,
+      "content": "new"
+     },
+     {
+      "begin": 12.809,
+      "end": 13.21,
+      "content": "bitch,"
+     },
+     {
+      "begin": 13.331,
+      "end": 13.451,
+      "content": "new"
+     },
+     {
+      "begin": 13.512,
+      "end": 13.933,
+      "content": "crib,"
+     },
+     {
+      "begin": 14.054,
+      "end": 14.174,
+      "content": "new"
+     },
+     {
+      "begin": 14.235,
+      "end": 14.596,
+      "content": "whip,"
+     },
+     {
+      "begin": 14.737,
+      "end": 14.949,
+      "content": "who's"
+     }
+    ],
+    "align_score": 0.456
+   },
+   {
+    "begin": 14.949,
+    "end": 15.172,
+    "content": "this?",
+    "confidence": 0.99,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 14.949,
+      "end": 15.172,
+      "content": "this?"
+     }
+    ],
+    "align_score": 0.422
+   },
+   {
+    "begin": 16.263,
+    "end": 20.043,
+    "content": "Under, new shit, awesome, new shit, flip ass, flip",
+    "confidence": 0.848,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 16.263,
+      "end": 16.504,
+      "content": "Under,"
+     },
+     {
+      "begin": 16.926,
+      "end": 17.026,
+      "content": "new"
+     },
+     {
+      "begin": 17.066,
+      "end": 17.267,
+      "content": "shit,"
+     },
+     {
+      "begin": 17.689,
+      "end": 18.01,
+      "content": "awesome,"
+     },
+     {
+      "begin": 18.391,
+      "end": 18.512,
+      "content": "new"
+     },
+     {
+      "begin": 18.552,
+      "end": 18.753,
+      "content": "shit,"
+     },
+     {
+      "begin": 19.074,
+      "end": 19.315,
+      "content": "flip"
+     },
+     {
+      "begin": 19.436,
+      "end": 19.536,
+      "content": "ass,"
+     },
+     {
+      "begin": 19.797,
+      "end": 20.043,
+      "content": "flip"
+     }
+    ],
+    "align_score": 0.405
+   },
+   {
+    "begin": 20.043,
+    "end": 23.037,
+    "content": "beats, you do your thing, I'ma do me,",
+    "confidence": 0.911,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 20.043,
+      "end": 20.304,
+      "content": "beats,"
+     },
+     {
+      "begin": 20.566,
+      "end": 20.646,
+      "content": "you"
+     },
+     {
+      "begin": 20.767,
+      "end": 20.907,
+      "content": "do"
+     },
+     {
+      "begin": 21.309,
+      "end": 21.45,
+      "content": "your"
+     },
+     {
+      "begin": 21.51,
+      "end": 21.771,
+      "content": "thing,"
+     },
+     {
+      "begin": 22.093,
+      "end": 22.354,
+      "content": "I'ma"
+     },
+     {
+      "begin": 22.736,
+      "end": 22.816,
+      "content": "do"
+     },
+     {
+      "begin": 22.957,
+      "end": 23.037,
+      "content": "me,"
+     }
+    ],
+    "align_score": 0.533
+   },
+   {
+    "begin": 24.084,
+    "end": 27.181,
+    "content": "Do me, I'ma, do me, flip this, flip that,",
+    "confidence": 0.836,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 24.084,
+      "end": 24.184,
+      "content": "Do"
+     },
+     {
+      "begin": 24.305,
+      "end": 24.385,
+      "content": "me,"
+     },
+     {
+      "begin": 24.887,
+      "end": 25.108,
+      "content": "I'ma,"
+     },
+     {
+      "begin": 25.55,
+      "end": 25.65,
+      "content": "do"
+     },
+     {
+      "begin": 25.771,
+      "end": 25.851,
+      "content": "me,"
+     },
+     {
+      "begin": 26.253,
+      "end": 26.373,
+      "content": "flip"
+     },
+     {
+      "begin": 26.434,
+      "end": 26.735,
+      "content": "this,"
+     },
+     {
+      "begin": 26.996,
+      "end": 27.181,
+      "content": "flip"
+     },
+     {
+      "begin": 27.181,
+      "end": 27.181,
+      "content": "that,"
+     }
+    ],
+    "align_score": 0.455
+   },
+   {
+    "begin": 27.181,
+    "end": 30.581,
+    "content": "talk shit, step back, get hit, flip that, whoa,",
+    "confidence": 0.905,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 27.181,
+      "end": 27.442,
+      "content": "talk"
+     },
+     {
+      "begin": 27.864,
+      "end": 28.065,
+      "content": "shit,"
+     },
+     {
+      "begin": 28.346,
+      "end": 28.547,
+      "content": "step"
+     },
+     {
+      "begin": 28.587,
+      "end": 28.889,
+      "content": "back,"
+     },
+     {
+      "begin": 29.15,
+      "end": 29.29,
+      "content": "get"
+     },
+     {
+      "begin": 29.391,
+      "end": 29.572,
+      "content": "hit,"
+     },
+     {
+      "begin": 29.853,
+      "end": 30.074,
+      "content": "flip"
+     },
+     {
+      "begin": 30.581,
+      "end": 30.581,
+      "content": "that,"
+     },
+     {
+      "begin": 30.581,
+      "end": 30.581,
+      "content": "whoa,"
+     }
+    ],
+    "align_score": 0.366
+   },
+   {
+    "begin": 30.581,
+    "end": 34.557,
+    "content": "whoa, whoa, don't you copy, do you, not me,",
+    "confidence": 0.985,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 30.581,
+      "end": 30.722,
+      "content": "whoa,"
+     },
+     {
+      "begin": 30.942,
+      "end": 31.465,
+      "content": "whoa,"
+     },
+     {
+      "begin": 31.947,
+      "end": 32.127,
+      "content": "don't"
+     },
+     {
+      "begin": 32.188,
+      "end": 32.509,
+      "content": "you"
+     },
+     {
+      "begin": 32.69,
+      "end": 33.011,
+      "content": "copy,"
+     },
+     {
+      "begin": 33.413,
+      "end": 33.533,
+      "content": "do"
+     },
+     {
+      "begin": 33.654,
+      "end": 33.794,
+      "content": "you,"
+     },
+     {
+      "begin": 34.116,
+      "end": 34.296,
+      "content": "not"
+     },
+     {
+      "begin": 34.337,
+      "end": 34.557,
+      "content": "me,"
+     }
+    ],
+    "align_score": 0.641
+   },
+   {
+    "begin": 36.306,
+    "end": 40.198,
+    "content": "do you, do you, not me,",
+    "confidence": 0.989,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.306,
+      "end": 36.407,
+      "content": "do"
+     },
+     {
+      "begin": 36.527,
+      "end": 36.627,
+      "content": "you,"
+     },
+     {
+      "begin": 39.215,
+      "end": 39.315,
+      "content": "do"
+     },
+     {
+      "begin": 39.436,
+      "end": 39.556,
+      "content": "you,"
+     },
+     {
+      "begin": 39.937,
+      "end": 40.058,
+      "content": "not"
+     },
+     {
+      "begin": 40.118,
+      "end": 40.198,
+      "content": "me,"
+     }
+    ],
+    "align_score": 0.7
+   },
+   {
+    "begin": 42.066,
+    "end": 43.137,
+    "content": "right away, tsunami,",
+    "confidence": 0.954,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.066,
+      "end": 42.228,
+      "content": "right"
+     },
+     {
+      "begin": 42.268,
+      "end": 42.43,
+      "content": "away,"
+     },
+     {
+      "begin": 42.591,
+      "end": 43.137,
+      "content": "tsunami,"
+     }
+    ],
+    "align_score": 0.583
+   },
+   {
+    "begin": 44.231,
+    "end": 44.474,
+    "content": "whoa,",
+    "confidence": 0.527,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 44.231,
+      "end": 44.474,
+      "content": "whoa,"
+     }
+    ],
+    "align_score": 0.196
+   },
+   {
+    "begin": 45.163,
+    "end": 47.464,
+    "content": "welcome to Uber 2, fuck around and win a",
+    "confidence": 0.877,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.163,
+      "end": 45.525,
+      "content": "welcome"
+     },
+     {
+      "begin": 45.566,
+      "end": 45.646,
+      "content": "to"
+     },
+     {
+      "begin": 45.787,
+      "end": 45.968,
+      "content": "Uber"
+     },
+     {
+      "begin": 46.048,
+      "end": 46.189,
+      "content": "2,"
+     },
+     {
+      "begin": 46.411,
+      "end": 46.572,
+      "content": "fuck"
+     },
+     {
+      "begin": 46.732,
+      "end": 46.954,
+      "content": "around"
+     },
+     {
+      "begin": 47.034,
+      "end": 47.115,
+      "content": "and"
+     },
+     {
+      "begin": 47.155,
+      "end": 47.276,
+      "content": "win"
+     },
+     {
+      "begin": 47.464,
+      "end": 47.464,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.729
+   },
+   {
+    "begin": 47.464,
+    "end": 49.262,
+    "content": "prize, say I'm in a super mood, zoom in,",
+    "confidence": 0.786,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 47.464,
+      "end": 47.806,
+      "content": "prize,"
+     },
+     {
+      "begin": 47.886,
+      "end": 48.007,
+      "content": "say"
+     },
+     {
+      "begin": 48.148,
+      "end": 48.228,
+      "content": "I'm"
+     },
+     {
+      "begin": 48.309,
+      "end": 48.349,
+      "content": "in"
+     },
+     {
+      "begin": 48.47,
+      "end": 48.49,
+      "content": "a"
+     },
+     {
+      "begin": 48.55,
+      "end": 48.872,
+      "content": "super"
+     },
+     {
+      "begin": 48.953,
+      "end": 49.214,
+      "content": "mood,"
+     },
+     {
+      "begin": 49.262,
+      "end": 49.262,
+      "content": "zoom"
+     },
+     {
+      "begin": 49.262,
+      "end": 49.262,
+      "content": "in,"
+     }
+    ],
+    "align_score": 0.555
+   },
+   {
+    "begin": 49.262,
+    "end": 50.761,
+    "content": "zoom in, zoom in, down the highway, solve in",
+    "confidence": 0.659,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 49.262,
+      "end": 49.483,
+      "content": "zoom"
+     },
+     {
+      "begin": 49.584,
+      "end": 49.624,
+      "content": "in,"
+     },
+     {
+      "begin": 49.664,
+      "end": 49.765,
+      "content": "zoom"
+     },
+     {
+      "begin": 49.886,
+      "end": 49.946,
+      "content": "in,"
+     },
+     {
+      "begin": 50.007,
+      "end": 50.128,
+      "content": "down"
+     },
+     {
+      "begin": 50.208,
+      "end": 50.269,
+      "content": "the"
+     },
+     {
+      "begin": 50.349,
+      "end": 50.761,
+      "content": "highway,"
+     },
+     {
+      "begin": 50.761,
+      "end": 50.761,
+      "content": "solve"
+     },
+     {
+      "begin": 50.761,
+      "end": 50.761,
+      "content": "in"
+     }
+    ],
+    "align_score": 0.279
+   },
+   {
+    "begin": 50.761,
+    "end": 53.304,
+    "content": "a Rubik's cube, Last tour I was on, I",
+    "confidence": 0.828,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 50.761,
+      "end": 50.781,
+      "content": "a"
+     },
+     {
+      "begin": 51.445,
+      "end": 51.747,
+      "content": "Rubik's"
+     },
+     {
+      "begin": 51.787,
+      "end": 52.049,
+      "content": "cube,"
+     },
+     {
+      "begin": 52.149,
+      "end": 52.371,
+      "content": "Last"
+     },
+     {
+      "begin": 52.391,
+      "end": 52.552,
+      "content": "tour"
+     },
+     {
+      "begin": 52.592,
+      "end": 52.612,
+      "content": "I"
+     },
+     {
+      "begin": 52.773,
+      "end": 52.934,
+      "content": "was"
+     },
+     {
+      "begin": 53.304,
+      "end": 53.304,
+      "content": "on,"
+     },
+     {
+      "begin": 53.304,
+      "end": 53.304,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.378
+   },
+   {
+    "begin": 53.304,
+    "end": 55.344,
+    "content": "performed, they applied at the venue I was born",
+    "confidence": 0.88,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 53.304,
+      "end": 53.686,
+      "content": "performed,"
+     },
+     {
+      "begin": 53.706,
+      "end": 53.787,
+      "content": "they"
+     },
+     {
+      "begin": 53.867,
+      "end": 54.209,
+      "content": "applied"
+     },
+     {
+      "begin": 54.27,
+      "end": 54.31,
+      "content": "at"
+     },
+     {
+      "begin": 54.35,
+      "end": 54.43,
+      "content": "the"
+     },
+     {
+      "begin": 54.491,
+      "end": 54.913,
+      "content": "venue"
+     },
+     {
+      "begin": 54.994,
+      "end": 55.014,
+      "content": "I"
+     },
+     {
+      "begin": 55.114,
+      "end": 55.195,
+      "content": "was"
+     },
+     {
+      "begin": 55.235,
+      "end": 55.344,
+      "content": "born"
+     }
+    ],
+    "align_score": 0.647
+   },
+   {
+    "begin": 55.344,
+    "end": 56.42,
+    "content": "on a job, you're just calling on a cop",
+    "confidence": 0.752,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 55.344,
+      "end": 55.485,
+      "content": "on"
+     },
+     {
+      "begin": 55.565,
+      "end": 55.585,
+      "content": "a"
+     },
+     {
+      "begin": 55.746,
+      "end": 56.028,
+      "content": "job,"
+     },
+     {
+      "begin": 56.089,
+      "end": 56.21,
+      "content": "you're"
+     },
+     {
+      "begin": 56.23,
+      "end": 56.311,
+      "content": "just"
+     },
+     {
+      "begin": 56.331,
+      "end": 56.42,
+      "content": "calling"
+     },
+     {
+      "begin": 56.42,
+      "end": 56.42,
+      "content": "on"
+     },
+     {
+      "begin": 56.42,
+      "end": 56.42,
+      "content": "a"
+     },
+     {
+      "begin": 56.42,
+      "end": 56.42,
+      "content": "cop"
+     }
+    ],
+    "align_score": 0.351
+   },
+   {
+    "begin": 56.42,
+    "end": 60.357,
+    "content": "on a menu I ain't my way",
+    "confidence": 0.662,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 56.42,
+      "end": 56.541,
+      "content": "on"
+     },
+     {
+      "begin": 56.942,
+      "end": 56.962,
+      "content": "a"
+     },
+     {
+      "begin": 57.344,
+      "end": 57.726,
+      "content": "menu"
+     },
+     {
+      "begin": 58.71,
+      "end": 58.73,
+      "content": "I"
+     },
+     {
+      "begin": 58.831,
+      "end": 58.931,
+      "content": "ain't"
+     },
+     {
+      "begin": 59.694,
+      "end": 59.835,
+      "content": "my"
+     },
+     {
+      "begin": 60.036,
+      "end": 60.357,
+      "content": "way"
+     }
+    ],
+    "align_score": 0.349
+   },
+   {
+    "begin": 60.782,
+    "end": 63.216,
+    "content": "I ain't do this shit my own way",
+    "confidence": 0.833,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 60.782,
+      "end": 60.802,
+      "content": "I"
+     },
+     {
+      "begin": 61.305,
+      "end": 61.808,
+      "content": "ain't"
+     },
+     {
+      "begin": 61.848,
+      "end": 62.029,
+      "content": "do"
+     },
+     {
+      "begin": 62.07,
+      "end": 62.15,
+      "content": "this"
+     },
+     {
+      "begin": 62.19,
+      "end": 62.291,
+      "content": "shit"
+     },
+     {
+      "begin": 62.371,
+      "end": 62.452,
+      "content": "my"
+     },
+     {
+      "begin": 62.653,
+      "end": 62.774,
+      "content": "own"
+     },
+     {
+      "begin": 62.894,
+      "end": 63.216,
+      "content": "way"
+     }
+    ],
+    "align_score": 0.432
+   },
+   {
+    "begin": 64.386,
+    "end": 66.177,
+    "content": "Boy, how you thought of what day",
+    "confidence": 0.655,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 64.386,
+      "end": 64.607,
+      "content": "Boy,"
+     },
+     {
+      "begin": 64.728,
+      "end": 64.789,
+      "content": "how"
+     },
+     {
+      "begin": 64.869,
+      "end": 64.95,
+      "content": "you"
+     },
+     {
+      "begin": 65.05,
+      "end": 65.251,
+      "content": "thought"
+     },
+     {
+      "begin": 65.312,
+      "end": 65.352,
+      "content": "of"
+     },
+     {
+      "begin": 65.392,
+      "end": 65.634,
+      "content": "what"
+     },
+     {
+      "begin": 66.117,
+      "end": 66.177,
+      "content": "day"
+     }
+    ],
+    "align_score": 0.242
+   },
+   {
+    "begin": 68.844,
+    "end": 72.178,
+    "content": "I flip whips, flip gas, get this, quit cash",
+    "confidence": 0.835,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 68.844,
+      "end": 68.864,
+      "content": "I"
+     },
+     {
+      "begin": 69.326,
+      "end": 69.527,
+      "content": "flip"
+     },
+     {
+      "begin": 69.607,
+      "end": 69.989,
+      "content": "whips,"
+     },
+     {
+      "begin": 70.089,
+      "end": 70.25,
+      "content": "flip"
+     },
+     {
+      "begin": 70.31,
+      "end": 70.732,
+      "content": "gas,"
+     },
+     {
+      "begin": 70.832,
+      "end": 70.953,
+      "content": "get"
+     },
+     {
+      "begin": 71.013,
+      "end": 71.475,
+      "content": "this,"
+     },
+     {
+      "begin": 71.535,
+      "end": 71.696,
+      "content": "quit"
+     },
+     {
+      "begin": 71.756,
+      "end": 72.178,
+      "content": "cash"
+     }
+    ],
+    "align_score": 0.681
+   },
+   {
+    "begin": 72.243,
+    "end": 75.477,
+    "content": "Go skirt, whiplash, ski mask, free task Walk in,",
+    "confidence": 0.734,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 72.243,
+      "end": 72.323,
+      "content": "Go"
+     },
+     {
+      "begin": 72.384,
+      "end": 72.846,
+      "content": "skirt,"
+     },
+     {
+      "begin": 72.966,
+      "end": 73.569,
+      "content": "whiplash,"
+     },
+     {
+      "begin": 73.629,
+      "end": 73.79,
+      "content": "ski"
+     },
+     {
+      "begin": 73.91,
+      "end": 74.272,
+      "content": "mask,"
+     },
+     {
+      "begin": 74.392,
+      "end": 74.553,
+      "content": "free"
+     },
+     {
+      "begin": 74.593,
+      "end": 74.834,
+      "content": "task"
+     },
+     {
+      "begin": 75.155,
+      "end": 75.316,
+      "content": "Walk"
+     },
+     {
+      "begin": 75.437,
+      "end": 75.477,
+      "content": "in,"
+     }
+    ],
+    "align_score": 0.665
+   },
+   {
+    "begin": 75.862,
+    "end": 79.757,
+    "content": "who dat, man, bitchy Flip vests, flip beats, I'ma",
+    "confidence": 0.594,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 75.862,
+      "end": 75.983,
+      "content": "who"
+     },
+     {
+      "begin": 76.063,
+      "end": 76.424,
+      "content": "dat,"
+     },
+     {
+      "begin": 76.766,
+      "end": 77.187,
+      "content": "man,"
+     },
+     {
+      "begin": 77.308,
+      "end": 77.609,
+      "content": "bitchy"
+     },
+     {
+      "begin": 77.97,
+      "end": 78.111,
+      "content": "Flip"
+     },
+     {
+      "begin": 78.191,
+      "end": 78.452,
+      "content": "vests,"
+     },
+     {
+      "begin": 78.713,
+      "end": 78.834,
+      "content": "flip"
+     },
+     {
+      "begin": 78.934,
+      "end": 79.195,
+      "content": "beats,"
+     },
+     {
+      "begin": 79.496,
+      "end": 79.757,
+      "content": "I'ma"
+     }
+    ],
+    "align_score": 0.384
+   },
+   {
+    "begin": 80.13,
+    "end": 80.594,
+    "content": "do me",
+    "confidence": 0.831,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 80.13,
+      "end": 80.271,
+      "content": "do"
+     },
+     {
+      "begin": 80.332,
+      "end": 80.594,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.836
+   },
+   {
+    "begin": 82.366,
+    "end": 84.016,
+    "content": "I'ma do me, yo.",
+    "confidence": 0.676,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 82.366,
+      "end": 82.587,
+      "content": "I'ma"
+     },
+     {
+      "begin": 83.03,
+      "end": 83.151,
+      "content": "do"
+     },
+     {
+      "begin": 83.291,
+      "end": 83.493,
+      "content": "me,"
+     },
+     {
+      "begin": 83.815,
+      "end": 84.016,
+      "content": "yo."
+     }
+    ],
+    "align_score": 0.486
+   },
+   {
+    "begin": 85.265,
+    "end": 87.582,
+    "content": "I'ma do me, yeah, yeah.",
+    "confidence": 0.975,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 85.265,
+      "end": 85.466,
+      "content": "I'ma"
+     },
+     {
+      "begin": 85.909,
+      "end": 86.01,
+      "content": "do"
+     },
+     {
+      "begin": 86.13,
+      "end": 86.331,
+      "content": "me,"
+     },
+     {
+      "begin": 86.714,
+      "end": 87.498,
+      "content": "yeah,"
+     },
+     {
+      "begin": 87.579,
+      "end": 87.582,
+      "content": "yeah."
+     }
+    ],
+    "align_score": 0.285
+   },
+   {
+    "begin": 87.582,
+    "end": 90.639,
+    "content": "I'ma do me, yeah, yeah.",
+    "confidence": 0.997,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 87.582,
+      "end": 88.286,
+      "content": "I'ma"
+     },
+     {
+      "begin": 88.769,
+      "end": 88.829,
+      "content": "do"
+     },
+     {
+      "begin": 89.05,
+      "end": 89.191,
+      "content": "me,"
+     },
+     {
+      "begin": 89.533,
+      "end": 90.478,
+      "content": "yeah,"
+     },
+     {
+      "begin": 90.559,
+      "end": 90.639,
+      "content": "yeah."
+     }
+    ],
+    "align_score": 0.272
+   },
+   {
+    "begin": 90.89,
+    "end": 91.032,
+    "content": "Woo!",
+    "confidence": 0.438,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 90.89,
+      "end": 91.032,
+      "content": "Woo!"
+     }
+    ],
+    "align_score": 0.291
+   },
+   {
+    "begin": 91.65,
+    "end": 91.832,
+    "content": "Woo!",
+    "confidence": 0.933,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 91.65,
+      "end": 91.832,
+      "content": "Woo!"
+     }
+    ],
+    "align_score": 0.353
+   },
+   {
+    "begin": 95.271,
+    "end": 95.473,
+    "content": "Woo!",
+    "confidence": 0.151,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 95.271,
+      "end": 95.473,
+      "content": "Woo!"
+     }
+    ],
+    "align_score": 0.159
+   },
+   {
+    "begin": 98.163,
+    "end": 100.62,
+    "content": "Flip this, rip that, new whip, new cash, new",
+    "confidence": 0.875,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 98.163,
+      "end": 98.324,
+      "content": "Flip"
+     },
+     {
+      "begin": 98.405,
+      "end": 98.706,
+      "content": "this,"
+     },
+     {
+      "begin": 98.967,
+      "end": 99.128,
+      "content": "rip"
+     },
+     {
+      "begin": 99.148,
+      "end": 99.59,
+      "content": "that,"
+     },
+     {
+      "begin": 99.711,
+      "end": 99.831,
+      "content": "new"
+     },
+     {
+      "begin": 99.891,
+      "end": 100.273,
+      "content": "whip,"
+     },
+     {
+      "begin": 100.374,
+      "end": 100.494,
+      "content": "new"
+     },
+     {
+      "begin": 100.554,
+      "end": 100.62,
+      "content": "cash,"
+     },
+     {
+      "begin": 100.62,
+      "end": 100.62,
+      "content": "new"
+     }
+    ],
+    "align_score": 0.331
+   },
+   {
+    "begin": 100.62,
+    "end": 102.04,
+    "content": "crib, new phone.",
+    "confidence": 0.78,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 100.62,
+      "end": 100.923,
+      "content": "crib,"
+     },
+     {
+      "begin": 101.084,
+      "end": 101.306,
+      "content": "new"
+     },
+     {
+      "begin": 101.85,
+      "end": 102.04,
+      "content": "phone."
+     }
+    ],
+    "align_score": 0.163
+   },
+   {
+    "begin": 102.04,
+    "end": 103.735,
+    "content": "Little bitch, who's this?",
+    "confidence": 0.85,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 102.04,
+      "end": 102.726,
+      "content": "Little"
+     },
+     {
+      "begin": 102.787,
+      "end": 103.19,
+      "content": "bitch,"
+     },
+     {
+      "begin": 103.231,
+      "end": 103.392,
+      "content": "who's"
+     },
+     {
+      "begin": 103.433,
+      "end": 103.735,
+      "content": "this?"
+     }
+    ],
+    "align_score": 0.177
+   },
+   {
+    "begin": 104.2,
+    "end": 105.582,
+    "content": "Little bitch, who's this?",
+    "confidence": 0.988,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 104.2,
+      "end": 105.451,
+      "content": "Little"
+     },
+     {
+      "begin": 105.572,
+      "end": 105.582,
+      "content": "bitch,"
+     },
+     {
+      "begin": 105.582,
+      "end": 105.582,
+      "content": "who's"
+     },
+     {
+      "begin": 105.582,
+      "end": 105.582,
+      "content": "this?"
+     }
+    ],
+    "align_score": 0.303
+   },
+   {
+    "begin": 105.582,
+    "end": 106.493,
+    "content": "Who's this?",
+    "confidence": 0.856,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 105.582,
+      "end": 106.21,
+      "content": "Who's"
+     },
+     {
+      "begin": 106.25,
+      "end": 106.493,
+      "content": "this?"
+     }
+    ],
+    "align_score": 0.523
+   },
+   {
+    "begin": 113.66,
+    "end": 113.66,
+    "content": "New phone, who's this?",
+    "confidence": 0.813,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 113.66,
+      "end": 113.66,
+      "content": "New"
+     },
+     {
+      "begin": 113.66,
+      "end": 113.66,
+      "content": "phone,"
+     },
+     {
+      "begin": 113.66,
+      "end": 113.66,
+      "content": "who's"
+     },
+     {
+      "begin": 113.66,
+      "end": 113.66,
+      "content": "this?"
+     }
+    ],
+    "align_score": 0.003
+   },
+   {
+    "begin": 114.052,
+    "end": 114.274,
+    "content": "New",
+    "confidence": 0.814,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 114.052,
+      "end": 114.274,
+      "content": "New"
+     }
+    ],
+    "align_score": 0.229
+   },
+   {
+    "begin": 116.228,
+    "end": 116.813,
+    "content": "Hey, what's good?",
+    "confidence": 0.901,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 116.228,
+      "end": 116.329,
+      "content": "Hey,"
+     },
+     {
+      "begin": 116.41,
+      "end": 116.531,
+      "content": "what's"
+     },
+     {
+      "begin": 116.551,
+      "end": 116.813,
+      "content": "good?"
+     }
+    ],
+    "align_score": 0.311
+   }
+  ]
+ }
+}

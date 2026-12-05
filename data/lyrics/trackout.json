@@ -1,0 +1,332 @@
+{
+ "duration_seconds": 51,
+ "language": "en",
+ "songTitle": "Trackout",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:47:08.564Z",
+  "confidence": 0.734,
+  "mismatched_lines": 0,
+  "sheet_lines": 0,
+  "heard_words": 46,
+  "ctc_aligned_lines": 7,
+  "timing": {
+   "align_seconds": 4.7,
+   "separate_seconds": 29.6,
+   "asr_seconds": 28.5,
+   "map_seconds": 0
+  }
+ },
+ "plain": "I'm only you call away\nI'll call away Call away Call away\nholla for the dollar yeah send me to the\nparty yeah we can block a day time time\nplace\non the game we don't play we about to\nbusiness and we getting it today",
+ "timed": {
+  "line": [
+   {
+    "begin": 17.648,
+    "end": 19.319,
+    "content": "I'm only you call away",
+    "confidence": 0.68,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 17.648,
+      "end": 17.789,
+      "content": "I'm"
+     },
+     {
+      "begin": 17.91,
+      "end": 18.091,
+      "content": "only"
+     },
+     {
+      "begin": 18.151,
+      "end": 18.232,
+      "content": "you"
+     },
+     {
+      "begin": 18.312,
+      "end": 18.514,
+      "content": "call"
+     },
+     {
+      "begin": 18.594,
+      "end": 19.319,
+      "content": "away"
+     }
+    ],
+    "align_score": 0.86
+   },
+   {
+    "begin": 24.465,
+    "end": 27.959,
+    "content": "I'll call away Call away Call away",
+    "confidence": 0.657,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 24.465,
+      "end": 24.606,
+      "content": "I'll"
+     },
+     {
+      "begin": 24.646,
+      "end": 24.927,
+      "content": "call"
+     },
+     {
+      "begin": 25.048,
+      "end": 25.811,
+      "content": "away"
+     },
+     {
+      "begin": 26.674,
+      "end": 26.875,
+      "content": "Call"
+     },
+     {
+      "begin": 26.995,
+      "end": 27.377,
+      "content": "away"
+     },
+     {
+      "begin": 27.477,
+      "end": 27.758,
+      "content": "Call"
+     },
+     {
+      "begin": 27.839,
+      "end": 27.959,
+      "content": "away"
+     }
+    ],
+    "align_score": 0.603
+   },
+   {
+    "begin": 29.924,
+    "end": 33.102,
+    "content": "holla for the dollar yeah send me to the",
+    "confidence": 0.755,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 29.924,
+      "end": 30.225,
+      "content": "holla"
+     },
+     {
+      "begin": 30.326,
+      "end": 30.466,
+      "content": "for"
+     },
+     {
+      "begin": 30.567,
+      "end": 30.647,
+      "content": "the"
+     },
+     {
+      "begin": 30.727,
+      "end": 31.049,
+      "content": "dollar"
+     },
+     {
+      "begin": 31.169,
+      "end": 31.993,
+      "content": "yeah"
+     },
+     {
+      "begin": 32.515,
+      "end": 32.696,
+      "content": "send"
+     },
+     {
+      "begin": 32.716,
+      "end": 32.776,
+      "content": "me"
+     },
+     {
+      "begin": 32.856,
+      "end": 32.897,
+      "content": "to"
+     },
+     {
+      "begin": 32.957,
+      "end": 33.102,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.529
+   },
+   {
+    "begin": 33.102,
+    "end": 37.378,
+    "content": "party yeah we can block a day time time",
+    "confidence": 0.878,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 33.102,
+      "end": 33.504,
+      "content": "party"
+     },
+     {
+      "begin": 33.644,
+      "end": 34.006,
+      "content": "yeah"
+     },
+     {
+      "begin": 34.688,
+      "end": 34.769,
+      "content": "we"
+     },
+     {
+      "begin": 34.829,
+      "end": 34.929,
+      "content": "can"
+     },
+     {
+      "begin": 35.01,
+      "end": 35.25,
+      "content": "block"
+     },
+     {
+      "begin": 35.311,
+      "end": 35.331,
+      "content": "a"
+     },
+     {
+      "begin": 35.431,
+      "end": 36.294,
+      "content": "day"
+     },
+     {
+      "begin": 36.575,
+      "end": 36.937,
+      "content": "time"
+     },
+     {
+      "begin": 37.017,
+      "end": 37.378,
+      "content": "time"
+     }
+    ],
+    "align_score": 0.698
+   },
+   {
+    "begin": 37.449,
+    "end": 38.137,
+    "content": "place",
+    "confidence": 0.515,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 37.449,
+      "end": 38.137,
+      "content": "place"
+     }
+    ],
+    "align_score": 0.666
+   },
+   {
+    "begin": 41.263,
+    "end": 48.425,
+    "content": "on the game we don't play we about to",
+    "confidence": 0.811,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 41.263,
+      "end": 41.343,
+      "content": "on"
+     },
+     {
+      "begin": 41.423,
+      "end": 41.523,
+      "content": "the"
+     },
+     {
+      "begin": 41.623,
+      "end": 42.245,
+      "content": "game"
+     },
+     {
+      "begin": 45.372,
+      "end": 45.452,
+      "content": "we"
+     },
+     {
+      "begin": 45.532,
+      "end": 45.713,
+      "content": "don't"
+     },
+     {
+      "begin": 46.775,
+      "end": 47.016,
+      "content": "play"
+     },
+     {
+      "begin": 47.918,
+      "end": 47.978,
+      "content": "we"
+     },
+     {
+      "begin": 48.058,
+      "end": 48.319,
+      "content": "about"
+     },
+     {
+      "begin": 48.425,
+      "end": 48.425,
+      "content": "to"
+     }
+    ],
+    "align_score": 0.785
+   },
+   {
+    "begin": 48.425,
+    "end": 50.056,
+    "content": "business and we getting it today",
+    "confidence": 0.841,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 48.425,
+      "end": 48.787,
+      "content": "business"
+     },
+     {
+      "begin": 48.848,
+      "end": 48.928,
+      "content": "and"
+     },
+     {
+      "begin": 48.969,
+      "end": 49.029,
+      "content": "we"
+     },
+     {
+      "begin": 49.13,
+      "end": 49.452,
+      "content": "getting"
+     },
+     {
+      "begin": 49.513,
+      "end": 49.593,
+      "content": "it"
+     },
+     {
+      "begin": 49.674,
+      "end": 50.056,
+      "content": "today"
+     }
+    ],
+    "align_score": 0.736
+   }
+  ]
+ }
+}

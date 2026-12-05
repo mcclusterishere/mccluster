@@ -1,0 +1,2452 @@
+{
+ "duration_seconds": 151,
+ "language": "en",
+ "songTitle": "Rolling With Me",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T21:48:36.587Z",
+  "confidence": 0.89,
+  "mismatched_lines": 1,
+  "sheet_lines": 0,
+  "heard_words": 384,
+  "ctc_aligned_lines": 49,
+  "timing": {
+   "align_seconds": 16.5,
+   "separate_seconds": 81.6,
+   "asr_seconds": 65.1,
+   "map_seconds": 0
+  }
+ },
+ "plain": "I know it's been some time since we caught\na vibe But it's about that time, about a\nquarter past nine\nCome take a ride,\nyou can see my way You know, you know,\ntonight, shawty, you're rolling with me I know it's\nbeen some time since we caught a vibe\nIt's about that time, about a quarter past nine\nCome take a ride With me, yeah, with me,\nyeah\nTonight, Shawty, you're rolling with me She's a dime\nwho loves to smoke quarters We so loud, the\nsound is distorted We should do it in the\nzoo and record it Out of this world, I'm\ndeep in your orbit\nI know I have a reply to you lately\nBut I need a rider Come through and co\n-pilot me, baby, baby We that new religion when\nwe coast Missionary, give you Holy Ghost She said,\nboy, you're swimming for the go I go Michael\nPhelps with every stroke Then I put her on\nthe finer things Some talking knowledge, not designing things\nI ain't boxing with no diamond rings I beat\nthat pussy up and saw on the ropes Please\nwill you roll that dime?\nPour me up some moonshine I got a lot\nthat's on my mind Let me eat that cat\nalive You say you're sick of the games that\nwe play Why you let me waste your time?\nCause I leave you satisfied, girl Hop up in\nthis ride Start the ignition when we cruise tonight\nGet you the business, trim my suit and tie\nWe skinny dipping in your pool tonight Kills a\nlie, hand in your thigh, oh, it's right Rollin'\nwith me, yeah I know it's been some time\nsince we caught a vibe But it's about that\ntime, about a quarter past nine\nCome take a ride, you can see my You\nknow, you know, tonight, shawty, you're rollin' with me\nI know it's been some time since we caught\na vibe\nTonight,\nshorty, you rollin' with me Come take a ride\nTonight,\nshorty, you rollin' with me It's been some time\nsince we caught a vibe, girl And it's about\nthat time, about a quarter past night, girl Come\ntake a ride, you can see my world\nTonight, shorty, you rollin' with me\nThank you.",
+ "timed": {
+  "line": [
+   {
+    "begin": 0.764,
+    "end": 2.98,
+    "content": "I know it's been some time since we caught",
+    "confidence": 0.908,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 0.764,
+      "end": 0.784,
+      "content": "I"
+     },
+     {
+      "begin": 0.864,
+      "end": 1.005,
+      "content": "know"
+     },
+     {
+      "begin": 1.025,
+      "end": 1.105,
+      "content": "it's"
+     },
+     {
+      "begin": 1.146,
+      "end": 1.306,
+      "content": "been"
+     },
+     {
+      "begin": 1.367,
+      "end": 1.527,
+      "content": "some"
+     },
+     {
+      "begin": 1.648,
+      "end": 2.713,
+      "content": "time"
+     },
+     {
+      "begin": 2.894,
+      "end": 2.98,
+      "content": "since"
+     },
+     {
+      "begin": 2.98,
+      "end": 2.98,
+      "content": "we"
+     },
+     {
+      "begin": 2.98,
+      "end": 2.98,
+      "content": "caught"
+     }
+    ],
+    "align_score": 0.576
+   },
+   {
+    "begin": 2.98,
+    "end": 7.246,
+    "content": "a vibe But it's about that time, about a",
+    "confidence": 0.763,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 2.98,
+      "end": 3,
+      "content": "a"
+     },
+     {
+      "begin": 3.482,
+      "end": 4.105,
+      "content": "vibe"
+     },
+     {
+      "begin": 4.185,
+      "end": 4.487,
+      "content": "But"
+     },
+     {
+      "begin": 4.968,
+      "end": 5.129,
+      "content": "it's"
+     },
+     {
+      "begin": 5.149,
+      "end": 5.37,
+      "content": "about"
+     },
+     {
+      "begin": 5.45,
+      "end": 5.631,
+      "content": "that"
+     },
+     {
+      "begin": 5.712,
+      "end": 6.856,
+      "content": "time,"
+     },
+     {
+      "begin": 7.178,
+      "end": 7.246,
+      "content": "about"
+     },
+     {
+      "begin": 7.246,
+      "end": 7.246,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.501
+   },
+   {
+    "begin": 7.246,
+    "end": 8.236,
+    "content": "quarter past nine",
+    "confidence": 0.967,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 7.246,
+      "end": 7.408,
+      "content": "quarter"
+     },
+     {
+      "begin": 7.529,
+      "end": 7.731,
+      "content": "past"
+     },
+     {
+      "begin": 7.852,
+      "end": 8.236,
+      "content": "nine"
+     }
+    ],
+    "align_score": 0.4
+   },
+   {
+    "begin": 8.281,
+    "end": 10.779,
+    "content": "Come take a ride,",
+    "confidence": 0.903,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 8.281,
+      "end": 8.986,
+      "content": "Come"
+     },
+     {
+      "begin": 9.469,
+      "end": 9.711,
+      "content": "take"
+     },
+     {
+      "begin": 10.336,
+      "end": 10.356,
+      "content": "a"
+     },
+     {
+      "begin": 10.699,
+      "end": 10.779,
+      "content": "ride,"
+     }
+    ],
+    "align_score": 0.123
+   },
+   {
+    "begin": 11.304,
+    "end": 13.863,
+    "content": "you can see my way You know, you know,",
+    "confidence": 0.882,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 11.304,
+      "end": 11.385,
+      "content": "you"
+     },
+     {
+      "begin": 11.465,
+      "end": 11.566,
+      "content": "can"
+     },
+     {
+      "begin": 11.646,
+      "end": 11.747,
+      "content": "see"
+     },
+     {
+      "begin": 11.887,
+      "end": 12.008,
+      "content": "my"
+     },
+     {
+      "begin": 12.189,
+      "end": 12.873,
+      "content": "way"
+     },
+     {
+      "begin": 12.933,
+      "end": 13.054,
+      "content": "You"
+     },
+     {
+      "begin": 13.114,
+      "end": 13.476,
+      "content": "know,"
+     },
+     {
+      "begin": 13.863,
+      "end": 13.863,
+      "content": "you"
+     },
+     {
+      "begin": 13.863,
+      "end": 13.863,
+      "content": "know,"
+     }
+    ],
+    "align_score": 0.416
+   },
+   {
+    "begin": 13.863,
+    "end": 17.443,
+    "content": "tonight, shawty, you're rolling with me I know it's",
+    "confidence": 0.879,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.863,
+      "end": 14.506,
+      "content": "tonight,"
+     },
+     {
+      "begin": 14.626,
+      "end": 15.048,
+      "content": "shawty,"
+     },
+     {
+      "begin": 15.108,
+      "end": 15.349,
+      "content": "you're"
+     },
+     {
+      "begin": 15.409,
+      "end": 15.831,
+      "content": "rolling"
+     },
+     {
+      "begin": 15.911,
+      "end": 16.112,
+      "content": "with"
+     },
+     {
+      "begin": 16.213,
+      "end": 16.373,
+      "content": "me"
+     },
+     {
+      "begin": 16.855,
+      "end": 16.875,
+      "content": "I"
+     },
+     {
+      "begin": 16.915,
+      "end": 17.237,
+      "content": "know"
+     },
+     {
+      "begin": 17.443,
+      "end": 17.443,
+      "content": "it's"
+     }
+    ],
+    "align_score": 0.495
+   },
+   {
+    "begin": 17.443,
+    "end": 20.92,
+    "content": "been some time since we caught a vibe",
+    "confidence": 0.995,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 17.443,
+      "end": 17.584,
+      "content": "been"
+     },
+     {
+      "begin": 17.664,
+      "end": 17.825,
+      "content": "some"
+     },
+     {
+      "begin": 17.905,
+      "end": 18.548,
+      "content": "time"
+     },
+     {
+      "begin": 18.87,
+      "end": 19.312,
+      "content": "since"
+     },
+     {
+      "begin": 19.513,
+      "end": 19.573,
+      "content": "we"
+     },
+     {
+      "begin": 19.634,
+      "end": 19.835,
+      "content": "caught"
+     },
+     {
+      "begin": 19.915,
+      "end": 19.935,
+      "content": "a"
+     },
+     {
+      "begin": 20.015,
+      "end": 20.92,
+      "content": "vibe"
+     }
+    ],
+    "align_score": 0.318
+   },
+   {
+    "begin": 21.264,
+    "end": 24.558,
+    "content": "It's about that time, about a quarter past nine",
+    "confidence": 0.917,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 21.264,
+      "end": 21.404,
+      "content": "It's"
+     },
+     {
+      "begin": 21.505,
+      "end": 21.706,
+      "content": "about"
+     },
+     {
+      "begin": 21.786,
+      "end": 21.927,
+      "content": "that"
+     },
+     {
+      "begin": 22.007,
+      "end": 22.288,
+      "content": "time,"
+     },
+     {
+      "begin": 22.328,
+      "end": 22.65,
+      "content": "about"
+     },
+     {
+      "begin": 22.951,
+      "end": 22.971,
+      "content": "a"
+     },
+     {
+      "begin": 23.293,
+      "end": 23.795,
+      "content": "quarter"
+     },
+     {
+      "begin": 23.835,
+      "end": 24.036,
+      "content": "past"
+     },
+     {
+      "begin": 24.156,
+      "end": 24.558,
+      "content": "nine"
+     }
+    ],
+    "align_score": 0.332
+   },
+   {
+    "begin": 24.661,
+    "end": 28.778,
+    "content": "Come take a ride With me, yeah, with me,",
+    "confidence": 0.953,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 24.661,
+      "end": 25.223,
+      "content": "Come"
+     },
+     {
+      "begin": 25.725,
+      "end": 25.886,
+      "content": "take"
+     },
+     {
+      "begin": 25.986,
+      "end": 26.006,
+      "content": "a"
+     },
+     {
+      "begin": 26.107,
+      "end": 26.428,
+      "content": "ride"
+     },
+     {
+      "begin": 26.508,
+      "end": 26.589,
+      "content": "With"
+     },
+     {
+      "begin": 26.669,
+      "end": 26.769,
+      "content": "me,"
+     },
+     {
+      "begin": 27.071,
+      "end": 27.472,
+      "content": "yeah,"
+     },
+     {
+      "begin": 28.095,
+      "end": 28.276,
+      "content": "with"
+     },
+     {
+      "begin": 28.396,
+      "end": 28.778,
+      "content": "me,"
+     }
+    ],
+    "align_score": 0.216
+   },
+   {
+    "begin": 29.149,
+    "end": 29.655,
+    "content": "yeah",
+    "confidence": 1,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 29.149,
+      "end": 29.655,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.243
+   },
+   {
+    "begin": 30.121,
+    "end": 33.424,
+    "content": "Tonight, Shawty, you're rolling with me She's a dime",
+    "confidence": 0.764,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 30.121,
+      "end": 30.804,
+      "content": "Tonight,"
+     },
+     {
+      "begin": 30.905,
+      "end": 31.287,
+      "content": "Shawty,"
+     },
+     {
+      "begin": 31.367,
+      "end": 31.608,
+      "content": "you're"
+     },
+     {
+      "begin": 31.689,
+      "end": 32.151,
+      "content": "rolling"
+     },
+     {
+      "begin": 32.211,
+      "end": 32.553,
+      "content": "with"
+     },
+     {
+      "begin": 32.593,
+      "end": 32.633,
+      "content": "me"
+     },
+     {
+      "begin": 32.714,
+      "end": 32.915,
+      "content": "She's"
+     },
+     {
+      "begin": 33.035,
+      "end": 33.056,
+      "content": "a"
+     },
+     {
+      "begin": 33.176,
+      "end": 33.424,
+      "content": "dime"
+     }
+    ],
+    "align_score": 0.523
+   },
+   {
+    "begin": 33.424,
+    "end": 34.94,
+    "content": "who loves to smoke quarters We so loud, the",
+    "confidence": 0.861,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 33.424,
+      "end": 33.525,
+      "content": "who"
+     },
+     {
+      "begin": 33.605,
+      "end": 33.786,
+      "content": "loves"
+     },
+     {
+      "begin": 33.806,
+      "end": 33.846,
+      "content": "to"
+     },
+     {
+      "begin": 33.927,
+      "end": 34.148,
+      "content": "smoke"
+     },
+     {
+      "begin": 34.209,
+      "end": 34.591,
+      "content": "quarters"
+     },
+     {
+      "begin": 34.752,
+      "end": 34.832,
+      "content": "We"
+     },
+     {
+      "begin": 34.933,
+      "end": 34.94,
+      "content": "so"
+     },
+     {
+      "begin": 34.94,
+      "end": 34.94,
+      "content": "loud,"
+     },
+     {
+      "begin": 34.94,
+      "end": 34.94,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.624
+   },
+   {
+    "begin": 34.94,
+    "end": 37,
+    "content": "sound is distorted We should do it in the",
+    "confidence": 0.963,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 34.94,
+      "end": 35.785,
+      "content": "sound"
+     },
+     {
+      "begin": 35.846,
+      "end": 35.886,
+      "content": "is"
+     },
+     {
+      "begin": 35.966,
+      "end": 36.61,
+      "content": "distorted"
+     },
+     {
+      "begin": 36.711,
+      "end": 36.771,
+      "content": "We"
+     },
+     {
+      "begin": 36.872,
+      "end": 36.993,
+      "content": "should"
+     },
+     {
+      "begin": 37,
+      "end": 37,
+      "content": "do"
+     },
+     {
+      "begin": 37,
+      "end": 37,
+      "content": "it"
+     },
+     {
+      "begin": 37,
+      "end": 37,
+      "content": "in"
+     },
+     {
+      "begin": 37,
+      "end": 37,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.472
+   },
+   {
+    "begin": 37,
+    "end": 39.685,
+    "content": "zoo and record it Out of this world, I'm",
+    "confidence": 0.91,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 37,
+      "end": 37.201,
+      "content": "zoo"
+     },
+     {
+      "begin": 37.342,
+      "end": 37.443,
+      "content": "and"
+     },
+     {
+      "begin": 37.483,
+      "end": 37.966,
+      "content": "record"
+     },
+     {
+      "begin": 38.127,
+      "end": 38.207,
+      "content": "it"
+     },
+     {
+      "begin": 38.409,
+      "end": 38.55,
+      "content": "Out"
+     },
+     {
+      "begin": 38.972,
+      "end": 39.012,
+      "content": "of"
+     },
+     {
+      "begin": 39.053,
+      "end": 39.214,
+      "content": "this"
+     },
+     {
+      "begin": 39.314,
+      "end": 39.685,
+      "content": "world,"
+     },
+     {
+      "begin": 39.685,
+      "end": 39.685,
+      "content": "I'm"
+     }
+    ],
+    "align_score": 0.309
+   },
+   {
+    "begin": 39.685,
+    "end": 41.036,
+    "content": "deep in your orbit",
+    "confidence": 0.979,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 39.685,
+      "end": 39.867,
+      "content": "deep"
+     },
+     {
+      "begin": 39.947,
+      "end": 39.988,
+      "content": "in"
+     },
+     {
+      "begin": 40.048,
+      "end": 40.21,
+      "content": "your"
+     },
+     {
+      "begin": 40.613,
+      "end": 41.036,
+      "content": "orbit"
+     }
+    ],
+    "align_score": 0.409
+   },
+   {
+    "begin": 41.906,
+    "end": 43.12,
+    "content": "I know I have a reply to you lately",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 41.906,
+      "end": 41.926,
+      "content": "I"
+     },
+     {
+      "begin": 42.006,
+      "end": 42.107,
+      "content": "know"
+     },
+     {
+      "begin": 42.228,
+      "end": 42.248,
+      "content": "I"
+     },
+     {
+      "begin": 42.348,
+      "end": 42.509,
+      "content": "have"
+     },
+     {
+      "begin": 42.59,
+      "end": 42.61,
+      "content": "a"
+     },
+     {
+      "begin": 42.711,
+      "end": 43.032,
+      "content": "reply"
+     },
+     {
+      "begin": 43.113,
+      "end": 43.12,
+      "content": "to"
+     },
+     {
+      "begin": 43.12,
+      "end": 43.12,
+      "content": "you"
+     },
+     {
+      "begin": 43.12,
+      "end": 43.12,
+      "content": "lately"
+     }
+    ],
+    "align_score": 0.808
+   },
+   {
+    "begin": 43.12,
+    "end": 46.863,
+    "content": "But I need a rider Come through and co",
+    "confidence": 0.89,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 43.12,
+      "end": 43.622,
+      "content": "But"
+     },
+     {
+      "begin": 44.426,
+      "end": 44.446,
+      "content": "I"
+     },
+     {
+      "begin": 44.587,
+      "end": 44.728,
+      "content": "need"
+     },
+     {
+      "begin": 44.808,
+      "end": 44.828,
+      "content": "a"
+     },
+     {
+      "begin": 44.949,
+      "end": 45.572,
+      "content": "rider"
+     },
+     {
+      "begin": 45.953,
+      "end": 46.174,
+      "content": "Come"
+     },
+     {
+      "begin": 46.295,
+      "end": 46.863,
+      "content": "through"
+     },
+     {
+      "begin": 46.863,
+      "end": 46.863,
+      "content": "and"
+     },
+     {
+      "begin": 46.863,
+      "end": 46.863,
+      "content": "co"
+     }
+    ],
+    "align_score": 0.325
+   },
+   {
+    "begin": 46.863,
+    "end": 50.102,
+    "content": "-pilot me, baby, baby We that new religion when",
+    "confidence": 0.904,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 46.863,
+      "end": 47.164,
+      "content": "-pilot"
+     },
+     {
+      "begin": 47.204,
+      "end": 47.305,
+      "content": "me,"
+     },
+     {
+      "begin": 47.425,
+      "end": 47.787,
+      "content": "baby,"
+     },
+     {
+      "begin": 47.948,
+      "end": 48.731,
+      "content": "baby"
+     },
+     {
+      "begin": 48.992,
+      "end": 49.072,
+      "content": "We"
+     },
+     {
+      "begin": 49.153,
+      "end": 49.314,
+      "content": "that"
+     },
+     {
+      "begin": 49.514,
+      "end": 49.635,
+      "content": "new"
+     },
+     {
+      "begin": 49.655,
+      "end": 50.037,
+      "content": "religion"
+     },
+     {
+      "begin": 50.102,
+      "end": 50.102,
+      "content": "when"
+     }
+    ],
+    "align_score": 0.473
+   },
+   {
+    "begin": 50.102,
+    "end": 53.337,
+    "content": "we coast Missionary, give you Holy Ghost She said,",
+    "confidence": 0.937,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 50.102,
+      "end": 50.384,
+      "content": "we"
+     },
+     {
+      "begin": 50.464,
+      "end": 50.765,
+      "content": "coast"
+     },
+     {
+      "begin": 51.027,
+      "end": 51.69,
+      "content": "Missionary,"
+     },
+     {
+      "begin": 51.79,
+      "end": 51.951,
+      "content": "give"
+     },
+     {
+      "begin": 52.011,
+      "end": 52.092,
+      "content": "you"
+     },
+     {
+      "begin": 52.172,
+      "end": 52.393,
+      "content": "Holy"
+     },
+     {
+      "begin": 52.514,
+      "end": 52.935,
+      "content": "Ghost"
+     },
+     {
+      "begin": 53.016,
+      "end": 53.096,
+      "content": "She"
+     },
+     {
+      "begin": 53.177,
+      "end": 53.337,
+      "content": "said,"
+     }
+    ],
+    "align_score": 0.689
+   },
+   {
+    "begin": 53.403,
+    "end": 55.503,
+    "content": "boy, you're swimming for the go I go Michael",
+    "confidence": 0.938,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 53.403,
+      "end": 53.544,
+      "content": "boy,"
+     },
+     {
+      "begin": 53.625,
+      "end": 53.745,
+      "content": "you're"
+     },
+     {
+      "begin": 53.765,
+      "end": 54.087,
+      "content": "swimming"
+     },
+     {
+      "begin": 54.168,
+      "end": 54.289,
+      "content": "for"
+     },
+     {
+      "begin": 54.369,
+      "end": 54.449,
+      "content": "the"
+     },
+     {
+      "begin": 54.53,
+      "end": 54.671,
+      "content": "go"
+     },
+     {
+      "begin": 55.133,
+      "end": 55.154,
+      "content": "I"
+     },
+     {
+      "begin": 55.234,
+      "end": 55.315,
+      "content": "go"
+     },
+     {
+      "begin": 55.435,
+      "end": 55.503,
+      "content": "Michael"
+     }
+    ],
+    "align_score": 0.734
+   },
+   {
+    "begin": 55.503,
+    "end": 57.34,
+    "content": "Phelps with every stroke Then I put her on",
+    "confidence": 0.982,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 55.503,
+      "end": 55.985,
+      "content": "Phelps"
+     },
+     {
+      "begin": 56.046,
+      "end": 56.186,
+      "content": "with"
+     },
+     {
+      "begin": 56.267,
+      "end": 56.448,
+      "content": "every"
+     },
+     {
+      "begin": 56.508,
+      "end": 56.81,
+      "content": "stroke"
+     },
+     {
+      "begin": 57.092,
+      "end": 57.212,
+      "content": "Then"
+     },
+     {
+      "begin": 57.293,
+      "end": 57.313,
+      "content": "I"
+     },
+     {
+      "begin": 57.34,
+      "end": 57.34,
+      "content": "put"
+     },
+     {
+      "begin": 57.34,
+      "end": 57.34,
+      "content": "her"
+     },
+     {
+      "begin": 57.34,
+      "end": 57.34,
+      "content": "on"
+     }
+    ],
+    "align_score": 0.778
+   },
+   {
+    "begin": 57.34,
+    "end": 60.762,
+    "content": "the finer things Some talking knowledge, not designing things",
+    "confidence": 0.796,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 57.34,
+      "end": 57.521,
+      "content": "the"
+     },
+     {
+      "begin": 58.144,
+      "end": 58.546,
+      "content": "finer"
+     },
+     {
+      "begin": 58.626,
+      "end": 58.968,
+      "content": "things"
+     },
+     {
+      "begin": 58.988,
+      "end": 59.108,
+      "content": "Some"
+     },
+     {
+      "begin": 59.149,
+      "end": 59.45,
+      "content": "talking"
+     },
+     {
+      "begin": 59.51,
+      "end": 59.772,
+      "content": "knowledge,"
+     },
+     {
+      "begin": 59.832,
+      "end": 59.932,
+      "content": "not"
+     },
+     {
+      "begin": 59.993,
+      "end": 60.762,
+      "content": "designing"
+     },
+     {
+      "begin": 60.762,
+      "end": 60.762,
+      "content": "things"
+     }
+    ],
+    "align_score": 0.665
+   },
+   {
+    "begin": 60.762,
+    "end": 63.102,
+    "content": "I ain't boxing with no diamond rings I beat",
+    "confidence": 0.922,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 60.762,
+      "end": 60.783,
+      "content": "I"
+     },
+     {
+      "begin": 61.245,
+      "end": 61.466,
+      "content": "ain't"
+     },
+     {
+      "begin": 61.527,
+      "end": 61.808,
+      "content": "boxing"
+     },
+     {
+      "begin": 61.869,
+      "end": 61.969,
+      "content": "with"
+     },
+     {
+      "begin": 61.989,
+      "end": 62.07,
+      "content": "no"
+     },
+     {
+      "begin": 62.231,
+      "end": 62.593,
+      "content": "diamond"
+     },
+     {
+      "begin": 62.713,
+      "end": 62.995,
+      "content": "rings"
+     },
+     {
+      "begin": 63.095,
+      "end": 63.102,
+      "content": "I"
+     },
+     {
+      "begin": 63.102,
+      "end": 63.102,
+      "content": "beat"
+     }
+    ],
+    "align_score": 0.401
+   },
+   {
+    "begin": 63.102,
+    "end": 65.466,
+    "content": "that pussy up and saw on the ropes Please",
+    "confidence": 0.9,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 63.102,
+      "end": 63.505,
+      "content": "that"
+     },
+     {
+      "begin": 63.585,
+      "end": 63.847,
+      "content": "pussy"
+     },
+     {
+      "begin": 64.048,
+      "end": 64.109,
+      "content": "up"
+     },
+     {
+      "begin": 64.189,
+      "end": 64.27,
+      "content": "and"
+     },
+     {
+      "begin": 64.31,
+      "end": 64.451,
+      "content": "saw"
+     },
+     {
+      "begin": 64.471,
+      "end": 64.511,
+      "content": "on"
+     },
+     {
+      "begin": 64.531,
+      "end": 64.591,
+      "content": "the"
+     },
+     {
+      "begin": 64.712,
+      "end": 64.974,
+      "content": "ropes"
+     },
+     {
+      "begin": 65.215,
+      "end": 65.466,
+      "content": "Please"
+     }
+    ],
+    "align_score": 0.59
+   },
+   {
+    "begin": 65.466,
+    "end": 66.736,
+    "content": "will you roll that dime?",
+    "confidence": 0.958,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 65.466,
+      "end": 65.566,
+      "content": "will"
+     },
+     {
+      "begin": 65.607,
+      "end": 65.667,
+      "content": "you"
+     },
+     {
+      "begin": 65.728,
+      "end": 65.99,
+      "content": "roll"
+     },
+     {
+      "begin": 66.03,
+      "end": 66.252,
+      "content": "that"
+     },
+     {
+      "begin": 66.655,
+      "end": 66.736,
+      "content": "dime?"
+     }
+    ],
+    "align_score": 0.348
+   },
+   {
+    "begin": 67.244,
+    "end": 69.121,
+    "content": "Pour me up some moonshine I got a lot",
+    "confidence": 0.986,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 67.244,
+      "end": 67.385,
+      "content": "Pour"
+     },
+     {
+      "begin": 67.486,
+      "end": 67.546,
+      "content": "me"
+     },
+     {
+      "begin": 67.687,
+      "end": 67.767,
+      "content": "up"
+     },
+     {
+      "begin": 67.848,
+      "end": 67.988,
+      "content": "some"
+     },
+     {
+      "begin": 68.029,
+      "end": 68.592,
+      "content": "moonshine"
+     },
+     {
+      "begin": 68.934,
+      "end": 68.954,
+      "content": "I"
+     },
+     {
+      "begin": 69.054,
+      "end": 69.121,
+      "content": "got"
+     },
+     {
+      "begin": 69.121,
+      "end": 69.121,
+      "content": "a"
+     },
+     {
+      "begin": 69.121,
+      "end": 69.121,
+      "content": "lot"
+     }
+    ],
+    "align_score": 0.69
+   },
+   {
+    "begin": 69.121,
+    "end": 71.5,
+    "content": "that's on my mind Let me eat that cat",
+    "confidence": 0.995,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 69.121,
+      "end": 69.725,
+      "content": "that's"
+     },
+     {
+      "begin": 69.885,
+      "end": 69.926,
+      "content": "on"
+     },
+     {
+      "begin": 70.046,
+      "end": 70.147,
+      "content": "my"
+     },
+     {
+      "begin": 70.308,
+      "end": 70.669,
+      "content": "mind"
+     },
+     {
+      "begin": 71.011,
+      "end": 71.092,
+      "content": "Let"
+     },
+     {
+      "begin": 71.172,
+      "end": 71.232,
+      "content": "me"
+     },
+     {
+      "begin": 71.393,
+      "end": 71.5,
+      "content": "eat"
+     },
+     {
+      "begin": 71.5,
+      "end": 71.5,
+      "content": "that"
+     },
+     {
+      "begin": 71.5,
+      "end": 71.5,
+      "content": "cat"
+     }
+    ],
+    "align_score": 0.819
+   },
+   {
+    "begin": 71.5,
+    "end": 74.103,
+    "content": "alive You say you're sick of the games that",
+    "confidence": 0.919,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 71.5,
+      "end": 71.762,
+      "content": "alive"
+     },
+     {
+      "begin": 71.822,
+      "end": 72.023,
+      "content": "You"
+     },
+     {
+      "begin": 72.144,
+      "end": 72.808,
+      "content": "say"
+     },
+     {
+      "begin": 72.949,
+      "end": 73.171,
+      "content": "you're"
+     },
+     {
+      "begin": 73.311,
+      "end": 73.452,
+      "content": "sick"
+     },
+     {
+      "begin": 73.533,
+      "end": 73.573,
+      "content": "of"
+     },
+     {
+      "begin": 73.613,
+      "end": 73.674,
+      "content": "the"
+     },
+     {
+      "begin": 73.734,
+      "end": 73.955,
+      "content": "games"
+     },
+     {
+      "begin": 74.103,
+      "end": 74.103,
+      "content": "that"
+     }
+    ],
+    "align_score": 0.16
+   },
+   {
+    "begin": 74.103,
+    "end": 76.38,
+    "content": "we play Why you let me waste your time?",
+    "confidence": 0.978,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 74.103,
+      "end": 74.184,
+      "content": "we"
+     },
+     {
+      "begin": 74.284,
+      "end": 74.646,
+      "content": "play"
+     },
+     {
+      "begin": 75.209,
+      "end": 75.37,
+      "content": "Why"
+     },
+     {
+      "begin": 75.47,
+      "end": 75.551,
+      "content": "you"
+     },
+     {
+      "begin": 75.611,
+      "end": 75.692,
+      "content": "let"
+     },
+     {
+      "begin": 75.752,
+      "end": 75.812,
+      "content": "me"
+     },
+     {
+      "begin": 75.873,
+      "end": 76.094,
+      "content": "waste"
+     },
+     {
+      "begin": 76.134,
+      "end": 76.295,
+      "content": "your"
+     },
+     {
+      "begin": 76.38,
+      "end": 76.38,
+      "content": "time?"
+     }
+    ],
+    "align_score": 0.796
+   },
+   {
+    "begin": 76.38,
+    "end": 79.841,
+    "content": "Cause I leave you satisfied, girl Hop up in",
+    "confidence": 0.979,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 76.38,
+      "end": 77.244,
+      "content": "Cause"
+     },
+     {
+      "begin": 77.324,
+      "end": 77.345,
+      "content": "I"
+     },
+     {
+      "begin": 77.425,
+      "end": 77.706,
+      "content": "leave"
+     },
+     {
+      "begin": 77.766,
+      "end": 77.827,
+      "content": "you"
+     },
+     {
+      "begin": 77.887,
+      "end": 78.851,
+      "content": "satisfied,"
+     },
+     {
+      "begin": 78.932,
+      "end": 79.233,
+      "content": "girl"
+     },
+     {
+      "begin": 79.434,
+      "end": 79.675,
+      "content": "Hop"
+     },
+     {
+      "begin": 79.816,
+      "end": 79.841,
+      "content": "up"
+     },
+     {
+      "begin": 79.841,
+      "end": 79.841,
+      "content": "in"
+     }
+    ],
+    "align_score": 0.482
+   },
+   {
+    "begin": 79.841,
+    "end": 83.68,
+    "content": "this ride Start the ignition when we cruise tonight",
+    "confidence": 0.876,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 79.841,
+      "end": 80.363,
+      "content": "this"
+     },
+     {
+      "begin": 80.484,
+      "end": 80.765,
+      "content": "ride"
+     },
+     {
+      "begin": 80.885,
+      "end": 81.146,
+      "content": "Start"
+     },
+     {
+      "begin": 81.206,
+      "end": 81.266,
+      "content": "the"
+     },
+     {
+      "begin": 81.407,
+      "end": 82.29,
+      "content": "ignition"
+     },
+     {
+      "begin": 82.551,
+      "end": 82.672,
+      "content": "when"
+     },
+     {
+      "begin": 82.772,
+      "end": 82.873,
+      "content": "we"
+     },
+     {
+      "begin": 83.013,
+      "end": 83.68,
+      "content": "cruise"
+     },
+     {
+      "begin": 83.68,
+      "end": 83.68,
+      "content": "tonight"
+     }
+    ],
+    "align_score": 0.515
+   },
+   {
+    "begin": 83.68,
+    "end": 87.86,
+    "content": "Get you the business, trim my suit and tie",
+    "confidence": 0.846,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 83.68,
+      "end": 83.761,
+      "content": "Get"
+     },
+     {
+      "begin": 84.503,
+      "end": 85.226,
+      "content": "you"
+     },
+     {
+      "begin": 85.306,
+      "end": 85.447,
+      "content": "the"
+     },
+     {
+      "begin": 85.567,
+      "end": 86.31,
+      "content": "business,"
+     },
+     {
+      "begin": 86.591,
+      "end": 86.731,
+      "content": "trim"
+     },
+     {
+      "begin": 86.832,
+      "end": 86.952,
+      "content": "my"
+     },
+     {
+      "begin": 87.133,
+      "end": 87.815,
+      "content": "suit"
+     },
+     {
+      "begin": 87.86,
+      "end": 87.86,
+      "content": "and"
+     },
+     {
+      "begin": 87.86,
+      "end": 87.86,
+      "content": "tie"
+     }
+    ],
+    "align_score": 0.441
+   },
+   {
+    "begin": 87.86,
+    "end": 93.683,
+    "content": "We skinny dipping in your pool tonight Kills a",
+    "confidence": 0.675,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 87.86,
+      "end": 87.98,
+      "content": "We"
+     },
+     {
+      "begin": 89.224,
+      "end": 89.545,
+      "content": "skinny"
+     },
+     {
+      "begin": 89.666,
+      "end": 90.548,
+      "content": "dipping"
+     },
+     {
+      "begin": 90.769,
+      "end": 90.829,
+      "content": "in"
+     },
+     {
+      "begin": 90.95,
+      "end": 91.05,
+      "content": "your"
+     },
+     {
+      "begin": 91.13,
+      "end": 91.692,
+      "content": "pool"
+     },
+     {
+      "begin": 91.913,
+      "end": 92.635,
+      "content": "tonight"
+     },
+     {
+      "begin": 93.157,
+      "end": 93.457,
+      "content": "Kills"
+     },
+     {
+      "begin": 93.683,
+      "end": 93.683,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.368
+   },
+   {
+    "begin": 93.683,
+    "end": 97.243,
+    "content": "lie, hand in your thigh, oh, it's right Rollin'",
+    "confidence": 0.853,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 93.683,
+      "end": 94.064,
+      "content": "lie,"
+     },
+     {
+      "begin": 94.205,
+      "end": 94.325,
+      "content": "hand"
+     },
+     {
+      "begin": 94.386,
+      "end": 94.426,
+      "content": "in"
+     },
+     {
+      "begin": 94.446,
+      "end": 94.607,
+      "content": "your"
+     },
+     {
+      "begin": 94.687,
+      "end": 95.069,
+      "content": "thigh,"
+     },
+     {
+      "begin": 95.45,
+      "end": 95.611,
+      "content": "oh,"
+     },
+     {
+      "begin": 96.073,
+      "end": 96.173,
+      "content": "it's"
+     },
+     {
+      "begin": 96.274,
+      "end": 96.655,
+      "content": "right"
+     },
+     {
+      "begin": 96.776,
+      "end": 97.243,
+      "content": "Rollin'"
+     }
+    ],
+    "align_score": 0.431
+   },
+   {
+    "begin": 97.243,
+    "end": 100.359,
+    "content": "with me, yeah I know it's been some time",
+    "confidence": 0.965,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 97.243,
+      "end": 97.424,
+      "content": "with"
+     },
+     {
+      "begin": 97.565,
+      "end": 97.706,
+      "content": "me,"
+     },
+     {
+      "begin": 98.289,
+      "end": 98.429,
+      "content": "yeah"
+     },
+     {
+      "begin": 98.449,
+      "end": 98.469,
+      "content": "I"
+     },
+     {
+      "begin": 98.49,
+      "end": 98.57,
+      "content": "know"
+     },
+     {
+      "begin": 98.65,
+      "end": 98.751,
+      "content": "it's"
+     },
+     {
+      "begin": 98.791,
+      "end": 98.912,
+      "content": "been"
+     },
+     {
+      "begin": 99.012,
+      "end": 99.173,
+      "content": "some"
+     },
+     {
+      "begin": 99.273,
+      "end": 100.359,
+      "content": "time"
+     }
+    ],
+    "align_score": 0.53
+   },
+   {
+    "begin": 100.505,
+    "end": 103.344,
+    "content": "since we caught a vibe But it's about that",
+    "confidence": 0.885,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 100.505,
+      "end": 100.746,
+      "content": "since"
+     },
+     {
+      "begin": 100.826,
+      "end": 100.867,
+      "content": "we"
+     },
+     {
+      "begin": 100.947,
+      "end": 101.168,
+      "content": "caught"
+     },
+     {
+      "begin": 101.228,
+      "end": 101.248,
+      "content": "a"
+     },
+     {
+      "begin": 101.369,
+      "end": 101.73,
+      "content": "vibe"
+     },
+     {
+      "begin": 101.831,
+      "end": 102.092,
+      "content": "But"
+     },
+     {
+      "begin": 102.594,
+      "end": 102.775,
+      "content": "it's"
+     },
+     {
+      "begin": 102.815,
+      "end": 102.996,
+      "content": "about"
+     },
+     {
+      "begin": 103.117,
+      "end": 103.344,
+      "content": "that"
+     }
+    ],
+    "align_score": 0.501
+   },
+   {
+    "begin": 103.344,
+    "end": 105.777,
+    "content": "time, about a quarter past nine",
+    "confidence": 0.964,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 103.344,
+      "end": 104.47,
+      "content": "time,"
+     },
+     {
+      "begin": 104.55,
+      "end": 104.752,
+      "content": "about"
+     },
+     {
+      "begin": 104.792,
+      "end": 104.812,
+      "content": "a"
+     },
+     {
+      "begin": 104.872,
+      "end": 105.134,
+      "content": "quarter"
+     },
+     {
+      "begin": 105.154,
+      "end": 105.415,
+      "content": "past"
+     },
+     {
+      "begin": 105.476,
+      "end": 105.777,
+      "content": "nine"
+     }
+    ],
+    "align_score": 0.521
+   },
+   {
+    "begin": 106.403,
+    "end": 109.52,
+    "content": "Come take a ride, you can see my You",
+    "confidence": 0.818,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 106.403,
+      "end": 107.005,
+      "content": "Come"
+     },
+     {
+      "begin": 107.085,
+      "end": 107.266,
+      "content": "take"
+     },
+     {
+      "begin": 107.326,
+      "end": 107.346,
+      "content": "a"
+     },
+     {
+      "begin": 107.447,
+      "end": 108.089,
+      "content": "ride,"
+     },
+     {
+      "begin": 108.953,
+      "end": 109.033,
+      "content": "you"
+     },
+     {
+      "begin": 109.113,
+      "end": 109.194,
+      "content": "can"
+     },
+     {
+      "begin": 109.274,
+      "end": 109.415,
+      "content": "see"
+     },
+     {
+      "begin": 109.515,
+      "end": 109.52,
+      "content": "my"
+     },
+     {
+      "begin": 109.52,
+      "end": 109.52,
+      "content": "You"
+     }
+    ],
+    "align_score": 0.505
+   },
+   {
+    "begin": 109.52,
+    "end": 114.017,
+    "content": "know, you know, tonight, shawty, you're rollin' with me",
+    "confidence": 0.936,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 109.52,
+      "end": 110.363,
+      "content": "know,"
+     },
+     {
+      "begin": 110.544,
+      "end": 110.664,
+      "content": "you"
+     },
+     {
+      "begin": 110.725,
+      "end": 111.146,
+      "content": "know,"
+     },
+     {
+      "begin": 111.467,
+      "end": 112.15,
+      "content": "tonight,"
+     },
+     {
+      "begin": 112.27,
+      "end": 112.632,
+      "content": "shawty,"
+     },
+     {
+      "begin": 112.692,
+      "end": 112.953,
+      "content": "you're"
+     },
+     {
+      "begin": 113.053,
+      "end": 113.455,
+      "content": "rollin'"
+     },
+     {
+      "begin": 113.535,
+      "end": 113.716,
+      "content": "with"
+     },
+     {
+      "begin": 113.856,
+      "end": 114.017,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.478
+   },
+   {
+    "begin": 114.082,
+    "end": 116.921,
+    "content": "I know it's been some time since we caught",
+    "confidence": 0.928,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 114.082,
+      "end": 114.102,
+      "content": "I"
+     },
+     {
+      "begin": 114.625,
+      "end": 114.886,
+      "content": "know"
+     },
+     {
+      "begin": 114.926,
+      "end": 115.006,
+      "content": "it's"
+     },
+     {
+      "begin": 115.087,
+      "end": 115.227,
+      "content": "been"
+     },
+     {
+      "begin": 115.288,
+      "end": 115.468,
+      "content": "some"
+     },
+     {
+      "begin": 115.549,
+      "end": 116.714,
+      "content": "time"
+     },
+     {
+      "begin": 116.815,
+      "end": 116.921,
+      "content": "since"
+     },
+     {
+      "begin": 116.921,
+      "end": 116.921,
+      "content": "we"
+     },
+     {
+      "begin": 116.921,
+      "end": 116.921,
+      "content": "caught"
+     }
+    ],
+    "align_score": 0.265
+   },
+   {
+    "begin": 116.921,
+    "end": 118.359,
+    "content": "a vibe",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 116.921,
+      "end": 116.942,
+      "content": "a"
+     },
+     {
+      "begin": 117.428,
+      "end": 118.359,
+      "content": "vibe"
+     }
+    ],
+    "align_score": 0.195
+   },
+   {
+    "begin": 119.17,
+    "end": 119.575,
+    "content": "Tonight,",
+    "confidence": 0.24,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 119.17,
+      "end": 119.575,
+      "content": "Tonight,"
+     }
+    ],
+    "align_score": 0.41
+   },
+   {
+    "begin": 119.84,
+    "end": 124.88,
+    "content": "shorty, you rollin' with me Come take a ride",
+    "confidence": 0.798,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 119.84,
+      "end": 120.804,
+      "content": "shorty,"
+     },
+     {
+      "begin": 120.904,
+      "end": 121.025,
+      "content": "you"
+     },
+     {
+      "begin": 121.165,
+      "end": 121.627,
+      "content": "rollin'"
+     },
+     {
+      "begin": 121.768,
+      "end": 122.129,
+      "content": "with"
+     },
+     {
+      "begin": 122.691,
+      "end": 122.892,
+      "content": "me"
+     },
+     {
+      "begin": 123.213,
+      "end": 123.334,
+      "content": "Come"
+     },
+     {
+      "begin": 123.374,
+      "end": 123.555,
+      "content": "take"
+     },
+     {
+      "begin": 123.595,
+      "end": 123.615,
+      "content": "a"
+     },
+     {
+      "begin": 123.735,
+      "end": 124.88,
+      "content": "ride"
+     }
+    ],
+    "align_score": 0.212
+   },
+   {
+    "begin": 127.791,
+    "end": 128.478,
+    "content": "Tonight,",
+    "confidence": 0.608,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 127.791,
+      "end": 128.478,
+      "content": "Tonight,"
+     }
+    ],
+    "align_score": 0.379
+   },
+   {
+    "begin": 128.522,
+    "end": 132.643,
+    "content": "shorty, you rollin' with me It's been some time",
+    "confidence": 0.947,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 128.522,
+      "end": 128.923,
+      "content": "shorty,"
+     },
+     {
+      "begin": 129.004,
+      "end": 129.124,
+      "content": "you"
+     },
+     {
+      "begin": 129.325,
+      "end": 129.787,
+      "content": "rollin'"
+     },
+     {
+      "begin": 129.847,
+      "end": 130.027,
+      "content": "with"
+     },
+     {
+      "begin": 130.128,
+      "end": 130.228,
+      "content": "me"
+     },
+     {
+      "begin": 131.152,
+      "end": 131.272,
+      "content": "It's"
+     },
+     {
+      "begin": 131.373,
+      "end": 131.533,
+      "content": "been"
+     },
+     {
+      "begin": 131.593,
+      "end": 131.754,
+      "content": "some"
+     },
+     {
+      "begin": 131.875,
+      "end": 132.643,
+      "content": "time"
+     }
+    ],
+    "align_score": 0.333
+   },
+   {
+    "begin": 132.643,
+    "end": 135.281,
+    "content": "since we caught a vibe, girl And it's about",
+    "confidence": 0.913,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 132.643,
+      "end": 133.044,
+      "content": "since"
+     },
+     {
+      "begin": 133.145,
+      "end": 133.266,
+      "content": "we"
+     },
+     {
+      "begin": 133.567,
+      "end": 133.748,
+      "content": "caught"
+     },
+     {
+      "begin": 133.828,
+      "end": 133.848,
+      "content": "a"
+     },
+     {
+      "begin": 133.909,
+      "end": 134.19,
+      "content": "vibe,"
+     },
+     {
+      "begin": 134.331,
+      "end": 134.572,
+      "content": "girl"
+     },
+     {
+      "begin": 135.255,
+      "end": 135.281,
+      "content": "And"
+     },
+     {
+      "begin": 135.281,
+      "end": 135.281,
+      "content": "it's"
+     },
+     {
+      "begin": 135.281,
+      "end": 135.281,
+      "content": "about"
+     }
+    ],
+    "align_score": 0.454
+   },
+   {
+    "begin": 135.281,
+    "end": 139.582,
+    "content": "that time, about a quarter past night, girl Come",
+    "confidence": 0.944,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 135.281,
+      "end": 135.662,
+      "content": "that"
+     },
+     {
+      "begin": 135.723,
+      "end": 137.008,
+      "content": "time,"
+     },
+     {
+      "begin": 137.208,
+      "end": 137.389,
+      "content": "about"
+     },
+     {
+      "begin": 137.429,
+      "end": 137.449,
+      "content": "a"
+     },
+     {
+      "begin": 137.53,
+      "end": 137.79,
+      "content": "quarter"
+     },
+     {
+      "begin": 137.831,
+      "end": 138.051,
+      "content": "past"
+     },
+     {
+      "begin": 138.172,
+      "end": 138.413,
+      "content": "night,"
+     },
+     {
+      "begin": 138.433,
+      "end": 138.654,
+      "content": "girl"
+     },
+     {
+      "begin": 139.582,
+      "end": 139.582,
+      "content": "Come"
+     }
+    ],
+    "align_score": 0.512
+   },
+   {
+    "begin": 139.582,
+    "end": 142.878,
+    "content": "take a ride, you can see my world",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 139.582,
+      "end": 139.823,
+      "content": "take"
+     },
+     {
+      "begin": 140.024,
+      "end": 140.044,
+      "content": "a"
+     },
+     {
+      "begin": 140.125,
+      "end": 140.547,
+      "content": "ride,"
+     },
+     {
+      "begin": 141.592,
+      "end": 141.672,
+      "content": "you"
+     },
+     {
+      "begin": 141.752,
+      "end": 141.853,
+      "content": "can"
+     },
+     {
+      "begin": 141.913,
+      "end": 141.994,
+      "content": "see"
+     },
+     {
+      "begin": 142.114,
+      "end": 142.315,
+      "content": "my"
+     },
+     {
+      "begin": 142.496,
+      "end": 142.878,
+      "content": "world"
+     }
+    ],
+    "align_score": 0.273
+   },
+   {
+    "begin": 144.144,
+    "end": 146.597,
+    "content": "Tonight, shorty, you rollin' with me",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 144.144,
+      "end": 144.828,
+      "content": "Tonight,"
+     },
+     {
+      "begin": 144.888,
+      "end": 145.33,
+      "content": "shorty,"
+     },
+     {
+      "begin": 145.471,
+      "end": 145.592,
+      "content": "you"
+     },
+     {
+      "begin": 145.692,
+      "end": 146.134,
+      "content": "rollin'"
+     },
+     {
+      "begin": 146.175,
+      "end": 146.355,
+      "content": "with"
+     },
+     {
+      "begin": 146.476,
+      "end": 146.597,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.48
+   },
+   {
+    "begin": 147.82,
+    "end": 150.48,
+    "content": "Thank you.",
+    "confidence": 0.577,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 147.82,
+      "end": 148.54,
+      "content": "Thank"
+     },
+     {
+      "begin": 148.54,
+      "end": 150.48,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.007
+   }
+  ]
+ }
+}

@@ -1,0 +1,2192 @@
+{
+ "duration_seconds": 150,
+ "language": "en",
+ "songTitle": "Pull Up",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T21:45:53.772Z",
+  "confidence": 0.802,
+  "mismatched_lines": 3,
+  "sheet_lines": 0,
+  "heard_words": 338,
+  "ctc_aligned_lines": 40,
+  "timing": {
+   "align_seconds": 16.1,
+   "separate_seconds": 80.3,
+   "asr_seconds": 118.8,
+   "map_seconds": 0
+  }
+ },
+ "plain": "I don't know how I lose about this baby.\nNo, no, no, no, I make anything from anything,\nanything from anything.\nYoung go cool, yeah, yeah, yeah.\nOh,\noh, oh, oh, oh, oh,\noh, oh, oh, oh, oh, oh, oh, oh, oh.\nYeah, when I pull up, I'm like skirt.\nWhen I pull up, I'm like skirt.\nwhen I When I pull up, I'm like, skirt\nBad bitches, they all wanna pull up the skirts\nOh yeah, yeah, I got it from the dirt\nYoung nigga, been trapping since birth I put 10\nhot ones in your head If you acting like\na fed, my nigga get this bread Fuck with\nher, young hitter, hitter Get so much money, believe\nme, I'm a G Young hitter, hitter, young hitter\nGet some money, oh, get some money, yeah, yeah\nGet some money, nigga, get some money, yeah, yeah\nI got a new fit, new time, yeah Yeah,\nI'm killin' on the town with the bands, yeah\nMaybe killin' on the town with the...\nYeah, pull up when they pull up, pull up,\npull up She made baby like that bitch, sneeze,\npull up, pull up I'm the shit when I\npull up, like pull ups Pull up\nI'ma pull up like I'm working out Last bitch\nI had That bitch wasn't working out Pull up\nPull up If you do them\nYeah, if you got a problem Pull up If\nyou wanna party Pull up If you got drugs\nPull up\nPull up If you wanna party Pull up, pull\nup, pull up, if you want a jog Pull\nup, pull up, pull up If you pull up,\npull up for the jog, whoa\nI got edibles,\nwhoa, I got edibles,\nwhoa, whoa, Pull up, pull up, pull up, pull\nup, pull up Pull up and I'm sleeping on\nthe pillow\nI was cold outside, filled like 60 below BELOOOOOO\nI'm going to go.\nI'm going to go.\nI'm going to go.\nOh, oh, oh, oh.\nOh, oh, oh.",
+ "timed": {
+  "line": [
+   {
+    "begin": 0,
+    "end": 1.181,
+    "content": "I don't know how I lose about this baby.",
+    "confidence": 0.41,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 0,
+      "end": 0.72,
+      "content": "I"
+     },
+     {
+      "begin": 0.72,
+      "end": 0.84,
+      "content": "don't"
+     },
+     {
+      "begin": 0.84,
+      "end": 1.04,
+      "content": "know"
+     },
+     {
+      "begin": 1.04,
+      "end": 1.04,
+      "content": "how"
+     },
+     {
+      "begin": 1.04,
+      "end": 1.1,
+      "content": "I"
+     },
+     {
+      "begin": 1.1,
+      "end": 1.181,
+      "content": "lose"
+     },
+     {
+      "begin": 1.181,
+      "end": 1.181,
+      "content": "about"
+     },
+     {
+      "begin": 1.181,
+      "end": 1.181,
+      "content": "this"
+     },
+     {
+      "begin": 1.181,
+      "end": 1.181,
+      "content": "baby."
+     }
+    ],
+    "align_score": 0.035
+   },
+   {
+    "begin": 1.181,
+    "end": 7.282,
+    "content": "No, no, no, no, I make anything from anything,",
+    "confidence": 0.714,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 1.181,
+      "end": 1.261,
+      "content": "No,"
+     },
+     {
+      "begin": 1.382,
+      "end": 1.542,
+      "content": "no,"
+     },
+     {
+      "begin": 2.525,
+      "end": 3.026,
+      "content": "no,"
+     },
+     {
+      "begin": 3.327,
+      "end": 4.15,
+      "content": "no,"
+     },
+     {
+      "begin": 4.31,
+      "end": 4.33,
+      "content": "I"
+     },
+     {
+      "begin": 4.37,
+      "end": 4.691,
+      "content": "make"
+     },
+     {
+      "begin": 4.872,
+      "end": 5.855,
+      "content": "anything"
+     },
+     {
+      "begin": 5.975,
+      "end": 6.396,
+      "content": "from"
+     },
+     {
+      "begin": 6.517,
+      "end": 7.282,
+      "content": "anything,"
+     }
+    ],
+    "align_score": 0.398
+   },
+   {
+    "begin": 7.282,
+    "end": 10.378,
+    "content": "anything from anything.",
+    "confidence": 0.979,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 7.282,
+      "end": 8.79,
+      "content": "anything"
+     },
+     {
+      "begin": 9.011,
+      "end": 9.434,
+      "content": "from"
+     },
+     {
+      "begin": 9.534,
+      "end": 10.378,
+      "content": "anything."
+     }
+    ],
+    "align_score": 0.597
+   },
+   {
+    "begin": 12.865,
+    "end": 15.456,
+    "content": "Young go cool, yeah, yeah, yeah.",
+    "confidence": 0.74,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 12.865,
+      "end": 13.146,
+      "content": "Young"
+     },
+     {
+      "begin": 13.226,
+      "end": 13.367,
+      "content": "go"
+     },
+     {
+      "begin": 13.588,
+      "end": 13.97,
+      "content": "cool,"
+     },
+     {
+      "begin": 14.371,
+      "end": 14.693,
+      "content": "yeah,"
+     },
+     {
+      "begin": 14.793,
+      "end": 15.094,
+      "content": "yeah,"
+     },
+     {
+      "begin": 15.195,
+      "end": 15.456,
+      "content": "yeah."
+     }
+    ],
+    "align_score": 0.529
+   },
+   {
+    "begin": 16.2,
+    "end": 16.2,
+    "content": "Oh,",
+    "confidence": 0.337,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 16.2,
+      "end": 16.2,
+      "content": "Oh,"
+     }
+    ],
+    "align_score": 0.015
+   },
+   {
+    "begin": 17.44,
+    "end": 19.98,
+    "content": "oh, oh, oh, oh, oh,",
+    "confidence": 0.776,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 17.44,
+      "end": 17.64,
+      "content": "oh,"
+     },
+     {
+      "begin": 17.64,
+      "end": 17.72,
+      "content": "oh,"
+     },
+     {
+      "begin": 17.72,
+      "end": 19,
+      "content": "oh,"
+     },
+     {
+      "begin": 19,
+      "end": 19.7,
+      "content": "oh,"
+     },
+     {
+      "begin": 19.7,
+      "end": 19.98,
+      "content": "oh,"
+     }
+    ],
+    "align_score": 0.033
+   },
+   {
+    "begin": 20.66,
+    "end": 22.94,
+    "content": "oh, oh, oh, oh, oh, oh, oh, oh, oh.",
+    "confidence": 0.927,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 20.66,
+      "end": 20.68,
+      "content": "oh,"
+     },
+     {
+      "begin": 20.68,
+      "end": 20.98,
+      "content": "oh,"
+     },
+     {
+      "begin": 21.16,
+      "end": 21.16,
+      "content": "oh,"
+     },
+     {
+      "begin": 21.74,
+      "end": 21.8,
+      "content": "oh,"
+     },
+     {
+      "begin": 21.8,
+      "end": 21.96,
+      "content": "oh,"
+     },
+     {
+      "begin": 21.96,
+      "end": 21.96,
+      "content": "oh,"
+     },
+     {
+      "begin": 22.2,
+      "end": 22.28,
+      "content": "oh,"
+     },
+     {
+      "begin": 22.52,
+      "end": 22.52,
+      "content": "oh,"
+     },
+     {
+      "begin": 22.74,
+      "end": 22.94,
+      "content": "oh."
+     }
+    ],
+    "align_score": 0.003
+   },
+   {
+    "begin": 23.202,
+    "end": 26.738,
+    "content": "Yeah, when I pull up, I'm like skirt.",
+    "confidence": 0.847,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 23.202,
+      "end": 23.845,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 24.066,
+      "end": 24.186,
+      "content": "when"
+     },
+     {
+      "begin": 24.267,
+      "end": 24.287,
+      "content": "I"
+     },
+     {
+      "begin": 24.427,
+      "end": 24.628,
+      "content": "pull"
+     },
+     {
+      "begin": 25.392,
+      "end": 25.512,
+      "content": "up,"
+     },
+     {
+      "begin": 25.794,
+      "end": 25.874,
+      "content": "I'm"
+     },
+     {
+      "begin": 25.954,
+      "end": 26.115,
+      "content": "like"
+     },
+     {
+      "begin": 26.216,
+      "end": 26.738,
+      "content": "skirt."
+     }
+    ],
+    "align_score": 0.533
+   },
+   {
+    "begin": 27.084,
+    "end": 29,
+    "content": "When I pull up, I'm like skirt.",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 27.084,
+      "end": 27.185,
+      "content": "When"
+     },
+     {
+      "begin": 27.305,
+      "end": 27.325,
+      "content": "I"
+     },
+     {
+      "begin": 27.446,
+      "end": 27.707,
+      "content": "pull"
+     },
+     {
+      "begin": 28.632,
+      "end": 28.672,
+      "content": "up,"
+     },
+     {
+      "begin": 28.853,
+      "end": 28.914,
+      "content": "I'm"
+     },
+     {
+      "begin": 28.994,
+      "end": 29,
+      "content": "like"
+     },
+     {
+      "begin": 29,
+      "end": 29,
+      "content": "skirt."
+     }
+    ],
+    "align_score": 0.589
+   },
+   {
+    "begin": 29,
+    "end": 32.441,
+    "content": "when I When I pull up, I'm like, skirt",
+    "confidence": 0.746,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 29,
+      "end": 29.121,
+      "content": "when"
+     },
+     {
+      "begin": 29.482,
+      "end": 29.522,
+      "content": "I"
+     },
+     {
+      "begin": 30.165,
+      "end": 30.266,
+      "content": "When"
+     },
+     {
+      "begin": 30.366,
+      "end": 30.386,
+      "content": "I"
+     },
+     {
+      "begin": 30.507,
+      "end": 30.728,
+      "content": "pull"
+     },
+     {
+      "begin": 31.552,
+      "end": 31.612,
+      "content": "up,"
+     },
+     {
+      "begin": 31.712,
+      "end": 31.954,
+      "content": "I'm"
+     },
+     {
+      "begin": 32.074,
+      "end": 32.275,
+      "content": "like,"
+     },
+     {
+      "begin": 32.375,
+      "end": 32.441,
+      "content": "skirt"
+     }
+    ],
+    "align_score": 0.495
+   },
+   {
+    "begin": 32.441,
+    "end": 35.937,
+    "content": "Bad bitches, they all wanna pull up the skirts",
+    "confidence": 0.762,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 32.441,
+      "end": 32.723,
+      "content": "Bad"
+     },
+     {
+      "begin": 33.627,
+      "end": 33.948,
+      "content": "bitches,"
+     },
+     {
+      "begin": 34.009,
+      "end": 34.129,
+      "content": "they"
+     },
+     {
+      "begin": 34.29,
+      "end": 34.37,
+      "content": "all"
+     },
+     {
+      "begin": 34.39,
+      "end": 34.651,
+      "content": "wanna"
+     },
+     {
+      "begin": 34.732,
+      "end": 34.953,
+      "content": "pull"
+     },
+     {
+      "begin": 35.134,
+      "end": 35.254,
+      "content": "up"
+     },
+     {
+      "begin": 35.335,
+      "end": 35.415,
+      "content": "the"
+     },
+     {
+      "begin": 35.475,
+      "end": 35.937,
+      "content": "skirts"
+     }
+    ],
+    "align_score": 0.549
+   },
+   {
+    "begin": 36.466,
+    "end": 38.957,
+    "content": "Oh yeah, yeah, I got it from the dirt",
+    "confidence": 0.946,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.466,
+      "end": 36.566,
+      "content": "Oh"
+     },
+     {
+      "begin": 36.707,
+      "end": 37.028,
+      "content": "yeah,"
+     },
+     {
+      "begin": 37.47,
+      "end": 37.671,
+      "content": "yeah,"
+     },
+     {
+      "begin": 37.752,
+      "end": 37.772,
+      "content": "I"
+     },
+     {
+      "begin": 37.852,
+      "end": 38.053,
+      "content": "got"
+     },
+     {
+      "begin": 38.093,
+      "end": 38.133,
+      "content": "it"
+     },
+     {
+      "begin": 38.214,
+      "end": 38.334,
+      "content": "from"
+     },
+     {
+      "begin": 38.395,
+      "end": 38.455,
+      "content": "the"
+     },
+     {
+      "begin": 38.616,
+      "end": 38.957,
+      "content": "dirt"
+     }
+    ],
+    "align_score": 0.672
+   },
+   {
+    "begin": 39.404,
+    "end": 42.92,
+    "content": "Young nigga, been trapping since birth I put 10",
+    "confidence": 0.867,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 39.404,
+      "end": 39.705,
+      "content": "Young"
+     },
+     {
+      "begin": 39.805,
+      "end": 40.307,
+      "content": "nigga,"
+     },
+     {
+      "begin": 40.568,
+      "end": 40.769,
+      "content": "been"
+     },
+     {
+      "begin": 40.889,
+      "end": 41.25,
+      "content": "trapping"
+     },
+     {
+      "begin": 41.31,
+      "end": 41.632,
+      "content": "since"
+     },
+     {
+      "begin": 41.712,
+      "end": 42.033,
+      "content": "birth"
+     },
+     {
+      "begin": 42.695,
+      "end": 42.715,
+      "content": "I"
+     },
+     {
+      "begin": 42.896,
+      "end": 42.92,
+      "content": "put"
+     },
+     {
+      "begin": 42.92,
+      "end": 42.92,
+      "content": "10"
+     }
+    ],
+    "align_score": 0.481
+   },
+   {
+    "begin": 42.92,
+    "end": 45.601,
+    "content": "hot ones in your head If you acting like",
+    "confidence": 0.866,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.92,
+      "end": 43.242,
+      "content": "hot"
+     },
+     {
+      "begin": 44.147,
+      "end": 44.368,
+      "content": "ones"
+     },
+     {
+      "begin": 44.468,
+      "end": 44.509,
+      "content": "in"
+     },
+     {
+      "begin": 44.589,
+      "end": 44.75,
+      "content": "your"
+     },
+     {
+      "begin": 44.81,
+      "end": 45.132,
+      "content": "head"
+     },
+     {
+      "begin": 45.232,
+      "end": 45.273,
+      "content": "If"
+     },
+     {
+      "begin": 45.333,
+      "end": 45.433,
+      "content": "you"
+     },
+     {
+      "begin": 45.601,
+      "end": 45.601,
+      "content": "acting"
+     },
+     {
+      "begin": 45.601,
+      "end": 45.601,
+      "content": "like"
+     }
+    ],
+    "align_score": 0.406
+   },
+   {
+    "begin": 45.601,
+    "end": 49.042,
+    "content": "a fed, my nigga get this bread Fuck with",
+    "confidence": 0.93,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.601,
+      "end": 45.621,
+      "content": "a"
+     },
+     {
+      "begin": 46.304,
+      "end": 46.605,
+      "content": "fed,"
+     },
+     {
+      "begin": 46.887,
+      "end": 46.967,
+      "content": "my"
+     },
+     {
+      "begin": 47.087,
+      "end": 47.349,
+      "content": "nigga"
+     },
+     {
+      "begin": 47.469,
+      "end": 47.59,
+      "content": "get"
+     },
+     {
+      "begin": 47.65,
+      "end": 47.771,
+      "content": "this"
+     },
+     {
+      "begin": 47.851,
+      "end": 48.172,
+      "content": "bread"
+     },
+     {
+      "begin": 48.615,
+      "end": 48.856,
+      "content": "Fuck"
+     },
+     {
+      "begin": 49.016,
+      "end": 49.042,
+      "content": "with"
+     }
+    ],
+    "align_score": 0.356
+   },
+   {
+    "begin": 49.042,
+    "end": 52.901,
+    "content": "her, young hitter, hitter Get so much money, believe",
+    "confidence": 0.911,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 49.042,
+      "end": 49.604,
+      "content": "her,"
+     },
+     {
+      "begin": 49.805,
+      "end": 50.025,
+      "content": "young"
+     },
+     {
+      "begin": 50.126,
+      "end": 50.768,
+      "content": "hitter,"
+     },
+     {
+      "begin": 50.949,
+      "end": 51.772,
+      "content": "hitter"
+     },
+     {
+      "begin": 52.073,
+      "end": 52.214,
+      "content": "Get"
+     },
+     {
+      "begin": 52.274,
+      "end": 52.354,
+      "content": "so"
+     },
+     {
+      "begin": 52.475,
+      "end": 52.655,
+      "content": "much"
+     },
+     {
+      "begin": 52.715,
+      "end": 52.901,
+      "content": "money,"
+     },
+     {
+      "begin": 52.901,
+      "end": 52.901,
+      "content": "believe"
+     }
+    ],
+    "align_score": 0.436
+   },
+   {
+    "begin": 52.901,
+    "end": 58.06,
+    "content": "me, I'm a G Young hitter, hitter, young hitter",
+    "confidence": 0.992,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 52.901,
+      "end": 52.981,
+      "content": "me,"
+     },
+     {
+      "begin": 53.142,
+      "end": 53.483,
+      "content": "I'm"
+     },
+     {
+      "begin": 53.724,
+      "end": 53.744,
+      "content": "a"
+     },
+     {
+      "begin": 54.025,
+      "end": 54.045,
+      "content": "G"
+     },
+     {
+      "begin": 54.828,
+      "end": 55.069,
+      "content": "Young"
+     },
+     {
+      "begin": 55.189,
+      "end": 55.812,
+      "content": "hitter,"
+     },
+     {
+      "begin": 55.952,
+      "end": 56.594,
+      "content": "hitter,"
+     },
+     {
+      "begin": 56.755,
+      "end": 57.016,
+      "content": "young"
+     },
+     {
+      "begin": 57.116,
+      "end": 58.06,
+      "content": "hitter"
+     }
+    ],
+    "align_score": 0.309
+   },
+   {
+    "begin": 58.422,
+    "end": 61.02,
+    "content": "Get some money, oh, get some money, yeah, yeah",
+    "confidence": 0.869,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 58.422,
+      "end": 58.623,
+      "content": "Get"
+     },
+     {
+      "begin": 59.186,
+      "end": 59.387,
+      "content": "some"
+     },
+     {
+      "begin": 59.447,
+      "end": 59.728,
+      "content": "money,"
+     },
+     {
+      "begin": 59.949,
+      "end": 60.07,
+      "content": "oh,"
+     },
+     {
+      "begin": 60.171,
+      "end": 60.291,
+      "content": "get"
+     },
+     {
+      "begin": 60.392,
+      "end": 60.552,
+      "content": "some"
+     },
+     {
+      "begin": 60.593,
+      "end": 60.874,
+      "content": "money,"
+     },
+     {
+      "begin": 61.02,
+      "end": 61.02,
+      "content": "yeah,"
+     },
+     {
+      "begin": 61.02,
+      "end": 61.02,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.501
+   },
+   {
+    "begin": 61.02,
+    "end": 64.622,
+    "content": "Get some money, nigga, get some money, yeah, yeah",
+    "confidence": 0.989,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 61.02,
+      "end": 61.261,
+      "content": "Get"
+     },
+     {
+      "begin": 62.306,
+      "end": 62.447,
+      "content": "some"
+     },
+     {
+      "begin": 62.507,
+      "end": 62.768,
+      "content": "money,"
+     },
+     {
+      "begin": 62.889,
+      "end": 63.13,
+      "content": "nigga,"
+     },
+     {
+      "begin": 63.251,
+      "end": 63.411,
+      "content": "get"
+     },
+     {
+      "begin": 63.451,
+      "end": 63.592,
+      "content": "some"
+     },
+     {
+      "begin": 63.652,
+      "end": 63.914,
+      "content": "money,"
+     },
+     {
+      "begin": 64.014,
+      "end": 64.597,
+      "content": "yeah,"
+     },
+     {
+      "begin": 64.622,
+      "end": 64.622,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.489
+   },
+   {
+    "begin": 64.622,
+    "end": 68.484,
+    "content": "I got a new fit, new time, yeah Yeah,",
+    "confidence": 0.941,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 64.622,
+      "end": 64.642,
+      "content": "I"
+     },
+     {
+      "begin": 65.546,
+      "end": 65.707,
+      "content": "got"
+     },
+     {
+      "begin": 65.807,
+      "end": 65.827,
+      "content": "a"
+     },
+     {
+      "begin": 65.948,
+      "end": 66.148,
+      "content": "new"
+     },
+     {
+      "begin": 66.329,
+      "end": 66.59,
+      "content": "fit,"
+     },
+     {
+      "begin": 66.751,
+      "end": 66.912,
+      "content": "new"
+     },
+     {
+      "begin": 67.092,
+      "end": 67.414,
+      "content": "time,"
+     },
+     {
+      "begin": 67.434,
+      "end": 67.755,
+      "content": "yeah"
+     },
+     {
+      "begin": 68.237,
+      "end": 68.484,
+      "content": "Yeah,"
+     }
+    ],
+    "align_score": 0.517
+   },
+   {
+    "begin": 68.484,
+    "end": 70.16,
+    "content": "I'm killin' on the town with the bands, yeah",
+    "confidence": 0.928,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 68.484,
+      "end": 68.544,
+      "content": "I'm"
+     },
+     {
+      "begin": 68.624,
+      "end": 68.926,
+      "content": "killin'"
+     },
+     {
+      "begin": 69.087,
+      "end": 69.147,
+      "content": "on"
+     },
+     {
+      "begin": 69.208,
+      "end": 69.268,
+      "content": "the"
+     },
+     {
+      "begin": 69.389,
+      "end": 69.731,
+      "content": "town"
+     },
+     {
+      "begin": 69.771,
+      "end": 69.892,
+      "content": "with"
+     },
+     {
+      "begin": 69.952,
+      "end": 70.013,
+      "content": "the"
+     },
+     {
+      "begin": 70.16,
+      "end": 70.16,
+      "content": "bands,"
+     },
+     {
+      "begin": 70.16,
+      "end": 70.16,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.49
+   },
+   {
+    "begin": 70.16,
+    "end": 73.644,
+    "content": "Maybe killin' on the town with the...",
+    "confidence": 0.801,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 70.16,
+      "end": 71.427,
+      "content": "Maybe"
+     },
+     {
+      "begin": 71.688,
+      "end": 72.01,
+      "content": "killin'"
+     },
+     {
+      "begin": 72.151,
+      "end": 72.231,
+      "content": "on"
+     },
+     {
+      "begin": 72.271,
+      "end": 72.331,
+      "content": "the"
+     },
+     {
+      "begin": 72.472,
+      "end": 72.814,
+      "content": "town"
+     },
+     {
+      "begin": 72.995,
+      "end": 73.095,
+      "content": "with"
+     },
+     {
+      "begin": 73.644,
+      "end": 73.644,
+      "content": "the..."
+     }
+    ],
+    "align_score": 0.337
+   },
+   {
+    "begin": 73.644,
+    "end": 76.683,
+    "content": "Yeah, pull up when they pull up, pull up,",
+    "confidence": 0.86,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 73.644,
+      "end": 74.086,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 74.186,
+      "end": 74.608,
+      "content": "pull"
+     },
+     {
+      "begin": 75.01,
+      "end": 75.09,
+      "content": "up"
+     },
+     {
+      "begin": 75.211,
+      "end": 75.331,
+      "content": "when"
+     },
+     {
+      "begin": 75.392,
+      "end": 75.472,
+      "content": "they"
+     },
+     {
+      "begin": 75.572,
+      "end": 75.733,
+      "content": "pull"
+     },
+     {
+      "begin": 76.155,
+      "end": 76.276,
+      "content": "up,"
+     },
+     {
+      "begin": 76.683,
+      "end": 76.683,
+      "content": "pull"
+     },
+     {
+      "begin": 76.683,
+      "end": 76.683,
+      "content": "up,"
+     }
+    ],
+    "align_score": 0.334
+   },
+   {
+    "begin": 76.683,
+    "end": 79.343,
+    "content": "pull up She made baby like that bitch, sneeze,",
+    "confidence": 0.749,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 76.683,
+      "end": 76.945,
+      "content": "pull"
+     },
+     {
+      "begin": 77.065,
+      "end": 77.146,
+      "content": "up"
+     },
+     {
+      "begin": 77.488,
+      "end": 77.588,
+      "content": "She"
+     },
+     {
+      "begin": 77.649,
+      "end": 77.81,
+      "content": "made"
+     },
+     {
+      "begin": 77.87,
+      "end": 78.091,
+      "content": "baby"
+     },
+     {
+      "begin": 78.252,
+      "end": 78.393,
+      "content": "like"
+     },
+     {
+      "begin": 78.413,
+      "end": 78.554,
+      "content": "that"
+     },
+     {
+      "begin": 78.614,
+      "end": 78.815,
+      "content": "bitch,"
+     },
+     {
+      "begin": 78.875,
+      "end": 79.343,
+      "content": "sneeze,"
+     }
+    ],
+    "align_score": 0.413
+   },
+   {
+    "begin": 79.343,
+    "end": 81.536,
+    "content": "pull up, pull up I'm the shit when I",
+    "confidence": 0.924,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 79.343,
+      "end": 79.524,
+      "content": "pull"
+     },
+     {
+      "begin": 79.584,
+      "end": 79.685,
+      "content": "up,"
+     },
+     {
+      "begin": 79.745,
+      "end": 79.967,
+      "content": "pull"
+     },
+     {
+      "begin": 80.128,
+      "end": 80.188,
+      "content": "up"
+     },
+     {
+      "begin": 80.611,
+      "end": 80.711,
+      "content": "I'm"
+     },
+     {
+      "begin": 80.731,
+      "end": 80.792,
+      "content": "the"
+     },
+     {
+      "begin": 80.912,
+      "end": 81.134,
+      "content": "shit"
+     },
+     {
+      "begin": 81.295,
+      "end": 81.416,
+      "content": "when"
+     },
+     {
+      "begin": 81.516,
+      "end": 81.536,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.483
+   },
+   {
+    "begin": 81.663,
+    "end": 85.378,
+    "content": "pull up, like pull ups Pull up",
+    "confidence": 0.841,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 81.663,
+      "end": 81.904,
+      "content": "pull"
+     },
+     {
+      "begin": 82.185,
+      "end": 82.286,
+      "content": "up,"
+     },
+     {
+      "begin": 82.426,
+      "end": 82.647,
+      "content": "like"
+     },
+     {
+      "begin": 82.808,
+      "end": 83.009,
+      "content": "pull"
+     },
+     {
+      "begin": 83.229,
+      "end": 83.43,
+      "content": "ups"
+     },
+     {
+      "begin": 84.414,
+      "end": 84.635,
+      "content": "Pull"
+     },
+     {
+      "begin": 85.278,
+      "end": 85.378,
+      "content": "up"
+     }
+    ],
+    "align_score": 0.458
+   },
+   {
+    "begin": 86.744,
+    "end": 89.561,
+    "content": "I'ma pull up like I'm working out Last bitch",
+    "confidence": 0.828,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 86.744,
+      "end": 86.905,
+      "content": "I'ma"
+     },
+     {
+      "begin": 87.045,
+      "end": 87.266,
+      "content": "pull"
+     },
+     {
+      "begin": 87.547,
+      "end": 87.668,
+      "content": "up"
+     },
+     {
+      "begin": 87.849,
+      "end": 88.05,
+      "content": "like"
+     },
+     {
+      "begin": 88.11,
+      "end": 88.17,
+      "content": "I'm"
+     },
+     {
+      "begin": 88.25,
+      "end": 88.572,
+      "content": "working"
+     },
+     {
+      "begin": 88.813,
+      "end": 88.913,
+      "content": "out"
+     },
+     {
+      "begin": 89.395,
+      "end": 89.561,
+      "content": "Last"
+     },
+     {
+      "begin": 89.561,
+      "end": 89.561,
+      "content": "bitch"
+     }
+    ],
+    "align_score": 0.554
+   },
+   {
+    "begin": 89.561,
+    "end": 94.318,
+    "content": "I had That bitch wasn't working out Pull up",
+    "confidence": 0.871,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 89.561,
+      "end": 89.581,
+      "content": "I"
+     },
+     {
+      "begin": 90.183,
+      "end": 90.705,
+      "content": "had"
+     },
+     {
+      "begin": 90.745,
+      "end": 90.866,
+      "content": "That"
+     },
+     {
+      "begin": 90.966,
+      "end": 91.468,
+      "content": "bitch"
+     },
+     {
+      "begin": 91.508,
+      "end": 91.668,
+      "content": "wasn't"
+     },
+     {
+      "begin": 91.709,
+      "end": 92.251,
+      "content": "working"
+     },
+     {
+      "begin": 92.411,
+      "end": 92.833,
+      "content": "out"
+     },
+     {
+      "begin": 93.294,
+      "end": 93.816,
+      "content": "Pull"
+     },
+     {
+      "begin": 94.197,
+      "end": 94.318,
+      "content": "up"
+     }
+    ],
+    "align_score": 0.278
+   },
+   {
+    "begin": 94.384,
+    "end": 96.577,
+    "content": "Pull up If you do them",
+    "confidence": 0.593,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 94.384,
+      "end": 94.806,
+      "content": "Pull"
+     },
+     {
+      "begin": 95.712,
+      "end": 95.832,
+      "content": "up"
+     },
+     {
+      "begin": 95.973,
+      "end": 96.014,
+      "content": "If"
+     },
+     {
+      "begin": 96.114,
+      "end": 96.215,
+      "content": "you"
+     },
+     {
+      "begin": 96.295,
+      "end": 96.376,
+      "content": "do"
+     },
+     {
+      "begin": 96.436,
+      "end": 96.577,
+      "content": "them"
+     }
+    ],
+    "align_score": 0.293
+   },
+   {
+    "begin": 98.264,
+    "end": 101.26,
+    "content": "Yeah, if you got a problem Pull up If",
+    "confidence": 0.914,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 98.264,
+      "end": 98.545,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 98.746,
+      "end": 98.786,
+      "content": "if"
+     },
+     {
+      "begin": 98.847,
+      "end": 98.907,
+      "content": "you"
+     },
+     {
+      "begin": 99.047,
+      "end": 99.208,
+      "content": "got"
+     },
+     {
+      "begin": 99.348,
+      "end": 99.369,
+      "content": "a"
+     },
+     {
+      "begin": 99.409,
+      "end": 99.73,
+      "content": "problem"
+     },
+     {
+      "begin": 99.81,
+      "end": 100.051,
+      "content": "Pull"
+     },
+     {
+      "begin": 101.26,
+      "end": 101.26,
+      "content": "up"
+     },
+     {
+      "begin": 101.26,
+      "end": 101.26,
+      "content": "If"
+     }
+    ],
+    "align_score": 0.507
+   },
+   {
+    "begin": 101.26,
+    "end": 105.946,
+    "content": "you wanna party Pull up If you got drugs",
+    "confidence": 0.927,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 101.26,
+      "end": 101.32,
+      "content": "you"
+     },
+     {
+      "begin": 101.401,
+      "end": 102.264,
+      "content": "wanna"
+     },
+     {
+      "begin": 102.465,
+      "end": 102.726,
+      "content": "party"
+     },
+     {
+      "begin": 102.846,
+      "end": 103.087,
+      "content": "Pull"
+     },
+     {
+      "begin": 104.654,
+      "end": 104.774,
+      "content": "up"
+     },
+     {
+      "begin": 104.834,
+      "end": 104.894,
+      "content": "If"
+     },
+     {
+      "begin": 105.296,
+      "end": 105.437,
+      "content": "you"
+     },
+     {
+      "begin": 105.557,
+      "end": 105.798,
+      "content": "got"
+     },
+     {
+      "begin": 105.939,
+      "end": 105.946,
+      "content": "drugs"
+     }
+    ],
+    "align_score": 0.333
+   },
+   {
+    "begin": 105.946,
+    "end": 107.698,
+    "content": "Pull up",
+    "confidence": 0.976,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 105.946,
+      "end": 106.168,
+      "content": "Pull"
+     },
+     {
+      "begin": 107.658,
+      "end": 107.698,
+      "content": "up"
+     }
+    ],
+    "align_score": 0.32
+   },
+   {
+    "begin": 109.003,
+    "end": 112.7,
+    "content": "Pull up If you wanna party Pull up, pull",
+    "confidence": 0.838,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 109.003,
+      "end": 109.244,
+      "content": "Pull"
+     },
+     {
+      "begin": 110.027,
+      "end": 110.147,
+      "content": "up"
+     },
+     {
+      "begin": 110.99,
+      "end": 111.05,
+      "content": "If"
+     },
+     {
+      "begin": 111.13,
+      "end": 111.211,
+      "content": "you"
+     },
+     {
+      "begin": 111.331,
+      "end": 111.632,
+      "content": "wanna"
+     },
+     {
+      "begin": 111.733,
+      "end": 112.054,
+      "content": "party"
+     },
+     {
+      "begin": 112.094,
+      "end": 112.375,
+      "content": "Pull"
+     },
+     {
+      "begin": 112.656,
+      "end": 112.7,
+      "content": "up,"
+     },
+     {
+      "begin": 112.7,
+      "end": 112.7,
+      "content": "pull"
+     }
+    ],
+    "align_score": 0.517
+   },
+   {
+    "begin": 112.7,
+    "end": 114.941,
+    "content": "up, pull up, if you want a jog Pull",
+    "confidence": 0.667,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 112.7,
+      "end": 112.801,
+      "content": "up,"
+     },
+     {
+      "begin": 112.922,
+      "end": 113.485,
+      "content": "pull"
+     },
+     {
+      "begin": 113.767,
+      "end": 113.847,
+      "content": "up,"
+     },
+     {
+      "begin": 114.129,
+      "end": 114.169,
+      "content": "if"
+     },
+     {
+      "begin": 114.23,
+      "end": 114.33,
+      "content": "you"
+     },
+     {
+      "begin": 114.431,
+      "end": 114.592,
+      "content": "want"
+     },
+     {
+      "begin": 114.672,
+      "end": 114.692,
+      "content": "a"
+     },
+     {
+      "begin": 114.813,
+      "end": 114.941,
+      "content": "jog"
+     },
+     {
+      "begin": 114.941,
+      "end": 114.941,
+      "content": "Pull"
+     }
+    ],
+    "align_score": 0.581
+   },
+   {
+    "begin": 114.941,
+    "end": 118.261,
+    "content": "up, pull up, pull up If you pull up,",
+    "confidence": 0.792,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 114.941,
+      "end": 115.021,
+      "content": "up,"
+     },
+     {
+      "begin": 115.162,
+      "end": 115.443,
+      "content": "pull"
+     },
+     {
+      "begin": 116.126,
+      "end": 116.227,
+      "content": "up,"
+     },
+     {
+      "begin": 116.327,
+      "end": 116.608,
+      "content": "pull"
+     },
+     {
+      "begin": 116.97,
+      "end": 117.111,
+      "content": "up"
+     },
+     {
+      "begin": 117.191,
+      "end": 117.231,
+      "content": "If"
+     },
+     {
+      "begin": 117.271,
+      "end": 117.372,
+      "content": "you"
+     },
+     {
+      "begin": 118.256,
+      "end": 118.261,
+      "content": "pull"
+     },
+     {
+      "begin": 118.261,
+      "end": 118.261,
+      "content": "up,"
+     }
+    ],
+    "align_score": 0.383
+   },
+   {
+    "begin": 118.261,
+    "end": 120.197,
+    "content": "pull up for the jog, whoa",
+    "confidence": 0.764,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 118.261,
+      "end": 118.402,
+      "content": "pull"
+     },
+     {
+      "begin": 118.463,
+      "end": 118.685,
+      "content": "up"
+     },
+     {
+      "begin": 119.027,
+      "end": 119.148,
+      "content": "for"
+     },
+     {
+      "begin": 119.168,
+      "end": 119.269,
+      "content": "the"
+     },
+     {
+      "begin": 119.41,
+      "end": 119.713,
+      "content": "jog,"
+     },
+     {
+      "begin": 119.814,
+      "end": 120.197,
+      "content": "whoa"
+     }
+    ],
+    "align_score": 0.208
+   },
+   {
+    "begin": 121.188,
+    "end": 122.799,
+    "content": "I got edibles,",
+    "confidence": 0.592,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 121.188,
+      "end": 121.208,
+      "content": "I"
+     },
+     {
+      "begin": 121.329,
+      "end": 121.57,
+      "content": "got"
+     },
+     {
+      "begin": 121.832,
+      "end": 122.799,
+      "content": "edibles,"
+     }
+    ],
+    "align_score": 0.298
+   },
+   {
+    "begin": 123.645,
+    "end": 126,
+    "content": "whoa, I got edibles,",
+    "confidence": 0.881,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 123.645,
+      "end": 123.786,
+      "content": "whoa,"
+     },
+     {
+      "begin": 124.269,
+      "end": 124.289,
+      "content": "I"
+     },
+     {
+      "begin": 124.43,
+      "end": 124.712,
+      "content": "got"
+     },
+     {
+      "begin": 124.913,
+      "end": 126,
+      "content": "edibles,"
+     }
+    ],
+    "align_score": 0.233
+   },
+   {
+    "begin": 126.62,
+    "end": 128.861,
+    "content": "whoa, whoa, Pull up, pull up, pull up, pull",
+    "confidence": 0.872,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 126.62,
+      "end": 126.68,
+      "content": "whoa,"
+     },
+     {
+      "begin": 126.68,
+      "end": 126.68,
+      "content": "whoa,"
+     },
+     {
+      "begin": 127.26,
+      "end": 127.56,
+      "content": "Pull"
+     },
+     {
+      "begin": 127.56,
+      "end": 127.86,
+      "content": "up,"
+     },
+     {
+      "begin": 127.9,
+      "end": 128.04,
+      "content": "pull"
+     },
+     {
+      "begin": 128.04,
+      "end": 128.58,
+      "content": "up,"
+     },
+     {
+      "begin": 128.7,
+      "end": 128.78,
+      "content": "pull"
+     },
+     {
+      "begin": 128.78,
+      "end": 128.861,
+      "content": "up,"
+     },
+     {
+      "begin": 128.861,
+      "end": 128.861,
+      "content": "pull"
+     }
+    ],
+    "align_score": 0.1
+   },
+   {
+    "begin": 128.861,
+    "end": 132.267,
+    "content": "up, pull up Pull up and I'm sleeping on",
+    "confidence": 0.863,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 128.861,
+      "end": 128.922,
+      "content": "up,"
+     },
+     {
+      "begin": 128.982,
+      "end": 129.424,
+      "content": "pull"
+     },
+     {
+      "begin": 129.866,
+      "end": 130.087,
+      "content": "up"
+     },
+     {
+      "begin": 130.911,
+      "end": 131.132,
+      "content": "Pull"
+     },
+     {
+      "begin": 131.212,
+      "end": 131.353,
+      "content": "up"
+     },
+     {
+      "begin": 131.514,
+      "end": 131.614,
+      "content": "and"
+     },
+     {
+      "begin": 131.634,
+      "end": 131.775,
+      "content": "I'm"
+     },
+     {
+      "begin": 131.835,
+      "end": 132.257,
+      "content": "sleeping"
+     },
+     {
+      "begin": 132.267,
+      "end": 132.267,
+      "content": "on"
+     }
+    ],
+    "align_score": 0.224
+   },
+   {
+    "begin": 132.267,
+    "end": 133.358,
+    "content": "the pillow",
+    "confidence": 0.865,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 132.267,
+      "end": 132.327,
+      "content": "the"
+     },
+     {
+      "begin": 132.469,
+      "end": 133.358,
+      "content": "pillow"
+     }
+    ],
+    "align_score": 0.363
+   },
+   {
+    "begin": 134.163,
+    "end": 139.037,
+    "content": "I was cold outside, filled like 60 below BELOOOOOO",
+    "confidence": 0.677,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 134.163,
+      "end": 134.183,
+      "content": "I"
+     },
+     {
+      "begin": 134.905,
+      "end": 135.066,
+      "content": "was"
+     },
+     {
+      "begin": 135.186,
+      "end": 135.527,
+      "content": "cold"
+     },
+     {
+      "begin": 135.647,
+      "end": 136.289,
+      "content": "outside,"
+     },
+     {
+      "begin": 136.349,
+      "end": 136.67,
+      "content": "filled"
+     },
+     {
+      "begin": 136.75,
+      "end": 136.991,
+      "content": "like"
+     },
+     {
+      "begin": 137.112,
+      "end": 137.793,
+      "content": "60"
+     },
+     {
+      "begin": 137.894,
+      "end": 138.395,
+      "content": "below"
+     },
+     {
+      "begin": 138.415,
+      "end": 139.037,
+      "content": "BELOOOOOO"
+     }
+    ],
+    "align_score": 0.376
+   },
+   {
+    "begin": 144.36,
+    "end": 145.2,
+    "content": "I'm going to go.",
+    "confidence": 0.325,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 144.36,
+      "end": 144.84,
+      "content": "I'm"
+     },
+     {
+      "begin": 144.84,
+      "end": 145.04,
+      "content": "going"
+     },
+     {
+      "begin": 145.04,
+      "end": 145.2,
+      "content": "to"
+     },
+     {
+      "begin": 145.2,
+      "end": 145.2,
+      "content": "go."
+     }
+    ],
+    "align_score": 0.026
+   },
+   {
+    "begin": 145.948,
+    "end": 146.82,
+    "content": "I'm going to go.",
+    "confidence": 0.793,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 145.948,
+      "end": 146.029,
+      "content": "I'm"
+     },
+     {
+      "begin": 146.27,
+      "end": 146.654,
+      "content": "going"
+     },
+     {
+      "begin": 146.694,
+      "end": 146.775,
+      "content": "to"
+     },
+     {
+      "begin": 146.82,
+      "end": 146.82,
+      "content": "go."
+     }
+    ],
+    "align_score": 0.396
+   },
+   {
+    "begin": 146.82,
+    "end": 147.102,
+    "content": "I'm going to go.",
+    "confidence": 0.819,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 146.82,
+      "end": 146.881,
+      "content": "I'm"
+     },
+     {
+      "begin": 146.942,
+      "end": 147.102,
+      "content": "going"
+     },
+     {
+      "begin": 147.102,
+      "end": 147.102,
+      "content": "to"
+     },
+     {
+      "begin": 147.102,
+      "end": 147.102,
+      "content": "go."
+     }
+    ],
+    "align_score": 0.171
+   },
+   {
+    "begin": 147.102,
+    "end": 148.62,
+    "content": "Oh, oh, oh, oh.",
+    "confidence": 0.517,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 147.102,
+      "end": 147.183,
+      "content": "Oh,"
+     },
+     {
+      "begin": 147.263,
+      "end": 147.324,
+      "content": "oh,"
+     },
+     {
+      "begin": 147.505,
+      "end": 147.566,
+      "content": "oh,"
+     },
+     {
+      "begin": 147.929,
+      "end": 148.62,
+      "content": "oh."
+     }
+    ],
+    "align_score": 0.126
+   },
+   {
+    "begin": 148.62,
+    "end": 149.1,
+    "content": "Oh, oh, oh.",
+    "confidence": 0.652,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 148.62,
+      "end": 148.86,
+      "content": "Oh,"
+     },
+     {
+      "begin": 148.96,
+      "end": 148.96,
+      "content": "oh,"
+     },
+     {
+      "begin": 149.02,
+      "end": 149.1,
+      "content": "oh."
+     }
+    ],
+    "align_score": 0.012
+   }
+  ]
+ }
+}

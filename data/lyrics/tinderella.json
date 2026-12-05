@@ -1,0 +1,3057 @@
+{
+ "duration_seconds": 212,
+ "language": "en",
+ "songTitle": "Tinderella",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T21:53:06.850Z",
+  "confidence": 0.879,
+  "mismatched_lines": 3,
+  "sheet_lines": 0,
+  "heard_words": 481,
+  "ctc_aligned_lines": 61,
+  "timing": {
+   "align_seconds": 20.8,
+   "separate_seconds": 115.1,
+   "asr_seconds": 138.6,
+   "map_seconds": 0
+  }
+ },
+ "plain": "I'm here to show you what you're here for\nOne night, whole life, I don't know where we\ngon' Take it slow when we can go\nWhatever you wanna do Just take it slow, take\nit slow\nWhen you match with me gal Come through, I'm\nthe plug Match with me gal Oh yeah, you\na bad pretty gal Really you, you know, catfishing\ngal\nWanna rap with me gal Come through, you make\na track with me gal Oh yeah, drop it\nlow, drop it low Bring it back on me,\ngirl\nBaby girl, trying to know the real her\nTinderella,\nhigh behind the filters\nYou got your crib, got your car, got it\non your own I want your heart, I want\nyour soul, yeah\nYou Tinderella, la, la, la, la, la la la\ntinderella la la la la la tinderella la la\nla la la girl Girl, you got me in\nla la land Come roll this dice with me,\ntake a chance Come take my hand, let's explore\nsome lands But don't get too comfy, I'm not\nyour man I am not your ex, you're weirdo\nI don't need you for the sex, baby girl,\nno I've been focused on the check for the\nzeros Ooh,\nyeah, I'm going vegan so I don't drink liquor\nNot only do I smoke, I'm the plug and\nnothing live for her She don't want a wine\nglass in her She wear white Nikes, not glass\nslippers She wanna meet her, go get her You\ngot some good taste, girl, I'm that nigga I'm\nnothing like these guys on Tinder They just catfishers,\nI kayak rivers When you match with me, gal\nCome through, I'm the plug, match with me, gal\nOh, yeah, you a bad pretty gal Really, you,\nyou know, catfishing gal\nWanna rap with me gal Come through, make a\ntrack with me gal Oh yeah, drop it low,\ndrop it low Bring it back with me gal\nBaby girl, tryna know the real her\nTinderella, hide behind the filters\nGot your crib, got your car, got it on\nyour own I want your heart, I want your\nsoul, yeah You're Tinderella, la la la la la\nla\nTinderella, la la la la la\nTinderella, la la la la la la\nTinderella, la la la la Tinderella, Tinderella Sitting at\nthis bar alone on her phone Girl, you need\na conversation Throw that thing in airplane mode Come\non, let's go You're not fly, you're interstellar Interstellar\nLooking for a heart to roam And call your\nown Girl, you need a long vacation You are\nalways on the go Let's take it slow\nTinder and la la la la la la -la\n-la -la -la -la -la -la -la -la -la\n-la -la -la -la I shoot my shot\nI'm here to show you what you're here for",
+ "timed": {
+  "line": [
+   {
+    "begin": 0.705,
+    "end": 2.276,
+    "content": "I'm here to show you what you're here for",
+    "confidence": 0.952,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 0.705,
+      "end": 0.806,
+      "content": "I'm"
+     },
+     {
+      "begin": 0.866,
+      "end": 0.987,
+      "content": "here"
+     },
+     {
+      "begin": 1.027,
+      "end": 1.068,
+      "content": "to"
+     },
+     {
+      "begin": 1.108,
+      "end": 1.229,
+      "content": "show"
+     },
+     {
+      "begin": 1.309,
+      "end": 1.37,
+      "content": "you"
+     },
+     {
+      "begin": 1.41,
+      "end": 1.491,
+      "content": "what"
+     },
+     {
+      "begin": 1.591,
+      "end": 1.793,
+      "content": "you're"
+     },
+     {
+      "begin": 1.894,
+      "end": 2.156,
+      "content": "here"
+     },
+     {
+      "begin": 2.216,
+      "end": 2.276,
+      "content": "for"
+     }
+    ],
+    "align_score": 0.602
+   },
+   {
+    "begin": 3.905,
+    "end": 6.303,
+    "content": "One night, whole life, I don't know where we",
+    "confidence": 0.908,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 3.905,
+      "end": 4.006,
+      "content": "One"
+     },
+     {
+      "begin": 4.106,
+      "end": 4.488,
+      "content": "night,"
+     },
+     {
+      "begin": 4.629,
+      "end": 4.87,
+      "content": "whole"
+     },
+     {
+      "begin": 4.95,
+      "end": 5.413,
+      "content": "life,"
+     },
+     {
+      "begin": 5.453,
+      "end": 5.473,
+      "content": "I"
+     },
+     {
+      "begin": 5.513,
+      "end": 5.754,
+      "content": "don't"
+     },
+     {
+      "begin": 5.795,
+      "end": 5.996,
+      "content": "know"
+     },
+     {
+      "begin": 6.036,
+      "end": 6.237,
+      "content": "where"
+     },
+     {
+      "begin": 6.303,
+      "end": 6.303,
+      "content": "we"
+     }
+    ],
+    "align_score": 0.454
+   },
+   {
+    "begin": 6.303,
+    "end": 8.836,
+    "content": "gon' Take it slow when we can go",
+    "confidence": 0.87,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 6.303,
+      "end": 6.524,
+      "content": "gon'"
+     },
+     {
+      "begin": 6.946,
+      "end": 7.208,
+      "content": "Take"
+     },
+     {
+      "begin": 7.369,
+      "end": 7.429,
+      "content": "it"
+     },
+     {
+      "begin": 7.489,
+      "end": 7.831,
+      "content": "slow"
+     },
+     {
+      "begin": 7.911,
+      "end": 7.992,
+      "content": "when"
+     },
+     {
+      "begin": 8.072,
+      "end": 8.173,
+      "content": "we"
+     },
+     {
+      "begin": 8.354,
+      "end": 8.534,
+      "content": "can"
+     },
+     {
+      "begin": 8.615,
+      "end": 8.836,
+      "content": "go"
+     }
+    ],
+    "align_score": 0.46
+   },
+   {
+    "begin": 9.782,
+    "end": 13.203,
+    "content": "Whatever you wanna do Just take it slow, take",
+    "confidence": 0.872,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 9.782,
+      "end": 10.565,
+      "content": "Whatever"
+     },
+     {
+      "begin": 10.645,
+      "end": 10.806,
+      "content": "you"
+     },
+     {
+      "begin": 11.228,
+      "end": 11.609,
+      "content": "wanna"
+     },
+     {
+      "begin": 11.75,
+      "end": 12.051,
+      "content": "do"
+     },
+     {
+      "begin": 12.292,
+      "end": 12.433,
+      "content": "Just"
+     },
+     {
+      "begin": 12.473,
+      "end": 12.694,
+      "content": "take"
+     },
+     {
+      "begin": 12.855,
+      "end": 12.935,
+      "content": "it"
+     },
+     {
+      "begin": 12.995,
+      "end": 13.203,
+      "content": "slow,"
+     },
+     {
+      "begin": 13.203,
+      "end": 13.203,
+      "content": "take"
+     }
+    ],
+    "align_score": 0.601
+   },
+   {
+    "begin": 13.203,
+    "end": 14.699,
+    "content": "it slow",
+    "confidence": 0.987,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.203,
+      "end": 13.364,
+      "content": "it"
+     },
+     {
+      "begin": 13.87,
+      "end": 14.699,
+      "content": "slow"
+     }
+    ],
+    "align_score": 0.355
+   },
+   {
+    "begin": 17.945,
+    "end": 19.601,
+    "content": "When you match with me gal Come through, I'm",
+    "confidence": 0.859,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 17.945,
+      "end": 18.046,
+      "content": "When"
+     },
+     {
+      "begin": 18.106,
+      "end": 18.167,
+      "content": "you"
+     },
+     {
+      "begin": 18.287,
+      "end": 18.448,
+      "content": "match"
+     },
+     {
+      "begin": 18.509,
+      "end": 18.629,
+      "content": "with"
+     },
+     {
+      "begin": 18.649,
+      "end": 18.71,
+      "content": "me"
+     },
+     {
+      "begin": 18.79,
+      "end": 19.011,
+      "content": "gal"
+     },
+     {
+      "begin": 19.333,
+      "end": 19.514,
+      "content": "Come"
+     },
+     {
+      "begin": 19.601,
+      "end": 19.601,
+      "content": "through,"
+     },
+     {
+      "begin": 19.601,
+      "end": 19.601,
+      "content": "I'm"
+     }
+    ],
+    "align_score": 0.632
+   },
+   {
+    "begin": 19.601,
+    "end": 22.222,
+    "content": "the plug Match with me gal Oh yeah, you",
+    "confidence": 0.911,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 19.601,
+      "end": 20.104,
+      "content": "the"
+     },
+     {
+      "begin": 20.144,
+      "end": 20.305,
+      "content": "plug"
+     },
+     {
+      "begin": 20.446,
+      "end": 20.607,
+      "content": "Match"
+     },
+     {
+      "begin": 20.687,
+      "end": 20.808,
+      "content": "with"
+     },
+     {
+      "begin": 20.828,
+      "end": 20.888,
+      "content": "me"
+     },
+     {
+      "begin": 20.989,
+      "end": 21.19,
+      "content": "gal"
+     },
+     {
+      "begin": 21.874,
+      "end": 21.974,
+      "content": "Oh"
+     },
+     {
+      "begin": 22.075,
+      "end": 22.222,
+      "content": "yeah,"
+     },
+     {
+      "begin": 22.222,
+      "end": 22.222,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.562
+   },
+   {
+    "begin": 22.222,
+    "end": 25.288,
+    "content": "a bad pretty gal Really you, you know, catfishing",
+    "confidence": 0.857,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 22.222,
+      "end": 22.242,
+      "content": "a"
+     },
+     {
+      "begin": 22.644,
+      "end": 22.805,
+      "content": "bad"
+     },
+     {
+      "begin": 22.905,
+      "end": 23.106,
+      "content": "pretty"
+     },
+     {
+      "begin": 23.187,
+      "end": 23.388,
+      "content": "gal"
+     },
+     {
+      "begin": 23.729,
+      "end": 23.95,
+      "content": "Really"
+     },
+     {
+      "begin": 24.031,
+      "end": 24.192,
+      "content": "you,"
+     },
+     {
+      "begin": 24.393,
+      "end": 24.473,
+      "content": "you"
+     },
+     {
+      "begin": 24.574,
+      "end": 24.674,
+      "content": "know,"
+     },
+     {
+      "begin": 24.815,
+      "end": 25.288,
+      "content": "catfishing"
+     }
+    ],
+    "align_score": 0.746
+   },
+   {
+    "begin": 25.288,
+    "end": 25.552,
+    "content": "gal",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 25.288,
+      "end": 25.552,
+      "content": "gal"
+     }
+    ],
+    "align_score": 0.624
+   },
+   {
+    "begin": 26.705,
+    "end": 28.923,
+    "content": "Wanna rap with me gal Come through, you make",
+    "confidence": 0.928,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 26.705,
+      "end": 26.906,
+      "content": "Wanna"
+     },
+     {
+      "begin": 27.007,
+      "end": 27.208,
+      "content": "rap"
+     },
+     {
+      "begin": 27.268,
+      "end": 27.368,
+      "content": "with"
+     },
+     {
+      "begin": 27.409,
+      "end": 27.469,
+      "content": "me"
+     },
+     {
+      "begin": 27.529,
+      "end": 27.73,
+      "content": "gal"
+     },
+     {
+      "begin": 28.072,
+      "end": 28.233,
+      "content": "Come"
+     },
+     {
+      "begin": 28.334,
+      "end": 28.675,
+      "content": "through,"
+     },
+     {
+      "begin": 28.736,
+      "end": 28.816,
+      "content": "you"
+     },
+     {
+      "begin": 28.923,
+      "end": 28.923,
+      "content": "make"
+     }
+    ],
+    "align_score": 0.423
+   },
+   {
+    "begin": 28.923,
+    "end": 31.623,
+    "content": "a track with me gal Oh yeah, drop it",
+    "confidence": 0.887,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 28.923,
+      "end": 28.943,
+      "content": "a"
+     },
+     {
+      "begin": 29.124,
+      "end": 29.325,
+      "content": "track"
+     },
+     {
+      "begin": 29.405,
+      "end": 29.526,
+      "content": "with"
+     },
+     {
+      "begin": 29.566,
+      "end": 29.627,
+      "content": "me"
+     },
+     {
+      "begin": 29.707,
+      "end": 29.928,
+      "content": "gal"
+     },
+     {
+      "begin": 30.632,
+      "end": 30.712,
+      "content": "Oh"
+     },
+     {
+      "begin": 30.813,
+      "end": 30.953,
+      "content": "yeah,"
+     },
+     {
+      "begin": 31.315,
+      "end": 31.516,
+      "content": "drop"
+     },
+     {
+      "begin": 31.623,
+      "end": 31.623,
+      "content": "it"
+     }
+    ],
+    "align_score": 0.505
+   },
+   {
+    "begin": 31.623,
+    "end": 34.057,
+    "content": "low, drop it low Bring it back on me,",
+    "confidence": 0.913,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 31.623,
+      "end": 31.985,
+      "content": "low,"
+     },
+     {
+      "begin": 32.166,
+      "end": 32.327,
+      "content": "drop"
+     },
+     {
+      "begin": 32.387,
+      "end": 32.428,
+      "content": "it"
+     },
+     {
+      "begin": 32.468,
+      "end": 32.89,
+      "content": "low"
+     },
+     {
+      "begin": 33.252,
+      "end": 33.393,
+      "content": "Bring"
+     },
+     {
+      "begin": 33.473,
+      "end": 33.514,
+      "content": "it"
+     },
+     {
+      "begin": 33.554,
+      "end": 33.755,
+      "content": "back"
+     },
+     {
+      "begin": 33.896,
+      "end": 33.936,
+      "content": "on"
+     },
+     {
+      "begin": 33.956,
+      "end": 34.057,
+      "content": "me,"
+     }
+    ],
+    "align_score": 0.62
+   },
+   {
+    "begin": 34.108,
+    "end": 34.332,
+    "content": "girl",
+    "confidence": 0.149,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 34.108,
+      "end": 34.332,
+      "content": "girl"
+     }
+    ],
+    "align_score": 0.471
+   },
+   {
+    "begin": 36.08,
+    "end": 39.337,
+    "content": "Baby girl, trying to know the real her",
+    "confidence": 0.858,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.08,
+      "end": 36.703,
+      "content": "Baby"
+     },
+     {
+      "begin": 37.146,
+      "end": 37.628,
+      "content": "girl,"
+     },
+     {
+      "begin": 37.829,
+      "end": 38.191,
+      "content": "trying"
+     },
+     {
+      "begin": 38.231,
+      "end": 38.312,
+      "content": "to"
+     },
+     {
+      "begin": 38.392,
+      "end": 38.553,
+      "content": "know"
+     },
+     {
+      "begin": 38.633,
+      "end": 38.714,
+      "content": "the"
+     },
+     {
+      "begin": 38.814,
+      "end": 39.015,
+      "content": "real"
+     },
+     {
+      "begin": 39.096,
+      "end": 39.337,
+      "content": "her"
+     }
+    ],
+    "align_score": 0.42
+   },
+   {
+    "begin": 40.4,
+    "end": 41.978,
+    "content": "Tinderella,",
+    "confidence": 0.968,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 40.4,
+      "end": 41.978,
+      "content": "Tinderella,"
+     }
+    ],
+    "align_score": 0.187
+   },
+   {
+    "begin": 42.305,
+    "end": 43.636,
+    "content": "high behind the filters",
+    "confidence": 0.874,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.305,
+      "end": 42.507,
+      "content": "high"
+     },
+     {
+      "begin": 42.547,
+      "end": 42.95,
+      "content": "behind"
+     },
+     {
+      "begin": 43.091,
+      "end": 43.152,
+      "content": "the"
+     },
+     {
+      "begin": 43.172,
+      "end": 43.636,
+      "content": "filters"
+     }
+    ],
+    "align_score": 0.47
+   },
+   {
+    "begin": 45.125,
+    "end": 47.001,
+    "content": "You got your crib, got your car, got it",
+    "confidence": 0.95,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.125,
+      "end": 45.206,
+      "content": "You"
+     },
+     {
+      "begin": 45.286,
+      "end": 45.447,
+      "content": "got"
+     },
+     {
+      "begin": 45.507,
+      "end": 45.708,
+      "content": "your"
+     },
+     {
+      "begin": 45.829,
+      "end": 46.211,
+      "content": "crib,"
+     },
+     {
+      "begin": 46.372,
+      "end": 46.552,
+      "content": "got"
+     },
+     {
+      "begin": 46.613,
+      "end": 46.794,
+      "content": "your"
+     },
+     {
+      "begin": 46.914,
+      "end": 47.001,
+      "content": "car,"
+     },
+     {
+      "begin": 47.001,
+      "end": 47.001,
+      "content": "got"
+     },
+     {
+      "begin": 47.001,
+      "end": 47.001,
+      "content": "it"
+     }
+    ],
+    "align_score": 0.428
+   },
+   {
+    "begin": 47.001,
+    "end": 50.441,
+    "content": "on your own I want your heart, I want",
+    "confidence": 0.993,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 47.001,
+      "end": 47.041,
+      "content": "on"
+     },
+     {
+      "begin": 47.402,
+      "end": 48.005,
+      "content": "your"
+     },
+     {
+      "begin": 48.246,
+      "end": 48.346,
+      "content": "own"
+     },
+     {
+      "begin": 49.471,
+      "end": 49.491,
+      "content": "I"
+     },
+     {
+      "begin": 49.652,
+      "end": 49.853,
+      "content": "want"
+     },
+     {
+      "begin": 49.913,
+      "end": 50.441,
+      "content": "your"
+     },
+     {
+      "begin": 50.441,
+      "end": 50.441,
+      "content": "heart,"
+     },
+     {
+      "begin": 50.441,
+      "end": 50.441,
+      "content": "I"
+     },
+     {
+      "begin": 50.441,
+      "end": 50.441,
+      "content": "want"
+     }
+    ],
+    "align_score": 0.243
+   },
+   {
+    "begin": 50.441,
+    "end": 52.456,
+    "content": "your soul, yeah",
+    "confidence": 0.992,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 50.441,
+      "end": 50.864,
+      "content": "your"
+     },
+     {
+      "begin": 50.965,
+      "end": 51.912,
+      "content": "soul,"
+     },
+     {
+      "begin": 52.114,
+      "end": 52.456,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.323
+   },
+   {
+    "begin": 53.24,
+    "end": 58.101,
+    "content": "You Tinderella, la, la, la, la, la la la",
+    "confidence": 0.863,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 53.24,
+      "end": 53.32,
+      "content": "You"
+     },
+     {
+      "begin": 53.742,
+      "end": 55.267,
+      "content": "Tinderella,"
+     },
+     {
+      "begin": 55.448,
+      "end": 55.789,
+      "content": "la,"
+     },
+     {
+      "begin": 55.97,
+      "end": 56.13,
+      "content": "la,"
+     },
+     {
+      "begin": 56.251,
+      "end": 56.371,
+      "content": "la,"
+     },
+     {
+      "begin": 56.512,
+      "end": 56.652,
+      "content": "la,"
+     },
+     {
+      "begin": 56.773,
+      "end": 57.174,
+      "content": "la"
+     },
+     {
+      "begin": 58.101,
+      "end": 58.101,
+      "content": "la"
+     },
+     {
+      "begin": 58.101,
+      "end": 58.101,
+      "content": "la"
+     }
+    ],
+    "align_score": 0.42
+   },
+   {
+    "begin": 58.101,
+    "end": 64.681,
+    "content": "tinderella la la la la la tinderella la la",
+    "confidence": 0.739,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 58.101,
+      "end": 59.605,
+      "content": "tinderella"
+     },
+     {
+      "begin": 59.786,
+      "end": 60.146,
+      "content": "la"
+     },
+     {
+      "begin": 60.307,
+      "end": 60.487,
+      "content": "la"
+     },
+     {
+      "begin": 60.628,
+      "end": 60.708,
+      "content": "la"
+     },
+     {
+      "begin": 60.848,
+      "end": 60.968,
+      "content": "la"
+     },
+     {
+      "begin": 61.129,
+      "end": 61.53,
+      "content": "la"
+     },
+     {
+      "begin": 62.472,
+      "end": 64.537,
+      "content": "tinderella"
+     },
+     {
+      "begin": 64.678,
+      "end": 64.681,
+      "content": "la"
+     },
+     {
+      "begin": 64.681,
+      "end": 64.681,
+      "content": "la"
+     }
+    ],
+    "align_score": 0.498
+   },
+   {
+    "begin": 64.681,
+    "end": 71.398,
+    "content": "la la la girl Girl, you got me in",
+    "confidence": 0.778,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 64.681,
+      "end": 64.861,
+      "content": "la"
+     },
+     {
+      "begin": 65.222,
+      "end": 65.322,
+      "content": "la"
+     },
+     {
+      "begin": 65.483,
+      "end": 65.864,
+      "content": "la"
+     },
+     {
+      "begin": 66.866,
+      "end": 68.571,
+      "content": "girl"
+     },
+     {
+      "begin": 70.536,
+      "end": 70.737,
+      "content": "Girl,"
+     },
+     {
+      "begin": 70.797,
+      "end": 70.877,
+      "content": "you"
+     },
+     {
+      "begin": 70.957,
+      "end": 71.138,
+      "content": "got"
+     },
+     {
+      "begin": 71.158,
+      "end": 71.278,
+      "content": "me"
+     },
+     {
+      "begin": 71.358,
+      "end": 71.398,
+      "content": "in"
+     }
+    ],
+    "align_score": 0.536
+   },
+   {
+    "begin": 71.464,
+    "end": 73.663,
+    "content": "la la land Come roll this dice with me,",
+    "confidence": 0.817,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 71.464,
+      "end": 71.564,
+      "content": "la"
+     },
+     {
+      "begin": 71.665,
+      "end": 71.766,
+      "content": "la"
+     },
+     {
+      "begin": 71.866,
+      "end": 72.128,
+      "content": "land"
+     },
+     {
+      "begin": 72.53,
+      "end": 72.691,
+      "content": "Come"
+     },
+     {
+      "begin": 72.751,
+      "end": 72.933,
+      "content": "roll"
+     },
+     {
+      "begin": 72.953,
+      "end": 73.053,
+      "content": "this"
+     },
+     {
+      "begin": 73.114,
+      "end": 73.436,
+      "content": "dice"
+     },
+     {
+      "begin": 73.516,
+      "end": 73.663,
+      "content": "with"
+     },
+     {
+      "begin": 73.663,
+      "end": 73.663,
+      "content": "me,"
+     }
+    ],
+    "align_score": 0.562
+   },
+   {
+    "begin": 73.663,
+    "end": 76.024,
+    "content": "take a chance Come take my hand, let's explore",
+    "confidence": 0.987,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 73.663,
+      "end": 73.824,
+      "content": "take"
+     },
+     {
+      "begin": 73.925,
+      "end": 73.945,
+      "content": "a"
+     },
+     {
+      "begin": 74.066,
+      "end": 74.368,
+      "content": "chance"
+     },
+     {
+      "begin": 74.73,
+      "end": 74.87,
+      "content": "Come"
+     },
+     {
+      "begin": 74.931,
+      "end": 75.092,
+      "content": "take"
+     },
+     {
+      "begin": 75.152,
+      "end": 75.232,
+      "content": "my"
+     },
+     {
+      "begin": 75.333,
+      "end": 75.474,
+      "content": "hand,"
+     },
+     {
+      "begin": 75.494,
+      "end": 75.655,
+      "content": "let's"
+     },
+     {
+      "begin": 75.735,
+      "end": 76.024,
+      "content": "explore"
+     }
+    ],
+    "align_score": 0.68
+   },
+   {
+    "begin": 76.024,
+    "end": 78.163,
+    "content": "some lands But don't get too comfy, I'm not",
+    "confidence": 0.991,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 76.024,
+      "end": 76.185,
+      "content": "some"
+     },
+     {
+      "begin": 76.245,
+      "end": 76.527,
+      "content": "lands"
+     },
+     {
+      "begin": 76.728,
+      "end": 76.809,
+      "content": "But"
+     },
+     {
+      "begin": 76.889,
+      "end": 77.07,
+      "content": "don't"
+     },
+     {
+      "begin": 77.11,
+      "end": 77.231,
+      "content": "get"
+     },
+     {
+      "begin": 77.271,
+      "end": 77.372,
+      "content": "too"
+     },
+     {
+      "begin": 77.452,
+      "end": 77.754,
+      "content": "comfy,"
+     },
+     {
+      "begin": 77.855,
+      "end": 77.976,
+      "content": "I'm"
+     },
+     {
+      "begin": 78.016,
+      "end": 78.163,
+      "content": "not"
+     }
+    ],
+    "align_score": 0.79
+   },
+   {
+    "begin": 78.163,
+    "end": 80.382,
+    "content": "your man I am not your ex, you're weirdo",
+    "confidence": 0.944,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 78.163,
+      "end": 78.304,
+      "content": "your"
+     },
+     {
+      "begin": 78.385,
+      "end": 78.606,
+      "content": "man"
+     },
+     {
+      "begin": 79.169,
+      "end": 79.189,
+      "content": "I"
+     },
+     {
+      "begin": 79.289,
+      "end": 79.35,
+      "content": "am"
+     },
+     {
+      "begin": 79.39,
+      "end": 79.49,
+      "content": "not"
+     },
+     {
+      "begin": 79.531,
+      "end": 79.631,
+      "content": "your"
+     },
+     {
+      "begin": 79.752,
+      "end": 79.832,
+      "content": "ex,"
+     },
+     {
+      "begin": 80.033,
+      "end": 80.174,
+      "content": "you're"
+     },
+     {
+      "begin": 80.214,
+      "end": 80.382,
+      "content": "weirdo"
+     }
+    ],
+    "align_score": 0.62
+   },
+   {
+    "begin": 80.382,
+    "end": 82.583,
+    "content": "I don't need you for the sex, baby girl,",
+    "confidence": 0.96,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 80.382,
+      "end": 80.402,
+      "content": "I"
+     },
+     {
+      "begin": 80.503,
+      "end": 81.268,
+      "content": "don't"
+     },
+     {
+      "begin": 81.308,
+      "end": 81.429,
+      "content": "need"
+     },
+     {
+      "begin": 81.449,
+      "end": 81.529,
+      "content": "you"
+     },
+     {
+      "begin": 81.59,
+      "end": 81.67,
+      "content": "for"
+     },
+     {
+      "begin": 81.711,
+      "end": 81.771,
+      "content": "the"
+     },
+     {
+      "begin": 81.831,
+      "end": 81.993,
+      "content": "sex,"
+     },
+     {
+      "begin": 82.093,
+      "end": 82.315,
+      "content": "baby"
+     },
+     {
+      "begin": 82.395,
+      "end": 82.583,
+      "content": "girl,"
+     }
+    ],
+    "align_score": 0.615
+   },
+   {
+    "begin": 82.583,
+    "end": 84.021,
+    "content": "no I've been focused on the check for the",
+    "confidence": 0.94,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 82.583,
+      "end": 82.805,
+      "content": "no"
+     },
+     {
+      "begin": 83.268,
+      "end": 83.348,
+      "content": "I've"
+     },
+     {
+      "begin": 83.368,
+      "end": 83.469,
+      "content": "been"
+     },
+     {
+      "begin": 83.489,
+      "end": 83.751,
+      "content": "focused"
+     },
+     {
+      "begin": 83.811,
+      "end": 83.872,
+      "content": "on"
+     },
+     {
+      "begin": 83.912,
+      "end": 83.972,
+      "content": "the"
+     },
+     {
+      "begin": 84.021,
+      "end": 84.021,
+      "content": "check"
+     },
+     {
+      "begin": 84.021,
+      "end": 84.021,
+      "content": "for"
+     },
+     {
+      "begin": 84.021,
+      "end": 84.021,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.378
+   },
+   {
+    "begin": 84.021,
+    "end": 86.038,
+    "content": "zeros Ooh,",
+    "confidence": 0.324,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 84.021,
+      "end": 85.11,
+      "content": "zeros"
+     },
+     {
+      "begin": 85.514,
+      "end": 86.038,
+      "content": "Ooh,"
+     }
+    ],
+    "align_score": 0.416
+   },
+   {
+    "begin": 87.003,
+    "end": 88.861,
+    "content": "yeah, I'm going vegan so I don't drink liquor",
+    "confidence": 0.908,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 87.003,
+      "end": 87.184,
+      "content": "yeah,"
+     },
+     {
+      "begin": 87.466,
+      "end": 87.547,
+      "content": "I'm"
+     },
+     {
+      "begin": 87.587,
+      "end": 87.808,
+      "content": "going"
+     },
+     {
+      "begin": 87.929,
+      "end": 88.251,
+      "content": "vegan"
+     },
+     {
+      "begin": 88.331,
+      "end": 88.391,
+      "content": "so"
+     },
+     {
+      "begin": 88.472,
+      "end": 88.492,
+      "content": "I"
+     },
+     {
+      "begin": 88.552,
+      "end": 88.713,
+      "content": "don't"
+     },
+     {
+      "begin": 88.754,
+      "end": 88.861,
+      "content": "drink"
+     },
+     {
+      "begin": 88.861,
+      "end": 88.861,
+      "content": "liquor"
+     }
+    ],
+    "align_score": 0.729
+   },
+   {
+    "begin": 88.861,
+    "end": 90.702,
+    "content": "Not only do I smoke, I'm the plug and",
+    "confidence": 0.919,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 88.861,
+      "end": 89.284,
+      "content": "Not"
+     },
+     {
+      "begin": 89.566,
+      "end": 89.728,
+      "content": "only"
+     },
+     {
+      "begin": 89.788,
+      "end": 89.869,
+      "content": "do"
+     },
+     {
+      "begin": 89.969,
+      "end": 89.989,
+      "content": "I"
+     },
+     {
+      "begin": 90.07,
+      "end": 90.291,
+      "content": "smoke,"
+     },
+     {
+      "begin": 90.332,
+      "end": 90.432,
+      "content": "I'm"
+     },
+     {
+      "begin": 90.493,
+      "end": 90.553,
+      "content": "the"
+     },
+     {
+      "begin": 90.614,
+      "end": 90.702,
+      "content": "plug"
+     },
+     {
+      "begin": 90.702,
+      "end": 90.702,
+      "content": "and"
+     }
+    ],
+    "align_score": 0.639
+   },
+   {
+    "begin": 90.702,
+    "end": 93.064,
+    "content": "nothing live for her She don't want a wine",
+    "confidence": 0.863,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 90.702,
+      "end": 91.145,
+      "content": "nothing"
+     },
+     {
+      "begin": 91.185,
+      "end": 91.367,
+      "content": "live"
+     },
+     {
+      "begin": 91.427,
+      "end": 91.548,
+      "content": "for"
+     },
+     {
+      "begin": 91.568,
+      "end": 91.628,
+      "content": "her"
+     },
+     {
+      "begin": 92.212,
+      "end": 92.332,
+      "content": "She"
+     },
+     {
+      "begin": 92.393,
+      "end": 92.493,
+      "content": "don't"
+     },
+     {
+      "begin": 92.534,
+      "end": 92.674,
+      "content": "want"
+     },
+     {
+      "begin": 92.695,
+      "end": 92.715,
+      "content": "a"
+     },
+     {
+      "begin": 92.815,
+      "end": 93.064,
+      "content": "wine"
+     }
+    ],
+    "align_score": 0.513
+   },
+   {
+    "begin": 93.064,
+    "end": 95.423,
+    "content": "glass in her She wear white Nikes, not glass",
+    "confidence": 0.861,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 93.064,
+      "end": 93.285,
+      "content": "glass"
+     },
+     {
+      "begin": 93.386,
+      "end": 93.446,
+      "content": "in"
+     },
+     {
+      "begin": 93.506,
+      "end": 93.607,
+      "content": "her"
+     },
+     {
+      "begin": 93.707,
+      "end": 93.808,
+      "content": "She"
+     },
+     {
+      "begin": 93.888,
+      "end": 94.049,
+      "content": "wear"
+     },
+     {
+      "begin": 94.15,
+      "end": 94.311,
+      "content": "white"
+     },
+     {
+      "begin": 94.451,
+      "end": 94.934,
+      "content": "Nikes,"
+     },
+     {
+      "begin": 94.994,
+      "end": 95.175,
+      "content": "not"
+     },
+     {
+      "begin": 95.236,
+      "end": 95.423,
+      "content": "glass"
+     }
+    ],
+    "align_score": 0.729
+   },
+   {
+    "begin": 95.423,
+    "end": 97.721,
+    "content": "slippers She wanna meet her, go get her You",
+    "confidence": 0.942,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 95.423,
+      "end": 95.885,
+      "content": "slippers"
+     },
+     {
+      "begin": 96.589,
+      "end": 96.77,
+      "content": "She"
+     },
+     {
+      "begin": 96.85,
+      "end": 97.092,
+      "content": "wanna"
+     },
+     {
+      "begin": 97.212,
+      "end": 97.373,
+      "content": "meet"
+     },
+     {
+      "begin": 97.413,
+      "end": 97.494,
+      "content": "her,"
+     },
+     {
+      "begin": 97.554,
+      "end": 97.654,
+      "content": "go"
+     },
+     {
+      "begin": 97.721,
+      "end": 97.721,
+      "content": "get"
+     },
+     {
+      "begin": 97.721,
+      "end": 97.721,
+      "content": "her"
+     },
+     {
+      "begin": 97.721,
+      "end": 97.721,
+      "content": "You"
+     }
+    ],
+    "align_score": 0.567
+   },
+   {
+    "begin": 97.721,
+    "end": 100.897,
+    "content": "got some good taste, girl, I'm that nigga I'm",
+    "confidence": 0.924,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 97.721,
+      "end": 98.002,
+      "content": "got"
+     },
+     {
+      "begin": 98.404,
+      "end": 98.505,
+      "content": "some"
+     },
+     {
+      "begin": 98.605,
+      "end": 98.726,
+      "content": "good"
+     },
+     {
+      "begin": 98.786,
+      "end": 99.027,
+      "content": "taste,"
+     },
+     {
+      "begin": 99.048,
+      "end": 99.228,
+      "content": "girl,"
+     },
+     {
+      "begin": 99.409,
+      "end": 99.57,
+      "content": "I'm"
+     },
+     {
+      "begin": 99.631,
+      "end": 99.751,
+      "content": "that"
+     },
+     {
+      "begin": 99.872,
+      "end": 100.173,
+      "content": "nigga"
+     },
+     {
+      "begin": 100.817,
+      "end": 100.897,
+      "content": "I'm"
+     }
+    ],
+    "align_score": 0.75
+   },
+   {
+    "begin": 100.943,
+    "end": 103.201,
+    "content": "nothing like these guys on Tinder They just catfishers,",
+    "confidence": 0.956,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 100.943,
+      "end": 101.185,
+      "content": "nothing"
+     },
+     {
+      "begin": 101.205,
+      "end": 101.326,
+      "content": "like"
+     },
+     {
+      "begin": 101.346,
+      "end": 101.486,
+      "content": "these"
+     },
+     {
+      "begin": 101.547,
+      "end": 101.808,
+      "content": "guys"
+     },
+     {
+      "begin": 101.889,
+      "end": 101.949,
+      "content": "on"
+     },
+     {
+      "begin": 102.07,
+      "end": 102.351,
+      "content": "Tinder"
+     },
+     {
+      "begin": 102.452,
+      "end": 102.572,
+      "content": "They"
+     },
+     {
+      "begin": 102.653,
+      "end": 102.814,
+      "content": "just"
+     },
+     {
+      "begin": 102.874,
+      "end": 103.201,
+      "content": "catfishers,"
+     }
+    ],
+    "align_score": 0.582
+   },
+   {
+    "begin": 103.201,
+    "end": 106.277,
+    "content": "I kayak rivers When you match with me, gal",
+    "confidence": 0.888,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 103.201,
+      "end": 103.221,
+      "content": "I"
+     },
+     {
+      "begin": 103.724,
+      "end": 104.126,
+      "content": "kayak"
+     },
+     {
+      "begin": 104.227,
+      "end": 104.528,
+      "content": "rivers"
+     },
+     {
+      "begin": 105.232,
+      "end": 105.312,
+      "content": "When"
+     },
+     {
+      "begin": 105.393,
+      "end": 105.453,
+      "content": "you"
+     },
+     {
+      "begin": 105.553,
+      "end": 105.734,
+      "content": "match"
+     },
+     {
+      "begin": 105.775,
+      "end": 105.915,
+      "content": "with"
+     },
+     {
+      "begin": 105.935,
+      "end": 105.996,
+      "content": "me,"
+     },
+     {
+      "begin": 106.076,
+      "end": 106.277,
+      "content": "gal"
+     }
+    ],
+    "align_score": 0.66
+   },
+   {
+    "begin": 106.606,
+    "end": 107.9,
+    "content": "Come through, I'm the plug, match with me, gal",
+    "confidence": 0.971,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 106.606,
+      "end": 106.787,
+      "content": "Come"
+     },
+     {
+      "begin": 106.867,
+      "end": 107.048,
+      "content": "through,"
+     },
+     {
+      "begin": 107.068,
+      "end": 107.229,
+      "content": "I'm"
+     },
+     {
+      "begin": 107.31,
+      "end": 107.37,
+      "content": "the"
+     },
+     {
+      "begin": 107.43,
+      "end": 107.591,
+      "content": "plug,"
+     },
+     {
+      "begin": 107.712,
+      "end": 107.893,
+      "content": "match"
+     },
+     {
+      "begin": 107.9,
+      "end": 107.9,
+      "content": "with"
+     },
+     {
+      "begin": 107.9,
+      "end": 107.9,
+      "content": "me,"
+     },
+     {
+      "begin": 107.9,
+      "end": 107.9,
+      "content": "gal"
+     }
+    ],
+    "align_score": 0.516
+   },
+   {
+    "begin": 107.9,
+    "end": 111.202,
+    "content": "Oh, yeah, you a bad pretty gal Really, you,",
+    "confidence": 0.954,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 107.9,
+      "end": 107.96,
+      "content": "Oh,"
+     },
+     {
+      "begin": 108.141,
+      "end": 108.483,
+      "content": "yeah,"
+     },
+     {
+      "begin": 109.648,
+      "end": 109.749,
+      "content": "you"
+     },
+     {
+      "begin": 109.829,
+      "end": 109.849,
+      "content": "a"
+     },
+     {
+      "begin": 109.91,
+      "end": 110.091,
+      "content": "bad"
+     },
+     {
+      "begin": 110.171,
+      "end": 110.392,
+      "content": "pretty"
+     },
+     {
+      "begin": 110.452,
+      "end": 110.673,
+      "content": "gal"
+     },
+     {
+      "begin": 110.995,
+      "end": 111.202,
+      "content": "Really,"
+     },
+     {
+      "begin": 111.202,
+      "end": 111.202,
+      "content": "you,"
+     }
+    ],
+    "align_score": 0.636
+   },
+   {
+    "begin": 111.202,
+    "end": 112.896,
+    "content": "you know, catfishing gal",
+    "confidence": 0.752,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 111.202,
+      "end": 111.504,
+      "content": "you"
+     },
+     {
+      "begin": 111.807,
+      "end": 111.928,
+      "content": "know,"
+     },
+     {
+      "begin": 112.089,
+      "end": 112.593,
+      "content": "catfishing"
+     },
+     {
+      "begin": 112.654,
+      "end": 112.896,
+      "content": "gal"
+     }
+    ],
+    "align_score": 0.763
+   },
+   {
+    "begin": 114.005,
+    "end": 116.403,
+    "content": "Wanna rap with me gal Come through, make a",
+    "confidence": 0.731,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 114.005,
+      "end": 114.186,
+      "content": "Wanna"
+     },
+     {
+      "begin": 114.267,
+      "end": 114.468,
+      "content": "rap"
+     },
+     {
+      "begin": 114.548,
+      "end": 114.649,
+      "content": "with"
+     },
+     {
+      "begin": 114.689,
+      "end": 114.749,
+      "content": "me"
+     },
+     {
+      "begin": 114.809,
+      "end": 115.01,
+      "content": "gal"
+     },
+     {
+      "begin": 115.332,
+      "end": 115.513,
+      "content": "Come"
+     },
+     {
+      "begin": 115.613,
+      "end": 116.035,
+      "content": "through,"
+     },
+     {
+      "begin": 116.156,
+      "end": 116.277,
+      "content": "make"
+     },
+     {
+      "begin": 116.403,
+      "end": 116.403,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.537
+   },
+   {
+    "begin": 116.403,
+    "end": 118.881,
+    "content": "track with me gal Oh yeah, drop it low,",
+    "confidence": 0.937,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 116.403,
+      "end": 116.624,
+      "content": "track"
+     },
+     {
+      "begin": 116.685,
+      "end": 116.785,
+      "content": "with"
+     },
+     {
+      "begin": 116.805,
+      "end": 116.886,
+      "content": "me"
+     },
+     {
+      "begin": 116.966,
+      "end": 117.187,
+      "content": "gal"
+     },
+     {
+      "begin": 117.891,
+      "end": 117.971,
+      "content": "Oh"
+     },
+     {
+      "begin": 118.092,
+      "end": 118.212,
+      "content": "yeah,"
+     },
+     {
+      "begin": 118.574,
+      "end": 118.775,
+      "content": "drop"
+     },
+     {
+      "begin": 118.815,
+      "end": 118.855,
+      "content": "it"
+     },
+     {
+      "begin": 118.881,
+      "end": 118.881,
+      "content": "low,"
+     }
+    ],
+    "align_score": 0.473
+   },
+   {
+    "begin": 118.881,
+    "end": 121.616,
+    "content": "drop it low Bring it back with me gal",
+    "confidence": 0.971,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 118.881,
+      "end": 119.605,
+      "content": "drop"
+     },
+     {
+      "begin": 119.665,
+      "end": 119.705,
+      "content": "it"
+     },
+     {
+      "begin": 119.746,
+      "end": 120.168,
+      "content": "low"
+     },
+     {
+      "begin": 120.51,
+      "end": 120.671,
+      "content": "Bring"
+     },
+     {
+      "begin": 120.751,
+      "end": 120.792,
+      "content": "it"
+     },
+     {
+      "begin": 120.812,
+      "end": 121.013,
+      "content": "back"
+     },
+     {
+      "begin": 121.093,
+      "end": 121.214,
+      "content": "with"
+     },
+     {
+      "begin": 121.234,
+      "end": 121.315,
+      "content": "me"
+     },
+     {
+      "begin": 121.395,
+      "end": 121.616,
+      "content": "gal"
+     }
+    ],
+    "align_score": 0.491
+   },
+   {
+    "begin": 123,
+    "end": 126.577,
+    "content": "Baby girl, tryna know the real her",
+    "confidence": 0.872,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 123,
+      "end": 124.105,
+      "content": "Baby"
+     },
+     {
+      "begin": 124.367,
+      "end": 124.949,
+      "content": "girl,"
+     },
+     {
+      "begin": 125.11,
+      "end": 125.532,
+      "content": "tryna"
+     },
+     {
+      "begin": 125.613,
+      "end": 125.773,
+      "content": "know"
+     },
+     {
+      "begin": 125.854,
+      "end": 125.954,
+      "content": "the"
+     },
+     {
+      "begin": 126.035,
+      "end": 126.256,
+      "content": "real"
+     },
+     {
+      "begin": 126.517,
+      "end": 126.577,
+      "content": "her"
+     }
+    ],
+    "align_score": 0.309
+   },
+   {
+    "begin": 128.64,
+    "end": 130.84,
+    "content": "Tinderella, hide behind the filters",
+    "confidence": 0.877,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 128.64,
+      "end": 129.2,
+      "content": "Tinderella,"
+     },
+     {
+      "begin": 129.2,
+      "end": 129.76,
+      "content": "hide"
+     },
+     {
+      "begin": 129.76,
+      "end": 130.18,
+      "content": "behind"
+     },
+     {
+      "begin": 130.18,
+      "end": 130.34,
+      "content": "the"
+     },
+     {
+      "begin": 130.34,
+      "end": 130.84,
+      "content": "filters"
+     }
+    ],
+    "align_score": 0.04
+   },
+   {
+    "begin": 132.545,
+    "end": 134.501,
+    "content": "Got your crib, got your car, got it on",
+    "confidence": 0.947,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 132.545,
+      "end": 132.726,
+      "content": "Got"
+     },
+     {
+      "begin": 132.766,
+      "end": 132.947,
+      "content": "your"
+     },
+     {
+      "begin": 133.088,
+      "end": 133.49,
+      "content": "crib,"
+     },
+     {
+      "begin": 133.63,
+      "end": 133.831,
+      "content": "got"
+     },
+     {
+      "begin": 133.872,
+      "end": 134.073,
+      "content": "your"
+     },
+     {
+      "begin": 134.173,
+      "end": 134.334,
+      "content": "car,"
+     },
+     {
+      "begin": 134.475,
+      "end": 134.501,
+      "content": "got"
+     },
+     {
+      "begin": 134.501,
+      "end": 134.501,
+      "content": "it"
+     },
+     {
+      "begin": 134.501,
+      "end": 134.501,
+      "content": "on"
+     }
+    ],
+    "align_score": 0.478
+   },
+   {
+    "begin": 134.501,
+    "end": 138.221,
+    "content": "your own I want your heart, I want your",
+    "confidence": 0.993,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 134.501,
+      "end": 134.882,
+      "content": "your"
+     },
+     {
+      "begin": 135.404,
+      "end": 135.706,
+      "content": "own"
+     },
+     {
+      "begin": 136.75,
+      "end": 136.77,
+      "content": "I"
+     },
+     {
+      "begin": 136.931,
+      "end": 137.112,
+      "content": "want"
+     },
+     {
+      "begin": 137.212,
+      "end": 137.312,
+      "content": "your"
+     },
+     {
+      "begin": 137.433,
+      "end": 137.734,
+      "content": "heart,"
+     },
+     {
+      "begin": 137.855,
+      "end": 137.875,
+      "content": "I"
+     },
+     {
+      "begin": 137.995,
+      "end": 138.196,
+      "content": "want"
+     },
+     {
+      "begin": 138.221,
+      "end": 138.221,
+      "content": "your"
+     }
+    ],
+    "align_score": 0.356
+   },
+   {
+    "begin": 138.221,
+    "end": 143.743,
+    "content": "soul, yeah You're Tinderella, la la la la la",
+    "confidence": 0.887,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 138.221,
+      "end": 138.602,
+      "content": "soul,"
+     },
+     {
+      "begin": 139.364,
+      "end": 139.605,
+      "content": "yeah"
+     },
+     {
+      "begin": 140.467,
+      "end": 140.688,
+      "content": "You're"
+     },
+     {
+      "begin": 141.009,
+      "end": 142.493,
+      "content": "Tinderella,"
+     },
+     {
+      "begin": 142.694,
+      "end": 143.015,
+      "content": "la"
+     },
+     {
+      "begin": 143.496,
+      "end": 143.617,
+      "content": "la"
+     },
+     {
+      "begin": 143.743,
+      "end": 143.743,
+      "content": "la"
+     },
+     {
+      "begin": 143.743,
+      "end": 143.743,
+      "content": "la"
+     },
+     {
+      "begin": 143.743,
+      "end": 143.743,
+      "content": "la"
+     }
+    ],
+    "align_score": 0.374
+   },
+   {
+    "begin": 143.743,
+    "end": 144.597,
+    "content": "la",
+    "confidence": 0.449,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 143.743,
+      "end": 144.597,
+      "content": "la"
+     }
+    ],
+    "align_score": 0.276
+   },
+   {
+    "begin": 145.382,
+    "end": 148.799,
+    "content": "Tinderella, la la la la la",
+    "confidence": 0.969,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 145.382,
+      "end": 146.829,
+      "content": "Tinderella,"
+     },
+     {
+      "begin": 147.03,
+      "end": 147.372,
+      "content": "la"
+     },
+     {
+      "begin": 147.552,
+      "end": 147.733,
+      "content": "la"
+     },
+     {
+      "begin": 147.874,
+      "end": 147.954,
+      "content": "la"
+     },
+     {
+      "begin": 148.075,
+      "end": 148.196,
+      "content": "la"
+     },
+     {
+      "begin": 148.376,
+      "end": 148.799,
+      "content": "la"
+     }
+    ],
+    "align_score": 0.526
+   },
+   {
+    "begin": 149.682,
+    "end": 153.339,
+    "content": "Tinderella, la la la la la la",
+    "confidence": 0.8,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 149.682,
+      "end": 151.229,
+      "content": "Tinderella,"
+     },
+     {
+      "begin": 151.37,
+      "end": 151.772,
+      "content": "la"
+     },
+     {
+      "begin": 151.912,
+      "end": 152.113,
+      "content": "la"
+     },
+     {
+      "begin": 152.214,
+      "end": 152.335,
+      "content": "la"
+     },
+     {
+      "begin": 152.475,
+      "end": 152.596,
+      "content": "la"
+     },
+     {
+      "begin": 152.757,
+      "end": 153.159,
+      "content": "la"
+     },
+     {
+      "begin": 153.299,
+      "end": 153.339,
+      "content": "la"
+     }
+    ],
+    "align_score": 0.582
+   },
+   {
+    "begin": 154.081,
+    "end": 160.68,
+    "content": "Tinderella, la la la la Tinderella, Tinderella Sitting at",
+    "confidence": 0.931,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 154.081,
+      "end": 155.164,
+      "content": "Tinderella,"
+     },
+     {
+      "begin": 155.244,
+      "end": 155.585,
+      "content": "la"
+     },
+     {
+      "begin": 155.785,
+      "end": 156.146,
+      "content": "la"
+     },
+     {
+      "begin": 156.306,
+      "end": 156.647,
+      "content": "la"
+     },
+     {
+      "begin": 156.828,
+      "end": 157.028,
+      "content": "la"
+     },
+     {
+      "begin": 157.189,
+      "end": 158.612,
+      "content": "Tinderella,"
+     },
+     {
+      "begin": 158.793,
+      "end": 160.236,
+      "content": "Tinderella"
+     },
+     {
+      "begin": 160.397,
+      "end": 160.68,
+      "content": "Sitting"
+     },
+     {
+      "begin": 160.68,
+      "end": 160.68,
+      "content": "at"
+     }
+    ],
+    "align_score": 0.608
+   },
+   {
+    "begin": 160.68,
+    "end": 167.119,
+    "content": "this bar alone on her phone Girl, you need",
+    "confidence": 0.949,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 160.68,
+      "end": 161.402,
+      "content": "this"
+     },
+     {
+      "begin": 161.523,
+      "end": 161.804,
+      "content": "bar"
+     },
+     {
+      "begin": 162.084,
+      "end": 162.706,
+      "content": "alone"
+     },
+     {
+      "begin": 163.328,
+      "end": 163.428,
+      "content": "on"
+     },
+     {
+      "begin": 163.549,
+      "end": 163.709,
+      "content": "her"
+     },
+     {
+      "begin": 163.91,
+      "end": 164.451,
+      "content": "phone"
+     },
+     {
+      "begin": 165.915,
+      "end": 166.256,
+      "content": "Girl,"
+     },
+     {
+      "begin": 166.357,
+      "end": 166.477,
+      "content": "you"
+     },
+     {
+      "begin": 166.698,
+      "end": 167.119,
+      "content": "need"
+     }
+    ],
+    "align_score": 0.912
+   },
+   {
+    "begin": 167.303,
+    "end": 171.18,
+    "content": "a conversation Throw that thing in airplane mode Come",
+    "confidence": 0.875,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 167.303,
+      "end": 167.323,
+      "content": "a"
+     },
+     {
+      "begin": 167.524,
+      "end": 168.949,
+      "content": "conversation"
+     },
+     {
+      "begin": 169.149,
+      "end": 169.37,
+      "content": "Throw"
+     },
+     {
+      "begin": 169.45,
+      "end": 169.631,
+      "content": "that"
+     },
+     {
+      "begin": 169.711,
+      "end": 169.932,
+      "content": "thing"
+     },
+     {
+      "begin": 170.052,
+      "end": 170.093,
+      "content": "in"
+     },
+     {
+      "begin": 170.394,
+      "end": 170.915,
+      "content": "airplane"
+     },
+     {
+      "begin": 171.056,
+      "end": 171.18,
+      "content": "mode"
+     },
+     {
+      "begin": 171.18,
+      "end": 171.18,
+      "content": "Come"
+     }
+    ],
+    "align_score": 0.786
+   },
+   {
+    "begin": 171.18,
+    "end": 177.904,
+    "content": "on, let's go You're not fly, you're interstellar Interstellar",
+    "confidence": 0.993,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 171.18,
+      "end": 171.26,
+      "content": "on,"
+     },
+     {
+      "begin": 172.303,
+      "end": 172.564,
+      "content": "let's"
+     },
+     {
+      "begin": 172.705,
+      "end": 172.985,
+      "content": "go"
+     },
+     {
+      "begin": 173.467,
+      "end": 173.767,
+      "content": "You're"
+     },
+     {
+      "begin": 173.828,
+      "end": 173.948,
+      "content": "not"
+     },
+     {
+      "begin": 174.048,
+      "end": 174.249,
+      "content": "fly,"
+     },
+     {
+      "begin": 174.349,
+      "end": 174.57,
+      "content": "you're"
+     },
+     {
+      "begin": 174.81,
+      "end": 176.094,
+      "content": "interstellar"
+     },
+     {
+      "begin": 176.435,
+      "end": 177.904,
+      "content": "Interstellar"
+     }
+    ],
+    "align_score": 0.676
+   },
+   {
+    "begin": 177.904,
+    "end": 180.76,
+    "content": "Looking for a heart to roam And call your",
+    "confidence": 0.978,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 177.904,
+      "end": 178.285,
+      "content": "Looking"
+     },
+     {
+      "begin": 178.426,
+      "end": 178.647,
+      "content": "for"
+     },
+     {
+      "begin": 178.807,
+      "end": 178.828,
+      "content": "a"
+     },
+     {
+      "begin": 178.968,
+      "end": 179.31,
+      "content": "heart"
+     },
+     {
+      "begin": 179.39,
+      "end": 179.55,
+      "content": "to"
+     },
+     {
+      "begin": 179.751,
+      "end": 180.253,
+      "content": "roam"
+     },
+     {
+      "begin": 180.414,
+      "end": 180.494,
+      "content": "And"
+     },
+     {
+      "begin": 180.595,
+      "end": 180.76,
+      "content": "call"
+     },
+     {
+      "begin": 180.76,
+      "end": 180.76,
+      "content": "your"
+     }
+    ],
+    "align_score": 0.713
+   },
+   {
+    "begin": 180.76,
+    "end": 186.942,
+    "content": "own Girl, you need a long vacation You are",
+    "confidence": 0.994,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 180.76,
+      "end": 182.064,
+      "content": "own"
+     },
+     {
+      "begin": 183.328,
+      "end": 183.669,
+      "content": "Girl,"
+     },
+     {
+      "begin": 183.789,
+      "end": 183.949,
+      "content": "you"
+     },
+     {
+      "begin": 184.13,
+      "end": 184.551,
+      "content": "need"
+     },
+     {
+      "begin": 184.752,
+      "end": 184.772,
+      "content": "a"
+     },
+     {
+      "begin": 184.932,
+      "end": 185.233,
+      "content": "long"
+     },
+     {
+      "begin": 185.374,
+      "end": 186.517,
+      "content": "vacation"
+     },
+     {
+      "begin": 186.597,
+      "end": 186.757,
+      "content": "You"
+     },
+     {
+      "begin": 186.942,
+      "end": 186.942,
+      "content": "are"
+     }
+    ],
+    "align_score": 0.602
+   },
+   {
+    "begin": 186.942,
+    "end": 191.2,
+    "content": "always on the go Let's take it slow",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 186.942,
+      "end": 187.645,
+      "content": "always"
+     },
+     {
+      "begin": 187.926,
+      "end": 187.986,
+      "content": "on"
+     },
+     {
+      "begin": 188.107,
+      "end": 188.288,
+      "content": "the"
+     },
+     {
+      "begin": 188.489,
+      "end": 188.709,
+      "content": "go"
+     },
+     {
+      "begin": 188.971,
+      "end": 189.212,
+      "content": "Let's"
+     },
+     {
+      "begin": 189.312,
+      "end": 189.714,
+      "content": "take"
+     },
+     {
+      "begin": 189.874,
+      "end": 189.995,
+      "content": "it"
+     },
+     {
+      "begin": 190.055,
+      "end": 191.2,
+      "content": "slow"
+     }
+    ],
+    "align_score": 0.534
+   },
+   {
+    "begin": 193.344,
+    "end": 196.32,
+    "content": "Tinder and la la la la la la -la",
+    "confidence": 0.767,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 193.344,
+      "end": 193.966,
+      "content": "Tinder"
+     },
+     {
+      "begin": 194.248,
+      "end": 194.348,
+      "content": "and"
+     },
+     {
+      "begin": 194.509,
+      "end": 194.87,
+      "content": "la"
+     },
+     {
+      "begin": 195.01,
+      "end": 195.372,
+      "content": "la"
+     },
+     {
+      "begin": 195.512,
+      "end": 195.673,
+      "content": "la"
+     },
+     {
+      "begin": 195.813,
+      "end": 195.954,
+      "content": "la"
+     },
+     {
+      "begin": 196.074,
+      "end": 196.235,
+      "content": "la"
+     },
+     {
+      "begin": 196.32,
+      "end": 196.32,
+      "content": "la"
+     },
+     {
+      "begin": 196.32,
+      "end": 196.32,
+      "content": "-la"
+     }
+    ],
+    "align_score": 0.69
+   },
+   {
+    "begin": 196.32,
+    "end": 202.1,
+    "content": "-la -la -la -la -la -la -la -la -la",
+    "confidence": 0.89,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 196.32,
+      "end": 196.781,
+      "content": "-la"
+     },
+     {
+      "begin": 197.684,
+      "end": 197.905,
+      "content": "-la"
+     },
+     {
+      "begin": 198.847,
+      "end": 199.188,
+      "content": "-la"
+     },
+     {
+      "begin": 199.349,
+      "end": 199.73,
+      "content": "-la"
+     },
+     {
+      "begin": 199.91,
+      "end": 200.091,
+      "content": "-la"
+     },
+     {
+      "begin": 200.191,
+      "end": 200.311,
+      "content": "-la"
+     },
+     {
+      "begin": 200.432,
+      "end": 200.592,
+      "content": "-la"
+     },
+     {
+      "begin": 200.693,
+      "end": 201.174,
+      "content": "-la"
+     },
+     {
+      "begin": 202.1,
+      "end": 202.1,
+      "content": "-la"
+     }
+    ],
+    "align_score": 0.819
+   },
+   {
+    "begin": 202.1,
+    "end": 205.677,
+    "content": "-la -la -la -la I shoot my shot",
+    "confidence": 0.768,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 202.1,
+      "end": 202.281,
+      "content": "-la"
+     },
+     {
+      "begin": 202.663,
+      "end": 202.884,
+      "content": "-la"
+     },
+     {
+      "begin": 203.185,
+      "end": 203.527,
+      "content": "-la"
+     },
+     {
+      "begin": 203.728,
+      "end": 204.069,
+      "content": "-la"
+     },
+     {
+      "begin": 204.351,
+      "end": 204.371,
+      "content": "I"
+     },
+     {
+      "begin": 204.491,
+      "end": 204.692,
+      "content": "shoot"
+     },
+     {
+      "begin": 204.813,
+      "end": 204.914,
+      "content": "my"
+     },
+     {
+      "begin": 205.014,
+      "end": 205.677,
+      "content": "shot"
+     }
+    ],
+    "align_score": 0.652
+   },
+   {
+    "begin": 209.4,
+    "end": 211.706,
+    "content": "I'm here to show you what you're here for",
+    "confidence": 0.929,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 209.4,
+      "end": 210.242,
+      "content": "I'm"
+     },
+     {
+      "begin": 210.302,
+      "end": 210.443,
+      "content": "here"
+     },
+     {
+      "begin": 210.463,
+      "end": 210.523,
+      "content": "to"
+     },
+     {
+      "begin": 210.563,
+      "end": 210.683,
+      "content": "show"
+     },
+     {
+      "begin": 210.763,
+      "end": 210.824,
+      "content": "you"
+     },
+     {
+      "begin": 210.864,
+      "end": 210.944,
+      "content": "what"
+     },
+     {
+      "begin": 211.024,
+      "end": 211.225,
+      "content": "you're"
+     },
+     {
+      "begin": 211.345,
+      "end": 211.605,
+      "content": "here"
+     },
+     {
+      "begin": 211.645,
+      "end": 211.706,
+      "content": "for"
+     }
+    ],
+    "align_score": 0.555
+   }
+  ]
+ }
+}

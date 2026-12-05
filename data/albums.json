@@ -84,6 +84,7 @@
       ]
      },
      "src": "assets/audio/runway-walk.mp3",
+     "lyrics": "data/lyrics/runway-walk.json",
      "poster": "assets/frames/vauntlive_0001.jpg",
      "pulse": "#ff5a5c",
      "music_video": "assets/video/vauntlive.mp4",
@@ -116,6 +117,7 @@
       ]
      },
      "src": "assets/audio/write-a-song.mp3",
+     "lyrics": "data/lyrics/write-a-song.json",
      "poster": "assets/frames/studio360_0001.jpg",
      "pulse": "#c1121f",
      "music_video": "assets/video/studio360.mp4",
@@ -149,6 +151,7 @@
       ]
      },
      "src": "assets/audio/here.mp3",
+     "lyrics": "data/lyrics/here.json",
      "poster": "assets/frames/keynote_0001.jpg",
      "pulse": "#ff3040",
      "music_video": "assets/video/keynote.mp4",
@@ -252,6 +255,7 @@
       ]
      },
      "src": "assets/audio/lightroom.mp3",
+     "lyrics": "data/lyrics/lightroom.json",
      "poster": "assets/frames/editors_0001.jpg",
      "pulse": "#f0453f",
      "music_video": "assets/video/editors.mp4",
@@ -678,6 +682,7 @@
       ]
      },
      "src": "assets/audio/heal-the-3rd-world.m4a",
+     "lyrics": "data/lyrics/heal-the-3rd-world.json",
      "poster": "assets/frames/angel_0001.jpg",
      "music_video": "assets/video/angel.mp4",
      "seconds": 146
@@ -713,6 +718,7 @@
       "after": "from the Vaunt EP (with \"Jet Pass\")"
      },
      "src": "assets/audio/vaunt.mp3",
+     "lyrics": "data/lyrics/vaunt.json",
      "poster": "assets/frames/vauntlive_0001.jpg",
      "music_video": "assets/video/vauntlive.mp4",
      "seconds": 92.4
@@ -831,6 +837,7 @@
       ]
      },
      "src": "assets/audio/dealer-plates-b.m4a",
+     "lyrics": "data/lyrics/dealer-plates-b.json",
      "poster": "assets/img/wing-whip-poster.jpg",
      "music_video": "assets/video/dealer-plates-b-video.mp4",
      "seconds": 97.4,
@@ -973,6 +980,7 @@
       ]
      },
      "src": "assets/audio/you-the-feds.m4a",
+     "lyrics": "data/lyrics/you-the-feds.json",
      "poster": "assets/img/cia-mind-control-cover.jpg",
      "seconds": 232.9
     },
@@ -985,6 +993,7 @@
       ]
      },
      "src": "assets/audio/pull-up.mp3",
+     "lyrics": "data/lyrics/pull-up.json",
      "poster": "assets/img/cia-mind-control-cover.jpg",
      "seconds": 150.4
     },
@@ -1062,6 +1071,7 @@
       ]
      },
      "src": "assets/audio/rolling-with-me.m4a",
+     "lyrics": "data/lyrics/rolling-with-me.json",
      "poster": "assets/img/tinderfessions-cover.jpg",
      "seconds": 150.8
     },
@@ -1074,6 +1084,7 @@
       ]
      },
      "src": "assets/audio/tinderella.m4a",
+     "lyrics": "data/lyrics/tinderella.json",
      "poster": "assets/img/tinderfessions-cover.jpg",
      "seconds": 212.1
     },
@@ -1086,6 +1097,7 @@
       ]
      },
      "src": "assets/audio/alquifina-new-chick.mp3",
+     "lyrics": "data/lyrics/alquifina-new-chick.json",
      "poster": "assets/img/tinderfessions-cover.jpg",
      "seconds": 113
     },
@@ -1098,6 +1110,7 @@
       ]
      },
      "src": "assets/audio/bussin-juggs.mp3",
+     "lyrics": "data/lyrics/bussin-juggs.json",
      "poster": "assets/img/tinderfessions-cover.jpg",
      "seconds": 118.6
     },
@@ -1114,6 +1127,7 @@
       ]
      },
      "src": "assets/audio/one-gon-ride.mp3",
+     "lyrics": "data/lyrics/one-gon-ride.json",
      "poster": "assets/img/tinderfessions-cover.jpg",
      "seconds": 98.1
     },
@@ -1126,6 +1140,7 @@
       ]
      },
      "src": "assets/audio/recipe.mp3",
+     "lyrics": "data/lyrics/recipe.json",
      "poster": "assets/img/tinderfessions-cover.jpg",
      "seconds": 96.1
     },
@@ -1138,6 +1153,7 @@
       ]
      },
      "src": "assets/audio/spell.mp3",
+     "lyrics": "data/lyrics/spell.json",
      "poster": "assets/img/tinderfessions-cover.jpg",
      "seconds": 96
     },
@@ -1150,6 +1166,7 @@
       ]
      },
      "src": "assets/audio/fire.mp3",
+     "lyrics": "data/lyrics/fire.json",
      "poster": "assets/img/tinderfessions-cover.jpg",
      "seconds": 134
     },
@@ -1162,6 +1179,7 @@
       ]
      },
      "src": "assets/audio/promises.mp3",
+     "lyrics": "data/lyrics/promises.json",
      "poster": "assets/img/tinderfessions-cover.jpg",
      "seconds": 238.7
     },
@@ -1174,6 +1192,7 @@
       ]
      },
      "src": "assets/audio/drunk-driving.mp3",
+     "lyrics": "data/lyrics/drunk-driving.json",
      "poster": "assets/img/tinderfessions-cover.jpg",
      "seconds": 127.1
     },
@@ -1186,6 +1205,7 @@
       ]
      },
      "src": "assets/audio/no-friend.mp3",
+     "lyrics": "data/lyrics/no-friend.json",
      "poster": "assets/img/tinderfessions-cover.jpg",
      "seconds": 167.6
     },
@@ -1198,6 +1218,7 @@
       ]
      },
      "src": "assets/audio/numb.mp3",
+     "lyrics": "data/lyrics/numb.json",
      "poster": "assets/img/tinderfessions-cover.jpg",
      "seconds": 215.6
     }
@@ -1220,6 +1241,7 @@
       ]
      },
      "src": "assets/audio/hitshake.m4a",
+     "lyrics": "data/lyrics/hitshake.json",
      "poster": "assets/img/in-hot-pursuit-cover.jpg",
      "seconds": 42.2
     },
@@ -1232,6 +1254,7 @@
       ]
      },
      "src": "assets/audio/hitlist.mp3",
+     "lyrics": "data/lyrics/hitlist.json",
      "poster": "assets/img/in-hot-pursuit-cover.jpg",
      "seconds": 125.1
     },
@@ -1244,6 +1267,7 @@
       ]
      },
      "src": "assets/audio/hit-mode.m4a",
+     "lyrics": "data/lyrics/hit-mode.json",
      "poster": "assets/img/in-hot-pursuit-cover.jpg",
      "seconds": 72
     },
@@ -1256,6 +1280,7 @@
       ]
      },
      "src": "assets/audio/see-me-up.mp3",
+     "lyrics": "data/lyrics/see-me-up.json",
      "poster": "assets/img/in-hot-pursuit-cover.jpg",
      "seconds": 132.5
     },
@@ -1268,6 +1293,7 @@
       ]
      },
      "src": "assets/audio/other-side.mp3",
+     "lyrics": "data/lyrics/other-side.json",
      "poster": "assets/img/in-hot-pursuit-cover.jpg",
      "seconds": 173.1
     },
@@ -1280,6 +1306,7 @@
       ]
      },
      "src": "assets/audio/new-phone.mp3",
+     "lyrics": "data/lyrics/new-phone.json",
      "poster": "assets/img/in-hot-pursuit-cover.jpg",
      "seconds": 117.1
     },
@@ -1292,6 +1319,7 @@
       ]
      },
      "src": "assets/audio/block-so-hot.mp3",
+     "lyrics": "data/lyrics/block-so-hot.json",
      "poster": "assets/img/in-hot-pursuit-cover.jpg",
      "seconds": 62.9
     },
@@ -1304,6 +1332,7 @@
       ]
      },
      "src": "assets/audio/up-for-days.mp3",
+     "lyrics": "data/lyrics/up-for-days.json",
      "poster": "assets/img/in-hot-pursuit-cover.jpg",
      "seconds": 216.5
     }
@@ -1328,6 +1357,7 @@
       ]
      },
      "src": "assets/audio/outta-tune.mp3",
+     "lyrics": "data/lyrics/outta-tune.json",
      "poster": "assets/img/audio-engineer-cover.png",
      "seconds": 36.7
     },
@@ -1343,6 +1373,7 @@
       ]
      },
      "src": "assets/audio/studio-trapped.mp3",
+     "lyrics": "data/lyrics/studio-trapped.json",
      "poster": "assets/img/audio-engineer-cover.png",
      "seconds": 54.7
     },
@@ -1358,6 +1389,7 @@
       ]
      },
      "src": "assets/audio/sound-trust-anthem.mp3",
+     "lyrics": "data/lyrics/sound-trust-anthem.json",
      "poster": "assets/img/audio-engineer-cover.png",
      "seconds": 194.5
     },
@@ -1375,6 +1407,7 @@
       "produced_as": "co"
      },
      "src": "assets/audio/trackout.mp3",
+     "lyrics": "data/lyrics/trackout.json",
      "poster": "assets/img/audio-engineer-cover.png",
      "seconds": 51.2
     }

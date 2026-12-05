@@ -1,0 +1,3362 @@
+{
+ "duration_seconds": 233,
+ "language": "en",
+ "songTitle": "You the Feds",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T21:42:12.726Z",
+  "confidence": 0.925,
+  "mismatched_lines": 0,
+  "sheet_lines": 0,
+  "heard_words": 516,
+  "ctc_aligned_lines": 74,
+  "timing": {
+   "align_seconds": 21.9,
+   "separate_seconds": 119.5,
+   "asr_seconds": 103.4,
+   "map_seconds": 0
+  }
+ },
+ "plain": "black man you the fucking feds you're keeping the\nsystem up in feds seeing spray ops really you're\njust part of a cia op you heard just\nwhat i said you the fucking feds you're keeping\nthe system up in feds seeing spray ops but\nstill want me to believe you hate cops you\njust another fed The pen mitered and the sword,\nbut it's double -edged Cut the nonsense, it cuts\nyour neck CIA put bounties above our heads Gangs\ndo the job for free and never touch the\nbread\nEvil shit How you claim you hate the claim,\nbut do the deed for them I've been guilty\nof being who I'm pleading with But let me\ncook, we are the main ingredient\nWe hate us and love them\nThe pain's just abundant\nYou take drugs to numb it That same rush\ncorrupts kids\nOutrageous, no matter the set you bang You all\nracist, even if unaffiliated and you not bang it\nWe curated on playlists, so we all agents Yeah,\nwe the fucking feds\nWe're keeping the system up in feds Seeing spray\nops, feeling we're just part of a CIA op\nYou heard just what I said\nwe the fucking feds keeping the system up in\nfeds seeing spray ops really we're just part of\na cia op you heard just what i said\nso how do we fix a broken conscience first\nwe find ourself then we'll know who god is\ni once took a long walk trying to cope\nwith losses bump a brother on the block i\ndon't stroll too often he asked me where you\nfrom i said the moon and stars it Doesn't\nmatter where you're from, it matters who you are.\nIf I can make a wish, I'd wish we\nstopped shooting stars.\nWish we could learn to love each other through\nthese scars.\nI was blessed to make it out that damn\nalley.\nSo many souls lost in the moments we can't\ntally.\nWe acted hard, but we represent the man proudly.\nThe favorite rap song sounds like a Klan rally.\nFuck niggas, love killers, struggle flex.\nKeep it humble, legal hustle, come correct.\nFuck a gang sign, I banged them a cluster\ncrest.\nCase beat, stayed clean.\nOnly God can judge us next\nCause fuck the fads They keeping the system up\nin fads See us spray ops Keeping us a\npart of a CIA op They heard just what\nI said\nFuck the fads They keeping the system up in\nfads See us spray ops But still want me\nto believe they ain't cops And we are just\nfucking fads\nUnited we stand\ndivided we fall\nI'd rather fall trying to fly than die on\nthe ground\ncall your brothers make sure they alright\ncheck on your people\nstop following these fucking trends\nFollow the money\nAnd I don't mean chase it I'm saying follow\nthe money\nWho's paying for this shit It ain't us\nBut at the same time We're the only ones\npaying for this shit\nStraight up Straight up.\nThank you.",
+ "timed": {
+  "line": [
+   {
+    "begin": 4.124,
+    "end": 7.543,
+    "content": "black man you the fucking feds you're keeping the",
+    "confidence": 0.703,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 4.124,
+      "end": 4.305,
+      "content": "black"
+     },
+     {
+      "begin": 4.466,
+      "end": 4.707,
+      "content": "man"
+     },
+     {
+      "begin": 4.827,
+      "end": 4.907,
+      "content": "you"
+     },
+     {
+      "begin": 4.948,
+      "end": 5.028,
+      "content": "the"
+     },
+     {
+      "begin": 5.128,
+      "end": 5.47,
+      "content": "fucking"
+     },
+     {
+      "begin": 5.53,
+      "end": 5.952,
+      "content": "feds"
+     },
+     {
+      "begin": 6.032,
+      "end": 7.036,
+      "content": "you're"
+     },
+     {
+      "begin": 7.116,
+      "end": 7.417,
+      "content": "keeping"
+     },
+     {
+      "begin": 7.543,
+      "end": 7.543,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.34
+   },
+   {
+    "begin": 7.543,
+    "end": 10.703,
+    "content": "system up in feds seeing spray ops really you're",
+    "confidence": 0.897,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 7.543,
+      "end": 7.844,
+      "content": "system"
+     },
+     {
+      "begin": 7.965,
+      "end": 8.045,
+      "content": "up"
+     },
+     {
+      "begin": 8.126,
+      "end": 8.166,
+      "content": "in"
+     },
+     {
+      "begin": 8.286,
+      "end": 8.708,
+      "content": "feds"
+     },
+     {
+      "begin": 8.748,
+      "end": 9.05,
+      "content": "seeing"
+     },
+     {
+      "begin": 9.11,
+      "end": 9.371,
+      "content": "spray"
+     },
+     {
+      "begin": 9.592,
+      "end": 9.773,
+      "content": "ops"
+     },
+     {
+      "begin": 10.155,
+      "end": 10.396,
+      "content": "really"
+     },
+     {
+      "begin": 10.496,
+      "end": 10.703,
+      "content": "you're"
+     }
+    ],
+    "align_score": 0.452
+   },
+   {
+    "begin": 10.703,
+    "end": 13.582,
+    "content": "just part of a cia op you heard just",
+    "confidence": 0.989,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 10.703,
+      "end": 10.884,
+      "content": "just"
+     },
+     {
+      "begin": 10.944,
+      "end": 11.145,
+      "content": "part"
+     },
+     {
+      "begin": 11.206,
+      "end": 11.246,
+      "content": "of"
+     },
+     {
+      "begin": 11.346,
+      "end": 11.367,
+      "content": "a"
+     },
+     {
+      "begin": 11.447,
+      "end": 11.769,
+      "content": "cia"
+     },
+     {
+      "begin": 12.291,
+      "end": 12.352,
+      "content": "op"
+     },
+     {
+      "begin": 12.754,
+      "end": 12.814,
+      "content": "you"
+     },
+     {
+      "begin": 12.955,
+      "end": 13.156,
+      "content": "heard"
+     },
+     {
+      "begin": 13.256,
+      "end": 13.582,
+      "content": "just"
+     }
+    ],
+    "align_score": 0.775
+   },
+   {
+    "begin": 13.582,
+    "end": 18.061,
+    "content": "what i said you the fucking feds you're keeping",
+    "confidence": 0.931,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.582,
+      "end": 13.703,
+      "content": "what"
+     },
+     {
+      "begin": 13.783,
+      "end": 13.803,
+      "content": "i"
+     },
+     {
+      "begin": 13.984,
+      "end": 14.325,
+      "content": "said"
+     },
+     {
+      "begin": 16.03,
+      "end": 16.111,
+      "content": "you"
+     },
+     {
+      "begin": 16.191,
+      "end": 16.251,
+      "content": "the"
+     },
+     {
+      "begin": 16.371,
+      "end": 16.672,
+      "content": "fucking"
+     },
+     {
+      "begin": 16.793,
+      "end": 17.375,
+      "content": "feds"
+     },
+     {
+      "begin": 18.061,
+      "end": 18.061,
+      "content": "you're"
+     },
+     {
+      "begin": 18.061,
+      "end": 18.061,
+      "content": "keeping"
+     }
+    ],
+    "align_score": 0.471
+   },
+   {
+    "begin": 18.061,
+    "end": 21.423,
+    "content": "the system up in feds seeing spray ops but",
+    "confidence": 0.987,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 18.061,
+      "end": 18.383,
+      "content": "the"
+     },
+     {
+      "begin": 18.704,
+      "end": 19.006,
+      "content": "system"
+     },
+     {
+      "begin": 19.106,
+      "end": 19.146,
+      "content": "up"
+     },
+     {
+      "begin": 19.367,
+      "end": 19.407,
+      "content": "in"
+     },
+     {
+      "begin": 19.488,
+      "end": 19.85,
+      "content": "feds"
+     },
+     {
+      "begin": 19.95,
+      "end": 20.231,
+      "content": "seeing"
+     },
+     {
+      "begin": 20.292,
+      "end": 20.593,
+      "content": "spray"
+     },
+     {
+      "begin": 20.794,
+      "end": 20.995,
+      "content": "ops"
+     },
+     {
+      "begin": 21.276,
+      "end": 21.423,
+      "content": "but"
+     }
+    ],
+    "align_score": 0.493
+   },
+   {
+    "begin": 21.423,
+    "end": 24.403,
+    "content": "still want me to believe you hate cops you",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 21.423,
+      "end": 21.664,
+      "content": "still"
+     },
+     {
+      "begin": 21.785,
+      "end": 21.966,
+      "content": "want"
+     },
+     {
+      "begin": 22.086,
+      "end": 22.207,
+      "content": "me"
+     },
+     {
+      "begin": 22.368,
+      "end": 22.408,
+      "content": "to"
+     },
+     {
+      "begin": 22.528,
+      "end": 22.85,
+      "content": "believe"
+     },
+     {
+      "begin": 22.91,
+      "end": 22.991,
+      "content": "you"
+     },
+     {
+      "begin": 23.111,
+      "end": 23.272,
+      "content": "hate"
+     },
+     {
+      "begin": 23.393,
+      "end": 23.694,
+      "content": "cops"
+     },
+     {
+      "begin": 24.237,
+      "end": 24.403,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.772
+   },
+   {
+    "begin": 24.403,
+    "end": 27.423,
+    "content": "just another fed The pen mitered and the sword,",
+    "confidence": 0.816,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 24.403,
+      "end": 24.524,
+      "content": "just"
+     },
+     {
+      "begin": 24.604,
+      "end": 24.886,
+      "content": "another"
+     },
+     {
+      "begin": 25.006,
+      "end": 25.247,
+      "content": "fed"
+     },
+     {
+      "begin": 25.368,
+      "end": 25.529,
+      "content": "The"
+     },
+     {
+      "begin": 26.011,
+      "end": 26.172,
+      "content": "pen"
+     },
+     {
+      "begin": 26.292,
+      "end": 26.694,
+      "content": "mitered"
+     },
+     {
+      "begin": 26.714,
+      "end": 27.378,
+      "content": "and"
+     },
+     {
+      "begin": 27.423,
+      "end": 27.423,
+      "content": "the"
+     },
+     {
+      "begin": 27.423,
+      "end": 27.423,
+      "content": "sword,"
+     }
+    ],
+    "align_score": 0.517
+   },
+   {
+    "begin": 27.423,
+    "end": 30.14,
+    "content": "but it's double -edged Cut the nonsense, it cuts",
+    "confidence": 0.91,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 27.423,
+      "end": 27.503,
+      "content": "but"
+     },
+     {
+      "begin": 27.563,
+      "end": 27.644,
+      "content": "it's"
+     },
+     {
+      "begin": 27.704,
+      "end": 27.965,
+      "content": "double"
+     },
+     {
+      "begin": 28.186,
+      "end": 28.447,
+      "content": "-edged"
+     },
+     {
+      "begin": 29.452,
+      "end": 29.572,
+      "content": "Cut"
+     },
+     {
+      "begin": 29.613,
+      "end": 29.693,
+      "content": "the"
+     },
+     {
+      "begin": 29.773,
+      "end": 30.14,
+      "content": "nonsense,"
+     },
+     {
+      "begin": 30.14,
+      "end": 30.14,
+      "content": "it"
+     },
+     {
+      "begin": 30.14,
+      "end": 30.14,
+      "content": "cuts"
+     }
+    ],
+    "align_score": 0.727
+   },
+   {
+    "begin": 30.14,
+    "end": 34.542,
+    "content": "your neck CIA put bounties above our heads Gangs",
+    "confidence": 0.984,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 30.14,
+      "end": 30.783,
+      "content": "your"
+     },
+     {
+      "begin": 30.903,
+      "end": 31.044,
+      "content": "neck"
+     },
+     {
+      "begin": 31.606,
+      "end": 32.007,
+      "content": "CIA"
+     },
+     {
+      "begin": 32.288,
+      "end": 32.469,
+      "content": "put"
+     },
+     {
+      "begin": 32.589,
+      "end": 33.051,
+      "content": "bounties"
+     },
+     {
+      "begin": 33.151,
+      "end": 33.473,
+      "content": "above"
+     },
+     {
+      "begin": 33.513,
+      "end": 33.573,
+      "content": "our"
+     },
+     {
+      "begin": 33.653,
+      "end": 34.055,
+      "content": "heads"
+     },
+     {
+      "begin": 34.542,
+      "end": 34.542,
+      "content": "Gangs"
+     }
+    ],
+    "align_score": 0.484
+   },
+   {
+    "begin": 34.542,
+    "end": 36.609,
+    "content": "do the job for free and never touch the",
+    "confidence": 0.993,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 34.542,
+      "end": 34.643,
+      "content": "do"
+     },
+     {
+      "begin": 34.864,
+      "end": 34.925,
+      "content": "the"
+     },
+     {
+      "begin": 35.146,
+      "end": 35.307,
+      "content": "job"
+     },
+     {
+      "begin": 35.448,
+      "end": 35.509,
+      "content": "for"
+     },
+     {
+      "begin": 35.609,
+      "end": 35.811,
+      "content": "free"
+     },
+     {
+      "begin": 35.851,
+      "end": 35.911,
+      "content": "and"
+     },
+     {
+      "begin": 35.952,
+      "end": 36.113,
+      "content": "never"
+     },
+     {
+      "begin": 36.193,
+      "end": 36.375,
+      "content": "touch"
+     },
+     {
+      "begin": 36.609,
+      "end": 36.609,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.608
+   },
+   {
+    "begin": 36.609,
+    "end": 36.832,
+    "content": "bread",
+    "confidence": 0.963,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.609,
+      "end": 36.832,
+      "content": "bread"
+     }
+    ],
+    "align_score": 0.593
+   },
+   {
+    "begin": 39.045,
+    "end": 40.68,
+    "content": "Evil shit How you claim you hate the claim,",
+    "confidence": 0.926,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 39.045,
+      "end": 39.246,
+      "content": "Evil"
+     },
+     {
+      "begin": 39.407,
+      "end": 39.628,
+      "content": "shit"
+     },
+     {
+      "begin": 40.01,
+      "end": 40.071,
+      "content": "How"
+     },
+     {
+      "begin": 40.151,
+      "end": 40.232,
+      "content": "you"
+     },
+     {
+      "begin": 40.332,
+      "end": 40.493,
+      "content": "claim"
+     },
+     {
+      "begin": 40.553,
+      "end": 40.634,
+      "content": "you"
+     },
+     {
+      "begin": 40.68,
+      "end": 40.68,
+      "content": "hate"
+     },
+     {
+      "begin": 40.68,
+      "end": 40.68,
+      "content": "the"
+     },
+     {
+      "begin": 40.68,
+      "end": 40.68,
+      "content": "claim,"
+     }
+    ],
+    "align_score": 0.585
+   },
+   {
+    "begin": 40.68,
+    "end": 42.941,
+    "content": "but do the deed for them I've been guilty",
+    "confidence": 0.971,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 40.68,
+      "end": 40.761,
+      "content": "but"
+     },
+     {
+      "begin": 40.841,
+      "end": 41.022,
+      "content": "do"
+     },
+     {
+      "begin": 41.304,
+      "end": 41.364,
+      "content": "the"
+     },
+     {
+      "begin": 41.445,
+      "end": 41.626,
+      "content": "deed"
+     },
+     {
+      "begin": 41.787,
+      "end": 41.928,
+      "content": "for"
+     },
+     {
+      "begin": 42.008,
+      "end": 42.109,
+      "content": "them"
+     },
+     {
+      "begin": 42.31,
+      "end": 42.39,
+      "content": "I've"
+     },
+     {
+      "begin": 42.941,
+      "end": 42.941,
+      "content": "been"
+     },
+     {
+      "begin": 42.941,
+      "end": 42.941,
+      "content": "guilty"
+     }
+    ],
+    "align_score": 0.217
+   },
+   {
+    "begin": 42.941,
+    "end": 45.877,
+    "content": "of being who I'm pleading with But let me",
+    "confidence": 0.99,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.941,
+      "end": 42.981,
+      "content": "of"
+     },
+     {
+      "begin": 43.041,
+      "end": 43.564,
+      "content": "being"
+     },
+     {
+      "begin": 44.087,
+      "end": 44.187,
+      "content": "who"
+     },
+     {
+      "begin": 44.308,
+      "end": 44.368,
+      "content": "I'm"
+     },
+     {
+      "begin": 44.529,
+      "end": 44.831,
+      "content": "pleading"
+     },
+     {
+      "begin": 44.952,
+      "end": 45.133,
+      "content": "with"
+     },
+     {
+      "begin": 45.515,
+      "end": 45.595,
+      "content": "But"
+     },
+     {
+      "begin": 45.655,
+      "end": 45.756,
+      "content": "let"
+     },
+     {
+      "begin": 45.816,
+      "end": 45.877,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.414
+   },
+   {
+    "begin": 45.985,
+    "end": 48.059,
+    "content": "cook, we are the main ingredient",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.985,
+      "end": 46.206,
+      "content": "cook,"
+     },
+     {
+      "begin": 46.569,
+      "end": 46.629,
+      "content": "we"
+     },
+     {
+      "begin": 46.73,
+      "end": 46.81,
+      "content": "are"
+     },
+     {
+      "begin": 46.871,
+      "end": 46.931,
+      "content": "the"
+     },
+     {
+      "begin": 47.012,
+      "end": 47.213,
+      "content": "main"
+     },
+     {
+      "begin": 47.293,
+      "end": 48.059,
+      "content": "ingredient"
+     }
+    ],
+    "align_score": 0.605
+   },
+   {
+    "begin": 48.764,
+    "end": 51.017,
+    "content": "We hate us and love them",
+    "confidence": 0.994,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 48.764,
+      "end": 48.884,
+      "content": "We"
+     },
+     {
+      "begin": 49.186,
+      "end": 49.488,
+      "content": "hate"
+     },
+     {
+      "begin": 49.83,
+      "end": 49.931,
+      "content": "us"
+     },
+     {
+      "begin": 50.092,
+      "end": 50.152,
+      "content": "and"
+     },
+     {
+      "begin": 50.232,
+      "end": 50.494,
+      "content": "love"
+     },
+     {
+      "begin": 50.675,
+      "end": 51.017,
+      "content": "them"
+     }
+    ],
+    "align_score": 0.595
+   },
+   {
+    "begin": 51.946,
+    "end": 53.74,
+    "content": "The pain's just abundant",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 51.946,
+      "end": 52.007,
+      "content": "The"
+     },
+     {
+      "begin": 52.107,
+      "end": 52.47,
+      "content": "pain's"
+     },
+     {
+      "begin": 52.57,
+      "end": 52.812,
+      "content": "just"
+     },
+     {
+      "begin": 52.953,
+      "end": 53.74,
+      "content": "abundant"
+     }
+    ],
+    "align_score": 0.716
+   },
+   {
+    "begin": 53.74,
+    "end": 58.398,
+    "content": "You take drugs to numb it That same rush",
+    "confidence": 0.717,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 53.74,
+      "end": 54.925,
+      "content": "You"
+     },
+     {
+      "begin": 54.985,
+      "end": 55.206,
+      "content": "take"
+     },
+     {
+      "begin": 55.246,
+      "end": 55.667,
+      "content": "drugs"
+     },
+     {
+      "begin": 55.687,
+      "end": 55.788,
+      "content": "to"
+     },
+     {
+      "begin": 55.948,
+      "end": 56.209,
+      "content": "numb"
+     },
+     {
+      "begin": 56.491,
+      "end": 56.611,
+      "content": "it"
+     },
+     {
+      "begin": 57.595,
+      "end": 57.735,
+      "content": "That"
+     },
+     {
+      "begin": 57.836,
+      "end": 58.077,
+      "content": "same"
+     },
+     {
+      "begin": 58.217,
+      "end": 58.398,
+      "content": "rush"
+     }
+    ],
+    "align_score": 0.427
+   },
+   {
+    "begin": 58.526,
+    "end": 59.716,
+    "content": "corrupts kids",
+    "confidence": 0.978,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 58.526,
+      "end": 58.97,
+      "content": "corrupts"
+     },
+     {
+      "begin": 59.232,
+      "end": 59.716,
+      "content": "kids"
+     }
+    ],
+    "align_score": 0.617
+   },
+   {
+    "begin": 61.642,
+    "end": 64.637,
+    "content": "Outrageous, no matter the set you bang You all",
+    "confidence": 0.799,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 61.642,
+      "end": 62.366,
+      "content": "Outrageous,"
+     },
+     {
+      "begin": 62.466,
+      "end": 62.547,
+      "content": "no"
+     },
+     {
+      "begin": 62.607,
+      "end": 62.848,
+      "content": "matter"
+     },
+     {
+      "begin": 62.909,
+      "end": 63.009,
+      "content": "the"
+     },
+     {
+      "begin": 63.11,
+      "end": 63.331,
+      "content": "set"
+     },
+     {
+      "begin": 63.411,
+      "end": 63.512,
+      "content": "you"
+     },
+     {
+      "begin": 63.672,
+      "end": 63.934,
+      "content": "bang"
+     },
+     {
+      "begin": 64.034,
+      "end": 64.235,
+      "content": "You"
+     },
+     {
+      "begin": 64.497,
+      "end": 64.637,
+      "content": "all"
+     }
+    ],
+    "align_score": 0.795
+   },
+   {
+    "begin": 64.743,
+    "end": 67.501,
+    "content": "racist, even if unaffiliated and you not bang it",
+    "confidence": 0.888,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 64.743,
+      "end": 65.205,
+      "content": "racist,"
+     },
+     {
+      "begin": 65.346,
+      "end": 65.567,
+      "content": "even"
+     },
+     {
+      "begin": 65.667,
+      "end": 65.788,
+      "content": "if"
+     },
+     {
+      "begin": 65.848,
+      "end": 66.792,
+      "content": "unaffiliated"
+     },
+     {
+      "begin": 66.893,
+      "end": 66.973,
+      "content": "and"
+     },
+     {
+      "begin": 67.013,
+      "end": 67.074,
+      "content": "you"
+     },
+     {
+      "begin": 67.214,
+      "end": 67.375,
+      "content": "not"
+     },
+     {
+      "begin": 67.501,
+      "end": 67.501,
+      "content": "bang"
+     },
+     {
+      "begin": 67.501,
+      "end": 67.501,
+      "content": "it"
+     }
+    ],
+    "align_score": 0.428
+   },
+   {
+    "begin": 67.501,
+    "end": 72.465,
+    "content": "We curated on playlists, so we all agents Yeah,",
+    "confidence": 0.873,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 67.501,
+      "end": 67.621,
+      "content": "We"
+     },
+     {
+      "begin": 68.364,
+      "end": 68.866,
+      "content": "curated"
+     },
+     {
+      "begin": 68.986,
+      "end": 69.026,
+      "content": "on"
+     },
+     {
+      "begin": 69.147,
+      "end": 69.649,
+      "content": "playlists,"
+     },
+     {
+      "begin": 69.669,
+      "end": 69.769,
+      "content": "so"
+     },
+     {
+      "begin": 69.849,
+      "end": 69.91,
+      "content": "we"
+     },
+     {
+      "begin": 70.151,
+      "end": 70.271,
+      "content": "all"
+     },
+     {
+      "begin": 70.492,
+      "end": 70.893,
+      "content": "agents"
+     },
+     {
+      "begin": 71.917,
+      "end": 72.465,
+      "content": "Yeah,"
+     }
+    ],
+    "align_score": 0.735
+   },
+   {
+    "begin": 72.465,
+    "end": 73.615,
+    "content": "we the fucking feds",
+    "confidence": 0.858,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 72.465,
+      "end": 72.546,
+      "content": "we"
+     },
+     {
+      "begin": 72.606,
+      "end": 72.667,
+      "content": "the"
+     },
+     {
+      "begin": 72.788,
+      "end": 73.11,
+      "content": "fucking"
+     },
+     {
+      "begin": 73.191,
+      "end": 73.615,
+      "content": "feds"
+     }
+    ],
+    "align_score": 0.137
+   },
+   {
+    "begin": 74.604,
+    "end": 76.541,
+    "content": "We're keeping the system up in feds Seeing spray",
+    "confidence": 0.887,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 74.604,
+      "end": 74.785,
+      "content": "We're"
+     },
+     {
+      "begin": 74.805,
+      "end": 75.127,
+      "content": "keeping"
+     },
+     {
+      "begin": 75.147,
+      "end": 75.207,
+      "content": "the"
+     },
+     {
+      "begin": 75.268,
+      "end": 75.589,
+      "content": "system"
+     },
+     {
+      "begin": 75.69,
+      "end": 75.75,
+      "content": "up"
+     },
+     {
+      "begin": 75.871,
+      "end": 75.911,
+      "content": "in"
+     },
+     {
+      "begin": 76.032,
+      "end": 76.353,
+      "content": "feds"
+     },
+     {
+      "begin": 76.454,
+      "end": 76.541,
+      "content": "Seeing"
+     },
+     {
+      "begin": 76.541,
+      "end": 76.541,
+      "content": "spray"
+     }
+    ],
+    "align_score": 0.603
+   },
+   {
+    "begin": 76.541,
+    "end": 80.426,
+    "content": "ops, feeling we're just part of a CIA op",
+    "confidence": 0.892,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 76.541,
+      "end": 76.802,
+      "content": "ops,"
+     },
+     {
+      "begin": 76.882,
+      "end": 77.947,
+      "content": "feeling"
+     },
+     {
+      "begin": 78.027,
+      "end": 78.248,
+      "content": "we're"
+     },
+     {
+      "begin": 78.309,
+      "end": 78.49,
+      "content": "just"
+     },
+     {
+      "begin": 78.61,
+      "end": 78.831,
+      "content": "part"
+     },
+     {
+      "begin": 78.891,
+      "end": 78.932,
+      "content": "of"
+     },
+     {
+      "begin": 79.032,
+      "end": 79.052,
+      "content": "a"
+     },
+     {
+      "begin": 79.173,
+      "end": 80.077,
+      "content": "CIA"
+     },
+     {
+      "begin": 80.426,
+      "end": 80.426,
+      "content": "op"
+     }
+    ],
+    "align_score": 0.408
+   },
+   {
+    "begin": 80.426,
+    "end": 82.137,
+    "content": "You heard just what I said",
+    "confidence": 0.993,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 80.426,
+      "end": 80.506,
+      "content": "You"
+     },
+     {
+      "begin": 80.688,
+      "end": 80.889,
+      "content": "heard"
+     },
+     {
+      "begin": 80.989,
+      "end": 81.191,
+      "content": "just"
+     },
+     {
+      "begin": 81.312,
+      "end": 81.453,
+      "content": "what"
+     },
+     {
+      "begin": 81.553,
+      "end": 81.573,
+      "content": "I"
+     },
+     {
+      "begin": 81.734,
+      "end": 82.137,
+      "content": "said"
+     }
+    ],
+    "align_score": 0.882
+   },
+   {
+    "begin": 83.804,
+    "end": 87.062,
+    "content": "we the fucking feds keeping the system up in",
+    "confidence": 0.687,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 83.804,
+      "end": 83.884,
+      "content": "we"
+     },
+     {
+      "begin": 83.945,
+      "end": 84.005,
+      "content": "the"
+     },
+     {
+      "begin": 84.085,
+      "end": 84.427,
+      "content": "fucking"
+     },
+     {
+      "begin": 84.507,
+      "end": 84.929,
+      "content": "feds"
+     },
+     {
+      "begin": 86.113,
+      "end": 86.434,
+      "content": "keeping"
+     },
+     {
+      "begin": 86.454,
+      "end": 86.515,
+      "content": "the"
+     },
+     {
+      "begin": 86.595,
+      "end": 86.936,
+      "content": "system"
+     },
+     {
+      "begin": 87.037,
+      "end": 87.062,
+      "content": "up"
+     },
+     {
+      "begin": 87.062,
+      "end": 87.062,
+      "content": "in"
+     }
+    ],
+    "align_score": 0.543
+   },
+   {
+    "begin": 87.062,
+    "end": 89.982,
+    "content": "feds seeing spray ops really we're just part of",
+    "confidence": 0.928,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 87.062,
+      "end": 87.303,
+      "content": "feds"
+     },
+     {
+      "begin": 87.383,
+      "end": 88.006,
+      "content": "seeing"
+     },
+     {
+      "begin": 88.107,
+      "end": 88.429,
+      "content": "spray"
+     },
+     {
+      "begin": 88.609,
+      "end": 88.77,
+      "content": "ops"
+     },
+     {
+      "begin": 89.112,
+      "end": 89.373,
+      "content": "really"
+     },
+     {
+      "begin": 89.453,
+      "end": 89.654,
+      "content": "we're"
+     },
+     {
+      "begin": 89.674,
+      "end": 89.795,
+      "content": "just"
+     },
+     {
+      "begin": 89.896,
+      "end": 89.982,
+      "content": "part"
+     },
+     {
+      "begin": 89.982,
+      "end": 89.982,
+      "content": "of"
+     }
+    ],
+    "align_score": 0.403
+   },
+   {
+    "begin": 89.982,
+    "end": 92.981,
+    "content": "a cia op you heard just what i said",
+    "confidence": 0.968,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 89.982,
+      "end": 90.002,
+      "content": "a"
+     },
+     {
+      "begin": 90.444,
+      "end": 90.605,
+      "content": "cia"
+     },
+     {
+      "begin": 91.408,
+      "end": 91.469,
+      "content": "op"
+     },
+     {
+      "begin": 91.83,
+      "end": 91.891,
+      "content": "you"
+     },
+     {
+      "begin": 92.011,
+      "end": 92.192,
+      "content": "heard"
+     },
+     {
+      "begin": 92.292,
+      "end": 92.493,
+      "content": "just"
+     },
+     {
+      "begin": 92.594,
+      "end": 92.735,
+      "content": "what"
+     },
+     {
+      "begin": 92.835,
+      "end": 92.855,
+      "content": "i"
+     },
+     {
+      "begin": 92.981,
+      "end": 92.981,
+      "content": "said"
+     }
+    ],
+    "align_score": 0.747
+   },
+   {
+    "begin": 92.981,
+    "end": 96.598,
+    "content": "so how do we fix a broken conscience first",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 92.981,
+      "end": 93.202,
+      "content": "so"
+     },
+     {
+      "begin": 94.468,
+      "end": 94.589,
+      "content": "how"
+     },
+     {
+      "begin": 94.649,
+      "end": 94.689,
+      "content": "do"
+     },
+     {
+      "begin": 94.769,
+      "end": 94.85,
+      "content": "we"
+     },
+     {
+      "begin": 95.01,
+      "end": 95.151,
+      "content": "fix"
+     },
+     {
+      "begin": 95.272,
+      "end": 95.292,
+      "content": "a"
+     },
+     {
+      "begin": 95.372,
+      "end": 95.653,
+      "content": "broken"
+     },
+     {
+      "begin": 95.754,
+      "end": 96.256,
+      "content": "conscience"
+     },
+     {
+      "begin": 96.417,
+      "end": 96.598,
+      "content": "first"
+     }
+    ],
+    "align_score": 0.943
+   },
+   {
+    "begin": 96.624,
+    "end": 98.742,
+    "content": "we find ourself then we'll know who god is",
+    "confidence": 0.958,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 96.624,
+      "end": 96.684,
+      "content": "we"
+     },
+     {
+      "begin": 96.805,
+      "end": 97.026,
+      "content": "find"
+     },
+     {
+      "begin": 97.106,
+      "end": 97.488,
+      "content": "ourself"
+     },
+     {
+      "begin": 97.911,
+      "end": 98.011,
+      "content": "then"
+     },
+     {
+      "begin": 98.071,
+      "end": 98.232,
+      "content": "we'll"
+     },
+     {
+      "begin": 98.252,
+      "end": 98.353,
+      "content": "know"
+     },
+     {
+      "begin": 98.433,
+      "end": 98.534,
+      "content": "who"
+     },
+     {
+      "begin": 98.634,
+      "end": 98.742,
+      "content": "god"
+     },
+     {
+      "begin": 98.742,
+      "end": 98.742,
+      "content": "is"
+     }
+    ],
+    "align_score": 0.827
+   },
+   {
+    "begin": 98.742,
+    "end": 101.263,
+    "content": "i once took a long walk trying to cope",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 98.742,
+      "end": 98.762,
+      "content": "i"
+     },
+     {
+      "begin": 99.426,
+      "end": 99.546,
+      "content": "once"
+     },
+     {
+      "begin": 99.647,
+      "end": 99.828,
+      "content": "took"
+     },
+     {
+      "begin": 99.929,
+      "end": 99.949,
+      "content": "a"
+     },
+     {
+      "begin": 100.029,
+      "end": 100.311,
+      "content": "long"
+     },
+     {
+      "begin": 100.411,
+      "end": 100.613,
+      "content": "walk"
+     },
+     {
+      "begin": 100.713,
+      "end": 100.914,
+      "content": "trying"
+     },
+     {
+      "begin": 101.035,
+      "end": 101.156,
+      "content": "to"
+     },
+     {
+      "begin": 101.263,
+      "end": 101.263,
+      "content": "cope"
+     }
+    ],
+    "align_score": 0.643
+   },
+   {
+    "begin": 101.263,
+    "end": 103.181,
+    "content": "with losses bump a brother on the block i",
+    "confidence": 0.935,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 101.263,
+      "end": 101.444,
+      "content": "with"
+     },
+     {
+      "begin": 101.505,
+      "end": 101.887,
+      "content": "losses"
+     },
+     {
+      "begin": 102.168,
+      "end": 102.309,
+      "content": "bump"
+     },
+     {
+      "begin": 102.43,
+      "end": 102.45,
+      "content": "a"
+     },
+     {
+      "begin": 102.551,
+      "end": 102.812,
+      "content": "brother"
+     },
+     {
+      "begin": 102.913,
+      "end": 102.953,
+      "content": "on"
+     },
+     {
+      "begin": 103.013,
+      "end": 103.074,
+      "content": "the"
+     },
+     {
+      "begin": 103.181,
+      "end": 103.181,
+      "content": "block"
+     },
+     {
+      "begin": 103.181,
+      "end": 103.181,
+      "content": "i"
+     }
+    ],
+    "align_score": 0.778
+   },
+   {
+    "begin": 103.181,
+    "end": 106.064,
+    "content": "don't stroll too often he asked me where you",
+    "confidence": 0.992,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 103.181,
+      "end": 103.623,
+      "content": "don't"
+     },
+     {
+      "begin": 103.804,
+      "end": 104.066,
+      "content": "stroll"
+     },
+     {
+      "begin": 104.146,
+      "end": 104.247,
+      "content": "too"
+     },
+     {
+      "begin": 104.468,
+      "end": 104.75,
+      "content": "often"
+     },
+     {
+      "begin": 105.253,
+      "end": 105.313,
+      "content": "he"
+     },
+     {
+      "begin": 105.414,
+      "end": 105.574,
+      "content": "asked"
+     },
+     {
+      "begin": 105.595,
+      "end": 105.655,
+      "content": "me"
+     },
+     {
+      "begin": 105.735,
+      "end": 105.876,
+      "content": "where"
+     },
+     {
+      "begin": 105.916,
+      "end": 106.064,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.633
+   },
+   {
+    "begin": 106.064,
+    "end": 108.144,
+    "content": "from i said the moon and stars it Doesn't",
+    "confidence": 0.898,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 106.064,
+      "end": 106.185,
+      "content": "from"
+     },
+     {
+      "begin": 106.306,
+      "end": 106.326,
+      "content": "i"
+     },
+     {
+      "begin": 106.406,
+      "end": 106.547,
+      "content": "said"
+     },
+     {
+      "begin": 106.567,
+      "end": 106.628,
+      "content": "the"
+     },
+     {
+      "begin": 106.688,
+      "end": 106.829,
+      "content": "moon"
+     },
+     {
+      "begin": 106.93,
+      "end": 107.01,
+      "content": "and"
+     },
+     {
+      "begin": 107.05,
+      "end": 107.473,
+      "content": "stars"
+     },
+     {
+      "begin": 107.775,
+      "end": 107.815,
+      "content": "it"
+     },
+     {
+      "begin": 107.855,
+      "end": 108.144,
+      "content": "Doesn't"
+     }
+    ],
+    "align_score": 0.569
+   },
+   {
+    "begin": 108.144,
+    "end": 110.102,
+    "content": "matter where you're from, it matters who you are.",
+    "confidence": 0.932,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 108.144,
+      "end": 108.385,
+      "content": "matter"
+     },
+     {
+      "begin": 108.446,
+      "end": 108.627,
+      "content": "where"
+     },
+     {
+      "begin": 108.667,
+      "end": 108.828,
+      "content": "you're"
+     },
+     {
+      "begin": 108.868,
+      "end": 109.009,
+      "content": "from,"
+     },
+     {
+      "begin": 109.15,
+      "end": 109.19,
+      "content": "it"
+     },
+     {
+      "begin": 109.311,
+      "end": 109.593,
+      "content": "matters"
+     },
+     {
+      "begin": 109.613,
+      "end": 109.713,
+      "content": "who"
+     },
+     {
+      "begin": 109.814,
+      "end": 109.894,
+      "content": "you"
+     },
+     {
+      "begin": 110.102,
+      "end": 110.102,
+      "content": "are."
+     }
+    ],
+    "align_score": 0.661
+   },
+   {
+    "begin": 110.102,
+    "end": 111.976,
+    "content": "If I can make a wish, I'd wish we",
+    "confidence": 0.925,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 110.102,
+      "end": 110.162,
+      "content": "If"
+     },
+     {
+      "begin": 110.565,
+      "end": 110.585,
+      "content": "I"
+     },
+     {
+      "begin": 110.807,
+      "end": 110.928,
+      "content": "can"
+     },
+     {
+      "begin": 110.988,
+      "end": 111.129,
+      "content": "make"
+     },
+     {
+      "begin": 111.21,
+      "end": 111.23,
+      "content": "a"
+     },
+     {
+      "begin": 111.29,
+      "end": 111.452,
+      "content": "wish,"
+     },
+     {
+      "begin": 111.552,
+      "end": 111.653,
+      "content": "I'd"
+     },
+     {
+      "begin": 111.714,
+      "end": 111.834,
+      "content": "wish"
+     },
+     {
+      "begin": 111.915,
+      "end": 111.976,
+      "content": "we"
+     }
+    ],
+    "align_score": 0.864
+   },
+   {
+    "begin": 112.046,
+    "end": 113.304,
+    "content": "stopped shooting stars.",
+    "confidence": 0.936,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 112.046,
+      "end": 112.329,
+      "content": "stopped"
+     },
+     {
+      "begin": 112.409,
+      "end": 112.672,
+      "content": "shooting"
+     },
+     {
+      "begin": 112.712,
+      "end": 113.304,
+      "content": "stars."
+     }
+    ],
+    "align_score": 0.548
+   },
+   {
+    "begin": 113.304,
+    "end": 114.861,
+    "content": "Wish we could learn to love each other through",
+    "confidence": 0.933,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 113.304,
+      "end": 113.445,
+      "content": "Wish"
+     },
+     {
+      "begin": 113.546,
+      "end": 113.606,
+      "content": "we"
+     },
+     {
+      "begin": 113.666,
+      "end": 113.807,
+      "content": "could"
+     },
+     {
+      "begin": 113.847,
+      "end": 114.049,
+      "content": "learn"
+     },
+     {
+      "begin": 114.109,
+      "end": 114.149,
+      "content": "to"
+     },
+     {
+      "begin": 114.29,
+      "end": 114.451,
+      "content": "love"
+     },
+     {
+      "begin": 114.491,
+      "end": 114.652,
+      "content": "each"
+     },
+     {
+      "begin": 114.773,
+      "end": 114.861,
+      "content": "other"
+     },
+     {
+      "begin": 114.861,
+      "end": 114.861,
+      "content": "through"
+     }
+    ],
+    "align_score": 0.768
+   },
+   {
+    "begin": 114.861,
+    "end": 116.135,
+    "content": "these scars.",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 114.861,
+      "end": 115.326,
+      "content": "these"
+     },
+     {
+      "begin": 115.649,
+      "end": 116.135,
+      "content": "scars."
+     }
+    ],
+    "align_score": 0.712
+   },
+   {
+    "begin": 116.565,
+    "end": 118.41,
+    "content": "I was blessed to make it out that damn",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 116.565,
+      "end": 116.585,
+      "content": "I"
+     },
+     {
+      "begin": 116.646,
+      "end": 116.746,
+      "content": "was"
+     },
+     {
+      "begin": 116.847,
+      "end": 117.109,
+      "content": "blessed"
+     },
+     {
+      "begin": 117.129,
+      "end": 117.189,
+      "content": "to"
+     },
+     {
+      "begin": 117.27,
+      "end": 117.391,
+      "content": "make"
+     },
+     {
+      "begin": 117.451,
+      "end": 117.511,
+      "content": "it"
+     },
+     {
+      "begin": 117.572,
+      "end": 117.672,
+      "content": "out"
+     },
+     {
+      "begin": 117.753,
+      "end": 117.894,
+      "content": "that"
+     },
+     {
+      "begin": 117.974,
+      "end": 118.41,
+      "content": "damn"
+     }
+    ],
+    "align_score": 0.597
+   },
+   {
+    "begin": 118.41,
+    "end": 118.613,
+    "content": "alley.",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 118.41,
+      "end": 118.613,
+      "content": "alley."
+     }
+    ],
+    "align_score": 0.883
+   },
+   {
+    "begin": 118.884,
+    "end": 121.088,
+    "content": "So many souls lost in the moments we can't",
+    "confidence": 0.99,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 118.884,
+      "end": 118.984,
+      "content": "So"
+     },
+     {
+      "begin": 119.025,
+      "end": 119.206,
+      "content": "many"
+     },
+     {
+      "begin": 119.286,
+      "end": 119.608,
+      "content": "souls"
+     },
+     {
+      "begin": 119.709,
+      "end": 119.97,
+      "content": "lost"
+     },
+     {
+      "begin": 120.031,
+      "end": 120.071,
+      "content": "in"
+     },
+     {
+      "begin": 120.111,
+      "end": 120.171,
+      "content": "the"
+     },
+     {
+      "begin": 120.232,
+      "end": 120.574,
+      "content": "moments"
+     },
+     {
+      "begin": 120.614,
+      "end": 120.674,
+      "content": "we"
+     },
+     {
+      "begin": 120.755,
+      "end": 121.088,
+      "content": "can't"
+     }
+    ],
+    "align_score": 0.709
+   },
+   {
+    "begin": 121.088,
+    "end": 121.493,
+    "content": "tally.",
+    "confidence": 0.81,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 121.088,
+      "end": 121.493,
+      "content": "tally."
+     }
+    ],
+    "align_score": 0.495
+   },
+   {
+    "begin": 121.744,
+    "end": 124.317,
+    "content": "We acted hard, but we represent the man proudly.",
+    "confidence": 0.96,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 121.744,
+      "end": 121.824,
+      "content": "We"
+     },
+     {
+      "begin": 121.925,
+      "end": 122.186,
+      "content": "acted"
+     },
+     {
+      "begin": 122.206,
+      "end": 122.407,
+      "content": "hard,"
+     },
+     {
+      "begin": 122.488,
+      "end": 122.568,
+      "content": "but"
+     },
+     {
+      "begin": 122.628,
+      "end": 122.689,
+      "content": "we"
+     },
+     {
+      "begin": 122.809,
+      "end": 123.252,
+      "content": "represent"
+     },
+     {
+      "begin": 123.352,
+      "end": 123.413,
+      "content": "the"
+     },
+     {
+      "begin": 123.493,
+      "end": 123.714,
+      "content": "man"
+     },
+     {
+      "begin": 123.875,
+      "end": 124.317,
+      "content": "proudly."
+     }
+    ],
+    "align_score": 0.851
+   },
+   {
+    "begin": 124.524,
+    "end": 127.137,
+    "content": "The favorite rap song sounds like a Klan rally.",
+    "confidence": 0.966,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 124.524,
+      "end": 124.604,
+      "content": "The"
+     },
+     {
+      "begin": 124.664,
+      "end": 124.946,
+      "content": "favorite"
+     },
+     {
+      "begin": 125.026,
+      "end": 125.187,
+      "content": "rap"
+     },
+     {
+      "begin": 125.308,
+      "end": 125.67,
+      "content": "song"
+     },
+     {
+      "begin": 125.71,
+      "end": 126.031,
+      "content": "sounds"
+     },
+     {
+      "begin": 126.072,
+      "end": 126.192,
+      "content": "like"
+     },
+     {
+      "begin": 126.273,
+      "end": 126.293,
+      "content": "a"
+     },
+     {
+      "begin": 126.393,
+      "end": 126.574,
+      "content": "Klan"
+     },
+     {
+      "begin": 126.815,
+      "end": 127.137,
+      "content": "rally."
+     }
+    ],
+    "align_score": 0.686
+   },
+   {
+    "begin": 127.524,
+    "end": 129.817,
+    "content": "Fuck niggas, love killers, struggle flex.",
+    "confidence": 0.956,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 127.524,
+      "end": 127.725,
+      "content": "Fuck"
+     },
+     {
+      "begin": 127.826,
+      "end": 128.087,
+      "content": "niggas,"
+     },
+     {
+      "begin": 128.389,
+      "end": 128.63,
+      "content": "love"
+     },
+     {
+      "begin": 128.711,
+      "end": 129.012,
+      "content": "killers,"
+     },
+     {
+      "begin": 129.234,
+      "end": 129.515,
+      "content": "struggle"
+     },
+     {
+      "begin": 129.596,
+      "end": 129.817,
+      "content": "flex."
+     }
+    ],
+    "align_score": 0.707
+   },
+   {
+    "begin": 130.304,
+    "end": 132.697,
+    "content": "Keep it humble, legal hustle, come correct.",
+    "confidence": 0.988,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 130.304,
+      "end": 130.465,
+      "content": "Keep"
+     },
+     {
+      "begin": 130.565,
+      "end": 130.605,
+      "content": "it"
+     },
+     {
+      "begin": 130.666,
+      "end": 130.947,
+      "content": "humble,"
+     },
+     {
+      "begin": 131.148,
+      "end": 131.37,
+      "content": "legal"
+     },
+     {
+      "begin": 131.47,
+      "end": 131.812,
+      "content": "hustle,"
+     },
+     {
+      "begin": 132.053,
+      "end": 132.255,
+      "content": "come"
+     },
+     {
+      "begin": 132.335,
+      "end": 132.697,
+      "content": "correct."
+     }
+    ],
+    "align_score": 0.797
+   },
+   {
+    "begin": 132.884,
+    "end": 135.282,
+    "content": "Fuck a gang sign, I banged them a cluster",
+    "confidence": 0.932,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 132.884,
+      "end": 133.065,
+      "content": "Fuck"
+     },
+     {
+      "begin": 133.145,
+      "end": 133.165,
+      "content": "a"
+     },
+     {
+      "begin": 133.226,
+      "end": 133.447,
+      "content": "gang"
+     },
+     {
+      "begin": 133.548,
+      "end": 133.869,
+      "content": "sign,"
+     },
+     {
+      "begin": 134.151,
+      "end": 134.171,
+      "content": "I"
+     },
+     {
+      "begin": 134.352,
+      "end": 134.594,
+      "content": "banged"
+     },
+     {
+      "begin": 134.614,
+      "end": 134.694,
+      "content": "them"
+     },
+     {
+      "begin": 134.734,
+      "end": 134.775,
+      "content": "a"
+     },
+     {
+      "begin": 134.855,
+      "end": 135.282,
+      "content": "cluster"
+     }
+    ],
+    "align_score": 0.703
+   },
+   {
+    "begin": 135.282,
+    "end": 135.29,
+    "content": "Case beat, stayed clean.",
+    "confidence": 0.965,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 135.282,
+      "end": 135.29,
+      "content": "Case"
+     },
+     {
+      "begin": 135.29,
+      "end": 135.29,
+      "content": "beat,"
+     },
+     {
+      "begin": 135.29,
+      "end": 135.29,
+      "content": "stayed"
+     },
+     {
+      "begin": 135.29,
+      "end": 135.29,
+      "content": "clean."
+     }
+    ],
+    "align_score": 0.578
+   },
+   {
+    "begin": 135.29,
+    "end": 135.553,
+    "content": "crest.",
+    "confidence": 0.983,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 135.29,
+      "end": 135.553,
+      "content": "crest."
+     }
+    ],
+    "align_score": 0.987
+   },
+   {
+    "begin": 137.026,
+    "end": 138.336,
+    "content": "Only God can judge us next",
+    "confidence": 0.766,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 137.026,
+      "end": 137.207,
+      "content": "Only"
+     },
+     {
+      "begin": 137.288,
+      "end": 137.469,
+      "content": "God"
+     },
+     {
+      "begin": 137.53,
+      "end": 137.651,
+      "content": "can"
+     },
+     {
+      "begin": 137.711,
+      "end": 137.933,
+      "content": "judge"
+     },
+     {
+      "begin": 137.953,
+      "end": 138.013,
+      "content": "us"
+     },
+     {
+      "begin": 138.094,
+      "end": 138.336,
+      "content": "next"
+     }
+    ],
+    "align_score": 0.73
+   },
+   {
+    "begin": 140.284,
+    "end": 143.001,
+    "content": "Cause fuck the fads They keeping the system up",
+    "confidence": 0.852,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 140.284,
+      "end": 140.425,
+      "content": "Cause"
+     },
+     {
+      "begin": 140.485,
+      "end": 140.686,
+      "content": "fuck"
+     },
+     {
+      "begin": 140.746,
+      "end": 140.827,
+      "content": "the"
+     },
+     {
+      "begin": 140.907,
+      "end": 141.248,
+      "content": "fads"
+     },
+     {
+      "begin": 142.233,
+      "end": 142.353,
+      "content": "They"
+     },
+     {
+      "begin": 142.453,
+      "end": 142.775,
+      "content": "keeping"
+     },
+     {
+      "begin": 142.795,
+      "end": 142.855,
+      "content": "the"
+     },
+     {
+      "begin": 142.915,
+      "end": 143.001,
+      "content": "system"
+     },
+     {
+      "begin": 143.001,
+      "end": 143.001,
+      "content": "up"
+     }
+    ],
+    "align_score": 0.491
+   },
+   {
+    "begin": 143.001,
+    "end": 146.263,
+    "content": "in fads See us spray ops Keeping us a",
+    "confidence": 0.921,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 143.001,
+      "end": 143.242,
+      "content": "in"
+     },
+     {
+      "begin": 143.664,
+      "end": 144.006,
+      "content": "fads"
+     },
+     {
+      "begin": 144.348,
+      "end": 144.468,
+      "content": "See"
+     },
+     {
+      "begin": 144.549,
+      "end": 144.649,
+      "content": "us"
+     },
+     {
+      "begin": 144.669,
+      "end": 144.951,
+      "content": "spray"
+     },
+     {
+      "begin": 145.132,
+      "end": 145.313,
+      "content": "ops"
+     },
+     {
+      "begin": 145.574,
+      "end": 145.855,
+      "content": "Keeping"
+     },
+     {
+      "begin": 145.916,
+      "end": 145.996,
+      "content": "us"
+     },
+     {
+      "begin": 146.263,
+      "end": 146.263,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.559
+   },
+   {
+    "begin": 146.263,
+    "end": 149.137,
+    "content": "part of a CIA op They heard just what",
+    "confidence": 0.993,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 146.263,
+      "end": 146.484,
+      "content": "part"
+     },
+     {
+      "begin": 146.565,
+      "end": 146.605,
+      "content": "of"
+     },
+     {
+      "begin": 146.726,
+      "end": 146.746,
+      "content": "a"
+     },
+     {
+      "begin": 146.846,
+      "end": 147.268,
+      "content": "CIA"
+     },
+     {
+      "begin": 147.67,
+      "end": 147.73,
+      "content": "op"
+     },
+     {
+      "begin": 148.152,
+      "end": 148.273,
+      "content": "They"
+     },
+     {
+      "begin": 148.394,
+      "end": 148.574,
+      "content": "heard"
+     },
+     {
+      "begin": 148.675,
+      "end": 148.896,
+      "content": "just"
+     },
+     {
+      "begin": 149.017,
+      "end": 149.137,
+      "content": "what"
+     }
+    ],
+    "align_score": 0.815
+   },
+   {
+    "begin": 149.228,
+    "end": 149.754,
+    "content": "I said",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 149.228,
+      "end": 149.248,
+      "content": "I"
+     },
+     {
+      "begin": 149.41,
+      "end": 149.754,
+      "content": "said"
+     }
+    ],
+    "align_score": 0.526
+   },
+   {
+    "begin": 151.764,
+    "end": 154.837,
+    "content": "Fuck the fads They keeping the system up in",
+    "confidence": 0.983,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 151.764,
+      "end": 151.985,
+      "content": "Fuck"
+     },
+     {
+      "begin": 152.046,
+      "end": 152.106,
+      "content": "the"
+     },
+     {
+      "begin": 152.206,
+      "end": 152.568,
+      "content": "fads"
+     },
+     {
+      "begin": 153.532,
+      "end": 153.652,
+      "content": "They"
+     },
+     {
+      "begin": 153.753,
+      "end": 154.054,
+      "content": "keeping"
+     },
+     {
+      "begin": 154.094,
+      "end": 154.154,
+      "content": "the"
+     },
+     {
+      "begin": 154.215,
+      "end": 154.536,
+      "content": "system"
+     },
+     {
+      "begin": 154.636,
+      "end": 154.717,
+      "content": "up"
+     },
+     {
+      "begin": 154.797,
+      "end": 154.837,
+      "content": "in"
+     }
+    ],
+    "align_score": 0.619
+   },
+   {
+    "begin": 154.984,
+    "end": 157.04,
+    "content": "fads See us spray ops But still want me",
+    "confidence": 0.992,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 154.984,
+      "end": 155.325,
+      "content": "fads"
+     },
+     {
+      "begin": 155.386,
+      "end": 155.506,
+      "content": "See"
+     },
+     {
+      "begin": 155.587,
+      "end": 155.647,
+      "content": "us"
+     },
+     {
+      "begin": 155.747,
+      "end": 156.009,
+      "content": "spray"
+     },
+     {
+      "begin": 156.21,
+      "end": 156.33,
+      "content": "ops"
+     },
+     {
+      "begin": 156.672,
+      "end": 156.753,
+      "content": "But"
+     },
+     {
+      "begin": 156.813,
+      "end": 157.04,
+      "content": "still"
+     },
+     {
+      "begin": 157.04,
+      "end": 157.04,
+      "content": "want"
+     },
+     {
+      "begin": 157.04,
+      "end": 157.04,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.459
+   },
+   {
+    "begin": 157.04,
+    "end": 160.217,
+    "content": "to believe they ain't cops And we are just",
+    "confidence": 0.943,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 157.04,
+      "end": 157.241,
+      "content": "to"
+     },
+     {
+      "begin": 157.402,
+      "end": 158.166,
+      "content": "believe"
+     },
+     {
+      "begin": 158.367,
+      "end": 158.488,
+      "content": "they"
+     },
+     {
+      "begin": 158.588,
+      "end": 158.749,
+      "content": "ain't"
+     },
+     {
+      "begin": 158.85,
+      "end": 159.192,
+      "content": "cops"
+     },
+     {
+      "begin": 159.654,
+      "end": 159.714,
+      "content": "And"
+     },
+     {
+      "begin": 159.754,
+      "end": 159.835,
+      "content": "we"
+     },
+     {
+      "begin": 159.915,
+      "end": 160.016,
+      "content": "are"
+     },
+     {
+      "begin": 160.056,
+      "end": 160.217,
+      "content": "just"
+     }
+    ],
+    "align_score": 0.553
+   },
+   {
+    "begin": 160.287,
+    "end": 161.074,
+    "content": "fucking fads",
+    "confidence": 0.953,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 160.287,
+      "end": 160.63,
+      "content": "fucking"
+     },
+     {
+      "begin": 160.691,
+      "end": 161.074,
+      "content": "fads"
+     }
+    ],
+    "align_score": 0.465
+   },
+   {
+    "begin": 165.428,
+    "end": 166.477,
+    "content": "United we stand",
+    "confidence": 0.91,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 165.428,
+      "end": 165.751,
+      "content": "United"
+     },
+     {
+      "begin": 165.811,
+      "end": 165.872,
+      "content": "we"
+     },
+     {
+      "begin": 165.973,
+      "end": 166.477,
+      "content": "stand"
+     }
+    ],
+    "align_score": 0.204
+   },
+   {
+    "begin": 168.988,
+    "end": 170.177,
+    "content": "divided we fall",
+    "confidence": 0.69,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 168.988,
+      "end": 169.411,
+      "content": "divided"
+     },
+     {
+      "begin": 169.471,
+      "end": 169.552,
+      "content": "we"
+     },
+     {
+      "begin": 169.673,
+      "end": 170.177,
+      "content": "fall"
+     }
+    ],
+    "align_score": 0.427
+   },
+   {
+    "begin": 177.026,
+    "end": 180.521,
+    "content": "I'd rather fall trying to fly than die on",
+    "confidence": 0.911,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 177.026,
+      "end": 177.106,
+      "content": "I'd"
+     },
+     {
+      "begin": 177.146,
+      "end": 177.387,
+      "content": "rather"
+     },
+     {
+      "begin": 177.427,
+      "end": 177.768,
+      "content": "fall"
+     },
+     {
+      "begin": 178.771,
+      "end": 178.972,
+      "content": "trying"
+     },
+     {
+      "begin": 179.012,
+      "end": 179.052,
+      "content": "to"
+     },
+     {
+      "begin": 179.132,
+      "end": 179.533,
+      "content": "fly"
+     },
+     {
+      "begin": 180.516,
+      "end": 180.521,
+      "content": "than"
+     },
+     {
+      "begin": 180.521,
+      "end": 180.521,
+      "content": "die"
+     },
+     {
+      "begin": 180.521,
+      "end": 180.521,
+      "content": "on"
+     }
+    ],
+    "align_score": 0.532
+   },
+   {
+    "begin": 180.521,
+    "end": 181.695,
+    "content": "the ground",
+    "confidence": 1,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 180.521,
+      "end": 180.602,
+      "content": "the"
+     },
+     {
+      "begin": 181.209,
+      "end": 181.695,
+      "content": "ground"
+     }
+    ],
+    "align_score": 0.411
+   },
+   {
+    "begin": 185.226,
+    "end": 187.859,
+    "content": "call your brothers make sure they alright",
+    "confidence": 0.923,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 185.226,
+      "end": 185.387,
+      "content": "call"
+     },
+     {
+      "begin": 185.467,
+      "end": 185.547,
+      "content": "your"
+     },
+     {
+      "begin": 185.608,
+      "end": 185.949,
+      "content": "brothers"
+     },
+     {
+      "begin": 186.874,
+      "end": 186.994,
+      "content": "make"
+     },
+     {
+      "begin": 187.015,
+      "end": 187.175,
+      "content": "sure"
+     },
+     {
+      "begin": 187.216,
+      "end": 187.316,
+      "content": "they"
+     },
+     {
+      "begin": 187.517,
+      "end": 187.859,
+      "content": "alright"
+     }
+    ],
+    "align_score": 0.329
+   },
+   {
+    "begin": 190.149,
+    "end": 191.097,
+    "content": "check on your people",
+    "confidence": 0.994,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 190.149,
+      "end": 190.27,
+      "content": "check"
+     },
+     {
+      "begin": 190.371,
+      "end": 190.492,
+      "content": "on"
+     },
+     {
+      "begin": 190.552,
+      "end": 190.633,
+      "content": "your"
+     },
+     {
+      "begin": 190.673,
+      "end": 191.097,
+      "content": "people"
+     }
+    ],
+    "align_score": 0.538
+   },
+   {
+    "begin": 193.167,
+    "end": 194.978,
+    "content": "stop following these fucking trends",
+    "confidence": 0.89,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 193.167,
+      "end": 193.368,
+      "content": "stop"
+     },
+     {
+      "begin": 193.449,
+      "end": 193.771,
+      "content": "following"
+     },
+     {
+      "begin": 193.791,
+      "end": 193.952,
+      "content": "these"
+     },
+     {
+      "begin": 194.072,
+      "end": 194.434,
+      "content": "fucking"
+     },
+     {
+      "begin": 194.515,
+      "end": 194.978,
+      "content": "trends"
+     }
+    ],
+    "align_score": 0.37
+   },
+   {
+    "begin": 196.868,
+    "end": 197.615,
+    "content": "Follow the money",
+    "confidence": 0.968,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 196.868,
+      "end": 197.111,
+      "content": "Follow"
+     },
+     {
+      "begin": 197.171,
+      "end": 197.232,
+      "content": "the"
+     },
+     {
+      "begin": 197.333,
+      "end": 197.615,
+      "content": "money"
+     }
+    ],
+    "align_score": 0.747
+   },
+   {
+    "begin": 199.486,
+    "end": 200.7,
+    "content": "And I don't mean chase it I'm saying follow",
+    "confidence": 0.79,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 199.486,
+      "end": 199.547,
+      "content": "And"
+     },
+     {
+      "begin": 199.607,
+      "end": 199.627,
+      "content": "I"
+     },
+     {
+      "begin": 199.687,
+      "end": 199.808,
+      "content": "don't"
+     },
+     {
+      "begin": 199.848,
+      "end": 199.989,
+      "content": "mean"
+     },
+     {
+      "begin": 200.09,
+      "end": 200.351,
+      "content": "chase"
+     },
+     {
+      "begin": 200.432,
+      "end": 200.472,
+      "content": "it"
+     },
+     {
+      "begin": 200.532,
+      "end": 200.613,
+      "content": "I'm"
+     },
+     {
+      "begin": 200.673,
+      "end": 200.7,
+      "content": "saying"
+     },
+     {
+      "begin": 200.7,
+      "end": 200.7,
+      "content": "follow"
+     }
+    ],
+    "align_score": 0.768
+   },
+   {
+    "begin": 200.7,
+    "end": 201.853,
+    "content": "the money",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 200.7,
+      "end": 201.388,
+      "content": "the"
+     },
+     {
+      "begin": 201.59,
+      "end": 201.853,
+      "content": "money"
+     }
+    ],
+    "align_score": 0.733
+   },
+   {
+    "begin": 203.044,
+    "end": 205.837,
+    "content": "Who's paying for this shit It ain't us",
+    "confidence": 0.916,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 203.044,
+      "end": 203.265,
+      "content": "Who's"
+     },
+     {
+      "begin": 203.345,
+      "end": 203.607,
+      "content": "paying"
+     },
+     {
+      "begin": 203.627,
+      "end": 203.747,
+      "content": "for"
+     },
+     {
+      "begin": 203.787,
+      "end": 203.928,
+      "content": "this"
+     },
+     {
+      "begin": 203.968,
+      "end": 204.189,
+      "content": "shit"
+     },
+     {
+      "begin": 205.254,
+      "end": 205.294,
+      "content": "It"
+     },
+     {
+      "begin": 205.395,
+      "end": 205.556,
+      "content": "ain't"
+     },
+     {
+      "begin": 205.716,
+      "end": 205.837,
+      "content": "us"
+     }
+    ],
+    "align_score": 0.547
+   },
+   {
+    "begin": 207.367,
+    "end": 209.066,
+    "content": "But at the same time We're the only ones",
+    "confidence": 0.98,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 207.367,
+      "end": 207.447,
+      "content": "But"
+     },
+     {
+      "begin": 207.487,
+      "end": 207.528,
+      "content": "at"
+     },
+     {
+      "begin": 207.568,
+      "end": 207.628,
+      "content": "the"
+     },
+     {
+      "begin": 207.709,
+      "end": 207.91,
+      "content": "same"
+     },
+     {
+      "begin": 208.011,
+      "end": 208.232,
+      "content": "time"
+     },
+     {
+      "begin": 208.272,
+      "end": 208.393,
+      "content": "We're"
+     },
+     {
+      "begin": 208.413,
+      "end": 208.473,
+      "content": "the"
+     },
+     {
+      "begin": 208.514,
+      "end": 208.695,
+      "content": "only"
+     },
+     {
+      "begin": 209.066,
+      "end": 209.066,
+      "content": "ones"
+     }
+    ],
+    "align_score": 0.706
+   },
+   {
+    "begin": 209.066,
+    "end": 210.055,
+    "content": "paying for this shit",
+    "confidence": 0.978,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 209.066,
+      "end": 209.349,
+      "content": "paying"
+     },
+     {
+      "begin": 209.429,
+      "end": 209.55,
+      "content": "for"
+     },
+     {
+      "begin": 209.591,
+      "end": 209.692,
+      "content": "this"
+     },
+     {
+      "begin": 209.813,
+      "end": 210.055,
+      "content": "shit"
+     }
+    ],
+    "align_score": 0.462
+   },
+   {
+    "begin": 211.389,
+    "end": 212.5,
+    "content": "Straight up Straight up.",
+    "confidence": 0.887,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 211.389,
+      "end": 211.712,
+      "content": "Straight"
+     },
+     {
+      "begin": 211.833,
+      "end": 211.874,
+      "content": "up"
+     },
+     {
+      "begin": 211.894,
+      "end": 212.055,
+      "content": "Straight"
+     },
+     {
+      "begin": 212.076,
+      "end": 212.5,
+      "content": "up."
+     }
+    ],
+    "align_score": 0.334
+   },
+   {
+    "begin": 229.28,
+    "end": 232.08,
+    "content": "Thank you.",
+    "confidence": 0.563,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 229.28,
+      "end": 230.68,
+      "content": "Thank"
+     },
+     {
+      "begin": 230.68,
+      "end": 232.08,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.017
+   }
+  ]
+ }
+}

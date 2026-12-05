@@ -1,0 +1,1057 @@
+{
+ "duration_seconds": 96,
+ "language": "en",
+ "songTitle": "Spell",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:04:16.625Z",
+  "confidence": 0.845,
+  "mismatched_lines": 1,
+  "sheet_lines": 0,
+  "heard_words": 161,
+  "ctc_aligned_lines": 22,
+  "timing": {
+   "align_seconds": 10.1,
+   "separate_seconds": 53.7,
+   "asr_seconds": 47.8,
+   "map_seconds": 0
+  }
+ },
+ "plain": "Feel me creeping in the dark\nFeel me deep inside your heart I put a\nspell on you A spell that lasts forever in\nyour mind Yeah, I put a spell on you,\na spell cast forever entwined\nI just love your pheromones when I hear you\nmoan I don't love when you're gonna hear the\nphone I make your heart rush when you hear\nthe phone You see it's me and my tone,\ncause\nYou may be in the dark\nYou don't listen to your heart\nI put a spell on you, put a spell\non you Forever, mine's forever I put a spell\non you, yeah I ain't get your day, oh\nbaby Show me them titties Smack that ass, ooh,\nsmack that ass Drop it low, smack that ass,\nooh, smack that ass Drop it low, baby girl,\nbaby girl, you got that water loop on the\nstove,\non the stove, yeah, on the boat, on the\nblock.",
+ "timed": {
+  "line": [
+   {
+    "begin": 7.425,
+    "end": 11.958,
+    "content": "Feel me creeping in the dark",
+    "confidence": 0.703,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 7.425,
+      "end": 7.946,
+      "content": "Feel"
+     },
+     {
+      "begin": 8.167,
+      "end": 8.247,
+      "content": "me"
+     },
+     {
+      "begin": 8.789,
+      "end": 10.213,
+      "content": "creeping"
+     },
+     {
+      "begin": 10.695,
+      "end": 10.795,
+      "content": "in"
+     },
+     {
+      "begin": 10.975,
+      "end": 11.337,
+      "content": "the"
+     },
+     {
+      "begin": 11.557,
+      "end": 11.958,
+      "content": "dark"
+     }
+    ],
+    "align_score": 0.303
+   },
+   {
+    "begin": 14.844,
+    "end": 21.881,
+    "content": "Feel me deep inside your heart I put a",
+    "confidence": 0.961,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 14.844,
+      "end": 15.144,
+      "content": "Feel"
+     },
+     {
+      "begin": 15.565,
+      "end": 15.705,
+      "content": "me"
+     },
+     {
+      "begin": 16.207,
+      "end": 16.948,
+      "content": "deep"
+     },
+     {
+      "begin": 17.209,
+      "end": 18.131,
+      "content": "inside"
+     },
+     {
+      "begin": 18.251,
+      "end": 18.592,
+      "content": "your"
+     },
+     {
+      "begin": 18.872,
+      "end": 19.173,
+      "content": "heart"
+     },
+     {
+      "begin": 21.357,
+      "end": 21.377,
+      "content": "I"
+     },
+     {
+      "begin": 21.538,
+      "end": 21.758,
+      "content": "put"
+     },
+     {
+      "begin": 21.881,
+      "end": 21.881,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.326
+   },
+   {
+    "begin": 21.881,
+    "end": 26.68,
+    "content": "spell on you A spell that lasts forever in",
+    "confidence": 0.925,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 21.881,
+      "end": 22.564,
+      "content": "spell"
+     },
+     {
+      "begin": 22.784,
+      "end": 22.844,
+      "content": "on"
+     },
+     {
+      "begin": 22.945,
+      "end": 23.045,
+      "content": "you"
+     },
+     {
+      "begin": 23.085,
+      "end": 23.105,
+      "content": "A"
+     },
+     {
+      "begin": 23.727,
+      "end": 24.128,
+      "content": "spell"
+     },
+     {
+      "begin": 24.55,
+      "end": 24.75,
+      "content": "that"
+     },
+     {
+      "begin": 24.971,
+      "end": 25.332,
+      "content": "lasts"
+     },
+     {
+      "begin": 25.413,
+      "end": 26.68,
+      "content": "forever"
+     },
+     {
+      "begin": 26.68,
+      "end": 26.68,
+      "content": "in"
+     }
+    ],
+    "align_score": 0.491
+   },
+   {
+    "begin": 26.68,
+    "end": 30.964,
+    "content": "your mind Yeah, I put a spell on you,",
+    "confidence": 0.956,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 26.68,
+      "end": 27.283,
+      "content": "your"
+     },
+     {
+      "begin": 27.584,
+      "end": 28.127,
+      "content": "mind"
+     },
+     {
+      "begin": 28.428,
+      "end": 28.589,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 28.79,
+      "end": 28.81,
+      "content": "I"
+     },
+     {
+      "begin": 28.89,
+      "end": 29.151,
+      "content": "put"
+     },
+     {
+      "begin": 29.212,
+      "end": 29.232,
+      "content": "a"
+     },
+     {
+      "begin": 29.292,
+      "end": 30.196,
+      "content": "spell"
+     },
+     {
+      "begin": 30.377,
+      "end": 30.417,
+      "content": "on"
+     },
+     {
+      "begin": 30.919,
+      "end": 30.964,
+      "content": "you,"
+     }
+    ],
+    "align_score": 0.358
+   },
+   {
+    "begin": 30.964,
+    "end": 35.638,
+    "content": "a spell cast forever entwined",
+    "confidence": 0.893,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 30.964,
+      "end": 30.984,
+      "content": "a"
+     },
+     {
+      "begin": 31.084,
+      "end": 31.545,
+      "content": "spell"
+     },
+     {
+      "begin": 32.107,
+      "end": 32.709,
+      "content": "cast"
+     },
+     {
+      "begin": 32.829,
+      "end": 34.053,
+      "content": "forever"
+     },
+     {
+      "begin": 34.595,
+      "end": 35.638,
+      "content": "entwined"
+     }
+    ],
+    "align_score": 0.716
+   },
+   {
+    "begin": 37.726,
+    "end": 40.163,
+    "content": "I just love your pheromones when I hear you",
+    "confidence": 0.967,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 37.726,
+      "end": 37.746,
+      "content": "I"
+     },
+     {
+      "begin": 37.867,
+      "end": 38.068,
+      "content": "just"
+     },
+     {
+      "begin": 38.148,
+      "end": 38.329,
+      "content": "love"
+     },
+     {
+      "begin": 38.369,
+      "end": 38.469,
+      "content": "your"
+     },
+     {
+      "begin": 38.53,
+      "end": 39.334,
+      "content": "pheromones"
+     },
+     {
+      "begin": 39.374,
+      "end": 39.494,
+      "content": "when"
+     },
+     {
+      "begin": 39.595,
+      "end": 39.615,
+      "content": "I"
+     },
+     {
+      "begin": 39.695,
+      "end": 39.856,
+      "content": "hear"
+     },
+     {
+      "begin": 39.977,
+      "end": 40.163,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.615
+   },
+   {
+    "begin": 40.163,
+    "end": 43.863,
+    "content": "moan I don't love when you're gonna hear the",
+    "confidence": 0.943,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 40.163,
+      "end": 40.464,
+      "content": "moan"
+     },
+     {
+      "begin": 41.629,
+      "end": 41.649,
+      "content": "I"
+     },
+     {
+      "begin": 41.709,
+      "end": 41.87,
+      "content": "don't"
+     },
+     {
+      "begin": 41.91,
+      "end": 42.091,
+      "content": "love"
+     },
+     {
+      "begin": 42.211,
+      "end": 42.352,
+      "content": "when"
+     },
+     {
+      "begin": 42.412,
+      "end": 42.733,
+      "content": "you're"
+     },
+     {
+      "begin": 43.095,
+      "end": 43.396,
+      "content": "gonna"
+     },
+     {
+      "begin": 43.536,
+      "end": 43.777,
+      "content": "hear"
+     },
+     {
+      "begin": 43.863,
+      "end": 43.863,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.351
+   },
+   {
+    "begin": 43.863,
+    "end": 46.74,
+    "content": "phone I make your heart rush when you hear",
+    "confidence": 0.961,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 43.863,
+      "end": 44.244,
+      "content": "phone"
+     },
+     {
+      "begin": 45.329,
+      "end": 45.349,
+      "content": "I"
+     },
+     {
+      "begin": 45.45,
+      "end": 45.63,
+      "content": "make"
+     },
+     {
+      "begin": 45.671,
+      "end": 45.871,
+      "content": "your"
+     },
+     {
+      "begin": 45.952,
+      "end": 46.153,
+      "content": "heart"
+     },
+     {
+      "begin": 46.273,
+      "end": 46.655,
+      "content": "rush"
+     },
+     {
+      "begin": 46.74,
+      "end": 46.74,
+      "content": "when"
+     },
+     {
+      "begin": 46.74,
+      "end": 46.74,
+      "content": "you"
+     },
+     {
+      "begin": 46.74,
+      "end": 46.74,
+      "content": "hear"
+     }
+    ],
+    "align_score": 0.348
+   },
+   {
+    "begin": 46.74,
+    "end": 50.198,
+    "content": "the phone You see it's me and my tone,",
+    "confidence": 0.832,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 46.74,
+      "end": 46.841,
+      "content": "the"
+     },
+     {
+      "begin": 46.901,
+      "end": 47.243,
+      "content": "phone"
+     },
+     {
+      "begin": 47.565,
+      "end": 47.745,
+      "content": "You"
+     },
+     {
+      "begin": 48.168,
+      "end": 48.349,
+      "content": "see"
+     },
+     {
+      "begin": 48.369,
+      "end": 48.509,
+      "content": "it's"
+     },
+     {
+      "begin": 48.61,
+      "end": 48.731,
+      "content": "me"
+     },
+     {
+      "begin": 49.173,
+      "end": 49.253,
+      "content": "and"
+     },
+     {
+      "begin": 49.293,
+      "end": 49.595,
+      "content": "my"
+     },
+     {
+      "begin": 49.756,
+      "end": 50.198,
+      "content": "tone,"
+     }
+    ],
+    "align_score": 0.477
+   },
+   {
+    "begin": 50.39,
+    "end": 50.713,
+    "content": "cause",
+    "confidence": 0.93,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 50.39,
+      "end": 50.713,
+      "content": "cause"
+     }
+    ],
+    "align_score": 0.718
+   },
+   {
+    "begin": 52.263,
+    "end": 56.218,
+    "content": "You may be in the dark",
+    "confidence": 0.848,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 52.263,
+      "end": 52.484,
+      "content": "You"
+     },
+     {
+      "begin": 52.946,
+      "end": 53.247,
+      "content": "may"
+     },
+     {
+      "begin": 53.849,
+      "end": 54.01,
+      "content": "be"
+     },
+     {
+      "begin": 54.732,
+      "end": 54.813,
+      "content": "in"
+     },
+     {
+      "begin": 55.335,
+      "end": 55.515,
+      "content": "the"
+     },
+     {
+      "begin": 55.877,
+      "end": 56.218,
+      "content": "dark"
+     }
+    ],
+    "align_score": 0.417
+   },
+   {
+    "begin": 59.202,
+    "end": 63.778,
+    "content": "You don't listen to your heart",
+    "confidence": 0.803,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 59.202,
+      "end": 59.303,
+      "content": "You"
+     },
+     {
+      "begin": 59.925,
+      "end": 60.206,
+      "content": "don't"
+     },
+     {
+      "begin": 60.607,
+      "end": 61.57,
+      "content": "listen"
+     },
+     {
+      "begin": 61.912,
+      "end": 62.172,
+      "content": "to"
+     },
+     {
+      "begin": 62.494,
+      "end": 63.035,
+      "content": "your"
+     },
+     {
+      "begin": 63.336,
+      "end": 63.778,
+      "content": "heart"
+     }
+    ],
+    "align_score": 0.256
+   },
+   {
+    "begin": 65.765,
+    "end": 68.441,
+    "content": "I put a spell on you, put a spell",
+    "confidence": 0.864,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 65.765,
+      "end": 65.786,
+      "content": "I"
+     },
+     {
+      "begin": 65.886,
+      "end": 66.087,
+      "content": "put"
+     },
+     {
+      "begin": 66.167,
+      "end": 66.187,
+      "content": "a"
+     },
+     {
+      "begin": 66.268,
+      "end": 66.93,
+      "content": "spell"
+     },
+     {
+      "begin": 67.171,
+      "end": 67.232,
+      "content": "on"
+     },
+     {
+      "begin": 67.674,
+      "end": 67.754,
+      "content": "you,"
+     },
+     {
+      "begin": 67.854,
+      "end": 67.955,
+      "content": "put"
+     },
+     {
+      "begin": 68.015,
+      "end": 68.035,
+      "content": "a"
+     },
+     {
+      "begin": 68.115,
+      "end": 68.441,
+      "content": "spell"
+     }
+    ],
+    "align_score": 0.34
+   },
+   {
+    "begin": 68.441,
+    "end": 73.48,
+    "content": "on you Forever, mine's forever I put a spell",
+    "confidence": 0.845,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 68.441,
+      "end": 68.481,
+      "content": "on"
+     },
+     {
+      "begin": 68.622,
+      "end": 68.682,
+      "content": "you"
+     },
+     {
+      "begin": 69.785,
+      "end": 70.768,
+      "content": "Forever,"
+     },
+     {
+      "begin": 70.969,
+      "end": 71.571,
+      "content": "mine's"
+     },
+     {
+      "begin": 71.671,
+      "end": 72.634,
+      "content": "forever"
+     },
+     {
+      "begin": 73.135,
+      "end": 73.155,
+      "content": "I"
+     },
+     {
+      "begin": 73.336,
+      "end": 73.48,
+      "content": "put"
+     },
+     {
+      "begin": 73.48,
+      "end": 73.48,
+      "content": "a"
+     },
+     {
+      "begin": 73.48,
+      "end": 73.48,
+      "content": "spell"
+     }
+    ],
+    "align_score": 0.361
+   },
+   {
+    "begin": 73.48,
+    "end": 76.86,
+    "content": "on you, yeah I ain't get your day, oh",
+    "confidence": 0.775,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 73.48,
+      "end": 73.52,
+      "content": "on"
+     },
+     {
+      "begin": 74.163,
+      "end": 74.585,
+      "content": "you,"
+     },
+     {
+      "begin": 74.826,
+      "end": 75.087,
+      "content": "yeah"
+     },
+     {
+      "begin": 75.127,
+      "end": 75.147,
+      "content": "I"
+     },
+     {
+      "begin": 75.429,
+      "end": 75.569,
+      "content": "ain't"
+     },
+     {
+      "begin": 75.73,
+      "end": 75.911,
+      "content": "get"
+     },
+     {
+      "begin": 76.192,
+      "end": 76.393,
+      "content": "your"
+     },
+     {
+      "begin": 76.634,
+      "end": 76.86,
+      "content": "day,"
+     },
+     {
+      "begin": 76.86,
+      "end": 76.86,
+      "content": "oh"
+     }
+    ],
+    "align_score": 0.325
+   },
+   {
+    "begin": 76.86,
+    "end": 81.542,
+    "content": "baby Show me them titties Smack that ass, ooh,",
+    "confidence": 0.899,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 76.86,
+      "end": 77.724,
+      "content": "baby"
+     },
+     {
+      "begin": 78.487,
+      "end": 78.627,
+      "content": "Show"
+     },
+     {
+      "begin": 78.748,
+      "end": 78.828,
+      "content": "me"
+     },
+     {
+      "begin": 78.928,
+      "end": 79.069,
+      "content": "them"
+     },
+     {
+      "begin": 79.109,
+      "end": 79.772,
+      "content": "titties"
+     },
+     {
+      "begin": 80.294,
+      "end": 80.534,
+      "content": "Smack"
+     },
+     {
+      "begin": 80.635,
+      "end": 80.795,
+      "content": "that"
+     },
+     {
+      "begin": 80.956,
+      "end": 81.157,
+      "content": "ass,"
+     },
+     {
+      "begin": 81.297,
+      "end": 81.542,
+      "content": "ooh,"
+     }
+    ],
+    "align_score": 0.442
+   },
+   {
+    "begin": 81.542,
+    "end": 84.36,
+    "content": "smack that ass Drop it low, smack that ass,",
+    "confidence": 0.953,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 81.542,
+      "end": 81.884,
+      "content": "smack"
+     },
+     {
+      "begin": 81.985,
+      "end": 82.125,
+      "content": "that"
+     },
+     {
+      "begin": 82.326,
+      "end": 82.487,
+      "content": "ass"
+     },
+     {
+      "begin": 83.029,
+      "end": 83.331,
+      "content": "Drop"
+     },
+     {
+      "begin": 83.451,
+      "end": 83.491,
+      "content": "it"
+     },
+     {
+      "begin": 83.532,
+      "end": 83.733,
+      "content": "low,"
+     },
+     {
+      "begin": 83.873,
+      "end": 84.175,
+      "content": "smack"
+     },
+     {
+      "begin": 84.275,
+      "end": 84.36,
+      "content": "that"
+     },
+     {
+      "begin": 84.36,
+      "end": 84.36,
+      "content": "ass,"
+     }
+    ],
+    "align_score": 0.369
+   },
+   {
+    "begin": 84.36,
+    "end": 88.121,
+    "content": "ooh, smack that ass Drop it low, baby girl,",
+    "confidence": 0.809,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 84.36,
+      "end": 84.742,
+      "content": "ooh,"
+     },
+     {
+      "begin": 85.324,
+      "end": 85.565,
+      "content": "smack"
+     },
+     {
+      "begin": 85.666,
+      "end": 85.867,
+      "content": "that"
+     },
+     {
+      "begin": 85.967,
+      "end": 86.068,
+      "content": "ass"
+     },
+     {
+      "begin": 86.771,
+      "end": 86.991,
+      "content": "Drop"
+     },
+     {
+      "begin": 87.132,
+      "end": 87.172,
+      "content": "it"
+     },
+     {
+      "begin": 87.233,
+      "end": 87.353,
+      "content": "low,"
+     },
+     {
+      "begin": 87.735,
+      "end": 87.915,
+      "content": "baby"
+     },
+     {
+      "begin": 88.121,
+      "end": 88.121,
+      "content": "girl,"
+     }
+    ],
+    "align_score": 0.339
+   },
+   {
+    "begin": 88.121,
+    "end": 91.748,
+    "content": "baby girl, you got that water loop on the",
+    "confidence": 0.873,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 88.121,
+      "end": 89.226,
+      "content": "baby"
+     },
+     {
+      "begin": 89.527,
+      "end": 89.848,
+      "content": "girl,"
+     },
+     {
+      "begin": 89.929,
+      "end": 90.009,
+      "content": "you"
+     },
+     {
+      "begin": 90.069,
+      "end": 90.15,
+      "content": "got"
+     },
+     {
+      "begin": 90.21,
+      "end": 90.331,
+      "content": "that"
+     },
+     {
+      "begin": 90.471,
+      "end": 90.833,
+      "content": "water"
+     },
+     {
+      "begin": 90.893,
+      "end": 91.094,
+      "content": "loop"
+     },
+     {
+      "begin": 91.496,
+      "end": 91.596,
+      "content": "on"
+     },
+     {
+      "begin": 91.737,
+      "end": 91.748,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.314
+   },
+   {
+    "begin": 91.748,
+    "end": 92.012,
+    "content": "stove,",
+    "confidence": 0.404,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 91.748,
+      "end": 92.012,
+      "content": "stove,"
+     }
+    ],
+    "align_score": 0.531
+   },
+   {
+    "begin": 92.861,
+    "end": 95.483,
+    "content": "on the stove, yeah, on the boat, on the",
+    "confidence": 0.73,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 92.861,
+      "end": 92.941,
+      "content": "on"
+     },
+     {
+      "begin": 93.001,
+      "end": 93.061,
+      "content": "the"
+     },
+     {
+      "begin": 93.162,
+      "end": 93.402,
+      "content": "stove,"
+     },
+     {
+      "begin": 93.462,
+      "end": 93.883,
+      "content": "yeah,"
+     },
+     {
+      "begin": 94.263,
+      "end": 94.363,
+      "content": "on"
+     },
+     {
+      "begin": 94.403,
+      "end": 94.464,
+      "content": "the"
+     },
+     {
+      "begin": 94.584,
+      "end": 94.744,
+      "content": "boat,"
+     },
+     {
+      "begin": 95.185,
+      "end": 95.265,
+      "content": "on"
+     },
+     {
+      "begin": 95.483,
+      "end": 95.483,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.344
+   },
+   {
+    "begin": 95.483,
+    "end": 95.664,
+    "content": "block.",
+    "confidence": 0.722,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 95.483,
+      "end": 95.664,
+      "content": "block."
+     }
+    ],
+    "align_score": 0.211
+   }
+  ]
+ }
+}

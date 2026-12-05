@@ -1,0 +1,1457 @@
+{
+ "duration_seconds": 217,
+ "language": "en",
+ "songTitle": "Up For Days",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:39:42.742Z",
+  "confidence": 0.786,
+  "mismatched_lines": 2,
+  "sheet_lines": 0,
+  "heard_words": 219,
+  "ctc_aligned_lines": 25,
+  "timing": {
+   "align_seconds": 12.3,
+   "separate_seconds": 117.6,
+   "asr_seconds": 158,
+   "map_seconds": 0
+  }
+ },
+ "plain": "Give them the facts, give them the facts, give\nthem the facts.\nthe\nGet the dice roll, in the fast lane, on\nthe cash chase, gotta get on, I'm just trying\nto be the hero from a zero, I just\ngotta get a bank, it's full of zeros, Benjamin\nChase, I've been in the bank, and I'm living\nthat shit like it's in this state, I want\na trick and I get an estate, I'm the\nillest up in this fucking state, I'm peppermint hot,\nwatch me invest in the stock, clippin' the leverage\nof black, I've been up for days, runnin' on\nthe play, suckers wanna hay, someone home a blade,\nwe could run a fade, but it ain't free,\njack you for your jays while you lay asleep,\nnow I'm up and sprintin', runnin' up a digit,\nkill the competition, dancin' on the finish, came from\nnothin', I was washin' dirty dishes, ask me how\nI did it, mind your fucking business.\nI've been up for days, I've been runnin' plays,\ngotta get it, in the fast lane, on the\ncash chase, let the dice roll, in the fast\nlane, on the cash chase, gotta get it.\nBoop -boop!\nOh yeah Thank\nThank you.\nThank you.\nThank you.\nThank you.\nThank Thank you.\nThank you.\nThank you.",
+ "timed": {
+  "line": [
+   {
+    "begin": 4.685,
+    "end": 7.24,
+    "content": "Give them the facts, give them the facts, give",
+    "confidence": 0.793,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 4.685,
+      "end": 4.906,
+      "content": "Give"
+     },
+     {
+      "begin": 5.188,
+      "end": 5.872,
+      "content": "them"
+     },
+     {
+      "begin": 5.932,
+      "end": 5.993,
+      "content": "the"
+     },
+     {
+      "begin": 6.113,
+      "end": 6.476,
+      "content": "facts,"
+     },
+     {
+      "begin": 6.536,
+      "end": 6.657,
+      "content": "give"
+     },
+     {
+      "begin": 6.677,
+      "end": 6.757,
+      "content": "them"
+     },
+     {
+      "begin": 6.797,
+      "end": 6.858,
+      "content": "the"
+     },
+     {
+      "begin": 6.938,
+      "end": 7.099,
+      "content": "facts,"
+     },
+     {
+      "begin": 7.139,
+      "end": 7.24,
+      "content": "give"
+     }
+    ],
+    "align_score": 0.227
+   },
+   {
+    "begin": 8.804,
+    "end": 20.259,
+    "content": "them the facts.",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 8.804,
+      "end": 12.489,
+      "content": "them"
+     },
+     {
+      "begin": 16.454,
+      "end": 16.534,
+      "content": "the"
+     },
+     {
+      "begin": 18.296,
+      "end": 20.259,
+      "content": "facts."
+     }
+    ],
+    "align_score": 0.539
+   },
+   {
+    "begin": 27.301,
+    "end": 29.417,
+    "content": "the",
+    "confidence": 0.137,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 27.301,
+      "end": 29.417,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.772
+   },
+   {
+    "begin": 29.46,
+    "end": 32.201,
+    "content": "Get the dice roll, in the fast lane, on",
+    "confidence": 0.832,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 29.46,
+      "end": 29.742,
+      "content": "Get"
+     },
+     {
+      "begin": 30.164,
+      "end": 30.224,
+      "content": "the"
+     },
+     {
+      "begin": 30.305,
+      "end": 30.646,
+      "content": "dice"
+     },
+     {
+      "begin": 30.667,
+      "end": 31.27,
+      "content": "roll,"
+     },
+     {
+      "begin": 31.752,
+      "end": 31.792,
+      "content": "in"
+     },
+     {
+      "begin": 31.853,
+      "end": 31.913,
+      "content": "the"
+     },
+     {
+      "begin": 31.993,
+      "end": 32.201,
+      "content": "fast"
+     },
+     {
+      "begin": 32.201,
+      "end": 32.201,
+      "content": "lane,"
+     },
+     {
+      "begin": 32.201,
+      "end": 32.201,
+      "content": "on"
+     }
+    ],
+    "align_score": 0.534
+   },
+   {
+    "begin": 32.201,
+    "end": 34.12,
+    "content": "the cash chase, gotta get on, I'm just trying",
+    "confidence": 0.712,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 32.201,
+      "end": 32.643,
+      "content": "the"
+     },
+     {
+      "begin": 32.845,
+      "end": 33.126,
+      "content": "cash"
+     },
+     {
+      "begin": 33.167,
+      "end": 33.408,
+      "content": "chase,"
+     },
+     {
+      "begin": 33.489,
+      "end": 33.891,
+      "content": "gotta"
+     },
+     {
+      "begin": 33.992,
+      "end": 34.12,
+      "content": "get"
+     },
+     {
+      "begin": 34.12,
+      "end": 34.12,
+      "content": "on,"
+     },
+     {
+      "begin": 34.12,
+      "end": 34.12,
+      "content": "I'm"
+     },
+     {
+      "begin": 34.12,
+      "end": 34.12,
+      "content": "just"
+     },
+     {
+      "begin": 34.12,
+      "end": 34.12,
+      "content": "trying"
+     }
+    ],
+    "align_score": 0.148
+   },
+   {
+    "begin": 34.12,
+    "end": 36.336,
+    "content": "to be the hero from a zero, I just",
+    "confidence": 0.989,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 34.12,
+      "end": 34.583,
+      "content": "to"
+     },
+     {
+      "begin": 34.926,
+      "end": 34.966,
+      "content": "be"
+     },
+     {
+      "begin": 35.067,
+      "end": 35.147,
+      "content": "the"
+     },
+     {
+      "begin": 35.208,
+      "end": 35.409,
+      "content": "hero"
+     },
+     {
+      "begin": 35.49,
+      "end": 35.611,
+      "content": "from"
+     },
+     {
+      "begin": 35.691,
+      "end": 35.712,
+      "content": "a"
+     },
+     {
+      "begin": 35.772,
+      "end": 35.994,
+      "content": "zero,"
+     },
+     {
+      "begin": 36.114,
+      "end": 36.135,
+      "content": "I"
+     },
+     {
+      "begin": 36.215,
+      "end": 36.336,
+      "content": "just"
+     }
+    ],
+    "align_score": 0.709
+   },
+   {
+    "begin": 36.345,
+    "end": 38.165,
+    "content": "gotta get a bank, it's full of zeros, Benjamin",
+    "confidence": 0.963,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.345,
+      "end": 36.566,
+      "content": "gotta"
+     },
+     {
+      "begin": 36.667,
+      "end": 36.767,
+      "content": "get"
+     },
+     {
+      "begin": 36.828,
+      "end": 36.848,
+      "content": "a"
+     },
+     {
+      "begin": 36.908,
+      "end": 37.069,
+      "content": "bank,"
+     },
+     {
+      "begin": 37.13,
+      "end": 37.21,
+      "content": "it's"
+     },
+     {
+      "begin": 37.231,
+      "end": 37.372,
+      "content": "full"
+     },
+     {
+      "begin": 37.412,
+      "end": 37.452,
+      "content": "of"
+     },
+     {
+      "begin": 37.553,
+      "end": 37.714,
+      "content": "zeros,"
+     },
+     {
+      "begin": 37.774,
+      "end": 38.165,
+      "content": "Benjamin"
+     }
+    ],
+    "align_score": 0.612
+   },
+   {
+    "begin": 38.165,
+    "end": 39.201,
+    "content": "Chase, I've been in the bank, and I'm living",
+    "confidence": 0.941,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 38.165,
+      "end": 38.326,
+      "content": "Chase,"
+     },
+     {
+      "begin": 38.367,
+      "end": 38.467,
+      "content": "I've"
+     },
+     {
+      "begin": 38.487,
+      "end": 38.608,
+      "content": "been"
+     },
+     {
+      "begin": 38.669,
+      "end": 38.709,
+      "content": "in"
+     },
+     {
+      "begin": 38.769,
+      "end": 38.83,
+      "content": "the"
+     },
+     {
+      "begin": 38.91,
+      "end": 39.072,
+      "content": "bank,"
+     },
+     {
+      "begin": 39.132,
+      "end": 39.201,
+      "content": "and"
+     },
+     {
+      "begin": 39.201,
+      "end": 39.201,
+      "content": "I'm"
+     },
+     {
+      "begin": 39.201,
+      "end": 39.201,
+      "content": "living"
+     }
+    ],
+    "align_score": 0.594
+   },
+   {
+    "begin": 39.201,
+    "end": 40.861,
+    "content": "that shit like it's in this state, I want",
+    "confidence": 0.848,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 39.201,
+      "end": 39.624,
+      "content": "that"
+     },
+     {
+      "begin": 39.906,
+      "end": 39.986,
+      "content": "shit"
+     },
+     {
+      "begin": 40.047,
+      "end": 40.168,
+      "content": "like"
+     },
+     {
+      "begin": 40.228,
+      "end": 40.309,
+      "content": "it's"
+     },
+     {
+      "begin": 40.369,
+      "end": 40.409,
+      "content": "in"
+     },
+     {
+      "begin": 40.45,
+      "end": 40.551,
+      "content": "this"
+     },
+     {
+      "begin": 40.571,
+      "end": 40.772,
+      "content": "state,"
+     },
+     {
+      "begin": 40.861,
+      "end": 40.861,
+      "content": "I"
+     },
+     {
+      "begin": 40.861,
+      "end": 40.861,
+      "content": "want"
+     }
+    ],
+    "align_score": 0.357
+   },
+   {
+    "begin": 40.861,
+    "end": 42.26,
+    "content": "a trick and I get an estate, I'm the",
+    "confidence": 0.688,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 40.861,
+      "end": 40.881,
+      "content": "a"
+     },
+     {
+      "begin": 41.284,
+      "end": 41.566,
+      "content": "trick"
+     },
+     {
+      "begin": 41.627,
+      "end": 41.708,
+      "content": "and"
+     },
+     {
+      "begin": 41.768,
+      "end": 41.788,
+      "content": "I"
+     },
+     {
+      "begin": 41.849,
+      "end": 41.949,
+      "content": "get"
+     },
+     {
+      "begin": 42.03,
+      "end": 42.09,
+      "content": "an"
+     },
+     {
+      "begin": 42.171,
+      "end": 42.26,
+      "content": "estate,"
+     },
+     {
+      "begin": 42.26,
+      "end": 42.26,
+      "content": "I'm"
+     },
+     {
+      "begin": 42.26,
+      "end": 42.26,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.4
+   },
+   {
+    "begin": 42.26,
+    "end": 45.424,
+    "content": "illest up in this fucking state, I'm peppermint hot,",
+    "confidence": 0.909,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.26,
+      "end": 42.663,
+      "content": "illest"
+     },
+     {
+      "begin": 43.206,
+      "end": 43.306,
+      "content": "up"
+     },
+     {
+      "begin": 43.367,
+      "end": 43.407,
+      "content": "in"
+     },
+     {
+      "begin": 43.447,
+      "end": 43.548,
+      "content": "this"
+     },
+     {
+      "begin": 43.568,
+      "end": 43.829,
+      "content": "fucking"
+     },
+     {
+      "begin": 43.869,
+      "end": 44.01,
+      "content": "state,"
+     },
+     {
+      "begin": 44.211,
+      "end": 44.453,
+      "content": "I'm"
+     },
+     {
+      "begin": 44.593,
+      "end": 45.424,
+      "content": "peppermint"
+     },
+     {
+      "begin": 45.424,
+      "end": 45.424,
+      "content": "hot,"
+     }
+    ],
+    "align_score": 0.382
+   },
+   {
+    "begin": 45.424,
+    "end": 47.001,
+    "content": "watch me invest in the stock, clippin' the leverage",
+    "confidence": 0.874,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.424,
+      "end": 45.565,
+      "content": "watch"
+     },
+     {
+      "begin": 45.625,
+      "end": 45.706,
+      "content": "me"
+     },
+     {
+      "begin": 45.786,
+      "end": 46.048,
+      "content": "invest"
+     },
+     {
+      "begin": 46.108,
+      "end": 46.169,
+      "content": "in"
+     },
+     {
+      "begin": 46.189,
+      "end": 46.249,
+      "content": "the"
+     },
+     {
+      "begin": 46.289,
+      "end": 46.531,
+      "content": "stock,"
+     },
+     {
+      "begin": 46.752,
+      "end": 47.001,
+      "content": "clippin'"
+     },
+     {
+      "begin": 47.001,
+      "end": 47.001,
+      "content": "the"
+     },
+     {
+      "begin": 47.001,
+      "end": 47.001,
+      "content": "leverage"
+     }
+    ],
+    "align_score": 0.573
+   },
+   {
+    "begin": 47.001,
+    "end": 48.841,
+    "content": "of black, I've been up for days, runnin' on",
+    "confidence": 0.905,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 47.001,
+      "end": 47.042,
+      "content": "of"
+     },
+     {
+      "begin": 47.585,
+      "end": 47.847,
+      "content": "black,"
+     },
+     {
+      "begin": 48.088,
+      "end": 48.189,
+      "content": "I've"
+     },
+     {
+      "begin": 48.209,
+      "end": 48.33,
+      "content": "been"
+     },
+     {
+      "begin": 48.39,
+      "end": 48.431,
+      "content": "up"
+     },
+     {
+      "begin": 48.471,
+      "end": 48.551,
+      "content": "for"
+     },
+     {
+      "begin": 48.632,
+      "end": 48.841,
+      "content": "days,"
+     },
+     {
+      "begin": 48.841,
+      "end": 48.841,
+      "content": "runnin'"
+     },
+     {
+      "begin": 48.841,
+      "end": 48.841,
+      "content": "on"
+     }
+    ],
+    "align_score": 0.545
+   },
+   {
+    "begin": 48.841,
+    "end": 50.94,
+    "content": "the play, suckers wanna hay, someone home a blade,",
+    "confidence": 0.659,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 48.841,
+      "end": 49.022,
+      "content": "the"
+     },
+     {
+      "begin": 49.505,
+      "end": 49.666,
+      "content": "play,"
+     },
+     {
+      "begin": 49.807,
+      "end": 50.048,
+      "content": "suckers"
+     },
+     {
+      "begin": 50.109,
+      "end": 50.31,
+      "content": "wanna"
+     },
+     {
+      "begin": 50.41,
+      "end": 50.592,
+      "content": "hay,"
+     },
+     {
+      "begin": 50.672,
+      "end": 50.94,
+      "content": "someone"
+     },
+     {
+      "begin": 50.94,
+      "end": 50.94,
+      "content": "home"
+     },
+     {
+      "begin": 50.94,
+      "end": 50.94,
+      "content": "a"
+     },
+     {
+      "begin": 50.94,
+      "end": 50.94,
+      "content": "blade,"
+     }
+    ],
+    "align_score": 0.449
+   },
+   {
+    "begin": 50.94,
+    "end": 53.224,
+    "content": "we could run a fade, but it ain't free,",
+    "confidence": 0.907,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 50.94,
+      "end": 51.122,
+      "content": "we"
+     },
+     {
+      "begin": 51.202,
+      "end": 51.666,
+      "content": "could"
+     },
+     {
+      "begin": 51.807,
+      "end": 51.907,
+      "content": "run"
+     },
+     {
+      "begin": 51.988,
+      "end": 52.008,
+      "content": "a"
+     },
+     {
+      "begin": 52.089,
+      "end": 52.371,
+      "content": "fade,"
+     },
+     {
+      "begin": 52.391,
+      "end": 52.492,
+      "content": "but"
+     },
+     {
+      "begin": 52.612,
+      "end": 52.653,
+      "content": "it"
+     },
+     {
+      "begin": 52.733,
+      "end": 52.854,
+      "content": "ain't"
+     },
+     {
+      "begin": 52.935,
+      "end": 53.224,
+      "content": "free,"
+     }
+    ],
+    "align_score": 0.452
+   },
+   {
+    "begin": 53.224,
+    "end": 54.856,
+    "content": "jack you for your jays while you lay asleep,",
+    "confidence": 0.873,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 53.224,
+      "end": 53.365,
+      "content": "jack"
+     },
+     {
+      "begin": 53.426,
+      "end": 53.486,
+      "content": "you"
+     },
+     {
+      "begin": 53.527,
+      "end": 53.627,
+      "content": "for"
+     },
+     {
+      "begin": 53.688,
+      "end": 53.768,
+      "content": "your"
+     },
+     {
+      "begin": 53.809,
+      "end": 54.071,
+      "content": "jays"
+     },
+     {
+      "begin": 54.111,
+      "end": 54.212,
+      "content": "while"
+     },
+     {
+      "begin": 54.252,
+      "end": 54.332,
+      "content": "you"
+     },
+     {
+      "begin": 54.393,
+      "end": 54.514,
+      "content": "lay"
+     },
+     {
+      "begin": 54.574,
+      "end": 54.856,
+      "content": "asleep,"
+     }
+    ],
+    "align_score": 0.701
+   },
+   {
+    "begin": 54.924,
+    "end": 56.604,
+    "content": "now I'm up and sprintin', runnin' up a digit,",
+    "confidence": 0.967,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 54.924,
+      "end": 55.025,
+      "content": "now"
+     },
+     {
+      "begin": 55.106,
+      "end": 55.166,
+      "content": "I'm"
+     },
+     {
+      "begin": 55.227,
+      "end": 55.307,
+      "content": "up"
+     },
+     {
+      "begin": 55.388,
+      "end": 55.448,
+      "content": "and"
+     },
+     {
+      "begin": 55.468,
+      "end": 55.75,
+      "content": "sprintin',"
+     },
+     {
+      "begin": 55.811,
+      "end": 56.032,
+      "content": "runnin'"
+     },
+     {
+      "begin": 56.133,
+      "end": 56.193,
+      "content": "up"
+     },
+     {
+      "begin": 56.214,
+      "end": 56.234,
+      "content": "a"
+     },
+     {
+      "begin": 56.334,
+      "end": 56.604,
+      "content": "digit,"
+     }
+    ],
+    "align_score": 0.541
+   },
+   {
+    "begin": 56.604,
+    "end": 58.161,
+    "content": "kill the competition, dancin' on the finish, came from",
+    "confidence": 0.952,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 56.604,
+      "end": 56.745,
+      "content": "kill"
+     },
+     {
+      "begin": 56.785,
+      "end": 56.845,
+      "content": "the"
+     },
+     {
+      "begin": 56.906,
+      "end": 57.429,
+      "content": "competition,"
+     },
+     {
+      "begin": 57.489,
+      "end": 57.791,
+      "content": "dancin'"
+     },
+     {
+      "begin": 57.851,
+      "end": 57.892,
+      "content": "on"
+     },
+     {
+      "begin": 57.932,
+      "end": 57.992,
+      "content": "the"
+     },
+     {
+      "begin": 58.053,
+      "end": 58.161,
+      "content": "finish,"
+     },
+     {
+      "begin": 58.161,
+      "end": 58.161,
+      "content": "came"
+     },
+     {
+      "begin": 58.161,
+      "end": 58.161,
+      "content": "from"
+     }
+    ],
+    "align_score": 0.668
+   },
+   {
+    "begin": 58.161,
+    "end": 59.921,
+    "content": "nothin', I was washin' dirty dishes, ask me how",
+    "confidence": 0.844,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 58.161,
+      "end": 58.906,
+      "content": "nothin',"
+     },
+     {
+      "begin": 58.986,
+      "end": 59.007,
+      "content": "I"
+     },
+     {
+      "begin": 59.067,
+      "end": 59.168,
+      "content": "was"
+     },
+     {
+      "begin": 59.208,
+      "end": 59.47,
+      "content": "washin'"
+     },
+     {
+      "begin": 59.51,
+      "end": 59.711,
+      "content": "dirty"
+     },
+     {
+      "begin": 59.792,
+      "end": 59.921,
+      "content": "dishes,"
+     },
+     {
+      "begin": 59.921,
+      "end": 59.921,
+      "content": "ask"
+     },
+     {
+      "begin": 59.921,
+      "end": 59.921,
+      "content": "me"
+     },
+     {
+      "begin": 59.921,
+      "end": 59.921,
+      "content": "how"
+     }
+    ],
+    "align_score": 0.848
+   },
+   {
+    "begin": 59.921,
+    "end": 61,
+    "content": "I did it, mind your fucking business.",
+    "confidence": 0.822,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 59.921,
+      "end": 59.941,
+      "content": "I"
+     },
+     {
+      "begin": 60.627,
+      "end": 60.788,
+      "content": "did"
+     },
+     {
+      "begin": 60.828,
+      "end": 60.889,
+      "content": "it,"
+     },
+     {
+      "begin": 60.929,
+      "end": 61,
+      "content": "mind"
+     },
+     {
+      "begin": 61,
+      "end": 61,
+      "content": "your"
+     },
+     {
+      "begin": 61,
+      "end": 61,
+      "content": "fucking"
+     },
+     {
+      "begin": 61,
+      "end": 61,
+      "content": "business."
+     }
+    ],
+    "align_score": 0.584
+   },
+   {
+    "begin": 61,
+    "end": 63.477,
+    "content": "I've been up for days, I've been runnin' plays,",
+    "confidence": 0.85,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 61,
+      "end": 61.604,
+      "content": "I've"
+     },
+     {
+      "begin": 61.946,
+      "end": 62.107,
+      "content": "been"
+     },
+     {
+      "begin": 62.148,
+      "end": 62.208,
+      "content": "up"
+     },
+     {
+      "begin": 62.248,
+      "end": 62.329,
+      "content": "for"
+     },
+     {
+      "begin": 62.43,
+      "end": 62.631,
+      "content": "days,"
+     },
+     {
+      "begin": 62.732,
+      "end": 62.832,
+      "content": "I've"
+     },
+     {
+      "begin": 62.852,
+      "end": 62.973,
+      "content": "been"
+     },
+     {
+      "begin": 63.013,
+      "end": 63.235,
+      "content": "runnin'"
+     },
+     {
+      "begin": 63.275,
+      "end": 63.477,
+      "content": "plays,"
+     }
+    ],
+    "align_score": 0.517
+   },
+   {
+    "begin": 63.521,
+    "end": 69.98,
+    "content": "gotta get it, in the fast lane, on the",
+    "confidence": 0.903,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 63.521,
+      "end": 63.922,
+      "content": "gotta"
+     },
+     {
+      "begin": 64.363,
+      "end": 64.544,
+      "content": "get"
+     },
+     {
+      "begin": 64.905,
+      "end": 65.005,
+      "content": "it,"
+     },
+     {
+      "begin": 67.27,
+      "end": 67.351,
+      "content": "in"
+     },
+     {
+      "begin": 68.453,
+      "end": 69.696,
+      "content": "the"
+     },
+     {
+      "begin": 69.757,
+      "end": 69.98,
+      "content": "fast"
+     },
+     {
+      "begin": 69.98,
+      "end": 69.98,
+      "content": "lane,"
+     },
+     {
+      "begin": 69.98,
+      "end": 69.98,
+      "content": "on"
+     },
+     {
+      "begin": 69.98,
+      "end": 69.98,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.588
+   },
+   {
+    "begin": 69.98,
+    "end": 73.481,
+    "content": "cash chase, let the dice roll, in the fast",
+    "confidence": 0.969,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 69.98,
+      "end": 70.523,
+      "content": "cash"
+     },
+     {
+      "begin": 70.603,
+      "end": 71.045,
+      "content": "chase,"
+     },
+     {
+      "begin": 71.166,
+      "end": 71.266,
+      "content": "let"
+     },
+     {
+      "begin": 71.327,
+      "end": 71.387,
+      "content": "the"
+     },
+     {
+      "begin": 71.467,
+      "end": 71.749,
+      "content": "dice"
+     },
+     {
+      "begin": 71.829,
+      "end": 72.412,
+      "content": "roll,"
+     },
+     {
+      "begin": 72.915,
+      "end": 72.955,
+      "content": "in"
+     },
+     {
+      "begin": 73.015,
+      "end": 73.075,
+      "content": "the"
+     },
+     {
+      "begin": 73.136,
+      "end": 73.481,
+      "content": "fast"
+     }
+    ],
+    "align_score": 0.573
+   },
+   {
+    "begin": 73.481,
+    "end": 86.897,
+    "content": "lane, on the cash chase, gotta get it.",
+    "confidence": 0.989,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 73.481,
+      "end": 73.681,
+      "content": "lane,"
+     },
+     {
+      "begin": 73.781,
+      "end": 73.821,
+      "content": "on"
+     },
+     {
+      "begin": 73.881,
+      "end": 73.941,
+      "content": "the"
+     },
+     {
+      "begin": 74.001,
+      "end": 74.642,
+      "content": "cash"
+     },
+     {
+      "begin": 75.043,
+      "end": 77.626,
+      "content": "chase,"
+     },
+     {
+      "begin": 78.066,
+      "end": 79.828,
+      "content": "gotta"
+     },
+     {
+      "begin": 81.49,
+      "end": 83.473,
+      "content": "get"
+     },
+     {
+      "begin": 86.637,
+      "end": 86.897,
+      "content": "it."
+     }
+    ],
+    "align_score": 0.608
+   },
+   {
+    "begin": 92.191,
+    "end": 93.157,
+    "content": "Boop -boop!",
+    "confidence": 0.627,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 92.191,
+      "end": 92.392,
+      "content": "Boop"
+     },
+     {
+      "begin": 92.614,
+      "end": 93.157,
+      "content": "-boop!"
+     }
+    ],
+    "align_score": 0.217
+   },
+   {
+    "begin": 118,
+    "end": 119.42,
+    "content": "Oh yeah Thank",
+    "confidence": 0.35,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 118,
+      "end": 119.4,
+      "content": "Oh"
+     },
+     {
+      "begin": 119.4,
+      "end": 119.42,
+      "content": "yeah"
+     },
+     {
+      "begin": 119.4,
+      "end": 119.4,
+      "content": "Thank"
+     }
+    ],
+    "align_score": 0.038
+   },
+   {
+    "begin": 127.86,
+    "end": 129.26,
+    "content": "Thank you.",
+    "confidence": 0.696,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 127.86,
+      "end": 129.26,
+      "content": "Thank"
+     },
+     {
+      "begin": 129.26,
+      "end": 129.26,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.017
+   },
+   {
+    "begin": 136.28,
+    "end": 137.42,
+    "content": "Thank you.",
+    "confidence": 0.587,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 136.28,
+      "end": 137.04,
+      "content": "Thank"
+     },
+     {
+      "begin": 137.04,
+      "end": 137.42,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.114
+   },
+   {
+    "begin": 149.44,
+    "end": 149.64,
+    "content": "Thank you.",
+    "confidence": 0.74,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 149.44,
+      "end": 149.64,
+      "content": "Thank"
+     },
+     {
+      "begin": 149.64,
+      "end": 149.64,
+      "content": "you."
+     }
+    ],
+    "align_score": 0
+   },
+   {
+    "begin": 149.64,
+    "end": 156.96,
+    "content": "Thank you.",
+    "confidence": 0.694,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 149.64,
+      "end": 151.2,
+      "content": "Thank"
+     },
+     {
+      "begin": 151.2,
+      "end": 156.96,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.02
+   },
+   {
+    "begin": 182.24,
+    "end": 183.48,
+    "content": "Thank Thank you.",
+    "confidence": 0.577,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 182.24,
+      "end": 183.24,
+      "content": "Thank"
+     },
+     {
+      "begin": 183.16,
+      "end": 183.48,
+      "content": "Thank"
+     },
+     {
+      "begin": 183.48,
+      "end": 183.48,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.003
+   },
+   {
+    "begin": 183.48,
+    "end": 184.48,
+    "content": "Thank you.",
+    "confidence": 0.721,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 183.48,
+      "end": 184.02,
+      "content": "Thank"
+     },
+     {
+      "begin": 184.02,
+      "end": 184.48,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.02
+   },
+   {
+    "begin": 211.3,
+    "end": 212.82,
+    "content": "Thank you.",
+    "confidence": 0.64,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 211.3,
+      "end": 212.06,
+      "content": "Thank"
+     },
+     {
+      "begin": 212.06,
+      "end": 212.82,
+      "content": "you."
+     }
+    ],
+    "align_score": 0.027
+   }
+  ]
+ }
+}

@@ -1,0 +1,2307 @@
+{
+ "duration_seconds": 173,
+ "language": "en",
+ "songTitle": "Other Side",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:31:02.444Z",
+  "confidence": 0.904,
+  "mismatched_lines": 0,
+  "sheet_lines": 0,
+  "heard_words": 363,
+  "ctc_aligned_lines": 44,
+  "timing": {
+   "align_seconds": 15.4,
+   "separate_seconds": 94.1,
+   "asr_seconds": 85.1,
+   "map_seconds": 0
+  }
+ },
+ "plain": "Fuck the other side, other side, oh yeah Talking\nshit is on, onside, oh yeah They be repping\nflags like it's off -size, oh yeah I've been\nblack and white like apartheid, oh yeah All my\nniggas sharks and I got that tight, oh yeah\nNiggas get cleaned up like it was tight, oh\nyeah I ain't never switching sides, switching sides, no\nyeah\nTalking shit nigga, it was nice and oh yeah\nCruisin' in limos might take your bitch, bro I\ngot gifts that's still on your wish list, ho\nFuck the drama, I'm on a new saga All\nmy new shit, I've just chased the commas I\njust got paid every day, it's a payday Niggas\nfly till they screamin' now, mayday I don't respond\nin the messages Nah, they call me young guy,\nbut I am not as benevolent Nah, I flip\na few stocks, they hit the block and I\nleverage it Ah,\nfuck all the cops, I'm not leaving evidence, nah\nNiggas on the other side, no surprise, yeah, yeah\nI've got my eyes on the fucking price, yeah,\nyeah I ain't never switching sides, switching sides, yeah,\nyeah Fuck the other side, I'm just with my\nguys, yeah, yeah All my niggas down the right,\ndown the right, yeah, yeah I just caught another\nflight, what a life, yeah, yeah Bitches always choosing,\nbitches always choosing\nBitches always choosin', bitches choosin' right, yeah, yeah I'm\nin all my Q's and P's, dotting I's and\ncrossin' T's, niggas ain't crossin' me Put some respect\nin your toe when you talk to me All\nof that talk is cheap, y 'all niggas option\nthree scrubs, oxyclean, I am the GOAT Y 'all\nsome sheep, yeah, yeah, niggas on the other side,\nno surprise, yeah, yeah I've got my eyes on\nthe fuckin' price, yeah, yeah I ain't never switchin'\nsides, switchin' sides, yeah, yeah Fuck the other side,\nwhen I come to the function, talk to me\nnicely.\nI come to the function, polar bear icy.\nI'ma have to back up every bad bitch that\nI see.\nAll my whole crew behind me, shining brightly.\nThank you.\nThank you.",
+ "timed": {
+  "line": [
+   {
+    "begin": 1.324,
+    "end": 5.018,
+    "content": "Fuck the other side, other side, oh yeah Talking",
+    "confidence": 0.879,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 1.324,
+      "end": 1.465,
+      "content": "Fuck"
+     },
+     {
+      "begin": 1.565,
+      "end": 1.625,
+      "content": "the"
+     },
+     {
+      "begin": 1.826,
+      "end": 2.007,
+      "content": "other"
+     },
+     {
+      "begin": 2.127,
+      "end": 2.489,
+      "content": "side,"
+     },
+     {
+      "begin": 2.689,
+      "end": 2.89,
+      "content": "other"
+     },
+     {
+      "begin": 2.99,
+      "end": 3.372,
+      "content": "side,"
+     },
+     {
+      "begin": 3.673,
+      "end": 3.794,
+      "content": "oh"
+     },
+     {
+      "begin": 3.894,
+      "end": 4.055,
+      "content": "yeah"
+     },
+     {
+      "begin": 4.737,
+      "end": 5.018,
+      "content": "Talking"
+     }
+    ],
+    "align_score": 0.705
+   },
+   {
+    "begin": 5.164,
+    "end": 8.563,
+    "content": "shit is on, onside, oh yeah They be repping",
+    "confidence": 0.905,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 5.164,
+      "end": 5.365,
+      "content": "shit"
+     },
+     {
+      "begin": 5.425,
+      "end": 5.505,
+      "content": "is"
+     },
+     {
+      "begin": 5.826,
+      "end": 5.907,
+      "content": "on,"
+     },
+     {
+      "begin": 6.208,
+      "end": 6.831,
+      "content": "onside,"
+     },
+     {
+      "begin": 7.112,
+      "end": 7.172,
+      "content": "oh"
+     },
+     {
+      "begin": 7.212,
+      "end": 7.534,
+      "content": "yeah"
+     },
+     {
+      "begin": 7.775,
+      "end": 7.976,
+      "content": "They"
+     },
+     {
+      "begin": 8.016,
+      "end": 8.096,
+      "content": "be"
+     },
+     {
+      "begin": 8.197,
+      "end": 8.563,
+      "content": "repping"
+     }
+    ],
+    "align_score": 0.49
+   },
+   {
+    "begin": 8.563,
+    "end": 11.603,
+    "content": "flags like it's off -size, oh yeah I've been",
+    "confidence": 0.925,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 8.563,
+      "end": 9.006,
+      "content": "flags"
+     },
+     {
+      "begin": 9.066,
+      "end": 9.206,
+      "content": "like"
+     },
+     {
+      "begin": 9.287,
+      "end": 9.367,
+      "content": "it's"
+     },
+     {
+      "begin": 9.608,
+      "end": 9.729,
+      "content": "off"
+     },
+     {
+      "begin": 9.89,
+      "end": 10.271,
+      "content": "-size,"
+     },
+     {
+      "begin": 10.573,
+      "end": 10.653,
+      "content": "oh"
+     },
+     {
+      "begin": 10.794,
+      "end": 10.975,
+      "content": "yeah"
+     },
+     {
+      "begin": 11.236,
+      "end": 11.497,
+      "content": "I've"
+     },
+     {
+      "begin": 11.603,
+      "end": 11.603,
+      "content": "been"
+     }
+    ],
+    "align_score": 0.636
+   },
+   {
+    "begin": 11.603,
+    "end": 14.877,
+    "content": "black and white like apartheid, oh yeah All my",
+    "confidence": 0.987,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 11.603,
+      "end": 11.804,
+      "content": "black"
+     },
+     {
+      "begin": 11.904,
+      "end": 11.985,
+      "content": "and"
+     },
+     {
+      "begin": 12.065,
+      "end": 12.407,
+      "content": "white"
+     },
+     {
+      "begin": 12.487,
+      "end": 12.648,
+      "content": "like"
+     },
+     {
+      "begin": 12.728,
+      "end": 13.732,
+      "content": "apartheid,"
+     },
+     {
+      "begin": 14.054,
+      "end": 14.174,
+      "content": "oh"
+     },
+     {
+      "begin": 14.214,
+      "end": 14.375,
+      "content": "yeah"
+     },
+     {
+      "begin": 14.717,
+      "end": 14.797,
+      "content": "All"
+     },
+     {
+      "begin": 14.817,
+      "end": 14.877,
+      "content": "my"
+     }
+    ],
+    "align_score": 0.642
+   },
+   {
+    "begin": 14.943,
+    "end": 18.084,
+    "content": "niggas sharks and I got that tight, oh yeah",
+    "confidence": 0.916,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 14.943,
+      "end": 15.184,
+      "content": "niggas"
+     },
+     {
+      "begin": 15.265,
+      "end": 15.627,
+      "content": "sharks"
+     },
+     {
+      "begin": 15.807,
+      "end": 15.888,
+      "content": "and"
+     },
+     {
+      "begin": 16.029,
+      "end": 16.049,
+      "content": "I"
+     },
+     {
+      "begin": 16.209,
+      "end": 16.41,
+      "content": "got"
+     },
+     {
+      "begin": 16.491,
+      "end": 16.712,
+      "content": "that"
+     },
+     {
+      "begin": 16.792,
+      "end": 17.154,
+      "content": "tight,"
+     },
+     {
+      "begin": 17.496,
+      "end": 17.576,
+      "content": "oh"
+     },
+     {
+      "begin": 17.677,
+      "end": 18.084,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.634
+   },
+   {
+    "begin": 18.084,
+    "end": 21.083,
+    "content": "Niggas get cleaned up like it was tight, oh",
+    "confidence": 0.997,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 18.084,
+      "end": 18.325,
+      "content": "Niggas"
+     },
+     {
+      "begin": 18.386,
+      "end": 18.566,
+      "content": "get"
+     },
+     {
+      "begin": 18.667,
+      "end": 19.049,
+      "content": "cleaned"
+     },
+     {
+      "begin": 19.229,
+      "end": 19.29,
+      "content": "up"
+     },
+     {
+      "begin": 19.43,
+      "end": 19.631,
+      "content": "like"
+     },
+     {
+      "begin": 19.832,
+      "end": 19.893,
+      "content": "it"
+     },
+     {
+      "begin": 19.973,
+      "end": 20.114,
+      "content": "was"
+     },
+     {
+      "begin": 20.274,
+      "end": 20.596,
+      "content": "tight,"
+     },
+     {
+      "begin": 20.917,
+      "end": 21.083,
+      "content": "oh"
+     }
+    ],
+    "align_score": 0.649
+   },
+   {
+    "begin": 21.083,
+    "end": 23.923,
+    "content": "yeah I ain't never switching sides, switching sides, no",
+    "confidence": 0.94,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 21.083,
+      "end": 21.224,
+      "content": "yeah"
+     },
+     {
+      "begin": 21.565,
+      "end": 21.606,
+      "content": "I"
+     },
+     {
+      "begin": 21.686,
+      "end": 21.807,
+      "content": "ain't"
+     },
+     {
+      "begin": 21.847,
+      "end": 21.987,
+      "content": "never"
+     },
+     {
+      "begin": 22.088,
+      "end": 22.63,
+      "content": "switching"
+     },
+     {
+      "begin": 22.751,
+      "end": 23.092,
+      "content": "sides,"
+     },
+     {
+      "begin": 23.152,
+      "end": 23.594,
+      "content": "switching"
+     },
+     {
+      "begin": 23.755,
+      "end": 23.923,
+      "content": "sides,"
+     },
+     {
+      "begin": 23.923,
+      "end": 23.923,
+      "content": "no"
+     }
+    ],
+    "align_score": 0.671
+   },
+   {
+    "begin": 23.923,
+    "end": 24.713,
+    "content": "yeah",
+    "confidence": 0.703,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 23.923,
+      "end": 24.713,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.226
+   },
+   {
+    "begin": 25.905,
+    "end": 28.424,
+    "content": "Talking shit nigga, it was nice and oh yeah",
+    "confidence": 0.945,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 25.905,
+      "end": 26.187,
+      "content": "Talking"
+     },
+     {
+      "begin": 26.247,
+      "end": 26.468,
+      "content": "shit"
+     },
+     {
+      "begin": 26.489,
+      "end": 26.629,
+      "content": "nigga,"
+     },
+     {
+      "begin": 26.73,
+      "end": 26.79,
+      "content": "it"
+     },
+     {
+      "begin": 26.951,
+      "end": 27.051,
+      "content": "was"
+     },
+     {
+      "begin": 27.132,
+      "end": 27.373,
+      "content": "nice"
+     },
+     {
+      "begin": 27.413,
+      "end": 27.514,
+      "content": "and"
+     },
+     {
+      "begin": 27.755,
+      "end": 28.057,
+      "content": "oh"
+     },
+     {
+      "begin": 28.399,
+      "end": 28.424,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.348
+   },
+   {
+    "begin": 28.424,
+    "end": 32.038,
+    "content": "Cruisin' in limos might take your bitch, bro I",
+    "confidence": 0.782,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 28.424,
+      "end": 29.006,
+      "content": "Cruisin'"
+     },
+     {
+      "begin": 29.247,
+      "end": 29.307,
+      "content": "in"
+     },
+     {
+      "begin": 29.448,
+      "end": 30.05,
+      "content": "limos"
+     },
+     {
+      "begin": 30.13,
+      "end": 30.371,
+      "content": "might"
+     },
+     {
+      "begin": 30.411,
+      "end": 30.672,
+      "content": "take"
+     },
+     {
+      "begin": 30.733,
+      "end": 30.873,
+      "content": "your"
+     },
+     {
+      "begin": 30.974,
+      "end": 31.235,
+      "content": "bitch,"
+     },
+     {
+      "begin": 31.295,
+      "end": 31.476,
+      "content": "bro"
+     },
+     {
+      "begin": 32.018,
+      "end": 32.038,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.572
+   },
+   {
+    "begin": 32.184,
+    "end": 34.857,
+    "content": "got gifts that's still on your wish list, ho",
+    "confidence": 0.884,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 32.184,
+      "end": 32.405,
+      "content": "got"
+     },
+     {
+      "begin": 32.485,
+      "end": 32.767,
+      "content": "gifts"
+     },
+     {
+      "begin": 32.827,
+      "end": 33.048,
+      "content": "that's"
+     },
+     {
+      "begin": 33.068,
+      "end": 33.329,
+      "content": "still"
+     },
+     {
+      "begin": 33.51,
+      "end": 33.571,
+      "content": "on"
+     },
+     {
+      "begin": 33.731,
+      "end": 33.912,
+      "content": "your"
+     },
+     {
+      "begin": 34.073,
+      "end": 34.294,
+      "content": "wish"
+     },
+     {
+      "begin": 34.375,
+      "end": 34.616,
+      "content": "list,"
+     },
+     {
+      "begin": 34.696,
+      "end": 34.857,
+      "content": "ho"
+     }
+    ],
+    "align_score": 0.645
+   },
+   {
+    "begin": 35.224,
+    "end": 38.983,
+    "content": "Fuck the drama, I'm on a new saga All",
+    "confidence": 0.942,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 35.224,
+      "end": 35.465,
+      "content": "Fuck"
+     },
+     {
+      "begin": 35.565,
+      "end": 35.706,
+      "content": "the"
+     },
+     {
+      "begin": 35.866,
+      "end": 36.408,
+      "content": "drama,"
+     },
+     {
+      "begin": 36.73,
+      "end": 36.91,
+      "content": "I'm"
+     },
+     {
+      "begin": 37.051,
+      "end": 37.191,
+      "content": "on"
+     },
+     {
+      "begin": 37.312,
+      "end": 37.332,
+      "content": "a"
+     },
+     {
+      "begin": 37.513,
+      "end": 37.673,
+      "content": "new"
+     },
+     {
+      "begin": 37.774,
+      "end": 38.296,
+      "content": "saga"
+     },
+     {
+      "begin": 38.818,
+      "end": 38.983,
+      "content": "All"
+     }
+    ],
+    "align_score": 0.619
+   },
+   {
+    "begin": 38.983,
+    "end": 42.177,
+    "content": "my new shit, I've just chased the commas I",
+    "confidence": 0.981,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 38.983,
+      "end": 39.164,
+      "content": "my"
+     },
+     {
+      "begin": 39.224,
+      "end": 39.465,
+      "content": "new"
+     },
+     {
+      "begin": 39.606,
+      "end": 39.867,
+      "content": "shit,"
+     },
+     {
+      "begin": 40.068,
+      "end": 40.289,
+      "content": "I've"
+     },
+     {
+      "begin": 40.329,
+      "end": 40.53,
+      "content": "just"
+     },
+     {
+      "begin": 40.61,
+      "end": 40.912,
+      "content": "chased"
+     },
+     {
+      "begin": 40.992,
+      "end": 41.072,
+      "content": "the"
+     },
+     {
+      "begin": 41.233,
+      "end": 41.856,
+      "content": "commas"
+     },
+     {
+      "begin": 42.157,
+      "end": 42.177,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.686
+   },
+   {
+    "begin": 42.242,
+    "end": 46.258,
+    "content": "just got paid every day, it's a payday Niggas",
+    "confidence": 0.961,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.242,
+      "end": 42.423,
+      "content": "just"
+     },
+     {
+      "begin": 42.483,
+      "end": 42.724,
+      "content": "got"
+     },
+     {
+      "begin": 42.925,
+      "end": 43.347,
+      "content": "paid"
+     },
+     {
+      "begin": 43.447,
+      "end": 43.628,
+      "content": "every"
+     },
+     {
+      "begin": 43.768,
+      "end": 44.15,
+      "content": "day,"
+     },
+     {
+      "begin": 44.25,
+      "end": 44.351,
+      "content": "it's"
+     },
+     {
+      "begin": 44.411,
+      "end": 44.431,
+      "content": "a"
+     },
+     {
+      "begin": 44.612,
+      "end": 45.234,
+      "content": "payday"
+     },
+     {
+      "begin": 45.957,
+      "end": 46.258,
+      "content": "Niggas"
+     }
+    ],
+    "align_score": 0.736
+   },
+   {
+    "begin": 46.323,
+    "end": 49.823,
+    "content": "fly till they screamin' now, mayday I don't respond",
+    "confidence": 0.838,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 46.323,
+      "end": 46.644,
+      "content": "fly"
+     },
+     {
+      "begin": 46.805,
+      "end": 46.966,
+      "content": "till"
+     },
+     {
+      "begin": 46.986,
+      "end": 47.066,
+      "content": "they"
+     },
+     {
+      "begin": 47.146,
+      "end": 47.528,
+      "content": "screamin'"
+     },
+     {
+      "begin": 47.668,
+      "end": 47.769,
+      "content": "now,"
+     },
+     {
+      "begin": 48.09,
+      "end": 48.693,
+      "content": "mayday"
+     },
+     {
+      "begin": 49.436,
+      "end": 49.456,
+      "content": "I"
+     },
+     {
+      "begin": 49.516,
+      "end": 49.636,
+      "content": "don't"
+     },
+     {
+      "begin": 49.657,
+      "end": 49.823,
+      "content": "respond"
+     }
+    ],
+    "align_score": 0.609
+   },
+   {
+    "begin": 49.823,
+    "end": 52.783,
+    "content": "in the messages Nah, they call me young guy,",
+    "confidence": 0.906,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 49.823,
+      "end": 49.883,
+      "content": "in"
+     },
+     {
+      "begin": 50.064,
+      "end": 50.124,
+      "content": "the"
+     },
+     {
+      "begin": 50.184,
+      "end": 50.546,
+      "content": "messages"
+     },
+     {
+      "begin": 51.049,
+      "end": 51.571,
+      "content": "Nah,"
+     },
+     {
+      "begin": 51.712,
+      "end": 51.833,
+      "content": "they"
+     },
+     {
+      "begin": 51.913,
+      "end": 52.074,
+      "content": "call"
+     },
+     {
+      "begin": 52.114,
+      "end": 52.175,
+      "content": "me"
+     },
+     {
+      "begin": 52.255,
+      "end": 52.456,
+      "content": "young"
+     },
+     {
+      "begin": 52.516,
+      "end": 52.783,
+      "content": "guy,"
+     }
+    ],
+    "align_score": 0.814
+   },
+   {
+    "begin": 52.783,
+    "end": 55.223,
+    "content": "but I am not as benevolent Nah, I flip",
+    "confidence": 0.948,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 52.783,
+      "end": 52.904,
+      "content": "but"
+     },
+     {
+      "begin": 52.964,
+      "end": 52.984,
+      "content": "I"
+     },
+     {
+      "begin": 53.085,
+      "end": 53.125,
+      "content": "am"
+     },
+     {
+      "begin": 53.185,
+      "end": 53.245,
+      "content": "not"
+     },
+     {
+      "begin": 53.286,
+      "end": 53.366,
+      "content": "as"
+     },
+     {
+      "begin": 53.426,
+      "end": 54.029,
+      "content": "benevolent"
+     },
+     {
+      "begin": 54.512,
+      "end": 54.994,
+      "content": "Nah,"
+     },
+     {
+      "begin": 55.216,
+      "end": 55.223,
+      "content": "I"
+     },
+     {
+      "begin": 55.223,
+      "end": 55.223,
+      "content": "flip"
+     }
+    ],
+    "align_score": 0.452
+   },
+   {
+    "begin": 55.223,
+    "end": 57.026,
+    "content": "a few stocks, they hit the block and I",
+    "confidence": 0.911,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 55.223,
+      "end": 55.243,
+      "content": "a"
+     },
+     {
+      "begin": 55.626,
+      "end": 55.787,
+      "content": "few"
+     },
+     {
+      "begin": 55.867,
+      "end": 56.17,
+      "content": "stocks,"
+     },
+     {
+      "begin": 56.19,
+      "end": 56.291,
+      "content": "they"
+     },
+     {
+      "begin": 56.351,
+      "end": 56.432,
+      "content": "hit"
+     },
+     {
+      "begin": 56.472,
+      "end": 56.553,
+      "content": "the"
+     },
+     {
+      "begin": 56.593,
+      "end": 56.794,
+      "content": "block"
+     },
+     {
+      "begin": 57.026,
+      "end": 57.026,
+      "content": "and"
+     },
+     {
+      "begin": 57.026,
+      "end": 57.026,
+      "content": "I"
+     }
+    ],
+    "align_score": 0.688
+   },
+   {
+    "begin": 57.026,
+    "end": 58.72,
+    "content": "leverage it Ah,",
+    "confidence": 0.678,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 57.026,
+      "end": 57.288,
+      "content": "leverage"
+     },
+     {
+      "begin": 57.348,
+      "end": 57.389,
+      "content": "it"
+     },
+     {
+      "begin": 58.639,
+      "end": 58.72,
+      "content": "Ah,"
+     }
+    ],
+    "align_score": 0.525
+   },
+   {
+    "begin": 59.144,
+    "end": 61.758,
+    "content": "fuck all the cops, I'm not leaving evidence, nah",
+    "confidence": 0.856,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 59.144,
+      "end": 59.265,
+      "content": "fuck"
+     },
+     {
+      "begin": 59.365,
+      "end": 59.446,
+      "content": "all"
+     },
+     {
+      "begin": 59.466,
+      "end": 59.526,
+      "content": "the"
+     },
+     {
+      "begin": 59.586,
+      "end": 59.747,
+      "content": "cops,"
+     },
+     {
+      "begin": 59.788,
+      "end": 59.848,
+      "content": "I'm"
+     },
+     {
+      "begin": 60.009,
+      "end": 60.149,
+      "content": "not"
+     },
+     {
+      "begin": 60.19,
+      "end": 60.411,
+      "content": "leaving"
+     },
+     {
+      "begin": 60.511,
+      "end": 60.873,
+      "content": "evidence,"
+     },
+     {
+      "begin": 61.336,
+      "end": 61.758,
+      "content": "nah"
+     }
+    ],
+    "align_score": 0.475
+   },
+   {
+    "begin": 62.643,
+    "end": 66.124,
+    "content": "Niggas on the other side, no surprise, yeah, yeah",
+    "confidence": 0.971,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 62.643,
+      "end": 63.045,
+      "content": "Niggas"
+     },
+     {
+      "begin": 63.186,
+      "end": 63.246,
+      "content": "on"
+     },
+     {
+      "begin": 63.286,
+      "end": 63.346,
+      "content": "the"
+     },
+     {
+      "begin": 63.567,
+      "end": 63.748,
+      "content": "other"
+     },
+     {
+      "begin": 63.889,
+      "end": 64.271,
+      "content": "side,"
+     },
+     {
+      "begin": 64.351,
+      "end": 64.431,
+      "content": "no"
+     },
+     {
+      "begin": 64.532,
+      "end": 65.134,
+      "content": "surprise,"
+     },
+     {
+      "begin": 65.235,
+      "end": 65.617,
+      "content": "yeah,"
+     },
+     {
+      "begin": 65.677,
+      "end": 66.124,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.574
+   },
+   {
+    "begin": 66.124,
+    "end": 68.681,
+    "content": "I've got my eyes on the fucking price, yeah,",
+    "confidence": 0.938,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 66.124,
+      "end": 66.225,
+      "content": "I've"
+     },
+     {
+      "begin": 66.265,
+      "end": 66.406,
+      "content": "got"
+     },
+     {
+      "begin": 66.526,
+      "end": 66.767,
+      "content": "my"
+     },
+     {
+      "begin": 67.109,
+      "end": 67.27,
+      "content": "eyes"
+     },
+     {
+      "begin": 67.431,
+      "end": 67.471,
+      "content": "on"
+     },
+     {
+      "begin": 67.531,
+      "end": 67.591,
+      "content": "the"
+     },
+     {
+      "begin": 67.752,
+      "end": 68.073,
+      "content": "fucking"
+     },
+     {
+      "begin": 68.214,
+      "end": 68.576,
+      "content": "price,"
+     },
+     {
+      "begin": 68.676,
+      "end": 68.681,
+      "content": "yeah,"
+     }
+    ],
+    "align_score": 0.728
+   },
+   {
+    "begin": 68.681,
+    "end": 71.841,
+    "content": "yeah I ain't never switching sides, switching sides, yeah,",
+    "confidence": 0.957,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 68.681,
+      "end": 69.123,
+      "content": "yeah"
+     },
+     {
+      "begin": 69.605,
+      "end": 69.625,
+      "content": "I"
+     },
+     {
+      "begin": 69.826,
+      "end": 69.967,
+      "content": "ain't"
+     },
+     {
+      "begin": 69.987,
+      "end": 70.208,
+      "content": "never"
+     },
+     {
+      "begin": 70.308,
+      "end": 70.67,
+      "content": "switching"
+     },
+     {
+      "begin": 70.77,
+      "end": 71.172,
+      "content": "sides,"
+     },
+     {
+      "begin": 71.212,
+      "end": 71.534,
+      "content": "switching"
+     },
+     {
+      "begin": 71.634,
+      "end": 71.841,
+      "content": "sides,"
+     },
+     {
+      "begin": 71.841,
+      "end": 71.841,
+      "content": "yeah,"
+     }
+    ],
+    "align_score": 0.412
+   },
+   {
+    "begin": 71.841,
+    "end": 74.897,
+    "content": "yeah Fuck the other side, I'm just with my",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 71.841,
+      "end": 72.444,
+      "content": "yeah"
+     },
+     {
+      "begin": 72.926,
+      "end": 73.067,
+      "content": "Fuck"
+     },
+     {
+      "begin": 73.148,
+      "end": 73.228,
+      "content": "the"
+     },
+     {
+      "begin": 73.409,
+      "end": 73.59,
+      "content": "other"
+     },
+     {
+      "begin": 73.751,
+      "end": 74.093,
+      "content": "side,"
+     },
+     {
+      "begin": 74.153,
+      "end": 74.314,
+      "content": "I'm"
+     },
+     {
+      "begin": 74.394,
+      "end": 74.535,
+      "content": "just"
+     },
+     {
+      "begin": 74.615,
+      "end": 74.776,
+      "content": "with"
+     },
+     {
+      "begin": 74.816,
+      "end": 74.897,
+      "content": "my"
+     }
+    ],
+    "align_score": 0.51
+   },
+   {
+    "begin": 75.044,
+    "end": 77.962,
+    "content": "guys, yeah, yeah All my niggas down the right,",
+    "confidence": 0.979,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 75.044,
+      "end": 75.385,
+      "content": "guys,"
+     },
+     {
+      "begin": 75.506,
+      "end": 75.888,
+      "content": "yeah,"
+     },
+     {
+      "begin": 75.948,
+      "end": 76.068,
+      "content": "yeah"
+     },
+     {
+      "begin": 76.45,
+      "end": 76.551,
+      "content": "All"
+     },
+     {
+      "begin": 76.571,
+      "end": 76.691,
+      "content": "my"
+     },
+     {
+      "begin": 76.812,
+      "end": 77.134,
+      "content": "niggas"
+     },
+     {
+      "begin": 77.174,
+      "end": 77.395,
+      "content": "down"
+     },
+     {
+      "begin": 77.415,
+      "end": 77.495,
+      "content": "the"
+     },
+     {
+      "begin": 77.656,
+      "end": 77.962,
+      "content": "right,"
+     }
+    ],
+    "align_score": 0.488
+   },
+   {
+    "begin": 77.962,
+    "end": 80.18,
+    "content": "down the right, yeah, yeah I just caught another",
+    "confidence": 0.984,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 77.962,
+      "end": 78.244,
+      "content": "down"
+     },
+     {
+      "begin": 78.284,
+      "end": 78.365,
+      "content": "the"
+     },
+     {
+      "begin": 78.525,
+      "end": 78.847,
+      "content": "right,"
+     },
+     {
+      "begin": 78.968,
+      "end": 79.33,
+      "content": "yeah,"
+     },
+     {
+      "begin": 79.39,
+      "end": 79.47,
+      "content": "yeah"
+     },
+     {
+      "begin": 79.812,
+      "end": 79.832,
+      "content": "I"
+     },
+     {
+      "begin": 79.913,
+      "end": 80.074,
+      "content": "just"
+     },
+     {
+      "begin": 80.18,
+      "end": 80.18,
+      "content": "caught"
+     },
+     {
+      "begin": 80.18,
+      "end": 80.18,
+      "content": "another"
+     }
+    ],
+    "align_score": 0.431
+   },
+   {
+    "begin": 80.18,
+    "end": 84.485,
+    "content": "flight, what a life, yeah, yeah Bitches always choosing,",
+    "confidence": 0.956,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 80.18,
+      "end": 81.305,
+      "content": "flight,"
+     },
+     {
+      "begin": 81.506,
+      "end": 81.626,
+      "content": "what"
+     },
+     {
+      "begin": 81.727,
+      "end": 81.747,
+      "content": "a"
+     },
+     {
+      "begin": 81.908,
+      "end": 82.229,
+      "content": "life,"
+     },
+     {
+      "begin": 82.329,
+      "end": 82.651,
+      "content": "yeah,"
+     },
+     {
+      "begin": 82.731,
+      "end": 82.872,
+      "content": "yeah"
+     },
+     {
+      "begin": 83.213,
+      "end": 83.514,
+      "content": "Bitches"
+     },
+     {
+      "begin": 83.695,
+      "end": 83.936,
+      "content": "always"
+     },
+     {
+      "begin": 84.016,
+      "end": 84.485,
+      "content": "choosing,"
+     }
+    ],
+    "align_score": 0.6
+   },
+   {
+    "begin": 84.485,
+    "end": 85.736,
+    "content": "bitches always choosing",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 84.485,
+      "end": 84.788,
+      "content": "bitches"
+     },
+     {
+      "begin": 84.969,
+      "end": 85.232,
+      "content": "always"
+     },
+     {
+      "begin": 85.292,
+      "end": 85.736,
+      "content": "choosing"
+     }
+    ],
+    "align_score": 0.644
+   },
+   {
+    "begin": 86.623,
+    "end": 90.103,
+    "content": "Bitches always choosin', bitches choosin' right, yeah, yeah I'm",
+    "confidence": 0.827,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 86.623,
+      "end": 86.944,
+      "content": "Bitches"
+     },
+     {
+      "begin": 87.105,
+      "end": 87.346,
+      "content": "always"
+     },
+     {
+      "begin": 87.426,
+      "end": 87.727,
+      "content": "choosin',"
+     },
+     {
+      "begin": 87.908,
+      "end": 88.23,
+      "content": "bitches"
+     },
+     {
+      "begin": 88.29,
+      "end": 88.611,
+      "content": "choosin'"
+     },
+     {
+      "begin": 88.772,
+      "end": 89.113,
+      "content": "right,"
+     },
+     {
+      "begin": 89.214,
+      "end": 89.535,
+      "content": "yeah,"
+     },
+     {
+      "begin": 89.675,
+      "end": 90.103,
+      "content": "yeah"
+     },
+     {
+      "begin": 90.103,
+      "end": 90.103,
+      "content": "I'm"
+     }
+    ],
+    "align_score": 0.624
+   },
+   {
+    "begin": 90.103,
+    "end": 92.665,
+    "content": "in all my Q's and P's, dotting I's and",
+    "confidence": 0.875,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 90.103,
+      "end": 90.264,
+      "content": "in"
+     },
+     {
+      "begin": 90.365,
+      "end": 90.445,
+      "content": "all"
+     },
+     {
+      "begin": 90.465,
+      "end": 90.526,
+      "content": "my"
+     },
+     {
+      "begin": 90.666,
+      "end": 90.928,
+      "content": "Q's"
+     },
+     {
+      "begin": 91.029,
+      "end": 91.109,
+      "content": "and"
+     },
+     {
+      "begin": 91.19,
+      "end": 91.471,
+      "content": "P's,"
+     },
+     {
+      "begin": 91.552,
+      "end": 91.793,
+      "content": "dotting"
+     },
+     {
+      "begin": 92.015,
+      "end": 92.115,
+      "content": "I's"
+     },
+     {
+      "begin": 92.665,
+      "end": 92.665,
+      "content": "and"
+     }
+    ],
+    "align_score": 0.321
+   },
+   {
+    "begin": 92.665,
+    "end": 94.821,
+    "content": "crossin' T's, niggas ain't crossin' me Put some respect",
+    "confidence": 0.954,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 92.665,
+      "end": 93.107,
+      "content": "crossin'"
+     },
+     {
+      "begin": 93.207,
+      "end": 93.408,
+      "content": "T's,"
+     },
+     {
+      "begin": 93.509,
+      "end": 93.75,
+      "content": "niggas"
+     },
+     {
+      "begin": 93.77,
+      "end": 93.87,
+      "content": "ain't"
+     },
+     {
+      "begin": 93.931,
+      "end": 94.393,
+      "content": "crossin'"
+     },
+     {
+      "begin": 94.554,
+      "end": 94.614,
+      "content": "me"
+     },
+     {
+      "begin": 94.795,
+      "end": 94.821,
+      "content": "Put"
+     },
+     {
+      "begin": 94.821,
+      "end": 94.821,
+      "content": "some"
+     },
+     {
+      "begin": 94.821,
+      "end": 94.821,
+      "content": "respect"
+     }
+    ],
+    "align_score": 0.653
+   },
+   {
+    "begin": 94.821,
+    "end": 96.46,
+    "content": "in your toe when you talk to me All",
+    "confidence": 0.933,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 94.821,
+      "end": 94.861,
+      "content": "in"
+     },
+     {
+      "begin": 94.901,
+      "end": 95.022,
+      "content": "your"
+     },
+     {
+      "begin": 95.062,
+      "end": 95.304,
+      "content": "toe"
+     },
+     {
+      "begin": 95.365,
+      "end": 95.445,
+      "content": "when"
+     },
+     {
+      "begin": 95.485,
+      "end": 95.707,
+      "content": "you"
+     },
+     {
+      "begin": 96.029,
+      "end": 96.291,
+      "content": "talk"
+     },
+     {
+      "begin": 96.371,
+      "end": 96.46,
+      "content": "to"
+     },
+     {
+      "begin": 96.46,
+      "end": 96.46,
+      "content": "me"
+     },
+     {
+      "begin": 96.46,
+      "end": 96.46,
+      "content": "All"
+     }
+    ],
+    "align_score": 0.461
+   },
+   {
+    "begin": 96.46,
+    "end": 99.077,
+    "content": "of that talk is cheap, y 'all niggas option",
+    "confidence": 0.94,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 96.46,
+      "end": 96.963,
+      "content": "of"
+     },
+     {
+      "begin": 97.024,
+      "end": 97.125,
+      "content": "that"
+     },
+     {
+      "begin": 97.306,
+      "end": 97.608,
+      "content": "talk"
+     },
+     {
+      "begin": 97.708,
+      "end": 97.809,
+      "content": "is"
+     },
+     {
+      "begin": 97.889,
+      "end": 98.091,
+      "content": "cheap,"
+     },
+     {
+      "begin": 98.191,
+      "end": 98.211,
+      "content": "y"
+     },
+     {
+      "begin": 98.232,
+      "end": 98.352,
+      "content": "'all"
+     },
+     {
+      "begin": 98.373,
+      "end": 98.534,
+      "content": "niggas"
+     },
+     {
+      "begin": 98.755,
+      "end": 99.077,
+      "content": "option"
+     }
+    ],
+    "align_score": 0.283
+   },
+   {
+    "begin": 99.164,
+    "end": 102.323,
+    "content": "three scrubs, oxyclean, I am the GOAT Y 'all",
+    "confidence": 0.846,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 99.164,
+      "end": 99.344,
+      "content": "three"
+     },
+     {
+      "begin": 99.405,
+      "end": 99.706,
+      "content": "scrubs,"
+     },
+     {
+      "begin": 100.068,
+      "end": 100.71,
+      "content": "oxyclean,"
+     },
+     {
+      "begin": 100.871,
+      "end": 100.891,
+      "content": "I"
+     },
+     {
+      "begin": 100.972,
+      "end": 101.032,
+      "content": "am"
+     },
+     {
+      "begin": 101.072,
+      "end": 101.132,
+      "content": "the"
+     },
+     {
+      "begin": 101.233,
+      "end": 101.434,
+      "content": "GOAT"
+     },
+     {
+      "begin": 102.076,
+      "end": 102.097,
+      "content": "Y"
+     },
+     {
+      "begin": 102.157,
+      "end": 102.323,
+      "content": "'all"
+     }
+    ],
+    "align_score": 0.708
+   },
+   {
+    "begin": 102.323,
+    "end": 105.398,
+    "content": "some sheep, yeah, yeah, niggas on the other side,",
+    "confidence": 0.944,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 102.323,
+      "end": 102.504,
+      "content": "some"
+     },
+     {
+      "begin": 102.604,
+      "end": 102.845,
+      "content": "sheep,"
+     },
+     {
+      "begin": 102.946,
+      "end": 103.328,
+      "content": "yeah,"
+     },
+     {
+      "begin": 103.368,
+      "end": 103.529,
+      "content": "yeah,"
+     },
+     {
+      "begin": 103.81,
+      "end": 104.192,
+      "content": "niggas"
+     },
+     {
+      "begin": 104.333,
+      "end": 104.393,
+      "content": "on"
+     },
+     {
+      "begin": 104.433,
+      "end": 104.513,
+      "content": "the"
+     },
+     {
+      "begin": 104.694,
+      "end": 104.895,
+      "content": "other"
+     },
+     {
+      "begin": 105.036,
+      "end": 105.398,
+      "content": "side,"
+     }
+    ],
+    "align_score": 0.532
+   },
+   {
+    "begin": 105.483,
+    "end": 108.617,
+    "content": "no surprise, yeah, yeah I've got my eyes on",
+    "confidence": 0.982,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 105.483,
+      "end": 105.563,
+      "content": "no"
+     },
+     {
+      "begin": 105.664,
+      "end": 106.266,
+      "content": "surprise,"
+     },
+     {
+      "begin": 106.367,
+      "end": 106.628,
+      "content": "yeah,"
+     },
+     {
+      "begin": 106.829,
+      "end": 106.909,
+      "content": "yeah"
+     },
+     {
+      "begin": 107.271,
+      "end": 107.392,
+      "content": "I've"
+     },
+     {
+      "begin": 107.432,
+      "end": 107.592,
+      "content": "got"
+     },
+     {
+      "begin": 107.673,
+      "end": 107.914,
+      "content": "my"
+     },
+     {
+      "begin": 108.256,
+      "end": 108.436,
+      "content": "eyes"
+     },
+     {
+      "begin": 108.577,
+      "end": 108.617,
+      "content": "on"
+     }
+    ],
+    "align_score": 0.773
+   },
+   {
+    "begin": 108.683,
+    "end": 111.903,
+    "content": "the fuckin' price, yeah, yeah I ain't never switchin'",
+    "confidence": 0.95,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 108.683,
+      "end": 108.743,
+      "content": "the"
+     },
+     {
+      "begin": 108.884,
+      "end": 109.205,
+      "content": "fuckin'"
+     },
+     {
+      "begin": 109.346,
+      "end": 109.728,
+      "content": "price,"
+     },
+     {
+      "begin": 109.808,
+      "end": 110.15,
+      "content": "yeah,"
+     },
+     {
+      "begin": 110.17,
+      "end": 110.31,
+      "content": "yeah"
+     },
+     {
+      "begin": 110.732,
+      "end": 110.752,
+      "content": "I"
+     },
+     {
+      "begin": 110.893,
+      "end": 111.094,
+      "content": "ain't"
+     },
+     {
+      "begin": 111.154,
+      "end": 111.295,
+      "content": "never"
+     },
+     {
+      "begin": 111.436,
+      "end": 111.903,
+      "content": "switchin'"
+     }
+    ],
+    "align_score": 0.427
+   },
+   {
+    "begin": 111.903,
+    "end": 115.384,
+    "content": "sides, switchin' sides, yeah, yeah Fuck the other side,",
+    "confidence": 0.876,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 111.903,
+      "end": 112.305,
+      "content": "sides,"
+     },
+     {
+      "begin": 112.365,
+      "end": 112.666,
+      "content": "switchin'"
+     },
+     {
+      "begin": 112.747,
+      "end": 113.168,
+      "content": "sides,"
+     },
+     {
+      "begin": 113.229,
+      "end": 113.47,
+      "content": "yeah,"
+     },
+     {
+      "begin": 113.63,
+      "end": 113.771,
+      "content": "yeah"
+     },
+     {
+      "begin": 114.072,
+      "end": 114.213,
+      "content": "Fuck"
+     },
+     {
+      "begin": 114.293,
+      "end": 114.354,
+      "content": "the"
+     },
+     {
+      "begin": 114.575,
+      "end": 114.735,
+      "content": "other"
+     },
+     {
+      "begin": 114.896,
+      "end": 115.384,
+      "content": "side,"
+     }
+    ],
+    "align_score": 0.496
+   },
+   {
+    "begin": 115.384,
+    "end": 117.628,
+    "content": "when I come to the function, talk to me",
+    "confidence": 0.94,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 115.384,
+      "end": 115.504,
+      "content": "when"
+     },
+     {
+      "begin": 115.605,
+      "end": 115.625,
+      "content": "I"
+     },
+     {
+      "begin": 115.746,
+      "end": 116.048,
+      "content": "come"
+     },
+     {
+      "begin": 116.068,
+      "end": 116.188,
+      "content": "to"
+     },
+     {
+      "begin": 116.229,
+      "end": 116.309,
+      "content": "the"
+     },
+     {
+      "begin": 116.41,
+      "end": 116.872,
+      "content": "function,"
+     },
+     {
+      "begin": 117.013,
+      "end": 117.235,
+      "content": "talk"
+     },
+     {
+      "begin": 117.335,
+      "end": 117.376,
+      "content": "to"
+     },
+     {
+      "begin": 117.436,
+      "end": 117.628,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.632
+   },
+   {
+    "begin": 117.628,
+    "end": 118.417,
+    "content": "nicely.",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 117.628,
+      "end": 118.417,
+      "content": "nicely."
+     }
+    ],
+    "align_score": 0.854
+   },
+   {
+    "begin": 119.005,
+    "end": 121.678,
+    "content": "I come to the function, polar bear icy.",
+    "confidence": 0.934,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 119.005,
+      "end": 119.025,
+      "content": "I"
+     },
+     {
+      "begin": 119.166,
+      "end": 119.427,
+      "content": "come"
+     },
+     {
+      "begin": 119.507,
+      "end": 119.568,
+      "content": "to"
+     },
+     {
+      "begin": 119.628,
+      "end": 119.688,
+      "content": "the"
+     },
+     {
+      "begin": 119.769,
+      "end": 120.291,
+      "content": "function,"
+     },
+     {
+      "begin": 120.392,
+      "end": 120.693,
+      "content": "polar"
+     },
+     {
+      "begin": 120.733,
+      "end": 120.874,
+      "content": "bear"
+     },
+     {
+      "begin": 121.196,
+      "end": 121.678,
+      "content": "icy."
+     }
+    ],
+    "align_score": 0.611
+   },
+   {
+    "begin": 122.264,
+    "end": 124.629,
+    "content": "I'ma have to back up every bad bitch that",
+    "confidence": 0.972,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 122.264,
+      "end": 122.385,
+      "content": "I'ma"
+     },
+     {
+      "begin": 122.405,
+      "end": 122.626,
+      "content": "have"
+     },
+     {
+      "begin": 122.707,
+      "end": 122.767,
+      "content": "to"
+     },
+     {
+      "begin": 122.827,
+      "end": 123.069,
+      "content": "back"
+     },
+     {
+      "begin": 123.27,
+      "end": 123.33,
+      "content": "up"
+     },
+     {
+      "begin": 123.431,
+      "end": 123.572,
+      "content": "every"
+     },
+     {
+      "begin": 123.672,
+      "end": 123.894,
+      "content": "bad"
+     },
+     {
+      "begin": 124.215,
+      "end": 124.629,
+      "content": "bitch"
+     },
+     {
+      "begin": 124.629,
+      "end": 124.629,
+      "content": "that"
+     }
+    ],
+    "align_score": 0.385
+   },
+   {
+    "begin": 124.629,
+    "end": 125.061,
+    "content": "I see.",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 124.629,
+      "end": 124.649,
+      "content": "I"
+     },
+     {
+      "begin": 124.911,
+      "end": 125.061,
+      "content": "see."
+     }
+    ],
+    "align_score": 0.746
+   },
+   {
+    "begin": 125.061,
+    "end": 128.82,
+    "content": "All my whole crew behind me, shining brightly.",
+    "confidence": 0.864,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 125.061,
+      "end": 125.302,
+      "content": "All"
+     },
+     {
+      "begin": 125.764,
+      "end": 125.925,
+      "content": "my"
+     },
+     {
+      "begin": 126.005,
+      "end": 126.206,
+      "content": "whole"
+     },
+     {
+      "begin": 126.287,
+      "end": 126.488,
+      "content": "crew"
+     },
+     {
+      "begin": 126.568,
+      "end": 126.991,
+      "content": "behind"
+     },
+     {
+      "begin": 127.252,
+      "end": 127.292,
+      "content": "me,"
+     },
+     {
+      "begin": 127.352,
+      "end": 127.795,
+      "content": "shining"
+     },
+     {
+      "begin": 127.895,
+      "end": 128.82,
+      "content": "brightly."
+     }
+    ],
+    "align_score": 0.594
+   },
+   {
+    "begin": 148.38,
+    "end": 149.28,
+    "content": "Thank you.",
+    "confidence": 0.553,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 148.38,
+      "end": 149.28,
+      "content": "Thank"
+     },
+     {
+      "begin": 149.28,
+      "end": 149.28,
+      "content": "you."
+     }
+    ],
+    "align_score": 0
+   },
+   {
+    "begin": 149.28,
+    "end": 150.44,
+    "content": "Thank you.",
+    "confidence": 0.515,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 149.28,
+      "end": 150.26,
+      "content": "Thank"
+     },
+     {
+      "begin": 150.26,
+      "end": 150.44,
+      "content": "you."
+     }
+    ],
+    "align_score": 0
+   }
+  ]
+ }
+}

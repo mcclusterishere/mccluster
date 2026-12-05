@@ -1,0 +1,1752 @@
+{
+ "duration_seconds": 98,
+ "language": "en",
+ "songTitle": "One Gon' Ride (feat. Jiddy)",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:00:29.349Z",
+  "confidence": 0.902,
+  "mismatched_lines": 1,
+  "sheet_lines": 0,
+  "heard_words": 276,
+  "ctc_aligned_lines": 32,
+  "timing": {
+   "align_seconds": 11.9,
+   "separate_seconds": 54.8,
+   "asr_seconds": 45.2,
+   "map_seconds": 0
+  }
+ },
+ "plain": "Ooh -la -la, yeah Ooh -na -na, yeah\nGot one gon'\nride Ooh -na -na, yeah Got one gon' ride\nfor me Ooh -na -na, yeah Gon' ride for\nme I got one gon' ride for me Skateboard\nalways on the grind for me I got one\ngon' ride for me Never runnin' late on time\nfor me Ooh, nah, nah, yeah\nGot one gon' fly Ooh, nah, nah, yeah Go\nride, no, you go ride, yeah Yeah, I know\nyou gon' ride for me Not a dime, you\na dime And I love the way you shinin'\nShorty, you will fly to me I'm lookin' for\nan island ting Who wanna hit the islands Please\ntake this flight Now we on a vibrant beach\nAnd life's a peach Don't know if it's the\nsky, the breeze It might be heat She lookin'\nlike my wife -to -be You might just be\nHey,\nI got one gon' ride for me My chick\na dime, but she never drop a dime on\nme Throw it back one time, baby, grind on\nme I don't drink, but she wanna sip wine\nwith me Hey, said she wanna sip wine with\nme She don't want the money, she just want\nthe time for me Said she just want the\ntime for me Pulled a case and she almost\ndid the time for me Ooh, nah, nah, yeah\nGot one gon' ride for me Ooh, nah, nah,\nyeah\nGon' ride for me I got one go right\nfor me Skateboard always on the grind for me\nI got one go right for me Never running\nlate on time for me",
+ "timed": {
+  "line": [
+   {
+    "begin": 1.043,
+    "end": 7.82,
+    "content": "Ooh -la -la, yeah Ooh -na -na, yeah",
+    "confidence": 0.751,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 1.043,
+      "end": 1.203,
+      "content": "Ooh"
+     },
+     {
+      "begin": 1.363,
+      "end": 1.484,
+      "content": "-la"
+     },
+     {
+      "begin": 1.604,
+      "end": 1.985,
+      "content": "-la,"
+     },
+     {
+      "begin": 2.206,
+      "end": 3.308,
+      "content": "yeah"
+     },
+     {
+      "begin": 5.714,
+      "end": 5.895,
+      "content": "Ooh"
+     },
+     {
+      "begin": 6.015,
+      "end": 6.156,
+      "content": "-na"
+     },
+     {
+      "begin": 6.316,
+      "end": 6.837,
+      "content": "-na,"
+     },
+     {
+      "begin": 6.938,
+      "end": 7.82,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.284
+   },
+   {
+    "begin": 7.98,
+    "end": 8.72,
+    "content": "Got one gon'",
+    "confidence": 0.67,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 7.98,
+      "end": 8.28,
+      "content": "Got"
+     },
+     {
+      "begin": 8.28,
+      "end": 8.5,
+      "content": "one"
+     },
+     {
+      "begin": 8.5,
+      "end": 8.72,
+      "content": "gon'"
+     }
+    ],
+    "align_score": 0.069
+   },
+   {
+    "begin": 8.9,
+    "end": 13.28,
+    "content": "ride Ooh -na -na, yeah Got one gon' ride",
+    "confidence": 0.931,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 8.9,
+      "end": 9.402,
+      "content": "ride"
+     },
+     {
+      "begin": 10.346,
+      "end": 10.546,
+      "content": "Ooh"
+     },
+     {
+      "begin": 10.647,
+      "end": 10.787,
+      "content": "-na"
+     },
+     {
+      "begin": 10.948,
+      "end": 11.53,
+      "content": "-na,"
+     },
+     {
+      "begin": 12.012,
+      "end": 12.353,
+      "content": "yeah"
+     },
+     {
+      "begin": 12.694,
+      "end": 12.935,
+      "content": "Got"
+     },
+     {
+      "begin": 13.115,
+      "end": 13.236,
+      "content": "one"
+     },
+     {
+      "begin": 13.28,
+      "end": 13.28,
+      "content": "gon'"
+     },
+     {
+      "begin": 13.28,
+      "end": 13.28,
+      "content": "ride"
+     }
+    ],
+    "align_score": 0.34
+   },
+   {
+    "begin": 13.28,
+    "end": 18.643,
+    "content": "for me Ooh -na -na, yeah Gon' ride for",
+    "confidence": 0.917,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.28,
+      "end": 13.541,
+      "content": "for"
+     },
+     {
+      "begin": 13.963,
+      "end": 14.063,
+      "content": "me"
+     },
+     {
+      "begin": 15.006,
+      "end": 15.227,
+      "content": "Ooh"
+     },
+     {
+      "begin": 15.307,
+      "end": 15.427,
+      "content": "-na"
+     },
+     {
+      "begin": 15.608,
+      "end": 16.13,
+      "content": "-na,"
+     },
+     {
+      "begin": 16.23,
+      "end": 17.314,
+      "content": "yeah"
+     },
+     {
+      "begin": 17.916,
+      "end": 18.157,
+      "content": "Gon'"
+     },
+     {
+      "begin": 18.297,
+      "end": 18.643,
+      "content": "ride"
+     },
+     {
+      "begin": 18.643,
+      "end": 18.643,
+      "content": "for"
+     }
+    ],
+    "align_score": 0.352
+   },
+   {
+    "begin": 18.643,
+    "end": 21.781,
+    "content": "me I got one gon' ride for me Skateboard",
+    "confidence": 0.914,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 18.643,
+      "end": 18.763,
+      "content": "me"
+     },
+     {
+      "begin": 19.566,
+      "end": 19.587,
+      "content": "I"
+     },
+     {
+      "begin": 19.687,
+      "end": 19.888,
+      "content": "got"
+     },
+     {
+      "begin": 20.089,
+      "end": 20.209,
+      "content": "one"
+     },
+     {
+      "begin": 20.269,
+      "end": 20.551,
+      "content": "gon'"
+     },
+     {
+      "begin": 20.591,
+      "end": 20.812,
+      "content": "ride"
+     },
+     {
+      "begin": 20.832,
+      "end": 20.912,
+      "content": "for"
+     },
+     {
+      "begin": 20.952,
+      "end": 21.053,
+      "content": "me"
+     },
+     {
+      "begin": 21.655,
+      "end": 21.781,
+      "content": "Skateboard"
+     }
+    ],
+    "align_score": 0.621
+   },
+   {
+    "begin": 21.781,
+    "end": 24.32,
+    "content": "always on the grind for me I got one",
+    "confidence": 0.92,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 21.781,
+      "end": 22.545,
+      "content": "always"
+     },
+     {
+      "begin": 22.645,
+      "end": 22.706,
+      "content": "on"
+     },
+     {
+      "begin": 22.746,
+      "end": 22.806,
+      "content": "the"
+     },
+     {
+      "begin": 22.866,
+      "end": 23.148,
+      "content": "grind"
+     },
+     {
+      "begin": 23.208,
+      "end": 23.309,
+      "content": "for"
+     },
+     {
+      "begin": 23.429,
+      "end": 23.832,
+      "content": "me"
+     },
+     {
+      "begin": 24.234,
+      "end": 24.254,
+      "content": "I"
+     },
+     {
+      "begin": 24.32,
+      "end": 24.32,
+      "content": "got"
+     },
+     {
+      "begin": 24.32,
+      "end": 24.32,
+      "content": "one"
+     }
+    ],
+    "align_score": 0.493
+   },
+   {
+    "begin": 24.32,
+    "end": 27.542,
+    "content": "gon' ride for me Never runnin' late on time",
+    "confidence": 0.979,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 24.32,
+      "end": 24.843,
+      "content": "gon'"
+     },
+     {
+      "begin": 24.923,
+      "end": 25.225,
+      "content": "ride"
+     },
+     {
+      "begin": 25.426,
+      "end": 25.567,
+      "content": "for"
+     },
+     {
+      "begin": 25.627,
+      "end": 25.707,
+      "content": "me"
+     },
+     {
+      "begin": 26.391,
+      "end": 26.592,
+      "content": "Never"
+     },
+     {
+      "begin": 26.672,
+      "end": 26.933,
+      "content": "runnin'"
+     },
+     {
+      "begin": 26.993,
+      "end": 27.275,
+      "content": "late"
+     },
+     {
+      "begin": 27.375,
+      "end": 27.436,
+      "content": "on"
+     },
+     {
+      "begin": 27.542,
+      "end": 27.542,
+      "content": "time"
+     }
+    ],
+    "align_score": 0.437
+   },
+   {
+    "begin": 27.542,
+    "end": 31.12,
+    "content": "for me Ooh, nah, nah, yeah",
+    "confidence": 0.804,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 27.542,
+      "end": 27.924,
+      "content": "for"
+     },
+     {
+      "begin": 27.984,
+      "end": 28.065,
+      "content": "me"
+     },
+     {
+      "begin": 28.989,
+      "end": 29.19,
+      "content": "Ooh,"
+     },
+     {
+      "begin": 29.311,
+      "end": 29.472,
+      "content": "nah,"
+     },
+     {
+      "begin": 29.632,
+      "end": 30.195,
+      "content": "nah,"
+     },
+     {
+      "begin": 30.416,
+      "end": 31.12,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.233
+   },
+   {
+    "begin": 31.323,
+    "end": 36.238,
+    "content": "Got one gon' fly Ooh, nah, nah, yeah Go",
+    "confidence": 0.793,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 31.323,
+      "end": 31.543,
+      "content": "Got"
+     },
+     {
+      "begin": 31.724,
+      "end": 31.864,
+      "content": "one"
+     },
+     {
+      "begin": 31.924,
+      "end": 32.085,
+      "content": "gon'"
+     },
+     {
+      "begin": 32.165,
+      "end": 32.286,
+      "content": "fly"
+     },
+     {
+      "begin": 32.667,
+      "end": 33.128,
+      "content": "Ooh,"
+     },
+     {
+      "begin": 33.951,
+      "end": 34.152,
+      "content": "nah,"
+     },
+     {
+      "begin": 34.252,
+      "end": 34.814,
+      "content": "nah,"
+     },
+     {
+      "begin": 34.854,
+      "end": 35.596,
+      "content": "yeah"
+     },
+     {
+      "begin": 36.018,
+      "end": 36.238,
+      "content": "Go"
+     }
+    ],
+    "align_score": 0.362
+   },
+   {
+    "begin": 36.284,
+    "end": 38.717,
+    "content": "ride, no, you go ride, yeah Yeah, I know",
+    "confidence": 0.888,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.284,
+      "end": 36.686,
+      "content": "ride,"
+     },
+     {
+      "begin": 36.746,
+      "end": 36.847,
+      "content": "no,"
+     },
+     {
+      "begin": 36.947,
+      "end": 37.068,
+      "content": "you"
+     },
+     {
+      "begin": 37.168,
+      "end": 37.349,
+      "content": "go"
+     },
+     {
+      "begin": 37.43,
+      "end": 37.892,
+      "content": "ride,"
+     },
+     {
+      "begin": 37.933,
+      "end": 38.033,
+      "content": "yeah"
+     },
+     {
+      "begin": 38.295,
+      "end": 38.435,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 38.496,
+      "end": 38.516,
+      "content": "I"
+     },
+     {
+      "begin": 38.596,
+      "end": 38.717,
+      "content": "know"
+     }
+    ],
+    "align_score": 0.309
+   },
+   {
+    "begin": 38.784,
+    "end": 40.321,
+    "content": "you gon' ride for me Not a dime, you",
+    "confidence": 0.962,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 38.784,
+      "end": 38.865,
+      "content": "you"
+     },
+     {
+      "begin": 38.925,
+      "end": 39.106,
+      "content": "gon'"
+     },
+     {
+      "begin": 39.227,
+      "end": 39.448,
+      "content": "ride"
+     },
+     {
+      "begin": 39.488,
+      "end": 39.569,
+      "content": "for"
+     },
+     {
+      "begin": 39.649,
+      "end": 39.75,
+      "content": "me"
+     },
+     {
+      "begin": 40.112,
+      "end": 40.253,
+      "content": "Not"
+     },
+     {
+      "begin": 40.321,
+      "end": 40.321,
+      "content": "a"
+     },
+     {
+      "begin": 40.321,
+      "end": 40.321,
+      "content": "dime,"
+     },
+     {
+      "begin": 40.321,
+      "end": 40.321,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.552
+   },
+   {
+    "begin": 40.321,
+    "end": 42.697,
+    "content": "a dime And I love the way you shinin'",
+    "confidence": 0.869,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 40.321,
+      "end": 40.341,
+      "content": "a"
+     },
+     {
+      "begin": 40.422,
+      "end": 40.603,
+      "content": "dime"
+     },
+     {
+      "begin": 40.845,
+      "end": 40.925,
+      "content": "And"
+     },
+     {
+      "begin": 41.086,
+      "end": 41.106,
+      "content": "I"
+     },
+     {
+      "begin": 41.187,
+      "end": 41.348,
+      "content": "love"
+     },
+     {
+      "begin": 41.63,
+      "end": 41.771,
+      "content": "the"
+     },
+     {
+      "begin": 41.791,
+      "end": 41.871,
+      "content": "way"
+     },
+     {
+      "begin": 41.932,
+      "end": 42.012,
+      "content": "you"
+     },
+     {
+      "begin": 42.073,
+      "end": 42.697,
+      "content": "shinin'"
+     }
+    ],
+    "align_score": 0.441
+   },
+   {
+    "begin": 43.224,
+    "end": 44.601,
+    "content": "Shorty, you will fly to me I'm lookin' for",
+    "confidence": 0.836,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 43.224,
+      "end": 43.486,
+      "content": "Shorty,"
+     },
+     {
+      "begin": 43.566,
+      "end": 43.647,
+      "content": "you"
+     },
+     {
+      "begin": 43.707,
+      "end": 43.848,
+      "content": "will"
+     },
+     {
+      "begin": 43.909,
+      "end": 44.049,
+      "content": "fly"
+     },
+     {
+      "begin": 44.17,
+      "end": 44.231,
+      "content": "to"
+     },
+     {
+      "begin": 44.311,
+      "end": 44.392,
+      "content": "me"
+     },
+     {
+      "begin": 44.573,
+      "end": 44.601,
+      "content": "I'm"
+     },
+     {
+      "begin": 44.601,
+      "end": 44.601,
+      "content": "lookin'"
+     },
+     {
+      "begin": 44.601,
+      "end": 44.601,
+      "content": "for"
+     }
+    ],
+    "align_score": 0.611
+   },
+   {
+    "begin": 44.601,
+    "end": 47.457,
+    "content": "an island ting Who wanna hit the islands Please",
+    "confidence": 0.958,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 44.601,
+      "end": 44.902,
+      "content": "an"
+     },
+     {
+      "begin": 45.385,
+      "end": 45.667,
+      "content": "island"
+     },
+     {
+      "begin": 45.747,
+      "end": 45.948,
+      "content": "ting"
+     },
+     {
+      "begin": 46.009,
+      "end": 46.109,
+      "content": "Who"
+     },
+     {
+      "begin": 46.19,
+      "end": 46.371,
+      "content": "wanna"
+     },
+     {
+      "begin": 46.411,
+      "end": 46.552,
+      "content": "hit"
+     },
+     {
+      "begin": 46.612,
+      "end": 46.793,
+      "content": "the"
+     },
+     {
+      "begin": 46.813,
+      "end": 47.175,
+      "content": "islands"
+     },
+     {
+      "begin": 47.236,
+      "end": 47.457,
+      "content": "Please"
+     }
+    ],
+    "align_score": 0.682
+   },
+   {
+    "begin": 47.524,
+    "end": 49.797,
+    "content": "take this flight Now we on a vibrant beach",
+    "confidence": 0.994,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 47.524,
+      "end": 47.705,
+      "content": "take"
+     },
+     {
+      "begin": 47.766,
+      "end": 47.906,
+      "content": "this"
+     },
+     {
+      "begin": 47.947,
+      "end": 48.208,
+      "content": "flight"
+     },
+     {
+      "begin": 48.53,
+      "end": 48.65,
+      "content": "Now"
+     },
+     {
+      "begin": 48.691,
+      "end": 48.731,
+      "content": "we"
+     },
+     {
+      "begin": 48.831,
+      "end": 48.932,
+      "content": "on"
+     },
+     {
+      "begin": 49.012,
+      "end": 49.033,
+      "content": "a"
+     },
+     {
+      "begin": 49.133,
+      "end": 49.515,
+      "content": "vibrant"
+     },
+     {
+      "begin": 49.576,
+      "end": 49.797,
+      "content": "beach"
+     }
+    ],
+    "align_score": 0.848
+   },
+   {
+    "begin": 49.865,
+    "end": 51.364,
+    "content": "And life's a peach Don't know if it's the",
+    "confidence": 0.918,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 49.865,
+      "end": 49.925,
+      "content": "And"
+     },
+     {
+      "begin": 49.986,
+      "end": 50.207,
+      "content": "life's"
+     },
+     {
+      "begin": 50.308,
+      "end": 50.328,
+      "content": "a"
+     },
+     {
+      "begin": 50.409,
+      "end": 50.61,
+      "content": "peach"
+     },
+     {
+      "begin": 50.691,
+      "end": 50.812,
+      "content": "Don't"
+     },
+     {
+      "begin": 50.832,
+      "end": 50.993,
+      "content": "know"
+     },
+     {
+      "begin": 51.134,
+      "end": 51.215,
+      "content": "if"
+     },
+     {
+      "begin": 51.235,
+      "end": 51.364,
+      "content": "it's"
+     },
+     {
+      "begin": 51.364,
+      "end": 51.364,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.513
+   },
+   {
+    "begin": 51.364,
+    "end": 53.142,
+    "content": "sky, the breeze It might be heat She lookin'",
+    "confidence": 0.972,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 51.364,
+      "end": 51.565,
+      "content": "sky,"
+     },
+     {
+      "begin": 51.706,
+      "end": 51.787,
+      "content": "the"
+     },
+     {
+      "begin": 51.867,
+      "end": 52.149,
+      "content": "breeze"
+     },
+     {
+      "begin": 52.229,
+      "end": 52.27,
+      "content": "It"
+     },
+     {
+      "begin": 52.35,
+      "end": 52.511,
+      "content": "might"
+     },
+     {
+      "begin": 52.592,
+      "end": 52.672,
+      "content": "be"
+     },
+     {
+      "begin": 52.753,
+      "end": 52.954,
+      "content": "heat"
+     },
+     {
+      "begin": 53.034,
+      "end": 53.115,
+      "content": "She"
+     },
+     {
+      "begin": 53.142,
+      "end": 53.142,
+      "content": "lookin'"
+     }
+    ],
+    "align_score": 0.667
+   },
+   {
+    "begin": 53.142,
+    "end": 55.317,
+    "content": "like my wife -to -be You might just be",
+    "confidence": 0.987,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 53.142,
+      "end": 53.585,
+      "content": "like"
+     },
+     {
+      "begin": 53.646,
+      "end": 53.706,
+      "content": "my"
+     },
+     {
+      "begin": 53.786,
+      "end": 53.948,
+      "content": "wife"
+     },
+     {
+      "begin": 54.008,
+      "end": 54.068,
+      "content": "-to"
+     },
+     {
+      "begin": 54.209,
+      "end": 54.33,
+      "content": "-be"
+     },
+     {
+      "begin": 54.431,
+      "end": 54.531,
+      "content": "You"
+     },
+     {
+      "begin": 54.632,
+      "end": 54.813,
+      "content": "might"
+     },
+     {
+      "begin": 54.874,
+      "end": 55.015,
+      "content": "just"
+     },
+     {
+      "begin": 55.276,
+      "end": 55.317,
+      "content": "be"
+     }
+    ],
+    "align_score": 0.79
+   },
+   {
+    "begin": 55.792,
+    "end": 56.54,
+    "content": "Hey,",
+    "confidence": 0.44,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 55.792,
+      "end": 56.54,
+      "content": "Hey,"
+     }
+    ],
+    "align_score": 0.541
+   },
+   {
+    "begin": 56.984,
+    "end": 58.876,
+    "content": "I got one gon' ride for me My chick",
+    "confidence": 0.943,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 56.984,
+      "end": 57.004,
+      "content": "I"
+     },
+     {
+      "begin": 57.105,
+      "end": 57.246,
+      "content": "got"
+     },
+     {
+      "begin": 57.367,
+      "end": 57.487,
+      "content": "one"
+     },
+     {
+      "begin": 57.568,
+      "end": 57.769,
+      "content": "gon'"
+     },
+     {
+      "begin": 57.87,
+      "end": 58.071,
+      "content": "ride"
+     },
+     {
+      "begin": 58.132,
+      "end": 58.232,
+      "content": "for"
+     },
+     {
+      "begin": 58.293,
+      "end": 58.353,
+      "content": "me"
+     },
+     {
+      "begin": 58.574,
+      "end": 58.655,
+      "content": "My"
+     },
+     {
+      "begin": 58.715,
+      "end": 58.876,
+      "content": "chick"
+     }
+    ],
+    "align_score": 0.74
+   },
+   {
+    "begin": 58.904,
+    "end": 60.644,
+    "content": "a dime, but she never drop a dime on",
+    "confidence": 0.939,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 58.904,
+      "end": 58.925,
+      "content": "a"
+     },
+     {
+      "begin": 59.025,
+      "end": 59.287,
+      "content": "dime,"
+     },
+     {
+      "begin": 59.307,
+      "end": 59.408,
+      "content": "but"
+     },
+     {
+      "begin": 59.428,
+      "end": 59.509,
+      "content": "she"
+     },
+     {
+      "begin": 59.629,
+      "end": 59.79,
+      "content": "never"
+     },
+     {
+      "begin": 59.851,
+      "end": 60.012,
+      "content": "drop"
+     },
+     {
+      "begin": 60.072,
+      "end": 60.092,
+      "content": "a"
+     },
+     {
+      "begin": 60.193,
+      "end": 60.644,
+      "content": "dime"
+     },
+     {
+      "begin": 60.644,
+      "end": 60.644,
+      "content": "on"
+     }
+    ],
+    "align_score": 0.771
+   },
+   {
+    "begin": 60.644,
+    "end": 62.984,
+    "content": "me Throw it back one time, baby, grind on",
+    "confidence": 0.986,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 60.644,
+      "end": 60.724,
+      "content": "me"
+     },
+     {
+      "begin": 61.026,
+      "end": 61.187,
+      "content": "Throw"
+     },
+     {
+      "begin": 61.227,
+      "end": 61.287,
+      "content": "it"
+     },
+     {
+      "begin": 61.348,
+      "end": 61.549,
+      "content": "back"
+     },
+     {
+      "begin": 61.73,
+      "end": 61.83,
+      "content": "one"
+     },
+     {
+      "begin": 61.951,
+      "end": 62.172,
+      "content": "time,"
+     },
+     {
+      "begin": 62.233,
+      "end": 62.434,
+      "content": "baby,"
+     },
+     {
+      "begin": 62.514,
+      "end": 62.796,
+      "content": "grind"
+     },
+     {
+      "begin": 62.984,
+      "end": 62.984,
+      "content": "on"
+     }
+    ],
+    "align_score": 0.74
+   },
+   {
+    "begin": 62.984,
+    "end": 64.561,
+    "content": "me I don't drink, but she wanna sip wine",
+    "confidence": 0.983,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 62.984,
+      "end": 63.044,
+      "content": "me"
+     },
+     {
+      "begin": 63.427,
+      "end": 63.447,
+      "content": "I"
+     },
+     {
+      "begin": 63.507,
+      "end": 63.648,
+      "content": "don't"
+     },
+     {
+      "begin": 63.708,
+      "end": 63.889,
+      "content": "drink,"
+     },
+     {
+      "begin": 63.97,
+      "end": 64.091,
+      "content": "but"
+     },
+     {
+      "begin": 64.131,
+      "end": 64.191,
+      "content": "she"
+     },
+     {
+      "begin": 64.292,
+      "end": 64.493,
+      "content": "wanna"
+     },
+     {
+      "begin": 64.553,
+      "end": 64.561,
+      "content": "sip"
+     },
+     {
+      "begin": 64.561,
+      "end": 64.561,
+      "content": "wine"
+     }
+    ],
+    "align_score": 0.779
+   },
+   {
+    "begin": 64.561,
+    "end": 67.182,
+    "content": "with me Hey, said she wanna sip wine with",
+    "confidence": 0.963,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 64.561,
+      "end": 64.902,
+      "content": "with"
+     },
+     {
+      "begin": 65.345,
+      "end": 65.405,
+      "content": "me"
+     },
+     {
+      "begin": 65.747,
+      "end": 65.948,
+      "content": "Hey,"
+     },
+     {
+      "begin": 66.29,
+      "end": 66.451,
+      "content": "said"
+     },
+     {
+      "begin": 66.471,
+      "end": 66.531,
+      "content": "she"
+     },
+     {
+      "begin": 66.632,
+      "end": 66.833,
+      "content": "wanna"
+     },
+     {
+      "begin": 66.933,
+      "end": 67.094,
+      "content": "sip"
+     },
+     {
+      "begin": 67.182,
+      "end": 67.182,
+      "content": "wine"
+     },
+     {
+      "begin": 67.182,
+      "end": 67.182,
+      "content": "with"
+     }
+    ],
+    "align_score": 0.332
+   },
+   {
+    "begin": 67.182,
+    "end": 69.283,
+    "content": "me She don't want the money, she just want",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 67.182,
+      "end": 67.343,
+      "content": "me"
+     },
+     {
+      "begin": 67.443,
+      "end": 67.584,
+      "content": "She"
+     },
+     {
+      "begin": 68.188,
+      "end": 68.309,
+      "content": "don't"
+     },
+     {
+      "begin": 68.35,
+      "end": 68.47,
+      "content": "want"
+     },
+     {
+      "begin": 68.511,
+      "end": 68.571,
+      "content": "the"
+     },
+     {
+      "begin": 68.631,
+      "end": 68.833,
+      "content": "money,"
+     },
+     {
+      "begin": 68.893,
+      "end": 68.954,
+      "content": "she"
+     },
+     {
+      "begin": 69.054,
+      "end": 69.175,
+      "content": "just"
+     },
+     {
+      "begin": 69.215,
+      "end": 69.283,
+      "content": "want"
+     }
+    ],
+    "align_score": 0.54
+   },
+   {
+    "begin": 69.283,
+    "end": 71.321,
+    "content": "the time for me Said she just want the",
+    "confidence": 0.973,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 69.283,
+      "end": 69.424,
+      "content": "the"
+     },
+     {
+      "begin": 69.484,
+      "end": 69.705,
+      "content": "time"
+     },
+     {
+      "begin": 69.766,
+      "end": 69.866,
+      "content": "for"
+     },
+     {
+      "begin": 69.927,
+      "end": 70.007,
+      "content": "me"
+     },
+     {
+      "begin": 70.912,
+      "end": 71.194,
+      "content": "Said"
+     },
+     {
+      "begin": 71.214,
+      "end": 71.321,
+      "content": "she"
+     },
+     {
+      "begin": 71.321,
+      "end": 71.321,
+      "content": "just"
+     },
+     {
+      "begin": 71.321,
+      "end": 71.321,
+      "content": "want"
+     },
+     {
+      "begin": 71.321,
+      "end": 71.321,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.547
+   },
+   {
+    "begin": 71.321,
+    "end": 73.863,
+    "content": "time for me Pulled a case and she almost",
+    "confidence": 0.915,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 71.321,
+      "end": 71.502,
+      "content": "time"
+     },
+     {
+      "begin": 71.522,
+      "end": 71.643,
+      "content": "for"
+     },
+     {
+      "begin": 71.703,
+      "end": 71.764,
+      "content": "me"
+     },
+     {
+      "begin": 71.804,
+      "end": 72.85,
+      "content": "Pulled"
+     },
+     {
+      "begin": 72.931,
+      "end": 72.951,
+      "content": "a"
+     },
+     {
+      "begin": 73.011,
+      "end": 73.373,
+      "content": "case"
+     },
+     {
+      "begin": 73.655,
+      "end": 73.736,
+      "content": "and"
+     },
+     {
+      "begin": 73.816,
+      "end": 73.863,
+      "content": "she"
+     },
+     {
+      "begin": 73.863,
+      "end": 73.863,
+      "content": "almost"
+     }
+    ],
+    "align_score": 0.29
+   },
+   {
+    "begin": 73.863,
+    "end": 77.382,
+    "content": "did the time for me Ooh, nah, nah, yeah",
+    "confidence": 0.893,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 73.863,
+      "end": 73.983,
+      "content": "did"
+     },
+     {
+      "begin": 74.023,
+      "end": 74.104,
+      "content": "the"
+     },
+     {
+      "begin": 74.164,
+      "end": 74.405,
+      "content": "time"
+     },
+     {
+      "begin": 74.425,
+      "end": 74.586,
+      "content": "for"
+     },
+     {
+      "begin": 74.666,
+      "end": 74.706,
+      "content": "me"
+     },
+     {
+      "begin": 75.61,
+      "end": 75.791,
+      "content": "Ooh,"
+     },
+     {
+      "begin": 75.911,
+      "end": 76.092,
+      "content": "nah,"
+     },
+     {
+      "begin": 76.192,
+      "end": 76.855,
+      "content": "nah,"
+     },
+     {
+      "begin": 77.382,
+      "end": 77.382,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.243
+   },
+   {
+    "begin": 77.382,
+    "end": 81.499,
+    "content": "Got one gon' ride for me Ooh, nah, nah,",
+    "confidence": 0.965,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 77.382,
+      "end": 77.804,
+      "content": "Got"
+     },
+     {
+      "begin": 78.065,
+      "end": 78.226,
+      "content": "one"
+     },
+     {
+      "begin": 78.266,
+      "end": 78.467,
+      "content": "gon'"
+     },
+     {
+      "begin": 78.547,
+      "end": 78.768,
+      "content": "ride"
+     },
+     {
+      "begin": 78.868,
+      "end": 79.049,
+      "content": "for"
+     },
+     {
+      "begin": 79.109,
+      "end": 79.23,
+      "content": "me"
+     },
+     {
+      "begin": 80.294,
+      "end": 80.475,
+      "content": "Ooh,"
+     },
+     {
+      "begin": 80.575,
+      "end": 80.756,
+      "content": "nah,"
+     },
+     {
+      "begin": 80.876,
+      "end": 81.499,
+      "content": "nah,"
+     }
+    ],
+    "align_score": 0.232
+   },
+   {
+    "begin": 81.52,
+    "end": 81.9,
+    "content": "yeah",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 81.52,
+      "end": 81.9,
+      "content": "yeah"
+     }
+    ],
+    "align_score": 0.013
+   },
+   {
+    "begin": 83.184,
+    "end": 85.4,
+    "content": "Gon' ride for me I got one go right",
+    "confidence": 0.764,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 83.184,
+      "end": 83.445,
+      "content": "Gon'"
+     },
+     {
+      "begin": 83.546,
+      "end": 83.727,
+      "content": "ride"
+     },
+     {
+      "begin": 83.767,
+      "end": 83.887,
+      "content": "for"
+     },
+     {
+      "begin": 83.928,
+      "end": 84.028,
+      "content": "me"
+     },
+     {
+      "begin": 84.812,
+      "end": 84.832,
+      "content": "I"
+     },
+     {
+      "begin": 84.932,
+      "end": 85.153,
+      "content": "got"
+     },
+     {
+      "begin": 85.334,
+      "end": 85.4,
+      "content": "one"
+     },
+     {
+      "begin": 85.4,
+      "end": 85.4,
+      "content": "go"
+     },
+     {
+      "begin": 85.4,
+      "end": 85.4,
+      "content": "right"
+     }
+    ],
+    "align_score": 0.408
+   },
+   {
+    "begin": 85.4,
+    "end": 88.08,
+    "content": "for me Skateboard always on the grind for me",
+    "confidence": 0.917,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 85.4,
+      "end": 86.024,
+      "content": "for"
+     },
+     {
+      "begin": 86.184,
+      "end": 86.285,
+      "content": "me"
+     },
+     {
+      "begin": 86.888,
+      "end": 87.531,
+      "content": "Skateboard"
+     },
+     {
+      "begin": 87.612,
+      "end": 87.813,
+      "content": "always"
+     },
+     {
+      "begin": 87.913,
+      "end": 87.953,
+      "content": "on"
+     },
+     {
+      "begin": 87.994,
+      "end": 88.074,
+      "content": "the"
+     },
+     {
+      "begin": 88.08,
+      "end": 88.08,
+      "content": "grind"
+     },
+     {
+      "begin": 88.08,
+      "end": 88.08,
+      "content": "for"
+     },
+     {
+      "begin": 88.08,
+      "end": 88.08,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.629
+   },
+   {
+    "begin": 88.08,
+    "end": 91.621,
+    "content": "I got one go right for me Never running",
+    "confidence": 0.954,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 88.08,
+      "end": 88.1,
+      "content": "I"
+     },
+     {
+      "begin": 88.12,
+      "end": 88.381,
+      "content": "got"
+     },
+     {
+      "begin": 88.462,
+      "end": 88.843,
+      "content": "one"
+     },
+     {
+      "begin": 89.566,
+      "end": 89.747,
+      "content": "go"
+     },
+     {
+      "begin": 90.028,
+      "end": 90.43,
+      "content": "right"
+     },
+     {
+      "begin": 90.671,
+      "end": 90.812,
+      "content": "for"
+     },
+     {
+      "begin": 90.892,
+      "end": 90.973,
+      "content": "me"
+     },
+     {
+      "begin": 91.621,
+      "end": 91.621,
+      "content": "Never"
+     },
+     {
+      "begin": 91.621,
+      "end": 91.621,
+      "content": "running"
+     }
+    ],
+    "align_score": 0.359
+   },
+   {
+    "begin": 91.621,
+    "end": 93.335,
+    "content": "late on time for me",
+    "confidence": 0.987,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 91.621,
+      "end": 91.803,
+      "content": "late"
+     },
+     {
+      "begin": 91.964,
+      "end": 92.024,
+      "content": "on"
+     },
+     {
+      "begin": 92.79,
+      "end": 93.052,
+      "content": "time"
+     },
+     {
+      "begin": 93.093,
+      "end": 93.193,
+      "content": "for"
+     },
+     {
+      "begin": 93.254,
+      "end": 93.335,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.498
+   }
+  ]
+ }
+}

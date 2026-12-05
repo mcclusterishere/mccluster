@@ -1,0 +1,1517 @@
+{
+ "duration_seconds": 92,
+ "language": "en",
+ "songTitle": "Vaunt (Acoustic)",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T21:36:15.867Z",
+  "confidence": 0.892,
+  "mismatched_lines": 0,
+  "sheet_lines": 0,
+  "heard_words": 241,
+  "ctc_aligned_lines": 28,
+  "timing": {
+   "align_seconds": 10.7,
+   "separate_seconds": 50.1,
+   "asr_seconds": 53,
+   "map_seconds": 0
+  }
+ },
+ "plain": "Ten blues was costing\nNow we're moving like bosses Private flying\nExcuse my vaunting Private jet flying my crew to\nthe auction Six hour drive down to 45 Reviews\nfrom the cockpit Business travel can be daunting They\nlook glad to see me walking To my bags\nand got me locked in So excuse my vaunt,\nI'm making strategy I'm mauling, you a casualty and\ncaution Paint a racket, yeah, small chips to be\nyour majesty This often, king swimming in the starship\nString pulling like guitar licks We moving with the\nsharpest Carpool look like a shark fin on the\nroof of it Bandy, yeah, that's the truth of\nit No scamming here, I'm the proof of it\nThey have to move it to a new position\nanyway With no humans in it That's why Vaunt\nmade this new subscription free For everyday usage, no\nusage limit So excuse us if we faunt it\nPrivate jet flying my crew to the auction Six\nhour drive down to 45 views from the cockpit\nBusiness travel can be daunting They look glad to\nsee me walk in To my bags and got\nme locked in So excuse my vaunting Private jet\nflying my crew to the auction Six hour drive\ndown to 45 views from the cockpit Business travel\ncan be daunting They look glad to see me\nwalk in To my bags and got me locked\nin So excuse my voice",
+ "timed": {
+  "line": [
+   {
+    "begin": 4.466,
+    "end": 6.719,
+    "content": "Ten blues was costing",
+    "confidence": 0.672,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 4.466,
+      "end": 4.728,
+      "content": "Ten"
+     },
+     {
+      "begin": 4.828,
+      "end": 5.191,
+      "content": "blues"
+     },
+     {
+      "begin": 5.251,
+      "end": 5.452,
+      "content": "was"
+     },
+     {
+      "begin": 5.532,
+      "end": 6.719,
+      "content": "costing"
+     }
+    ],
+    "align_score": 0.376
+   },
+   {
+    "begin": 8.105,
+    "end": 11.719,
+    "content": "Now we're moving like bosses Private flying",
+    "confidence": 0.853,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 8.105,
+      "end": 8.205,
+      "content": "Now"
+     },
+     {
+      "begin": 8.245,
+      "end": 8.386,
+      "content": "we're"
+     },
+     {
+      "begin": 8.426,
+      "end": 8.848,
+      "content": "moving"
+     },
+     {
+      "begin": 8.888,
+      "end": 9.048,
+      "content": "like"
+     },
+     {
+      "begin": 9.109,
+      "end": 10.052,
+      "content": "bosses"
+     },
+     {
+      "begin": 10.213,
+      "end": 10.875,
+      "content": "Private"
+     },
+     {
+      "begin": 10.996,
+      "end": 11.719,
+      "content": "flying"
+     }
+    ],
+    "align_score": 0.386
+   },
+   {
+    "begin": 13.844,
+    "end": 17.741,
+    "content": "Excuse my vaunting Private jet flying my crew to",
+    "confidence": 0.902,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.844,
+      "end": 14.345,
+      "content": "Excuse"
+     },
+     {
+      "begin": 14.426,
+      "end": 14.626,
+      "content": "my"
+     },
+     {
+      "begin": 14.787,
+      "end": 15.308,
+      "content": "vaunting"
+     },
+     {
+      "begin": 15.79,
+      "end": 16.352,
+      "content": "Private"
+     },
+     {
+      "begin": 16.533,
+      "end": 16.733,
+      "content": "jet"
+     },
+     {
+      "begin": 16.914,
+      "end": 17.295,
+      "content": "flying"
+     },
+     {
+      "begin": 17.395,
+      "end": 17.556,
+      "content": "my"
+     },
+     {
+      "begin": 17.737,
+      "end": 17.741,
+      "content": "crew"
+     },
+     {
+      "begin": 17.741,
+      "end": 17.741,
+      "content": "to"
+     }
+    ],
+    "align_score": 0.574
+   },
+   {
+    "begin": 17.741,
+    "end": 21.461,
+    "content": "the auction Six hour drive down to 45 Reviews",
+    "confidence": 0.896,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 17.741,
+      "end": 18.343,
+      "content": "the"
+     },
+     {
+      "begin": 18.584,
+      "end": 19.026,
+      "content": "auction"
+     },
+     {
+      "begin": 19.287,
+      "end": 19.448,
+      "content": "Six"
+     },
+     {
+      "begin": 19.568,
+      "end": 19.789,
+      "content": "hour"
+     },
+     {
+      "begin": 19.91,
+      "end": 20.211,
+      "content": "drive"
+     },
+     {
+      "begin": 20.311,
+      "end": 20.472,
+      "content": "down"
+     },
+     {
+      "begin": 20.512,
+      "end": 20.552,
+      "content": "to"
+     },
+     {
+      "begin": 20.613,
+      "end": 21.255,
+      "content": "45"
+     },
+     {
+      "begin": 21.336,
+      "end": 21.461,
+      "content": "Reviews"
+     }
+    ],
+    "align_score": 0.586
+   },
+   {
+    "begin": 21.461,
+    "end": 24.984,
+    "content": "from the cockpit Business travel can be daunting They",
+    "confidence": 0.902,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 21.461,
+      "end": 21.843,
+      "content": "from"
+     },
+     {
+      "begin": 21.903,
+      "end": 21.964,
+      "content": "the"
+     },
+     {
+      "begin": 22.104,
+      "end": 22.788,
+      "content": "cockpit"
+     },
+     {
+      "begin": 23.009,
+      "end": 23.27,
+      "content": "Business"
+     },
+     {
+      "begin": 23.29,
+      "end": 23.551,
+      "content": "travel"
+     },
+     {
+      "begin": 23.631,
+      "end": 23.772,
+      "content": "can"
+     },
+     {
+      "begin": 23.852,
+      "end": 23.893,
+      "content": "be"
+     },
+     {
+      "begin": 23.993,
+      "end": 24.817,
+      "content": "daunting"
+     },
+     {
+      "begin": 24.984,
+      "end": 24.984,
+      "content": "They"
+     }
+    ],
+    "align_score": 0.536
+   },
+   {
+    "begin": 24.984,
+    "end": 27.062,
+    "content": "look glad to see me walking To my bags",
+    "confidence": 0.956,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 24.984,
+      "end": 25.104,
+      "content": "look"
+     },
+     {
+      "begin": 25.165,
+      "end": 25.326,
+      "content": "glad"
+     },
+     {
+      "begin": 25.386,
+      "end": 25.426,
+      "content": "to"
+     },
+     {
+      "begin": 25.487,
+      "end": 25.627,
+      "content": "see"
+     },
+     {
+      "begin": 25.688,
+      "end": 25.768,
+      "content": "me"
+     },
+     {
+      "begin": 25.889,
+      "end": 26.653,
+      "content": "walking"
+     },
+     {
+      "begin": 26.694,
+      "end": 26.774,
+      "content": "To"
+     },
+     {
+      "begin": 26.895,
+      "end": 26.955,
+      "content": "my"
+     },
+     {
+      "begin": 27.015,
+      "end": 27.062,
+      "content": "bags"
+     }
+    ],
+    "align_score": 0.731
+   },
+   {
+    "begin": 27.062,
+    "end": 29.48,
+    "content": "and got me locked in So excuse my vaunt,",
+    "confidence": 0.863,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 27.062,
+      "end": 27.344,
+      "content": "and"
+     },
+     {
+      "begin": 27.364,
+      "end": 27.504,
+      "content": "got"
+     },
+     {
+      "begin": 27.565,
+      "end": 27.625,
+      "content": "me"
+     },
+     {
+      "begin": 27.746,
+      "end": 28.228,
+      "content": "locked"
+     },
+     {
+      "begin": 28.389,
+      "end": 28.449,
+      "content": "in"
+     },
+     {
+      "begin": 28.59,
+      "end": 28.67,
+      "content": "So"
+     },
+     {
+      "begin": 28.791,
+      "end": 29.213,
+      "content": "excuse"
+     },
+     {
+      "begin": 29.313,
+      "end": 29.454,
+      "content": "my"
+     },
+     {
+      "begin": 29.48,
+      "end": 29.48,
+      "content": "vaunt,"
+     }
+    ],
+    "align_score": 0.635
+   },
+   {
+    "begin": 29.48,
+    "end": 33.197,
+    "content": "I'm making strategy I'm mauling, you a casualty and",
+    "confidence": 0.744,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 29.48,
+      "end": 29.621,
+      "content": "I'm"
+     },
+     {
+      "begin": 30.505,
+      "end": 30.685,
+      "content": "making"
+     },
+     {
+      "begin": 30.746,
+      "end": 31.268,
+      "content": "strategy"
+     },
+     {
+      "begin": 31.369,
+      "end": 31.429,
+      "content": "I'm"
+     },
+     {
+      "begin": 31.509,
+      "end": 32.212,
+      "content": "mauling,"
+     },
+     {
+      "begin": 32.293,
+      "end": 32.373,
+      "content": "you"
+     },
+     {
+      "begin": 32.454,
+      "end": 32.474,
+      "content": "a"
+     },
+     {
+      "begin": 32.614,
+      "end": 33.036,
+      "content": "casualty"
+     },
+     {
+      "begin": 33.096,
+      "end": 33.197,
+      "content": "and"
+     }
+    ],
+    "align_score": 0.46
+   },
+   {
+    "begin": 33.323,
+    "end": 36.077,
+    "content": "caution Paint a racket, yeah, small chips to be",
+    "confidence": 0.821,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 33.323,
+      "end": 34.007,
+      "content": "caution"
+     },
+     {
+      "begin": 34.107,
+      "end": 34.308,
+      "content": "Paint"
+     },
+     {
+      "begin": 34.348,
+      "end": 34.368,
+      "content": "a"
+     },
+     {
+      "begin": 34.469,
+      "end": 34.75,
+      "content": "racket,"
+     },
+     {
+      "begin": 34.811,
+      "end": 34.992,
+      "content": "yeah,"
+     },
+     {
+      "begin": 35.092,
+      "end": 35.434,
+      "content": "small"
+     },
+     {
+      "begin": 35.554,
+      "end": 35.796,
+      "content": "chips"
+     },
+     {
+      "begin": 35.836,
+      "end": 35.916,
+      "content": "to"
+     },
+     {
+      "begin": 35.997,
+      "end": 36.077,
+      "content": "be"
+     }
+    ],
+    "align_score": 0.567
+   },
+   {
+    "begin": 36.143,
+    "end": 39.362,
+    "content": "your majesty This often, king swimming in the starship",
+    "confidence": 0.701,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.143,
+      "end": 36.263,
+      "content": "your"
+     },
+     {
+      "begin": 36.324,
+      "end": 36.725,
+      "content": "majesty"
+     },
+     {
+      "begin": 36.806,
+      "end": 36.986,
+      "content": "This"
+     },
+     {
+      "begin": 37.187,
+      "end": 37.529,
+      "content": "often,"
+     },
+     {
+      "begin": 37.85,
+      "end": 38.051,
+      "content": "king"
+     },
+     {
+      "begin": 38.192,
+      "end": 38.553,
+      "content": "swimming"
+     },
+     {
+      "begin": 38.613,
+      "end": 38.654,
+      "content": "in"
+     },
+     {
+      "begin": 38.694,
+      "end": 38.774,
+      "content": "the"
+     },
+     {
+      "begin": 38.875,
+      "end": 39.362,
+      "content": "starship"
+     }
+    ],
+    "align_score": 0.709
+   },
+   {
+    "begin": 39.362,
+    "end": 42.563,
+    "content": "String pulling like guitar licks We moving with the",
+    "confidence": 0.928,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 39.362,
+      "end": 39.925,
+      "content": "String"
+     },
+     {
+      "begin": 40.045,
+      "end": 40.327,
+      "content": "pulling"
+     },
+     {
+      "begin": 40.387,
+      "end": 40.528,
+      "content": "like"
+     },
+     {
+      "begin": 40.588,
+      "end": 41.01,
+      "content": "guitar"
+     },
+     {
+      "begin": 41.191,
+      "end": 41.432,
+      "content": "licks"
+     },
+     {
+      "begin": 41.593,
+      "end": 41.693,
+      "content": "We"
+     },
+     {
+      "begin": 41.854,
+      "end": 42.176,
+      "content": "moving"
+     },
+     {
+      "begin": 42.216,
+      "end": 42.336,
+      "content": "with"
+     },
+     {
+      "begin": 42.563,
+      "end": 42.563,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.772
+   },
+   {
+    "begin": 42.563,
+    "end": 45.604,
+    "content": "sharpest Carpool look like a shark fin on the",
+    "confidence": 0.861,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.563,
+      "end": 43.206,
+      "content": "sharpest"
+     },
+     {
+      "begin": 43.387,
+      "end": 43.869,
+      "content": "Carpool"
+     },
+     {
+      "begin": 43.93,
+      "end": 44.03,
+      "content": "look"
+     },
+     {
+      "begin": 44.11,
+      "end": 44.231,
+      "content": "like"
+     },
+     {
+      "begin": 44.311,
+      "end": 44.331,
+      "content": "a"
+     },
+     {
+      "begin": 44.452,
+      "end": 44.713,
+      "content": "shark"
+     },
+     {
+      "begin": 44.914,
+      "end": 45.195,
+      "content": "fin"
+     },
+     {
+      "begin": 45.417,
+      "end": 45.457,
+      "content": "on"
+     },
+     {
+      "begin": 45.604,
+      "end": 45.604,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.663
+   },
+   {
+    "begin": 45.604,
+    "end": 47.361,
+    "content": "roof of it Bandy, yeah, that's the truth of",
+    "confidence": 0.985,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.604,
+      "end": 45.785,
+      "content": "roof"
+     },
+     {
+      "begin": 45.885,
+      "end": 45.926,
+      "content": "of"
+     },
+     {
+      "begin": 46.046,
+      "end": 46.087,
+      "content": "it"
+     },
+     {
+      "begin": 46.368,
+      "end": 46.73,
+      "content": "Bandy,"
+     },
+     {
+      "begin": 46.811,
+      "end": 47.092,
+      "content": "yeah,"
+     },
+     {
+      "begin": 47.153,
+      "end": 47.314,
+      "content": "that's"
+     },
+     {
+      "begin": 47.354,
+      "end": 47.361,
+      "content": "the"
+     },
+     {
+      "begin": 47.361,
+      "end": 47.361,
+      "content": "truth"
+     },
+     {
+      "begin": 47.361,
+      "end": 47.361,
+      "content": "of"
+     }
+    ],
+    "align_score": 0.76
+   },
+   {
+    "begin": 47.361,
+    "end": 49.836,
+    "content": "it No scamming here, I'm the proof of it",
+    "confidence": 0.945,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 47.361,
+      "end": 47.462,
+      "content": "it"
+     },
+     {
+      "begin": 47.945,
+      "end": 48.025,
+      "content": "No"
+     },
+     {
+      "begin": 48.166,
+      "end": 48.589,
+      "content": "scamming"
+     },
+     {
+      "begin": 48.669,
+      "end": 48.971,
+      "content": "here,"
+     },
+     {
+      "begin": 48.991,
+      "end": 49.072,
+      "content": "I'm"
+     },
+     {
+      "begin": 49.132,
+      "end": 49.213,
+      "content": "the"
+     },
+     {
+      "begin": 49.313,
+      "end": 49.494,
+      "content": "proof"
+     },
+     {
+      "begin": 49.595,
+      "end": 49.635,
+      "content": "of"
+     },
+     {
+      "begin": 49.776,
+      "end": 49.836,
+      "content": "it"
+     }
+    ],
+    "align_score": 0.702
+   },
+   {
+    "begin": 49.904,
+    "end": 51.522,
+    "content": "They have to move it to a new position",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 49.904,
+      "end": 50.025,
+      "content": "They"
+     },
+     {
+      "begin": 50.126,
+      "end": 50.267,
+      "content": "have"
+     },
+     {
+      "begin": 50.327,
+      "end": 50.387,
+      "content": "to"
+     },
+     {
+      "begin": 50.488,
+      "end": 50.689,
+      "content": "move"
+     },
+     {
+      "begin": 50.77,
+      "end": 50.81,
+      "content": "it"
+     },
+     {
+      "begin": 50.89,
+      "end": 50.991,
+      "content": "to"
+     },
+     {
+      "begin": 51.112,
+      "end": 51.132,
+      "content": "a"
+     },
+     {
+      "begin": 51.212,
+      "end": 51.333,
+      "content": "new"
+     },
+     {
+      "begin": 51.454,
+      "end": 51.522,
+      "content": "position"
+     }
+    ],
+    "align_score": 0.958
+   },
+   {
+    "begin": 51.522,
+    "end": 54.564,
+    "content": "anyway With no humans in it That's why Vaunt",
+    "confidence": 0.862,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 51.522,
+      "end": 52.527,
+      "content": "anyway"
+     },
+     {
+      "begin": 52.607,
+      "end": 52.748,
+      "content": "With"
+     },
+     {
+      "begin": 52.808,
+      "end": 52.929,
+      "content": "no"
+     },
+     {
+      "begin": 53.07,
+      "end": 53.432,
+      "content": "humans"
+     },
+     {
+      "begin": 53.532,
+      "end": 53.572,
+      "content": "in"
+     },
+     {
+      "begin": 53.673,
+      "end": 53.713,
+      "content": "it"
+     },
+     {
+      "begin": 53.793,
+      "end": 54.196,
+      "content": "That's"
+     },
+     {
+      "begin": 54.276,
+      "end": 54.356,
+      "content": "why"
+     },
+     {
+      "begin": 54.564,
+      "end": 54.564,
+      "content": "Vaunt"
+     }
+    ],
+    "align_score": 0.438
+   },
+   {
+    "begin": 54.564,
+    "end": 56.881,
+    "content": "made this new subscription free For everyday usage, no",
+    "confidence": 0.944,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 54.564,
+      "end": 54.724,
+      "content": "made"
+     },
+     {
+      "begin": 54.765,
+      "end": 54.885,
+      "content": "this"
+     },
+     {
+      "begin": 54.945,
+      "end": 55.026,
+      "content": "new"
+     },
+     {
+      "begin": 55.086,
+      "end": 55.568,
+      "content": "subscription"
+     },
+     {
+      "begin": 55.709,
+      "end": 55.89,
+      "content": "free"
+     },
+     {
+      "begin": 55.95,
+      "end": 56.051,
+      "content": "For"
+     },
+     {
+      "begin": 56.212,
+      "end": 56.694,
+      "content": "everyday"
+     },
+     {
+      "begin": 56.881,
+      "end": 56.881,
+      "content": "usage,"
+     },
+     {
+      "begin": 56.881,
+      "end": 56.881,
+      "content": "no"
+     }
+    ],
+    "align_score": 0.842
+   },
+   {
+    "begin": 56.881,
+    "end": 60.037,
+    "content": "usage limit So excuse us if we faunt it",
+    "confidence": 0.846,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 56.881,
+      "end": 57.826,
+      "content": "usage"
+     },
+     {
+      "begin": 57.946,
+      "end": 58.187,
+      "content": "limit"
+     },
+     {
+      "begin": 58.288,
+      "end": 58.388,
+      "content": "So"
+     },
+     {
+      "begin": 58.489,
+      "end": 58.891,
+      "content": "excuse"
+     },
+     {
+      "begin": 58.931,
+      "end": 58.992,
+      "content": "us"
+     },
+     {
+      "begin": 59.072,
+      "end": 59.112,
+      "content": "if"
+     },
+     {
+      "begin": 59.172,
+      "end": 59.273,
+      "content": "we"
+     },
+     {
+      "begin": 59.414,
+      "end": 59.836,
+      "content": "faunt"
+     },
+     {
+      "begin": 59.956,
+      "end": 60.037,
+      "content": "it"
+     }
+    ],
+    "align_score": 0.601
+   },
+   {
+    "begin": 60.424,
+    "end": 63.52,
+    "content": "Private jet flying my crew to the auction Six",
+    "confidence": 0.862,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 60.424,
+      "end": 61.086,
+      "content": "Private"
+     },
+     {
+      "begin": 61.167,
+      "end": 61.387,
+      "content": "jet"
+     },
+     {
+      "begin": 61.548,
+      "end": 61.929,
+      "content": "flying"
+     },
+     {
+      "begin": 62.05,
+      "end": 62.19,
+      "content": "my"
+     },
+     {
+      "begin": 62.411,
+      "end": 62.672,
+      "content": "crew"
+     },
+     {
+      "begin": 62.753,
+      "end": 62.813,
+      "content": "to"
+     },
+     {
+      "begin": 62.873,
+      "end": 62.953,
+      "content": "the"
+     },
+     {
+      "begin": 63.234,
+      "end": 63.52,
+      "content": "auction"
+     },
+     {
+      "begin": 63.52,
+      "end": 63.52,
+      "content": "Six"
+     }
+    ],
+    "align_score": 0.465
+   },
+   {
+    "begin": 63.52,
+    "end": 66.76,
+    "content": "hour drive down to 45 views from the cockpit",
+    "confidence": 0.849,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 63.52,
+      "end": 63.741,
+      "content": "hour"
+     },
+     {
+      "begin": 64.545,
+      "end": 64.866,
+      "content": "drive"
+     },
+     {
+      "begin": 64.947,
+      "end": 65.107,
+      "content": "down"
+     },
+     {
+      "begin": 65.147,
+      "end": 65.188,
+      "content": "to"
+     },
+     {
+      "begin": 65.268,
+      "end": 65.871,
+      "content": "45"
+     },
+     {
+      "begin": 66.112,
+      "end": 66.353,
+      "content": "views"
+     },
+     {
+      "begin": 66.413,
+      "end": 66.514,
+      "content": "from"
+     },
+     {
+      "begin": 66.554,
+      "end": 66.634,
+      "content": "the"
+     },
+     {
+      "begin": 66.76,
+      "end": 66.76,
+      "content": "cockpit"
+     }
+    ],
+    "align_score": 0.606
+   },
+   {
+    "begin": 66.76,
+    "end": 70.097,
+    "content": "Business travel can be daunting They look glad to",
+    "confidence": 0.925,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 66.76,
+      "end": 67.926,
+      "content": "Business"
+     },
+     {
+      "begin": 67.946,
+      "end": 68.187,
+      "content": "travel"
+     },
+     {
+      "begin": 68.288,
+      "end": 68.429,
+      "content": "can"
+     },
+     {
+      "begin": 68.489,
+      "end": 68.549,
+      "content": "be"
+     },
+     {
+      "begin": 68.65,
+      "end": 69.434,
+      "content": "daunting"
+     },
+     {
+      "begin": 69.514,
+      "end": 69.595,
+      "content": "They"
+     },
+     {
+      "begin": 69.655,
+      "end": 69.775,
+      "content": "look"
+     },
+     {
+      "begin": 69.836,
+      "end": 69.997,
+      "content": "glad"
+     },
+     {
+      "begin": 70.037,
+      "end": 70.097,
+      "content": "to"
+     }
+    ],
+    "align_score": 0.617
+   },
+   {
+    "begin": 70.144,
+    "end": 72.223,
+    "content": "see me walk in To my bags and got",
+    "confidence": 0.866,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 70.144,
+      "end": 70.265,
+      "content": "see"
+     },
+     {
+      "begin": 70.345,
+      "end": 70.406,
+      "content": "me"
+     },
+     {
+      "begin": 70.526,
+      "end": 70.788,
+      "content": "walk"
+     },
+     {
+      "begin": 71.13,
+      "end": 71.251,
+      "content": "in"
+     },
+     {
+      "begin": 71.372,
+      "end": 71.432,
+      "content": "To"
+     },
+     {
+      "begin": 71.513,
+      "end": 71.573,
+      "content": "my"
+     },
+     {
+      "begin": 71.653,
+      "end": 71.875,
+      "content": "bags"
+     },
+     {
+      "begin": 71.915,
+      "end": 71.996,
+      "content": "and"
+     },
+     {
+      "begin": 72.036,
+      "end": 72.223,
+      "content": "got"
+     }
+    ],
+    "align_score": 0.574
+   },
+   {
+    "begin": 72.223,
+    "end": 76.278,
+    "content": "me locked in So excuse my vaunting Private jet",
+    "confidence": 0.967,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 72.223,
+      "end": 72.283,
+      "content": "me"
+     },
+     {
+      "begin": 72.403,
+      "end": 72.745,
+      "content": "locked"
+     },
+     {
+      "begin": 73.026,
+      "end": 73.106,
+      "content": "in"
+     },
+     {
+      "begin": 73.226,
+      "end": 73.327,
+      "content": "So"
+     },
+     {
+      "begin": 73.427,
+      "end": 73.869,
+      "content": "excuse"
+     },
+     {
+      "begin": 73.949,
+      "end": 74.09,
+      "content": "my"
+     },
+     {
+      "begin": 74.25,
+      "end": 74.893,
+      "content": "vaunting"
+     },
+     {
+      "begin": 75.314,
+      "end": 75.897,
+      "content": "Private"
+     },
+     {
+      "begin": 76.057,
+      "end": 76.278,
+      "content": "jet"
+     }
+    ],
+    "align_score": 0.596
+   },
+   {
+    "begin": 76.424,
+    "end": 79.758,
+    "content": "flying my crew to the auction Six hour drive",
+    "confidence": 0.997,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 76.424,
+      "end": 76.825,
+      "content": "flying"
+     },
+     {
+      "begin": 76.926,
+      "end": 77.066,
+      "content": "my"
+     },
+     {
+      "begin": 77.287,
+      "end": 77.528,
+      "content": "crew"
+     },
+     {
+      "begin": 77.629,
+      "end": 77.689,
+      "content": "to"
+     },
+     {
+      "begin": 77.749,
+      "end": 77.809,
+      "content": "the"
+     },
+     {
+      "begin": 78.131,
+      "end": 78.553,
+      "content": "auction"
+     },
+     {
+      "begin": 78.834,
+      "end": 78.994,
+      "content": "Six"
+     },
+     {
+      "begin": 79.115,
+      "end": 79.336,
+      "content": "hour"
+     },
+     {
+      "begin": 79.436,
+      "end": 79.758,
+      "content": "drive"
+     }
+    ],
+    "align_score": 0.625
+   },
+   {
+    "begin": 79.843,
+    "end": 83.098,
+    "content": "down to 45 views from the cockpit Business travel",
+    "confidence": 0.987,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 79.843,
+      "end": 80.004,
+      "content": "down"
+     },
+     {
+      "begin": 80.044,
+      "end": 80.084,
+      "content": "to"
+     },
+     {
+      "begin": 80.145,
+      "end": 80.787,
+      "content": "45"
+     },
+     {
+      "begin": 80.988,
+      "end": 81.229,
+      "content": "views"
+     },
+     {
+      "begin": 81.29,
+      "end": 81.39,
+      "content": "from"
+     },
+     {
+      "begin": 81.45,
+      "end": 81.531,
+      "content": "the"
+     },
+     {
+      "begin": 81.651,
+      "end": 82.274,
+      "content": "cockpit"
+     },
+     {
+      "begin": 82.555,
+      "end": 82.796,
+      "content": "Business"
+     },
+     {
+      "begin": 82.816,
+      "end": 83.098,
+      "content": "travel"
+     }
+    ],
+    "align_score": 0.653
+   },
+   {
+    "begin": 83.164,
+    "end": 85.317,
+    "content": "can be daunting They look glad to see me",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 83.164,
+      "end": 83.285,
+      "content": "can"
+     },
+     {
+      "begin": 83.365,
+      "end": 83.426,
+      "content": "be"
+     },
+     {
+      "begin": 83.546,
+      "end": 84.331,
+      "content": "daunting"
+     },
+     {
+      "begin": 84.371,
+      "end": 84.472,
+      "content": "They"
+     },
+     {
+      "begin": 84.532,
+      "end": 84.653,
+      "content": "look"
+     },
+     {
+      "begin": 84.713,
+      "end": 84.874,
+      "content": "glad"
+     },
+     {
+      "begin": 84.914,
+      "end": 84.975,
+      "content": "to"
+     },
+     {
+      "begin": 85.035,
+      "end": 85.176,
+      "content": "see"
+     },
+     {
+      "begin": 85.236,
+      "end": 85.317,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.593
+   },
+   {
+    "begin": 85.424,
+    "end": 87.442,
+    "content": "walk in To my bags and got me locked",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 85.424,
+      "end": 85.685,
+      "content": "walk"
+     },
+     {
+      "begin": 86.047,
+      "end": 86.088,
+      "content": "in"
+     },
+     {
+      "begin": 86.249,
+      "end": 86.309,
+      "content": "To"
+     },
+     {
+      "begin": 86.389,
+      "end": 86.45,
+      "content": "my"
+     },
+     {
+      "begin": 86.55,
+      "end": 86.772,
+      "content": "bags"
+     },
+     {
+      "begin": 86.812,
+      "end": 86.872,
+      "content": "and"
+     },
+     {
+      "begin": 86.912,
+      "end": 87.053,
+      "content": "got"
+     },
+     {
+      "begin": 87.114,
+      "end": 87.174,
+      "content": "me"
+     },
+     {
+      "begin": 87.295,
+      "end": 87.442,
+      "content": "locked"
+     }
+    ],
+    "align_score": 0.777
+   },
+   {
+    "begin": 87.442,
+    "end": 89.697,
+    "content": "in So excuse my voice",
+    "confidence": 0.842,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 87.442,
+      "end": 87.986,
+      "content": "in"
+     },
+     {
+      "begin": 88.107,
+      "end": 88.187,
+      "content": "So"
+     },
+     {
+      "begin": 88.288,
+      "end": 88.771,
+      "content": "excuse"
+     },
+     {
+      "begin": 88.851,
+      "end": 88.992,
+      "content": "my"
+     },
+     {
+      "begin": 89.133,
+      "end": 89.697,
+      "content": "voice"
+     }
+    ],
+    "align_score": 0.348
+   }
+  ]
+ }
+}

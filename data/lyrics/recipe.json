@@ -1,0 +1,1487 @@
+{
+ "duration_seconds": 96,
+ "language": "en",
+ "songTitle": "Recipe",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:02:24.600Z",
+  "confidence": 0.883,
+  "mismatched_lines": 0,
+  "sheet_lines": 0,
+  "heard_words": 233,
+  "ctc_aligned_lines": 28,
+  "timing": {
+   "align_seconds": 10.5,
+   "separate_seconds": 53.4,
+   "asr_seconds": 49.9,
+   "map_seconds": 0
+  }
+ },
+ "plain": "I can name a few things that we gotta\ndo Read you like a mood rang when you\nin the room You've been stressed and I noticed\nGirl, I ain't got that recipe for it\nI can name a few things that we gotta\ndo Read you like a mood rang when you\nin the room You've been stressed and I noticed\nGirl, I ain't got that recipe for it\nTextin' up Mona Lisa, she wanna roll with the\nplug You could come over, read it, you know\nI give you that It's in my line when\nyou need it, yes, anytime, and I mean it\nWhen that clown got you stressin', just visit my\nTempur -Pedic Kill it on sight, on sight, when\nI see you in that candlelight Give me neck,\noh yeah, that's right, bite your neck, we can\nbam tonight Rose petals on the floor, strip slow\nmotion, dancin' with it Hangin' panties on the door\ntill morning, nobody out of the inn Sex pissin'\nout the holster, get you wet, super sucker Hit\nthe gun, y 'all, oh yeah Sex pain, get\nit pulled up\nBody so close to you, whining so slow with\nyou Heighten emotions,\ntouchin' all off of you It's a blessing to\nknow me\nI cook up that recipe for you\nYou know I love sax and performing\nWriting them checks in the morning",
+ "timed": {
+  "line": [
+   {
+    "begin": 0.604,
+    "end": 2.436,
+    "content": "I can name a few things that we gotta",
+    "confidence": 0.952,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 0.604,
+      "end": 0.624,
+      "content": "I"
+     },
+     {
+      "begin": 0.685,
+      "end": 0.785,
+      "content": "can"
+     },
+     {
+      "begin": 0.886,
+      "end": 1.027,
+      "content": "name"
+     },
+     {
+      "begin": 1.128,
+      "end": 1.148,
+      "content": "a"
+     },
+     {
+      "begin": 1.188,
+      "end": 1.369,
+      "content": "few"
+     },
+     {
+      "begin": 1.55,
+      "end": 1.832,
+      "content": "things"
+     },
+     {
+      "begin": 1.893,
+      "end": 1.973,
+      "content": "that"
+     },
+     {
+      "begin": 2.054,
+      "end": 2.114,
+      "content": "we"
+     },
+     {
+      "begin": 2.235,
+      "end": 2.436,
+      "content": "gotta"
+     }
+    ],
+    "align_score": 0.617
+   },
+   {
+    "begin": 2.523,
+    "end": 5.661,
+    "content": "do Read you like a mood rang when you",
+    "confidence": 0.933,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 2.523,
+      "end": 2.844,
+      "content": "do"
+     },
+     {
+      "begin": 4.591,
+      "end": 4.752,
+      "content": "Read"
+     },
+     {
+      "begin": 4.792,
+      "end": 4.872,
+      "content": "you"
+     },
+     {
+      "begin": 4.953,
+      "end": 5.093,
+      "content": "like"
+     },
+     {
+      "begin": 5.154,
+      "end": 5.174,
+      "content": "a"
+     },
+     {
+      "begin": 5.254,
+      "end": 5.475,
+      "content": "mood"
+     },
+     {
+      "begin": 5.575,
+      "end": 5.661,
+      "content": "rang"
+     },
+     {
+      "begin": 5.661,
+      "end": 5.661,
+      "content": "when"
+     },
+     {
+      "begin": 5.661,
+      "end": 5.661,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.923
+   },
+   {
+    "begin": 5.661,
+    "end": 9.52,
+    "content": "in the room You've been stressed and I noticed",
+    "confidence": 0.861,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 5.661,
+      "end": 5.801,
+      "content": "in"
+     },
+     {
+      "begin": 6.384,
+      "end": 6.465,
+      "content": "the"
+     },
+     {
+      "begin": 6.605,
+      "end": 6.947,
+      "content": "room"
+     },
+     {
+      "begin": 7.369,
+      "end": 7.61,
+      "content": "You've"
+     },
+     {
+      "begin": 7.65,
+      "end": 7.791,
+      "content": "been"
+     },
+     {
+      "begin": 7.831,
+      "end": 8.294,
+      "content": "stressed"
+     },
+     {
+      "begin": 8.354,
+      "end": 8.414,
+      "content": "and"
+     },
+     {
+      "begin": 8.515,
+      "end": 8.535,
+      "content": "I"
+     },
+     {
+      "begin": 8.635,
+      "end": 9.52,
+      "content": "noticed"
+     }
+    ],
+    "align_score": 0.693
+   },
+   {
+    "begin": 10.869,
+    "end": 13.158,
+    "content": "Girl, I ain't got that recipe for it",
+    "confidence": 0.978,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 10.869,
+      "end": 11.07,
+      "content": "Girl,"
+     },
+     {
+      "begin": 11.11,
+      "end": 11.13,
+      "content": "I"
+     },
+     {
+      "begin": 11.291,
+      "end": 11.431,
+      "content": "ain't"
+     },
+     {
+      "begin": 11.492,
+      "end": 11.652,
+      "content": "got"
+     },
+     {
+      "begin": 11.712,
+      "end": 11.873,
+      "content": "that"
+     },
+     {
+      "begin": 11.953,
+      "end": 12.515,
+      "content": "recipe"
+     },
+     {
+      "begin": 12.616,
+      "end": 12.877,
+      "content": "for"
+     },
+     {
+      "begin": 13.057,
+      "end": 13.158,
+      "content": "it"
+     }
+    ],
+    "align_score": 0.49
+   },
+   {
+    "begin": 16.627,
+    "end": 18.362,
+    "content": "I can name a few things that we gotta",
+    "confidence": 0.995,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 16.627,
+      "end": 16.647,
+      "content": "I"
+     },
+     {
+      "begin": 16.708,
+      "end": 16.788,
+      "content": "can"
+     },
+     {
+      "begin": 16.889,
+      "end": 17.05,
+      "content": "name"
+     },
+     {
+      "begin": 17.13,
+      "end": 17.15,
+      "content": "a"
+     },
+     {
+      "begin": 17.21,
+      "end": 17.371,
+      "content": "few"
+     },
+     {
+      "begin": 17.552,
+      "end": 17.874,
+      "content": "things"
+     },
+     {
+      "begin": 17.914,
+      "end": 17.995,
+      "content": "that"
+     },
+     {
+      "begin": 18.055,
+      "end": 18.135,
+      "content": "we"
+     },
+     {
+      "begin": 18.362,
+      "end": 18.362,
+      "content": "gotta"
+     }
+    ],
+    "align_score": 0.586
+   },
+   {
+    "begin": 18.362,
+    "end": 21.721,
+    "content": "do Read you like a mood rang when you",
+    "confidence": 0.996,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 18.362,
+      "end": 18.724,
+      "content": "do"
+     },
+     {
+      "begin": 19.868,
+      "end": 20.33,
+      "content": "Read"
+     },
+     {
+      "begin": 20.671,
+      "end": 20.872,
+      "content": "you"
+     },
+     {
+      "begin": 20.953,
+      "end": 21.093,
+      "content": "like"
+     },
+     {
+      "begin": 21.153,
+      "end": 21.174,
+      "content": "a"
+     },
+     {
+      "begin": 21.254,
+      "end": 21.475,
+      "content": "mood"
+     },
+     {
+      "begin": 21.575,
+      "end": 21.721,
+      "content": "rang"
+     },
+     {
+      "begin": 21.721,
+      "end": 21.721,
+      "content": "when"
+     },
+     {
+      "begin": 21.721,
+      "end": 21.721,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.498
+   },
+   {
+    "begin": 21.721,
+    "end": 24.921,
+    "content": "in the room You've been stressed and I noticed",
+    "confidence": 0.989,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 21.721,
+      "end": 21.821,
+      "content": "in"
+     },
+     {
+      "begin": 21.902,
+      "end": 21.962,
+      "content": "the"
+     },
+     {
+      "begin": 22.062,
+      "end": 22.585,
+      "content": "room"
+     },
+     {
+      "begin": 22.685,
+      "end": 23.027,
+      "content": "You've"
+     },
+     {
+      "begin": 23.087,
+      "end": 23.77,
+      "content": "been"
+     },
+     {
+      "begin": 23.811,
+      "end": 24.293,
+      "content": "stressed"
+     },
+     {
+      "begin": 24.353,
+      "end": 24.434,
+      "content": "and"
+     },
+     {
+      "begin": 24.514,
+      "end": 24.534,
+      "content": "I"
+     },
+     {
+      "begin": 24.655,
+      "end": 24.921,
+      "content": "noticed"
+     }
+    ],
+    "align_score": 0.52
+   },
+   {
+    "begin": 24.921,
+    "end": 29.078,
+    "content": "Girl, I ain't got that recipe for it",
+    "confidence": 0.999,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 24.921,
+      "end": 25.142,
+      "content": "Girl,"
+     },
+     {
+      "begin": 26.949,
+      "end": 26.969,
+      "content": "I"
+     },
+     {
+      "begin": 27.25,
+      "end": 27.411,
+      "content": "ain't"
+     },
+     {
+      "begin": 27.471,
+      "end": 27.632,
+      "content": "got"
+     },
+     {
+      "begin": 27.692,
+      "end": 27.893,
+      "content": "that"
+     },
+     {
+      "begin": 27.953,
+      "end": 28.495,
+      "content": "recipe"
+     },
+     {
+      "begin": 28.616,
+      "end": 28.857,
+      "content": "for"
+     },
+     {
+      "begin": 29.037,
+      "end": 29.078,
+      "content": "it"
+     }
+    ],
+    "align_score": 0.365
+   },
+   {
+    "begin": 32.043,
+    "end": 35.483,
+    "content": "Textin' up Mona Lisa, she wanna roll with the",
+    "confidence": 0.803,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 32.043,
+      "end": 32.445,
+      "content": "Textin'"
+     },
+     {
+      "begin": 32.625,
+      "end": 32.706,
+      "content": "up"
+     },
+     {
+      "begin": 32.806,
+      "end": 33.168,
+      "content": "Mona"
+     },
+     {
+      "begin": 33.308,
+      "end": 33.65,
+      "content": "Lisa,"
+     },
+     {
+      "begin": 34.031,
+      "end": 34.172,
+      "content": "she"
+     },
+     {
+      "begin": 34.293,
+      "end": 34.634,
+      "content": "wanna"
+     },
+     {
+      "begin": 34.835,
+      "end": 35.116,
+      "content": "roll"
+     },
+     {
+      "begin": 35.197,
+      "end": 35.478,
+      "content": "with"
+     },
+     {
+      "begin": 35.483,
+      "end": 35.483,
+      "content": "the"
+     }
+    ],
+    "align_score": 0.366
+   },
+   {
+    "begin": 35.483,
+    "end": 38.498,
+    "content": "plug You could come over, read it, you know",
+    "confidence": 0.805,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 35.483,
+      "end": 35.704,
+      "content": "plug"
+     },
+     {
+      "begin": 36.026,
+      "end": 36.106,
+      "content": "You"
+     },
+     {
+      "begin": 36.267,
+      "end": 36.388,
+      "content": "could"
+     },
+     {
+      "begin": 36.428,
+      "end": 36.729,
+      "content": "come"
+     },
+     {
+      "begin": 36.87,
+      "end": 37.151,
+      "content": "over,"
+     },
+     {
+      "begin": 37.212,
+      "end": 37.473,
+      "content": "read"
+     },
+     {
+      "begin": 37.714,
+      "end": 37.774,
+      "content": "it,"
+     },
+     {
+      "begin": 38.035,
+      "end": 38.116,
+      "content": "you"
+     },
+     {
+      "begin": 38.337,
+      "end": 38.498,
+      "content": "know"
+     }
+    ],
+    "align_score": 0.4
+   },
+   {
+    "begin": 38.625,
+    "end": 40.262,
+    "content": "I give you that It's in my line when",
+    "confidence": 0.738,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 38.625,
+      "end": 38.645,
+      "content": "I"
+     },
+     {
+      "begin": 38.826,
+      "end": 39.027,
+      "content": "give"
+     },
+     {
+      "begin": 39.088,
+      "end": 39.168,
+      "content": "you"
+     },
+     {
+      "begin": 39.229,
+      "end": 39.43,
+      "content": "that"
+     },
+     {
+      "begin": 39.47,
+      "end": 39.571,
+      "content": "It's"
+     },
+     {
+      "begin": 39.671,
+      "end": 39.712,
+      "content": "in"
+     },
+     {
+      "begin": 39.812,
+      "end": 39.933,
+      "content": "my"
+     },
+     {
+      "begin": 40.074,
+      "end": 40.262,
+      "content": "line"
+     },
+     {
+      "begin": 40.262,
+      "end": 40.262,
+      "content": "when"
+     }
+    ],
+    "align_score": 0.662
+   },
+   {
+    "begin": 40.262,
+    "end": 43.564,
+    "content": "you need it, yes, anytime, and I mean it",
+    "confidence": 0.961,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 40.262,
+      "end": 40.684,
+      "content": "you"
+     },
+     {
+      "begin": 40.825,
+      "end": 41.046,
+      "content": "need"
+     },
+     {
+      "begin": 41.166,
+      "end": 41.207,
+      "content": "it,"
+     },
+     {
+      "begin": 41.307,
+      "end": 41.508,
+      "content": "yes,"
+     },
+     {
+      "begin": 41.709,
+      "end": 42.433,
+      "content": "anytime,"
+     },
+     {
+      "begin": 42.533,
+      "end": 42.594,
+      "content": "and"
+     },
+     {
+      "begin": 42.714,
+      "end": 42.734,
+      "content": "I"
+     },
+     {
+      "begin": 42.855,
+      "end": 43.056,
+      "content": "mean"
+     },
+     {
+      "begin": 43.564,
+      "end": 43.564,
+      "content": "it"
+     }
+    ],
+    "align_score": 0.692
+   },
+   {
+    "begin": 43.564,
+    "end": 45.781,
+    "content": "When that clown got you stressin', just visit my",
+    "confidence": 0.961,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 43.564,
+      "end": 43.705,
+      "content": "When"
+     },
+     {
+      "begin": 43.806,
+      "end": 43.986,
+      "content": "that"
+     },
+     {
+      "begin": 44.047,
+      "end": 44.308,
+      "content": "clown"
+     },
+     {
+      "begin": 44.408,
+      "end": 44.549,
+      "content": "got"
+     },
+     {
+      "begin": 44.609,
+      "end": 44.73,
+      "content": "you"
+     },
+     {
+      "begin": 44.81,
+      "end": 45.152,
+      "content": "stressin',"
+     },
+     {
+      "begin": 45.313,
+      "end": 45.514,
+      "content": "just"
+     },
+     {
+      "begin": 45.614,
+      "end": 45.781,
+      "content": "visit"
+     },
+     {
+      "begin": 45.781,
+      "end": 45.781,
+      "content": "my"
+     }
+    ],
+    "align_score": 0.763
+   },
+   {
+    "begin": 45.781,
+    "end": 49.217,
+    "content": "Tempur -Pedic Kill it on sight, on sight, when",
+    "confidence": 0.91,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.781,
+      "end": 46.685,
+      "content": "Tempur"
+     },
+     {
+      "begin": 46.846,
+      "end": 47.248,
+      "content": "-Pedic"
+     },
+     {
+      "begin": 47.449,
+      "end": 47.65,
+      "content": "Kill"
+     },
+     {
+      "begin": 47.69,
+      "end": 47.73,
+      "content": "it"
+     },
+     {
+      "begin": 47.891,
+      "end": 47.951,
+      "content": "on"
+     },
+     {
+      "begin": 48.052,
+      "end": 48.333,
+      "content": "sight,"
+     },
+     {
+      "begin": 48.454,
+      "end": 48.494,
+      "content": "on"
+     },
+     {
+      "begin": 48.574,
+      "end": 48.855,
+      "content": "sight,"
+     },
+     {
+      "begin": 49.097,
+      "end": 49.217,
+      "content": "when"
+     }
+    ],
+    "align_score": 0.493
+   },
+   {
+    "begin": 49.284,
+    "end": 51.12,
+    "content": "I see you in that candlelight Give me neck,",
+    "confidence": 0.954,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 49.284,
+      "end": 49.304,
+      "content": "I"
+     },
+     {
+      "begin": 49.404,
+      "end": 49.545,
+      "content": "see"
+     },
+     {
+      "begin": 49.586,
+      "end": 49.666,
+      "content": "you"
+     },
+     {
+      "begin": 49.807,
+      "end": 49.867,
+      "content": "in"
+     },
+     {
+      "begin": 49.907,
+      "end": 50.008,
+      "content": "that"
+     },
+     {
+      "begin": 50.068,
+      "end": 50.812,
+      "content": "candlelight"
+     },
+     {
+      "begin": 51.074,
+      "end": 51.12,
+      "content": "Give"
+     },
+     {
+      "begin": 51.12,
+      "end": 51.12,
+      "content": "me"
+     },
+     {
+      "begin": 51.12,
+      "end": 51.12,
+      "content": "neck,"
+     }
+    ],
+    "align_score": 0.491
+   },
+   {
+    "begin": 51.12,
+    "end": 53.916,
+    "content": "oh yeah, that's right, bite your neck, we can",
+    "confidence": 0.958,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 51.12,
+      "end": 51.16,
+      "content": "oh"
+     },
+     {
+      "begin": 51.261,
+      "end": 51.583,
+      "content": "yeah,"
+     },
+     {
+      "begin": 51.925,
+      "end": 52.488,
+      "content": "that's"
+     },
+     {
+      "begin": 52.569,
+      "end": 52.77,
+      "content": "right,"
+     },
+     {
+      "begin": 53.071,
+      "end": 53.212,
+      "content": "bite"
+     },
+     {
+      "begin": 53.232,
+      "end": 53.353,
+      "content": "your"
+     },
+     {
+      "begin": 53.413,
+      "end": 53.574,
+      "content": "neck,"
+     },
+     {
+      "begin": 53.695,
+      "end": 53.756,
+      "content": "we"
+     },
+     {
+      "begin": 53.816,
+      "end": 53.916,
+      "content": "can"
+     }
+    ],
+    "align_score": 0.599
+   },
+   {
+    "begin": 54.003,
+    "end": 57.158,
+    "content": "bam tonight Rose petals on the floor, strip slow",
+    "confidence": 0.919,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 54.003,
+      "end": 54.204,
+      "content": "bam"
+     },
+     {
+      "begin": 54.345,
+      "end": 54.726,
+      "content": "tonight"
+     },
+     {
+      "begin": 55.048,
+      "end": 55.289,
+      "content": "Rose"
+     },
+     {
+      "begin": 55.389,
+      "end": 55.691,
+      "content": "petals"
+     },
+     {
+      "begin": 55.791,
+      "end": 55.831,
+      "content": "on"
+     },
+     {
+      "begin": 55.892,
+      "end": 55.952,
+      "content": "the"
+     },
+     {
+      "begin": 56.012,
+      "end": 56.314,
+      "content": "floor,"
+     },
+     {
+      "begin": 56.494,
+      "end": 56.736,
+      "content": "strip"
+     },
+     {
+      "begin": 56.856,
+      "end": 57.158,
+      "content": "slow"
+     }
+    ],
+    "align_score": 0.809
+   },
+   {
+    "begin": 57.304,
+    "end": 60.398,
+    "content": "motion, dancin' with it Hangin' panties on the door",
+    "confidence": 0.917,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 57.304,
+      "end": 57.926,
+      "content": "motion,"
+     },
+     {
+      "begin": 58.047,
+      "end": 58.469,
+      "content": "dancin'"
+     },
+     {
+      "begin": 58.529,
+      "end": 58.67,
+      "content": "with"
+     },
+     {
+      "begin": 58.71,
+      "end": 58.75,
+      "content": "it"
+     },
+     {
+      "begin": 59.092,
+      "end": 59.353,
+      "content": "Hangin'"
+     },
+     {
+      "begin": 59.413,
+      "end": 59.735,
+      "content": "panties"
+     },
+     {
+      "begin": 59.815,
+      "end": 59.855,
+      "content": "on"
+     },
+     {
+      "begin": 59.915,
+      "end": 59.976,
+      "content": "the"
+     },
+     {
+      "begin": 60.056,
+      "end": 60.398,
+      "content": "door"
+     }
+    ],
+    "align_score": 0.689
+   },
+   {
+    "begin": 60.544,
+    "end": 63.723,
+    "content": "till morning, nobody out of the inn Sex pissin'",
+    "confidence": 0.546,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 60.544,
+      "end": 60.785,
+      "content": "till"
+     },
+     {
+      "begin": 60.905,
+      "end": 61.448,
+      "content": "morning,"
+     },
+     {
+      "begin": 61.568,
+      "end": 61.91,
+      "content": "nobody"
+     },
+     {
+      "begin": 62.191,
+      "end": 62.352,
+      "content": "out"
+     },
+     {
+      "begin": 62.633,
+      "end": 62.693,
+      "content": "of"
+     },
+     {
+      "begin": 62.773,
+      "end": 62.834,
+      "content": "the"
+     },
+     {
+      "begin": 62.994,
+      "end": 63.075,
+      "content": "inn"
+     },
+     {
+      "begin": 63.095,
+      "end": 63.195,
+      "content": "Sex"
+     },
+     {
+      "begin": 63.336,
+      "end": 63.723,
+      "content": "pissin'"
+     }
+    ],
+    "align_score": 0.523
+   },
+   {
+    "begin": 63.723,
+    "end": 67.163,
+    "content": "out the holster, get you wet, super sucker Hit",
+    "confidence": 0.707,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 63.723,
+      "end": 63.823,
+      "content": "out"
+     },
+     {
+      "begin": 63.843,
+      "end": 63.924,
+      "content": "the"
+     },
+     {
+      "begin": 64.064,
+      "end": 64.667,
+      "content": "holster,"
+     },
+     {
+      "begin": 65.029,
+      "end": 65.149,
+      "content": "get"
+     },
+     {
+      "begin": 65.229,
+      "end": 65.33,
+      "content": "you"
+     },
+     {
+      "begin": 65.37,
+      "end": 65.531,
+      "content": "wet,"
+     },
+     {
+      "begin": 65.691,
+      "end": 65.932,
+      "content": "super"
+     },
+     {
+      "begin": 66.013,
+      "end": 66.656,
+      "content": "sucker"
+     },
+     {
+      "begin": 67.017,
+      "end": 67.163,
+      "content": "Hit"
+     }
+    ],
+    "align_score": 0.449
+   },
+   {
+    "begin": 67.163,
+    "end": 69.765,
+    "content": "the gun, y 'all, oh yeah Sex pain, get",
+    "confidence": 0.679,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 67.163,
+      "end": 67.244,
+      "content": "the"
+     },
+     {
+      "begin": 67.324,
+      "end": 67.626,
+      "content": "gun,"
+     },
+     {
+      "begin": 67.686,
+      "end": 67.706,
+      "content": "y"
+     },
+     {
+      "begin": 67.787,
+      "end": 68.028,
+      "content": "'all,"
+     },
+     {
+      "begin": 68.249,
+      "end": 68.309,
+      "content": "oh"
+     },
+     {
+      "begin": 68.41,
+      "end": 68.551,
+      "content": "yeah"
+     },
+     {
+      "begin": 68.953,
+      "end": 69.314,
+      "content": "Sex"
+     },
+     {
+      "begin": 69.395,
+      "end": 69.596,
+      "content": "pain,"
+     },
+     {
+      "begin": 69.656,
+      "end": 69.765,
+      "content": "get"
+     }
+    ],
+    "align_score": 0.357
+   },
+   {
+    "begin": 69.765,
+    "end": 70.653,
+    "content": "it pulled up",
+    "confidence": 0.719,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 69.765,
+      "end": 69.886,
+      "content": "it"
+     },
+     {
+      "begin": 69.987,
+      "end": 70.472,
+      "content": "pulled"
+     },
+     {
+      "begin": 70.593,
+      "end": 70.653,
+      "content": "up"
+     }
+    ],
+    "align_score": 0.27
+   },
+   {
+    "begin": 72.144,
+    "end": 74.96,
+    "content": "Body so close to you, whining so slow with",
+    "confidence": 0.936,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 72.144,
+      "end": 72.465,
+      "content": "Body"
+     },
+     {
+      "begin": 72.586,
+      "end": 72.686,
+      "content": "so"
+     },
+     {
+      "begin": 72.867,
+      "end": 73.309,
+      "content": "close"
+     },
+     {
+      "begin": 73.369,
+      "end": 73.489,
+      "content": "to"
+     },
+     {
+      "begin": 73.63,
+      "end": 73.75,
+      "content": "you,"
+     },
+     {
+      "begin": 74.092,
+      "end": 74.513,
+      "content": "whining"
+     },
+     {
+      "begin": 74.574,
+      "end": 74.694,
+      "content": "so"
+     },
+     {
+      "begin": 74.795,
+      "end": 74.96,
+      "content": "slow"
+     },
+     {
+      "begin": 74.96,
+      "end": 74.96,
+      "content": "with"
+     }
+    ],
+    "align_score": 0.502
+   },
+   {
+    "begin": 74.96,
+    "end": 77.638,
+    "content": "you Heighten emotions,",
+    "confidence": 0.935,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 74.96,
+      "end": 75.504,
+      "content": "you"
+     },
+     {
+      "begin": 76.148,
+      "end": 76.571,
+      "content": "Heighten"
+     },
+     {
+      "begin": 76.712,
+      "end": 77.638,
+      "content": "emotions,"
+     }
+    ],
+    "align_score": 0.45
+   },
+   {
+    "begin": 78.083,
+    "end": 80.58,
+    "content": "touchin' all off of you It's a blessing to",
+    "confidence": 0.788,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 78.083,
+      "end": 78.506,
+      "content": "touchin'"
+     },
+     {
+      "begin": 78.727,
+      "end": 78.827,
+      "content": "all"
+     },
+     {
+      "begin": 79.129,
+      "end": 79.25,
+      "content": "off"
+     },
+     {
+      "begin": 79.411,
+      "end": 79.551,
+      "content": "of"
+     },
+     {
+      "begin": 79.612,
+      "end": 79.732,
+      "content": "you"
+     },
+     {
+      "begin": 79.752,
+      "end": 79.833,
+      "content": "It's"
+     },
+     {
+      "begin": 79.853,
+      "end": 79.873,
+      "content": "a"
+     },
+     {
+      "begin": 79.913,
+      "end": 80.496,
+      "content": "blessing"
+     },
+     {
+      "begin": 80.58,
+      "end": 80.58,
+      "content": "to"
+     }
+    ],
+    "align_score": 0.507
+   },
+   {
+    "begin": 80.58,
+    "end": 81.22,
+    "content": "know me",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 80.58,
+      "end": 80.86,
+      "content": "know"
+     },
+     {
+      "begin": 80.86,
+      "end": 81.22,
+      "content": "me"
+     }
+    ],
+    "align_score": 0.07
+   },
+   {
+    "begin": 82.926,
+    "end": 85.579,
+    "content": "I cook up that recipe for you",
+    "confidence": 0.937,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 82.926,
+      "end": 82.946,
+      "content": "I"
+     },
+     {
+      "begin": 83.147,
+      "end": 83.368,
+      "content": "cook"
+     },
+     {
+      "begin": 83.529,
+      "end": 83.569,
+      "content": "up"
+     },
+     {
+      "begin": 83.67,
+      "end": 83.83,
+      "content": "that"
+     },
+     {
+      "begin": 83.931,
+      "end": 84.494,
+      "content": "recipe"
+     },
+     {
+      "begin": 84.554,
+      "end": 84.755,
+      "content": "for"
+     },
+     {
+      "begin": 85.278,
+      "end": 85.579,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.398
+   },
+   {
+    "begin": 85.82,
+    "end": 89.178,
+    "content": "You know I love sax and performing",
+    "confidence": 0.844,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 85.82,
+      "end": 86.926,
+      "content": "You"
+     },
+     {
+      "begin": 87.006,
+      "end": 87.228,
+      "content": "know"
+     },
+     {
+      "begin": 87.489,
+      "end": 87.509,
+      "content": "I"
+     },
+     {
+      "begin": 87.61,
+      "end": 87.771,
+      "content": "love"
+     },
+     {
+      "begin": 87.891,
+      "end": 88.173,
+      "content": "sax"
+     },
+     {
+      "begin": 88.294,
+      "end": 88.374,
+      "content": "and"
+     },
+     {
+      "begin": 88.414,
+      "end": 89.178,
+      "content": "performing"
+     }
+    ],
+    "align_score": 0.542
+   },
+   {
+    "begin": 90.16,
+    "end": 93.219,
+    "content": "Writing them checks in the morning",
+    "confidence": 0.887,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 90.16,
+      "end": 91.428,
+      "content": "Writing"
+     },
+     {
+      "begin": 91.529,
+      "end": 91.71,
+      "content": "them"
+     },
+     {
+      "begin": 91.911,
+      "end": 92.273,
+      "content": "checks"
+     },
+     {
+      "begin": 92.353,
+      "end": 92.394,
+      "content": "in"
+     },
+     {
+      "begin": 92.454,
+      "end": 92.534,
+      "content": "the"
+     },
+     {
+      "begin": 92.595,
+      "end": 93.219,
+      "content": "morning"
+     }
+    ],
+    "align_score": 0.517
+   }
+  ]
+ }
+}

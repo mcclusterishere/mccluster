@@ -1,0 +1,2182 @@
+{
+ "duration_seconds": 216,
+ "language": "en",
+ "songTitle": "Numb",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:20:13.734Z",
+  "confidence": 0.894,
+  "mismatched_lines": 0,
+  "sheet_lines": 0,
+  "heard_words": 334,
+  "ctc_aligned_lines": 47,
+  "timing": {
+   "align_seconds": 19.7,
+   "separate_seconds": 112.8,
+   "asr_seconds": 97.4,
+   "map_seconds": 0
+  }
+ },
+ "plain": "We're numb,\nso numb.\nWe can't take the feelings that come up, so\nwe do drugs.\nWe do stunts, just so we can fill a\nrush.\nSome people cut,\nsome people shoot up, some people get drunk, Some\npeople fuck Hoping that they can feel love Hoping\nthey can feel a rush Sometimes it isn't enough\nThen what?\nYou're stuck That's a system that we stuck with\nFuck it Your system really has us all on\nOut of raw bumps So stoned So cold No\nemotion, I'd question what's real these days\nIt's hard to feel these days\nWe take all the pills these days\nTill we just fade away\nIt question what's real these days\nIt's hard to feel these days Mmm,\ntake all these pills these days\nTill we just fade away Fade away, fade away\nFade away, take drugs and numb the pain Mmm,\nsome people do drugs Some people just fuck And\nthey just need love It's not enough, it's never\nenough Purchase your tracks today.\nI'm numb,\nso numb, I can't take the feelings that come\nup, so I do drugs,\ndo stunts, I got God on my side.\nI pray that I can find A better way\nto cope cope with what's in my mind all\nthe time i think it thoughts rushing i'm buzzing\non my own high but i'm so so numb\ni can't stop it that's glad i'm on my\ntosses and staying on top picture no more of\nit off it this is what i really feel\ni do these drugs can i cannot ml i\ndo these drugs So I can barely fail The\nquestion is real these days\nIt's hard to feel these days\nTake all these pills these days\nTill we just fade away Fade away Fade away\nFade away Take drugs and numb the pain\nSome people do drugs, some people just fuck They\njust need love, it's not enough It's never enough,\nit's never enough\nI'm not, so not",
+ "timed": {
+  "line": [
+   {
+    "begin": 1.209,
+    "end": 2.056,
+    "content": "We're numb,",
+    "confidence": 0.837,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 1.209,
+      "end": 1.451,
+      "content": "We're"
+     },
+     {
+      "begin": 1.572,
+      "end": 2.056,
+      "content": "numb,"
+     }
+    ],
+    "align_score": 0.549
+   },
+   {
+    "begin": 3.586,
+    "end": 4.415,
+    "content": "so numb.",
+    "confidence": 0.994,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 3.586,
+      "end": 3.748,
+      "content": "so"
+     },
+     {
+      "begin": 3.95,
+      "end": 4.415,
+      "content": "numb."
+     }
+    ],
+    "align_score": 0.469
+   },
+   {
+    "begin": 6.104,
+    "end": 9.523,
+    "content": "We can't take the feelings that come up, so",
+    "confidence": 0.933,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 6.104,
+      "end": 6.245,
+      "content": "We"
+     },
+     {
+      "begin": 6.425,
+      "end": 6.747,
+      "content": "can't"
+     },
+     {
+      "begin": 6.807,
+      "end": 6.987,
+      "content": "take"
+     },
+     {
+      "begin": 7.108,
+      "end": 7.188,
+      "content": "the"
+     },
+     {
+      "begin": 7.289,
+      "end": 7.891,
+      "content": "feelings"
+     },
+     {
+      "begin": 7.931,
+      "end": 8.272,
+      "content": "that"
+     },
+     {
+      "begin": 8.393,
+      "end": 8.654,
+      "content": "come"
+     },
+     {
+      "begin": 8.935,
+      "end": 9.015,
+      "content": "up,"
+     },
+     {
+      "begin": 9.523,
+      "end": 9.523,
+      "content": "so"
+     }
+    ],
+    "align_score": 0.636
+   },
+   {
+    "begin": 9.523,
+    "end": 11.516,
+    "content": "we do drugs.",
+    "confidence": 0.943,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 9.523,
+      "end": 9.704,
+      "content": "we"
+     },
+     {
+      "begin": 10.771,
+      "end": 10.891,
+      "content": "do"
+     },
+     {
+      "begin": 11.073,
+      "end": 11.516,
+      "content": "drugs."
+     }
+    ],
+    "align_score": 0.419
+   },
+   {
+    "begin": 14.341,
+    "end": 18.308,
+    "content": "We do stunts, just so we can fill a",
+    "confidence": 0.883,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 14.341,
+      "end": 15.506,
+      "content": "We"
+     },
+     {
+      "begin": 15.607,
+      "end": 15.707,
+      "content": "do"
+     },
+     {
+      "begin": 15.848,
+      "end": 16.309,
+      "content": "stunts,"
+     },
+     {
+      "begin": 17.133,
+      "end": 17.294,
+      "content": "just"
+     },
+     {
+      "begin": 17.354,
+      "end": 17.434,
+      "content": "so"
+     },
+     {
+      "begin": 17.555,
+      "end": 17.655,
+      "content": "we"
+     },
+     {
+      "begin": 17.735,
+      "end": 17.836,
+      "content": "can"
+     },
+     {
+      "begin": 17.936,
+      "end": 18.137,
+      "content": "fill"
+     },
+     {
+      "begin": 18.308,
+      "end": 18.308,
+      "content": "a"
+     }
+    ],
+    "align_score": 0.814
+   },
+   {
+    "begin": 18.308,
+    "end": 18.996,
+    "content": "rush.",
+    "confidence": 1,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 18.308,
+      "end": 18.996,
+      "content": "rush."
+     }
+    ],
+    "align_score": 0.469
+   },
+   {
+    "begin": 20.107,
+    "end": 21.035,
+    "content": "Some people cut,",
+    "confidence": 0.998,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 20.107,
+      "end": 20.269,
+      "content": "Some"
+     },
+     {
+      "begin": 20.309,
+      "end": 20.592,
+      "content": "people"
+     },
+     {
+      "begin": 20.733,
+      "end": 21.035,
+      "content": "cut,"
+     }
+    ],
+    "align_score": 0.868
+   },
+   {
+    "begin": 22.324,
+    "end": 27.462,
+    "content": "some people shoot up, some people get drunk, Some",
+    "confidence": 0.938,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 22.324,
+      "end": 22.484,
+      "content": "some"
+     },
+     {
+      "begin": 22.524,
+      "end": 22.825,
+      "content": "people"
+     },
+     {
+      "begin": 22.905,
+      "end": 23.146,
+      "content": "shoot"
+     },
+     {
+      "begin": 23.367,
+      "end": 23.507,
+      "content": "up,"
+     },
+     {
+      "begin": 23.547,
+      "end": 24.209,
+      "content": "some"
+     },
+     {
+      "begin": 24.771,
+      "end": 25.152,
+      "content": "people"
+     },
+     {
+      "begin": 25.252,
+      "end": 25.433,
+      "content": "get"
+     },
+     {
+      "begin": 25.493,
+      "end": 25.854,
+      "content": "drunk,"
+     },
+     {
+      "begin": 27.298,
+      "end": 27.462,
+      "content": "Some"
+     }
+    ],
+    "align_score": 0.499
+   },
+   {
+    "begin": 27.462,
+    "end": 31.722,
+    "content": "people fuck Hoping that they can feel love Hoping",
+    "confidence": 0.873,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 27.462,
+      "end": 27.763,
+      "content": "people"
+     },
+     {
+      "begin": 27.884,
+      "end": 28.185,
+      "content": "fuck"
+     },
+     {
+      "begin": 28.847,
+      "end": 29.449,
+      "content": "Hoping"
+     },
+     {
+      "begin": 29.49,
+      "end": 29.59,
+      "content": "that"
+     },
+     {
+      "begin": 29.69,
+      "end": 29.871,
+      "content": "they"
+     },
+     {
+      "begin": 29.931,
+      "end": 30.011,
+      "content": "can"
+     },
+     {
+      "begin": 30.092,
+      "end": 30.353,
+      "content": "feel"
+     },
+     {
+      "begin": 31.236,
+      "end": 31.722,
+      "content": "love"
+     },
+     {
+      "begin": 31.722,
+      "end": 31.722,
+      "content": "Hoping"
+     }
+    ],
+    "align_score": 0.416
+   },
+   {
+    "begin": 31.722,
+    "end": 35.324,
+    "content": "they can feel a rush Sometimes it isn't enough",
+    "confidence": 0.989,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 31.722,
+      "end": 31.903,
+      "content": "they"
+     },
+     {
+      "begin": 32.083,
+      "end": 32.204,
+      "content": "can"
+     },
+     {
+      "begin": 32.304,
+      "end": 32.525,
+      "content": "feel"
+     },
+     {
+      "begin": 32.586,
+      "end": 32.606,
+      "content": "a"
+     },
+     {
+      "begin": 32.726,
+      "end": 33.429,
+      "content": "rush"
+     },
+     {
+      "begin": 33.931,
+      "end": 34.353,
+      "content": "Sometimes"
+     },
+     {
+      "begin": 34.413,
+      "end": 34.453,
+      "content": "it"
+     },
+     {
+      "begin": 34.654,
+      "end": 34.855,
+      "content": "isn't"
+     },
+     {
+      "begin": 35.036,
+      "end": 35.324,
+      "content": "enough"
+     }
+    ],
+    "align_score": 0.556
+   },
+   {
+    "begin": 35.324,
+    "end": 36.521,
+    "content": "Then what?",
+    "confidence": 0.995,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 35.324,
+      "end": 36.212,
+      "content": "Then"
+     },
+     {
+      "begin": 36.373,
+      "end": 36.521,
+      "content": "what?"
+     }
+    ],
+    "align_score": 0.492
+   },
+   {
+    "begin": 36.521,
+    "end": 40.478,
+    "content": "You're stuck That's a system that we stuck with",
+    "confidence": 0.916,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.521,
+      "end": 37.364,
+      "content": "You're"
+     },
+     {
+      "begin": 37.465,
+      "end": 37.886,
+      "content": "stuck"
+     },
+     {
+      "begin": 38.67,
+      "end": 38.871,
+      "content": "That's"
+     },
+     {
+      "begin": 38.951,
+      "end": 38.971,
+      "content": "a"
+     },
+     {
+      "begin": 39.072,
+      "end": 39.413,
+      "content": "system"
+     },
+     {
+      "begin": 39.513,
+      "end": 39.614,
+      "content": "that"
+     },
+     {
+      "begin": 39.694,
+      "end": 39.755,
+      "content": "we"
+     },
+     {
+      "begin": 39.895,
+      "end": 40.156,
+      "content": "stuck"
+     },
+     {
+      "begin": 40.257,
+      "end": 40.478,
+      "content": "with"
+     }
+    ],
+    "align_score": 0.577
+   },
+   {
+    "begin": 42.304,
+    "end": 45.74,
+    "content": "Fuck it Your system really has us all on",
+    "confidence": 0.872,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 42.304,
+      "end": 42.585,
+      "content": "Fuck"
+     },
+     {
+      "begin": 42.705,
+      "end": 42.745,
+      "content": "it"
+     },
+     {
+      "begin": 43.307,
+      "end": 43.428,
+      "content": "Your"
+     },
+     {
+      "begin": 43.508,
+      "end": 43.849,
+      "content": "system"
+     },
+     {
+      "begin": 43.97,
+      "end": 44.251,
+      "content": "really"
+     },
+     {
+      "begin": 44.351,
+      "end": 44.512,
+      "content": "has"
+     },
+     {
+      "begin": 44.652,
+      "end": 44.773,
+      "content": "us"
+     },
+     {
+      "begin": 45.74,
+      "end": 45.74,
+      "content": "all"
+     },
+     {
+      "begin": 45.74,
+      "end": 45.74,
+      "content": "on"
+     }
+    ],
+    "align_score": 0.589
+   },
+   {
+    "begin": 45.74,
+    "end": 55,
+    "content": "Out of raw bumps So stoned So cold No",
+    "confidence": 0.797,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 45.74,
+      "end": 46.281,
+      "content": "Out"
+     },
+     {
+      "begin": 46.862,
+      "end": 46.923,
+      "content": "of"
+     },
+     {
+      "begin": 47.163,
+      "end": 48.085,
+      "content": "raw"
+     },
+     {
+      "begin": 48.325,
+      "end": 48.847,
+      "content": "bumps"
+     },
+     {
+      "begin": 49.528,
+      "end": 50.29,
+      "content": "So"
+     },
+     {
+      "begin": 50.63,
+      "end": 51.272,
+      "content": "stoned"
+     },
+     {
+      "begin": 51.913,
+      "end": 52.254,
+      "content": "So"
+     },
+     {
+      "begin": 53.136,
+      "end": 53.717,
+      "content": "cold"
+     },
+     {
+      "begin": 54.358,
+      "end": 55,
+      "content": "No"
+     }
+    ],
+    "align_score": 0.445
+   },
+   {
+    "begin": 55.144,
+    "end": 58.818,
+    "content": "emotion, I'd question what's real these days",
+    "confidence": 0.939,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 55.144,
+      "end": 56.128,
+      "content": "emotion,"
+     },
+     {
+      "begin": 56.429,
+      "end": 56.65,
+      "content": "I'd"
+     },
+     {
+      "begin": 56.77,
+      "end": 57.212,
+      "content": "question"
+     },
+     {
+      "begin": 57.373,
+      "end": 57.533,
+      "content": "what's"
+     },
+     {
+      "begin": 57.654,
+      "end": 57.915,
+      "content": "real"
+     },
+     {
+      "begin": 57.995,
+      "end": 58.156,
+      "content": "these"
+     },
+     {
+      "begin": 58.256,
+      "end": 58.818,
+      "content": "days"
+     }
+    ],
+    "align_score": 0.548
+   },
+   {
+    "begin": 61.425,
+    "end": 63.797,
+    "content": "It's hard to feel these days",
+    "confidence": 0.938,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 61.425,
+      "end": 61.767,
+      "content": "It's"
+     },
+     {
+      "begin": 61.867,
+      "end": 62.169,
+      "content": "hard"
+     },
+     {
+      "begin": 62.249,
+      "end": 62.289,
+      "content": "to"
+     },
+     {
+      "begin": 62.45,
+      "end": 62.732,
+      "content": "feel"
+     },
+     {
+      "begin": 62.772,
+      "end": 62.953,
+      "content": "these"
+     },
+     {
+      "begin": 63.073,
+      "end": 63.797,
+      "content": "days"
+     }
+    ],
+    "align_score": 0.461
+   },
+   {
+    "begin": 65.986,
+    "end": 68.597,
+    "content": "We take all the pills these days",
+    "confidence": 0.89,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 65.986,
+      "end": 66.146,
+      "content": "We"
+     },
+     {
+      "begin": 66.287,
+      "end": 66.588,
+      "content": "take"
+     },
+     {
+      "begin": 66.849,
+      "end": 66.95,
+      "content": "all"
+     },
+     {
+      "begin": 66.99,
+      "end": 67.05,
+      "content": "the"
+     },
+     {
+      "begin": 67.231,
+      "end": 67.552,
+      "content": "pills"
+     },
+     {
+      "begin": 67.593,
+      "end": 67.773,
+      "content": "these"
+     },
+     {
+      "begin": 67.894,
+      "end": 68.597,
+      "content": "days"
+     }
+    ],
+    "align_score": 0.44
+   },
+   {
+    "begin": 71.066,
+    "end": 73.257,
+    "content": "Till we just fade away",
+    "confidence": 0.961,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 71.066,
+      "end": 71.347,
+      "content": "Till"
+     },
+     {
+      "begin": 71.528,
+      "end": 71.609,
+      "content": "we"
+     },
+     {
+      "begin": 71.669,
+      "end": 71.87,
+      "content": "just"
+     },
+     {
+      "begin": 72.031,
+      "end": 72.372,
+      "content": "fade"
+     },
+     {
+      "begin": 73.176,
+      "end": 73.257,
+      "content": "away"
+     }
+    ],
+    "align_score": 0.268
+   },
+   {
+    "begin": 74.581,
+    "end": 78.359,
+    "content": "It question what's real these days",
+    "confidence": 0.865,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 74.581,
+      "end": 75.646,
+      "content": "It"
+     },
+     {
+      "begin": 75.947,
+      "end": 76.41,
+      "content": "question"
+     },
+     {
+      "begin": 76.57,
+      "end": 76.771,
+      "content": "what's"
+     },
+     {
+      "begin": 76.872,
+      "end": 77.173,
+      "content": "real"
+     },
+     {
+      "begin": 77.274,
+      "end": 77.475,
+      "content": "these"
+     },
+     {
+      "begin": 77.535,
+      "end": 78.359,
+      "content": "days"
+     }
+    ],
+    "align_score": 0.251
+   },
+   {
+    "begin": 80.584,
+    "end": 84.8,
+    "content": "It's hard to feel these days Mmm,",
+    "confidence": 0.865,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 80.584,
+      "end": 81.005,
+      "content": "It's"
+     },
+     {
+      "begin": 81.126,
+      "end": 81.407,
+      "content": "hard"
+     },
+     {
+      "begin": 81.467,
+      "end": 81.507,
+      "content": "to"
+     },
+     {
+      "begin": 81.628,
+      "end": 81.909,
+      "content": "feel"
+     },
+     {
+      "begin": 82.009,
+      "end": 82.25,
+      "content": "these"
+     },
+     {
+      "begin": 82.33,
+      "end": 83.133,
+      "content": "days"
+     },
+     {
+      "begin": 84.077,
+      "end": 84.8,
+      "content": "Mmm,"
+     }
+    ],
+    "align_score": 0.413
+   },
+   {
+    "begin": 85.525,
+    "end": 87.858,
+    "content": "take all these pills these days",
+    "confidence": 0.741,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 85.525,
+      "end": 85.847,
+      "content": "take"
+     },
+     {
+      "begin": 86.008,
+      "end": 86.148,
+      "content": "all"
+     },
+     {
+      "begin": 86.209,
+      "end": 86.37,
+      "content": "these"
+     },
+     {
+      "begin": 86.47,
+      "end": 86.792,
+      "content": "pills"
+     },
+     {
+      "begin": 86.832,
+      "end": 87.033,
+      "content": "these"
+     },
+     {
+      "begin": 87.114,
+      "end": 87.858,
+      "content": "days"
+     }
+    ],
+    "align_score": 0.62
+   },
+   {
+    "begin": 90.243,
+    "end": 97.259,
+    "content": "Till we just fade away Fade away, fade away",
+    "confidence": 0.94,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 90.243,
+      "end": 90.564,
+      "content": "Till"
+     },
+     {
+      "begin": 90.644,
+      "end": 90.724,
+      "content": "we"
+     },
+     {
+      "begin": 90.945,
+      "end": 91.125,
+      "content": "just"
+     },
+     {
+      "begin": 91.225,
+      "end": 91.586,
+      "content": "fade"
+     },
+     {
+      "begin": 91.706,
+      "end": 92.228,
+      "content": "away"
+     },
+     {
+      "begin": 93.53,
+      "end": 93.971,
+      "content": "Fade"
+     },
+     {
+      "begin": 94.072,
+      "end": 95.014,
+      "content": "away,"
+     },
+     {
+      "begin": 95.956,
+      "end": 96.377,
+      "content": "fade"
+     },
+     {
+      "begin": 97.179,
+      "end": 97.259,
+      "content": "away"
+     }
+    ],
+    "align_score": 0.603
+   },
+   {
+    "begin": 98.365,
+    "end": 103.779,
+    "content": "Fade away, take drugs and numb the pain Mmm,",
+    "confidence": 0.926,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 98.365,
+      "end": 98.746,
+      "content": "Fade"
+     },
+     {
+      "begin": 98.866,
+      "end": 99.448,
+      "content": "away,"
+     },
+     {
+      "begin": 99.909,
+      "end": 100.17,
+      "content": "take"
+     },
+     {
+      "begin": 100.27,
+      "end": 100.571,
+      "content": "drugs"
+     },
+     {
+      "begin": 100.671,
+      "end": 100.751,
+      "content": "and"
+     },
+     {
+      "begin": 100.851,
+      "end": 101.172,
+      "content": "numb"
+     },
+     {
+      "begin": 101.413,
+      "end": 101.874,
+      "content": "the"
+     },
+     {
+      "begin": 102.054,
+      "end": 102.756,
+      "content": "pain"
+     },
+     {
+      "begin": 103.197,
+      "end": 103.779,
+      "content": "Mmm,"
+     }
+    ],
+    "align_score": 0.468
+   },
+   {
+    "begin": 104.322,
+    "end": 108.303,
+    "content": "some people do drugs Some people just fuck And",
+    "confidence": 0.889,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 104.322,
+      "end": 104.523,
+      "content": "some"
+     },
+     {
+      "begin": 104.704,
+      "end": 105.166,
+      "content": "people"
+     },
+     {
+      "begin": 105.326,
+      "end": 105.447,
+      "content": "do"
+     },
+     {
+      "begin": 105.607,
+      "end": 105.949,
+      "content": "drugs"
+     },
+     {
+      "begin": 106.19,
+      "end": 106.35,
+      "content": "Some"
+     },
+     {
+      "begin": 106.511,
+      "end": 106.973,
+      "content": "people"
+     },
+     {
+      "begin": 107.113,
+      "end": 107.314,
+      "content": "just"
+     },
+     {
+      "begin": 107.395,
+      "end": 107.676,
+      "content": "fuck"
+     },
+     {
+      "begin": 108.057,
+      "end": 108.303,
+      "content": "And"
+     }
+    ],
+    "align_score": 0.736
+   },
+   {
+    "begin": 108.303,
+    "end": 111.522,
+    "content": "they just need love It's not enough, it's never",
+    "confidence": 0.978,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 108.303,
+      "end": 108.504,
+      "content": "they"
+     },
+     {
+      "begin": 108.624,
+      "end": 108.865,
+      "content": "just"
+     },
+     {
+      "begin": 108.946,
+      "end": 109.147,
+      "content": "need"
+     },
+     {
+      "begin": 109.227,
+      "end": 109.448,
+      "content": "love"
+     },
+     {
+      "begin": 109.649,
+      "end": 109.789,
+      "content": "It's"
+     },
+     {
+      "begin": 109.87,
+      "end": 110.151,
+      "content": "not"
+     },
+     {
+      "begin": 110.312,
+      "end": 110.693,
+      "content": "enough,"
+     },
+     {
+      "begin": 111.095,
+      "end": 111.256,
+      "content": "it's"
+     },
+     {
+      "begin": 111.356,
+      "end": 111.522,
+      "content": "never"
+     }
+    ],
+    "align_score": 0.851
+   },
+   {
+    "begin": 111.522,
+    "end": 114.738,
+    "content": "enough Purchase your tracks today.",
+    "confidence": 0.829,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 111.522,
+      "end": 112.507,
+      "content": "enough"
+     },
+     {
+      "begin": 112.828,
+      "end": 113.371,
+      "content": "Purchase"
+     },
+     {
+      "begin": 113.512,
+      "end": 113.592,
+      "content": "your"
+     },
+     {
+      "begin": 113.773,
+      "end": 114.296,
+      "content": "tracks"
+     },
+     {
+      "begin": 114.376,
+      "end": 114.738,
+      "content": "today."
+     }
+    ],
+    "align_score": 0.14
+   },
+   {
+    "begin": 115.58,
+    "end": 117.06,
+    "content": "I'm numb,",
+    "confidence": 0.627,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 115.58,
+      "end": 116.62,
+      "content": "I'm"
+     },
+     {
+      "begin": 116.62,
+      "end": 117.06,
+      "content": "numb,"
+     }
+    ],
+    "align_score": 0.06
+   },
+   {
+    "begin": 118.782,
+    "end": 123.782,
+    "content": "so numb, I can't take the feelings that come",
+    "confidence": 0.956,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 118.782,
+      "end": 118.982,
+      "content": "so"
+     },
+     {
+      "begin": 119.805,
+      "end": 120.828,
+      "content": "numb,"
+     },
+     {
+      "begin": 121.631,
+      "end": 121.651,
+      "content": "I"
+     },
+     {
+      "begin": 121.892,
+      "end": 122.132,
+      "content": "can't"
+     },
+     {
+      "begin": 122.193,
+      "end": 122.373,
+      "content": "take"
+     },
+     {
+      "begin": 122.454,
+      "end": 122.514,
+      "content": "the"
+     },
+     {
+      "begin": 122.594,
+      "end": 123.136,
+      "content": "feelings"
+     },
+     {
+      "begin": 123.216,
+      "end": 123.356,
+      "content": "that"
+     },
+     {
+      "begin": 123.617,
+      "end": 123.782,
+      "content": "come"
+     }
+    ],
+    "align_score": 0.794
+   },
+   {
+    "begin": 123.782,
+    "end": 126.918,
+    "content": "up, so I do drugs,",
+    "confidence": 0.861,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 123.782,
+      "end": 123.843,
+      "content": "up,"
+     },
+     {
+      "begin": 124.787,
+      "end": 124.948,
+      "content": "so"
+     },
+     {
+      "begin": 125.41,
+      "end": 125.43,
+      "content": "I"
+     },
+     {
+      "begin": 125.993,
+      "end": 126.134,
+      "content": "do"
+     },
+     {
+      "begin": 126.355,
+      "end": 126.918,
+      "content": "drugs,"
+     }
+    ],
+    "align_score": 0.325
+   },
+   {
+    "begin": 130.788,
+    "end": 135.039,
+    "content": "do stunts, I got God on my side.",
+    "confidence": 0.82,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 130.788,
+      "end": 130.968,
+      "content": "do"
+     },
+     {
+      "begin": 131.089,
+      "end": 131.55,
+      "content": "stunts,"
+     },
+     {
+      "begin": 132.091,
+      "end": 132.111,
+      "content": "I"
+     },
+     {
+      "begin": 133.214,
+      "end": 133.435,
+      "content": "got"
+     },
+     {
+      "begin": 133.535,
+      "end": 133.856,
+      "content": "God"
+     },
+     {
+      "begin": 133.976,
+      "end": 134.036,
+      "content": "on"
+     },
+     {
+      "begin": 134.157,
+      "end": 134.337,
+      "content": "my"
+     },
+     {
+      "begin": 134.497,
+      "end": 135.039,
+      "content": "side."
+     }
+    ],
+    "align_score": 0.633
+   },
+   {
+    "begin": 137.545,
+    "end": 141.3,
+    "content": "I pray that I can find A better way",
+    "confidence": 0.851,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 137.545,
+      "end": 137.565,
+      "content": "I"
+     },
+     {
+      "begin": 137.765,
+      "end": 138.126,
+      "content": "pray"
+     },
+     {
+      "begin": 138.327,
+      "end": 138.488,
+      "content": "that"
+     },
+     {
+      "begin": 138.728,
+      "end": 138.748,
+      "content": "I"
+     },
+     {
+      "begin": 138.909,
+      "end": 139.17,
+      "content": "can"
+     },
+     {
+      "begin": 139.29,
+      "end": 139.671,
+      "content": "find"
+     },
+     {
+      "begin": 140.895,
+      "end": 140.915,
+      "content": "A"
+     },
+     {
+      "begin": 141.035,
+      "end": 141.3,
+      "content": "better"
+     },
+     {
+      "begin": 141.3,
+      "end": 141.3,
+      "content": "way"
+     }
+    ],
+    "align_score": 0.586
+   },
+   {
+    "begin": 141.3,
+    "end": 146.463,
+    "content": "to cope cope with what's in my mind all",
+    "confidence": 0.826,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 141.3,
+      "end": 141.4,
+      "content": "to"
+     },
+     {
+      "begin": 142.043,
+      "end": 142.344,
+      "content": "cope"
+     },
+     {
+      "begin": 142.504,
+      "end": 142.745,
+      "content": "cope"
+     },
+     {
+      "begin": 142.846,
+      "end": 142.986,
+      "content": "with"
+     },
+     {
+      "begin": 143.107,
+      "end": 143.368,
+      "content": "what's"
+     },
+     {
+      "begin": 143.448,
+      "end": 143.508,
+      "content": "in"
+     },
+     {
+      "begin": 143.709,
+      "end": 143.809,
+      "content": "my"
+     },
+     {
+      "begin": 144.01,
+      "end": 144.331,
+      "content": "mind"
+     },
+     {
+      "begin": 146.299,
+      "end": 146.463,
+      "content": "all"
+     }
+    ],
+    "align_score": 0.362
+   },
+   {
+    "begin": 146.463,
+    "end": 150.562,
+    "content": "the time i think it thoughts rushing i'm buzzing",
+    "confidence": 0.786,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 146.463,
+      "end": 146.664,
+      "content": "the"
+     },
+     {
+      "begin": 146.885,
+      "end": 147.366,
+      "content": "time"
+     },
+     {
+      "begin": 147.527,
+      "end": 147.547,
+      "content": "i"
+     },
+     {
+      "begin": 147.948,
+      "end": 148.269,
+      "content": "think"
+     },
+     {
+      "begin": 148.47,
+      "end": 148.51,
+      "content": "it"
+     },
+     {
+      "begin": 148.771,
+      "end": 149.092,
+      "content": "thoughts"
+     },
+     {
+      "begin": 149.173,
+      "end": 149.734,
+      "content": "rushing"
+     },
+     {
+      "begin": 150.035,
+      "end": 150.096,
+      "content": "i'm"
+     },
+     {
+      "begin": 150.336,
+      "end": 150.562,
+      "content": "buzzing"
+     }
+    ],
+    "align_score": 0.591
+   },
+   {
+    "begin": 150.562,
+    "end": 153.638,
+    "content": "on my own high but i'm so so numb",
+    "confidence": 0.947,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 150.562,
+      "end": 150.863,
+      "content": "on"
+     },
+     {
+      "begin": 150.944,
+      "end": 151.245,
+      "content": "my"
+     },
+     {
+      "begin": 151.467,
+      "end": 151.627,
+      "content": "own"
+     },
+     {
+      "begin": 151.748,
+      "end": 152.029,
+      "content": "high"
+     },
+     {
+      "begin": 152.07,
+      "end": 152.251,
+      "content": "but"
+     },
+     {
+      "begin": 152.351,
+      "end": 152.431,
+      "content": "i'm"
+     },
+     {
+      "begin": 152.552,
+      "end": 152.693,
+      "content": "so"
+     },
+     {
+      "begin": 152.954,
+      "end": 153.135,
+      "content": "so"
+     },
+     {
+      "begin": 153.336,
+      "end": 153.638,
+      "content": "numb"
+     }
+    ],
+    "align_score": 0.515
+   },
+   {
+    "begin": 153.762,
+    "end": 159.198,
+    "content": "i can't stop it that's glad i'm on my",
+    "confidence": 0.973,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 153.762,
+      "end": 153.783,
+      "content": "i"
+     },
+     {
+      "begin": 153.883,
+      "end": 154.184,
+      "content": "can't"
+     },
+     {
+      "begin": 154.244,
+      "end": 154.585,
+      "content": "stop"
+     },
+     {
+      "begin": 154.765,
+      "end": 154.826,
+      "content": "it"
+     },
+     {
+      "begin": 156.31,
+      "end": 156.51,
+      "content": "that's"
+     },
+     {
+      "begin": 157.674,
+      "end": 158.035,
+      "content": "glad"
+     },
+     {
+      "begin": 158.155,
+      "end": 158.235,
+      "content": "i'm"
+     },
+     {
+      "begin": 158.737,
+      "end": 158.797,
+      "content": "on"
+     },
+     {
+      "begin": 158.958,
+      "end": 159.198,
+      "content": "my"
+     }
+    ],
+    "align_score": 0.668
+   },
+   {
+    "begin": 159.363,
+    "end": 163.864,
+    "content": "tosses and staying on top picture no more of",
+    "confidence": 0.69,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 159.363,
+      "end": 159.945,
+      "content": "tosses"
+     },
+     {
+      "begin": 160.727,
+      "end": 160.908,
+      "content": "and"
+     },
+     {
+      "begin": 160.948,
+      "end": 161.35,
+      "content": "staying"
+     },
+     {
+      "begin": 161.49,
+      "end": 161.61,
+      "content": "on"
+     },
+     {
+      "begin": 161.711,
+      "end": 161.891,
+      "content": "top"
+     },
+     {
+      "begin": 162.092,
+      "end": 162.815,
+      "content": "picture"
+     },
+     {
+      "begin": 163.035,
+      "end": 163.216,
+      "content": "no"
+     },
+     {
+      "begin": 163.377,
+      "end": 163.858,
+      "content": "more"
+     },
+     {
+      "begin": 163.864,
+      "end": 163.864,
+      "content": "of"
+     }
+    ],
+    "align_score": 0.46
+   },
+   {
+    "begin": 163.864,
+    "end": 165.983,
+    "content": "it off it this is what i really feel",
+    "confidence": 0.903,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 163.864,
+      "end": 163.924,
+      "content": "it"
+     },
+     {
+      "begin": 164.306,
+      "end": 164.427,
+      "content": "off"
+     },
+     {
+      "begin": 164.608,
+      "end": 164.648,
+      "content": "it"
+     },
+     {
+      "begin": 164.689,
+      "end": 164.809,
+      "content": "this"
+     },
+     {
+      "begin": 164.89,
+      "end": 164.93,
+      "content": "is"
+     },
+     {
+      "begin": 164.97,
+      "end": 165.192,
+      "content": "what"
+     },
+     {
+      "begin": 165.272,
+      "end": 165.292,
+      "content": "i"
+     },
+     {
+      "begin": 165.453,
+      "end": 165.735,
+      "content": "really"
+     },
+     {
+      "begin": 165.835,
+      "end": 165.983,
+      "content": "feel"
+     }
+    ],
+    "align_score": 0.356
+   },
+   {
+    "begin": 165.983,
+    "end": 169.044,
+    "content": "i do these drugs can i cannot ml i",
+    "confidence": 0.896,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 165.983,
+      "end": 166.003,
+      "content": "i"
+     },
+     {
+      "begin": 166.626,
+      "end": 166.726,
+      "content": "do"
+     },
+     {
+      "begin": 166.787,
+      "end": 166.947,
+      "content": "these"
+     },
+     {
+      "begin": 167.008,
+      "end": 167.249,
+      "content": "drugs"
+     },
+     {
+      "begin": 167.289,
+      "end": 167.43,
+      "content": "can"
+     },
+     {
+      "begin": 167.57,
+      "end": 167.59,
+      "content": "i"
+     },
+     {
+      "begin": 167.671,
+      "end": 168.013,
+      "content": "cannot"
+     },
+     {
+      "begin": 168.274,
+      "end": 168.455,
+      "content": "ml"
+     },
+     {
+      "begin": 169.044,
+      "end": 169.044,
+      "content": "i"
+     }
+    ],
+    "align_score": 0.41
+   },
+   {
+    "begin": 169.044,
+    "end": 171.945,
+    "content": "do these drugs So I can barely fail The",
+    "confidence": 0.828,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 169.044,
+      "end": 169.144,
+      "content": "do"
+     },
+     {
+      "begin": 169.204,
+      "end": 169.365,
+      "content": "these"
+     },
+     {
+      "begin": 169.425,
+      "end": 169.606,
+      "content": "drugs"
+     },
+     {
+      "begin": 169.687,
+      "end": 169.767,
+      "content": "So"
+     },
+     {
+      "begin": 169.928,
+      "end": 169.948,
+      "content": "I"
+     },
+     {
+      "begin": 170.049,
+      "end": 170.169,
+      "content": "can"
+     },
+     {
+      "begin": 170.27,
+      "end": 170.591,
+      "content": "barely"
+     },
+     {
+      "begin": 170.712,
+      "end": 170.993,
+      "content": "fail"
+     },
+     {
+      "begin": 171.737,
+      "end": 171.945,
+      "content": "The"
+     }
+    ],
+    "align_score": 0.373
+   },
+   {
+    "begin": 171.945,
+    "end": 174.358,
+    "content": "question is real these days",
+    "confidence": 0.918,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 171.945,
+      "end": 172.407,
+      "content": "question"
+     },
+     {
+      "begin": 172.548,
+      "end": 172.749,
+      "content": "is"
+     },
+     {
+      "begin": 172.87,
+      "end": 173.172,
+      "content": "real"
+     },
+     {
+      "begin": 173.252,
+      "end": 173.453,
+      "content": "these"
+     },
+     {
+      "begin": 173.554,
+      "end": 174.358,
+      "content": "days"
+     }
+    ],
+    "align_score": 0.414
+   },
+   {
+    "begin": 176.866,
+    "end": 179.157,
+    "content": "It's hard to feel these days",
+    "confidence": 0.973,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 176.866,
+      "end": 177.007,
+      "content": "It's"
+     },
+     {
+      "begin": 177.107,
+      "end": 177.389,
+      "content": "hard"
+     },
+     {
+      "begin": 177.449,
+      "end": 177.529,
+      "content": "to"
+     },
+     {
+      "begin": 177.65,
+      "end": 177.891,
+      "content": "feel"
+     },
+     {
+      "begin": 178.012,
+      "end": 178.253,
+      "content": "these"
+     },
+     {
+      "begin": 178.333,
+      "end": 179.157,
+      "content": "days"
+     }
+    ],
+    "align_score": 0.315
+   },
+   {
+    "begin": 181.526,
+    "end": 183.877,
+    "content": "Take all these pills these days",
+    "confidence": 0.915,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 181.526,
+      "end": 181.828,
+      "content": "Take"
+     },
+     {
+      "begin": 182.028,
+      "end": 182.169,
+      "content": "all"
+     },
+     {
+      "begin": 182.229,
+      "end": 182.41,
+      "content": "these"
+     },
+     {
+      "begin": 182.471,
+      "end": 182.812,
+      "content": "pills"
+     },
+     {
+      "begin": 182.852,
+      "end": 183.033,
+      "content": "these"
+     },
+     {
+      "begin": 183.093,
+      "end": 183.877,
+      "content": "days"
+     }
+    ],
+    "align_score": 0.4
+   },
+   {
+    "begin": 186.243,
+    "end": 192.6,
+    "content": "Till we just fade away Fade away Fade away",
+    "confidence": 0.962,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 186.243,
+      "end": 186.804,
+      "content": "Till"
+     },
+     {
+      "begin": 186.864,
+      "end": 186.904,
+      "content": "we"
+     },
+     {
+      "begin": 186.965,
+      "end": 187.125,
+      "content": "just"
+     },
+     {
+      "begin": 187.225,
+      "end": 187.586,
+      "content": "fade"
+     },
+     {
+      "begin": 187.706,
+      "end": 188.268,
+      "content": "away"
+     },
+     {
+      "begin": 189.55,
+      "end": 189.971,
+      "content": "Fade"
+     },
+     {
+      "begin": 190.092,
+      "end": 190.954,
+      "content": "away"
+     },
+     {
+      "begin": 191.956,
+      "end": 192.377,
+      "content": "Fade"
+     },
+     {
+      "begin": 192.6,
+      "end": 192.6,
+      "content": "away"
+     }
+    ],
+    "align_score": 0.502
+   },
+   {
+    "begin": 192.6,
+    "end": 198.119,
+    "content": "Fade away Take drugs and numb the pain",
+    "confidence": 0.963,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 192.6,
+      "end": 193.062,
+      "content": "Fade"
+     },
+     {
+      "begin": 194.567,
+      "end": 195.43,
+      "content": "away"
+     },
+     {
+      "begin": 195.891,
+      "end": 196.192,
+      "content": "Take"
+     },
+     {
+      "begin": 196.253,
+      "end": 196.574,
+      "content": "drugs"
+     },
+     {
+      "begin": 196.674,
+      "end": 196.754,
+      "content": "and"
+     },
+     {
+      "begin": 196.855,
+      "end": 197.156,
+      "content": "numb"
+     },
+     {
+      "begin": 197.416,
+      "end": 197.758,
+      "content": "the"
+     },
+     {
+      "begin": 198.039,
+      "end": 198.119,
+      "content": "pain"
+     }
+    ],
+    "align_score": 0.404
+   },
+   {
+    "begin": 199.261,
+    "end": 204.619,
+    "content": "Some people do drugs, some people just fuck They",
+    "confidence": 0.814,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 199.261,
+      "end": 200.485,
+      "content": "Some"
+     },
+     {
+      "begin": 200.686,
+      "end": 201.267,
+      "content": "people"
+     },
+     {
+      "begin": 201.328,
+      "end": 201.468,
+      "content": "do"
+     },
+     {
+      "begin": 201.609,
+      "end": 201.93,
+      "content": "drugs,"
+     },
+     {
+      "begin": 202.211,
+      "end": 202.391,
+      "content": "some"
+     },
+     {
+      "begin": 202.512,
+      "end": 202.973,
+      "content": "people"
+     },
+     {
+      "begin": 203.114,
+      "end": 203.314,
+      "content": "just"
+     },
+     {
+      "begin": 203.375,
+      "end": 204.117,
+      "content": "fuck"
+     },
+     {
+      "begin": 204.318,
+      "end": 204.619,
+      "content": "They"
+     }
+    ],
+    "align_score": 0.436
+   },
+   {
+    "begin": 204.623,
+    "end": 208.042,
+    "content": "just need love, it's not enough It's never enough,",
+    "confidence": 0.951,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 204.623,
+      "end": 204.924,
+      "content": "just"
+     },
+     {
+      "begin": 204.965,
+      "end": 205.145,
+      "content": "need"
+     },
+     {
+      "begin": 205.226,
+      "end": 205.426,
+      "content": "love,"
+     },
+     {
+      "begin": 205.647,
+      "end": 205.788,
+      "content": "it's"
+     },
+     {
+      "begin": 205.868,
+      "end": 206.169,
+      "content": "not"
+     },
+     {
+      "begin": 206.27,
+      "end": 206.912,
+      "content": "enough"
+     },
+     {
+      "begin": 206.992,
+      "end": 207.213,
+      "content": "It's"
+     },
+     {
+      "begin": 207.374,
+      "end": 207.815,
+      "content": "never"
+     },
+     {
+      "begin": 208.042,
+      "end": 208.042,
+      "content": "enough,"
+     }
+    ],
+    "align_score": 0.422
+   },
+   {
+    "begin": 208.042,
+    "end": 210.679,
+    "content": "it's never enough",
+    "confidence": 0.994,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 208.042,
+      "end": 208.464,
+      "content": "it's"
+     },
+     {
+      "begin": 209.109,
+      "end": 209.511,
+      "content": "never"
+     },
+     {
+      "begin": 209.733,
+      "end": 210.679,
+      "content": "enough"
+     }
+    ],
+    "align_score": 0.282
+   },
+   {
+    "begin": 212.484,
+    "end": 215.494,
+    "content": "I'm not, so not",
+    "confidence": 0.743,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 212.484,
+      "end": 212.564,
+      "content": "I'm"
+     },
+     {
+      "begin": 212.705,
+      "end": 213.387,
+      "content": "not,"
+     },
+     {
+      "begin": 214.792,
+      "end": 215.013,
+      "content": "so"
+     },
+     {
+      "begin": 215.193,
+      "end": 215.494,
+      "content": "not"
+     }
+    ],
+    "align_score": 0.449
+   }
+  ]
+ }
+}

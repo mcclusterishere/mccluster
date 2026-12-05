@@ -1,0 +1,647 @@
+{
+ "duration_seconds": 37,
+ "language": "en",
+ "songTitle": "Outta Tune",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:40:42.499Z",
+  "confidence": 0.927,
+  "mismatched_lines": 0,
+  "sheet_lines": 0,
+  "heard_words": 97,
+  "ctc_aligned_lines": 13,
+  "timing": {
+   "align_seconds": 5.9,
+   "separate_seconds": 24.3,
+   "asr_seconds": 23.1,
+   "map_seconds": 0
+  }
+ },
+ "plain": "It's out of tune,\nit's out of tune\nIt's out of tune with the beat It's out\nof tune lyrically And how are you mad at\nme Cause not even auto -tune can make you\nsing I even rearranged your beat Cause you're so\noffbeat it wouldn't sink I don't mean to preach,\nI'm just saying Not even Jesus could save this\nIt's not worth the peanuts you paying To keep\non tweaking the playlist You're out of tune,\nyou're out of tune\nYou're out of tune, out of tune Now I'm\nlike, you're out of tune",
+ "timed": {
+  "line": [
+   {
+    "begin": 0.545,
+    "end": 2.18,
+    "content": "It's out of tune,",
+    "confidence": 0.898,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 0.545,
+      "end": 0.706,
+      "content": "It's"
+     },
+     {
+      "begin": 0.929,
+      "end": 1.05,
+      "content": "out"
+     },
+     {
+      "begin": 1.11,
+      "end": 1.151,
+      "content": "of"
+     },
+     {
+      "begin": 1.231,
+      "end": 2.18,
+      "content": "tune,"
+     }
+    ],
+    "align_score": 0.492
+   },
+   {
+    "begin": 2.766,
+    "end": 4.179,
+    "content": "it's out of tune",
+    "confidence": 0.985,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 2.766,
+      "end": 2.927,
+      "content": "it's"
+     },
+     {
+      "begin": 3.028,
+      "end": 3.129,
+      "content": "out"
+     },
+     {
+      "begin": 3.23,
+      "end": 3.27,
+      "content": "of"
+     },
+     {
+      "begin": 3.331,
+      "end": 4.179,
+      "content": "tune"
+     }
+    ],
+    "align_score": 0.197
+   },
+   {
+    "begin": 5.004,
+    "end": 7.502,
+    "content": "It's out of tune with the beat It's out",
+    "confidence": 0.93,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 5.004,
+      "end": 5.145,
+      "content": "It's"
+     },
+     {
+      "begin": 5.266,
+      "end": 5.366,
+      "content": "out"
+     },
+     {
+      "begin": 5.426,
+      "end": 5.467,
+      "content": "of"
+     },
+     {
+      "begin": 5.527,
+      "end": 5.828,
+      "content": "tune"
+     },
+     {
+      "begin": 5.909,
+      "end": 6.009,
+      "content": "with"
+     },
+     {
+      "begin": 6.09,
+      "end": 6.15,
+      "content": "the"
+     },
+     {
+      "begin": 6.25,
+      "end": 6.572,
+      "content": "beat"
+     },
+     {
+      "begin": 7.255,
+      "end": 7.376,
+      "content": "It's"
+     },
+     {
+      "begin": 7.502,
+      "end": 7.502,
+      "content": "out"
+     }
+    ],
+    "align_score": 0.635
+   },
+   {
+    "begin": 7.502,
+    "end": 10.24,
+    "content": "of tune lyrically And how are you mad at",
+    "confidence": 0.985,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 7.502,
+      "end": 7.703,
+      "content": "of"
+     },
+     {
+      "begin": 7.784,
+      "end": 8.085,
+      "content": "tune"
+     },
+     {
+      "begin": 8.185,
+      "end": 8.808,
+      "content": "lyrically"
+     },
+     {
+      "begin": 9.572,
+      "end": 9.652,
+      "content": "And"
+     },
+     {
+      "begin": 9.732,
+      "end": 9.873,
+      "content": "how"
+     },
+     {
+      "begin": 9.994,
+      "end": 10.074,
+      "content": "are"
+     },
+     {
+      "begin": 10.154,
+      "end": 10.24,
+      "content": "you"
+     },
+     {
+      "begin": 10.24,
+      "end": 10.24,
+      "content": "mad"
+     },
+     {
+      "begin": 10.24,
+      "end": 10.24,
+      "content": "at"
+     }
+    ],
+    "align_score": 0.776
+   },
+   {
+    "begin": 10.24,
+    "end": 13.183,
+    "content": "me Cause not even auto -tune can make you",
+    "confidence": 0.873,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 10.24,
+      "end": 10.341,
+      "content": "me"
+     },
+     {
+      "begin": 11.125,
+      "end": 11.327,
+      "content": "Cause"
+     },
+     {
+      "begin": 11.387,
+      "end": 11.548,
+      "content": "not"
+     },
+     {
+      "begin": 11.648,
+      "end": 11.809,
+      "content": "even"
+     },
+     {
+      "begin": 12.011,
+      "end": 12.171,
+      "content": "auto"
+     },
+     {
+      "begin": 12.312,
+      "end": 12.534,
+      "content": "-tune"
+     },
+     {
+      "begin": 12.594,
+      "end": 12.694,
+      "content": "can"
+     },
+     {
+      "begin": 12.795,
+      "end": 12.936,
+      "content": "make"
+     },
+     {
+      "begin": 12.996,
+      "end": 13.183,
+      "content": "you"
+     }
+    ],
+    "align_score": 0.785
+   },
+   {
+    "begin": 13.183,
+    "end": 16.237,
+    "content": "sing I even rearranged your beat Cause you're so",
+    "confidence": 0.937,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 13.183,
+      "end": 13.485,
+      "content": "sing"
+     },
+     {
+      "begin": 14.208,
+      "end": 14.228,
+      "content": "I"
+     },
+     {
+      "begin": 14.429,
+      "end": 14.59,
+      "content": "even"
+     },
+     {
+      "begin": 14.71,
+      "end": 15.273,
+      "content": "rearranged"
+     },
+     {
+      "begin": 15.313,
+      "end": 15.434,
+      "content": "your"
+     },
+     {
+      "begin": 15.474,
+      "end": 15.655,
+      "content": "beat"
+     },
+     {
+      "begin": 15.675,
+      "end": 15.815,
+      "content": "Cause"
+     },
+     {
+      "begin": 15.835,
+      "end": 16.056,
+      "content": "you're"
+     },
+     {
+      "begin": 16.097,
+      "end": 16.237,
+      "content": "so"
+     }
+    ],
+    "align_score": 0.747
+   },
+   {
+    "begin": 16.504,
+    "end": 19.798,
+    "content": "offbeat it wouldn't sink I don't mean to preach,",
+    "confidence": 0.943,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 16.504,
+      "end": 17.026,
+      "content": "offbeat"
+     },
+     {
+      "begin": 17.106,
+      "end": 17.146,
+      "content": "it"
+     },
+     {
+      "begin": 17.247,
+      "end": 17.548,
+      "content": "wouldn't"
+     },
+     {
+      "begin": 17.709,
+      "end": 17.99,
+      "content": "sink"
+     },
+     {
+      "begin": 18.753,
+      "end": 18.774,
+      "content": "I"
+     },
+     {
+      "begin": 18.854,
+      "end": 19.055,
+      "content": "don't"
+     },
+     {
+      "begin": 19.095,
+      "end": 19.215,
+      "content": "mean"
+     },
+     {
+      "begin": 19.256,
+      "end": 19.336,
+      "content": "to"
+     },
+     {
+      "begin": 19.457,
+      "end": 19.798,
+      "content": "preach,"
+     }
+    ],
+    "align_score": 0.923
+   },
+   {
+    "begin": 19.904,
+    "end": 23.103,
+    "content": "I'm just saying Not even Jesus could save this",
+    "confidence": 0.935,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 19.904,
+      "end": 20.024,
+      "content": "I'm"
+     },
+     {
+      "begin": 20.084,
+      "end": 20.225,
+      "content": "just"
+     },
+     {
+      "begin": 20.285,
+      "end": 20.868,
+      "content": "saying"
+     },
+     {
+      "begin": 21.209,
+      "end": 21.37,
+      "content": "Not"
+     },
+     {
+      "begin": 21.47,
+      "end": 21.611,
+      "content": "even"
+     },
+     {
+      "begin": 21.731,
+      "end": 22.254,
+      "content": "Jesus"
+     },
+     {
+      "begin": 22.294,
+      "end": 22.455,
+      "content": "could"
+     },
+     {
+      "begin": 22.535,
+      "end": 22.896,
+      "content": "save"
+     },
+     {
+      "begin": 23.017,
+      "end": 23.103,
+      "content": "this"
+     }
+    ],
+    "align_score": 0.811
+   },
+   {
+    "begin": 23.103,
+    "end": 25.897,
+    "content": "It's not worth the peanuts you paying To keep",
+    "confidence": 0.898,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 23.103,
+      "end": 23.384,
+      "content": "It's"
+     },
+     {
+      "begin": 23.445,
+      "end": 23.565,
+      "content": "not"
+     },
+     {
+      "begin": 23.605,
+      "end": 23.746,
+      "content": "worth"
+     },
+     {
+      "begin": 23.786,
+      "end": 23.867,
+      "content": "the"
+     },
+     {
+      "begin": 23.967,
+      "end": 24.55,
+      "content": "peanuts"
+     },
+     {
+      "begin": 24.59,
+      "end": 24.671,
+      "content": "you"
+     },
+     {
+      "begin": 24.791,
+      "end": 25.455,
+      "content": "paying"
+     },
+     {
+      "begin": 25.555,
+      "end": 25.595,
+      "content": "To"
+     },
+     {
+      "begin": 25.696,
+      "end": 25.897,
+      "content": "keep"
+     }
+    ],
+    "align_score": 0.711
+   },
+   {
+    "begin": 26.063,
+    "end": 29.36,
+    "content": "on tweaking the playlist You're out of tune,",
+    "confidence": 0.876,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 26.063,
+      "end": 26.124,
+      "content": "on"
+     },
+     {
+      "begin": 26.244,
+      "end": 26.807,
+      "content": "tweaking"
+     },
+     {
+      "begin": 26.887,
+      "end": 26.967,
+      "content": "the"
+     },
+     {
+      "begin": 27.108,
+      "end": 27.751,
+      "content": "playlist"
+     },
+     {
+      "begin": 28.213,
+      "end": 28.394,
+      "content": "You're"
+     },
+     {
+      "begin": 28.514,
+      "end": 28.635,
+      "content": "out"
+     },
+     {
+      "begin": 28.695,
+      "end": 28.735,
+      "content": "of"
+     },
+     {
+      "begin": 28.815,
+      "end": 29.36,
+      "content": "tune,"
+     }
+    ],
+    "align_score": 0.563
+   },
+   {
+    "begin": 29.36,
+    "end": 31.318,
+    "content": "you're out of tune",
+    "confidence": 0.964,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 29.36,
+      "end": 29.622,
+      "content": "you're"
+     },
+     {
+      "begin": 29.845,
+      "end": 30.147,
+      "content": "out"
+     },
+     {
+      "begin": 30.248,
+      "end": 30.289,
+      "content": "of"
+     },
+     {
+      "begin": 30.349,
+      "end": 31.318,
+      "content": "tune"
+     }
+    ],
+    "align_score": 0.199
+   },
+   {
+    "begin": 32.423,
+    "end": 35.246,
+    "content": "You're out of tune, out of tune Now I'm",
+    "confidence": 0.89,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 32.423,
+      "end": 32.564,
+      "content": "You're"
+     },
+     {
+      "begin": 32.644,
+      "end": 32.785,
+      "content": "out"
+     },
+     {
+      "begin": 32.825,
+      "end": 32.865,
+      "content": "of"
+     },
+     {
+      "begin": 32.946,
+      "end": 33.528,
+      "content": "tune,"
+     },
+     {
+      "begin": 33.729,
+      "end": 33.83,
+      "content": "out"
+     },
+     {
+      "begin": 33.87,
+      "end": 33.91,
+      "content": "of"
+     },
+     {
+      "begin": 33.991,
+      "end": 34.393,
+      "content": "tune"
+     },
+     {
+      "begin": 34.915,
+      "end": 35.116,
+      "content": "Now"
+     },
+     {
+      "begin": 35.246,
+      "end": 35.246,
+      "content": "I'm"
+     }
+    ],
+    "align_score": 0.329
+   },
+   {
+    "begin": 35.246,
+    "end": 36.296,
+    "content": "like, you're out of tune",
+    "confidence": 0.94,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 35.246,
+      "end": 35.448,
+      "content": "like,"
+     },
+     {
+      "begin": 35.488,
+      "end": 35.69,
+      "content": "you're"
+     },
+     {
+      "begin": 35.831,
+      "end": 35.973,
+      "content": "out"
+     },
+     {
+      "begin": 36.114,
+      "end": 36.175,
+      "content": "of"
+     },
+     {
+      "begin": 36.215,
+      "end": 36.296,
+      "content": "tune"
+     }
+    ],
+    "align_score": 0.298
+   }
+  ]
+ }
+}

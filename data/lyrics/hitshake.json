@@ -1,0 +1,592 @@
+{
+ "duration_seconds": 42,
+ "language": "en",
+ "songTitle": "HitShake",
+ "source": "auto",
+ "reviewed": false,
+ "machine": {
+  "version": "lyrics-machine/1",
+  "engine": {
+   "separator": "demucs htdemucs_6s",
+   "asr": "faster-whisper large-v3-turbo",
+   "aligner": "wav2vec2-ctc WAV2VEC2_ASR_BASE_960H"
+  },
+  "generated_at": "2026-12-05T22:21:32.407Z",
+  "confidence": 0.837,
+  "mismatched_lines": 1,
+  "sheet_lines": 0,
+  "heard_words": 86,
+  "ctc_aligned_lines": 12,
+  "timing": {
+   "align_seconds": 5.7,
+   "separate_seconds": 27.1,
+   "asr_seconds": 31.8,
+   "map_seconds": 0
+  }
+ },
+ "plain": "When I'm with the gang, I do the hit\nshake, bitch.\nWhen\nThat's the hit shake, bitch.\nSmoking on some shit that'll get you elevated.\nAnd we sell a gang shit.\nI'm that nigga on your playlist.\nDoing giveaways, but I never give away shit.\nAnd I'm selling hella gang shit.\nYeah, and I'm with the fucking gang bitch through\nthe hit shake if you with the fucking gang\nbitch Oh, I'm a hit shake to the earthquake.\nI'm the realest motherfucker since my birthday Oh",
+ "timed": {
+  "line": [
+   {
+    "begin": 10.506,
+    "end": 11.802,
+    "content": "When I'm with the gang, I do the hit",
+    "confidence": 0.815,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 10.506,
+      "end": 10.627,
+      "content": "When"
+     },
+     {
+      "begin": 10.707,
+      "end": 10.808,
+      "content": "I'm"
+     },
+     {
+      "begin": 10.848,
+      "end": 10.969,
+      "content": "with"
+     },
+     {
+      "begin": 11.009,
+      "end": 11.089,
+      "content": "the"
+     },
+     {
+      "begin": 11.17,
+      "end": 11.451,
+      "content": "gang,"
+     },
+     {
+      "begin": 11.633,
+      "end": 11.653,
+      "content": "I"
+     },
+     {
+      "begin": 11.802,
+      "end": 11.802,
+      "content": "do"
+     },
+     {
+      "begin": 11.802,
+      "end": 11.802,
+      "content": "the"
+     },
+     {
+      "begin": 11.802,
+      "end": 11.802,
+      "content": "hit"
+     }
+    ],
+    "align_score": 0.632
+   },
+   {
+    "begin": 11.802,
+    "end": 12.3,
+    "content": "When",
+    "confidence": 0.138,
+    "mismatch": true,
+    "words": [
+     {
+      "begin": 11.802,
+      "end": 12.3,
+      "content": "When"
+     }
+    ],
+    "align_score": 0.417
+   },
+   {
+    "begin": 12.3,
+    "end": 12.3,
+    "content": "shake, bitch.",
+    "confidence": 0.858,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 12.3,
+      "end": 12.3,
+      "content": "shake,"
+     },
+     {
+      "begin": 12.3,
+      "end": 12.3,
+      "content": "bitch."
+     }
+    ],
+    "align_score": 0.11
+   },
+   {
+    "begin": 14.407,
+    "end": 15.703,
+    "content": "That's the hit shake, bitch.",
+    "confidence": 0.976,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 14.407,
+      "end": 14.588,
+      "content": "That's"
+     },
+     {
+      "begin": 14.628,
+      "end": 14.689,
+      "content": "the"
+     },
+     {
+      "begin": 14.769,
+      "end": 14.991,
+      "content": "hit"
+     },
+     {
+      "begin": 15.052,
+      "end": 15.535,
+      "content": "shake,"
+     },
+     {
+      "begin": 15.703,
+      "end": 15.703,
+      "content": "bitch."
+     }
+    ],
+    "align_score": 0.637
+   },
+   {
+    "begin": 15.703,
+    "end": 18.379,
+    "content": "Smoking on some shit that'll get you elevated.",
+    "confidence": 0.926,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 15.703,
+      "end": 16.045,
+      "content": "Smoking"
+     },
+     {
+      "begin": 16.105,
+      "end": 16.146,
+      "content": "on"
+     },
+     {
+      "begin": 16.186,
+      "end": 16.307,
+      "content": "some"
+     },
+     {
+      "begin": 16.407,
+      "end": 16.628,
+      "content": "shit"
+     },
+     {
+      "begin": 16.729,
+      "end": 17.011,
+      "content": "that'll"
+     },
+     {
+      "begin": 17.031,
+      "end": 17.131,
+      "content": "get"
+     },
+     {
+      "begin": 17.192,
+      "end": 17.272,
+      "content": "you"
+     },
+     {
+      "begin": 17.413,
+      "end": 18.379,
+      "content": "elevated."
+     }
+    ],
+    "align_score": 0.493
+   },
+   {
+    "begin": 19.687,
+    "end": 20.876,
+    "content": "And we sell a gang shit.",
+    "confidence": 0.874,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 19.687,
+      "end": 19.768,
+      "content": "And"
+     },
+     {
+      "begin": 19.788,
+      "end": 19.849,
+      "content": "we"
+     },
+     {
+      "begin": 19.949,
+      "end": 20.111,
+      "content": "sell"
+     },
+     {
+      "begin": 20.211,
+      "end": 20.231,
+      "content": "a"
+     },
+     {
+      "begin": 20.292,
+      "end": 20.534,
+      "content": "gang"
+     },
+     {
+      "begin": 20.554,
+      "end": 20.876,
+      "content": "shit."
+     }
+    ],
+    "align_score": 0.68
+   },
+   {
+    "begin": 21.946,
+    "end": 23.523,
+    "content": "I'm that nigga on your playlist.",
+    "confidence": 0.978,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 21.946,
+      "end": 22.007,
+      "content": "I'm"
+     },
+     {
+      "begin": 22.067,
+      "end": 22.188,
+      "content": "that"
+     },
+     {
+      "begin": 22.248,
+      "end": 22.45,
+      "content": "nigga"
+     },
+     {
+      "begin": 22.591,
+      "end": 22.631,
+      "content": "on"
+     },
+     {
+      "begin": 22.691,
+      "end": 22.812,
+      "content": "your"
+     },
+     {
+      "begin": 22.873,
+      "end": 23.523,
+      "content": "playlist."
+     }
+    ],
+    "align_score": 0.546
+   },
+   {
+    "begin": 23.523,
+    "end": 26.217,
+    "content": "Doing giveaways, but I never give away shit.",
+    "confidence": 0.994,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 23.523,
+      "end": 23.805,
+      "content": "Doing"
+     },
+     {
+      "begin": 23.865,
+      "end": 24.428,
+      "content": "giveaways,"
+     },
+     {
+      "begin": 24.508,
+      "end": 24.629,
+      "content": "but"
+     },
+     {
+      "begin": 24.729,
+      "end": 24.75,
+      "content": "I"
+     },
+     {
+      "begin": 24.79,
+      "end": 25.051,
+      "content": "never"
+     },
+     {
+      "begin": 25.152,
+      "end": 25.292,
+      "content": "give"
+     },
+     {
+      "begin": 25.353,
+      "end": 25.654,
+      "content": "away"
+     },
+     {
+      "begin": 25.815,
+      "end": 26.217,
+      "content": "shit."
+     }
+    ],
+    "align_score": 0.613
+   },
+   {
+    "begin": 26.603,
+    "end": 28.441,
+    "content": "And I'm selling hella gang shit.",
+    "confidence": 0.988,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 26.603,
+      "end": 27.227,
+      "content": "And"
+     },
+     {
+      "begin": 27.267,
+      "end": 27.327,
+      "content": "I'm"
+     },
+     {
+      "begin": 27.408,
+      "end": 27.69,
+      "content": "selling"
+     },
+     {
+      "begin": 27.73,
+      "end": 27.951,
+      "content": "hella"
+     },
+     {
+      "begin": 28.072,
+      "end": 28.334,
+      "content": "gang"
+     },
+     {
+      "begin": 28.441,
+      "end": 28.441,
+      "content": "shit."
+     }
+    ],
+    "align_score": 0.63
+   },
+   {
+    "begin": 28.441,
+    "end": 31.343,
+    "content": "Yeah, and I'm with the fucking gang bitch through",
+    "confidence": 0.828,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 28.441,
+      "end": 29.306,
+      "content": "Yeah,"
+     },
+     {
+      "begin": 29.788,
+      "end": 29.869,
+      "content": "and"
+     },
+     {
+      "begin": 29.929,
+      "end": 29.989,
+      "content": "I'm"
+     },
+     {
+      "begin": 30.05,
+      "end": 30.19,
+      "content": "with"
+     },
+     {
+      "begin": 30.231,
+      "end": 30.291,
+      "content": "the"
+     },
+     {
+      "begin": 30.371,
+      "end": 30.673,
+      "content": "fucking"
+     },
+     {
+      "begin": 30.733,
+      "end": 30.954,
+      "content": "gang"
+     },
+     {
+      "begin": 31.055,
+      "end": 31.276,
+      "content": "bitch"
+     },
+     {
+      "begin": 31.343,
+      "end": 31.343,
+      "content": "through"
+     }
+    ],
+    "align_score": 0.549
+   },
+   {
+    "begin": 31.343,
+    "end": 33.664,
+    "content": "the hit shake if you with the fucking gang",
+    "confidence": 0.792,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 31.343,
+      "end": 31.645,
+      "content": "the"
+     },
+     {
+      "begin": 31.725,
+      "end": 31.906,
+      "content": "hit"
+     },
+     {
+      "begin": 32.027,
+      "end": 32.309,
+      "content": "shake"
+     },
+     {
+      "begin": 32.409,
+      "end": 32.45,
+      "content": "if"
+     },
+     {
+      "begin": 32.51,
+      "end": 32.57,
+      "content": "you"
+     },
+     {
+      "begin": 32.651,
+      "end": 32.772,
+      "content": "with"
+     },
+     {
+      "begin": 32.812,
+      "end": 32.892,
+      "content": "the"
+     },
+     {
+      "begin": 32.973,
+      "end": 33.275,
+      "content": "fucking"
+     },
+     {
+      "begin": 33.335,
+      "end": 33.664,
+      "content": "gang"
+     }
+    ],
+    "align_score": 0.634
+   },
+   {
+    "begin": 33.664,
+    "end": 36.462,
+    "content": "bitch Oh, I'm a hit shake to the earthquake.",
+    "confidence": 0.867,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 33.664,
+      "end": 33.965,
+      "content": "bitch"
+     },
+     {
+      "begin": 34.407,
+      "end": 34.488,
+      "content": "Oh,"
+     },
+     {
+      "begin": 34.729,
+      "end": 34.789,
+      "content": "I'm"
+     },
+     {
+      "begin": 34.869,
+      "end": 34.89,
+      "content": "a"
+     },
+     {
+      "begin": 35.01,
+      "end": 35.211,
+      "content": "hit"
+     },
+     {
+      "begin": 35.312,
+      "end": 35.573,
+      "content": "shake"
+     },
+     {
+      "begin": 35.653,
+      "end": 35.734,
+      "content": "to"
+     },
+     {
+      "begin": 35.794,
+      "end": 35.874,
+      "content": "the"
+     },
+     {
+      "begin": 36.055,
+      "end": 36.462,
+      "content": "earthquake."
+     }
+    ],
+    "align_score": 0.615
+   },
+   {
+    "begin": 36.462,
+    "end": 39.918,
+    "content": "I'm the realest motherfucker since my birthday Oh",
+    "confidence": 0.841,
+    "mismatch": false,
+    "words": [
+     {
+      "begin": 36.462,
+      "end": 37.044,
+      "content": "I'm"
+     },
+     {
+      "begin": 37.125,
+      "end": 37.185,
+      "content": "the"
+     },
+     {
+      "begin": 37.265,
+      "end": 37.567,
+      "content": "realest"
+     },
+     {
+      "begin": 37.607,
+      "end": 38.21,
+      "content": "motherfucker"
+     },
+     {
+      "begin": 38.27,
+      "end": 38.391,
+      "content": "since"
+     },
+     {
+      "begin": 38.431,
+      "end": 38.511,
+      "content": "my"
+     },
+     {
+      "begin": 38.632,
+      "end": 39.154,
+      "content": "birthday"
+     },
+     {
+      "begin": 39.857,
+      "end": 39.918,
+      "content": "Oh"
+     }
+    ],
+    "align_score": 0.327
+   }
+  ]
+ }
+}
