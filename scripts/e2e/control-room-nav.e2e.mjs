@@ -220,7 +220,7 @@ try{
     if(vp.width<1024&&await page.locator('#crMore').isVisible()){
       await page.locator('#crMore').click();await page.waitForTimeout(200);
       const more=await page.evaluate(()=>[...document.querySelectorAll('#crMoreSheet [data-nav-route]')].map(a=>a.dataset.navRoute));
-      check(scope,'More lists Insights and System',JSON.stringify(more)===JSON.stringify(['#music','#insights','#uprise','#system']),more);
+      check(scope,'More lists Insights and System',JSON.stringify(more)===JSON.stringify(['#music','#compute','#insights','#uprise','#system']),more);
       if(vp.width===390)await page.screenshot({path:join(OUT,'more-390.png')});
       await page.keyboard.press('Escape');
       check(scope,'Escape closes More',await page.locator('#crMoreSheet').isHidden());

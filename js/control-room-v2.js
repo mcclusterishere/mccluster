@@ -3507,6 +3507,10 @@
     var more = $("crMore"); if (more) { more.setAttribute("aria-expanded", "false"); }
   }
   var OS_SUBTITLES = {
+    "#compute:earn": "What a card nets for the network, after your own electricity",
+    "#compute:price": "What a job costs in verified compute, line by line",
+    "#compute:trust": "How much is checked, and why faking a job loses money",
+    "#compute:how": "The unit, the price and the checks, in plain words",
     "#people:inbox:ai-reply": "Knowledge base, channel limits, and refusal guards",
     "#people:contacts": "People directory from conversations and leads",
     "#people:companies": "Organizations and linked contacts",
@@ -4062,7 +4066,7 @@
   }
   /* TODAY'S APPS (owner, 2026-12-05: "simpler… each one of these sections should be their own app"): one tile per
      app, Control's own sections, with what is waiting in it. The whole tool directory is System → Apps. */
-  var APP_ACCENT = { people: "#5aa9ff", sell: "#45e292", music: "#ff5b6b", create: "#b98cff", insights: "#ffb547", uprise: "#ff8a3d", system: "#a3acbb" };
+  var APP_ACCENT = { people: "#5aa9ff", sell: "#45e292", music: "#ff5b6b", create: "#b98cff", compute: "#34e0d0", insights: "#ffb547", uprise: "#ff8a3d", system: "#a3acbb" };
   function renderTodayApps(waitingCount, openCount) {
     var badges = { people: waitingCount, sell: openCount };
     var tiles = NAVI.NAV.filter(function (s) { return s.id !== "home"; }).map(function (s) {
@@ -6144,6 +6148,7 @@
   if (window.CR.musicOps) window.CR.musicOps.init({ supa: supa, render: render });
   if (window.CR.actionNetwork) window.CR.actionNetwork.init({ supa: supa, request: request, render: render });
   if (window.CR.fundingIntelligence) window.CR.fundingIntelligence.init({ request: request, render: render });
+  if (window.CR.compute) window.CR.compute.init({ render: render });
   if (window.CR.clipping) window.CR.clipping.init({ supa: supa, render: render, org: function () { return state.org; } });
   if (window.CR.work) window.CR.work.init({
     request: request, render: render,

@@ -27,12 +27,12 @@ test('the operator registry has one physical admin destination',async()=>{
   }
 });
 
-test('Control is eight apps from one NAV definition, and the old views are derived from it',async()=>{
+test('Control is nine apps from one NAV definition, and the old views are derived from it',async()=>{
   const [html,js,nav]=await Promise.all([read('control.html'),read('js/control-room-v2.js'),read('js/control-room/nav.js')]);
   const scope={window:{}};
   new Function('window',nav.replace('typeof window === "undefined" ? globalThis : window','window'))(scope.window);
   const N=scope.window.CR.nav;
-  assert.deepEqual(N.NAV.map(s=>s.id),['home','people','sell','music','create','insights','uprise','system']);
+  assert.deepEqual(N.NAV.map(s=>s.id),['home','people','sell','music','create','compute','insights','uprise','system']);
   /* one nav element in the page, drawn from NAV; no hand-written rail or bottom bar */
   assert.match(html,/<nav class="cr-sections" id="crSections"/);
   assert.doesNotMatch(html,/data-surface=|class="cr-rail|class="cr-bottom/);
@@ -110,7 +110,7 @@ test('mobile Control navigation stays five primary destinations',async()=>{
   const N=scope.window.CR.nav;
   /* four phone sections plus More: the bar never becomes a room directory */
   assert.deepEqual(N.phoneSections().map(s=>s.id),['home','people','sell','create']);
-  assert.deepEqual(N.moreSections().map(s=>s.id),['music','insights','uprise','system']);
+  assert.deepEqual(N.moreSections().map(s=>s.id),['music','compute','insights','uprise','system']);
   assert.match(js,/id="crMore" aria-haspopup="dialog"/);
 });
 

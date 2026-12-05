@@ -18,8 +18,8 @@ const OLD={
 const OLD_BARE=['home','ai','analytics','apps'];
 const COMPAT={'inbox.html':'#work:inbox','crm.html':'#work:pipeline','desk.html':'#work:outreach','admin.html':'#work:operations','management.html':'#create:channels','music-admin.html':'#create:music','vault.html':'#create:music','lanes.html':'#create:music','studio.html':'#create:projects','insights.html':'#analytics'};
 
-test('eight apps; four on the phone bar, the rest behind More',()=>{
-  assert.deepEqual(N.NAV.map(s=>s.id),['home','people','sell','music','create','insights','uprise','system']);
+test('nine apps; four on the phone bar, the rest behind More',()=>{
+  assert.deepEqual(N.NAV.map(s=>s.id),['home','people','sell','music','create','compute','insights','uprise','system']);
   assert.deepEqual(N.phoneSections().map(s=>s.id),['home','people','sell','create']);
   for(const s of N.NAV){assert.ok(s.label&&s.icon&&N.ICONS[s.icon],s.id+' needs a label and a drawn icon');assert.ok(s.items.length,s.id+' has no items');}
 });
@@ -83,7 +83,7 @@ test('every renderer a leaf names exists in the Control shell',async()=>{
 
 test('the in-flight PRs only have to register a renderer',()=>{
   const slots=Object.fromEntries(N.leaves().filter(l=>l.leaf.module).map(l=>[l.leaf.route,l.leaf.module]));
-  assert.deepEqual(slots,{'#sell:store:marketplace':'marketplace','#sell:store:direct':'musicDirect','#sell:music:lyrics':'lyrics','#create:level-forge':'prim3Levels','#sell:music:artists':'musicLabel','#system:eup':'eup'});
+  assert.deepEqual(slots,{'#sell:store:marketplace':'marketplace','#sell:store:direct':'musicDirect','#sell:music:lyrics':'lyrics','#create:level-forge':'prim3Levels','#sell:music:artists':'musicLabel','#system:eup':'eup','#compute:earn':'compute','#compute:price':'compute','#compute:trust':'compute','#compute:how':'compute'});
 });
 
 test('E=Up is an owner door under System: #products:eup and its old names land on #system:eup',()=>{

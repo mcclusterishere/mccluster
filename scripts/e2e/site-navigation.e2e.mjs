@@ -5,8 +5,8 @@ import {readFile, mkdir, writeFile} from 'node:fs/promises';
 import {resolve, join, extname, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
-/* the owner's bar: seven shared doors and the Control apps after Home, Inbox and Analytics (Sell, Music, Create, Uprise, System) */
-const OWNER_TABS=12;
+/* the owner's bar: seven shared doors and the Control apps after Home, Inbox and Analytics (Sell, Music, Create, Compute, Uprise, System) */
+const OWNER_TABS=13;
 const ROOT=fileURLToPath(new URL('../../',import.meta.url));
 const OUT=process.argv[2]||'/tmp/site-navigation-proof';
 const {chromium}=createRequire(join(process.env.PLAYWRIGHT_DIR||'/opt/node-tools/node_modules','x'))('playwright');
@@ -135,7 +135,7 @@ try{
       check(width+' consistent owner bar on '+path,await page.evaluate(n=>document.querySelectorAll('.appbar [data-appnav]').length===n&&__navFrames.every(x=>x===n),OWNER_TABS));
       check(width+' one ordered accessible dock on '+path,await page.evaluate(()=>{
         const bars=document.querySelectorAll('.appbar'),tabs=[...bars[0].querySelectorAll('[data-appnav]')];
-        return bars.length===1&&tabs.map(x=>x.dataset.appnav).join(',')==='music,admin-inbox,admin-home,home,analytics,world,games,admin-sell,admin-music,admin-create,admin-uprise,admin-system'&&tabs.every(x=>{const r=x.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.bottom<=innerHeight;});
+        return bars.length===1&&tabs.map(x=>x.dataset.appnav).join(',')==='music,admin-inbox,admin-home,home,analytics,world,games,admin-sell,admin-music,admin-create,admin-compute,admin-uprise,admin-system'&&tabs.every(x=>{const r=x.getBoundingClientRect();return r.width>=44&&r.height>=44&&r.bottom<=innerHeight;});
       }));
     }
     const routes=await page.evaluate(()=>CR.workspaceCore.routes.map(r=>r.hash));
@@ -382,7 +382,7 @@ try{
   const scroll=async n=>{await dock.evaluate((el,n)=>{el.style.scrollSnapType='none';el.scrollLeft=n;},n);await page.waitForFunction(()=>{const d=document.querySelector('.appbar'),b=document.querySelectorAll('#mccDockHints button');return b[0].hidden===(d.scrollLeft<=2)&&b[1].hidden===(d.scrollLeft>=d.scrollWidth-d.clientWidth-2);});};
   const visible=async()=>dock.evaluate(el=>{const a=el.querySelector(':focus')||el.querySelector('[aria-current="page"]'),r=a?.getBoundingClientRect(),d=el.getBoundingClientRect();return !!r&&r.left>=d.left-1&&r.right<=d.right+1;});
   check(width+' dock has no script errors',errors.length===0,errors);
-  check(width+' registry adds Sell, Music, Create, Uprise and System once',await dock.locator('[data-dock-section]').count()===5);
+  check(width+' registry adds Sell, Music, Create, Compute, Uprise and System once',await dock.locator('[data-dock-section]').count()===6);
   await scroll(0);
   if(width===390){
     check('phone initial hint only right',await left.isHidden()&&await right.isVisible(),await dock.evaluate(el=>({left:el.scrollLeft,width:el.clientWidth,scroll:el.scrollWidth,hints:document.getElementById('mccDockHints').outerHTML})));
