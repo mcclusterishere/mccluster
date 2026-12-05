@@ -6,6 +6,9 @@ import {readFile, mkdir} from 'node:fs/promises';
 import {resolve, join, extname} from 'node:path';
 const {chromium}=createRequire(join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES || '/opt/node-tools/node_modules','package.json'))('playwright');
 const ROOT=resolve('.'), BASE='https://matthew.mccluster.org';
+// Stage P1 (data/seo/domain-architecture.json): the bar's Games door on Matthew's host is the platform's page, a
+// page load. The journey that starts on Listen and taps Games therefore runs on the platform, where both are served.
+const PLATFORM='https://mccluster.org';
 const MIME={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp'};
 const wav=Buffer.alloc(44+8000*2*180);wav.write('RIFF');wav.writeUInt32LE(wav.length-8,4);wav.write('WAVEfmt ',8);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(8000,24);wav.writeUInt32LE(16000,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);wav.write('data',36);wav.writeUInt32LE(wav.length-44,40);
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH || '/usr/bin/chromium',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader']});
@@ -41,7 +44,9 @@ try {
       const f=resolve(process.env.THREE_DIR || '/tmp/music-journey-deps/node_modules/three',u.pathname.slice('/npm/three@0.180.0/'.length));
       try {return r.fulfill({body:await readFile(f),contentType:'text/javascript'});}catch{return r.abort();}
     }
-    if(u.origin===BASE){
+    if(u.origin===BASE||u.origin===PLATFORM){
+      // The only gated record is also held for the house owner; the fixture lifts the hold so the preview path is exercised.
+      if(u.pathname==='/data/albums.json'){const data=JSON.parse(await readFile(join(ROOT,'data/albums.json'),'utf8'));for(const a of data.albums)for(const t of a.tracks)if(t.gated)delete t.hold;return json(data);}
       if(failRoom&&u.pathname==='/prim3.html')return typeof failRoom==='number'?r.fulfill({status:failRoom,contentType:'text/html',body:'<!doctype html><title>Unavailable</title><p>Fixture page unavailable</p>'}):r.abort();
       const f=resolve(ROOT,'.'+decodeURIComponent(u.pathname));
       if(f.startsWith(ROOT+'/')){try{return r.fulfill({body:await readFile(f),contentType:MIME[extname(f)]||'application/octet-stream'});}catch{}}
@@ -137,7 +142,7 @@ try {
   await page.locator('html[data-owner-access="closed"]').waitFor();
   assert.equal(await page.locator('[data-start]').count(),0);
   // Listen starts a separate real document, then retains its engine into Games.
-  owner=true;const reverse=await context.newPage();await reverse.goto(BASE+'/listen.html');
+  owner=true;const reverse=await context.newPage();await reverse.goto(PLATFORM+'/listen.html');
   await reverse.locator('[data-music-play]').first().click();
   await reverse.waitForFunction(()=>!!MCC_MUSIC.current()&&!MCC_MUSIC.audio.paused);
   await reverse.evaluate(()=>{window.__originalAudio=MCC_MUSIC.audio;});
@@ -159,7 +164,7 @@ try {
   }
   assert.ok(await reverse.locator('#mccAuthChip').isVisible(),'host account control remains visible');
   await reverse.screenshot({path:`/tmp/music-journeys-proof/chemistry-${width}.png`});
-  await reverse.evaluate(url=>MCC_BAR.navigation.go(url),BASE+'/listen.html');
+  await reverse.evaluate(url=>MCC_BAR.navigation.go(url),PLATFORM+'/listen.html');
   await reverse.waitForFunction(()=>!MCC_MUSIC_JOURNEYS.active());
   assert.ok(await reverse.evaluate(()=>MCC_MUSIC.audio===__originalAudio&&!MCC_MUSIC.audio.paused));
   // Locked audio remains a preview across rooms; the shell cannot earn a play.
@@ -168,7 +173,7 @@ try {
   await reverse.locator('#q').fill(gated.title);
   await reverse.locator('[data-music-play]').first().click();
   await reverse.waitForFunction(()=>MCC_MUSIC.access()==='preview'&&!MCC_MUSIC.audio.paused&&MCC_MUSIC.audio.currentTime>0);
-  await reverse.evaluate(url=>MCC_BAR.navigation.go(url),BASE+'/game-hub.html#m=chem108');
+  await reverse.evaluate(url=>MCC_BAR.navigation.go(url),PLATFORM+'/game-hub.html#m=chem108');
   await reverse.frameLocator('#mccMusicRoom iframe').locator('#ghCapsule').waitFor();
   await reverse.waitForFunction(()=>MCC_MUSIC.audio.paused&&MCC_MUSIC.audio.currentTime>=3.8,null,{timeout:8000});
   assert.equal(await reverse.evaluate(()=>MCC_MUSIC.access()),'preview');

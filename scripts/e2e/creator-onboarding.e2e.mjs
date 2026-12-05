@@ -154,6 +154,10 @@ async function run(browser, width, name, opts = {}) {
   };
   const shot = (suffix) => page.screenshot({ path: join(OUT, `${tag}${suffix ? '-' + suffix : ''}.png`), fullPage: false });
   const visible = (sel) => page.locator(sel).isVisible();
+  /* in the studio: the app shows and the summary is unhidden. The summary lives in the Page chapter
+     (js/creator-studio-shell.js), so on the default Make chapter it is present but not on screen. */
+  const inStudio = async () => (await visible('#creatorApp')) && (await page.evaluate(() => { const el = document.getElementById('creatorSummary'); return !!el && !el.hidden; }));
+  const studio = (o) => page.waitForSelector('#creatorSummary:not([hidden])', Object.assign({ state: 'attached' }, o));
 
   if (BEFORE) { await shot(); await page.screenshot({ path: join(OUT, `${tag}-full.png`), fullPage: true }); await ctx.close(); return; }
 
@@ -164,7 +168,7 @@ async function run(browser, width, name, opts = {}) {
     check((await page.getAttribute('#cobAvatar img', 'src').catch(() => null)) === AVATAR, `${tag}: the card shows the member's own picture`);
     await fit('onboarding'); await shot('1-card');
     await page.click('#cobGo');
-    await page.waitForSelector('#creatorSummary:not([hidden])');
+    await studio();
     check(!(await visible('#creatorOnboard')), `${tag}: onboarding gone after one click`);
     check(!(await visible('#creatorIdentity')), `${tag}: the profile form stays closed`);
     const become = calls.filter((c) => c.fn === 'music_become_creator');
@@ -172,7 +176,7 @@ async function run(browser, width, name, opts = {}) {
     check(db.creator && db.creator.avatar_url === AVATAR, `${tag}: the profile picture became the artist picture`);
     await fit('studio'); await shot('2-studio');
     await page.reload({ waitUntil: 'load' }); await settled(); await page.waitForTimeout(400);
-    check(!(await visible('#creatorOnboard')) && (await visible('#creatorSummary')), `${tag}: reload never shows the onboarding`);
+    check(!(await visible('#creatorOnboard')) && (await inStudio()), `${tag}: reload never shows the onboarding`);
   }
   if (name === 'incomplete') {
     const u = new URL(page.url());
@@ -182,10 +186,10 @@ async function run(browser, width, name, opts = {}) {
     return;
   }
   if (name === 'door') {
-    await page.waitForSelector('#creatorSummary:not([hidden])', { timeout: 10000 }).catch(() => {});
+    await studio({ timeout: 10000 }).catch(() => {});
     const become = calls.filter((c) => c.fn === 'music_become_creator');
     check(become.length === 1 && become[0].body.p_accept_terms === true && become[0].body.p_handle === null && become[0].body.p_artist_name === null, `${tag}: one tap, terms accepted, nothing asked`);
-    check(!(await visible('#creatorOnboard')) && await visible('#creatorSummary'), `${tag}: lands in Creator Studio as a creator`);
+    check(!(await visible('#creatorOnboard')) && await inStudio(), `${tag}: lands in Creator Studio as a creator`);
     check(db.creator && db.creator.avatar_url === AVATAR && (await page.getAttribute('#cmeAvatar img', 'src').catch(() => null)) === AVATAR, `${tag}: the profile picture is the artist picture`);
     await fit('studio'); await shot('1-studio');
   }
@@ -197,7 +201,7 @@ async function run(browser, width, name, opts = {}) {
     await page.fill('#cobHandleInput', '@Fixture-Newcomer');
     await shot('2-filled');
     await page.click('#cobGo');
-    await page.waitForSelector('#creatorSummary:not([hidden])');
+    await studio();
     const become = calls.filter((c) => c.fn === 'music_become_creator').pop();
     check(become && become.body.p_handle === 'fixture-newcomer' && become.body.p_artist_name === 'Fixture Newcomer', `${tag}: only the typed fields are sent, handle normalised`);
     check((await page.textContent('#cmeHandle')) === '@fixture-newcomer', `${tag}: studio shows the new handle`);
@@ -205,7 +209,9 @@ async function run(browser, width, name, opts = {}) {
   }
   if (name === 'creator' || name === 'fallback') {
     check(!(await visible('#creatorOnboard')), `${tag}: an existing creator never sees the onboarding`);
-    check(await visible('#creatorSummary') && !(await visible('#creatorIdentity')), `${tag}: studio with the summary, form closed`);
+    check(await inStudio() && !(await visible('#creatorIdentity')), `${tag}: studio with the summary, form closed`);
+    await page.click('#cs-tab-page');
+    check(await visible('#creatorSummary'), `${tag}: the Page chapter shows the summary`);
     check((await page.getAttribute('#cmeEdit', 'href')) === 'creator.html?edit=profile', `${tag}: edit goes to profile edit`);
     check(calls.every((c) => c.fn !== 'music_become_creator' && c.fn !== 'rest:insert'), `${tag}: nothing written`);
     await fit('studio'); await shot();
@@ -218,7 +224,7 @@ async function run(browser, width, name, opts = {}) {
   }
   if (name === 'fallback-complete') {
     await page.click('#cobGo');
-    await page.waitForSelector('#creatorSummary:not([hidden])');
+    await studio();
     const ins = calls.find((c) => c.fn === 'rest:insert');
     check(ins && ins.body.handle === 'fixture.artist' && ins.body.artist_name === 'Fixture Artist' && ins.body.terms_version === 'music-creator-v1', `${tag}: RPC missing, the same profile is written`);
   }

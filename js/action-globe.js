@@ -1095,7 +1095,8 @@ function bridgeportSync(){
   }catch(e){if(generation===bridgeportGeneration)door.textContent='Retry Bridgeport walk';}
   finally{if(generation===bridgeportGeneration){bridgeportLoading=false;door.disabled=false;}}
  };}
- door.hidden=!allowDoor;if(!allowDoor)bridgeportCancel();
+ /* the feed hides only its own door; a walk another surface opened here by message (the arcade) is not cancelled */
+ door.hidden=!allowDoor;if(!isOwner())bridgeportCancel();
  if(isOwner()&&!bridgeportDeepLink&&deepLinked){bridgeportDeepLink=true;door.click();}
 }
 function haloSync(){bridgeportSync();const owner=isOwner()&&!ANALYTICS&&EDITORIAL,door=$('ctlHalo');if(door)door.hidden=!owner;

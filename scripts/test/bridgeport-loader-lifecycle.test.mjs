@@ -7,11 +7,11 @@ import vm from 'node:vm';
 const source=readFileSync('js/action-globe.js','utf8');
 const wiring=source.slice(source.indexOf('let bridgeportGeneration='),source.indexOf('function haloSync()'))
  .replace("import('./spatial/bridgeport-globe.mjs')",'loadModule()');
-function fixture(){
+function fixture(classes=[]){
  let owner=true;const listeners={},elements={},pending=[],events=[],enters=[],previews=[];
  const parent={postMessage:data=>events.push(data)};
  const window={parent,addEventListener:(name,fn)=>listeners[name]=fn};
- const document={getElementById:id=>elements[id],body:{append:e=>elements[e.id]=e},createElement:()=>({style:{},click(){if(!this.disabled)return this.onclick();}})};
+ const document={documentElement:{classList:{contains:c=>classes.includes(c)}},getElementById:id=>elements[id],body:{append:e=>elements[e.id]=e},createElement:()=>({style:{},click(){if(!this.disabled)return this.onclick();}})};
  const context=vm.createContext({window,document,location:{origin:'https://example.test',search:''},URLSearchParams,viewer:{},Cesium:{},isOwner:()=>owner,
   loadModule:()=>new Promise((resolve,reject)=>pending.push({resolve,reject}))});
  vm.runInContext(wiring+'\nbridgeportSync();',context);
@@ -55,4 +55,12 @@ test('terrain status distinguishes provider success from configuration or fallba
 test('correlated preview passes through the existing owner gate',async()=>{
  const f=fixture();f.enter();await f.resolve(0);f.send({type:'bridgeport:preview',destinationId:'bridgeport-main-elm',requestId:'sole-123'});
  assert.deepEqual(f.previews,[['bridgeport-main-elm','sole-123']]);f.owner(false);f.send({type:'bridgeport:preview',destinationId:'bridgeport-main-elm',requestId:'denied'});assert.equal(f.previews.length,1);
+});
+
+test('the feed hides its own door but keeps a walk the arcade opened by message',async()=>{
+ const f=fixture(['globe-surface-network']);assert.equal(f.door.hidden,true);
+ f.enter();await f.resolve(0);assert.equal(f.enters.length,1);assert.ok(f.window.BridgeportSlice);
+ let left=0;f.window.BridgeportSlice.leave=()=>left++;f.owner(true);
+ assert.equal(left,0,'a later sync must not cancel the walk');assert.equal(f.door.hidden,true);
+ f.owner(false);assert.equal(left,1,'losing owner access still ends it');
 });

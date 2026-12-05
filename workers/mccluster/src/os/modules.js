@@ -220,17 +220,59 @@ function respondJson(request, env, data, status = 200) {
   return res;
 }
 
+/* ONE ROW PER (user, module), TWO KINDS OF ACCESS. os_user_modules is unique on (user_id, module_key), so an admin
+   override lives in the row a Stripe purchase also uses. The purchase is never lost to it: every event written
+   while the row is an override carries {has_prior: true, prior}, the purchase as it stood (or null when there was
+   none), and clearing the override restores the latest one instead of deleting the row. A Stripe event that
+   arrives during an override updates that stored purchase, not the override. */
+const PRIOR_FIELDS = ['enabled', 'source', 'billing_mode', 'status', 'current_period_end'];
+const HAS_PRIOR = encodeURIComponent(JSON.stringify({ has_prior: true }));
+
+function entitlementWhere(userId, moduleKey) {
+  return `user_id=eq.${encodeURIComponent(userId)}&module_key=eq.${encodeURIComponent(moduleKey)}`;
+}
+
+async function readEntitlement(env, userId, moduleKey) {
+  const rows = await sbRequest(env, `os_user_modules?${entitlementWhere(userId, moduleKey)}&select=${PRIOR_FIELDS.join(',')}&limit=1`);
+  return Array.isArray(rows) && rows[0] ? rows[0] : null;
+}
+
+function priorOf(row) {
+  if (!row || row.source === 'admin_override') return null;
+  return Object.fromEntries(PRIOR_FIELDS.map(k => [k, row[k] === undefined ? null : row[k]]));
+}
+
+/* the purchase an override is holding: the row itself when it is not an override, else the latest stored prior */
+async function heldPurchase(env, userId, moduleKey, row) {
+  if (!row) return null;
+  if (row.source !== 'admin_override') return priorOf(row);
+  const events = await sbRequest(env, `os_module_events?${entitlementWhere(userId, moduleKey)}&detail=cs.${HAS_PRIOR}&select=detail&order=created_at.desc&limit=1`);
+  const prior = Array.isArray(events) && events[0]?.detail ? events[0].detail.prior : null;
+  return prior && typeof prior === 'object' && prior.source && prior.source !== 'admin_override' ? priorOf(prior) : null;
+}
+
+/* The server half of the module gate: a handler that belongs to a module calls this before it does anything.
+   The house owner passes; everyone else needs os_user_has_module, the same function the catalog resolves with. */
+export async function requireModuleAccessFor(env, user, moduleKey) {
+  if (!KEY_RE.test(moduleKey || '')) throw httpError(400, 'Invalid module key', 'INVALID_MODULE_KEY');
+  if (!user?.id) throw httpError(401, 'Sign in required', 'AUTH_REQUIRED');
+  const admin = await isHouseOwner(env, user);
+  if (admin) return { user, is_admin: true };
+  const allowed = await sbRequest(env, 'rpc/os_user_has_module', {
+    method: 'POST',
+    body: { p_user_id: user.id, p_module_key: moduleKey, p_is_admin: false }
+  });
+  if (allowed !== true) {
+    throw Object.assign(httpError(403, `Module "${moduleKey}" is locked for this account`, 'MODULE_LOCKED'), { detail: { code: 'MODULE_LOCKED', module_key: moduleKey } });
+  }
+  return { user, is_admin: false };
+}
+
 export async function requireModuleAccess(request, env, moduleKey) {
   if (!KEY_RE.test(moduleKey || '')) throw httpError(400, 'Invalid module key', 'INVALID_MODULE_KEY');
   const user = await authUser(request, env);
   if (!user) throw httpError(401, 'Sign in required', 'AUTH_REQUIRED');
-  const admin = await isHouseOwner(env, user);
-  const allowed = await sbRequest(env, 'rpc/os_user_has_module', {
-    method: 'POST',
-    body: { p_user_id: user.id, p_module_key: moduleKey, p_is_admin: admin }
-  });
-  if (allowed !== true) throw httpError(403, `Module "${moduleKey}" is locked for this account`, 'MODULE_LOCKED');
-  return { user, is_admin: admin };
+  return requireModuleAccessFor(env, user, moduleKey);
 }
 
 export async function handleOsModules(request, env) {
@@ -380,22 +422,35 @@ export async function handleOsModules(request, env) {
       const modRows = await sbRequest(env, `os_modules?module_key=eq.${encodeURIComponent(moduleKey)}&select=module_key&limit=1`);
       if (!modRows?.length) throw httpError(404, 'Module not found', 'MODULE_NOT_FOUND');
 
+      const current = await readEntitlement(env, userId, moduleKey);
       if (body.clear_override === true) {
-        await sbRequest(env, `os_user_modules?user_id=eq.${encodeURIComponent(userId)}&module_key=eq.${encodeURIComponent(moduleKey)}`, {
-          method: 'DELETE'
-        });
+        /* only an override is cleared; a purchase without one is left alone */
+        if (!current || current.source !== 'admin_override') {
+          return respondJson(request, env, { ok: true, cleared: false, user_id: userId, module_key: moduleKey });
+        }
+        const restored = await heldPurchase(env, userId, moduleKey, current);
+        if (restored) {
+          await sbRequest(env, `os_user_modules?${entitlementWhere(userId, moduleKey)}`, {
+            method: 'PATCH',
+            headers: { prefer: 'return=minimal' },
+            body: { ...restored, granted_by: null, note: '', updated_at: new Date().toISOString() }
+          });
+        } else {
+          await sbRequest(env, `os_user_modules?${entitlementWhere(userId, moduleKey)}`, { method: 'DELETE' });
+        }
         await sbRequest(env, 'os_module_events', {
           method: 'POST',
           headers: { prefer: 'return=minimal' },
-          body: { event_id: `admin_clear_${crypto.randomUUID()}`, event_type: 'admin.override_cleared', user_id: userId, module_key: moduleKey, actor_id: owner.id, detail: {} }
+          body: { event_id: `admin_clear_${crypto.randomUUID()}`, event_type: 'admin.override_cleared', user_id: userId, module_key: moduleKey, actor_id: owner.id, detail: { restored } }
         });
-        return respondJson(request, env, { ok: true, cleared: true, user_id: userId, module_key: moduleKey });
+        return respondJson(request, env, { ok: true, cleared: true, restored: Boolean(restored), user_id: userId, module_key: moduleKey });
       }
 
       if (typeof body.enabled !== 'boolean') {
         throw httpError(400, 'Boolean enabled flag required', 'INVALID_INPUT');
       }
       const note = typeof body.note === 'string' ? body.note.trim().slice(0, 200) : '';
+      const prior = await heldPurchase(env, userId, moduleKey, current);
       const upserted = await sbRequest(env, 'os_user_modules?on_conflict=user_id,module_key', {
         method: 'POST',
         headers: { prefer: 'resolution=merge-duplicates,return=representation' },
@@ -406,6 +461,8 @@ export async function handleOsModules(request, env) {
           source: 'admin_override',
           billing_mode: 'override',
           status: body.enabled ? 'active' : 'revoked',
+          /* a purchase's period end is the purchase's; the override has none of its own */
+          current_period_end: null,
           granted_by: owner.id,
           note,
           updated_at: new Date().toISOString()
@@ -420,7 +477,7 @@ export async function handleOsModules(request, env) {
           user_id: userId,
           module_key: moduleKey,
           actor_id: owner.id,
-          detail: { enabled: body.enabled, note }
+          detail: { enabled: body.enabled, note, has_prior: true, prior }
         }
       });
       return respondJson(request, env, { ok: true, row: Array.isArray(upserted) ? upserted[0] : upserted });
@@ -583,6 +640,25 @@ export async function handleOsWebhook(request, env) {
   }
 
   if (!rowPatch) return reply(request, env, { received: true, ignored: true });
+
+  const held = await readEntitlement(env, userId, moduleKey);
+  if (held?.source === 'admin_override') {
+    /* the override stays; the purchase it holds is updated (the Stripe ids too, without touching its access) */
+    const ids = Object.fromEntries(Object.entries(rowPatch).filter(([k, v]) => k.startsWith('stripe_') && v != null));
+    if (Object.keys(ids).length) {
+      await sbRequest(env, `os_user_modules?${entitlementWhere(userId, moduleKey)}`, {
+        method: 'PATCH',
+        headers: { prefer: 'return=minimal' },
+        body: ids
+      });
+    }
+    await sbRequest(env, 'os_module_events', {
+      method: 'POST',
+      headers: { prefer: 'return=minimal' },
+      body: { event_id: event.id, event_type: event.type, user_id: userId, module_key: moduleKey, detail: { billing_mode: billingMode, status: rowPatch.status, held_by_override: true, has_prior: true, prior: priorOf(rowPatch) } }
+    });
+    return reply(request, env, { received: true, held_by_override: true });
+  }
 
   await sbRequest(env, 'os_user_modules?on_conflict=user_id,module_key', {
     method: 'POST',

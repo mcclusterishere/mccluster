@@ -783,6 +783,21 @@ export async function workHistory(env, user, params) {
 
 /* One dispatcher so entry.js wires a single prefix. Returns null when the
    path is not a Work route. */
+/* Each Work kind belongs to one McCluster OS module (workers/mccluster/src/os/modules.js, the Switchboard's catalog):
+   the Worker checks that module's entitlement before the kind's handler runs, so a locked module is locked at the
+   API and not only in Control's route gate. Membership and role checks inside the handlers still apply. */
+export const WORK_MODULES = Object.freeze({
+  companies: 'crm', contacts: 'crm',
+  leads: 'deals', tasks: 'deals',
+  orders: 'orders', bookings: 'bookings',
+  relationships: 'clients', projects: 'clients', deliverables: 'clients', history: 'clients',
+  renewals: 'renewals', payments: 'payments'
+});
+export function workModuleFor(pathname) {
+  const kind = String(pathname || '').replace(/^\/v1\/work\/?/, '').split('/').filter(Boolean)[0];
+  return kind && Object.prototype.hasOwnProperty.call(WORK_MODULES, kind) ? WORK_MODULES[kind] : null;
+}
+
 export async function handleWorkRequest(request, env, user, url) {
   const parts = url.pathname.replace(/^\/v1\/work\/?/, '').split('/').filter(Boolean);
   const [kindName, id, extra] = parts;

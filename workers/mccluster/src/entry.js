@@ -22,7 +22,8 @@ import { handleExperienceRequest } from './experience/router.js';
 import { handleMusicRequest } from './music/router.js';
 import { requireMembership, resolveWorkspaces } from './workspaces.js';
 import { setLeadStatus } from './leads.js';
-import { handleWorkRequest } from './work.js';
+import { handleWorkRequest, workModuleFor } from './work.js';
+import { requireModuleAccessFor } from './os/modules.js';
 import { checkoutReceipt } from './commerce/receipt.js';
 import { handleClippingRequest } from './clipping/router.js';
 import { runClipping } from './clipping/runner.js';
@@ -451,6 +452,8 @@ async function dispatchRequest(request, env, ctx) {
       try {
         const user = await authUser(request, env);
         if (!user) return fail(request, env, 'Authentication required', 401);
+        const workModule = workModuleFor(path);
+        if (workModule) await requireModuleAccessFor(env, user, workModule);
         const result = await handleWorkRequest(request, env, user, url);
         if (result) return reply(request, env, result, request.method === 'POST' ? 201 : 200);
         return fail(request, env, 'Unknown Work route', 404);
