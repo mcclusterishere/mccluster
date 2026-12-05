@@ -54,7 +54,7 @@ export function startRelay({ port = 8787, host = '127.0.0.1', log = console.log 
     if (!file.startsWith(ROOT) || /[/\\]\.(git|env)/.test(file)) { res.writeHead(404); res.end(); return; }
     try {
       let body = await readFile(file);
-      if (extname(file) === '.html') body = Buffer.from(String(body).replace(/__STAMP__/g, 'relay'));
+      if (extname(file) === '.html') body = Buffer.from(String(body).replace(/83096dace340/g, 'relay'));
       res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
       res.end(body);
     } catch { res.writeHead(404); res.end('not found'); }

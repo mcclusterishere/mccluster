@@ -11,7 +11,7 @@ const NEW_FILES = ['js/environment-layers.js', 'js/environment-layers-client.js'
 
 test('action-globe.html loads the four new scripts, in order, before environment-pins.js, and carries the collapsed legend', () => {
   const html = read('action-globe.html');
-  const order = ['js/globe-render-governor.js?v=__STAMP__', 'js/globe-scene-director.js?v=__STAMP__', 'js/environment-layers-client.js?v=__STAMP__', 'js/environment-quake-marks.js?v=__STAMP__', 'js/environment-ripple.js?v=__STAMP__', 'js/environment-camera.js?v=__STAMP__', 'js/environment-layers.js?v=__STAMP__', 'js/environment-pins.js?v=__STAMP__', 'js/world-countries.js', 'js/action-globe.js?v=__STAMP__'];
+  const order = ['js/globe-render-governor.js?v=83096dace340', 'js/globe-scene-director.js?v=83096dace340', 'js/environment-layers-client.js?v=83096dace340', 'js/environment-quake-marks.js?v=83096dace340', 'js/environment-ripple.js?v=83096dace340', 'js/environment-camera.js?v=83096dace340', 'js/environment-layers.js?v=83096dace340', 'js/environment-pins.js?v=83096dace340', 'js/world-countries.js', 'js/action-globe.js?v=83096dace340'];
   const at = order.map(src => html.indexOf(`<script src="${src}"></script>`));
   assert.ok(at.every(i => i > 0), 'every tag present with the stamp: ' + JSON.stringify(at));
   for (let i = 1; i < at.length; i++) assert.ok(at[i - 1] < at[i], `${order[i - 1]} before ${order[i]}`);
