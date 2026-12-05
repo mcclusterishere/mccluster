@@ -526,7 +526,7 @@
    "slug": "equity-uprise",
    "name": "Docket 516R",
    "artist": "Equity Uprise",
-   "tag": "The 516R Release · 4 tracks",
+   "tag": "The 516R Release · 5 tracks",
    "art": "assets/img/equity-uprise-logo.webp",
    "by": "The fight, on the record.",
    "tracks": [
@@ -634,6 +634,32 @@
      "reel": "data/reels/money-or-the-power.json",
      "music_video": "assets/video/moneyglitch.mp4",
      "seconds": 216.1
+    },
+    {
+     "title": "Scar Stories",
+     "sub": "Angel Kastro ft. Pax Tha Collector, McCluster & Ocho · prod. Pax Tha Collector",
+     "credit": "Angel Kastro ft. Pax Tha Collector, McCluster & Ocho · prod. Pax Tha Collector",
+     "credits": {
+      "primary": [
+       "equity-uprise"
+      ],
+      "lead": [
+       "angel-kastro"
+      ],
+      "featured": [
+       "pax",
+       "mccluster",
+       "ocho"
+      ],
+      "producers": [
+       "pax"
+      ],
+      "produced_as": "prod"
+     },
+     "src": "assets/audio/scar-stories.mp3",
+     "lyrics": "data/lyrics/scar-stories.json",
+     "poster": "assets/frames/uprise_0001.jpg",
+     "seconds": 214
     }
    ]
   },

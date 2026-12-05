@@ -116,6 +116,11 @@ export const TRACKS = {
     "album": "equity-uprise",
     "seconds": 216.1
   },
+  "scar-stories": {
+    "title": "Scar Stories",
+    "album": "equity-uprise",
+    "seconds": 214
+  },
   "deep-end": {
     "title": "Deep End",
     "album": "heal-the-3",

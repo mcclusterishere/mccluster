@@ -135,7 +135,8 @@ test('every track in data/albums.json maps to a catalogue key of the shape the d
     + await read('supabase/pending/20261031190000_prim3_catalog_objects.sql')
     + await read('supabase/pending/20261123180000_tinderfessions_catalog_objects.sql')
     + await read('supabase/pending/20261123190000_in_hot_pursuit_catalog_objects.sql')
-    + await read('supabase/pending/20261124120000_audio_engineer_catalog_objects.sql');
+    + await read('supabase/pending/20261124120000_audio_engineer_catalog_objects.sql')
+    + await read('supabase/pending/20261205230000_scar_stories_catalog_object.sql');
   for (const a of albums) for (const t of a.tracks) {
     const key = catalogKeyOf(a.slug, t.title);
     assert.match(key, /^[a-z0-9-]+:[a-z0-9-]+$/);

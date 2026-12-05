@@ -56,7 +56,7 @@ test("every track has a primary artist, and every credited slug is in the regist
       for (const k of Object.keys(t.credits)) assert.ok(["primary", "lead", "featured", "producers", "produced_as", "roles", "note", "after"].includes(k), `${t.title}: unknown credits field ${k}`);
     }
   }
-  assert.equal(tracks, 65);
+  assert.equal(tracks, 66);
   /* nobody is registered who is on nothing */
   for (const a of DOC.artists) assert.ok(C.count(DOC, a.slug) >= 1, `${a.name} appears on at least one track`);
 });
@@ -143,7 +143,7 @@ test("owner: the Equity Uprise album is Equity Uprise's own, with every credit i
   assert.deepEqual([eu.name, eu.kind, eu.id], ["Equity Uprise", "act", `${SITE}/catalogue.html#artist-equity-uprise`], "Equity Uprise is its own artist, the act the graph already defines");
   const a = album("equity-uprise");
   assert.equal(a.artist, "Equity Uprise");
-  assert.deepEqual(a.tracks.map((t) => t.title), ["Environmental Injustice", "Environmental Injustice (Brave mix)", "Please Set Me Free", "Money or the Power"]);
+  assert.deepEqual(a.tracks.map((t) => t.title), ["Environmental Injustice", "Environmental Injustice (Brave mix)", "Please Set Me Free", "Money or the Power", "Scar Stories"]);
   for (const t of a.tracks) assert.deepEqual(t.credits.primary, ["equity-uprise"], `${t.title}: not McCluster's track`);
   assert.deepEqual(C.appearances(DOC, "equity-uprise").own.map((x) => x.track.title), a.tracks.map((t) => t.title));
   const main = track("equity-uprise", "Environmental Injustice"), brave = track("equity-uprise", "Environmental Injustice (Brave mix)");
@@ -276,7 +276,7 @@ test("owner: every credited artist has an entry, and opening one shows everythin
   assert.deepEqual(roster.map(a => a.slug).sort(), [...performers].sort());
   const producers = C.producers(DOC);
   assert.deepEqual(producers.map(a => [a.slug, a.tracks]), [
-    ["mccluster", 40], ["zakir-elhajoui", 21], ["pax", 1], ["tazzy-jay", 1]
+    ["mccluster", 40], ["zakir-elhajoui", 21], ["pax", 2], ["tazzy-jay", 1]
   ]);
   for (const p of producers) assert.equal(p.href, "artist.html?artist=" + p.slug + "#produced");
   assert.deepEqual(DOC.artists.filter(a => C.equityCredit(DOC, a.slug)).map(a => a.slug).sort(),
@@ -303,7 +303,7 @@ test("owner: every credited artist has an entry, and opening one shows everythin
   for (const a of roster) if (a.slug !== "prim3") assert.equal(a.href, `artist.html?artist=${a.slug}`, a.slug);
   assert.equal(C.pageListsAll({ artists: [], albums: [{ slug: "x", artist_page: "p.html", tracks: [{ title: "a", credits: { primary: ["z"] } }] }, { slug: "y", tracks: [{ title: "b", credits: { primary: ["q"], featured: ["z"] } }] }] }, { slug: "z", page: "p.html" }), false, "one feature elsewhere and the page no longer lists everything");
   /* Ocho is on three records, and all three are found */
-  assert.deepEqual(C.appearances(DOC, "ocho").featured.map((x) => x.track.title), ["Environmental Injustice", "Environmental Injustice (Brave mix)", "Money or the Power"]);
+  assert.deepEqual(C.appearances(DOC, "ocho").featured.map((x) => x.track.title), ["Environmental Injustice", "Environmental Injustice (Brave mix)", "Money or the Power", "Scar Stories"]);
   /* Zakir Elhajoui: 6 + 11 + 2 + 1 produced with McCluster, the Brave mix, and the guitar on Vaunt */
   const z = C.appearances(DOC, "zakir-elhajoui");
   assert.equal(z.produced.length, 21);
@@ -343,7 +343,7 @@ async function artistsRow(profiles) {
   artistsRow.producers = els.producersRow.innerHTML;
   return [...html.matchAll(/<a class="artist[^"]*" href="([^"]+)"[^>]*>(.*?)<\/a>/g)].map((m) => ({
     href: m[1].replace(/&amp;/g, "&"), name: /<b>(.*?)<\/b>/.exec(m[2])[1], small: /<small>(.*?)<\/small>/.exec(m[2])[1],
-    img: /<img/.test(m[2]), initial: (/artist__pic--initial[^>]*>(.*?)<\/span>/.exec(m[2]) || [])[1] || ""
+    img: /<img(?![^>]*artist__credit-mark)/.test(m[2]), initial: (/artist__pic--initial[^>]*>(.*?)<\/span>/.exec(m[2]) || [])[1] || ""
   }));
 }
 
@@ -367,7 +367,7 @@ test("the Artists row: McCluster first, everybody credited, a profile merged by 
   const fidel = cards.find((c) => c.name === "Los Fidel");
   assert.deepEqual(fidel, { href: "artist.html?artist=los-fidel", name: "Los Fidel", small: "1 track", img: false, initial: "L" });
   assert.ok(!cards.some(c => c.name === "Zakir Elhajoui" || c.name === "Tazzy Jay"));
-  assert.match(artistsRow.producers, /artist=zakir-elhajoui#produced[^<]*>[\s\S]*?<b>Zakir Elhajoui<\/b><small>21 tracks<\/small><span class="artist__credit-badge">/);
+  assert.match(artistsRow.producers, /artist=zakir-elhajoui#produced[^<]*>[\s\S]*?<b>Zakir Elhajoui<\/b><small>21 tracks<\/small><span class="artist__credit-badge" role="img" aria-label="Equity Uprise verified"[^>]*><img class="artist__credit-mark artist__credit-mark--white" src="assets\/img\/equity-uprise-mark-white.png"/);
   assert.equal((artistsRow.producers.match(/class="artist__credit-badge"/g) || []).length, 3);
   assert.equal((artistsRow.html.match(/class="artist__credit-badge"/g) || []).length, 7);
   assert.equal(cards.find(c => c.name === "Ocho").href, "artist.html?artist=ocho");
@@ -418,8 +418,8 @@ test("the artist view renders an artist's appearances, grouped by role, playable
   assert.match(html, /<small>Docket 516R &middot; Los Fidel · beat by McCluster<\/small>/, "the album and the generated credit line");
   assert.match(html, /<span class="d">3:23<\/span>/);
   const eu = V.view(DOC, "equity-uprise");
-  assert.equal(eu.summary, "Group · on 4 tracks in the McCluster catalogue");
-  assert.deepEqual(eu.sections.map((s) => [s.key, s.count]), [["own", 4]]);
+  assert.equal(eu.summary, "Group · on 5 tracks in the McCluster catalogue");
+  assert.deepEqual(eu.sections.map((s) => [s.key, s.count]), [["own", 5]]);
   const z = V.view(DOC, "zakir-elhajoui");
   assert.match(z.summary, /^Producer · /);
   assert.match(V.view(DOC, "pax").summary, /^Artist and producer · /);

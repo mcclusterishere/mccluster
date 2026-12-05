@@ -751,6 +751,7 @@ contract, the schema manifest from the CI reset, a new production snapshot; this
 | File (+ rollback) | Creates | Callers | Proof before apply |
 |---|---|---|---|
 | `20261124120000_audio_engineer_catalog_objects.sql` (+ `.rollback.sql`) | `public.music_catalog_objects` rows for every shelf song of McCluster's Audio Engineer EP (keys `audio-engineer:*`), upserted like section 16 | the shelf in `data/albums.json` (album `audio-engineer`) | the same two catalog-key tests read it; apply with the release that ships the album. Rollback archives the rows. Never applied here. |
+| `20261205230000_scar_stories_catalog_object.sql` (+ `.rollback.sql`) | the `public.music_catalog_objects` row for Scar Stories on the Docket 516R album (key `equity-uprise:scar-stories`), upserted like section 16 | the shelf in `data/albums.json` (album `equity-uprise`) | the same two catalog-key tests read it; apply with the release that ships the song. Rollback archives the row. Never applied here. |
 
 ## 19. Music catalog rows: the owner's credit rules of 2026-11-24 (written 2026-11-24)
 
