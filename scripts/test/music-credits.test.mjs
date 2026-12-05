@@ -8,7 +8,7 @@
    - the Equity Uprise album keeps every credit it had, with two producer facts: Environmental Injustice (Brave mix)
      is produced by Zakir Elhajoui and McCluster, the main mix by McCluster; Equity Uprise is its own artist;
    - "Upset" is a Hitman Benji song, not "Hitman Halo";
-   - the KKK album names no producer; neither do Benji Chase's two albums;
+   - the KKK album names no producer; neither do Hitman Benji's two albums;
    - the Audio Engineer EP: Outta Tune, Studio Trapped, Sound Trust Anthem, Trackout, produced by McCluster, Trackout
      co-produced by Tazzy Jay and McCluster;
    - every artist credited on any track, featured artists included, has an entry in the artists selector, and opening
@@ -182,7 +182,7 @@ test("an album's track row says who is on the song and who produced it, each onc
   assert.equal(row("here", "Here"), "the title track · Produced by McCluster & Zakir Elhajoui", "a hand-written subtitle stays, with the producer after it");
   assert.equal(row("prim3", "High Alert"), "PRIM3 · Scored and produced by McCluster");
   assert.equal(row("cia-mind-control", "Pull Up"), "KKK", "no producer is named where none is known");
-  assert.equal(row("tinderfessions", "Recipe"), "Benji Chase");
+  assert.equal(row("tinderfessions", "Recipe"), "Hitman Benji", "Benji Chase is Hitman Benji: one person (owner, 2026-12-05)");
   /* every track with a producer shows that producer in its row */
   for (const al of DOC.albums) for (const t of al.tracks) {
     const producers = (t.credits.producers || []).map((s) => DOC.artists.find((a) => a.slug === s).name);
@@ -234,8 +234,8 @@ test("owner: Upset is billed to its own artists on every player, never to the ho
   assert.match(page, /' data-artist="' \+ escAttr\(t\.artist \|\| ""\) \+ '"'/, "the row carries it to the lock screen");
 });
 
-test("owner: no producer is named on the KKK album or on Benji Chase's albums", () => {
-  for (const [slug, n, by] of [["cia-mind-control", 3, "kkk"], ["tinderfessions", 12, "benji-chase"], ["in-hot-pursuit", 8, "benji-chase"]]) {
+test("owner: no producer is named on the KKK album or on Hitman Benji's albums", () => {
+  for (const [slug, n, by] of [["cia-mind-control", 3, "kkk"], ["tinderfessions", 12, "hitman-benji"], ["in-hot-pursuit", 8, "hitman-benji"]]) {
     const a = album(slug);
     assert.equal(a.tracks.length, n, slug);
     for (const t of a.tracks) {
@@ -351,7 +351,7 @@ test("the Artists row: McCluster first, everybody credited, a profile merged by 
   const AVATAR = "https://zmnhbrjyhxzhkxmhkexs.supabase.co/storage/v1/object/public/creator-artwork/11111111-1111-4111-8111-111111111111/benji.jpg";
   const cards = await artistsRow([
     { m_uid: "a", handle: "mccluster", artist_name: "McCluster", avatar_url: "", verification_state: "verified" },
-    { m_uid: "b", handle: "benjichase", artist_name: "Benji Chase", avatar_url: AVATAR, verification_state: "none" },
+    { m_uid: "b", handle: "hitmanbenji", artist_name: "Hitman Benji", avatar_url: AVATAR, verification_state: "none" },
     { m_uid: "c", handle: "newvoice", artist_name: "New Voice", avatar_url: "", verification_state: "none" },
     { m_uid: "d", handle: "ocho", artist_name: "", avatar_url: "", verification_state: "none" },
     { m_uid: "e", handle: "anothercreator", artist_name: "Zakir Elhajoui", avatar_url: "", verification_state: "verified" }
@@ -374,9 +374,9 @@ test("the Artists row: McCluster first, everybody credited, a profile merged by 
 
   assert.equal(cards.find((c) => c.name === "Equity Uprise").href, "artist.html?artist=equity-uprise");
   assert.equal(cards.find((c) => c.name === "PRIM3").href, "prim3-artist.html", "an act with its own page opens it");
-  /* an artist with a profile: their own page and picture, once (handle benjichase is slug benji-chase; handle ocho is slug ocho) */
-  const benji = cards.filter((c) => /benji chase/i.test(c.name));
-  assert.deepEqual(benji, [{ href: "music-creator.html?handle=benjichase", name: "Benji Chase", small: "@benjichase", img: true, initial: "" }]);
+  /* an artist with a profile: their own page and picture, once (handle hitmanbenji is slug hitman-benji; handle ocho is slug ocho) */
+  const benji = cards.filter((c) => /benji/i.test(c.name));
+  assert.deepEqual(benji, [{ href: "music-creator.html?handle=hitmanbenji", name: "Hitman Benji", small: "@hitmanbenji", img: true, initial: "" }]);
   assert.equal(cards.find(c => c.name === "@ocho").href, "music-creator.html?handle=ocho");
   assert.equal(cards.find(c => c.name === "@anothercreator").small, "@anothercreator · verified");
   /* nothing is drawn for anybody: a picture is a stored avatar or the supplied M, else a letter */
@@ -448,8 +448,12 @@ test("the artist view renders an artist's appearances, grouped by role, playable
   /* a creator's own page keeps its page and gains one line to the same list, matched as the Artists row merges */
   const who = (handle, name) => { const a = window.MCC_ARTIST_VIEW.artistFor(DOC, handle, name); return a ? a.slug : null; };
   assert.equal(who("hitman-benji", ""), "hitman-benji");
-  assert.equal(who("benjichase", ""), "benji-chase", "a handle is its slug without the punctuation");
-  assert.equal(who("bc.official", "Benji Chase"), "benji-chase", "or the same name");
+  assert.equal(who("hitmanbenji", ""), "hitman-benji", "a handle is its slug without the punctuation");
+  assert.equal(who("hb.official", "Hitman Benji"), "hitman-benji", "or the same name");
+  assert.equal(who("benjichase", ""), null, "Benji Chase is no separate artist: he is Hitman Benji");
+  assert.equal(window.MCC_ARTIST_VIEW.current("benji-chase"), "hitman-benji", "his former address opens Hitman Benji");
+  assert.equal(window.MCC_ARTIST_VIEW.current("ocho"), "ocho", "every other address is itself");
+  assert.equal(window.MCC_ARTIST_VIEW.current("constructor"), "constructor");
   assert.equal(who("royce.r01", "Royce"), null, "a creator the catalogue does not credit gets no line");
   assert.equal(who("", ""), null);
   assert.equal(who("another-account", "Ocho"), null, "a chosen account display name cannot claim release verification");
@@ -460,7 +464,11 @@ test("the artist view renders an artist's appearances, grouped by role, playable
   /* a creator's own front page lists everything the catalogue credits them on, on the page itself */
   assert.match(creator, /<section class="ap-singles ap-cat" id="apCatalogue" aria-labelledby="apCatalogueTitle" hidden><\/section>/);
   const rows = window.MCC_ARTIST_VIEW.creatorRows(DOC, "hitman-benji");
-  assert.equal((rows.match(/<li class="ap-track">/g) || []).length, 1);
+  /* one person: Upset plus both albums once released as Benji Chase (owner, 2026-12-05) */
+  assert.equal((rows.match(/<li class="ap-track">/g) || []).length, 21);
+  assert.equal((rows.match(/<li class="ap-track">/g) || []).length, C.count(DOC, "hitman-benji"), "every track, once");
+  assert.match(rows, /album=tinderfessions/);
+  assert.match(rows, /album=in-hot-pursuit/);
   assert.match(rows, /<a href="album\.html\?album=singles&amp;t=Upset" data-cta="creator-catalogue-track">Upset<\/a>/);
   assert.match(rows, /<small>Singles &middot; Hitman Benji × Raheem × Rahndrx<\/small>/);
   assert.match(rows, /<button class="creator-play" type="button" data-music-play data-album="singles" data-track="Upset" aria-label="Play Upset" aria-pressed="false">/);
@@ -543,7 +551,7 @@ test("the catalogue graph carries the structured credits with the identities it 
   /* albums: by and produced by, only where every track agrees */
   const alb = (slug) => graph.find((n) => n["@id"] === `${SITE}/catalogue.html#album-${slug}`);
   assert.deepEqual(who(alb("whip-equipped").producer), [PERSON, "Zakir Elhajoui"]);
-  assert.deepEqual(who(alb("tinderfessions").byArtist), ["Benji Chase"]);
+  assert.deepEqual(who(alb("tinderfessions").byArtist), ["Hitman Benji"]);
   assert.equal(alb("tinderfessions").producer, undefined);
   assert.equal(alb("equity-uprise").producer, undefined, "Docket 516R has no one producer");
   assert.equal(alb("audio-engineer").producer, undefined, "Trackout has a co-producer, so the EP names none as a whole");
