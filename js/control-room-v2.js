@@ -4356,6 +4356,10 @@
        the clearance published here (the stylesheet decides which of the two applies). */
     panel.style.setProperty("--cr-ai-chat-height", Math.floor(bottom - bounds.top - pageOffset - 12) + "px");
     panel.style.setProperty("--cr-ai-dock-clear", Math.max(8, Math.ceil(window.innerHeight - bottom + 8)) + "px");
+    /* Phone: the composer is fixed above the dock, so the conversation keeps that much room at its
+       end and the last message is never hidden behind it. */
+    var composer = panel.querySelector && panel.querySelector(".cr-ai-chat__composer");
+    if (composer && composer.getBoundingClientRect) panel.style.setProperty("--cr-ai-composer-h", Math.ceil(composer.getBoundingClientRect().height) + "px");
   }
   window.addEventListener("resize", fitAiChat);
   /* The first measurement can run before fonts, banners and the restored scroll position have

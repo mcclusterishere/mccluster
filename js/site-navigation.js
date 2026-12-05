@@ -273,7 +273,6 @@
       {label:'PRIM3 City Tactics', group:'Products', href:page('prim3-city-tactics.html'), context:'Turn-based hex tactical simulator', osKey:'games'},
       {label:'PRIM3 Level Builder', group:'Products', href:page('prim3-level-builder/index.html'), context:'3D tactical level authoring tool', osKey:'games'},
       {label:'Server Lab 3D', group:'Products', href:page('equity-uprise-server-lab-3d.html'), context:'3D facility & server rack walkthrough', osKey:'games'},
-      {label:'Live', group:'Create', href:controlHref('#create:live'), hash:'#create:live', context:'RTMPS · WHIP · Multi-destination Restream', osKey:'media-studio'},
       {label:'Live · Standalone Studio', group:'Create', href:page('live.html'), context:'Browser WebRTC & OBS RTMPS broadcaster', osKey:'media-studio'},
       {label:'Client Site · Shiloh', group:'Create', href:page('demos/shiloh/index.html'), context:'Hosted client church portal', osKey:'site-builder'},
       {label:'World News Desk', group:'Products', href:page('world-news.html'), context:'Global news verification desk', osKey:'world'},

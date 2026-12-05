@@ -615,13 +615,22 @@ body.cr[data-cr-surface="ai"] .cr-ai-fallback { margin: 0; padding: .45rem .7rem
 /* body's overflow-x:hidden makes it a scroll container that never scrolls, which would pin a
    sticky child to the page instead of the viewport. clip stops sideways scroll without that. */
 body.cr[data-cr-surface="ai"] { overflow-x: clip; overflow-y: visible; }
-/* --cr-ai-dock-clear is measured by fitAiChat(): the height of the fixed bottom bar plus a gap. */
+/* Phone: the composer is fixed to the screen just above the shared bottom bar, so the message box,
+   Talk and Send are on screen the moment the page opens, however tall the header above the chat
+   is (a sticky composer could only rise as far as its panel's top, which a tall header pushed
+   below the fold). --cr-ai-dock-clear and --cr-ai-composer-h are measured by fitAiChat(); the
+   conversation keeps --cr-ai-composer-h of room at its end. From 960px it is static again. */
 body.cr[data-cr-surface="ai"] .cr-ai-chat__composer {
   flex: none; display: grid; gap: .38rem; padding: .55rem .65rem; background: var(--cr-panel);
-  position: sticky; bottom: var(--cr-ai-dock-clear, calc(5.25rem + env(safe-area-inset-bottom))); z-index: 4;
-  border-top: 1px solid var(--cr-line); border-radius: 0 0 var(--cr-radius) var(--cr-radius);
-  box-shadow: 0 -14px 24px -14px rgba(0, 0, 0, .75), inset 0 0 0 1px var(--cr-line);
+  position: fixed; left: .5rem; right: .5rem; bottom: var(--cr-ai-dock-clear, calc(5.25rem + env(safe-area-inset-bottom))); z-index: 4;
+  border: 1px solid var(--cr-line); border-radius: var(--cr-radius);
+  box-shadow: 0 -14px 24px -14px rgba(0, 0, 0, .75);
 }
+/* A backdrop-filter on an ancestor turns it into the containing block for position:fixed, which
+   would pin the composer inside the panel instead of the screen. The panel's own background is
+   solid, so the phone layout drops the blur; it returns from 960px with the static composer. */
+/* .cr-ai-chat in the selector outranks control-os.css, which loads later and sets the blur. */
+body.cr[data-cr-surface="ai"] .cr-ai-chat .cr-ai-chat__main { padding-bottom: calc(var(--cr-ai-composer-h, 9rem) + .75rem); backdrop-filter: none; -webkit-backdrop-filter: none; }
 body.cr[data-cr-surface="ai"] .cr-ai-chat__composerbox {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .45rem;
   background: var(--ink-2, #120d0c); border-radius: 20px; padding: .35rem .35rem .35rem .3rem;
@@ -731,9 +740,10 @@ body.cr[data-cr-surface="ai"] .cr-ai-owner-gate h2 { font: 400 1.8rem/1.05 var(-
   /* A fixed-height pane: fitAiChat() publishes the room above the dock as --cr-ai-chat-height,
      the messages scroll inside it and the composer is its last row. */
   body.cr[data-cr-surface="ai"] .cr-ai-chat__main { height: var(--cr-ai-chat-height, 70vh); min-height: 22rem; overflow: hidden; }
+  body.cr[data-cr-surface="ai"] .cr-ai-chat .cr-ai-chat__main { padding-bottom: 0; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
   body.cr[data-cr-surface="ai"] .cr-ai-chat__head { padding: .55rem 1.15rem; }
   body.cr[data-cr-surface="ai"] .cr-ai-chat__messages { min-height: 9rem; overflow-y: auto; overscroll-behavior: contain; padding: 1.1rem 1.4rem; }
-  body.cr[data-cr-surface="ai"] .cr-ai-chat__composer { position: static; box-shadow: none; padding: .6rem 1.15rem .7rem; gap: .4rem; }
+  body.cr[data-cr-surface="ai"] .cr-ai-chat__composer { position: static; box-shadow: none; padding: .6rem 1.15rem .7rem; gap: .4rem; border: 0; border-top: 1px solid var(--cr-line); border-radius: 0 0 var(--cr-radius) var(--cr-radius); }
   body.cr[data-cr-surface="ai"] .cr-ai-composer__options { padding-right: 0; }
   body.cr[data-cr-surface="ai"] .cr-ai-routing { flex: 1 1 auto; flex-wrap: nowrap; gap: .45rem .6rem; }
   body.cr[data-cr-surface="ai"] .cr-ai-picker { flex: 1 1 11rem; max-width: 17rem; }
