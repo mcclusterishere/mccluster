@@ -14,9 +14,9 @@
       "Equity Uprise building CI/viewer artifacts"
     ]
   },
-  "candidate_count": 859,
+  "candidate_count": 861,
   "capability_source_count": 107,
-  "support_only_count": 752,
+  "support_only_count": 754,
   "entries": [
     {
       "path": ".cursorrules",
@@ -1185,6 +1185,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "API recovery branch inventory references Equity Uprise work for audit evidence only; it defines no building geometry, floor program or independent capability."
+    },
+    {
+      "path": "docs/control-plane/APP-EXPERIENCE.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Contract for the owner's per-section native or website setting in the iPhone app; names the Equity Uprise page only as the web page for the Uprise tab and defines no building or program capability."
     },
     {
       "path": "docs/control-plane/BRANCH-RECONCILIATION-2026-09-26.md",
@@ -5882,6 +5889,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Shared measurement contract describes existing program event producers and units; it does not define a new program or building capability."
+    },
+    {
+      "path": "workers/mccluster/src/app-experience.js",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Worker route for the iPhone app's per-section native or website setting; links the public Equity Uprise page as the Uprise tab's web page and defines no building geometry, floor program or capability."
     },
     {
       "path": "workers/mccluster/src/audio-sfu-rooms.js",

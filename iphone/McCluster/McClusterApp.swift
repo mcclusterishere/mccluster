@@ -9,9 +9,10 @@ import McClusterUprise
 struct McClusterApp: App {
     @StateObject private var store = OwnerStore(console: OwnerConsole())
     @StateObject private var uprise = UpriseStore()
+    @StateObject private var experience = ExperienceStore()
     init() { MC.registerFonts(); MC.applyNavigationAppearance() }
     var body: some Scene {
-        WindowGroup { AppShell(store: store, uprise: uprise).preferredColorScheme(.dark) }
+        WindowGroup { AppShell(store: store, uprise: uprise, experience: experience).preferredColorScheme(.dark) }
     }
 }
 
@@ -40,23 +41,29 @@ struct AppShell: View {
     @ObservedObject var store: OwnerStore
     @ObservedObject var console: OwnerConsole
     @ObservedObject var uprise: UpriseStore
+    @ObservedObject var experience: ExperienceStore
     @ObservedObject private var nowPlaying = NowPlaying.shared
     @State private var tab: AppTab
     @State private var showAccount = false
     @State private var automationNote: String?
     private let launch = LaunchOptions()
 
-    init(store: OwnerStore, uprise: UpriseStore) {
-        self.store = store; self.console = store.console; self.uprise = uprise
+    init(store: OwnerStore, uprise: UpriseStore, experience: ExperienceStore) {
+        self.store = store; self.console = store.console; self.uprise = uprise; self.experience = experience
         _tab = State(initialValue: LaunchOptions().tab ?? .m)
     }
 
     var body: some View {
         TabView(selection: $tab) {
-            Tab("Play", systemImage: "play.circle", value: AppTab.music) { stack { MusicView() } }
-            Tab("M", systemImage: "m.circle.fill", value: AppTab.m) { stack { MHomeView { tab = AppTab(rawValue: $0) ?? .m } } }
-            Tab("World", systemImage: "globe.americas", value: AppTab.world) { stack { WorldView() } }
-            Tab("Uprise", systemImage: "person.2.crop.square.stack", value: AppTab.uprise) { UpriseRootView(store: uprise) }
+            // Each public section shows the native screens or the website page, as the owner set it in Control.
+            Tab("Play", systemImage: "play.circle", value: AppTab.music) { stack { section(.play) { MusicView() } } }
+            Tab("M", systemImage: "m.circle.fill", value: AppTab.m) { stack { section(.home) { MHomeView { tab = AppTab(rawValue: $0) ?? .m } } } }
+            Tab("World", systemImage: "globe.americas", value: AppTab.world) { stack { section(.world) { WorldView() } } }
+            Tab("Uprise", systemImage: "person.2.crop.square.stack", value: AppTab.uprise) {
+                // An invite link always opens the native invite flow, whatever the setting, so no invite is lost.
+                if experience.mode(.uprise) == .web && uprise.invite == nil { stack { WebSectionView(section: .uprise, url: experience.webURL(.uprise)) } }
+                else { UpriseRootView(store: uprise) }
+            }
             if console.session != nil {
                 Tab("Control", systemImage: "square.grid.2x2", value: AppTab.control) {
                     stack {
@@ -73,10 +80,15 @@ struct AppShell: View {
         }
         .onChange(of: console.session) { _, session in if session != nil { showAccount = false; if launch.tab == .control { tab = .control } } }
         .task { await automation() }
+        .task { await experience.refresh() }   // the owner's native/web choice; runs beside the automation above
         .onOpenURL { url in if uprise.handle(url) { tab = .uprise } }
         .overlay(alignment: .bottom) {
             if let note = automationNote { Text(note).font(MC.body(10)).padding(6).background(.black.opacity(0.7)).foregroundStyle(MC.gold).padding(.bottom, 90).accessibilityIdentifier("automation-note") }
         }
+    }
+
+    @ViewBuilder private func section<Content: View>(_ which: AppSection, @ViewBuilder native: () -> Content) -> some View {
+        if experience.mode(which) == .web { WebSectionView(section: which, url: experience.webURL(which)) } else { native() }
     }
 
     private func stack<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {

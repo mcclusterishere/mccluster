@@ -47,6 +47,14 @@ These launch options exist only for automated screenshots. A person uses the but
 - `--chat-send "<text>"`
 - `--staging-member-check`
 
+## Native or website, per section (owner setting)
+
+The owner chooses in Control › System › iPhone app whether Play, M, World and Uprise show the native screens or
+that page of the website inside the app (`GET /v1/app/experience`). The app applies the choice when it opens and
+keeps the last answer for offline launches. Control in the app is always native. An Uprise invite link always opens
+the native invite flow. Launch options for checks: `--experience-web play,world`, `--experience-native`.
+Contract: `docs/control-plane/APP-EXPERIENCE.md`.
+
 ## Equity Uprise invite fixture
 
 ```bash
