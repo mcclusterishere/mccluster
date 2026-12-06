@@ -59,7 +59,7 @@ create table if not exists public.ops_compute_enrollments (
   display_name text not null check (length(display_name) between 1 and 80),
   platform text not null check (platform in ('darwin','win32','linux')),
   credential_hash text not null unique check (credential_hash ~ '^[a-f0-9]{64}$'),
-  allowed_implementations jsonb not null default '["qwen3.8b.local","qwen3.4b.local","exo.mlx.local"]'::jsonb
+  allowed_implementations jsonb not null default '["qwen3.8b.local","exo.mlx.local","qwen3.4b.local"]'::jsonb
     check (jsonb_typeof(allowed_implementations) = 'array' and jsonb_array_length(allowed_implementations) between 1 and 16),
   max_leases integer not null default 1 check (max_leases = 1),
   created_at timestamptz not null default now(),

@@ -191,7 +191,7 @@ that guard it. New file bytes:
 
 | File | Bytes | SHA-256 |
 |---|---:|---|
-| `supabase/pending/compute_owner_enrollment_v1.sql` | 8,696 | `07d23cbae12d1fb663f22575151f43197ce346a576c385c2303ec235660435ed` |
+| `supabase/pending/compute_owner_enrollment_v1.sql` | 8,696 | `9509e550c6850187daf436b8fe59676e4d98c16bf2eb4e7fe7cf881349e7f373` |
 | `supabase/pending/compute_owner_enrollment_v1.rollback.sql` | 5,018 | `8f4b31949d1262f72b2531a8397371e9ad5c979f4e58679478c741351c1c1ba4` |
 | `supabase/pending/compute_owner_workspace_v1.sql` | 50,124 | `28c9db4a38cddb4ea4d82268ed4ee32b3bce2a5a2266a922770a8ed317d312cb` |
 
