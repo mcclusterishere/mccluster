@@ -30,7 +30,6 @@ import { handleWorldNewsPairs, NEWS_PAIRS_PATH } from './world-news-pairs.js';
 import { handleWorldWeather, WEATHER_PREFIX } from './world-weather.js';
 import SEEK_FIRST_CONSOLE_HTML from './seek-first/console.html';
 import { CATALOG } from './ai/envelope.js';
-import { APP_EXPERIENCE_PATH, handleAppExperience } from './app-experience.js';
 
 export { HereTenantAgent } from './here-tenant-agent.js';
 
@@ -158,11 +157,6 @@ export default {
 
       if (path === '/v1' && request.method === 'GET') {
         return reply(request, env, CATALOG);
-      }
-
-      /* The iPhone app's per-section experience (native or web): public read, house-owner write (./app-experience.js). */
-      if (path === APP_EXPERIENCE_PATH) {
-        return handleAppExperience(request, env, { requireHouseOwner });
       }
 
       if (path === ARCADE_PREFIX || path.startsWith(ARCADE_PREFIX + '/')) {

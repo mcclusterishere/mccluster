@@ -216,7 +216,6 @@ jobs:
           export PGLITE_MODULE="$PGLITE_MODULE_PATH"
           node scripts/test-analytics-measurement-db.mjs
           node scripts/compute-lease-sql-check.mjs
-          node scripts/app-experience-sql-check.mjs
           node scripts/test-intel-integrity-db.mjs
           node scripts/funding/validate-register-db.mjs
           node scripts/test/drawdown-credit-fallback.integration.mjs
@@ -311,7 +310,6 @@ jobs:
           # compute_lease_authority_v2 (20261020210718) and intel_decision_integrity_v2 (20261020211313)
           # were promoted; the reset above applies them from supabase/migrations/.
           node scripts/compute-lease-sql-check.mjs
-          node scripts/app-experience-sql-check.mjs
           node scripts/test-intel-integrity-db.mjs
           node scripts/ai-context-workstreams-sql-check.mjs
       - name: Verify workstreams against the full reset schema

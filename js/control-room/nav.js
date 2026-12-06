@@ -151,9 +151,6 @@
       /* Owner, 2026-11-30: Research & Development — experiments and features from idea to release, owner only.
          A NAV leaf under System with the other owner doors (like E=Up), mounted by js/control-room/rnd.js
          (window.CR.rnd); its result and release filters are local, never more NAV tabs. "#rnd" lands here. */
-      /* Owner, 2026-12-06: which experience each part of the iPhone app shows (native screens or the website page
-         inside the app). Mounted by js/control-room/app-experience.js (window.CR.appExperience). "#app" lands here. */
-      v("app-experience", "iPhone app", "slot", ["#app", "iPhone app", "iphone", "mobile app", "app experience", "native or web", "native app", "web view"], { module: "appExperience" }),
       v("rnd", "Research & Development", "slot", ["#rnd", "R&D", "research and development", "experiments", "feature tracker", "hypothesis", "prototype"], { module: "rnd" }),
       v("eup", "E=Up", "slot", ["#products:eup", "Products · E=Up", "E=Up", "e up", "equity uprise admin", "environmental justice league", "civic league", "companies & finance", "sources & review", "offices", "legislation", "elections"], { module: "eup" })
     ] }

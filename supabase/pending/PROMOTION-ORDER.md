@@ -954,17 +954,3 @@ the entire reset ledger before testing and does not replace baseline tables, fun
 triggers or grants. Require it and the existing owner-device/workspace/yield CI lanes green
 on the final head before approval of any file. Safe before/after evidence and exact SQL hashes:
 `docs/control-plane/evidence/owner-workspace-migration-proof-2026-11-24.md`.
-
-## 27. iPhone app experience: native or website per section (written 2026-12-06)
-
-**Pending. Never applied.** Independent of every other section. It needs only the canonical `public.orgs` and
-`public.org_members`.
-
-| File (+ rollback) | Creates | Callers | Proof before apply |
-|---|---|---|---|
-| `app_experience_settings_v1.sql` (+ `.rollback.sql`) | `public.app_experience_settings` (one row per section, seeded `native`), `public.app_experience_changes` (append-only history), `public.app_experience_get()` and owner-checked `public.app_experience_set(uuid,text,text)`. RLS on, no grants on the tables, functions for `service_role` only. | `workers/mccluster/src/app-experience.js` (`GET`/`PATCH /v1/app/experience`), read by the iPhone app and Control › System › iPhone app | `node scripts/app-experience-sql-check.mjs` with pinned PGlite (13 checks: guard, seed, privileges, owner-only change, validation, history, rollback refusal and forced rollback). Reconciliation CI runs it. |
-
-Until it is applied the Worker answers every section `native` and a change answers 503
-`APP_EXPERIENCE_NOT_APPLIED`. Nothing breaks. **Rollback** refuses while change history exists unless the
-session sets `mccluster.app_experience_rollback_force = 'on'`. After rollback the app shows the native screens
-everywhere. Contract: `docs/control-plane/APP-EXPERIENCE.md`.

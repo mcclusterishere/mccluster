@@ -854,20 +854,6 @@
       "callers": [
         "workers/mccluster/src/eu-creator-invite.js"
       ]
-    },
-    "app_experience_get": {
-      "kind": "function",
-      "pending": "app_experience_settings_v1.sql",
-      "callers": [
-        "workers/mccluster/src/app-experience.js"
-      ]
-    },
-    "app_experience_set": {
-      "kind": "function",
-      "pending": "app_experience_settings_v1.sql",
-      "callers": [
-        "workers/mccluster/src/app-experience.js"
-      ]
     }
   },
   "applied_awaiting_evidence": {},

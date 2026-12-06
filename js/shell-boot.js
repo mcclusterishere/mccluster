@@ -145,17 +145,6 @@
   appMode();
   if (displayMode && displayMode.addEventListener) displayMode.addEventListener('change', appMode);
   else if (displayMode && displayMode.addListener) displayMode.addListener(appMode);
-  /* Inside the McCluster iPhone app (its web view adds "McClusterApp/<n>" to the user agent; see
-     docs/control-plane/APP-EXPERIENCE.md) the app's own tab bar is the navigation, so the site's bottom bars are hidden
-     before first paint. Their bottom padding stays, so the page still clears the app's tab bar. Presentation only:
-     the user agent grants nothing. */
-  if (topLevel && /\bMcClusterApp\/\d/.test(window.navigator.userAgent || '')) {
-    h.classList.add('mcc-native-app');
-    const embedded = document.createElement('style');
-    /* also the carry note ("McCluster now lives at …", js/carry.js), which is for old bookmarks, never for the app */
-    embedded.textContent = 'html.mcc-native-app .appbar,html.mcc-native-app .dk-peek,html.mcc-native-app nav.bottom[aria-label="Primary navigation"],html.mcc-native-app .mcc-carry-note{display:none!important}';
-    document.head.appendChild(embedded);
-  }
   if (!topLevel) {
     /* A MUSIC VIEW (music slice M5, js/music-shell.js). Only the music shell's own frame is ever looked at: the
        World's (another origin), Control's front-page preview and any embed are left exactly as they were. A music

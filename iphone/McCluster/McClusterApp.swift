@@ -9,10 +9,9 @@ import McClusterUprise
 struct McClusterApp: App {
     @StateObject private var store = OwnerStore(console: OwnerConsole())
     @StateObject private var uprise = UpriseStore()
-    @StateObject private var experience = ExperienceStore()
     init() { MC.registerFonts(); MC.applyNavigationAppearance() }
     var body: some Scene {
-        WindowGroup { AppShell(store: store, uprise: uprise, experience: experience).preferredColorScheme(.dark) }
+        WindowGroup { AppShell(store: store, uprise: uprise).preferredColorScheme(.dark) }
     }
 }
 
@@ -41,30 +40,24 @@ struct AppShell: View {
     @ObservedObject var store: OwnerStore
     @ObservedObject var console: OwnerConsole
     @ObservedObject var uprise: UpriseStore
-    @ObservedObject var experience: ExperienceStore
     @ObservedObject private var nowPlaying = NowPlaying.shared
     @State private var tab: AppTab
     @State private var showAccount = false
     @State private var automationNote: String?
     private let launch = LaunchOptions()
 
-    init(store: OwnerStore, uprise: UpriseStore, experience: ExperienceStore) {
-        self.store = store; self.console = store.console; self.uprise = uprise; self.experience = experience
+    init(store: OwnerStore, uprise: UpriseStore) {
+        self.store = store; self.console = store.console; self.uprise = uprise
         _tab = State(initialValue: LaunchOptions().tab ?? .m)
     }
 
     var body: some View {
         TabView(selection: $tab) {
-            // Each public section shows the native screens or the website page, as the owner set it in Control.
-            Tab("Play", systemImage: "play.circle", value: AppTab.music) { chrome { stack { section(.play) { MusicView() } } } }
-            Tab("M", systemImage: "m.circle.fill", value: AppTab.m) { chrome { stack { section(.home) { MHomeView { tab = AppTab(rawValue: $0) ?? .m } } } } }
-            Tab("World", systemImage: "globe.americas", value: AppTab.world) { chrome { stack { section(.world) { WorldView() } } } }
+            Tab("Play", systemImage: "play.circle", value: AppTab.music) { chrome { stack { MusicView() } } }
+            Tab("M", systemImage: "m.circle.fill", value: AppTab.m) { chrome { stack { MHomeView { tab = AppTab(rawValue: $0) ?? .m } } } }
+            Tab("World", systemImage: "globe.americas", value: AppTab.world) { chrome { stack { WorldView() } } }
             Tab("Uprise", systemImage: "person.2.crop.square.stack", value: AppTab.uprise) {
-                chrome {
-                    // An invite link always opens the native invite flow, whatever the setting, so no invite is lost.
-                    if experience.mode(.uprise) == .web && uprise.invite == nil { stack { WebSectionView(section: .uprise, url: experience.webURL(.uprise)) } }
-                    else { UpriseRootView(store: uprise).safeAreaInset(edge: .bottom, spacing: 0) { Color.clear.frame(height: barClearance).allowsHitTesting(false) } }
-                }
+                chrome { UpriseRootView(store: uprise).safeAreaInset(edge: .bottom, spacing: 0) { Color.clear.frame(height: barClearance).allowsHitTesting(false) } }
             }
             if console.session != nil {
                 Tab("Control", systemImage: "square.grid.2x2", value: AppTab.control) {
@@ -85,7 +78,6 @@ struct AppShell: View {
         }
         .onChange(of: console.session) { _, session in if session != nil { showAccount = false; if launch.tab == .control { tab = .control } } }
         .task { await automation() }
-        .task { await experience.refresh() }   // the owner's native/web choice; runs beside the automation above
         .onOpenURL { url in if uprise.handle(url) { tab = .uprise } }
         .overlay(alignment: .bottom) {
             if let note = automationNote { Text(note).font(MC.body(10)).padding(6).background(.black.opacity(0.7)).foregroundStyle(MC.gold).padding(.bottom, 90).accessibilityIdentifier("automation-note") }
@@ -99,10 +91,6 @@ struct AppShell: View {
 
     /// Room for the floating site bar, applied inside each navigation stack, where screens lay out against it.
     private var barClearance: CGFloat { nowPlaying.track == nil ? 76 : 136 }
-
-    @ViewBuilder private func section<Content: View>(_ which: AppSection, @ViewBuilder native: () -> Content) -> some View {
-        if experience.mode(which) == .web { WebSectionView(section: which, url: experience.webURL(which)) } else { native() }
-    }
 
     private func stack<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
         NavigationStack {
