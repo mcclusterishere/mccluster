@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 841,
+  "candidate_count": 859,
   "capability_source_count": 107,
-  "support_only_count": 734,
-  "checks_total": 3259,
-  "checks_passed": 3259,
+  "support_only_count": 752,
+  "checks_total": 3331,
+  "checks_passed": 3331,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -85,6 +85,7 @@
     "core/data/fictional-city/places.v1.json",
     "core/ontology/graph-v2.json",
     "core/production-executor.prime.example.json",
+    "core/test/helpers/owner-workspace-db.mjs",
     "core/test/helpers/production-fixtures.mjs",
     "core/test/production-blend-render.test.mjs",
     "create.html",
@@ -188,6 +189,7 @@
     "docs/control-plane/REPOSITORY-GOVERNANCE.md",
     "docs/control-plane/SATELLITE.md",
     "docs/control-plane/SECURITY-POSTURE.md",
+    "docs/control-plane/SITE-ZERO-OWNER-STATUS.md",
     "docs/control-plane/SPATIAL-INTELLIGENCE.md",
     "docs/control-plane/STRIPE-RECONCILER-CLAUDE-HANDOFF.md",
     "docs/control-plane/SUPABASE-HARDENING-2026-11-28.md",
@@ -318,6 +320,7 @@
     "hq/station.html",
     "identity-verify.html",
     "index.html",
+    "iphone/README.md",
     "js/action-globe.js",
     "js/action.js",
     "js/analytics-product.js",
@@ -495,6 +498,7 @@
     "scripts/export-equity-environment.mjs",
     "scripts/funding/validate-register-db.mjs",
     "scripts/kb-build.mjs",
+    "scripts/owner-workspace-native-check.mjs",
     "scripts/prim3/blind-the-floor-sim.mjs",
     "scripts/prim3/build-equity-uprise-package.mjs",
     "scripts/prim3/check-tactics-layout.mjs",
@@ -502,7 +506,9 @@
     "scripts/sites-buy-smoke.mjs",
     "scripts/smoke.mjs",
     "scripts/stage-cloudflare-pages.mjs",
+    "scripts/staging/eu-invite-fixture.mjs",
     "scripts/staging/hq-funnel/serve.mjs",
+    "scripts/staging/owner-routes-companion.mjs",
     "scripts/test-environment-proofs-pglite.mjs",
     "scripts/test-music-label-db.sh",
     "scripts/test-schema-hygiene-db.sh",
@@ -525,6 +531,8 @@
     "scripts/test/equity-product-consumer.test.mjs",
     "scripts/test/equity-uprise-mission-screens.test.mjs",
     "scripts/test/eu-building-visual.test.mjs",
+    "scripts/test/eu-creator-invite-staging.test.mjs",
+    "scripts/test/eu-invite-fixture.test.mjs",
     "scripts/test/eu-object-inspector.test.mjs",
     "scripts/test/eu-platform-replay.native.integration.mjs",
     "scripts/test/eu-screen-hardware-binding.test.mjs",
@@ -701,7 +709,16 @@
     "supabase/pending/20261129180000_creator_studio_daw_v1.sql",
     "supabase/pending/PROMOTION-ORDER.md",
     "supabase/pending/README.md",
+    "supabase/pending/compute_claim_task_yield_v3.rollback.sql",
+    "supabase/pending/compute_claim_task_yield_v3.sql",
+    "supabase/pending/compute_owner_enrollment_v1.rollback.sql",
+    "supabase/pending/compute_owner_enrollment_v1.sql",
+    "supabase/pending/compute_owner_workspace_v1.rollback.sql",
+    "supabase/pending/compute_owner_workspace_v1.sql",
+    "supabase/pending/eu_creator_invite_staging_v1.rollback.sql",
+    "supabase/pending/eu_creator_invite_staging_v1.sql",
     "supabase/pending/eup_module_policy_v1.provenance.json",
+    "supabase/pending/live-callers.json",
     "supabase/pending/live_missions_v1.sql",
     "supabase/pending/mission_admin_approval_v1.sql",
     "supabase/pending/music_label_artists_v1.sql",
@@ -800,6 +817,7 @@
     "workers/mccluster/src/entry-platform.js",
     "workers/mccluster/src/entry.js",
     "workers/mccluster/src/environment-mission-planning.js",
+    "workers/mccluster/src/eu-creator-invite.js",
     "workers/mccluster/src/eup/league-contract.js",
     "workers/mccluster/src/eup/league-fixture.js",
     "workers/mccluster/src/eup/modules.js",
@@ -855,7 +873,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "841 entries"
+      "detail": "859 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -2294,6 +2312,26 @@
     },
     {
       "name": "core/production-executor.prime.example.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/helpers/owner-workspace-db.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "core/test/helpers/owner-workspace-db.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "core/test/helpers/owner-workspace-db.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "core/test/helpers/owner-workspace-db.mjs support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -4259,6 +4297,26 @@
     },
     {
       "name": "docs/control-plane/SECURITY-POSTURE.md support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/SITE-ZERO-OWNER-STATUS.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/control-plane/SITE-ZERO-OWNER-STATUS.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "docs/control-plane/SITE-ZERO-OWNER-STATUS.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "docs/control-plane/SITE-ZERO-OWNER-STATUS.md support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -6819,6 +6877,26 @@
     },
     {
       "name": "index.html support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "iphone/README.md capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "iphone/README.md classified",
+      "passed": true,
+      "detail": "classification='documentation_support'"
+    },
+    {
+      "name": "iphone/README.md support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "iphone/README.md support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -10263,6 +10341,26 @@
       "detail": "support-only sources must not also claim capability ownership"
     },
     {
+      "name": "scripts/owner-workspace-native-check.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/owner-workspace-native-check.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/owner-workspace-native-check.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/owner-workspace-native-check.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "scripts/prim3/blind-the-floor-sim.mjs capability ids known",
       "passed": true,
       "detail": ""
@@ -10403,6 +10501,26 @@
       "detail": ""
     },
     {
+      "name": "scripts/staging/eu-invite-fixture.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/staging/eu-invite-fixture.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/staging/eu-invite-fixture.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/staging/eu-invite-fixture.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "scripts/staging/hq-funnel/serve.mjs capability ids known",
       "passed": true,
       "detail": ""
@@ -10419,6 +10537,26 @@
     },
     {
       "name": "scripts/staging/hq-funnel/serve.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/staging/owner-routes-companion.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/staging/owner-routes-companion.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/staging/owner-routes-companion.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/staging/owner-routes-companion.mjs support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -10859,6 +10997,46 @@
     },
     {
       "name": "scripts/test/eu-building-visual.test.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/test/eu-creator-invite-staging.test.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/test/eu-creator-invite-staging.test.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/test/eu-creator-invite-staging.test.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/test/eu-creator-invite-staging.test.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/test/eu-invite-fixture.test.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/test/eu-invite-fixture.test.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/test/eu-invite-fixture.test.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/test/eu-invite-fixture.test.mjs support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -14283,6 +14461,166 @@
       "detail": ""
     },
     {
+      "name": "supabase/pending/compute_claim_task_yield_v3.rollback.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_claim_task_yield_v3.rollback.sql classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "supabase/pending/compute_claim_task_yield_v3.rollback.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/compute_claim_task_yield_v3.rollback.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_claim_task_yield_v3.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_claim_task_yield_v3.sql classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "supabase/pending/compute_claim_task_yield_v3.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/compute_claim_task_yield_v3.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_owner_enrollment_v1.rollback.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_owner_enrollment_v1.rollback.sql classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "supabase/pending/compute_owner_enrollment_v1.rollback.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/compute_owner_enrollment_v1.rollback.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_owner_enrollment_v1.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_owner_enrollment_v1.sql classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "supabase/pending/compute_owner_enrollment_v1.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/compute_owner_enrollment_v1.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_owner_workspace_v1.rollback.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_owner_workspace_v1.rollback.sql classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "supabase/pending/compute_owner_workspace_v1.rollback.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/compute_owner_workspace_v1.rollback.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_owner_workspace_v1.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/compute_owner_workspace_v1.sql classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "supabase/pending/compute_owner_workspace_v1.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/compute_owner_workspace_v1.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/eu_creator_invite_staging_v1.rollback.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/eu_creator_invite_staging_v1.rollback.sql classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "supabase/pending/eu_creator_invite_staging_v1.rollback.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/eu_creator_invite_staging_v1.rollback.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/eu_creator_invite_staging_v1.sql capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/eu_creator_invite_staging_v1.sql classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "supabase/pending/eu_creator_invite_staging_v1.sql support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/eu_creator_invite_staging_v1.sql support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
       "name": "supabase/pending/eup_module_policy_v1.provenance.json capability ids known",
       "passed": true,
       "detail": ""
@@ -14299,6 +14637,26 @@
     },
     {
       "name": "supabase/pending/eup_module_policy_v1.provenance.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/live-callers.json capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/live-callers.json classified",
+      "passed": true,
+      "detail": "classification='audit_support'"
+    },
+    {
+      "name": "supabase/pending/live-callers.json support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/live-callers.json support rationale present",
       "passed": true,
       "detail": ""
     },
@@ -16154,6 +16512,26 @@
     },
     {
       "name": "workers/mccluster/src/environment-mission-planning.js support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workers/mccluster/src/eu-creator-invite.js capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "workers/mccluster/src/eu-creator-invite.js classified",
+      "passed": true,
+      "detail": "classification='shared_backend_support'"
+    },
+    {
+      "name": "workers/mccluster/src/eu-creator-invite.js support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "workers/mccluster/src/eu-creator-invite.js support rationale present",
       "passed": true,
       "detail": ""
     },

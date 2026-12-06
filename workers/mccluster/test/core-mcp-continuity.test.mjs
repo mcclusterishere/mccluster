@@ -170,7 +170,7 @@ test('the remote allowlist is enforced and still carries media.job.get', async (
   ]) {
     assert.ok(source.includes(`'${capability}'`), `${capability} dropped out of the remote allowlist`);
   }
-  assert.match(source, /if \(!REMOTE_CAPABILITIES\.has\(name\)\)/,
+  assert.match(source, /if \(!(REMOTE_CAPABILITIES\.has|remotelyAllowed)\(name\b/,
     'tools/call must refuse names outside the allowlist before dispatch');
   assert.match(source, /restrictToolList/,
     'tools/list must filter raw provider tools out of the remote surface');

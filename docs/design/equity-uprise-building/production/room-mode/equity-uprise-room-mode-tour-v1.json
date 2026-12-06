@@ -1,0 +1,198 @@
+{
+  "schema": "equity-uprise-room-mode-tour/1",
+  "status": "viewer viewpoints only; not geometry or placement authority; NOT FOR CONSTRUCTION",
+  "floors": [
+    {
+      "level": 1,
+      "id": "F1-ROOM-ARRIVAL-CENTER",
+      "label": "Floor 1 \u00b7 Arrival / Orientation",
+      "camera_ft": [
+        36,
+        34,
+        5.4
+      ],
+      "look_ft": [
+        36,
+        52,
+        4.8
+      ],
+      "source": "preserved Room Mode v2 definition",
+      "targets": [
+        "F1-RECEPTION-DESK-01",
+        "F1-DIRECTORY-01",
+        "F1-JOURNEY-WALL-01",
+        "F1-PASSPORT-KIOSK-01",
+        "F1-PASS-ELEV-CALL-01",
+        "F1-INTAKE-DISPLAY-01"
+      ],
+      "target_labels": {
+        "F1-RECEPTION-DESK-01": "Reception Desk",
+        "F1-DIRECTORY-01": "Building Directory",
+        "F1-JOURNEY-WALL-01": "Journey Wall",
+        "F1-PASSPORT-KIOSK-01": "Development Passport Kiosk",
+        "F1-PASS-ELEV-CALL-01": "Elevator Call Station",
+        "F1-INTAKE-DISPLAY-01": "Intake Display"
+      }
+    },
+    {
+      "level": 2,
+      "id": "F2-ROOM-CENTER",
+      "label": "Floor 2 \u00b7 Public Forum",
+      "camera_ft": [
+        36,
+        28,
+        5.333
+      ],
+      "look_ft": [
+        36.0,
+        39.0,
+        4.8
+      ],
+      "source": "floor-02-camera.json canonical_360 + floor-02-hotspots.json hs_zone_01",
+      "targets": [
+        "F2-FEATURE-WALL-01",
+        "F2-DISPLAY-CURRENT-ISSUES",
+        "F2-FORUM-TABLE-01",
+        "F2-TALK-INTERFACE-01",
+        "F2-MEMBER-CHECKIN-01",
+        "F2-PASS-ELEV-CALL-01"
+      ],
+      "target_labels": {
+        "F2-FEATURE-WALL-01": "Public Forum Feature Wall",
+        "F2-DISPLAY-CURRENT-ISSUES": "Current Issues Surface",
+        "F2-FORUM-TABLE-01": "Public Forum Discussion Table",
+        "F2-TALK-INTERFACE-01": "Talk It Through / Listening Interface",
+        "F2-MEMBER-CHECKIN-01": "Member Check-In Terminal",
+        "F2-PASS-ELEV-CALL-01": "Passenger Elevator Call Station"
+      }
+    },
+    {
+      "level": 3,
+      "id": "F3-ROOM-CENTER",
+      "label": "Floor 3 \u00b7 Fellowship + Network",
+      "camera_ft": [
+        36,
+        28,
+        5.333
+      ],
+      "look_ft": [
+        36.0,
+        40.0,
+        4.8
+      ],
+      "source": "floor-03-camera.json canonical_360 + floor-03-hotspots.json hs_zone_01",
+      "targets": [
+        "F3-IDENTITY-WALL-01",
+        "F3-DISPLAY-MATCH",
+        "F3-OPPORTUNITY-TABLE-01",
+        "F3-PEOPLE-DISPLAY-01",
+        "F3-MEMBER-CHECKIN-01",
+        "F3-PASS-ELEV-CALL-01"
+      ],
+      "target_labels": {
+        "F3-IDENTITY-WALL-01": "Fellowship + Network Identity Wall",
+        "F3-DISPLAY-MATCH": "MATCH Surface",
+        "F3-OPPORTUNITY-TABLE-01": "Opportunity Exchange Table",
+        "F3-PEOPLE-DISPLAY-01": "Public People / Network Surface",
+        "F3-MEMBER-CHECKIN-01": "Member / Interview Check-In",
+        "F3-PASS-ELEV-CALL-01": "Passenger Elevator Call Station"
+      }
+    },
+    {
+      "level": 4,
+      "id": "F4-ROOM-CENTER",
+      "label": "Floor 4 \u00b7 Media + Culture",
+      "camera_ft": [
+        36,
+        28,
+        5.333
+      ],
+      "look_ft": [
+        36.0,
+        39.0,
+        4.8
+      ],
+      "source": "floor-04-camera.json canonical_360 + floor-04-hotspots.json hs_zone_01",
+      "targets": [
+        "F4-MEDIA-WALL-01",
+        "F4-DISPLAY-LISTEN",
+        "F4-LISTENING-SECTIONAL-01",
+        "F4-GALLERY-WALL-01",
+        "F4-FLOOR-CONTROL-01",
+        "F4-PASS-ELEV-CALL-01"
+      ],
+      "target_labels": {
+        "F4-MEDIA-WALL-01": "Media + Culture Identity / Playback Wall",
+        "F4-DISPLAY-LISTEN": "LISTEN Surface",
+        "F4-LISTENING-SECTIONAL-01": "Central Listening Sectional / Bench",
+        "F4-GALLERY-WALL-01": "Culture Archive / Rally Gallery Wall",
+        "F4-FLOOR-CONTROL-01": "Media / Listening Floor Control",
+        "F4-PASS-ELEV-CALL-01": "Passenger Elevator Call Station"
+      }
+    },
+    {
+      "level": 5,
+      "id": "F5-ROOM-CENTER",
+      "label": "Floor 5 \u00b7 Policy + Proof",
+      "camera_ft": [
+        36,
+        28,
+        5.333
+      ],
+      "look_ft": [
+        36.0,
+        39.0,
+        4.8
+      ],
+      "source": "floor-05-camera.json canonical_360 + floor-05-hotspots.json hs_zone_01",
+      "targets": [
+        "F5-POLICY-WALL-01",
+        "F5-DISPLAY-RESEARCH",
+        "F5-POLICY-TABLE-01",
+        "F5-ARCHIVE-SEARCH-01",
+        "F5-NAVIGATOR-01",
+        "F5-PASS-ELEV-CALL-01"
+      ],
+      "target_labels": {
+        "F5-POLICY-WALL-01": "Policy + Proof Research / Evidence Wall",
+        "F5-DISPLAY-RESEARCH": "RESEARCH Surface",
+        "F5-POLICY-TABLE-01": "Policy Lab Research Table",
+        "F5-ARCHIVE-SEARCH-01": "Evidence Archive Search Surface",
+        "F5-NAVIGATOR-01": "Research / Publication Navigator",
+        "F5-PASS-ELEV-CALL-01": "Passenger Elevator Call Station"
+      }
+    },
+    {
+      "level": 6,
+      "id": "F6-ROOM-CENTER",
+      "label": "Floor 6 \u00b7 Penthouse Command",
+      "camera_ft": [
+        36,
+        28,
+        5.333
+      ],
+      "look_ft": [
+        36.0,
+        39.0,
+        4.8
+      ],
+      "source": "floor-06-camera.json canonical_360 + floor-06-hotspots.json hs_zone_01",
+      "targets": [
+        "F6-COMMAND-WALL-01",
+        "F6-DISPLAY-NOW",
+        "F6-COMMAND-TABLE-01",
+        "F6-SALON-INFO-01",
+        "F6-ROOF-TRANSITION-01",
+        "F6-PASS-ELEV-CALL-01"
+      ],
+      "target_labels": {
+        "F6-COMMAND-WALL-01": "Penthouse Command Identity Wall",
+        "F6-DISPLAY-NOW": "NOW Surface",
+        "F6-COMMAND-TABLE-01": "Penthouse Command Table",
+        "F6-SALON-INFO-01": "Partner / Join Information Surface",
+        "F6-ROOF-TRANSITION-01": "Roof Access / Mobility Transition Terminal",
+        "F6-PASS-ELEV-CALL-01": "Passenger Elevator Call Station"
+      }
+    }
+  ]
+}

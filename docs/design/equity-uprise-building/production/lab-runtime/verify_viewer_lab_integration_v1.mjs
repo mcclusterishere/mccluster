@@ -437,7 +437,7 @@ for (const performanceGuard of [
   "streaming detailed model",
   "ensureB1F1Continuity",
   "await ensureDetailedFloor(1)",
-  "buildingLoaded.then(()=>enterRoomMode())",
+  "buildingLoaded.then(()=>enterRoomMode(",
 ]) {
   assert.ok(viewer.includes(performanceGuard), "progressive building shell guard missing: " + performanceGuard);
 }

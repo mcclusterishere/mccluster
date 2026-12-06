@@ -1,10 +1,13 @@
+import { readFleetGitEvidence } from './fleet-git-evidence.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { runLease, systemClock } from './lease-runtime.mjs';
+import { collectAdapterStream } from './ndjson.mjs';
 import { requestJson, readBoundedText } from './request-json.mjs';
 import { COMPUTE_PROTOCOL, validateCapabilityManifest } from './protocol.mjs';
+import { probeLocality, readClusterRole } from './locality.mjs';
 import { generateNodeIdentity, nodeIdFromPublicKey, signRequest } from './signature.mjs';
 import { deriveHardwareMode, discoverHardware, loadSnapshot } from './hardware.mjs';
 import { capabilityReadiness, engineHealthSummary, healthyCapabilities, probeExecutors } from './engine-probes.mjs';
@@ -258,17 +261,32 @@ function persistHeartbeat(nodeId, labels, advertisedCount) {
   }
 }
 
-function inventory(hardware, engineHealth = [], manifest = { publicCapabilities: [] }) {
+// Locality is re-observed at most once a minute; a failed probe reports nothing rather than a guess.
+let localityCache = { at: 0, value: null };
+function currentLocality() {
+  if (Date.now() - localityCache.at < 60_000) return localityCache.value;
+  let value = null;
+  try { value = ORG_ID ? probeLocality({ orgId: ORG_ID }) : null; } catch { value = null; }
+  localityCache = { at: Date.now(), value };
+  return value;
+}
+
+function inventory(hardware, engineHealth = [], manifest = { publicCapabilities: [] }, signedHeartbeat = false) {
   const value = structuredClone(hardware);
+  const fleetGit = signedHeartbeat ? readFleetGitEvidence() : null;
   value.runtime = {
     ...(value.runtime || {}),
+    ...(fleetGit ? { fleet_git_evidence: fleetGit } : {}),
     agent_version: AGENT_VERSION,
     engine_health: engineHealth,
     hardware_mode: observed.hardwareMode,
     gpu_evidence: observed.gpuEvidence,
     gpu_verified_at: verifiedAtWithinTtl(),
     measured_inference: selectMeasuredInference(observed.measurements, manifest.publicCapabilities),
-    measured_inference_by_model: observed.measurements
+    measured_inference_by_model: observed.measurements,
+    // Role is the owner's local choice (cluster.json); locality carries private IDs only.
+    cluster: readClusterRole(STATE_DIR),
+    locality: currentLocality()
   };
   return value;
 }
@@ -295,7 +313,17 @@ async function signedRequest(identity, pathname, body = {}, signal) {
 }
 
 async function enroll(identity, manifest, capabilities, hardware, healthSummary) {
-  const token = process.env.MCCLUSTER_NODE_ENROLL_TOKEN;
+  // The macOS installer passes the one-time credential through a private pipe.
+  // It is never an argument, a saved environment value, or a log field.
+  let token;
+  if (process.env.MCCLUSTER_NODE_ENROLL_TOKEN_STDIN === '1') {
+    const bytes = fs.readFileSync(0);
+    if (bytes.length > 256) throw new Error('Enrollment credential is invalid');
+    token = bytes.toString('utf8').trim();
+    bytes.fill(0);
+    if (!/^mcen1_[A-Za-z0-9_-]{43}$/.test(token)) throw new Error('Enrollment credential is invalid');
+  } else token = process.env.MCCLUSTER_NODE_ENROLL_TOKEN;
+  delete process.env.MCCLUSTER_NODE_ENROLL_TOKEN;
   if (!token) return null;
   return rawRequest('/v1/compute/enroll', {
     headers: { authorization: `Bearer ${token}` },
@@ -332,7 +360,7 @@ function assertLoopbackExecutor(urlString) {
   return url;
 }
 
-async function executeHttp(executor, task, signal) {
+async function executeHttp(executor, task, signal, onProgress) {
   const url = assertLoopbackExecutor(executor.url);
   const controller = new AbortController();
   const abort = () => controller.abort(signal?.reason);
@@ -344,10 +372,13 @@ async function executeHttp(executor, task, signal) {
   try {
     const res = await fetch(url, {
       method: 'POST', redirect: 'error',
-      headers: { 'content-type': 'application/json', ...(executor.headers || {}) },
+      headers: { 'content-type': 'application/json', ...(task.capability === 'ai.chat' && onProgress ? { accept: 'application/x-ndjson' } : {}), ...(executor.headers || {}) },
       body: JSON.stringify({ capability: task.capability, implementation: task.implementation, input: task.input, metadata: task.metadata || {}, priority: Number(task.priority || 0) }),
       signal: controller.signal
     });
+    // Await the body inside this try: returning the promise would run finally
+    // at headers and detach both the lease-abort listener and body deadline.
+    if (res.ok && String(res.headers.get('content-type')).includes('application/x-ndjson')) return await collectAdapterStream(res, onProgress);
     // Leave room for the signed gateway completion envelope (2 MiB limit).
     const text = await readBoundedText(res, 1_500_000);
     let result;
@@ -375,9 +406,9 @@ async function progressHttp(executor, task) {
   try { return JSON.parse(text); } catch { return null; }
 }
 
-async function executeTask(executor, task, signal) {
+async function executeTask(executor, task, signal, onProgress) {
   if (!executor) throw permanentError(`No local executor configured for ${task.implementation || task.capability}`);
-  if (executor.type === 'http') return executeHttp(executor, task, signal);
+  if (executor.type === 'http') return executeHttp(executor, task, signal, onProgress);
   throw permanentError(`Unsupported local executor type: ${executor.type || 'unknown'}`);
 }
 
@@ -424,7 +455,7 @@ async function probe() {
 async function run() {
   log({ event: 'compute_node_paths', platform: process.platform, state_dir: STATE_DIR, manifest: MANIFEST_PATH, defaults_applied: NODE_PATHS.defaultsApplied });
   const identityExisted = fs.existsSync(IDENTITY_PATH);
-  if (ENROLL_ONLY && !process.env.MCCLUSTER_NODE_ENROLL_TOKEN && !identityExisted) {
+  if (ENROLL_ONLY && !process.env.MCCLUSTER_NODE_ENROLL_TOKEN && process.env.MCCLUSTER_NODE_ENROLL_TOKEN_STDIN !== '1' && !identityExisted) {
     warn({ event: 'compute_node_enroll_token_missing' });
     process.exit(2);
   }
@@ -437,10 +468,24 @@ async function run() {
   let { manifest, hardware, advertised, healthSummary } = await probe();
   observed.contribution = claimGuard.evaluate();
 
-  const enrolled = await enroll(identity, manifest, advertised, hardware, healthSummary);
+  let reconnected = false;
+  // A successful enrollment response may have been lost. Prove possession of
+  // the existing key before spending another single-use credential. Offline,
+  // revoked, or authentication failures never count as a completed install.
+  if (identityExisted && ENROLL_ONLY) {
+    try {
+      const reply = await signedRequest(identity, '/v1/compute/heartbeat', { inventory: inventory(hardware, healthSummary, manifest, true), capabilities: advertised, labels: labelsFor(manifest), max_leases: manifest.maxLeases, load: { running_leases: 0 }, agent_version: AGENT_VERSION });
+      reconnected = reply?.ok === true;
+      if (!reconnected) throw new Error('Core did not acknowledge this device identity');
+    } catch (error) {
+      if (error.code !== 'UNKNOWN_NODE') throw error;
+    }
+  }
+  const enrolled = reconnected ? null : await enroll(identity, manifest, advertised, hardware, healthSummary);
   if (enrolled) log({ event: 'compute_node_enrolled', node_id: identity.nodeId, protocol: enrolled.protocol, advertised: advertised.length, hardware_mode: observed.hardwareMode });
   else log({ event: 'compute_node_existing_identity', node_id: identity.nodeId, hardware_mode: observed.hardwareMode });
   if (ENROLL_ONLY) {
+    if (!enrolled && !reconnected) throw new Error('The existing identity is not enrolled. Issue a fresh credential in Devices.');
     log({ event: 'compute_node_enroll_only_done', node_id: identity.nodeId, enrolled: Boolean(enrolled) });
     process.exit(0);
   }
@@ -473,7 +518,7 @@ async function run() {
         const labels = labelsFor(manifest);
         const reply = await signedRequest(identity, '/v1/compute/heartbeat', {
           agent_version: AGENT_VERSION,
-          inventory: inventory(hardware, healthSummary, manifest),
+          inventory: inventory(hardware, healthSummary, manifest, true),
           capabilities: advertised,
           labels,
           max_leases: maxLeases,
@@ -506,8 +551,11 @@ async function run() {
 
           const promise = runLease({
             lease, nodeId: identity.nodeId, sentAt, signal: shutdown.signal,
+            // Owner Stop/revoke must reach a worker during model loading too,
+            // before visible progress starts its more frequent check-ins.
+            renewMs: ['owner-ai-workspace', 'owner-pair'].includes(task.metadata?.source) ? 2_000 : 30_000,
             request: (pathname, body, signal) => signedRequest(identity, pathname, body, signal),
-            execute: (leasedTask, signal) => executeTask(executor, leasedTask, signal),
+            execute: (leasedTask, signal, onProgress) => executeTask(executor, leasedTask, signal, onProgress),
             progress: executor?.progress_url ? (leasedTask) => progressHttp(executor, leasedTask) : null,
             onEvent: (event, error) => warn({ event, lease_id: leaseId, task_id: task.id, error: error.message })
           }).catch((error) => {

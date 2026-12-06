@@ -34,6 +34,8 @@ const FORWARDED_METHODS = new Set(['tools/list', 'tools/call']);
 // relax. The spend-risk and review-required entries below stay budget-gated
 // and review-gated downstream exactly as the catalog declares them; listing a
 // capability here only means a remote owner may *ask*.
+const allowsEvidence = env => env.MCCLUSTER_FLEET_EVIDENCE === 'staging' && Boolean(env.CORE_EDGE_SIGNING_KEY);
+const remotelyAllowed = (name, env) => name === 'core.compute.devices.evidence' ? allowsEvidence(env) : REMOTE_CAPABILITIES.has(name);
 const REMOTE_CAPABILITIES = new Set([
   // risk: read, approval: none
   //
@@ -48,6 +50,14 @@ const REMOTE_CAPABILITIES = new Set([
   'compute.task.get',
   'core.ai.turn.submit',
   'core.ai.turn.get',
+  'core.ai.turn.stop',
+  'core.compute.devices.list',
+  'core.compute.enrollment.create',
+  'core.compute.device.update',
+  'core.compute.device.test',
+  'core.compute.pairs.list',
+  'core.compute.pair.create',
+  'core.compute.pair.benchmark',
   'research.web',
   'media.models.search',
   'media.model.recommend',
@@ -315,11 +325,11 @@ function toolError(id, message) {
 // Per-capability _meta is kept, because risk, execution and approval are what
 // let a remote caller see that model3d.generate is spend-risk and budget-gated
 // before it asks.
-function restrictToolList(body) {
+function restrictToolList(body, env) {
   const tools = body?.result?.tools;
   if (!Array.isArray(tools)) return body;
 
-  const exposed = tools.filter((tool) => REMOTE_CAPABILITIES.has(tool?.name));
+  const exposed = tools.filter((tool) => remotelyAllowed(tool?.name, env));
   const meta = body.result._meta || {};
   return {
     ...body,
@@ -395,7 +405,7 @@ export async function handleCoreMcp(request, env, user) {
   // Core at all. Raw provider-namespaced tools fail here by construction.
   if (method === 'tools/call') {
     const name = rpc?.params?.name;
-    if (!REMOTE_CAPABILITIES.has(name)) {
+    if (!remotelyAllowed(name, env)) {
       return {
         status: 200,
         body: toolError(id, `Capability is not exposed to remote clients: ${name ?? '(missing name)'}`)
@@ -407,7 +417,7 @@ export async function handleCoreMcp(request, env, user) {
     const forwardedParams = { ...(rpc?.params ?? {}) };
     if (method === 'tools/call') {
       const toolName = forwardedParams.name;
-      if (HOUSE_ORG_ONLY.has(toolName)) {
+      if (HOUSE_ORG_ONLY.has(toolName) || toolName.startsWith('core.ai.turn.') || toolName.startsWith('core.compute.')) {
         forwardedParams.arguments = {
           ...(forwardedParams.arguments || {}),
           org_id: houseOrg
@@ -424,7 +434,7 @@ export async function handleCoreMcp(request, env, user) {
     }
     const forwarded = { jsonrpc: '2.0', id, method, params: forwardedParams };
     const body = await callBroker(env, { path: '/mcp', payload: forwarded });
-    return { status: 200, body: method === 'tools/list' ? restrictToolList(body) : body };
+    return { status: 200, body: method === 'tools/list' ? restrictToolList(body, env) : body };
   } catch (error) {
     return {
       status: error.status || 502,

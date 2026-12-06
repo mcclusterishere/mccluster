@@ -1,0 +1,23 @@
+{
+  "_comment": "McCluster brand tokens. Edit these values to restyle the whole iPhone app; every screen reads them through MC. Colors are #RRGGBB, sizes in points, durations in seconds.",
+  "name": "McCluster",
+  "colors": {
+    "ink": "#0a0807",
+    "page": "#050507",
+    "surface": "#141110",
+    "surface2": "#1c1816",
+    "text": "#f4efe6",
+    "accent": "#e8c877",
+    "danger": "#e63e41",
+    "success": "#4ac984",
+    "warning": "#f0a04b"
+  },
+  "fonts": {
+    "display": "Anton-Regular",
+    "body": "ArchivoSemiBold-Regular",
+    "bodyMedium": "ArchivoSemiBold-Medium",
+    "bodyBold": "ArchivoSemiBold-Bold"
+  },
+  "shape": { "radius": 18, "smallRadius": 12, "spacing": 16 },
+  "motion": { "spring": 0.38, "damping": 0.82 }
+}
