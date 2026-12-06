@@ -17,8 +17,25 @@
 | 4. Commerce and services | Hire and services intake, pay, give and receipts, gallery and store, the desk chat, creator websites | 0 |
 | 5. Control | Every Control screen against production, organized as the open Control redesign has it (#912–918: Today · Inbox · Sell · Create · More) | 0 |
 | 6. 3D, games, realtime | Halo owner globe layers, the HQ building tour, Server Lab, PRIM3, Game Hub, City Arcade, Chem 108, Table Read, audio rooms, the DAW, rebuilt with RealityKit, SceneKit or SpriteKit | 0 |
+| C. Core and compute | The inference layer onto production: owner workspace database, Core's owner AI workspace, the Mac and Windows workers, the app's owner area on production Core (see the Track C section) | none; it runs in parallel and phase 5's owner area needs C2 |
 
 **Out of scope for this app.** Whip has its own sign-in (`/api/auth/*`) and its own apps.
+
+## Track C: Core and compute (the inference layer)
+
+No second backend is needed: the inference layer already exists. **McCluster Core** is the OVH execution plane (`core/`, systemd units in `core/systemd`; `docs/control-plane/MCCLUSTER-CORE.md`). It runs long-running AI turns, the local models, the news desk, scheduled jobs and production rendering, and it routes compute jobs to owned machines with signed receipts. The Worker and Supabase stay the only edge and the only database; Core works against their contracts and never runs parallel auth or storage.
+
+This track gets Core's owner AI workspace and the compute fabric onto production, so the app's owner area (phase 5) has a real backend to talk to. It is mostly backend and database work, so it runs in parallel with the app phases.
+
+| Step | What | Where it stands |
+|---|---|---|
+| C1. Owner workspace database | Apply `compute_owner_enrollment_v1.sql`, then `compute_owner_workspace_v1.sql` (`supabase/pending/PROMOTION-ORDER.md`, section 26) | Pending and never applied. The enrollment file was amended on 2026-12-06 (compact model), so the native proof (`scripts/owner-workspace-native-check.mjs` and reconciliation `--full-reset`) must be re-run first. Needs owner approval of the exact files, after the applied-ledger reconciliation. |
+| C2. Owner AI workspace in production Core | Turn on `CORE_OWNER_AI_WORKSPACE_ENABLED` on the OVH host after C1, and finish the compute backend in the open PRs | Code is flag-gated on #925. Open: #821 (draft owner AI workspace) and its rebuild #919, device jobs #823 and #834, contribution ledger #831, stale-device display #863, ComputeOS economics #921. |
+| C3. Mac worker app to production | Move `desktop/macos` ("McCluster for Mac", `org.mccluster.mac.staging`) from the isolated staging Core to production enrollment, with the opt-in Contribute panel (#851) | Staging only today. Needs C1 and C2. |
+| C4. Windows worker (EquityNet) to production | EquityNet 0.4.0 shipped in #824; the 0.4.2 installer with an opt-in staging origin is #909 | Staging origin only. Needs C1 and C2. |
+| C5. iPhone owner area on production Core | Replace the app's staging owner client (`McClusterKit` staging) with production calls through the Worker (`/v1/core/mcp`, owner bearer), using `PlatformAPI` from phase 0 | Part of phase 5. Needs C2. |
+
+**Order.** C1 → C2 → (C3, C4 and C5 in parallel). C1 and turning on the flag in C2 are owner decisions about production data and the live server; every other step can be prepared and proven on staging first.
 
 ## Phase 0: what is done and what is left
 
