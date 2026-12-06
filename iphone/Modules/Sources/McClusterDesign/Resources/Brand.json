@@ -1,5 +1,5 @@
 {
-  "_comment": "McCluster brand tokens. Edit these values to restyle the whole iPhone app; every screen reads them through MC. Colors are #RRGGBB, sizes in points, durations in seconds.",
+  "_comment": "McCluster brand tokens, matched to mccluster.org (css/style.css :root): ink, cream text, ruby accent with its metal gradient, Anton display, Archivo body, Manrope UI, Playfair Display serif. Edit these values to restyle the whole iPhone app; every screen reads them through MC. Colors are #RRGGBB, sizes in points, durations in seconds.",
   "name": "McCluster",
   "colors": {
     "ink": "#0a0807",
@@ -7,17 +7,31 @@
     "surface": "#141110",
     "surface2": "#1c1816",
     "text": "#f4efe6",
-    "accent": "#e8c877",
-    "danger": "#e63e41",
+    "accent": "#e5383b",
+    "danger": "#ff6a6c",
     "success": "#4ac984",
-    "warning": "#f0a04b"
+    "warning": "#f0a04b",
+    "accentDeep": "#b3121b",
+    "accentHot": "#ff5a5c",
+    "onAccent": "#f4efe6"
   },
   "fonts": {
     "display": "Anton-Regular",
     "body": "ArchivoSemiBold-Regular",
     "bodyMedium": "ArchivoSemiBold-Medium",
-    "bodyBold": "ArchivoSemiBold-Bold"
+    "bodyBold": "ArchivoSemiBold-Bold",
+    "ui": "ManropeExtraLight-Regular",
+    "uiSemiBold": "ManropeExtraLight-SemiBold",
+    "uiBold": "ManropeExtraLight-ExtraBold",
+    "serif": "PlayfairDisplay-Medium"
   },
-  "shape": { "radius": 18, "smallRadius": 12, "spacing": 16 },
-  "motion": { "spring": 0.38, "damping": 0.82 }
+  "shape": {
+    "radius": 18,
+    "smallRadius": 12,
+    "spacing": 16
+  },
+  "motion": {
+    "spring": 0.38,
+    "damping": 0.82
+  }
 }

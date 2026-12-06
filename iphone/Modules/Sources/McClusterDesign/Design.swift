@@ -4,19 +4,30 @@ import CoreText
 import UIKit
 #endif
 
-/// The McCluster site's visual language (mccluster.org at main 251dde77): near-black ink, warm off-white text,
-/// McCluster gold, warm dark surfaces, ruby for errors, 18 pt radius, Archivo body and Anton display type.
+/// The McCluster site's visual language (mccluster.org, css/style.css :root): near-black ink, warm off-white text,
+/// the ruby accent and its metal gradient, warm dark surfaces, 18 pt radius, Anton display, Archivo body, Manrope for
+/// controls and Playfair Display for the World's serif headlines. The app and the website share one look.
 public enum MC {
     /// Editable brand tokens, loaded from Resources/Brand.json (falls back to the site values if the file is missing).
     public struct Tokens: Decodable, Sendable {
-        public struct Colors: Decodable, Sendable { public var ink, page, surface, surface2, text, accent, danger, success, warning: String }
-        public struct Fonts: Decodable, Sendable { public var display, body, bodyMedium, bodyBold: String }
+        public struct Colors: Decodable, Sendable {
+            public var ink, page, surface, surface2, text, accent, danger, success, warning: String
+            /// Optional so an older Brand.json still loads: the metal gradient's ends and the text drawn on the accent.
+            public var accentDeep, accentHot, onAccent: String?
+        }
+        public struct Fonts: Decodable, Sendable {
+            public var display, body, bodyMedium, bodyBold: String
+            /// Optional: Manrope for controls (chips, buttons, the bar) and Playfair Display for serif headlines.
+            public var ui, uiSemiBold, uiBold, serif: String?
+        }
         public struct Shape: Decodable, Sendable { public var radius, smallRadius, spacing: Double }
         public struct Motion: Decodable, Sendable { public var spring, damping: Double }
         public var name: String, colors: Colors, fonts: Fonts, shape: Shape, motion: Motion
         static let site = Tokens(name: "McCluster",
-            colors: .init(ink: "#0a0807", page: "#050507", surface: "#141110", surface2: "#1c1816", text: "#f4efe6", accent: "#e8c877", danger: "#e63e41", success: "#4ac984", warning: "#f0a04b"),
-            fonts: .init(display: "Anton-Regular", body: "ArchivoSemiBold-Regular", bodyMedium: "ArchivoSemiBold-Medium", bodyBold: "ArchivoSemiBold-Bold"),
+            colors: .init(ink: "#0a0807", page: "#050507", surface: "#141110", surface2: "#1c1816", text: "#f4efe6", accent: "#e5383b", danger: "#ff6a6c", success: "#4ac984", warning: "#f0a04b",
+                          accentDeep: "#b3121b", accentHot: "#ff5a5c", onAccent: "#f4efe6"),
+            fonts: .init(display: "Anton-Regular", body: "ArchivoSemiBold-Regular", bodyMedium: "ArchivoSemiBold-Medium", bodyBold: "ArchivoSemiBold-Bold",
+                         ui: "ManropeExtraLight-Regular", uiSemiBold: "ManropeExtraLight-SemiBold", uiBold: "ManropeExtraLight-ExtraBold", serif: "PlayfairDisplay-Medium"),
             shape: .init(radius: 18, smallRadius: 12, spacing: 16), motion: .init(spring: 0.38, damping: 0.82))
     }
     public static let tokens: Tokens = {
@@ -30,8 +41,17 @@ public enum MC {
     public static let surface2 = Color(hex: tokens.colors.surface2)
     public static let text = Color(hex: tokens.colors.text)
     public static let muted = Color(hex: tokens.colors.text).opacity(0.78)   // ≥4.5:1 on surfaces
-    public static let gold = Color(hex: tokens.colors.accent)       // the brand accent (McCluster gold by default)
+    /// The brand accent: the site's ruby. (Named `gold` for the screens written before the app took the site's look.)
+    public static let gold = Color(hex: tokens.colors.accent)
     public static let accent = gold
+    public static let accentDeep = Color(hex: tokens.colors.accentDeep ?? "#b3121b")
+    public static let accentHot = Color(hex: tokens.colors.accentHot ?? "#ff5a5c")
+    /// Text and icons drawn on the accent (the site's --on-ruby).
+    public static let onAccent = Color(hex: tokens.colors.onAccent ?? tokens.colors.text)
+    /// The site's --metal: the active tab, the primary buttons.
+    public static let metal = LinearGradient(stops: [.init(color: accentHot, location: 0), .init(color: gold, location: 0.34),
+                                                     .init(color: accentDeep, location: 0.58), .init(color: accentHot, location: 1)],
+                                             startPoint: UnitPoint(x: 0.25, y: 0), endPoint: UnitPoint(x: 0.75, y: 1))
     public static let ruby = Color(hex: tokens.colors.danger)
     public static let green = Color(hex: tokens.colors.success)
     public static let amber = Color(hex: tokens.colors.warning)
@@ -50,11 +70,32 @@ public enum MC {
         return .custom(name, size: size, relativeTo: style)
     }
 
+    /// Manrope, the site's control type (chips, buttons, the bar). Falls back to Archivo if Manrope is not bundled.
+    public static func ui(_ size: CGFloat = 15, weight: Font.Weight = .semibold) -> Font {
+        let fonts = tokens.fonts
+        let name = weight == .bold || weight == .heavy || weight == .black ? fonts.uiBold : weight == .semibold || weight == .medium ? fonts.uiSemiBold : fonts.ui
+        guard let name else { return body(size, weight: weight) }
+        return .custom(name, size: size, relativeTo: size <= 13 ? .footnote : size <= 17 ? .body : .title3)
+    }
+    /// Playfair Display, the site's serif headlines (the World's "The world is your feed.").
+    public static func serif(_ size: CGFloat) -> Font {
+        guard let name = tokens.fonts.serif else { return display(size) }
+        return .custom(name, size: size, relativeTo: .largeTitle)
+    }
+
+    /// The site's M coin (assets/img/m-mark.png), the middle of the bar.
+    public static var mCoin: Image {
+        #if canImport(UIKit)
+        if let image = UIImage(named: "m-mark", in: .module, with: nil) { return Image(uiImage: image) }
+        #endif
+        return Image(systemName: "m.circle.fill")
+    }
+
     /// Registers the bundled fonts once (no Info.plist entry needed).
     @MainActor public static func registerFonts() {
         guard !registered else { return }
         registered = true
-        for name in ["Anton", "Archivo-Regular", "Archivo-Medium", "Archivo-Bold"] {
+        for name in ["Anton", "Archivo-Regular", "Archivo-Medium", "Archivo-Bold", "Manrope-Regular", "Manrope-SemiBold", "Manrope-ExtraBold", "PlayfairDisplay-Medium"] {
             if let url = Bundle.module.url(forResource: name, withExtension: "ttf") ?? Bundle.module.url(forResource: name, withExtension: "ttf", subdirectory: "Resources") {
                 CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
             }
@@ -90,7 +131,7 @@ public struct MCPill: View {
     let text: String, color: Color
     public init(_ text: String, color: Color = MC.gold) { self.text = text; self.color = color }
     public var body: some View {
-        Text(text.uppercased()).font(MC.body(11, weight: .bold)).kerning(0.6)
+        Text(text.uppercased()).font(MC.ui(11, weight: .bold)).kerning(0.6)
             .padding(.horizontal, 8).padding(.vertical, 3)
             .foregroundStyle(color).background(color.opacity(0.14), in: Capsule())
     }
@@ -147,7 +188,7 @@ public struct MCHero<Accessory: View>: View {
     }
     public var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            if let eyebrow { Text(eyebrow.uppercased()).font(MC.body(12, weight: .bold)).kerning(1.2).foregroundStyle(MC.gold) }
+            if let eyebrow { Text(eyebrow.uppercased()).font(MC.ui(12, weight: .bold)).kerning(1.6).foregroundStyle(MC.gold) }
             Text(title.uppercased()).font(MC.display(40)).foregroundStyle(MC.text).minimumScaleFactor(0.6).lineLimit(2)
                 .accessibilityAddTraits(.isHeader)
             if let subtitle { Text(subtitle).font(MC.body(15)).foregroundStyle(MC.muted) }
@@ -174,12 +215,12 @@ public struct MCStatTile: View {
     }
 }
 
-/// Primary call-to-action button in the brand accent.
+/// Primary call-to-action button in the brand accent, as the site's red Join button: cream Manrope on ruby.
 public struct MCPrimaryButtonStyle: ButtonStyle {
     var tint: Color, foreground: Color
-    public init(tint: Color = MC.gold, foreground: Color = .black) { self.tint = tint; self.foreground = foreground }
+    public init(tint: Color = MC.gold, foreground: Color = MC.onAccent) { self.tint = tint; self.foreground = foreground }
     public func makeBody(configuration: Configuration) -> some View {
-        configuration.label.font(MC.body(16, weight: .bold)).foregroundStyle(foreground)
+        configuration.label.font(MC.ui(16, weight: .bold)).foregroundStyle(foreground)
             .frame(maxWidth: .infinity, minHeight: 50).padding(.horizontal, 16)
             .background(tint.opacity(configuration.isPressed ? 0.75 : 1), in: Capsule())
             .scaleEffect(configuration.isPressed ? 0.98 : 1).animation(MC.spring, value: configuration.isPressed)

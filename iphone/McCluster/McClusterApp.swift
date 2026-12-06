@@ -53,20 +53,25 @@ struct AppShell: View {
 
     var body: some View {
         TabView(selection: $tab) {
-            Tab("Play", systemImage: "play.circle", value: AppTab.music) { stack { MusicView() } }
-            Tab("M", systemImage: "m.circle.fill", value: AppTab.m) { stack { MHomeView { tab = AppTab(rawValue: $0) ?? .m } } }
-            Tab("World", systemImage: "globe.americas", value: AppTab.world) { stack { WorldView() } }
-            Tab("Uprise", systemImage: "person.2.crop.square.stack", value: AppTab.uprise) { UpriseRootView(store: uprise) }
+            Tab("Play", systemImage: "play.circle", value: AppTab.music) { chrome { stack { MusicView() } } }
+            Tab("M", systemImage: "m.circle.fill", value: AppTab.m) { chrome { stack { MHomeView { tab = AppTab(rawValue: $0) ?? .m } } } }
+            Tab("World", systemImage: "globe.americas", value: AppTab.world) { chrome { stack { WorldView() } } }
+            Tab("Uprise", systemImage: "person.2.crop.square.stack", value: AppTab.uprise) {
+                chrome { UpriseRootView(store: uprise).safeAreaInset(edge: .bottom, spacing: 0) { Color.clear.frame(height: barClearance).allowsHitTesting(false) } }
+            }
             if console.session != nil {
                 Tab("Control", systemImage: "square.grid.2x2", value: AppTab.control) {
-                    stack {
-                        if let screen = launch.ownerScreen { OwnerScreens.screen(screen, store: store) } else { OwnerRootView(store: store) }
+                    chrome {
+                        stack {
+                            if let screen = launch.ownerScreen { OwnerScreens.screen(screen, store: store) } else { OwnerRootView(store: store) }
+                        }
                     }
                 }
             }
         }
         .tint(MC.gold)
-        .tabViewBottomAccessory(isEnabled: nowPlaying.track != nil) { NowPlayingDock() }
+        // The website's bar, not the system tab bar: one pill in native and website mode alike (SiteBar.swift).
+        .overlay(alignment: .bottom) { SiteBar(tab: $tab).ignoresSafeArea(.keyboard) }
         .sheet(isPresented: $nowPlaying.showPlayer) { PlayerView().presentationDragIndicator(.hidden) }
         .sheet(isPresented: $showAccount) {
             NavigationStack { OwnerRootView(store: store).toolbar { Button("Done") { showAccount = false } } }.presentationDetents([.large])
@@ -79,9 +84,19 @@ struct AppShell: View {
         }
     }
 
+    /// Every tab hides the system tab bar and keeps its content clear of the floating site bar.
+    private func chrome<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        content().toolbar(.hidden, for: .tabBar)
+    }
+
+    /// Room for the floating site bar, applied inside each navigation stack, where screens lay out against it.
+    private var barClearance: CGFloat { nowPlaying.track == nil ? 76 : 136 }
+
     private func stack<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
         NavigationStack {
-            content().toolbar {
+            content()
+                .safeAreaInset(edge: .bottom, spacing: 0) { Color.clear.frame(height: barClearance).allowsHitTesting(false) }
+                .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { if console.session != nil { tab = .control } else { showAccount = true } } label: {
                         Image(systemName: console.session != nil ? "person.crop.circle.fill.badge.checkmark" : "person.crop.circle")

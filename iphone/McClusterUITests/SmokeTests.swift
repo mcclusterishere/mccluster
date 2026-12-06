@@ -5,11 +5,13 @@ final class SmokeTests: XCTestCase {
 
     func testTabsRespondToTaps() {
         let app = launchApp()
-        let bar = app.tabBars.firstMatch
-        XCTAssertTrue(bar.waitForExistence(timeout: 10))
-        for tab in ["Play", "World", "Uprise", "M"] {
-            bar.buttons[tab].waitTap()
-            shot("smoke-\(tab.lowercased())")
+        // The website's bar (SiteBar): Play, the M coin and the World; Uprise opens from M's launch tile.
+        XCTAssertTrue(app.buttons["bar-home"].waitForExistence(timeout: 10))
+        for (id, name) in [("bar-play", "play"), ("bar-world", "world"), ("bar-home", "m")] {
+            app.buttons[id].waitTap()
+            shot("smoke-\(name)")
         }
+        app.buttons["launch-uprise"].waitTap()
+        shot("smoke-uprise")
     }
 }

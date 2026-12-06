@@ -328,7 +328,7 @@ struct OwnerSignInView: View {
                             Text("Signs in to the staging Core with its own owner identity. No production account or password is used or stored.").font(MC.body(13)).foregroundStyle(MC.muted)
                             Button { Task { await console.signIn() } } label: {
                                 Text("Sign in as staging owner").font(MC.body(16, weight: .bold)).frame(maxWidth: .infinity).padding(.vertical, 12)
-                                    .background(MC.gold, in: Capsule()).foregroundStyle(MC.ink)
+                                    .background(MC.gold, in: Capsule()).foregroundStyle(MC.onAccent)
                             }.disabled(console.busy != nil)
                         }
                     }

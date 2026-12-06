@@ -11,7 +11,7 @@ struct FixtureBadge: View {
         Label(fixture ? "STAGING FIXTURE · not production" : "PRIVATE STAGING · verified account", systemImage: "testtube.2")
             .font(MC.body(11, weight: .bold)).kerning(0.5)
             .padding(.horizontal, 9).padding(.vertical, 4)
-            .foregroundStyle(.black).background(MC.gold, in: Capsule())
+            .foregroundStyle(MC.onAccent).background(MC.gold, in: Capsule())
             .accessibilityIdentifier("fixture-badge")
     }
 }
