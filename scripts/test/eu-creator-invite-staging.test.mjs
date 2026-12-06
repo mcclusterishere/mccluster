@@ -19,7 +19,7 @@ test('creator link: scoped issue, preview, audience denial, identity and single-
   globalThis.fetch = async (url, options) => {
     assert.equal(String(url), env.SUPABASE_URL + '/rest/v1/rpc/eu_creator_invite_rpc');
     assert.equal(options.headers.authorization, 'Bearer server-only-fixture');
-    assert.equal(options.redirect, 'error');
+    assert.equal(options.redirect, 'manual'); // workerd rejects 'error'; a 3xx is non-ok and declined
     const { p_action, p_hash, p_actor, p_slug } = JSON.parse(options.body);
     checks++;
     if (p_action === 'issue') {

@@ -1,4 +1,5 @@
 import { resolveWorkspaces } from './workspaces.js';
+import { COOKIE_DOMAIN, SITE_HOSTS } from './platform/hosts.generated.js';
 
 const PART = '[a-z0-9]+(?:-[a-z0-9]+)*';
 const CODE = /^[A-Za-z0-9_-]{43}$/;
@@ -21,9 +22,13 @@ function stage(env, request) {
   try {
     const front = new URL(env.EU_CREATOR_STAGING_ORIGIN);
     const db = new URL(env.SUPABASE_URL);
-    const forbidden = ['api.mccluster.org','matthew.mccluster.org','mccluster.org','zmnhbrjyhxzhkxmhkexs'];
+    // Production is every site host and anything under it (the API host included), plus the canonical
+    // Supabase project; hosts come from the generated site table, never literals here.
+    const production = [...SITE_HOSTS, COOKIE_DOMAIN];
+    const forbidden = h => production.some(x => h === x || h.endsWith('.' + x)) ||
+      h === 'zmnhbrjyhxzhkxmhkexs' || h.startsWith('zmnhbrjyhxzhkxmhkexs.');
     return [front, db].every(u => u.protocol === 'https:' && !u.username && !u.password && u.pathname === '/' &&
-      !u.search && !u.hash && !forbidden.some(x => u.hostname === x || u.hostname.startsWith(x + '.'))) &&
+      !u.search && !u.hash && !forbidden(u.hostname)) &&
       new URL(request.url).origin === front.origin;
   } catch { return false; }
 }

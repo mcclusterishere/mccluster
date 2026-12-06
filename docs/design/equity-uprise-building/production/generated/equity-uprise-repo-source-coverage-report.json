@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 858,
+  "candidate_count": 859,
   "capability_source_count": 107,
-  "support_only_count": 751,
-  "checks_total": 3327,
-  "checks_passed": 3327,
+  "support_only_count": 752,
+  "checks_total": 3331,
+  "checks_passed": 3331,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -718,6 +718,7 @@
     "supabase/pending/eu_creator_invite_staging_v1.rollback.sql",
     "supabase/pending/eu_creator_invite_staging_v1.sql",
     "supabase/pending/eup_module_policy_v1.provenance.json",
+    "supabase/pending/live-callers.json",
     "supabase/pending/live_missions_v1.sql",
     "supabase/pending/mission_admin_approval_v1.sql",
     "supabase/pending/music_label_artists_v1.sql",
@@ -872,7 +873,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "858 entries"
+      "detail": "859 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -14636,6 +14637,26 @@
     },
     {
       "name": "supabase/pending/eup_module_policy_v1.provenance.json support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/live-callers.json capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "supabase/pending/live-callers.json classified",
+      "passed": true,
+      "detail": "classification='audit_support'"
+    },
+    {
+      "name": "supabase/pending/live-callers.json support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "supabase/pending/live-callers.json support rationale present",
       "passed": true,
       "detail": ""
     },

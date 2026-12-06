@@ -28,7 +28,7 @@ begin
     raise exception using errcode='55000',message='WORKSPACE_ROLLBACK_REQUIRED: recover workspace before enrollment';
   end if;
   for expected in select * from (values
-      ('compute_enroll_once','compute_enroll_once(text,jsonb)','97918135eb8ec6a39d432bd52b6fe5e06649a8c808671c1528ecb6bf3abe0e24','plpgsql',false,'public, extensions, pg_temp',array['p_credential_hash','p_node']::text[],0,'','jsonb')
+      ('compute_enroll_once','compute_enroll_once(text,jsonb)','57efa17ccbba33a0990c538ed244858b7d36d116d1f085a36fe25ac8842e4492','plpgsql',false,'public, extensions, pg_temp',array['p_credential_hash','p_node']::text[],0,'','jsonb')
     ) as signatures(name,signature,body_sha,language_name,is_definer,search_path,arg_names,default_count,default_sql,return_type) loop
     function_oid := to_regprocedure('public.'||expected.signature);
     if (select count(*) from pg_proc where pronamespace='public'::regnamespace and proname=expected.name) > 1 then

@@ -14,9 +14,9 @@
       "Equity Uprise building CI/viewer artifacts"
     ]
   },
-  "candidate_count": 858,
+  "candidate_count": 859,
   "capability_source_count": 107,
-  "support_only_count": 751,
+  "support_only_count": 752,
   "entries": [
     {
       "path": ".cursorrules",
@@ -5190,6 +5190,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Provenance record for the E=Up module policy SQL, applied 2026-11-17 as supabase/migrations/20261117144103_eup_module_policy_v1.sql: which Equity Uprise control semantics were ported, from which patch and hashes, and every deliberate difference. Evidence only; no building capability, program or geometry."
+    },
+    {
+      "path": "supabase/pending/live-callers.json",
+      "classification": "audit_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Register of names shipped code calls before their SQL is applied; lists the pending Equity Uprise creator invite RPC for the RPC-names contract test and defines no building or program capability."
     },
     {
       "path": "supabase/pending/live_missions_v1.sql",

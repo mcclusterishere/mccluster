@@ -185,7 +185,16 @@ the proof implementation as well as the SQL it exercised.
 **Amended 2026-12-06 (after this proof).** `compute_owner_enrollment_v1.sql` now also accepts
 `ai.chat` / `qwen3.4b.local` in the enrollment capability check and in the
 `allowed_implementations` default, matching the compact tier that `core/src/compute/devices.mjs`
-already grants. New bytes: 8,696, SHA-256
-`3e71b25a2a43aceccff0c33e2cbadb19cb3a64ec2c3fbfbaa464137787f606a2`. The proof above covers the
-earlier bytes only; re-run `scripts/owner-workspace-native-check.mjs` and the reconciliation CI
-`--full-reset` against the amended file before any promotion. The file has never been applied.
+already grants. That changes the reviewed `compute_enroll_once(text,jsonb)` body, so its pinned body
+SHA-256 is now `57efa17ccbba33a0990c538ed244858b7d36d116d1f085a36fe25ac8842e4492` in all three files
+that guard it. New file bytes:
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `supabase/pending/compute_owner_enrollment_v1.sql` | 8,696 | `07d23cbae12d1fb663f22575151f43197ce346a576c385c2303ec235660435ed` |
+| `supabase/pending/compute_owner_enrollment_v1.rollback.sql` | 5,018 | `8f4b31949d1262f72b2531a8397371e9ad5c979f4e58679478c741351c1c1ba4` |
+| `supabase/pending/compute_owner_workspace_v1.sql` | 50,124 | `28c9db4a38cddb4ea4d82268ed4ee32b3bce2a5a2266a922770a8ed317d312cb` |
+
+The proof above covers the earlier bytes only; re-run `scripts/owner-workspace-native-check.mjs` and
+the reconciliation CI `--full-reset` against the amended files before any promotion. None of these
+files has ever been applied.
