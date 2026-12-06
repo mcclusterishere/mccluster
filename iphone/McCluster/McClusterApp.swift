@@ -4,14 +4,16 @@ import McClusterPublic
 import McClusterOwner
 import McClusterKit
 import McClusterUprise
+import McClusterAccount
 
 @main
 struct McClusterApp: App {
     @StateObject private var store = OwnerStore(console: OwnerConsole())
     @StateObject private var uprise = UpriseStore()
+    @StateObject private var account = AccountStore()
     init() { MC.registerFonts(); MC.applyNavigationAppearance() }
     var body: some Scene {
-        WindowGroup { AppShell(store: store, uprise: uprise).preferredColorScheme(.dark) }
+        WindowGroup { AppShell(store: store, uprise: uprise, account: account).preferredColorScheme(.dark) }
     }
 }
 
@@ -23,6 +25,7 @@ struct LaunchOptions {
     var ownerScreen: String? { value("--owner-screen") }
     var signIn: Bool { arguments.contains("--staging-sign-in") }
     var memberCheck: Bool { arguments.contains("--staging-member-check") }
+    var accountSheet: Bool { arguments.contains("--member-account") }
     var chatMessage: String? { value("--chat-send") }
     var album: String? { value("--open-album") }
     // Equity Uprise checks. The fixture password comes from the EU_FIXTURE_PASSWORD environment (SIMCTL_CHILD_…), never the build.
@@ -42,11 +45,16 @@ struct AppShell: View {
     @ObservedObject var uprise: UpriseStore
     @ObservedObject private var nowPlaying = NowPlaying.shared
     @State private var tab: AppTab
+    /// The member's M Account (production): sign-in, account, deletion.
+    @ObservedObject var account: AccountStore
+    @State private var showMember = false
+    /// The owner tools' own sign-in, to the isolated staging Core, until Control moves to production (phase 5).
     @State private var showAccount = false
     @State private var automationNote: String?
     private let launch = LaunchOptions()
 
-    init(store: OwnerStore, uprise: UpriseStore) {
+    init(store: OwnerStore, uprise: UpriseStore, account: AccountStore) {
+        self.account = account
         self.store = store; self.console = store.console; self.uprise = uprise
         _tab = State(initialValue: LaunchOptions().tab ?? .m)
     }
@@ -73,6 +81,17 @@ struct AppShell: View {
         // The website's bar, not the system tab bar: one pill in native and website mode alike (SiteBar.swift).
         .overlay(alignment: .bottom) { SiteBar(tab: $tab).ignoresSafeArea(.keyboard) }
         .sheet(isPresented: $nowPlaying.showPlayer) { PlayerView().presentationDragIndicator(.hidden) }
+        .sheet(isPresented: $showMember) {
+            NavigationStack {
+                MemberAccountSheet(account: account, openControl: {
+                    showMember = false
+                    if console.session != nil { tab = .control } else { showAccount = true }
+                })
+                .toolbar { Button("Done") { showMember = false }.accessibilityIdentifier("member-done") }
+            }
+            .presentationDetents([.large])
+        }
+        .task { await account.bootstrap(); if launch.accountSheet { showMember = true } }
         .sheet(isPresented: $showAccount) {
             NavigationStack { OwnerRootView(store: store).toolbar { Button("Done") { showAccount = false } } }.presentationDetents([.large])
         }
@@ -98,9 +117,11 @@ struct AppShell: View {
                 .safeAreaInset(edge: .bottom, spacing: 0) { Color.clear.frame(height: barClearance).allowsHitTesting(false) }
                 .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button { if console.session != nil { tab = .control } else { showAccount = true } } label: {
-                        Image(systemName: console.session != nil ? "person.crop.circle.fill.badge.checkmark" : "person.crop.circle")
-                    }.accessibilityLabel(console.session != nil ? "Owner account" : "Sign in")
+                    Button { showMember = true } label: {
+                        Image(systemName: account.state == .signedIn ? (account.isOwner ? "person.crop.circle.fill.badge.checkmark" : "person.crop.circle.fill") : "person.crop.circle")
+                    }
+                    .accessibilityLabel(account.state == .signedIn ? "Your account" : "Sign in")
+                    .accessibilityIdentifier("account-button")
                 }
             }
         }

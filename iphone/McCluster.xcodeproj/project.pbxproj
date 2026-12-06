@@ -12,6 +12,7 @@
 		A10000000000000000000103 /* McClusterOwner in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000203 /* McClusterOwner */; };
 		A10000000000000000000104 /* McClusterKit in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000204 /* McClusterKit */; };
 		A10000000000000000000105 /* McClusterUprise in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000205 /* McClusterUprise */; };
+		A10000000000000000000106 /* McClusterAccount in Frameworks */ = {isa = PBXBuildFile; productRef = A10000000000000000000206 /* McClusterAccount */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -35,6 +36,7 @@
 				A10000000000000000000103 /* McClusterOwner in Frameworks */,
 				A10000000000000000000104 /* McClusterKit in Frameworks */,
 				A10000000000000000000105 /* McClusterUprise in Frameworks */,
+				A10000000000000000000106 /* McClusterAccount in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -92,6 +94,7 @@
 				A10000000000000000000203 /* McClusterOwner */,
 				A10000000000000000000204 /* McClusterKit */,
 				A10000000000000000000205 /* McClusterUprise */,
+				A10000000000000000000206 /* McClusterAccount */,
 			);
 			productName = McCluster;
 			productReference = A10000000000000000000301 /* McCluster.app */;
@@ -383,6 +386,10 @@
 		A10000000000000000000205 /* McClusterUprise */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = McClusterUprise;
+		};
+		A10000000000000000000206 /* McClusterAccount */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = McClusterAccount;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

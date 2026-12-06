@@ -10,6 +10,7 @@ let package = Package(
         .library(name: "McClusterPublic", targets: ["McClusterPublic"]),
         .library(name: "McClusterOwner", targets: ["McClusterOwner"]),
         .library(name: "McClusterUprise", targets: ["McClusterUprise"]),
+        .library(name: "McClusterAccount", targets: ["McClusterAccount"]),
     ],
     dependencies: [.package(name: "McClusterMac", path: "../../desktop/macos")],
     targets: [
@@ -18,6 +19,9 @@ let package = Package(
         .target(name: "McClusterOwner", dependencies: ["McClusterDesign", .product(name: "McClusterKit", package: "McClusterMac")]),
         // Equity Uprise: creator workspaces, invite links and the visitor home (staging fixture contracts for now).
         .target(name: "McClusterUprise", dependencies: ["McClusterDesign", .product(name: "McClusterKit", package: "McClusterMac")]),
+        // The member's M Account against production: sign-in, the Keychain session, the platform API client, owner detection.
+        .target(name: "McClusterAccount", dependencies: ["McClusterDesign"]),
+        .testTarget(name: "McClusterAccountTests", dependencies: ["McClusterAccount"]),
     ],
     swiftLanguageModes: [.v5]
 )
