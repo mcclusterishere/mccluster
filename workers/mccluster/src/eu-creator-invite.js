@@ -31,7 +31,7 @@ function stage(env, request) {
 async function db(env, action, code, actor, slug) {
   const key = env.SUPABASE_SERVICE_ROLE_KEY;
   const response = await fetch(new URL('/rest/v1/rpc/eu_creator_invite_rpc', env.SUPABASE_URL), {
-    method: 'POST', redirect: 'error', signal: AbortSignal.timeout(5000),
+    method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(5000),
     headers: { apikey: key, authorization: 'Bearer ' + key, 'content-type': 'application/json' },
     body: JSON.stringify({ p_action: action, p_hash: code ? await hash(code) : null, p_actor: actor || null, p_slug: slug || null }),
   });

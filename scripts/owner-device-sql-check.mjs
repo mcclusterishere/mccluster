@@ -67,6 +67,9 @@ try {
   }
   equal((await db.query('select public.compute_enroll_once($1,null) as r', [enrollmentDigest(scoped.credential)])).rows[0].r, null, 'null node request is rejected');
   equal((await consume(scoped, second)).id, second.nodeId, 'invalid request does not consume credential');
+  // A 16 GB Mac advertises the compact tier; Core grants it, so enrollment must accept it.
+  const compact = generateNodeIdentity();
+  equal((await consume(await issue(), compact, { capabilities: [{ capability: 'ai.chat', implementation: 'qwen3.4b.local', model: 'qwen3:4b-instruct-2507-q4_K_M', max_concurrency: 1 }] })).id, compact.nodeId, 'compact qwen3.4b.local worker enrolls');
   const raced = await issue();
   const contenders = [generateNodeIdentity(), generateNodeIdentity()];
   const outcomes = await Promise.allSettled(contenders.map((identity) => consume(raced, identity)));

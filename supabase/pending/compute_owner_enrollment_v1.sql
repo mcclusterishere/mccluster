@@ -59,7 +59,7 @@ create table if not exists public.ops_compute_enrollments (
   display_name text not null check (length(display_name) between 1 and 80),
   platform text not null check (platform in ('darwin','win32','linux')),
   credential_hash text not null unique check (credential_hash ~ '^[a-f0-9]{64}$'),
-  allowed_implementations jsonb not null default '["qwen3.8b.local","exo.mlx.local"]'::jsonb
+  allowed_implementations jsonb not null default '["qwen3.8b.local","qwen3.4b.local","exo.mlx.local"]'::jsonb
     check (jsonb_typeof(allowed_implementations) = 'array' and jsonb_array_length(allowed_implementations) between 1 and 16),
   max_leases integer not null default 1 check (max_leases = 1),
   created_at timestamptz not null default now(),
@@ -102,7 +102,7 @@ begin
     or jsonb_typeof(p_node->'capabilities') is distinct from 'array'
     or jsonb_typeof(p_node->'inventory') is distinct from 'object' then return null; end if;
   for v_cap in select value from jsonb_array_elements(p_node->'capabilities') loop
-    if not coalesce(((v_cap->>'capability' = 'ai.chat' and v_cap->>'implementation' = 'qwen3.8b.local')
+    if not coalesce(((v_cap->>'capability' = 'ai.chat' and v_cap->>'implementation' in ('qwen3.8b.local', 'qwen3.4b.local'))
       or (v_cap->>'capability' = 'compute.pair.control' and v_cap->>'implementation' = 'exo.mlx.local')),false)
       or not coalesce((v_enrollment.allowed_implementations ? (v_cap->>'implementation')),false)
       or v_cap->>'max_concurrency' is distinct from '1' then return null; end if;

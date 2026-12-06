@@ -181,3 +181,11 @@ the proof implementation as well as the SQL it exercised.
 | `scripts/owner-workspace-native-check.mjs` | 37,019 | `8b3177577891211132b854b2ecef4671e03eaad699bc59370357c2723f9b43d0` |
 | `scripts/native-admin-test-db.mjs` | 3,842 | `43ab5d522112d8a4569a69556669d389f2a644cf1fcc747155fde2e5664908cb` |
 | `.github/workflows/reconciliation-ci.yml` | 18,960 | `a642f29b3cb892496bd66131791f13b099a1ee6dfa7ae5b1a50d2e9b1346aeca` |
+
+**Amended 2026-12-06 (after this proof).** `compute_owner_enrollment_v1.sql` now also accepts
+`ai.chat` / `qwen3.4b.local` in the enrollment capability check and in the
+`allowed_implementations` default, matching the compact tier that `core/src/compute/devices.mjs`
+already grants. New bytes: 8,696, SHA-256
+`3e71b25a2a43aceccff0c33e2cbadb19cb3a64ec2c3fbfbaa464137787f606a2`. The proof above covers the
+earlier bytes only; re-run `scripts/owner-workspace-native-check.mjs` and the reconciliation CI
+`--full-reset` against the amended file before any promotion. The file has never been applied.
