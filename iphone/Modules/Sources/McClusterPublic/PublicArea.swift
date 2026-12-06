@@ -641,19 +641,9 @@ public struct PlayerView: View {
 // MARK: - M (home and product doors)
 
 public struct MHomeView: View {
-    @State private var opened: URL?
     let openTab: (String) -> Void
     @ObservedObject private var nowPlaying = NowPlaying.shared
     public init(openTab: @escaping (String) -> Void = { _ in }) { self.openTab = openTab }
-    private let doors: [(String, String, String, String)] = [
-        ("Hitman’s Halo", "World · Missions · People · Intelligence", "action-globe.html?explore=1&halo=1", "scope"),
-        ("PRIM3", "Learning", "prim3.html", "graduationcap.fill"),
-        ("Game Hub", "Course mini games", "game-hub.html", "gamecontroller.fill"),
-        ("Whip", "Mobility", "whip.html", "car.fill"),
-        ("WE Manufacture", "Manufacturing", "we-manufacture.html", "hammer.fill"),
-        ("McCluster Corp", "About the company", "mccluster-corp.html", "building.2.fill"),
-        ("Privacy", "How McCluster handles your data", "privacy.html", "hand.raised.fill"),
-    ]
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
@@ -669,27 +659,11 @@ public struct MHomeView: View {
                             .padding(14).background(MC.surface2, in: RoundedRectangle(cornerRadius: MC.radius))
                     }.buttonStyle(.plain)
                 }
-                Text("MORE FROM MCCLUSTER").font(MC.body(12, weight: .bold)).kerning(1).foregroundStyle(MC.gold)
-                ForEach(doors, id: \.0) { door in
-                    Button { opened = URL(string: door.2, relativeTo: PublicAPI.site)?.absoluteURL } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: door.3).frame(width: 28).foregroundStyle(MC.gold).accessibilityHidden(true)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(door.0).font(MC.body(16, weight: .bold)).foregroundStyle(MC.text)
-                                Text(door.1).font(MC.body(13)).foregroundStyle(MC.muted)
-                            }
-                            Spacer(); Image(systemName: "arrow.up.right").foregroundStyle(MC.muted).accessibilityHidden(true)
-                        }
-                        .padding(14).background(MC.surface, in: RoundedRectangle(cornerRadius: MC.radius, style: .continuous))
-                    }
-                    .buttonStyle(.plain).accessibilityHint("Opens the website")
-                }
-                Text("These open the live website until they have a native screen.").font(MC.body(11)).foregroundStyle(MC.muted)
+                DirectorySection(openTab: openTab)
             }.padding(16)
         }
         .mcPage()
         .toolbarTitleDisplayMode(.inline)
-        .sheet(item: $opened) { SafariSheet(url: $0) }
     }
 
     private func launch(_ title: String, _ subtitle: String, _ icon: String, _ tab: String) -> some View {
