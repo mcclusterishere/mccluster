@@ -31,7 +31,7 @@ public struct ExperienceSettings: Codable, Equatable, Sendable {
     static func defaultPage(_ section: AppSection) -> URL {
         switch section {
         case .play: return PublicAPI.site.appendingPathComponent("listen.html")
-        case .home: return PublicAPI.site
+        case .home: return PublicAPI.site.appendingPathComponent("index.html")   // the M front door; the root is the World
         case .world: return PublicAPI.site.appendingPathComponent("world-news.html")
         case .uprise: return PublicAPI.site.appendingPathComponent("equity-uprise.html")
         }

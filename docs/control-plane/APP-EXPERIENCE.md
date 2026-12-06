@@ -7,7 +7,7 @@ next time it opens. No app update is needed.
 | Section | Tab in the app | Native screens | Website page in web mode |
 | --- | --- | --- | --- |
 | `play` | Play | Catalogue, albums, player | `/listen.html` |
-| `home` | M | Home and product doors | `/` |
+| `home` | M | Home and product doors | `/index.html` (the front door; `/` is the World) |
 | `world` | World | Globe, feed | `/world-news.html` |
 | `uprise` | Uprise | Creator spaces, invites, visitor home | `/equity-uprise.html` |
 

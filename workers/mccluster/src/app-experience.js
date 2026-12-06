@@ -17,7 +17,8 @@ import { fail, reply } from './lib/http.js';
 export const APP_EXPERIENCE_PATH = '/v1/app/experience';
 export const APP_EXPERIENCE_SECTIONS = Object.freeze(['play', 'home', 'world', 'uprise']);
 export const APP_EXPERIENCE_MODES = Object.freeze(['native', 'web']);
-const PAGES = Object.freeze({ play: '/listen.html', home: '/', world: '/world-news.html', uprise: '/equity-uprise.html' });
+/* M is the front door (index.html, the table's platform.front_door_path); the platform root '/' is the World. */
+const PAGES = Object.freeze({ play: '/listen.html', home: '/index.html', world: '/world-news.html', uprise: '/equity-uprise.html' });
 
 export function webUrls(origin = PLATFORM_ORIGIN) {
   const base = String(origin).replace(/\/+$/, '');

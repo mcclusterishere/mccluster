@@ -27,6 +27,7 @@ test('web pages come from the generated site origin, one per section', () => {
   assert.deepEqual(Object.keys(urls), APP_EXPERIENCE_SECTIONS);
   for (const u of Object.values(urls)) assert.ok(u.startsWith(PLATFORM_ORIGIN.replace(/\/$/, '') + '/'), u);
   assert.match(urls.play, /\/listen\.html$/);
+  assert.match(urls.home, /\/index\.html$/, 'M is the front door, not the World at the root');
 });
 
 test('the public read returns the saved setting, cacheable, without authentication', async () => {
