@@ -15,7 +15,6 @@ import { requireWorkspaceOwner } from '../compute/owner-routing.mjs';
 import { WORKSTREAM_TOOLS, callWorkstreamTool } from './workstream.mjs';
 import { RND_TOOLS, callRndTool } from './rnd.mjs';
 import { PRODUCTION_TOOLS, callProductionTool } from './production.mjs';
-import { submitResidentAiTurn, getResidentAiTurn } from '../resident-ai.mjs';
 import { GAME_LORE_INPUT_SCHEMA, readGameLore } from '../game-lore.mjs';
 import { DISPATCH_TOOLS, callDispatchTool, dispatchDependencies } from './dispatch.mjs';
 

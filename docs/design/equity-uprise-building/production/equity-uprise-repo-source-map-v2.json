@@ -14,9 +14,9 @@
       "Equity Uprise building CI/viewer artifacts"
     ]
   },
-  "candidate_count": 841,
+  "candidate_count": 858,
   "capability_source_count": 107,
-  "support_only_count": 734,
+  "support_only_count": 751,
   "entries": [
     {
       "path": ".cursorrules",
@@ -600,6 +600,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Example executor config for the owner's render node: names the committed HQ interior v2 .blend and its two render scripts as pinned render recipes (blob placeholders the owner fills after review); it renders existing files and adds no spatial or program capability."
+    },
+    {
+      "path": "core/test/helpers/owner-workspace-db.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Owner AI workspace database test helper (consolidated from the pr-821 snapshot); mentions Equity Uprise only as fixture context and adds no building or program capability."
     },
     {
       "path": "core/test/helpers/production-fixtures.mjs",
@@ -1367,6 +1374,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Security posture ledger references Equity Uprise Edge Functions and policies only to document authorization and operational hardening; it defines no building capability."
+    },
+    {
+      "path": "docs/control-plane/SITE-ZERO-OWNER-STATUS.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Owner status note for Site Zero alongside the six-floor Room Mode walkthrough; documentation only, it defines no building geometry, program or capability."
     },
     {
       "path": "docs/control-plane/SPATIAL-INTELLIGENCE.md",
@@ -2299,6 +2313,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Shared site/page/navigation content references Equity Uprise but does not define a distinct program capability."
+    },
+    {
+      "path": "iphone/README.md",
+      "classification": "documentation_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "McCluster iPhone app readme; describes the native Equity Uprise creator invite screens that read existing APIs and defines no building or program capability."
     },
     {
       "path": "js/action-globe.js",
@@ -3597,6 +3618,13 @@
       "rationale": "Repo-wide content audit found direct Equity Uprise program semantics in this source."
     },
     {
+      "path": "scripts/owner-workspace-native-check.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Disposable-Postgres proof for the pending owner enrollment/workspace SQL; references Equity Uprise only as fixture context, never production."
+    },
+    {
       "path": "scripts/prim3/blind-the-floor-sim.mjs",
       "classification": "test_support",
       "capability_ids": [],
@@ -3646,11 +3674,25 @@
       "rationale": "Public-only static asset exporter references the Equity Uprise preview directory as a frontend asset; it does not define any Equity Uprise program capability."
     },
     {
+      "path": "scripts/staging/eu-invite-fixture.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Local staging fixture for the Equity Uprise creator invite flow against throwaway data; never production and adds no building capability."
+    },
+    {
       "path": "scripts/staging/hq-funnel/serve.mjs",
       "classification": "test_support",
       "capability_ids": [],
       "support_only": true,
       "rationale": "Local staging for the HQ funnel: pending migrations on a throwaway PostgreSQL, the repository PostgREST subset, the real Worker handler and pages, an Auth double and a local Stripe test stand-in; never production."
+    },
+    {
+      "path": "scripts/staging/owner-routes-companion.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Isolated staging companion serving owner routes to the iPhone app; local only, never production."
     },
     {
       "path": "scripts/test-environment-proofs-pglite.mjs",
@@ -3805,6 +3847,20 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Tests isolation and integrity of the read-only building visual fixture and asynchronous floor visibility. Adds no program capability."
+    },
+    {
+      "path": "scripts/test/eu-creator-invite-staging.test.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Tests the staged Equity Uprise creator invite (workspace, link, member join) against the pending SQL and Worker; not a building capability."
+    },
+    {
+      "path": "scripts/test/eu-invite-fixture.test.mjs",
+      "classification": "test_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Tests the local Equity Uprise invite staging fixture; not a building capability."
     },
     {
       "path": "scripts/test/eu-object-inspector.test.mjs",
@@ -5073,6 +5129,62 @@
       "rationale": "Index of staged, unapplied SQL and its promotion record; no spatial or program capability is added."
     },
     {
+      "path": "supabase/pending/compute_claim_task_yield_v3.rollback.sql",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Pending rollback for the compute claim yield v3 scheduler; unapplied and not a building capability."
+    },
+    {
+      "path": "supabase/pending/compute_claim_task_yield_v3.sql",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Pending compute claim yield v3 scheduler SQL; unapplied, guarded against mixing with the owner workspace file, not a building capability."
+    },
+    {
+      "path": "supabase/pending/compute_owner_enrollment_v1.rollback.sql",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Pending rollback for owner device enrollment (PROMOTION-ORDER section 26); unapplied."
+    },
+    {
+      "path": "supabase/pending/compute_owner_enrollment_v1.sql",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Pending owner device enrollment credentials (PROMOTION-ORDER section 26); unapplied and not a building capability."
+    },
+    {
+      "path": "supabase/pending/compute_owner_workspace_v1.rollback.sql",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Pending rollback for the owner AI workspace (PROMOTION-ORDER section 26); unapplied."
+    },
+    {
+      "path": "supabase/pending/compute_owner_workspace_v1.sql",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Pending owner AI workspace pair/reservation records and guarded turn functions (PROMOTION-ORDER section 26); unapplied and not a building capability."
+    },
+    {
+      "path": "supabase/pending/eu_creator_invite_staging_v1.rollback.sql",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Pending rollback for the staged Equity Uprise creator invite tables; unapplied."
+    },
+    {
+      "path": "supabase/pending/eu_creator_invite_staging_v1.sql",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Pending staging SQL for the Equity Uprise creator invite against existing identity and orgs; unapplied and not a building capability."
+    },
+    {
       "path": "supabase/pending/eup_module_policy_v1.provenance.json",
       "classification": "documentation_support",
       "capability_ids": [],
@@ -5812,6 +5924,13 @@
       "capability_ids": [],
       "support_only": true,
       "rationale": "Owner-gated environmental mission planning adapter over canonical ops/news/company tables; no building program."
+    },
+    {
+      "path": "workers/mccluster/src/eu-creator-invite.js",
+      "classification": "shared_backend_support",
+      "capability_ids": [],
+      "support_only": true,
+      "rationale": "Worker routes for the Equity Uprise creator invite (branded workspace, invite link, member join); an onboarding flow that defines no building geometry or floor program."
     },
     {
       "path": "workers/mccluster/src/eup/league-contract.js",
