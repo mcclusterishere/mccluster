@@ -1,11 +1,11 @@
 {
   "schema_version": "2.0.0",
   "scope": "Repo-wide Equity Uprise source-to-building-capability coverage",
-  "candidate_count": 861,
+  "candidate_count": 862,
   "capability_source_count": 107,
-  "support_only_count": 754,
-  "checks_total": 3339,
-  "checks_passed": 3339,
+  "support_only_count": 755,
+  "checks_total": 3343,
+  "checks_passed": 3343,
   "checks_failed": 0,
   "passed": true,
   "discovered_paths": [
@@ -522,6 +522,7 @@
     "scripts/test/analytics-platform.test.mjs",
     "scripts/test/antisocial-three-levels.test.mjs",
     "scripts/test/appbar-consistency.test.mjs",
+    "scripts/test/control-app-experience.test.mjs",
     "scripts/test/control-eup.test.mjs",
     "scripts/test/control-mission-sources.test.mjs",
     "scripts/test/creator-action-distribution.test.mjs",
@@ -875,7 +876,7 @@
     {
       "name": "source-map paths unique",
       "passed": true,
-      "detail": "861 entries"
+      "detail": "862 entries"
     },
     {
       "name": "repo-wide discovered source set exactly classified",
@@ -10819,6 +10820,26 @@
     },
     {
       "name": "scripts/test/appbar-consistency.test.mjs support rationale present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/test/control-app-experience.test.mjs capability ids known",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "scripts/test/control-app-experience.test.mjs classified",
+      "passed": true,
+      "detail": "classification='test_support'"
+    },
+    {
+      "name": "scripts/test/control-app-experience.test.mjs support-only semantics coherent",
+      "passed": true,
+      "detail": "support-only sources must not also claim capability ownership"
+    },
+    {
+      "name": "scripts/test/control-app-experience.test.mjs support rationale present",
       "passed": true,
       "detail": ""
     },

@@ -47,6 +47,12 @@ never be switched away.
   setting and saves the answer. A failed read keeps what is already shown.
 - Web mode embeds the page in a `WKWebView`. Pages on the site's own host stay in the app. Any other link
   opens in Safari. A load failure shows a plain-language reason and "Try again".
+- The web view adds `McClusterApp/1` to its user agent. Before first paint, `js/shell-boot.js` then hides the
+  site's own bottom bars and the "now lives at mccluster.org" carry note, because the app's tab bar is the
+  navigation. The user agent is presentation only and grants nothing.
+- Frames inside a page (the World the site opens over its music, maps, video) always load. Blocking them strands
+  the page. A full-page link stays in the app on `mccluster.org` and its subdomains, and opens in Safari elsewhere.
+- The loading spinner goes as soon as the page starts to draw.
 - An Equity Uprise invite link always opens the native invite flow, even when Uprise is set to web, so no
   invite is lost.
 - Launch options for automated checks only: `--experience-web play,world` and `--experience-native`.

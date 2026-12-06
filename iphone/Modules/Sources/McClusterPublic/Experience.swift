@@ -117,8 +117,17 @@ struct SiteWebView: UIViewRepresentable {
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
+    /// mccluster.org and every host under it (www, matthew, ...): the site's own pages stay in the app.
+    static func isMcCluster(_ url: URL) -> Bool {
+        guard let host = url.host?.lowercased(), let site = PublicAPI.site.host?.lowercased() else { return false }
+        return host == site || host.hasSuffix("." + site)
+    }
+
     func makeUIView(context: Context) -> WKWebView {
-        let view = WKWebView(frame: .zero, configuration: WKWebViewConfiguration())
+        let configuration = WKWebViewConfiguration()
+        // The site recognizes the app by this suffix and hides its own bottom bar (js/shell-boot.js); it grants nothing.
+        configuration.applicationNameForUserAgent = "McClusterApp/1"
+        let view = WKWebView(frame: .zero, configuration: configuration)
         view.navigationDelegate = context.coordinator
         view.allowsBackForwardNavigationGestures = true
         view.isOpaque = false
@@ -140,19 +149,28 @@ struct SiteWebView: UIViewRepresentable {
 
         func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
             guard let target = action.request.url else { return .cancel }
-            let ownHost = target.host == PublicAPI.site.host || target.host == "www." + (PublicAPI.site.host ?? "")
-            if ["about", "blob", "data"].contains(target.scheme ?? "") || (target.scheme == "https" && ownHost) { return .allow }
-            // Another site, a mail or phone link: hand it to the system instead of browsing away from McCluster in here.
-            if action.navigationType == .linkActivated || action.targetFrame?.isMainFrame == true { await UIApplication.shared.open(target) }
+            let scheme = target.scheme ?? ""
+            if ["about", "blob", "data"].contains(scheme) { return .allow }
+            // Frames inside a page (the World the site opens over its music, a map, a video) load as they do in Safari.
+            // Blocking one strands the page: the site's World frame then says "World is taking longer to open".
+            if let frame = action.targetFrame, !frame.isMainFrame { return ["https", "http"].contains(scheme) ? .allow : .cancel }
+            // The page itself stays here on any McCluster host; another site, or a mail or phone link, opens in the system.
+            if scheme == "https" && SiteWebView.isMcCluster(target), action.targetFrame != nil { return .allow }
+            if scheme == "https" && SiteWebView.isMcCluster(target) { webView.load(URLRequest(url: target)); return .cancel }   // a new-window link to the site
+            await UIApplication.shared.open(target)
             return .cancel
         }
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) { parent.loading = true }
+        // The spinner goes as soon as the page starts to draw, not when its last image, globe tile or feed has arrived.
+        func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) { parent.loading = false; parent.failure = nil }
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { parent.loading = false; parent.failure = nil }
         func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { fail(error) }
         func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { fail(error) }
         private func fail(_ error: Error) {
             parent.loading = false
-            if (error as? URLError)?.code == .cancelled || (error as NSError).code == NSURLErrorCancelled { return }
+            let ns = error as NSError
+            // Cancelled loads (a link handed to Safari, a tap before the last page finished) are not failures.
+            if ns.code == NSURLErrorCancelled || (ns.domain == "WebKitErrorDomain" && ns.code == 102) { return }
             parent.failure = PublicAPI.friendly(error)
         }
     }
