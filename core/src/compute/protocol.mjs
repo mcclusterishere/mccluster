@@ -144,6 +144,7 @@ export function capabilityIds(manifest) {
 // only on machines the owner enrolled as owned.
 export const OWNED_ONLY_CAPABILITIES = new Set([
   'browser.act',
+  'compute.pair.control',
   'production.render.unreal',
   'production.render.blender',
   'production.facetrack.mediapipe',
