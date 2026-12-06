@@ -56,10 +56,10 @@ final class PublicTests: XCTestCase {
         let app = launchApp(["--tab", "m"])
         app.buttons["launch-world"].waitTap()
         XCTAssertTrue(app.segmentedControls.buttons["Globe"].waitForExistence(timeout: 10))
-        app.tabBars.buttons["M"].tap()
+        app.buttons["bar-home"].tap()
         app.buttons["launch-uprise"].waitTap()
         XCTAssertTrue(app.descendants(matching: .any)["fixture-badge"].waitForExistence(timeout: 10))
-        app.tabBars.buttons["M"].tap()
+        app.buttons["bar-home"].tap()
         shot("m-home")
     }
 
@@ -80,7 +80,7 @@ final class PublicTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["The catalog is offline"].waitForExistence(timeout: 15))
         XCTAssertTrue(app.buttons["Try again"].exists)
         shot("state-music-offline")
-        app.tabBars.buttons["World"].tap()
+        app.buttons["bar-world"].tap()
         XCTAssertTrue(app.staticTexts["World news is offline"].waitForExistence(timeout: 15))
         shot("state-world-offline")
     }

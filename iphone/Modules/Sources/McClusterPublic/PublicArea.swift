@@ -101,7 +101,9 @@ public struct WorldView: View {
     /// Floating title and Globe/Feed switch over the full-bleed globe.
     private var header: some View {
         HStack(alignment: .center) {
-            Text("WORLD").font(MC.display(30)).foregroundStyle(MC.text).accessibilityAddTraits(.isHeader)
+            // The website's World headline, in its Playfair serif.
+            Text("The world is your feed.").font(MC.serif(26)).foregroundStyle(MC.text).lineLimit(2).minimumScaleFactor(0.7)
+                .accessibilityAddTraits(.isHeader)
             Spacer()
             Picker("World view", selection: $mode.animation(MC.spring)) { ForEach(Mode.allCases, id: \.self) { Text($0.rawValue) } }
                 .pickerStyle(.segmented).frame(maxWidth: 180)
@@ -456,7 +458,8 @@ public struct MusicView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                MCHero(eyebrow: "Listen", "Music", subtitle: "Albums and singles from the McCluster catalog.")
+                // The website's Listen page headline and line (listen.html).
+                MCHero(eyebrow: "Music", "Listen now.", subtitle: "McCluster’s albums and independent creators, all in one player.")
                 if let error = model.error {
                     MCEmptyState(systemImage: "wifi.slash", "The catalog is offline", message: error) { Task { await model.load() } }
                 } else if model.loading && model.albums.isEmpty { MCSkeleton(rows: 3) }
@@ -470,7 +473,7 @@ public struct MusicView: View {
                                 Text(featured.tag ?? "\(featured.tracks.count) tracks").font(MC.body(13)).foregroundStyle(MC.muted).lineLimit(2)
                                 Button { if let t = featured.tracks.first(where: { $0.src != nil }) { nowPlaying.play(t, in: featured) } } label: {
                                     Label("Play", systemImage: "play.fill").font(MC.body(14, weight: .bold)).padding(.horizontal, 14).padding(.vertical, 8)
-                                        .background(MC.gold, in: Capsule()).foregroundStyle(.black)
+                                        .background(MC.gold, in: Capsule()).foregroundStyle(MC.onAccent)
                                 }.buttonStyle(.plain).accessibilityIdentifier("featured-play")
                             }
                             Spacer(minLength: 0)

@@ -19,8 +19,8 @@ reports as deployed.
 | Path | What |
 | --- | --- |
 | `McCluster.xcodeproj` | One iPhone app target, minimum iOS 26.1. The `McCluster/` folder is synchronized; local packages below. |
-| `McCluster/McClusterApp.swift` | App shell: bottom bar (Play · M · World · Uprise · Control); `McClusterUITests/` drives it with real taps, account button top-right, Now Playing in the tab-bar accessory. |
-| `Modules/Sources/McClusterDesign` | Site tokens (ink `#0a0807`, text `#f4efe6`, gold `#e8c877`, surfaces, ruby, 18 pt radius), Anton/Archivo fonts (OFL, from `native/assets/fonts`), cards, pills, honest unavailable state. |
+| `McCluster/McClusterApp.swift`, `McCluster/SiteBar.swift` | App shell with the website's floating pill bar (Play · M coin · World, active tab in the site's red metal); Uprise opens from M's launch tile and invite links, Control from the account button (top right). Now Playing sits above the pill. `McClusterUITests/` drives it with real taps (`bar-play`, `bar-home`, `bar-world`). |
+| `Modules/Sources/McClusterDesign` | The website's tokens (`css/style.css :root`): ink `#0a0807`, cream `#f4efe6`, ruby accent `#e5383b` and its metal gradient, surfaces, 18 pt radius; Anton display, Archivo body, Manrope controls and Playfair Display serif (all OFL; Manrope/Playfair converted from `assets/fonts` WOFF2, licenses alongside), the M coin, cards, pills, honest unavailable state. |
 | `Modules/Sources/McClusterPublic` | World news, music catalog and player, M home and product doors (Safari view for pages without a native screen). |
 | `Modules/Sources/McClusterOwner` | Owner area: `OwnerStore`, sign-in, Ask McCluster, devices, clusters, jobs, command, projects, settings. |
 | `Modules/Sources/McClusterUprise` | Equity Uprise hosted mini-app: invite links (`mcclusterstaging://invite/CODE`), branded creator workspace, visitor home (saved artists, joined workspaces, opt-in discovery). Talks to the labeled staging fixture. |
